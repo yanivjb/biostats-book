@@ -62,16 +62,6 @@ titanic_first_class_adults |>
 ```
 
 
-```{r}
-#| echo: false
-#| column: margin
-titanic_first_class_adults                     |>
-  tabyl(Sex, Survived)                         |> 
-  mutate(n_tot =  No + Yes)                    |>
-  mutate(prop_survived =  Yes / n_tot)         |>
-  select(Sex, prop_survived)                   |>
-  kable(digits = 3)
-```
 
 ```{r}
 #| eval: false
@@ -90,6 +80,18 @@ titanic_first_class_adults                     |>
   mutate(n_tot =  No + Yes)                    |>
   mutate(prop_survived =  Yes / n_tot)         |>
   select(Sex, prop_survived)
+```
+
+
+```{r}
+#| echo: false
+#| column: margin
+titanic_first_class_adults                     |>
+  tabyl(Sex, Survived)                         |> 
+  mutate(n_tot =  No + Yes)                    |>
+  mutate(prop_survived =  Yes / n_tot)         |>
+  select(Sex, prop_survived)                   |>
+  kable(digits = 3)
 ```
 
 ::: {.callout-tip appearance="simple" collapse="true"}

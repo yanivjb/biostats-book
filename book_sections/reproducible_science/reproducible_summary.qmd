@@ -229,7 +229,7 @@ ggplot(silphium_data, aes(x = location, y = yield))+
 
 **📥 Data import**    
 
-* - **[`read_csv("file.csv")`](https://readr.tidyverse.org/reference/read_delim.html)** – Reads a CSV file into R as a tibble (from the [`readr`](https://readr.tidyverse.org/) package).    
+* **[`read_csv("file.csv")`](https://readr.tidyverse.org/reference/read_delim.html)** – Reads a CSV file into R as a tibble (from the [`readr`](https://readr.tidyverse.org/) package).    
 * **[`read_xlsx("file.xlsx", sheet = "sheetname")`](https://readxl.tidyverse.org/reference/read_excel.html)** – Reads an excel sheet into R as a tibble (from the [`readxl`](https://readxl.tidyverse.org/) package).   
 
 ---
