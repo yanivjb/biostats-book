@@ -57,7 +57,7 @@ html_tag_audio <- function(file, type = c("mp3")) {
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
 
 
-**Motivating Scenario:**  So far, we've used p-values, confidence intervals, and model coefficients as standard tools without thinking too hard about them. Probability and likelihood are the machinery underneath nearly every method in this book, from a t-test to a linear model. In this chapter we open the hood, build up probability and likelihood from scratch, and use them to fit and evaluate a simple model by hand. Along the way we'll also see that there's more than one coherent way to reason about uncertainty: the frequentist approach we've used so far, and the Bayesian approach, which asks a different question.
+**Motivating Scenario:**  So far, we've used p-values, confidence intervals, and model coefficients as standard tools without thinking too hard about them. In this chapter we show how we can build probability and likelihood  based models (which underlie standard linear models) from scratch, and use them to fit and evaluate a simple model. We start by considering simple probability rules. We then show how we can apply these rules to recover results from standard linear models, and how we can further adapt likelihood to address non-standard problems. Finally we show how we can apply Bayes' theorem, which flips conditional probabilities to open the world of Bayesian statistics. In contrast to frequentist statistics which asks about our data under some null model, or fixed parameter, Bayesian statistics asks about the probability of a set of parameters given the data. 
 
 **Learning Goals:** By the end of this chapter, you should be able to:
 
@@ -352,9 +352,7 @@ The approach above works, but it introduces some practical challenges:
 - Multiplying many probabilities often results in numbers so small  that computers struggle to handle them accurately (This is called underflow).       
 - Products of probabilities are also less convenient in mathematical operations -- (remember the central limit theorem works when we add bits, not when we multiply bits).  
 
-To address these issues, we typically take the log of each likelihood and sum them all. In log space, addition replaces multiplication — for example, `0.5 * 0.2 = 0.1` becomes `log(0.5) + log(0.2) = -2.302585`, and $e^{-2.302585} = 0.1$. So you will almost always see people talking about log-likelihoods instead of raw likelihoods. 
-
-Because multiplying on the linear scale is equivalent to adding on the log scale, the log likelihood in this case is: 
+To address these issues, we usually sum the logs of each likelihood. Remember that addding on the log scale is the same as multiplying on the linear scale (e.g. `0.5 * 0.2 = 0.1` becomes `log(0.5) + log(0.2) = -2.302585`, and $e^{-2.302585} = 0.1$). So people usually talk about log-likelihoods instead of raw likelihoods.  So, the log likelihood in this case is: 
 
 ```{r}
 #| results: hold
@@ -552,9 +550,9 @@ t.test(obs, mu = 0) |>
   pull(p.value)
 ```
 
-This difference is because the t-test doesn't assume we know $\sigma$, and therefore estimates it from the data. With only three observations, that estimate is very uncertain, so the t-test is (appropriately) more cautious (i.e. it has a super long tailed, see [the chapter on the t-distribution](#t)). If we really knew $\sigma$, the z-test and LRT would be the right tests. 
+This difference is because the t-test doesn't assume we know $\sigma$, and therefore estimates it from the data. With only three observations, that estimate is very uncertain, so the t-test reasonably includes skepticism about this estimate (i.e. it has a super long tailed, see [the chapter on the t-distribution](#t)). If we really knew $\sigma$, the z-test and LRT would be right. 
 
-In real data, we rarely know $\sigma$. As we'll see in the next example, when we estimate $\sigma$ the LRT becomes an approximation that can be somewhat overconfident with small samples, and the t-test is preferred. When n gets large, all tests agree. Until then we can apply a trick known as "Bartlett's correction" that we introduce below, to allow likelihood based p values and CIs to better approximate the correct, t-based estimates.
+Because we rarely know $\sigma$ for real data, p-values and confidence intervals from likelihood ratio tests are often a bit overconfident with small samples. Luckily, as I show below, there is a simple trick, known as "Bartlett's correction", that can correct fro this overconfidence. 
 
 
 ## Example 1: Are species moving uphill?
@@ -828,12 +826,12 @@ $$P(\text{Model|Data}) = \frac{P(\text{Data|Model}) \times P(\text{Model})}{P(\t
 
 Taking this apart:    
 
-- $P(\text{Model|Data})$: The **posterior probability**—the probability of our model after observing the data.  
-- $P(\text{Data|Model})$: The **likelihood**, which we’ve just calculated. Mathematically, it’s written as $\mathscr{L}(Model|Data)$.    
-- $P(\text{Model})$: The **prior probability**—our belief about the model’s probability before observing the data. Since we often don’t know this, we usually assign a value that seems reasonable.  
+- $P(\text{Model|Data})$: The **posterior probability** is the probability of our model after observing the data.  
+- $P(\text{Data|Model})$: The **likelihood**, which we've just calculated (see above), as the probability of the data conditional on the model $P(\text{Data|Model})$. Mathematically, this is  written as $\mathscr{L}(Model|Data)$, but the calculation is the same.    
+- $P(\text{Model})$: The **prior probability** is our belief about the probability of a given model before observing the data. Since we rarely know this, we usually assign a value that seems reasonable.  
 - $P(\text{Data})$: The **evidence**, or the probability of the data. This is calculated using the law of total probability -- i.e. we sum likelihood × prior over every model (here, every proposed mean).  
 
-Today, we’ll assign an arbitrary prior probability for demonstration purposes. This is not ideal—Bayesian inferences are only meaningful to the extent that we can meaningfully interpret the posterior, which depends on having a well-justified prior. However, for the sake of this example, let’s assume a prior: the parameter is normally distributed with a mean of 0 and a standard deviation of 30.  
+Today, we’ll assign an arbitrary prior probability for demonstration purposes. This is not ideal. Bayesian inferences are only meaningful to the extent that we can meaningfully interpret the posterior, and this (of course) depends on having a reasonable prior. However, for the sake of this example, let’s assume a simple prior: the parameter is normally distributed with a mean of 0 and a standard deviation of 30 (in formal notation $\mathcal{N}(\mu =0, \sigma^2 = 900)$).  
 
 
 ```{r}
