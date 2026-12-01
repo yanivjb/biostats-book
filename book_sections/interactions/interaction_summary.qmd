@@ -19,6 +19,7 @@ library(ggplot2)
 library(broom)
 library(car)
 library(emmeans)
+library(knitr)
 data(penguins, package = "datasets")
 ```
 
@@ -490,7 +491,16 @@ Links to: [Summary](#interaction_summary_chapter-summary).
 Sometimes the impact of changing one variable depends on the value of another. Such statistical interactions can both illuminate biological processes and complicate statistical analyses and interpretation. This chapter explains the best practices when modelling statistical interactions. I then show how we can think of an interaction of a variable with itself as a polynomial regression. This section serves to show that "linear models" can fit curved data.
 
 
+---
 
+```{r}
+#| fig-cap: "I'm just a slope. [youtube link here](https://www.youtube.com/watch?v=9EwUl6gyVGQ)"
+#| label: fig-slope
+#| echo: false
+include_url("https://www.youtube.com/embed/9EwUl6gyVGQ?si=qVBTVAJ6dRSDlKC9")
+```
+
+---
 
 ### Chatbot tutor  {#interactions_summary_chatbot_tutor}  
 
@@ -500,6 +510,12 @@ Sometimes the impact of changing one variable depends on the value of another. S
 Please interact with this custom chatbot ([**ChatGRPT link here**](https://chatgpt.com/g/g-690a6a2ef9c48191ab07696d60a694f4-interaction-tutor), [Gemini link here](https://gemini.google.com/gem/1lfaqYKjjJF0V9iTaf9lvpsC8JgBzLzAb?usp=sharin)). I have made to help you with this chapter. I suggest interacting with at least ten back-and-forths to ramp up  and then stopping when you feel like you got what you needed from it. 
 
 :::
+
+
+
+
+
+---
 
 ### Games {#chapter-21-games}
 

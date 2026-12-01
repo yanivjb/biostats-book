@@ -1,0 +1,15 @@
+/* Preserve the book's identity, giving more room to chapter navigation. */
+#quarto-sidebar .sidebar-item:has(> .sidebar-item-container > a[href$="/filler.html"]) {
+ border-top:1px solid rgba(255,255,255,.3);margin:.85rem 0 .6rem;padding:0;
+}
+#quarto-sidebar a[href$="/filler.html"] {display:none}
+/* The right TOC has its own light surface, unlike the green book sidebar. */
+#quarto-margin-sidebar {background-color:transparent}
+#quarto-margin-sidebar #toc-title {color:#414751}
+#quarto-margin-sidebar nav[role="doc-toc"] a {color:#505866 !important}
+#quarto-margin-sidebar nav[role="doc-toc"] a.active,
+#quarto-margin-sidebar nav[role="doc-toc"] a:hover {color:#3a5f0b !important}
+body.quarto-dark #quarto-margin-sidebar #toc-title {color:#edf0f6}
+body.quarto-dark #quarto-margin-sidebar nav[role="doc-toc"] a {color:#c5cdda !important}
+body.quarto-dark #quarto-margin-sidebar nav[role="doc-toc"] a.active,
+body.quarto-dark #quarto-margin-sidebar nav[role="doc-toc"] a:hover {color:#d0e3b7 !important}

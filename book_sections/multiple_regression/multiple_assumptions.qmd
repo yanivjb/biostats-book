@@ -154,9 +154,6 @@ Later, you may learn about [logistic regression](https://en.wikipedia.org/wiki/L
 ```{r}
 #| column: page-right
 #| eval: false
-#| label: fig-diag
-#| fig-cap: "Diagnostic plots for a linear model of proportion hybrid seeds as a function of petal area, petal color, location, and ASD."
-#| fig-alt: "Four linear model diagnostic plots. The residuals-versus-fitted plot shows banded residuals rather than a random cloud. The QQ plot shows some departure from normality, especially in the tails. The scale-location plot shows a V-shaped pattern, and the residuals-versus-leverage plot highlights a few observations with higher influence."
 library(ggfortify)
 lm(prop_hybrid ~ petal_area_mm + petal_color + location + asd_mm, data = rils)|>
   autoplot(nrow=1)
@@ -167,6 +164,9 @@ lm(prop_hybrid ~ petal_area_mm + petal_color + location + asd_mm, data = rils)|>
 #| echo: false
 #| fig-width: 12
 #| fig-height: 3.5
+#| label: fig-diag
+#| fig-cap: "Diagnostic plots for a linear model of proportion hybrid seeds as a function of petal area, petal color, location, and ASD."
+#| fig-alt: "Four linear model diagnostic plots. The residuals-versus-fitted plot shows banded residuals rather than a random cloud. The QQ plot shows some departure from normality, especially in the tails. The scale-location plot shows a V-shaped pattern, and the residuals-versus-leverage plot highlights a few observations with higher influence."
 library(ggfortify)
 lm(prop_hybrid ~ petal_area_mm + petal_color +location + asd_mm, data = rils)|>
   autoplot(nrow=1)

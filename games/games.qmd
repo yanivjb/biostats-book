@@ -1,14 +1,34 @@
 ---
 number-sections: false
-page-layout: full
+page-layout: article
 # Quarto 1.9's theme switch expects this link even on pages without code blocks.
 include-in-header:
   text: |
     <link id="quarto-text-highlighting-styles" class="quarto-color-scheme-extra" rel="disabled-stylesheet">
 ---
 
+
+
 # Games {.unnumbered}
+
+I made NYT-style games based on each chapter of the book!  Pick your favorite as a fun way to review the chapter’s ideas. There are some twists on the standard games where you can answer related stats qs for extra chances etc.   
+
+For funzies, check out these fun podcasts on
+
+- [Solving Wordle from Social Shares](https://regressiontothemeangirls.com/posts/11-solving-wordle-from-social-shares/) from [Regression to the Mean Girls](https://regressiontothemeangirls.com/).    
+
+- [Random Connections with Wyna Liu](https://www-a.pandora.com/podcast/hello-puzzlers/random-connections-w-wyna-liu-best-of-episode/PE:1315897100)    
+
+
+- [Enigmatology (Word Puzzles) with David Kwong](https://www.alieward.com/ologies/enigmatology) from the [Ologies podcast](https://www.alieward.com/ologies).   
+
+
+---
+
 
 [Open full screen ↗](assets/biostats-games/index.html){target="_blank" style="font-size:0.85em"}
 
-<iframe src="assets/biostats-games/index.html?embed=1" title="Applied Biostatistics games" style="width:100%;height:85vh;height:85dvh;min-height:480px;max-height:900px;border:0;" allow="web-share"></iframe>
+<script src="embed.js"></script>
+<iframe data-games-embed src="assets/biostats-games/index.html?embed=1" title="Applied Biostatistics games" style="width:100%;height:900px;border:0;" allow="web-share"></iframe>
+
+

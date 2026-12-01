@@ -162,7 +162,7 @@ The bootstrap distribution is similarly limited for somewhat larger sample sizes
 #| warning: false
 #| label: fig-smallboot
 #| fig-cap: "Three different random samples of size five (top row) and their associated bootstrap distributions of the mean (bottom row). The bootstrap distributions are sparse and irregular due to the small sample size. Purple dashed lines show the 95% confidence interval for each bootstrap, and the red line shows the  actual estimated sample mean of 0.151 from a sample of size 101."
-#| fig-alt: "Three different random samples of size five (top row) and their associated bootstrap distributions of the mean (bottom row). The bootstrap distributions are sparse and irregular due to the small sample size. Purple dashed lines show the 95% confidence interval for each bootstrap, and the red line shows the estimate from the original sample of size 101. For two of the three samples, the 95% confidence interval fails to capture the true population mean, illustrating the unreliability of bootstrapping with very small samples."
+#| fig-alt: "Three different random samples of size five (top row) and their associated bootstrap distributions of the mean (bottom row). The bootstrap distributions are sparse and irregular due to the small sample size. Purple dashed lines show the 95 percent confidence interval for each bootstrap, and the red line shows the estimate from the original sample of size 101. For two of the three samples, the 95 percent confidence interval fails to capture the true population mean, illustrating the unreliability of bootstrapping with very small samples."
 library(patchwork)
 set.seed(34)
 sample1 <- slice_sample(gc_rils, n = 5)

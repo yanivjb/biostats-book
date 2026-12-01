@@ -119,7 +119,7 @@ This result shows that although our estimated hybridization rate is 15%, values 
 #| warning: false
 #| label: fig-bootci
 #| fig-cap: "A histogram showing the bootstrap distribution of the estimated proportion of hybrid offspring at site GC. The two vertical purple dashed lines show the bounds of the 95% bootstrap confidence interval. Values within these lines are filled in light blue. Estimates in the extreme 2.5% tails outside of these lines are in dark red."
-#| fig-alt: "A histogram of the bootstrap distribution of proportion hybrid seeds at site GC. Two vertical, dashed purple lines divide the distribution into a central region and two outer tails. The histogram bars within the central region are colored a faint, translucent blue. The bars in the tails, which each represent 2.5% of the data, are colored a solid dark red, making them stand out visually."
+#| fig-alt: "A histogram of the bootstrap distribution of proportion hybrid seeds at site GC. Two vertical, dashed purple lines divide the distribution into a central region and two outer tails. The histogram bars within the central region are colored a faint, translucent blue. The bars in the tails, which each represent 2.5 percent of the data, are colored a solid dark red, making them stand out visually."
 boot_dist <- read_csv("https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/gc_hyb_prop_boot.csv")
 
 boot_cis <- boot_dist|>
@@ -228,7 +228,7 @@ ggplot(ril_data |> filter(location == "GC"),
 #| warning: false
 #| label: fig-CIall
 #| fig-cap: "Raw data with means and bootstrap confidence intervals for the proportion of hybrid offspring at four different locations. For each location, the black point represents the mean, and the vertical black error bar represents the 95% bootstrap confidence interval."
-#| fig-alt:  "A plot comparing the distribution of 'prop_hybrid' across four locations: GC, LB, SR, and US. For each location, translucent colored dots show the individual data points. Overlaid on the raw data for each group is a black point showing the mean and a vertical black error bar showing the 95% confidence interval. The LB site has the highest mean and widest confidence interval."
+#| fig-alt:  "A plot comparing the distribution of 'prop_hybrid' across four locations: GC, LB, SR, and US. For each location, translucent colored dots show the individual data points. Overlaid on the raw data for each group is a black point showing the mean and a vertical black error bar showing the 95 percent confidence interval. The LB site has the highest mean and widest confidence interval."
 ggplot(ril_data, aes(x = location, y =prop_hybrid, color = location))+
   geom_jitter(height = 0, width = .2, size = 3, alpha = .6)+
   # THIS IS WHERE WE ADD BOOTSRAP CONFIDENCE INTERVALS

@@ -101,7 +101,7 @@ Of course, we **could** address this question in a classic ANOVA framework, by b
 #| label: fig-ANOVA
 #| echo: false
 #| fig-cap: "Proportion hybrid seed of parviflora RILs planted at the GC field site as a function of petal area quartile. The quartiles are:  Q1: 33.8 -- 51.6, Q2: 51.6 -- 61.6, Q3: 61.6 -- 72.1, Q4: 72.1 -- 103."
-#| fig-alt: "Jittered points show proportion hybrid seeds for Clarkia parviflora RILs grouped into four petal-area quartiles. The y-axis runs from 0 to 1. Red points and vertical error bars show means and 95% confidence intervals. Group means generally increase from Q1 to Q4, but the binned view is coarse and variable."
+#| fig-alt: "Jittered points show proportion hybrid seeds for Clarkia parviflora RILs grouped into four petal-area quartiles. The y-axis runs from 0 to 1. Red points and vertical error bars show means and 95 percent confidence intervals. Group means generally increase from Q1 to Q4, but the binned view is coarse and variable."
 gc_rils|>
     ggplot(aes(x = petal_area_quartile, y = prop_hybrid))+
     geom_jitter(width = .15, height = 0.02, size = 5, alpha = .4)+

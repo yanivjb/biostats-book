@@ -343,3 +343,30 @@ p code span, li code span, td code span, th code span, .callout code span {
   background-color: transparent !important;
   color: #9A0036 !important;
 }
+
+/* Keep figures separate from preceding prose and their captions close.
+   Scope to article figures so navigation, stamps, and game previews stay unchanged. */
+#quarto-document-content .quarto-figure {
+  margin-top: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+#quarto-document-content .quarto-figure > figure {
+  margin-bottom: 0;
+}
+#quarto-document-content .quarto-figure .figure-img {
+  margin-bottom: 0;
+}
+#quarto-document-content .quarto-figure > figure > p:last-of-type {
+  margin-bottom: 0;
+}
+#quarto-document-content .quarto-figure > figure > figcaption.quarto-float-caption-bottom,
+#quarto-document-content .quarto-figure > figure > figcaption.figure-caption {
+  margin-top: 0.35rem;
+  margin-bottom: 0;
+  padding-top: 0;
+}
+/* A subfigure panel already receives spacing from its parent figure. */
+#quarto-document-content .quarto-figure .quarto-figure {
+  margin-top: 0;
+  margin-bottom: 0;
+}

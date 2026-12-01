@@ -57,16 +57,6 @@ Please interact with this custom chatbot ([**ChatGPT link here**](https://chatgp
 ### Practice Questions {#getting_started_summaryPractice_questions}
 
 
-```{r}
-#| echo: false
-#| eval: true
-#| column: margin
-#| fig-cap: "Some encouragement from [Allison Horst](https://allisonhorst.com/r-slack-emoji)."
-#| fig-alt: "Animated gif with pastel lines in the background. The words \"CODE HERO\" in bold black text scroll across repeatedly."
-#| label: fig-encouragement
-include_graphics("../../figs/intro_to_r/getting_started/code_hero.gif")
-```
-
 
 The interactive R environment below allows you to work without switching tabs.  
 
@@ -77,16 +67,23 @@ The interactive R environment below allows you to work without switching tabs.
 ```  
 
 
+
 :::exercises
 
-**Q1)** Entering *\"p\"^2* into R produces which error? `r longmcq(c("What error? It works great?", "Error: object p not found", "Error: object of type closure is not subsettable",answer = "Error in \"p\"^2 : non-numeric argument to binary operator"))`   
+**Q1)** Entering *\"p\"^2* into R produces which error?   
+
+`r longmcq(c("What error? It works great?", "Error: object p not found", "Error: object of type closure is not subsettable",answer = "Error in \"p\"^2 : non-numeric argument to binary operator"))`   
 
 
 ---
 
-**Q2)** Which logical question provides an unexpected answer? `r longmcq(c("(2.0 + 1.0) == 3.0", answer = "(0.2 + 0.1) == 0.3", "2^2 > 8", "(1/0) == (10 * 1/0)"))` 
+**Q2)** Which logical question provides an unexpected answer?   
 
-`r hide("Click here for an explanation")`
+`r longmcq(c("(2.0 + 1.0) == 3.0", answer = "(0.2 + 0.1) == 0.3", "2^2 > 8", "(1/0) == (10 * 1/0)"))` 
+
+:::
+
+`r hide("Click here for an explanation of Q2")`
 
 ```{r}
 #| echo: false
@@ -107,7 +104,7 @@ If you are worried about floating point errors, use the  [*all.equal()*](https:/
 
 `r unhide()`
 
-:::
+
 
 ---
 

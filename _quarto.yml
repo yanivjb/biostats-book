@@ -263,7 +263,7 @@ format:
       dark:
         - darkly
         - "assets/theme_corrected.scss"
-    css: ["assets/sticky-notes.css", "assets/table-styles.css", "assets/webex.css"]
+    css: ["assets/sticky-notes.css", "assets/table-styles.css", "assets/webex.css", "assets/navigation.css"]
     # NEW: 'mainfont: Crimson Text' below only sets which font-family CSS
     # points to — it doesn't fetch the font file. There was no <link>/@import
     # loading Crimson Text anywhere in the repo, so it's likely been quietly
@@ -285,6 +285,7 @@ format:
     link-external-newwindow: true
 editor: source
 filters:
+ - assets/box-layout.lua
  - webr
  - shinylive
  

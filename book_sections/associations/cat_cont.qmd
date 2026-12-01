@@ -49,15 +49,6 @@ gc_rils <- readr::read_csv(ril_link) |>
 
 --- 
 
-```{r}
-#| echo: false
-#| column: margin  
-#| label: fig-visit-vid
-#| fig-cap: "Generalist bees visiting another *Clarkia* species. From The [sunmonsters](https://www.instagram.com/thesunmonsters/) Instagram. See their post [here](https://www.instagram.com/thesunmonsters/reel/CtI6IJxLORC/)."
-#| fig-alt: "A video of a bee visiting *Clarkia* flowers."
-include_graphics("../../figs/summarizing_data/associations/Carpenter bee makeouts with some Elegant Clarkia (Clarkia unguiculata).mp4")
-```
-
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
 
 
@@ -88,6 +79,15 @@ You are continuing your exploration of a fresh new dataset. You have figured out
 **Alternative formats:** 🎥 [Watch](https://drive.google.com/file/d/1ShzDEfpBxyl39PT3i9-t_6hDPpTjifSL/view?usp=drive_link) &nbsp;·&nbsp; 🎧 [Listen](../../audio/intro_to_r/associations_I/associations_I_cat_numer.mp3)
 :::
 
+
+```{r}
+#| echo: false
+#| column: margin  
+#| label: fig-visit-vid
+#| fig-cap: "Generalist bees visiting another *Clarkia* species. From The [sunmonsters](https://www.instagram.com/thesunmonsters/) Instagram. See their post [here](https://www.instagram.com/thesunmonsters/reel/CtI6IJxLORC/)."
+#| fig-alt: "A video of a bee visiting *Clarkia* flowers."
+include_graphics("../../figs/summarizing_data/associations/Carpenter bee makeouts with some Elegant Clarkia (Clarkia unguiculata).mp4")
+```
 
 ---  
 

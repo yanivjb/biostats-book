@@ -41,8 +41,7 @@ Multiple regression lets us model a response variable as a function of several e
 
 ### Chatbot tutor {#multiple_regression_summary_chatbot-tutor}
 
-:::tutor
-
+::: {.tutor .column-body}
 Please interact with this custom chatbot ([**ChatGPT**](https://chatgpt.com/g/g-6a595fcdf00c8191978a393df65aa9c7-multiple-regression-chatbot-tutor), or [Gemini](https://gemini.google.com/gem/1jIGhA_O1NNy3paeCj8zRsS5Wsb9YZBkx?usp=sharing)). I have made it to help you with this chapter. I suggest interacting with at least ten back-and-forths to ramp up and then stopping when you feel like you got what you needed from it.
 
 :::
@@ -67,6 +66,7 @@ To see if you can transfer these ideas beyond the *Clarkia* example, let's use *
 #| context: setup
 #| message: false
 #| warning: false
+#| column: page-right
 library(dplyr)
 library(ggplot2)
 library(broom)
@@ -83,6 +83,7 @@ iris_model <- lm(
 #| echo: false
 #| message: false
 #| warning: false
+#| column: page-right
 iris_model <- lm(Petal.Length ~ Sepal.Length + Species, data = iris)
 iris_model 
 ```

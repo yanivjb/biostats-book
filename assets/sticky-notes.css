@@ -1,176 +1,108 @@
-/* -----------Blue Tools Note------------- */
-.note {
-  padding: 1em;
-  margin: 1em 0;
-  padding-left: 100px;
-  background-image: url("../figs/tools2.png");
-  background-size: 70px;
-  background-repeat: no-repeat;
-  background-position: 15px center;
-  min-height: 120px;
-  color: #1f5386;
-  background-color: #bed3ec;
-  border: solid 5px #dfedff;
-  }
-  
-/* -----------Chatbot Tutor Note------------- */
-.tutor {
-  padding: 1em;
-  margin: 1em 0;
-  padding-left: 100px;
-  background-image: url("../figs/tutor.png");
-  background-size: 70px;
-  background-repeat: no-repeat;
-  background-position: 15px center;
-  min-height: 120px;
-  color: #114B5F; /* Dark, serious-but-soft teal for text */
-  background-color: #E4FDE1; /* Very light, friendly green */
-  border: 2px solid #84A98C; /* A gentle, muted green border */
-  border-radius: 5px; /* Slightly rounded corners for a modern feel */
-  }
-  
-/* -----------Purple Protip Note------------- */
+/* Shared chapter boxes. Use :::classname in Quarto (for example :::probtheory).
+   Icons are self-contained SVGs; no external image requests are needed. */
+:is(.note,.tutor,.protip,.fyi,.exercises,.learnmore,.glossary,.packages,.functions,.warning,.motivation,.probtheory) {
+ --box-bg:#f1f4f8; --box-accent:#48617d; --box-border:#d7e0eb;
+ position:relative; box-sizing:border-box; margin:1.5rem 0; padding:1.15rem 1.35rem 1.15rem 4.25rem;
+ color:#29313e; background:var(--box-bg); border:1px solid var(--box-border);
+ border-left:4px solid var(--box-accent); border-radius:8px; min-height:0;
+ overflow-wrap:anywhere;
+}
+:is(.note,.tutor,.protip,.fyi,.exercises,.learnmore,.glossary,.packages,.functions,.warning,.motivation,.probtheory)::before {
+ content:""; position:absolute; top:1.2rem; left:1.1rem; width:1.65rem; height:1.65rem;
+ background-color:var(--box-accent); -webkit-mask:var(--box-icon) center / contain no-repeat;
+ mask:var(--box-icon) center / contain no-repeat; pointer-events:none;
+}
+:is(.note,.tutor,.protip,.fyi,.exercises,.learnmore,.glossary,.packages,.functions,.warning,.motivation,.probtheory) > :first-child {margin-top:0}
+:is(.note,.tutor,.protip,.fyi,.exercises,.learnmore,.glossary,.packages,.functions,.warning,.motivation,.probtheory) > :last-child {margin-bottom:0}
+:is(.note,.tutor,.protip,.fyi,.exercises,.learnmore,.glossary,.packages,.functions,.warning,.motivation,.probtheory) :is(h1,h2,h3,h4,h5,h6) {color:inherit}
+:is(.note,.tutor,.protip,.fyi,.exercises,.learnmore,.glossary,.packages,.functions,.warning,.motivation,.probtheory) a:not(.btn):not(.nav-link):not(.anchorjs-link) {color:#294f82;text-decoration:underline;text-underline-offset:.16em}
+:is(.note,.tutor,.protip,.fyi,.exercises,.learnmore,.glossary,.packages,.functions,.warning,.motivation,.probtheory) a:not(.btn):not(.nav-link):hover {color:#624397}
+:is(.note,.tutor,.protip,.fyi,.exercises,.learnmore,.glossary,.packages,.functions,.warning,.motivation,.probtheory) :is(a,button,input,summary):focus-visible {outline:2px solid var(--box-accent);outline-offset:3px}
+.note { --box-bg:#f0f5f8; --box-accent:#3e647b; --box-border:#d7e3ea; --box-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m14%206%204-4a6%206%200%200%200-7%207L3%2017a3%203%200%200%200%204%204l8-8a6%206%200%200%200%207-7l-4%204z%22%2F%3E%3C%2Fsvg%3E"); }
+.tutor { --box-bg:#eff4fc; --box-accent:#486ca1; --box-border:#d5e0f1; --box-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2015a3%203%200%200%201-3%203H9l-5%203v-5a3%203%200%200%201-2-3V6a3%203%200%200%201%203-3h12a3%203%200%200%201%203%203z%22%2F%3E%3Cpath%20d%3D%22M7%208h8M7%2012h5%22%2F%3E%3C%2Fsvg%3E"); }
+.protip { --box-bg:#f3f1fa; --box-accent:#6b5692; --box-border:#e0d9ed; --box-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2018h6M10%2022h4M8%2014a7%207%200%201%201%208%200l-1%204H9z%22%2F%3E%3C%2Fsvg%3E"); }
+.fyi { --box-bg:#f1f3f6; --box-accent:#5d6b80; --box-border:#dce1e9; --box-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%2011v6M12%207h.01%22%2F%3E%3C%2Fsvg%3E"); }
+.exercises { --box-bg:#f1f2fc; --box-accent:#575d9e; --box-border:#dcdef2; --box-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%204H4v17h16V4h-4M8%202h8v5H8zM8%2012l2%202%205-5M8%2018h8%22%2F%3E%3C%2Fsvg%3E"); }
+.learnmore { --box-bg:#fcf6ea; --box-accent:#94651d; --box-border:#eddfc2; --box-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%227%22%2F%3E%3Cpath%20d%3D%22m15%2015%206%206%22%2F%3E%3C%2Fsvg%3E"); }
+.glossary { --box-bg:#f4f3f1; --box-accent:#70685c; --box-border:#e2ded7; --box-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205C8%202%204%203%202%204v15c4-2%207-1%2010%201%203-2%206-3%2010-1V4c-2-1-6-2-10%201v15%22%2F%3E%3C%2Fsvg%3E"); }
+.packages { --box-bg:#eff4f8; --box-accent:#466580; --box-border:#d8e2eb; --box-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%202%2010%205v10l-10%205-10-5V7zM2%207l10%205%2010-5M12%2012v10M7%204.5l10%205%22%2F%3E%3C%2Fsvg%3E"); }
+.functions { --box-bg:#edf3fa; --box-accent:#426b9a; --box-border:#d3e0ef; --box-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M17%203h-3c-2%200-3%202-3%204l-2%2011c0%202-1%203-3%203H4M6%2010h10%22%2F%3E%3C%2Fsvg%3E"); }
+.warning { --box-bg:#ffe0dc; --box-accent:#b42318; --box-border:#d97b72; --box-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%2010%2018H2zM12%209v5M12%2017h.01%22%2F%3E%3C%2Fsvg%3E"); }
+.motivation { --box-bg:#ffe6f7; --box-accent:#9b476e; --box-border:#e7c6dc; --box-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2022V12M12%2016C4%2016%202%2012%202%207c6%200%2010%202%2010%209ZM12%2012C12%205%2016%202%2022%202c0%206-4%2010-10%2010Z%22%2F%3E%3C%2Fsvg%3E"); }
+.probtheory { --box-bg:#f3f1fa; --box-accent:#66548b; --box-border:#dfd9ee; --box-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%224%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%228%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2216%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%221%22%2F%3E%3C%2Fsvg%3E"); }
 
-.protip {
-  padding: 1em;
-  margin: 1em 0;
-  padding-left: 100px;
-  background-image: url("../figs/protip.png");
-  background-size: 70px;
-  background-repeat: no-repeat;
-  background-position: 15px center;
-  min-height: 120px;
-  color: #75658c;
-  background-color: #dbceefab;
-  border: solid 5px #d8c1f7;
-  }
-  
+/* Quarto's theme toggle is authoritative; keep text legible on dark pages. */
+body.quarto-dark :is(.note,.tutor,.protip,.fyi,.exercises,.learnmore,.glossary,.packages,.functions,.warning,.motivation,.probtheory) {--box-bg:#252b35;--box-border:#465164;--box-accent:#a8bddc;color:#edf0f6}
+body.quarto-dark :is(.protip,.probtheory) {--box-bg:#2d2935;--box-border:#51465f;--box-accent:#c5afe1}
+body.quarto-dark .motivation {--box-bg:#342931;--box-border:#614654;--box-accent:#e3a7c1}
+body.quarto-dark .learnmore {--box-bg:#332f26;--box-border:#61543b;--box-accent:#e3c180}
+body.quarto-dark .warning {--box-bg:#442624;--box-border:#a75b54;--box-accent:#ffaaa0}
+body.quarto-dark :is(.note,.tutor,.protip,.fyi,.exercises,.learnmore,.glossary,.packages,.functions,.warning,.motivation,.probtheory) a:not(.btn):not(.nav-link):not(.anchorjs-link) {color:#bcd5fa}
+body.quarto-dark :is(.note,.tutor,.protip,.fyi,.exercises,.learnmore,.glossary,.packages,.functions,.warning,.motivation,.probtheory) a:not(.btn):not(.nav-link):hover {color:#d2c2f4}
+@media (max-width:575px) {
+ :is(.note,.tutor,.protip,.fyi,.exercises,.learnmore,.glossary,.packages,.functions,.warning,.motivation,.probtheory) {margin:1.1rem 0;padding:1rem 1rem 1rem 3.2rem;border-radius:6px}
+ :is(.note,.tutor,.protip,.fyi,.exercises,.learnmore,.glossary,.packages,.functions,.warning,.motivation,.probtheory)::before {top:1.05rem;left:.8rem;width:1.35rem;height:1.35rem}
+}
+@media print {
+ :is(.note,.tutor,.protip,.fyi,.exercises,.learnmore,.glossary,.packages,.functions,.warning,.motivation,.probtheory) {background:#fff;color:#222;border-color:#aaa;box-shadow:none}
+ :is(.note,.tutor,.protip,.fyi,.exercises,.learnmore,.glossary,.packages,.functions,.warning,.motivation,.probtheory) a:not(.btn):not(.nav-link) {color:#222}
+}
 
-/* -----------Opal FYI Note------------- */
+/* Preserve the original tutor artwork; use a question mark for exercises. */
+.tutor::before {background:transparent url("../figs/tutor.png") center / contain no-repeat;-webkit-mask:none;mask:none;width:2.25rem;height:2.25rem;left:.8rem;top:1rem}
+.exercises {--box-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M9%209a3%203%200%200%201%206%200c0%202-3%202-3%205M12%2017h.01%22%2F%3E%3C%2Fsvg%3E")}
+@media(max-width:575px){.tutor::before{width:1.8rem;height:1.8rem;left:.6rem;top:1rem}}
 
-.fyi {
-  padding: 1em;
-  margin: 1em 0;
-  padding-left: 100px;
-  background-image: url("../figs/fyi.png");
-  background-size: 70px;
-  background-repeat: no-repeat;
-  background-position: 15px center;
-  min-height: 120px;
-  color: #326273;
-  background-color: #b7ccccab;
-  border: dashed 5px #82a7a6;
-  }
-  
-  
-  /* -----------Exercises Note------------- */
-  
-.exercises {
-  padding: 1em;
-  margin: 1em 0;
-  padding-left: 100px;
-  background-image: url("../figs/brain.png");
-  background-size: 70px;
-  background-repeat: no-repeat;
-  background-position: 15px center;
-  min-height: 120px;
-  color: #264653;
-  background-color: #D3D9D4AB;
-  border: solid 3px #264653;
-  }
-  
+/* Older chapter divs retain inline pink styling. Override only that legacy pattern. */
+.motivation[style*="#ffe6f7"] {
+ background-color:var(--box-bg) !important;
+ padding:1.15rem 1.35rem 1.15rem 4.25rem !important;
+ border:1px solid var(--box-border) !important;
+ border-left:4px solid var(--box-accent) !important;
+ border-radius:8px !important;
+}
+@media(max-width:575px){.motivation[style*="#ffe6f7"]{padding:1rem 1rem 1rem 3.2rem !important;border-radius:6px !important}}
+@media print{.motivation[style*="#ffe6f7"]{background-color:#fff !important;border-color:#aaa !important}}
 
-  /* -----------Orange Learn More Note------------- */
-.learnmore {
-  padding: 1em;
-  margin: 1em 0;
-  padding-left: 100px;
-  background-image: url("../figs/magnifying-glass.png");
-  background-size: 70px;
-  background-repeat: no-repeat;
-  background-position: 15px center;
-  min-height: 120px;
-  background-color: #ffcc80;
-  border: solid 5px #F28C28;
-  }
-  
+/* Leave a little breathing room at the right edge of expanded boxes. */
+@media screen and (min-width:992px) {
+ :is(.note,.tutor,.protip,.fyi,.exercises,.learnmore,.glossary,.packages,.functions,.warning,.motivation,.probtheory).column-page-right {width:90%;justify-self:start;margin-right:0}
+}
 
-/* -----------Grey Glossary Note------------- */
+/* Warnings stand out from informational boxes. */
+.warning{border-left-width:6px}
+.warning::before{width:1.95rem;height:1.95rem;left:.95rem}
+@media(max-width:575px){.warning::before{width:1.55rem;height:1.55rem;left:.65rem}}
 
-.glossary {
-  padding: 1em;
-  margin: 1em 0;
-  padding-left: 100px;
-  background-image: url("../figs/glossary.png");
-  background-size: 70px;
-  background-repeat: no-repeat;
-  background-position: 15px 15px;
-  min-height: 120px;
-  color: #326273;
-  background-color: #bdc7bfab;
-  border: dashed 5px #869889;
-  }  
-  
-/* -----------Navy Packages Note------------- */
+/* Hierarchy: exercises invite action, theory explains, references stay quiet. */
+.exercises {--box-bg:#e5edff;--box-accent:#3156a5;--box-border:#a9bde7;border-width:2px;border-left-width:6px}
+.exercises::before {width:2rem;height:2rem;left:.9rem}
+.probtheory {--box-bg:#eee8fa;--box-accent:#6a4397;--box-border:#c4b3df;border-top:3px solid var(--box-accent)}
+.probtheory::before {width:1.9rem;height:1.9rem;left:.95rem}
+:is(.glossary,.packages,.functions) {--box-bg:#f6f6f5;--box-border:#dededb;--box-accent:#666970;border-left-width:1px}
+:is(.glossary,.packages,.functions) :is(h2,h3,h4) {font-size:1.15em;line-height:1.35}
+:is(.exercises,.warning,.probtheory) > :first-child strong {font-weight:750}
+body.quarto-dark .exercises {--box-bg:#243454;--box-accent:#a8c1ff;--box-border:#5876af}
+body.quarto-dark .probtheory {--box-bg:#332743;--box-accent:#d2b7f0;--box-border:#795b97}
+body.quarto-dark :is(.glossary,.packages,.functions) {--box-bg:#292b2e;--box-accent:#b6bdc8;--box-border:#464a50}
+@media(max-width:575px){
+ .exercises::before,.probtheory::before {width:1.6rem;height:1.6rem;left:.65rem}
+}
 
-.packages {
-  padding: 1em;
-  margin: 1em 0;
-  padding-left: 100px;
-  background-image: url("../figs/boxes.png");
-  background-size: 70px;
-  background-repeat: no-repeat;
-  background-position: 15px 15px;
-  min-height: 120px;
-  color: #326273;
-  background-color: #fff3e6;
-  border: dashed 5px #869889;
-  }  
-    
-
-/* -----------Peach Functions Note------------- */
-
-.functions {
-  padding: 1em;
-  margin: 1em 0;
-  padding-left: 100px;
-  background-image: url("../figs/function.png");
-  background-size: 70px;
-  background-repeat: no-repeat;
-  background-position: 15px 15px;
-  min-height: 120px;
-  color: #326273;
-  background-color: #e6f7ff;
-  border: dashed 5px #869889;
-  }  
-
-/* -----------red wanring Functions Note------------- */
-
-.warning {
-  padding: 1em;
-  margin: 1em 0;
-  padding-left: 100px;
-  background-image: url("../figs/warning.png");
-  background-size: 70px;
-  background-repeat: no-repeat;
-  background-position: 15px 15px;
-  min-height: 120px;
-  color: #fff;
-  background-color: #FF0000;
-  border:  5px #FFFF00;
-  }
-
-/* -----------Pink Motivation Note------------- */
-/* This used to be pasted as an inline style="..." attribute in every
-   chapter (118 times!) instead of living here as a class. Same look as
-   before (#ffe6f7 background) — now defined once, in one place, so
-   changing the color scheme is a one-line edit instead of a 118-file
-   find-and-replace. No icon, to match how it looked originally; add a
-   background-image line like the notes above if you want to give it one. */
-.motivation {
-  padding: 10px;
-  margin: 1em 0;
-  background-color: #ffe6f7;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  }
+/* Distinct roles: vary surfaces and borders as well as the icons. */
+.note {--box-bg:#e7f1fa;--box-accent:#34628e;--box-border:#afc9e0}
+.tutor {--box-bg:#fff;--box-accent:#64748b;--box-border:#b7c2d0;border:2px dashed var(--box-border)}
+.protip {--box-bg:#f5edd8;--box-accent:#8a6922;--box-border:#ddc58d;border-left-width:6px}
+.fyi {--box-bg:#f2f3f5;--box-accent:#637082;--box-border:#c4cbd4;border-style:dashed;border-left-width:1px}
+.learnmore {--box-bg:#fff0d4;--box-accent:#9a6013;--box-border:#e7bc78;border-left-width:6px}
+.glossary {--box-bg:#f4f0e8;--box-accent:#77644a;--box-border:#cabb9f;border-top:3px solid var(--box-accent)}
+.packages {--box-bg:#edf0fa;--box-accent:#56649a;--box-border:#b4bede;border:2px dashed var(--box-border)}
+.functions {--box-bg:#fff;--box-accent:#40658c;--box-border:#c4d4e4;border-left:5px double var(--box-accent)}
+.functions :is(h2,h3,h4) {font-family:monospace}
+body.quarto-dark .note {--box-bg:#263747;--box-accent:#aacde9;--box-border:#57728b}
+body.quarto-dark .tutor {--box-bg:#252b35;--box-accent:#b9c5d8;--box-border:#7a8a9f}
+body.quarto-dark .protip {--box-bg:#373122;--box-accent:#e0c17d;--box-border:#8d7747}
+body.quarto-dark .fyi {--box-bg:#2c3037;--box-accent:#bcc7d6;--box-border:#7a8798}
+body.quarto-dark .glossary {--box-bg:#342f27;--box-accent:#d6c5a8;--box-border:#8b7a5d}
+body.quarto-dark .packages {--box-bg:#2b2f43;--box-accent:#bec8f0;--box-border:#7c88b6}
+body.quarto-dark .functions {--box-bg:#20272f;--box-accent:#aecdeb;--box-border:#657f9b}

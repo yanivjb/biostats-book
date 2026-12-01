@@ -176,7 +176,7 @@ To do this, we must:
 #| label: fig-hybbypetal
 #| fig-height: 8
 #| fig-cap: "The proportion of hybrid seed set for pink- and white-petaled flowers at GC. Each point represents an individual plant. Overlaid in bright green is the mean and the 95% bootstrap confidence interval for each petal color morph." 
-#| fig-alt: "A plot on a dark background comparing 'proportion hybrid seed' for two groups on the x-axis: 'pink' and 'white'. The pink group's data points are clustered higher on the y-axis than the white group's, which are clustered near zero.The mean and bootstrap 95% confidence interval error bar are shown for pink and white flowers."
+#| fig-alt: "A plot on a dark background comparing 'proportion hybrid seed' for two groups on the x-axis: 'pink' and 'white'. The pink group's data points are clustered higher on the y-axis than the white group's, which are clustered near zero.The mean and bootstrap 95 percent confidence interval error bar are shown for pink and white flowers."
 
 gc_rils                           |>
   filter(!is.na(petal_color))     |>
@@ -221,7 +221,7 @@ We can now visualize this bootstrap distribution of differences as a histogram t
 #| code-summary: "Code for plotting the bootstrap distribution of hybrid seed set by petal color with 95% CI"
 #| fig-height: 4
 #| fig-cap: "The bootstrap distribution of the difference in mean proportion of hybrid seeds between pink and white morphs. The distribution is centered far from zero, and the 95% confidence interval (bounded by the purple dashed lines) does not overlap with the solid black line at zero."
-#| fig-alt: "A histogram showing the bootstrap distribution for the mean difference in hybrid proportion (pink - white). A solid black vertical line is drawn at zero on the x-axis. The entire distribution is to the right of this line. The central 95% of the histogram bars are light blue, while the bars in the outer 2.5% tails are dark red. Two dashed purple lines mark the confidence interval, which does not cross the zero line."
+#| fig-alt: "A histogram showing the bootstrap distribution for the mean difference in hybrid proportion (pink - white). A solid black vertical line is drawn at zero on the x-axis. The entire distribution is to the right of this line. The central 95 percent of the histogram bars are light blue, while the bars in the outer 2.5 percent tails are dark red. Two dashed purple lines mark the confidence interval, which does not cross the zero line."
 boot_diffs_cis <- boot_diffs |>
   reframe(ci = quantile(stat,probs = c(0.025, 0.975)))
 
