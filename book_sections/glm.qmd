@@ -163,6 +163,8 @@ We see, unsurprisingly, that fish survival strongly and significantly decreases 
 ```{r}
 #| label: fig-coldfish-lm-diag
 #| fig-cap: "Diagnostic plots for the linear model of 0/1 survival data."
+#| message: false
+#| warning: false
 #| fig-alt: "Four diagnostic panels: residuals vs. fitted values, normal Q-Q plot, scale-location plot, and residuals vs. leverage. Residuals fall in two parallel diagonal bands because the response is only 0 or 1, and the Q-Q plot departs from the line at both ends."
 #| fig-width: 9
 autoplot(lm_cold_fish1 , ncol = 4)

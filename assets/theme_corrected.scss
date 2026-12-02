@@ -370,3 +370,33 @@ p code span, li code span, td code span, th code span, .callout code span {
   margin-top: 0;
   margin-bottom: 0;
 }
+
+/* Reading rhythm: one code/result example, with prose clearly outside it. */
+#quarto-document-content .cell:has(.cell-code, .cell-output-stdout) {
+  margin-block: 1.5rem 1.75rem;
+}
+#quarto-document-content .cell > .code-copy-outer-scaffold,
+#quarto-document-content .cell > .sourceCode,
+#quarto-document-content .cell .sourceCode.cell-code {
+  margin-block: 0;
+}
+#quarto-document-content .cell-output-stdout {
+  background-color: #fafbf7 !important;
+  border: 0;
+  border-left: 2px solid #a8b59a;
+  border-radius: 0;
+  margin-block: .35rem 0;
+}
+#quarto-document-content .cell-output-stdout pre,
+#quarto-document-content .cell-output-stdout code {
+  color: #394332 !important;
+}
+/* Some chapters intentionally print the result in a second, echo:false chunk. */
+#quarto-document-content .cell:has(.cell-code):has(+ .cell > .cell-output-stdout:first-child) {
+  margin-bottom: .35rem;
+}
+#quarto-document-content .cell:has(.cell-code) + .cell:has(> .cell-output-stdout:first-child) {
+  margin-top: 0;
+}
+#quarto-document-content .cell > .cell-output-stdout:first-child { margin-top: 0; }
+/* Preserve warning/error emphasis; these rules target ordinary printed output only. */
