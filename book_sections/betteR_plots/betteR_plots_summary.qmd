@@ -110,7 +110,9 @@ ggplot(penguins, aes(x = species, y = flipper_length_mm)) +
 **Q2)** Let's fix the overplotting. In the R chunk below, replace `geom_point()` with the correct function from the previous question. To keep the data honest, make sure all y-values stay the same, and that x values are clearly associated with a category.
 
 
-After running the corrected code, what is the best description of the resulting plot? `r longmcq(c("The points form a single, undifferentiated cloud.", "The plot now shows three horizontal bars instead of points.", answer = "The points for each species are now spread out horizontally in distinct vertical columns.", "The plot is unchanged from the original."))`
+After running the corrected code, what is the best description of the resulting plot? 
+
+`r longmcq(c("The points form a single, undifferentiated cloud.", "The plot now shows three horizontal bars instead of points.", answer = "The points for each species are now spread out horizontally in distinct vertical columns.", "The plot is unchanged from the original."))`
 
 
 `r hide("Hint")`
