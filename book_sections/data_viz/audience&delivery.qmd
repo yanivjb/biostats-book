@@ -106,8 +106,7 @@ Science is communicated in many formats. Here’s how to tailor your plots to di
 
 
 
-
-:::protip
+::: {.protip .column-body}
 **Plots as "Brown M&Ms"**     
 The hard rock band Van Halen had a strange issue in their "rider." They insisted on having a bowl of M&Ms but no brown M&Ms (@fig-mandm). Although they had a very rock-band diva response when this contractual obligation was not fulfilled (see the quote on the right), this request served a real purpose. As [explained by vocalist David Lee Roth](https://www.youtube.com/watch?v=_IxqdAgNJck) this request was a way to ensure that the  venue had closely read the requirements for the show to ensure safety (as alluded to at the end of the Wikipedia quote).
 
@@ -275,7 +274,8 @@ hc6
 > `r tufte::quote_footer('--- [Donald Knuth](https://en.wikipedia.org/wiki/Donald_Knuth)')` 
 :::
 
-:::protip
+
+::: {.protip .column-body}
 ### Premature optimization is the root of all evil
 
 Although Donald Knuth was talking about optimizing computer programs, the same logic applies to figures. In research or publication contexts, refining the plot can be worth the time - but only after the scientific story is sound. Perfecting a plot before it is ready to be presented can be a massive time sink. I therefore recommend the following workflow to make great plots without wasting too much time:  
