@@ -102,9 +102,9 @@ include_graphics("../../figs/summarizing_data/data_viz/modernaplots-1.png")
 
 #### **Consider How People Process Images** {-}
 
-When creating a plot, consider not just the data but how readers will interpret it. You don’t need to be a graphic designer to make a good plot. Try asking a friend what they see in your plot—can they easily spot the pattern or comparison you want to highlight?
+When creating a plot, consider not just the data but how readers will interpret it. You don’t need to be a graphic designer to make a good plot. Try asking a friend what they see in your plot. Can they easily spot the pattern or comparison you want to highlight?
 
-Let's try this by looking at @fig-broman (you be the friend), which like @fig-modernaplots shows different presentations of the same data. As you examine these plots consider which one allows you to best estimate the difference in X and Y.
+Let's try this by looking at @fig-broman. Pretend a friend showed you this figure,  which like @fig-modernaplots shows different presentations of the same data. As you examine these plots consider which one allows you to best estimate the difference in X and Y.
 
 
 ```{r}
@@ -127,12 +127,21 @@ include_graphics("../../figs/summarizing_data/data_viz/bromancomparisontypes.png
 include_graphics("../../figs/summarizing_data/data_viz/broman2.png")
 ```
 
+::: {.exercises .column-body}
 
+**(pretend to) Discuss with a friend, roommate, or group member (or better yet, actually discuss!).**
 
+Look at the six panels above and consider the following questions:     
 
-<iframe src="../../broman_chatbot.html" width="100%" height="520px" style="border:0px solid #ccc;"></iframe>
+1. Which panel makes it easiest to estimate the difference  between X and Y? Why?       
 
+2. Compare panels B and D. Both use color to highlight X and Y.   Why might one make the comparison easier than the other?      
 
+3. Can you think of a question about these data for which the pie chart (F) would be preferable?   
+
+Could you imagine different reasonable answers / disagreements? Explain.
+
+:::
 
 
 
