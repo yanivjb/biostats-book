@@ -177,7 +177,7 @@ hz_phenos <- read_csv(hz_pheno_link) |>
 
 ::: {.panel-tabset group="language"}
 
-#### Switch x & y
+#### Switch x & y  {.active}
 
 To learn how to swap x and y axes, let's start with the code from @fig-bad here.  
 
@@ -287,7 +287,7 @@ Although the Y axis (now) should provide enough information to understand the pl
 
 ::: {.panel-tabset group="language"}
 
-#### Default colors
+#### Default colors  {.active}
 
 
 ```{r}
@@ -399,7 +399,7 @@ The [`stat_summary()`](https://ggplot2.tidyverse.org/reference/stat_summary.html
 
 ::: {.panel-tabset group="language"}
 
-#### Adding a bar
+#### Adding a bar  {.active}
 
 Bars allow for effective and rapid estimation of group means, and differences among groups. But adding bars to a plot without care can cover up our raw data. Three tricks to avoid this are: 
 
@@ -489,7 +489,7 @@ Let's give this a shot in our *Clarkia* hybrid zone dataset.
 
 ::: {.panel-tabset group="language"}
 
-#### Order "by hand"
+#### Order "by hand"  {.active}  
 
 
 We can use [`fct_relevel()`](https://forcats.tidyverse.org/reference/fct_relevel.html) to reorder categories "by hand." 
