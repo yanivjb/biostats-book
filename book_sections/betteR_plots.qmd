@@ -66,7 +66,7 @@ include_graphics("../figs/summarizing_data/betteR_plots/masterpiece.png")
 
 ## Creating Engaging, Attractive Plots in R
 
-We've already gotten familiar with the basics of [ggplot](#intro_to_ggplot) and we now know [what makes a good plot](#dataviz). But at this point, you might be a bit frustrated. You know how to make a basic ggplot, and you know what makes a plot good, but you dont know enough ggplot to make figures look how you want them to. Here's my advice for how to do this:   
+We've already gotten familiar with the basics of [ggplot](#intro_to_ggplot) and we now know [what makes a good plot](#dataviz). But at this point, you might be a bit frustrated. You know how to make a basic ggplot, and you know what makes a plot good, but you don't know enough ggplot to make figures look how you want them to. Here's my advice for how to do this:   
 
 1. **First, start with the right plot for your data.** A well-chosen plot  + one or two quick R tricks can get you pretty far.    
 
@@ -94,36 +94,37 @@ We've already gotten familiar with the basics of [ggplot](#intro_to_ggplot) and 
 
 - **Good plots tell the story of the data.**  
 - **Good plots are tailored to the audience and the method of presentation.**  
-- **Good plots are Honest, Transparent, Clear, and Accessible.**
+- **Good plots are Honest, Transparent, Clear, Accessible, and Avoid Distractions.**
 
-In this chapter we'll review these conpcepts, and learn how to use ggplot to make great figures!
+In this chapter we'll review these concepts, and learn how to use ggplot to make great figures!
 
 
 ## Review: Avoiding data viz time sinks
 
 :::warning
-Making and critiquing plots is one of my favorite parts of science — I absolutely love it! **However, I know it can be a major time sink**, and we want to avoid that. We already discussed this once.
+Making and critiquing plots is one of my favorite parts of science. I LOVE it! But it can be a major time sink. In my experience it's best to have a plan and then follow this plan, rather than opening ggplot to "improve your figure."
 :::
 
 Here are my tips for preventing yourself from getting bogged down by every figure:
 
-- **Know your goal:** Determine whether you’re creating an exploratory or explanatory figure. Don’t waste time perfecting an exploratory plot — it is meant for quick insights, not for publication.
-- **Standardize your process:** Develop a few go-to themes and color schemes that you use frequently. Save and reuse these templates so you can produce attractive plots without customizing each one from scratch.
-- **Master the basics:** Get comfortable with the most common tasks you’ll perform in `ggplot2`. Keep the [ggplot cheat sheet](https://rstudio.com/wp-content/uploads/2015/03/ggplot2-cheatsheet.pdf) handy, and bookmark additional resources that suit your workflow. 
-- [**Premature optimization is the root of all evil:**](https://stackify.com/premature-optimization-evil/) Save detailed customizations (e.g., annotations, special formatting) for last. This way, you can focus on the essential elements of the plot first without getting bogged down in complex code prematurely.  
-- **Get help**: Reach out to friends, use Google, consult books, or turn to Generative AI and other resources to solve problems quickly. Remember, the more specific your question, the better the help you’ll receive! 
+- **Know your goal:** Decide if you’re making an exploratory or explanatory figure. Don’t waste time perfecting an exploratory plot.  
+- **Standardize your process:** Pick your favorite color schemes, font sizes, etc, (maybe even three stylistically similar versions - one for a paper, one for a talk, and one for a poster) [save them as "themes"](https://joeystanley.com/blog/custom-themes-in-ggplot2/), and reuse them. This will save you time, and  can be a part of your "brand/style" or whatever. Of course, don't be afraid to further customize your go-to themes if the occasion calls for it. 
+
+- **Master the basics:** Get comfortable with the most common tasks you’ll perform in `ggplot2`. Keep the [ggplot cheat sheet](https://rstudio.github.io/cheatsheets/data-visualization.pdf) handy, and bookmark additional resources that suit your workflow. 
+- [**Premature optimization is the root of all evil:**](https://stackify.com/premature-optimization-evil/) Save detailed customizations (e.g., annotations, special formatting) for last. This allows you to focus on the data before getting into the weeds of ggplot minutiae.  
+- **Get help**: Reach out to friends, use Google, consult books, or turn to a chatbot. Remember, clearer questions get better  answers. 
 
 ## What's ahead and how to thrive
 
 
 
 
-In this chapter, we'll tackle the challenge of creating great plots by breaking it down into three key parts.  
+This chapter  will help you implement your visions for a good plot using a bunch of tricks from ggplot2!   
 
-- First, in [Tools for BetteR Plots](#plotting_tools), we'll build a problem-solving toolkit. You'll learn how to find answers, use help files, and leverage modern resources to help  you make the plots you want to make.  
+- First, in [Tools for BetteR Plots](#plotting_tools), I'll show you how to find help. This is important because you can't know verything, and "the next best thing to knowing something is knowing where to find it.” [--  Samuel Johnson](https://en.wikipedia.org/wiki/Samuel_Johnson).
 
-- Next, in [Making cleaR Plots](#cleaR_plots), we'll put that toolkit to use in a detailed, step-by-step 'makeover' of a messy plot, transforming it into a clear, publication-ready figure.    
+- Next, in [Making cleaR Plots](#cleaR_plots), we'll work through a ggplot data viz glow-up.  We'll start with a messy plot and give it a step-by-step 'makeover'.    
 
-- Finally, in [Plots for the Medium](#plots_foR_medium), we'll learn how to adapt our visualizations for specific contexts like scientific papers, talks, and posters, because a great plot is always tailored to its audience. 
+- Finally, in [Plots for the Medium](#plots_foR_medium), we'll learn how to adapt a plot for a specific context (e.g. a  scientific paper, a talk, or a  poster). 
 
 As usual, we conclude with a [chapter summary](#better_plots_summary).
