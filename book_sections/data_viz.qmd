@@ -48,18 +48,18 @@ webr:
  
 
 
-<article class="drop-cap">Data is the currency of science. But data cannot speak -- they have no voice. Scientists imbue data with meaning by contextualizing it and building a compelling narrative. This view of empirical science is much like our experience of the  everyday world --- we observe things that are real and true, but only get meaning from these observations as we put them together in a story.</article><br>  
+<article class="drop-cap">Data is key to science. But data cannot speak, as they have no voice. Us (sentists) give data meaning by providing the propoer context, and presenting it as part of a broader narrative. This view of empirical science is  like our experience of the  everyday world - we observe things that are real and true, but only get meaning from these observations as we put them together in a story.</article><br>  
 
-To make these abstract ideas concrete, lets return to our *parviflora* RILs. A quick glance suggests that the probability of setting hybrid seed goes up as leaf water content goes down. While this observation is true, it is not the real story -- the real story is that *parviflora* RILs  with smaller petals make fewer hybrids. The initial observation is a red herring that arises because of the negative association between leaf water content and petal area.
+To make these abstract ideas concrete, let's return to our *parviflora* RILs. A quick glance suggests that the probability of setting hybrid seed goes up as leaf water content goes down. This observation is true, but it's not the real story. The real story is that *parviflora* RILs  with smaller petals make fewer hybrids (see the previous sections on [multiple regression](#multiple_regression) and [causal inference](#causal_inference)). The initial observation is a red herring that arises because of the negative association between leaf water content and petal area.
 
 
 
 
 ## Why Make a Plot?
 
-It’s nearly impossible to look at raw numbers in a dataset and come away with a holistic understanding. Communicating results by listing numbers is inefficient and overwhelming. While summaries of [single variables](https://ybrandvain.quarto.pub/applied-biostatistics-summarizingdata/book_sections/univariate_summaries.html), [associations between variables](https://ybrandvain.quarto.pub/applied-biostatistics-summarizingdata/book_sections/associations.html) can efficiently convey certain aspects of your data, they often hide important details. On their own, summary statistics can mislead, overlook critical patterns, and fail to provide readers with an intuitive way to evaluate your claims.
+Most of us cannt make meaning from a  pile of numbers. Communicating results by listing every observation is inefficient and overwhelming. While numeric descriptions univariate summaries and associations between variables can efficiently commonicate dominant trents, they often hide important details. On their own, summary statistics can mislead, overlook critical patterns, and fail to provide readers with an intuitive way to evaluate your claims (see e.g. "[Anscombe's quartet](https://en.wikipedia.org/wiki/Anscombe%27s_quartet)" or the "[Datasaurus dozen](https://en.wikipedia.org/wiki/Datasaurus_dozen)" (below)).
 
-A good plot is more than a condensed and efficient presentation of the data. Rather, making a plot is literally our opportunity to shape how the reader sees the data, and is therefore a critical medium by which we tell our scientific story. Because a plot is  a crafted story with a purpose, we must think about this as we build our plots. Ask yourself:
+But, a good plot is more than just a  condensed and efficient presentation of the data. A plot is literally our opportunity to shape how the reader sees the data, and is therefore a critical medium by which we tell our scientific story. Because a plot is  a crafted story with a purpose, we must think about this as we build our plots. Ask yourself:
 
 
 Graphs exist to communicate clear points. Together, a set of plots should form a cohesive narrative. When creating an explanatory plot, ask yourself:
@@ -195,9 +195,15 @@ include_url("https://www.youtube.com/embed/geG8E_ocYDY")
 
 ### Example of Telling a Story With Plots:
 
-In basketball, most shots are worth two points, while distant shots beyond the three-point line are worth three points. Around 2008, the NBA began embracing analytics, and analysts discovered that three-point shots provide more value than most two-point shots. As a result, teams shifted their strategy to prioritize three-pointers or high-percentage two-point shots close to the basket ([podcast for the curious](https://www.npr.org/2020/09/11/911898347/the-science-of-hoops)).
+In basketball, most shots are worth two points, but shots behind the "three-point line" are worth one more. As sports analytics developed around 2008, people learned that three is more than two, so they should maybe shoot more threes, or if they shot twos' maybe they should be "slam dunks"? 
 
-@fig-nbathrees A compares shot selection before and after the rise of analytics in the NBA. It demonstrates that before this shift, teams had no obvious trends in shot selection, while afterward, most teams focused on three-pointers and close-range shots. @fig-nbathrees B shows the dramatic rise in three-point attempts from 2006 to the present, providing historical context. Together, they tell the story of the NBA’s analytics revolution.
+@fig-nbathrees A shows that before the "analytic" shift, teams shot from all over the place, but once the quants took over,  most teams aimed for threes and/or easy twos. @fig-nbathrees B shows the sharp increase in three-point attempts from 2006 to the present.  @fig-nbathrees is not perfect. For example, the team names are too small to read, but this detail does not detract from the overall message. 
+
+:::aside 
+Listen to a (podcast for the curious](https://www.npr.org/2020/09/11/911898347/the-science-of-hoops) about the analytic revolution in basketball.
+:::
+
+
 
 ```{r}
 #| label: fig-nbathrees
@@ -208,11 +214,11 @@ In basketball, most shots are worth two points, while distant shots beyond the t
 include_graphics("../figs/summarizing_data/data_viz/threes.jpeg")
 ```
 
+---
+
+After you make a plot, look at it and reflect. Ask yourself (1) Does your figure make the key take home message obvious? (2) Do features of  your plot distract from the message? After considering these questions, brainstorm improvements and revise.
 
 
-@fig-nbathrees is not perfect. For example, the team names are too small to read. But fixing this would be unnecessary—the team names don’t significantly contribute to the story we’re telling. 
-
-After you create your plot, take a moment to reflect. How well does your figure make its intended point? How could it detract from your message? Then brainstorm ways to improve your plot to more clearly and honestly convey your point.
 
 
 ### The Process
