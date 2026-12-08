@@ -126,6 +126,7 @@ Sometimes R doesn't do what you want and spits out an error message
 
 
 ```{r}
+#| error: true
 ggplot(aes(x = Sepal.Length, y = Petal.Length, data = iris)) +
      geom_point()
 ```
