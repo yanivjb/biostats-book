@@ -57,14 +57,14 @@ You're making a figure to share your results—or trying to understand someone e
 Good plots are clear, with messages that stand out. To achieve clarity in a plot, we need to make labels informative and readable, minimize cognitive burden, make the point obvious, and avoid distractions.
 
 
-- **Have Informative and Readable Labels** This should go without saying, but make sure that your labels can be read and that readers know what these labels mean. Sometimes labels are unclear because authors simply don't look at the figures, other times they use shorthand that might be clear to experts or the team working on the project, but not to outsiders or non-experts.   
+- **Have Informative and Readable Labels:** This should go without saying, but make sure that your labels can be read and that readers know what these labels mean. Sometimes labels are unclear because authors simply don't look at the figures; other times they use shorthand that might be clear to experts or the team working on the project, but not to outsiders or non-experts.   
 
-- **Minimize cognitive burden** Two of my favorite books are *Crime and Punishment* and *100 Years of Solitude*. While they’re great stories, I remember struggling when trying to track relationships between characters or remember that Raskolnikov and Rodya are the same person. Scientific communication is  not $19^{th}$ century Russian literature -- as science communicators we strive to be consistent  and to minimize how much your reader has to keep in their mind.  
+- **Minimize cognitive burden:** Two of my favorite books are *Crime and Punishment* and *100 Years of Solitude*. While they’re great stories, I remember struggling when trying to track relationships between characters or remember that Raskolnikov and Rodya are the same person. Scientific communication is not $19^{th}$ century Russian (or $20^{th}$ century Colombian) literature -- as science communicators we strive to be consistent and to minimize how much our readers have to keep in their minds.  
 
-- **Make points obvious** A scientific figure should tell a story, but it shouldn’t be a mystery or a puzzle. Science is complicated enough, and people who read science are often busy - so the message of a plot should be clear. Readers should use their brains making sense of the implications of scientific findings, not figuring out what the finding is.  
+- **Make points obvious:** A scientific figure should tell a story, but it shouldn’t be a mystery or a puzzle. Science is complicated enough, and people who read science are often busy - so the message of a plot should be clear. Readers should use their brains making sense of the implications of scientific findings, not figuring out what the finding is.  
 
 
-- **Avoid distractions** Readers should focus on your story, not on unnecessary visuals or effects.
+- **Avoid distractions:** Readers should focus on your story, not on unnecessary visuals or effects.
 
 
 
@@ -78,15 +78,15 @@ Good plots do more than "show the data." They help your reader see what matters,
 
 #### **Bring Out Key Comparisons** {-}
 
-Because data cannot speak, we can't just "present the data." Good plots are designed to help readers see and evaluate the patterns central to the story you're telling. Just like in storytelling, emphasizing the wrong details can distract and mislead.  This is important because the same dataset can tell very different stories depending on how it is plotted. This often means guiding your reader’s eye with color, layout, or label placement.  
+Because data cannot speak, we can't just "present the data." Good plots are designed to help readers see and evaluate the patterns central to the story you're telling. Just like in storytelling, emphasizing the wrong details can distract and mislead. This is important because the same dataset can tell very different stories depending on how it is plotted. This often means guiding your reader’s eye with color, layout, or label placement.  
 
 @fig-modernaplots shows one such example:  
 
-- Because most people at a given time do not have COVID-19 including the "non-covid" cases makes it hard to see any difference between the placebo and the mRNA vaccine  (@fig-modernaplots A-B).  
+- Because most people at a given time do not have COVID-19, including the "non-covid" cases makes it hard to see any difference between the placebo and the mRNA vaccine (@fig-modernaplots a-b).  
 
-- By focusing on the proportion of severe vs. mild COVID cases in the placebo and vaccine group, @fig-modernaplots C shows that vaccinated folks have proportionally fewer cases of extreme COVID among the vaccinated. But it does not provide information about the total number of infections. 
+- By focusing on the proportion of severe vs. mild COVID cases in the placebo and vaccine group, @fig-modernaplots c shows that vaccinated folks have proportionally fewer cases of severe COVID. But it does not provide information about the total number of infections. 
 
-- @fig-modernaplots D-F show both the reduced number of cases and the lower proportion of severe COVID among vaccinated participants.
+- @fig-modernaplots d-f show both the reduced number of cases and the drop in severe COVID among vaccinated participants, although (f) makes severity harder to compare.
 
 
 
@@ -104,12 +104,12 @@ include_graphics("../../figs/summarizing_data/data_viz/modernaplots-1.png")
 
 When creating a plot, consider not just the data but how readers will interpret it. You don’t need to be a graphic designer to make a good plot. Try asking a friend what they see in your plot. Can they easily spot the pattern or comparison you want to highlight?
 
-Let's try this by looking at @fig-broman. Pretend a friend showed you this figure,  which like @fig-modernaplots shows different presentations of the same data. As you examine these plots consider which one allows you to best estimate the difference in X and Y.
+Let's try this by looking at @fig-broman. Pretend a friend showed you this figure, which like @fig-modernaplots shows different presentations of the same data. As you examine these plots consider which one allows you to best estimate the difference between X and Y.
 
 
 ```{r}
 #| eval: false
-#| fig-cap: "Facilitate comparisons -- which plot design best facilliates a comparison of values for categories X and Y? Image from slide 28 of [this presentation](https://www.biostat.wisc.edu/~kbroman/presentations/graphs2018.pdf) by [Karl Broman](https://kbroman.org/)." 
+#| fig-cap: "Facilitate comparisons -- which plot design best facilitates a comparison of values for categories X and Y? Image from slide 28 of [this presentation](https://www.biostat.wisc.edu/~kbroman/presentations/graphs2018.pdf) by [Karl Broman](https://kbroman.org/)." 
 #| fig-alt: "Six versions of the same dataset showing values for categories X and Y using different plot types. Panel A uses grouped bar charts with individual subgroups; Panel B highlights only X and Y in color while leaving other bars gray; Panel C shows stacked bar charts; Panel D uses stacked bars with color emphasis on X and Y; Panel E is a stacked bar chart reordered to place X and Y on top; Panel F is a pie chart with colored slices for X and Y. These variations illustrate how different designs affect our ability to compare categories."
 #| echo: FALSE 
 include_graphics("../../figs/summarizing_data/data_viz/bromancomparisontypes.png")
@@ -133,9 +133,9 @@ include_graphics("../../figs/summarizing_data/data_viz/broman2.png")
 
 Look at the six panels above and consider the following questions:     
 
-1. Which panel makes it easiest to estimate the difference  between X and Y? Why?       
+1. Which panel makes it easiest to estimate the difference between X and Y? Why?       
 
-2. Compare panels B and D. Both use color to highlight X and Y.   Why might one make the comparison easier than the other?      
+2. Compare panels B and D. Both use color to highlight X and Y. Why might one make the comparison easier than the other?      
 
 3. Can you think of a question about these data for which the pie chart (F) would be preferable?   
 
@@ -148,7 +148,7 @@ Could you imagine different reasonable answers / disagreements? Explain.
 
 ### Clear Plots Use Informative and Readable Labels {#goodlabels}
 
-Beyond comparisons, clarity often breaks down when readers can't read axis labels. Often labels for categorical variables are quite long, potentially running over each other and making them difficult to read. Poor plots like @fig-xlab A, pollute the literature, and arise when authors don’t check how their plot labels render.  @fig-xlab b-d show alternatives:  
+Beyond comparisons, clarity often breaks down when readers can't read axis labels. Often labels for categorical variables are quite long, potentially running over each other and making them difficult to read. Poor plots like @fig-xlab a pollute the literature, and arise when authors don’t check how their plot labels render. @fig-xlab b-d show alternatives:  
 
 - **b** Abbreviates to prevent labels from jumbling into each other. This definitely helps, but now the reader must think for a bit to connect the label to the actual variable.   
 - **c** Rotates the labels 90 degrees. This too is helpful, but we rarely read at this angle.   
@@ -159,7 +159,7 @@ Beyond comparisons, clarity often breaks down when readers can't read axis label
 #| label: fig-xlab 
 #| column: page-right
 #| out-width: "95%"
-#| fig-cap: "Different ways to handle long category labels. Plot A shows overlapping text that is difficult to read. Plot B uses abbreviations, C rotates the labels 90 degrees, and D flips the plot to use the y-axis for labels. Plot D is the clearest and most readable, making comparisons easy."
+#| fig-cap: "Different ways to handle long category labels. Plot a shows overlapping text that is difficult to read. Plot b uses abbreviations, c rotates the labels 90 degrees, and d flips the plot to use the y-axis for labels. Plot d is the clearest and most readable, making comparisons easy."
 #| fig-alt: "Four versions of a dot-and-error-bar plot showing student-to-teacher ratios across world regions. Plot A has overlapping x-axis labels. Plot B uses short abbreviations like 'Af' and 'As'. Plot C rotates the long labels 90 degrees. Plot D switches axes, placing the region names on the y-axis for easier reading. Plot D is labeled 'winner' and is the most readable." 
 #| echo: FALSE
 include_graphics("../../figs/summarizing_data/data_viz/xlab-1.png")
@@ -169,9 +169,9 @@ include_graphics("../../figs/summarizing_data/data_viz/xlab-1.png")
 
 ### Clear Plots Are Consistent
 
-Visual consistency across figures can support storytelling, or undermine it when neglected.  In a project with multiple plots, visual consistency helps readers follow your story. Unfortunately, R doesn’t remember color assignments unless you explicitly set them. This becomes a problem when you subset data - for example, plotting just two groups from an earlier plot that included six.
+Visual consistency across figures can support storytelling, or undermine it when neglected. In a project with multiple plots, visual consistency helps readers follow your story. Unfortunately, R doesn’t remember color assignments unless you explicitly set them. This becomes a problem when you subset data - for example, plotting just two groups from an earlier plot that included six.
 
-In @fig-consistent a, South America and Asia appear in new default colors (blue and red), breaking the visual connection to earlier plots (e.g. @fig-xlab) where they were purple and brown. This disrupts the reader’s expectations. You can fix this by explicitly assigning colors, as shown in b, or go further and order the legend to match the plot layout, as in c.
+In @fig-consistent a, South America and Asia appear in new default colors (blue and red), breaking the visual connection to earlier plots (e.g. @fig-xlab) where they were pink and gold. This disrupts the reader’s expectations. You can fix this by explicitly assigning colors, as shown in b, or go further and order the legend to match the plot layout, as in c.
 
 ```{r} 
 #| label: fig-consistent 
@@ -192,13 +192,13 @@ Maintaining consistency in color mapping, as shown in @fig-consistent c, and sor
 ```{r}
 #| column: margin
 #| label: fig-direct
-#| fig-cap: 'Density plot showing student_ratio values for two regions (South America and Asia), with direct labels placed on the respective curves instead of using a separate legend. This use of direct labeling  reduces the cognitive burden.'
-#| fig-alt: "Density plot of student_ratio for two regions: South America and Asia. The plot uses filled curves colored pink and brown for each region, with the labels \"S. America\" and \"Asia\" written directly on the plot in matching colors."
+#| fig-cap: 'Density plot showing student-to-teacher ratios for two regions (South America and Asia), with direct labels placed on the respective curves instead of using a separate legend. This use of direct labeling reduces the cognitive burden.'
+#| fig-alt: "Density plot of student_ratio for two regions: South America and Asia. The plot uses filled curves colored pink and gold for each region, with the labels \"S. America\" and \"Asia\" written directly on the plot in matching colors."
 #| echo: false
 include_graphics("../../figs/summarizing_data/data_viz/directlab-1.png")
 ```
 
-@fig-direct improves on Figure @fig-consistent C by using direct labeling instead of a legend. Readers no longer need to scan over to the legend, decode which color is which, and then return to the data to interpret what they’re seeing. Instead, the category labels are placed right on the plot, where the data are. This reduces cognitive load, and brings the readers' attention  where it belongs -- the  data.
+@fig-direct improves on @fig-consistent c by using direct labeling instead of a legend. Readers no longer need to scan over to the legend, decode which color is which, and then return to the data to interpret what they’re seeing. Instead, the category labels are placed right on the plot, where the data are. This reduces cognitive load, and brings the readers' attention where it belongs -- the data.
 
 
 
@@ -212,14 +212,14 @@ How you order categorical variables on an axis can dramatically affect a plot’
 
 
 - **If the data are ordinal** (e.g., months of the year), place them in their natural order.
-- **For nominal categories** order by a meaningful statistic (e.g. decreasing mean or median) to make trends or extremes stand out.   
+- **For nominal categories**, order by a meaningful statistic (e.g. decreasing mean or median) to make trends or extremes stand out.   
 - **For many low-frequency categories**, consider grouping them into “Other” and placing it last.  
 
-@fig-order compares the default alphabetical order of continents (panel A) with the same plot reordered by the mean student–teacher ratio (panel B). The second version reveals the pattern more clearly and makes it easier to identify the lowest- and highest-ratio regions.
+@fig-order compares the default alphabetical order of continents (panel a) with the same plot reordered by the mean student–teacher ratio (panel b). The second version reveals the pattern more clearly and makes it easier to identify the lowest- and highest-ratio regions.
 
 ```{r}
 #| label: fig-order 
-#| fig-cap: 'Ordering categories by value makes patterns more interpretable. Panel A uses alphabetical order, while Panel B sorts by the mean student–teacher ratio, making differences easier to spot.' 
+#| fig-cap: 'Ordering categories by value makes patterns more interpretable. Panel a uses alphabetical order, while panel b sorts by the mean student–teacher ratio, making differences easier to spot.' 
 #| fig-alt: "Two similar plots showing student–teacher ratios across six world regions. Panel A shows the categories ordered alphabetically, making trends harder to spot. Panel B reorders regions by decreasing student–teacher ratio, allowing viewers to more easily compare values and identify extremes."
 #| echo: FALSE
 include_graphics("../../figs/summarizing_data/data_viz/order-1.png")
@@ -230,7 +230,7 @@ include_graphics("../../figs/summarizing_data/data_viz/order-1.png")
 
 - [`fct_relevel()`](https://forcats.tidyverse.org/reference/fct_relevel.html) allows you to manually reorder factor levels in a specific order. This is great for ordinal variables like "high", "medium", "low". 
 
-- [`fct_reorder()`](https://forcats.tidyverse.org/reference/fct_reorder.html) allows you to reorder  factor levels based on a  summary of another variable for when you want nominal categorical variables ordered by means, medians, etc. (as in @fig-order B).   
+- [`fct_reorder()`](https://forcats.tidyverse.org/reference/fct_reorder.html) allows you to reorder factor levels based on a summary of another variable for when you want nominal categorical variables ordered by means, medians, etc. (as in @fig-order b).   
 
-- [`fct_lump_*()`](https://forcats.tidyverse.org/reference/fct_lump.html) allows you to group rare categories in "other".  
+- [`fct_lump_*()`](https://forcats.tidyverse.org/reference/fct_lump.html) allows you to lump rare categories into "Other".  
 :::
