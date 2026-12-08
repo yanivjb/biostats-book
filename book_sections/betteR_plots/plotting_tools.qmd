@@ -29,20 +29,13 @@ You've successfully created a basic `ggplot`, but now you want to make it *look 
 
 **Learning Goals: By the end of this subchapter, you should be able to:**
 
-1.  **Adopt a problem-solving mindset** for coding by:
-    * Focusing on strategies for finding answers rather than knowing everything.
-    * Identifying the part of your code you need.
+1.  **Adopt a problem-solving mindset** for coding by figuring out what you want to achieve, where you need help, and how to find it.
 
-2.  **Navigate and use key resources** to find solutions by:
-    * Quickly finding relevant examples in books and blogs.
-    * Reading R's built-in `help()` files.
+2.  **Navigate and use key resources** to find solutions by finding relevant examples in books and blogs, and reading R's built-in `help()` files.
 
-3.  **Leverage modern tools to accelerate your workflow** by:
-    * Using graphical tools like the `ggThemeAssist` RStudio add-in to generate theme code automatically.
-    * Knowing how and when to effectively google for help. 
-    * Using Generative AI (e.g., ChatGPT) responsibly to explain concepts, debug code, and suggest solutions.
+3.  **Use modern tools to find help with ggplot.** These include graphical tools like the `ggThemeAssist` add-in, which generates theme code automatically, Google, and the responsible use of chatbots and coding agents.
 
-4.  **Know how and when to ask people for help** by preparing a clear, concise question with a minimal reproducible example.
+4.  **Know how and when to ask people for help** by preparing a clear, concise question.
 
 :::
 
@@ -60,7 +53,7 @@ Making nice figures can be super fun, and getting good at this is a great skill.
 
 * 🫶 **Building a problem-solving toolkit while making nice plots** is super empowering.
 
-I therefore focus on the latter strategy  -- rather than spending time memorizing all the ways to bend [`ggplot`](https://ggplot2.tidyverse.org/) to your will, there are a bunch of resources (below) that help us learn by doing (or at least learn as we are doing). To me, this is the best way to learn. 
+I therefore focus on the latter strategy. Rather than spending time memorizing all the ways to bend [`ggplot`](https://ggplot2.tidyverse.org/) to your will, I first introduce you to resources (below) that help you learn by doing (or at least learn as we are doing). To me, this is the best way to learn. 
 
 :::protip
 **A key to getting help is figuring out what you actually need help with.**
@@ -76,20 +69,11 @@ Regardless of which tool you use (AI, a friend, Google, or a book)  the first st
 
 ### Books & Blogs
 
-In my view, a good book or blogpost is the best way to learn (This is why I am writing this book, after all, and why I include additional resources in each chapter). Authors intentionally and patiently walk through the details of how to do something, and provide concepts and context to understand how and why it works. You  don’t need to read any of these cover-to-cover. Think of them more like cookbooks or survival guides: flip to the bit you need (or use the search feature), get the idea, and move on. **As noted above, a key is knowing what you need!**
+In my view, a good book or blog post is the best way to learn (This is why I am writing this book, after all, and why I include additional resources in each chapter). Authors intentionally and patiently walk through the details of how to do something, and provide concepts and context to understand how and why it works. You  don’t need to read any of these cover-to-cover. Think of them more like cookbooks or survival guides: flip to the bit you need (or use the search feature), get the idea, and move on. **As noted above, a key is knowing what you need!**
 
 
-**A problem with a book** is that it may not have exactly the thing you need right now, and might it not get to the point quickly. In theory if you master the material in a book you are likely to be able to do more complex stuff, but we don't always have time for that. Sometimes we want the answer fast! 
+**A problem with a book** is that it may not have exactly the thing you need right now, and might not get to the point quickly. In theory if you master the material in a book you are likely to be able to do more complex stuff, but we don't always have time for that. Sometimes we want the answer fast! 
 
-
-:::fyi
-**For more advanced plotting and customization, take a look at these excellent resources:**. 
-
-- [The R Graphics Cookbook](https://r-graphics.org/) [@chang2020].   
-- [ggplot2: Elegant Graphics for Data Analysis](https://ggplot2-book.org/) [@wickham2016].   
-- [Data Visualization: A Practical Introduction](https://socviz.co/) [@healy2018]. 
-- [Modern Data Visualization with R](https://rkabacoff.github.io/datavis/) [@kabacoff2024].  
-:::
 
 
 
@@ -101,7 +85,7 @@ The [`help()`](https://stat.ethz.ch/R-manual/R-devel/library/utils/html/help.htm
  
 - **Second, even if you know the function you need help with, helpfiles can be hard to read.** Reading helpfiles is actually a skill. See [this nice resource](https://aosmith.rbind.io/2020/04/28/r-documentation/) to walk you through using a helpfile.  
 
-I suggest  skimming the helpfile and pay the most attention to      
+I suggest  skimming the helpfile and paying the most attention to      
 
    - `Description`: What the function does.    
    - `Usage`: How to run the function.  
@@ -110,11 +94,11 @@ I suggest  skimming the helpfile and pay the most attention to
 
 
 :::fyi
-**Between a help file and ChatGPT** lies a sweet spot: custom [RAGs](https://en.wikipedia.org/wiki/Retrieval-augmented_generation) -- language models trained on specific documentation. For example, the top right of [https://ggplot2.tidyverse.org](https://ggplot2.tidyverse.org) has a button labeled **“Ask AI”**. Clicking it brings you to a language model trained specifically on the help files for `dplyr`, `ggplot2`, and `tidyr`. It gives you answers grounded in the actual docs - without the pain of learning how to read them. 
+**Between a help file and ChatGPT** lies a sweet spot: custom [RAGs](https://en.wikipedia.org/wiki/Retrieval-augmented_generation) -- language models grounded in specific documentation. For example, the top right of [https://ggplot2.tidyverse.org](https://ggplot2.tidyverse.org) has a button labeled **“Ask AI”**. Clicking it brings you to a language model that searches the help files for `dplyr`, `ggplot2`, and `tidyr` before answering. It gives you answers grounded in the actual docs - without the pain of learning how to read them.
 
 ```{r}
 #| echo: false
-#| fig-cap: "The [ggplot website](https://ggplot2.tidyverse.org) has  an embedded RAG trained on dplyr, tidyr, and ggplot2 documentation."
+#| fig-cap: "The [ggplot website](https://ggplot2.tidyverse.org) has an embedded RAG grounded in dplyr, tidyr, and ggplot2 documentation."
 #| fig-alt: "A screenshot of the ggplot2 documentation site header. It shows the text \"ggplot2 3.5.2\" followed by navigation links: \"Get started\", \"Reference\", \"News\", and \"Articles\". There is also a puzzle piece icon, a search bar labeled \"Search for\", a GitHub icon, and a button labeled \"Ask AI ✨\"."
 include_graphics("../../figs/summarizing_data/betteR_plots/askAI.png")
 ```
@@ -126,7 +110,7 @@ include_graphics("../../figs/summarizing_data/betteR_plots/askAI.png")
 
 ### Google and Stackoverflow   
 
-There is a lot of information on the internet, and Google is your friend. If you don't know how to do something, try googling it. Often Google searches lead to answers on [stackoverflow](https://en.wikipedia.org/wiki/Stack_Overflow) a question and answer website for computer science. 
+There is a lot of information on the internet, and Google is your friend. If you don't know how to do something, try googling it. Often Google searches lead to answers on [stackoverflow](https://en.wikipedia.org/wiki/Stack_Overflow), a question and answer website for computer science. 
 
 :::aside
 **Don't ask questions on stackoverflow** Instead find answers there. Stackoverflow is not a particularly friendly place,  they are not gentle with noobs, and get upset when a question you asked could be answered by anything written in the history of stackoverflow.  
@@ -139,10 +123,10 @@ Googling is trickier than it sounds.  Like making sense of `help`, knowing the a
 ## Google the error message (click to expand)
 Sometimes R doesn't do what you want and spits out an error message
 
+
+
 ```{r}
-#| error: true 
-ggplot(aes(x = pull(iris,Sepal.Length), 
-           y = pull(iris,Petal.Length))) +
+ggplot(aes(x = Sepal.Length, y = Petal.Length, data = iris)) +
      geom_point()
 ```
 
@@ -183,7 +167,7 @@ include_graphics(path = "https://github.com/calligross/ggthemeassist/blob/master
 
 ### People  
 
-Friends, peers, mentors etc are the most valuable and useful help you can ask for - they often know where you're coming from, and have had experiences similar to you. The problem is that people have limited bandwidth, limited patience, and don't know everything. As in all cases in which we seek help, the clearer we can state our goal, and the more we can isolate our challenge the more useful the help we get will be. 
+Friends, peers, mentors etc are the most valuable and useful help you can ask for - they often know where you're coming from, and have had experiences similar to yours. The problem is that people have limited bandwidth, limited patience, and don't know everything. As in all cases in which we seek help, the clearer we can state our goal, and the more we can isolate our challenge the more useful the help we get will be. 
 
 ### Generative AI      
 
@@ -191,7 +175,7 @@ Friends, peers, mentors etc are the most valuable and useful help you can ask fo
 
 
 :::aside
-**I wrote this in June 2025** GenAI is rapidly  evolving, and ?might? get better/change by the time you read this.  We currently don't know the future impact of LLMs and coding / stats / jobs etc...<br><br><br>
+**I initially wrote this in June 2025, and updated it in December of 2026** GenAI is rapidly  evolving, and ?might? get better/change by the time you read this.  We currently don't know the future impact of LLMs and coding / stats / jobs etc...<br><br><br>
 **LLMs are trained on a huge amount of public code and documentation** But training  doesn’t always reflect the most up-to-date info. In my experience LLMs are particularly bad with  obscure R packages. In these cases  LLMs often guess plausible but incorrect syntax.
 :::
 
@@ -213,7 +197,7 @@ By contrast, I know next to nothing about JavaScript. If I ask ChatGPT a JavaScr
 
 ---
 
-**Don't trust generative AI to be correct** These things are bullshitters. They don't understand things. They are written to please us. I could go on about the limitations of LLM's - but I love them for making plots because it is so easy to see if they worked (does the plot look how I wanted it to) or not.
+**Don't trust generative AI to be correct** These things are bullshitters. They don't understand things. They are trained to please us. I could go on about the limitations of LLM's - but I love them for making plots because it is so easy to see if they worked (does the plot look how I wanted it to) or not.
 
 ---
 
@@ -228,7 +212,7 @@ If you are going in circles with your favorite LLM about how to make your plot h
 1. Read the code.
 2. Read the explanation it gives you.
 3. Run the code in R and see what happens. PAY ATTENTION. Is this what you wanted?  
-   - **If the code doesn’t work as expected,  tweak** the code  to have it do something slightly different. This helps make sure you understand what it's doing.   
+   - **If the code works as expected,  tweak the code**   to have it do something slightly different. This helps make sure you understand what it's doing.   
    -  **If the code doesn’t work as expected, go back** to ChatGPT, books, or Google. Iterate until you understand what’s going on.
 
 
