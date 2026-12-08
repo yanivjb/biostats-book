@@ -48,7 +48,7 @@ webr:
  
 
 
-<article class="drop-cap">Data is key to science. But data cannot speak, as they have no voice. Us (sentists) give data meaning by providing the propoer context, and presenting it as part of a broader narrative. This view of empirical science is  like our experience of the  everyday world - we observe things that are real and true, but only get meaning from these observations as we put them together in a story.</article><br>  
+<article class="drop-cap">Data is key to science. But data cannot speak, as they have no voice. We (scientists) give data meaning by providing the proper context, and presenting it as part of a broader narrative. This view of empirical science is  like our experience of the  everyday world - we observe things that are real and true, but only get meaning from these observations as we put them together in a story.</article><br>  
 
 To make these abstract ideas concrete, let's return to our *parviflora* RILs. A quick glance suggests that the probability of setting hybrid seed goes up as leaf water content goes down. This observation is true, but it's not the real story. The real story is that *parviflora* RILs  with smaller petals make fewer hybrids (see the previous sections on [multiple regression](#multiple_regression) and [causal inference](#causal_inference)). The initial observation is a red herring that arises because of the negative association between leaf water content and petal area.
 
@@ -57,7 +57,7 @@ To make these abstract ideas concrete, let's return to our *parviflora* RILs. A 
 
 ## Why Make a Plot?
 
-Most of us cannt make meaning from a  pile of numbers. Communicating results by listing every observation is inefficient and overwhelming. While numeric descriptions univariate summaries and associations between variables can efficiently commonicate dominant trents, they often hide important details. On their own, summary statistics can mislead, overlook critical patterns, and fail to provide readers with an intuitive way to evaluate your claims (see e.g. "[Anscombe's quartet](https://en.wikipedia.org/wiki/Anscombe%27s_quartet)" or the "[Datasaurus dozen](https://en.wikipedia.org/wiki/Datasaurus_dozen)" (below)).
+Most of us cannot make meaning from a  pile of numbers. Thats, why we don't just read off raw data and call it good.  Numeric descriptions [univariate summaries](#univariate_summaries) and [associations between variables](#associations_II) can efficiently communicate dominant trends. But such summaries can hide important details, and rarely provide readers with an intuitive way to evaluate your claims (see e.g. "[Anscombe's quartet](https://en.wikipedia.org/wiki/Anscombe%27s_quartet)" or the "[Datasaurus dozen](https://en.wikipedia.org/wiki/Datasaurus_dozen)," below.
 
 But, a good plot is more than just a  condensed and efficient presentation of the data. A plot is literally our opportunity to shape how the reader sees the data, and is therefore a critical medium by which we tell our scientific story. Because a plot is  a crafted story with a purpose, we must think about this as we build our plots. 
 
@@ -168,7 +168,7 @@ datasaurus_dozen |>
 - Which shape is made by one of the datasets in datasaurus? `r mcq(c("A turtle", answer =  "A star", "A heart"))`  
 
 
-As see looking at histograms of `x` and `y` reveals some differences between the datasets, but examining a scatterplot is truly revealing! 
+As you can see, looking at histograms of `x` and `y` reveals some differences between the datasets, but examining a scatterplot is truly revealing! 
 
 
 
@@ -187,7 +187,7 @@ include_url("https://www.youtube.com/embed/geG8E_ocYDY")
 ```
 
 **Watch this [video](https://www.youtube.com/watch?v=geG8E_ocYDY&)** on what makes a good story, and consider how this applies to storytelling with data visualization. 
----
+
 
 
 
@@ -199,7 +199,7 @@ In basketball, most shots are worth two points, but shots behind the "three-poin
 @fig-nbathrees A shows that before the "analytic" shift, teams shot from all over the place, but once the quants took over,  most teams aimed for threes and/or easy twos. @fig-nbathrees B shows the sharp increase in three-point attempts from 2006 to the present.  @fig-nbathrees is not perfect. For example, the team names are too small to read, but this detail does not detract from the overall message. 
 
 :::aside 
-Listen to a (podcast for the curious](https://www.npr.org/2020/09/11/911898347/the-science-of-hoops) about the analytic revolution in basketball.
+Listen to a [podcast for the curious](https://www.npr.org/2020/09/11/911898347/the-science-of-hoops) about the analytic revolution in basketball.
 :::
 
 
@@ -220,7 +220,7 @@ include_graphics("../figs/summarizing_data/data_viz/threes.jpeg")
 
 ### The Process
 
-`ggplot2` allows us to make great plots. But always remember they are tools to help you acheive your vision. So, to ensure that you retain controll instead on handing the wheel to ggplot and letting it take over, you should first:
+`ggplot2` allows us to make great plots. But always remember that ggplot is not your master, it's a tool to help you achieve your vision. So, to ensure that you retain control instead of handing the wheel to ggplot and letting it take over, you should first:
 
 ```{r}
 #| column: margin
@@ -236,7 +236,7 @@ Creating a good plot is an iterative process. You will likely go back and forth 
 
 ## Let’s jump into key concepts in data viz!  
 
-While bad plots can be bad in various ways, all good plots share certain characteristics.  Specifically, all good plots are: [Honest](#honest_plots), [Transparent](#transparent_plots), [Clear](#clear_plots), [Accessible](#accessible_plots), and [avoid distractions](#avoid_distractions). This chapter provide  specific practices you can use to make such good plots, and then introduces the idea of [understanding your audience and mode of presentation](#audience_delivery), and [how to write about plots](#writing_about_figures).  As always, I conclude with a [chapter summary](#dataviz_summary). 
+While bad plots can be bad in various ways, all good plots share certain characteristics.  Specifically, all good plots are: [Honest](#honest_plots), [Transparent](#transparent_plots), [Clear](#clear_plots), [Accessible](#accessible_plots), and [avoid distractions](#avoid_distractions). This chapter provides practices you can use to make such good plots, and then introduces the idea of [understanding your audience and mode of presentation](#audience_delivery), and [how to write about plots](#writing_about_figures).  As always, I conclude with a [chapter summary](#dataviz_summary). 
 
 But before moving along, let's take a break from *Clarkia* and focus on the distribution of student-to-teacher ratios across continents. We will use @fig-verybad to exemplify how we can make good plots. 
 
@@ -247,7 +247,7 @@ But before moving along, let's take a break from *Clarkia* and focus on the dist
 include_graphics("../figs/summarizing_data/data_viz/verybad-1.png")
 ```
 
-Note that improving a figure is an iterative process, so we slowly get better, and may take some wrong turns along the way. @fig-evo shows one path throght this process.
+Note that improving a figure is an iterative process, so we slowly get better, and may take some wrong turns along the way. @fig-evo shows one path through this process.
 
 
 ```{r}
@@ -266,7 +266,7 @@ There are two distinct challenges to making a good plot:
 1. Understanding the ideas behind making a good plot ([this chapter](#dataviz)).  
 2. The technical process of creating the plot in R ([next chapter](#betteR_plots)).  
 
-These are separate tasks. If you focus too early on the mechanics of R, you risk creating poorly designed visuals. Once you have a clear vision of the plot, implementing it in R becomes more straightforward (especially with the help of generative AI tools like ChatGPT, Claude, Gemini etc..)
+These are different things. If you focuss too much on the mechanics of R, your plot will look like generic ggplot junk. So, before jumping into making an R plot, you need a vision. What's more, once you have a vision, the R is usually faster and easier (especially if you seek help from chatbots.)
 
 
 
