@@ -62,9 +62,9 @@ include_graphics("../../figs/summarizing_data/data_viz/accessibility.png")
 ```
 
 
-Making figures accessible for all tends to make them better for everyone. Consider the diversity of people who may view your figure—this could include readers with color blindness, low vision, those who rely on screen readers, or even those who print your figure in black and white. A good figure should be interpretable by all of these individuals.
+Make sure that readers with color blindness, low vision (my eyes ar eold and I can'tread small text anymore), people who rely on screen readers, and people who print your figure in black and white can understand the figure. 
 
-We have already highlighted several good practices. For example, describing the results of a figure in words can make it accessible to blind or visually impaired readers, while direct labeling can make the content clearer to readers with color vision deficiencies. These examples illustrate the benefits of [universal design](https://en.wikipedia.org/wiki/Universal_design) - they make figures better for all audiences, regardless of specific needs. **ACCESIBILITY HELPS EVERYONE!**  
+**ACCESIBILITY HELPS EVERYONE!**   Making figures accessible for all tends to make them better for everyone. For example, direct labelling, not only helps color blind readers, but it also makes the plot easier to read for everyone.   Read more about "universal design" [here](https://en.wikipedia.org/wiki/Universal_design). 
 
 ### Color  
 
@@ -77,9 +77,9 @@ We have already highlighted several good practices. For example, describing the 
 include_graphics("https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Ishihara_9.svg/460px-Ishihara_9.svg.png")
 ```
 
-Choosing effective colors is a challenge. Ensure that your color choices are easy to distinguish, particularly if printed in grayscale or viewed by colorblind individuals. Many R tools can help with this, including the [colorspace package](http://colorspace.r-forge.r-project.org/index.html).  To ensure that your plots are accessible, I recommend:   
+Picking good color palettes is hard - you need to make sure that all coiors  are easy to tell apart, not just as you see them, buas any readers might.  To ensure that your plots are accessible, I recommend:   
 
-- Testing your figures through a color vision deficiency emulator (like [this one](http://hclwizard.org/cvdemulator/)) to see how your plots appear to readers with color vision deficiencies.    
+- Testing your figures through a color vision deficiency emulator (like [this one](http://hclwizard.org/cvdemulator/), or the [colorspace package](http://colorspace.r-forge.r-project.org/index.html)) to see how your plots appear to readers with color vision deficiencies.    
 - Printing your plots in black and white, to see how it looks in that format.   
 - And,  using redundant coding and direct labeling to increase accessibility.  
 
@@ -91,14 +91,14 @@ Choosing effective colors is a challenge. Ensure that your color choices are eas
 ---
 
 :::protip 
-**Redundant coding** - such as mapping shape, line type, or pattern in addition to color for the same variable provides  readers with multiple ways to differentiate categories. This helps because - although color is a great way to differentiate variables, many readers have color vision deficiencies or may print your work in black and white. 
+**Redundant coding**, that is, mapping categories onto more than one aesthetic (e.g. color and point shape) gives readers multiple ways to differentiate categories. This helps because e.g. while color can great way to differentiate variables for those who can see color, it's less useful for people who cannot. 
 :::
 
 ### Size  
 
 
 
-Ensure that all elements in your figure, including text, axis labels, and legends, are large enough to be easily read by people with poor eyesight. Always err on the side of larger text. Small text not only diminishes accessibility but can also make figures look cluttered and unclear.
+Make sure that all elements in your figure (e.g. including text, axis labels, and legends, etc) can be read easily -- even by old people like me who have trouble reading small text. 
 
 ```{r}
 #| label: fig-biggertext 
@@ -115,9 +115,7 @@ include_graphics("../../figs/summarizing_data/data_viz/communication_presentatio
 
 ### Alt Text for Figures 
 
-When creating figures for digital use (e.g., websites, PDFs, or presentations), it's important to include descriptive alt text for individuals who rely on screen readers. Alt text provides a textual description of the figure, ensuring that people who cannot see the image can still understand its content.
-
-Good alt text should describe the key information the figure conveys without unnecessary detail. It’s not enough to simply say "Figure showing data"; you need to explain what the reader should take away from the visual representation.
+Figures that live on the internet need descriptive alt text, so that they can be accessed by screen readers. While alt text cannot perfectly describe the image, it should allow people who can't see the image to understand its content.
 
 
 ---
@@ -126,13 +124,8 @@ Good alt text should describe the key information the figure conveys without unn
 
 Use this to quickly review your figures before sharing them with the world:
 
-* [ ] **Readable text:** Can all text (titles, axis labels, legends) be read at a glance—even when printed or viewed small?
-* [ ] **Alt text (if digital):** Does your figure include a short but clear description for readers using screen readers?
-* [ ] **Color works for everyone:**
-
-  * Have you tested your plot in grayscale or using a color vision deficiency simulator?
-  * If color alone might not be distinguishable, have you used **direct labeling** (e.g., labels placed on the data) and/or **redundant coding** (e.g., shape, line type, pattern)?
-* [ ] **Direct labeling:** When appropriate, are group labels placed directly on the plot (rather than in a separate legend)?
-* [ ] **Redundant coding:** If color is doing work, are you also using shape, line type, or other cues to reinforce group differences?
+* [ ] **Readable text:** Can the words be read in the context the data are shown?
+* [ ] **Alt text (if digital):** Can someone with a screen reader understand the plot?
+* [ ] **Color works for everyone:** i.e. Does the meassage still come through in grayscale and for people with a color vision deficiency (use a simulator to check)?   
 
 
