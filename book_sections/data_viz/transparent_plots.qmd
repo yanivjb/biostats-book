@@ -28,10 +28,10 @@ knitr::opts_chunk$set(echo = TRUE)
 **Motivating Scenario:**
 You are in the middle of making your plot and have conflicting impulses -- should I show all of my data or is a summary sufficient?
 
-**Learning Goals: By the end of this subchapter, you should be able to:**.  
+**Learning Goals: By the end of this subchapter, you should be able to:**   
 
 1. **Explain why visualizing raw data can be more transparent than summaries alone.**     
-2. **Recognize overplotting** and how it "showing all the data" can at times hide the message.    
+2. **Recognize overplotting** and how "showing all the data" can at times hide the message.    
 3. **Choose plotting strategies** (e.g., jitter, alpha, sina plots) that balance transparency and clarity.  
 4. **Describe why transparently showing your data is generally a good idea.**    
 
@@ -54,21 +54,21 @@ include_graphics("../../figs/summarizing_data/data_viz/datasaurus_cartoon.gif")
 
 ## Good plots are transparent  
 
-Transparency is a great  way to communicate honestly and encourage active engagement. Transparently presenting our data  empowers our readers to evaluate our claims, critique them, test them for themselves, and even uncover new insights in our data. As such, showing the data is a critical step toward building trust with a skeptical audience and invites them to engage with the data themselves.
+By transparently presenting your data, you help readers to evaluate, critique, and test your claims. Such transparency can even reveal new stories in the data. As such, you should show your data, as this will building trust and encourage engagement. 
 
 
 
 ### Showing Your Data
 
 
-As we saw in the `datasauRus` example (revisited in @fig-datasaurus), relying on summary statistics can obscure important patterns. Similarly, plots that only show summaries (e.g., barplots of means) fail to provide the full picture. Whenever possible,  show all of your data.
+As we saw in the `datasauRus` example (revisited in @fig-datasaurus), relying on summary statistics can obscure important patterns. Similarly, plots that only show summaries (e.g., barplots of means) may also hide the story. Whenever possible,  show all of your data.
 
 
 
 ```{r} 
 #| echo: false
 #| label: fig-drake
-#| fig-cap: "**Always show your data!** *(A)*: A cartoon by [allison_horst](https://allisonhorst.com/allison-horst) illustrating how summary statistics (e.g. means +/- error bars) can obscure interesting structure in the data. The raw data on the right reveal a bimodal distribution hidden by the simple summary. This figure is reformatted this for space [here is the original](https://cdn.myportfolio.com/45214904-6a61-4e23-98d6-b140f8654a40/ce97a439-ede5-4e6d-83d8-31106cd21cf4_rw_3840.png?h=f46a007805309e91cc0e2816012816f0). *(B)* The  Meme-style reaction images of Nicholas Cage and Pedro Pascal from \"The Unbearable Weight of Massive Talent\" shows that a raw data accompanied by data summaries is generally preferred to a simple summary because the prior shows the data."
+#| fig-cap: "**Always show your data!** *(A)*: A cartoon by [allison_horst](https://allisonhorst.com/allison-horst) illustrating how summary statistics (e.g. means +/- error bars) can obscure interesting structure in the data. The raw data on the right reveal a bimodal distribution hidden by the simple summary. I reformatted this figure for space [here is the original](https://cdn.myportfolio.com/45214904-6a61-4e23-98d6-b140f8654a40/ce97a439-ede5-4e6d-83d8-31106cd21cf4_rw_3840.png?h=f46a007805309e91cc0e2816012816f0). *(B)* The  Meme-style reaction images of Nicolas Cage and Pedro Pascal from \"The Unbearable Weight of Massive Talent\" show the raw data accompanied by data summaries is generally preferred to a simple summary because the former shows the data."
 #| fig-alt: "Panel A (left): A colorful cartoon asks, \"Are your summary statistics hiding something interesting?\" Below are two boxplot-like bars with error bars: the first has hidden colorful cartoon faces behind the bar, while the second stacks the same faces visibly inside the box, revealing a bimodal distribution. Panel B (right): Two meme images—top shows Nicholas Cage with a concerned expression, bottom shows Pedro Pascal smiling. Next to them, two bar charts: the top chart shows summary bars with error bars for student ratios across regions; the bottom chart shows the same means but overlaid with all individual data points, revealing hidden variation and outliers."
 include_graphics("../../figs/summarizing_data/data_viz/new_drake2.png")
 ```
@@ -96,9 +96,9 @@ Despite my emphatic cursing above, there are rare cases where showing all your d
 
 ### Transparency Avoids Overplotting {#nooverplotting}
 
-Sometimes, showing all your data can actually obscure patterns—a problem known as overplotting. Overplotting occurs when data points in a plot overlap or cluster so densely that it's difficult or impossible to discern individual values or patterns in the data. This typically happens when you have a large number of data points, or when the range of data values is narrow, causing points to pile on top of each other. Overplotting can obscure the underlying distribution, relationships, or trends, making it hard to interpret the data accurately. 
+Sometimes, showing all your data can actually obscure patterns—a problem known as overplotting. Overplotting occurs when data points in a plot overlap or cluster so densely that it's difficult to make out individual values or patterns in the data. This typically happens when you have a large number of data points, or when the range of data values is narrow.
 
-@fig-overplotting shows several techniques (like jittering, using transparency, etc.), and alternative plots (e.g., density plots, box plots, or sina plots) that we can use to reveal patterns that would otherwise be hidden.
+@fig-overplotting shows several techniques (like jittering, using transparency, etc.), and alternative plots (e.g., density plots, box plots, or sina plots) to expose data hidden by overplotting.
 
 
 
@@ -118,7 +118,7 @@ include_graphics("../../figs/summarizing_data/data_viz/overplot-1.png")
 
 ### Transparency Links Data, Code, and Results
 
-The most transparent data are fully reproducible. Readers should be able to download your code and data, replicate your analysis, and understand the dataset well enough to perform their own analysis. As discussed in our previous sections on [reproducible science](https://ybrandvain.quarto.pub/applied-biostatistics-intro2r/book_sections/reproducible_science.html), this level of transparency is becoming the standard in scientific research.
+The most transparent data are fully reproducible. Readers should be able to download your code and data, replicate your analysis, and understand the dataset well enough to perform their own analysis. As discussed in [reproducible science](#reproducible_science), such transparency is becoming an expectation.
 
 
 
