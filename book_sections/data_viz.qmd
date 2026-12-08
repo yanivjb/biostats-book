@@ -57,9 +57,9 @@ To make these abstract ideas concrete, let's return to our *parviflora* RILs. A 
 
 ## Why Make a Plot?
 
-Most of us cannot make meaning from a  pile of numbers. Thats, why we don't just read off raw data and call it good.  Numeric descriptions [univariate summaries](#univariate_summaries) and [associations between variables](#associations_II) can efficiently communicate dominant trends. But such summaries can hide important details, and rarely provide readers with an intuitive way to evaluate your claims (see e.g. "[Anscombe's quartet](https://en.wikipedia.org/wiki/Anscombe%27s_quartet)" or the "[Datasaurus dozen](https://en.wikipedia.org/wiki/Datasaurus_dozen)," below.
+Most of us cannot make meaning from a  pile of numbers. That's why we don't just read off raw data and call it good.  Numeric descriptions e.g. [univariate summaries](#univariate_summaries) and [associations between variables](#associations_II) can efficiently communicate dominant trends. But such summaries can hide important details, and rarely provide readers with an intuitive way to evaluate your claims (see e.g. "[Anscombe's quartet](https://en.wikipedia.org/wiki/Anscombe%27s_quartet)" or the "[Datasaurus dozen](https://en.wikipedia.org/wiki/Datasaurus_dozen)," below.
 
-But, a good plot is more than just a  condensed and efficient presentation of the data. A plot is literally our opportunity to shape how the reader sees the data, and is therefore a critical medium by which we tell our scientific story. Because a plot is  a crafted story with a purpose, we must think about this as we build our plots. 
+But, a good plot is not just an efficient presentation of the data. It is our opportunity to literally shape how the reader sees the data. As such, your plot takes a starring role in the story of your data. Because a good plot is made to tell a story, we must consider the story as we build our plots. 
 
 So, when making a plot, ask yourself:
 
@@ -194,7 +194,7 @@ include_url("https://www.youtube.com/embed/geG8E_ocYDY")
 
 ### Example of Telling a Story With Plots:
 
-In basketball, most shots are worth two points, but shots behind the "three-point line" are worth one more. As sports analytics developed around 2008, people learned that three is more than two, so they should maybe shoot more threes, or if they shot twos' maybe they should be "slam dunks"? 
+In basketball, most shots are worth two points, but shots behind the "three-point line" are worth one more. As sports analytics developed around 2008, people learned that three is more than two, so they should maybe shoot more threes, or if they shot twos maybe they should be "slam dunks"? 
 
 @fig-nbathrees A shows that before the "analytic" shift, teams shot from all over the place, but once the quants took over,  most teams aimed for threes and/or easy twos. @fig-nbathrees B shows the sharp increase in three-point attempts from 2006 to the present.  @fig-nbathrees is not perfect. For example, the team names are too small to read, but this detail does not detract from the overall message. 
 
@@ -266,7 +266,7 @@ There are two distinct challenges to making a good plot:
 1. Understanding the ideas behind making a good plot ([this chapter](#dataviz)).  
 2. The technical process of creating the plot in R ([next chapter](#betteR_plots)).  
 
-These are different things. If you focuss too much on the mechanics of R, your plot will look like generic ggplot junk. So, before jumping into making an R plot, you need a vision. What's more, once you have a vision, the R is usually faster and easier (especially if you seek help from chatbots.)
+These are different things. If you focus too much on the mechanics of R, your plot will look like generic ggplot junk. So, before jumping into making an R plot, you need a vision. What's more, once you have a vision, the R is usually faster and easier (especially if you seek help from chatbots).
 
 
 
