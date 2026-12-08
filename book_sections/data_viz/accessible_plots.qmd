@@ -64,7 +64,7 @@ include_graphics("../../figs/summarizing_data/data_viz/accessibility.png")
 
 Make sure that readers with color blindness, low vision (my eyes ar eold and I can'tread small text anymore), people who rely on screen readers, and people who print your figure in black and white can understand the figure. 
 
-**ACCESIBILITY HELPS EVERYONE!**   Making figures accessible for all tends to make them better for everyone. For example, direct labelling, not only helps color blind readers, but it also makes the plot easier to read for everyone.   Read more about "universal design" [here](https://en.wikipedia.org/wiki/Universal_design). 
+**ACCESSIBILITY HELPS EVERYONE!**   Making figures accessible for all tends to make them better for everyone. For example, direct labeling not only helps color blind readers, but it also makes the plot easier to read for everyone.   Read more about  ["universal design here"](https://en.wikipedia.org/wiki/Universal_design). 
 
 ### Color  
 
@@ -77,28 +77,24 @@ Make sure that readers with color blindness, low vision (my eyes ar eold and I c
 include_graphics("https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Ishihara_9.svg/460px-Ishihara_9.svg.png")
 ```
 
-Picking good color palettes is hard - you need to make sure that all coiors  are easy to tell apart, not just as you see them, buas any readers might.  To ensure that your plots are accessible, I recommend:   
+Picking good color palettes is hard - you need to make sure that all colors  are easy to tell apart, not just as you see them, but as any reader might.  To ensure that your plots are accessible, I recommend:   
 
-- Testing your figures through a color vision deficiency emulator (like [this one](http://hclwizard.org/cvdemulator/), or the [colorspace package](http://colorspace.r-forge.r-project.org/index.html)) to see how your plots appear to readers with color vision deficiencies.    
-- Printing your plots in black and white, to see how it looks in that format.   
-- And,  using redundant coding and direct labeling to increase accessibility.  
+- Testing your figures through a color vision deficiency emulator (like [the hclwizard](http://hclwizard.org/cvdemulator/), or the [colorspace package](http://colorspace.r-forge.r-project.org/index.html)) to see how your plots appear to readers with color vision deficiencies.    
+- Printing your plots in black and white, to see how they look in that format.   
+- And using redundant coding and direct labeling to increase accessibility.  
 
-
----
-
-**Try this color vision deficiency emulator** at  [http://hclwizard.org/cvdemulator/](http://hclwizard.org/cvdemulator/) to see how other people might see your plot. 
 
 ---
 
 :::protip 
-**Redundant coding**, that is, mapping categories onto more than one aesthetic (e.g. color and point shape) gives readers multiple ways to differentiate categories. This helps because e.g. while color can great way to differentiate variables for those who can see color, it's less useful for people who cannot. 
+**Redundant coding**, that is, mapping categories onto more than one aesthetic (e.g. color and point shape) gives readers multiple ways to differentiate categories. This helps because, for example, while color can be a great way to differentiate variables for those who can see color, it's less useful for people who cannot. 
 :::
 
 ### Size  
 
 
 
-Make sure that all elements in your figure (e.g. including text, axis labels, and legends, etc) can be read easily -- even by old people like me who have trouble reading small text. 
+Make sure that all elements in your figure (including text, axis labels, and legends, etc) can be read easily -- even by old people like me who have trouble reading small text. 
 
 ```{r}
 #| label: fig-biggertext 
@@ -126,6 +122,6 @@ Use this to quickly review your figures before sharing them with the world:
 
 * [ ] **Readable text:** Can the words be read in the context the data are shown?
 * [ ] **Alt text (if digital):** Can someone with a screen reader understand the plot?
-* [ ] **Color works for everyone:** i.e. Does the meassage still come through in grayscale and for people with a color vision deficiency (use a simulator to check)?   
+* [ ] **Color works for everyone:** Does the message come through in grayscale and for people with a color vision deficiency (use a simulator to check)?   
 
 
