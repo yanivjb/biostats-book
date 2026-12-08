@@ -72,15 +72,13 @@ Good plots are clear, with messages that stand out. To achieve clarity in a plot
 ### Clear Plots Highlight Patterns
 
 
-Good plots do more than "show the data." They help your reader see what matters, fast. That means intentionally designing plots to make important patterns and comparisons obvious - especially the ones that are central to your scientific story. 
+A good plot doesn't just "show the data," it makes a point. So a good plot helps the reader see the key comparisons and trends that are central to your scientific story. 
 
 
 
 #### **Bring Out Key Comparisons** {-}
 
-Because data cannot speak, we can't just "present the data." Good plots are designed to help readers see and evaluate the patterns central to the story you're telling. Just like in storytelling, emphasizing the wrong details can distract and mislead. This is important because the same dataset can tell very different stories depending on how it is plotted. This often means guiding your reader’s eye with color, layout, or label placement.  
-
-@fig-modernaplots shows one such example:  
+Because data don't speak for themselves, we can't just "present the data." Good plots draw readers to the patterns that matter for your story. As in storytelling, emphasizing the wrong details can distract and mislead.   @fig-modernaplots shows one such example:  
 
 - Because most people at a given time do not have COVID-19, including the "non-covid" cases makes it hard to see any difference between the placebo and the mRNA vaccine (@fig-modernaplots a-b).  
 
@@ -148,7 +146,7 @@ Could you imagine different reasonable answers / disagreements? Explain.
 
 ### Clear Plots Use Informative and Readable Labels {#goodlabels}
 
-Beyond comparisons, clarity often breaks down when readers can't read axis labels. Often labels for categorical variables are quite long, potentially running over each other and making them difficult to read. Poor plots like @fig-xlab a pollute the literature, and arise when authors don’t check how their plot labels render. @fig-xlab b-d show alternatives:  
+Another way to be unclear is to make your axis labels unreadable. Often, labels for categorical variables are quite long, potentially running over each other and making them difficult to read. Poor plots like @fig-xlab a pollute the literature, and arise when authors don’t check how their plot labels render. @fig-xlab b-d show alternatives:  
 
 - **b** Abbreviates to prevent labels from jumbling into each other. This definitely helps, but now the reader must think for a bit to connect the label to the actual variable.   
 - **c** Rotates the labels 90 degrees. This too is helpful, but we rarely read at this angle.   
@@ -169,7 +167,7 @@ include_graphics("../../figs/summarizing_data/data_viz/xlab-1.png")
 
 ### Clear Plots Are Consistent
 
-Visual consistency across figures can support storytelling, or undermine it when neglected. In a project with multiple plots, visual consistency helps readers follow your story. Unfortunately, R doesn’t remember color assignments unless you explicitly set them. This becomes a problem when you subset data - for example, plotting just two groups from an earlier plot that included six.
+In a project with multiple plots, visual consistency (e.g. having a consistent color for each level of a categorical variable) helps readers follow your story. Unfortunately, R doesn’t remember color assignment. This becomes a problem when you subset data - for example, plotting just two groups from an earlier plot that included six.
 
 In @fig-consistent a, South America and Asia appear in new default colors (blue and red), breaking the visual connection to earlier plots (e.g. @fig-xlab) where they were pink and gold. This disrupts the reader’s expectations. You can fix this by explicitly assigning colors, as shown in b, or go further and order the legend to match the plot layout, as in c.
 
@@ -180,10 +178,6 @@ In @fig-consistent a, South America and Asia appear in new default colors (blue 
 #| echo: FALSE
 include_graphics("../../figs/summarizing_data/data_viz/consistent.png")
 ```
-
-:::fyi
-Maintaining consistency in color mapping, as shown in @fig-consistent c, and sorting labels sensibly makes plots even easier to process.
-:::
 
 
 
@@ -198,11 +192,7 @@ Maintaining consistency in color mapping, as shown in @fig-consistent c, and sor
 include_graphics("../../figs/summarizing_data/data_viz/directlab-1.png")
 ```
 
-@fig-direct improves on @fig-consistent c by using direct labeling instead of a legend. Readers no longer need to scan over to the legend, decode which color is which, and then return to the data to interpret what they’re seeing. Instead, the category labels are placed right on the plot, where the data are. This reduces cognitive load, and brings the readers' attention where it belongs -- the data.
-
-
-
-                                                                                         
+@fig-direct improves on @fig-consistent c by using direct labeling instead of a legend. By placing category labels right on the plot, we allow readers to focus on the data, instead of thinking about which color means what.                                                       
 
 
 
