@@ -35,24 +35,27 @@ knitr::opts_chunk$set(echo = TRUE)
 
 **Motivating Scenario:**
 
-You've just completed a big analysis and created a clear, honest `ggplot` figure that perfectly shows your main result. Now you realize you have to give a talk, write a paper, and present a poster. You're thinking about just using the same plot for each case, but realize that, for example, no one will be able to read your axes labels if you present your plots in a talk. So now you want to customize your plot for the medium of presentation.\
+You've just completed a big analysis and created a clear, honest `ggplot` figure that perfectly shows your main result. Now you realize you have to give a talk, write a paper, and present a poster. You're thinking about just using the same plot for each case, but realize that, for example, no one will be able to read your axis labels if you present your plots in a talk. So now you want to customize your plot for the medium of presentation.\
 
 **Learning Goals: By the end of this subchapter, you should be able to:**
 
-1.  **Adopt a strategic mindset** for data visualization by recognizing that the "best" plot depends on its context and tailoring your design to the specific demands of the medium (e.g., talk, poster, paper).
+1.  **Tailor your plot design** to the medium (e.g., talk, poster, paper).
 
-2.  **Prepare publication-quality figures for scientific papers** by:
-    * Combining multiple plots into a single, cohesive multi-panel figure using `patchwork`.
-    * Applying clean, professional themes like `theme_bw()` or `theme_classic()`.
+2.  **Prepare publication-quality figures for scientific papers** by:     
+
+    * Combining multiple plots into a single, cohesive multi-panel figure using `patchwork`.    
+    * Using appropriate "themes" -- either built into ggplot2 or your own.     
     * Formatting labels with mathematical symbols or italics using [`expression()`](https://stat.ethz.ch/R-manual/R-devel/library/grDevices/html/plotmath.html) and/or [`ggtext`](https://wilkelab.org/ggtext/articles/introduction.html).
 
-3.  **Design effective plots for live presentations** like talks and posters by:
-    * Dramatically increasing text size for readability from a distance using `theme()`.
-    * Using attention-grabbing visuals (like icons or isotype plots) to stand out in a crowded poster hall.
+3.  **Design effective plots for live presentations** like talks and posters by:   
 
-4.  **Enhance plots for digital mediums** by:
-    * Making plots interactive with packages like `plotly` and `highcharter`.
-    * Designing clear, compelling infographic components that tell a single, powerful story.
+    * Changing font size using the [`theme()`](https://ggplot2.tidyverse.org/reference/theme.html) function.
+    * Using attention-grabbing visuals (like icons or isotype plots) to stand out when needed.
+
+4.  **Enhance plots for digital mediums** by:    
+
+    * Making plots interactive with packages like `plotly` and `highcharter`.    
+    * Designing infographics that honestly tell a clear story.
 
 5.  **Know when to be pragmatic** by deciding between a pure-R solution and using graphics software for final, one-off annotations and design touches.
 
@@ -72,7 +75,7 @@ Here, we'll go over how to customize your plots in R for a few of these common f
 :::protip
 **Make your life easier by knowing when you can skip doing it in R.**
 
-R is great because it is reproducible and dependable.  What's more,  once you can do something in R, it's pretty straightforward to apply that skill to a new dataset. This comes in handy  when you'll be doing the same task a bunch. But figuring out how to do a very specific, one-off tweak in R can be a huge time sink, and sometimes it makes more sense to make final touches in powerpoint, illustrator, or photoshop than to figure it out in R. Before you spend hours on a minor customization, ask yourself a few questions. Here is the guidance I use when making this decision:
+R is great because it is reproducible and dependable.  What's more,  once you can do something in R, it's pretty straightforward to apply that skill to a new dataset. This comes in handy  when you'll be doing the same task a bunch. But figuring out how to do a very specific, one-off tweak in R can be a huge time sink, and sometimes it makes more sense to make final touches in Power Point, Illustrator, or Photoshop than to figure it out in R. Before you spend hours on a minor customization, ask yourself a few questions. Here is the guidance I use when making this decision:
 
 * **Frequency:** Will I do this sort of thing more than a handful of times? If so, I try to figure it out in R. If it's a one-off task, I often don't.  
 * **Time Investment:** How long will this take to figure out in R versus doing it "by hand" in e.g. PowerPoint? If a manual edit in  PowerPoint takes five minutes, that's often smarter than spending two hours wrestling with code for a minor annotation.
@@ -89,7 +92,7 @@ R is great because it is reproducible and dependable.  What's more,  once you ca
 
 #### Unfolding the narrative 
 
-**We previously saw that talks offer a great opportunity to walk your audience through a plot as you build it up one step at a time.** We also saw that as you do so you can provide the audience with plausible alternative outcomes and how we would interpret them biologically. You can achieve this by working through your ggplot code slowly (e.g. initially exclude `geom_point()` etc) and using [`annotate()`](https://ggplot2.tidyverse.org/reference/annotate.html) or even Powerpoint to add alternative outcomes. 
+**We previously saw that talks offer a great opportunity to walk your audience through a plot as you build it up one step at a time.** We also saw that as you do so you can provide the audience with plausible alternative outcomes and how we would interpret them biologically. You can achieve this by working through your ggplot code slowly (e.g. initially exclude `geom_point()` etc) and using [`annotate()`](https://ggplot2.tidyverse.org/reference/annotate.html) or even Power Point to add alternative outcomes. 
 
 #### Making things BIG (literally)
 
@@ -117,7 +120,7 @@ initial_plot <- hz_phenos |>
   filter(ssp != "X?")      |>
   mutate(ssp = case_when(ssp == "P"~ "parviflora",
                          ssp == "X"~ "xantiana"))|>
-  ggplot(aes(x = site, y = area, color = site)) +
+  ggplot(aes(x = site, y = area, color = ssp)) +
   geom_jitter(width = 0.1, height = 0.0, size = 3, alpha = 0.7) +
   stat_summary(fun.data = "mean_cl_normal", 
                geom = "errorbar", 
@@ -151,7 +154,7 @@ initial_plot <- hz_phenos |>
   filter(ssp != "X?")      |>
   mutate(ssp = case_when(ssp == "P"~ "parviflora",
                          ssp == "X"~ "xantiana"))|>
-  ggplot(aes(x = site, y = area, color = site)) +
+  ggplot(aes(x = site, y = area, color = ssp)) +
   geom_jitter(width = 0.1, height = 0.0, size = 3, alpha = 0.7) +
   stat_summary(fun.data = "mean_cl_normal", 
                geom = "errorbar", 
@@ -185,7 +188,6 @@ Below is an interactive R session to get you started on this!
 #| eval: false
 #| column: margin
 initial_plot +
-   theme_linedraw()+
   theme(axis.text.x =  element_text(size = 18), 
         axis.title.x = element_text(size = 25),
         axis.title.y = element_text(size = 25),
@@ -210,7 +212,7 @@ initial_plot
 :::
 
 :::protip
-`ggplot2` has several built-in themes (like `theme_linedraw()` I added above) built into `ggplot2`. Read more [here](https://ggplot2.tidyverse.org/reference/ggtheme.html). Additional packages like  [`ggthemes`](https://github.com/jrnold/ggthemes#) or  [`hrbrthemes`](https://github.com/hrbrmstr/hrbrthemes) have even more options. 
+`ggplot2` has several built-in themes. Read more [about these themes here](https://ggplot2.tidyverse.org/reference/ggtheme.html). Additional packages like  [`ggthemes`](https://github.com/jrnold/ggthemes#) or  [`hrbrthemes`](https://github.com/hrbrmstr/hrbrthemes) have even more options. 
 
 As we did above, we can customize these themes - but be sure to do this after running the theme. For example, the code below makes a large x-axis title with `theme_linedraw`.
 
@@ -248,7 +250,7 @@ Revisit the code above to see this for yourself.
 
 - Below I show how you can add images as data points with the [`ggimage`](https://github.com/GuangchuangYu/ggimage?tab=readme-ov-file) package.    
 
-- In the previous edition of this book, I showed how you could make bargraphs with pictures (so called "[isotype plots](https://richardbrath.wordpress.com/2020/10/03/the-transformation-of-isotype/)") with the [ggtextures package](https://github.com/clauswilke/ggtextures). Read my previous text [here](https://bookdown.org/ybrandvain/Applied_Biostats_2024/11-impRoving_R_figuRes.html#posters).  
+
 
 ```{r}
 #| message: false
@@ -276,7 +278,7 @@ ggplot(plot_data,aes(x = ssp, y = area)) +
       size  = .1) +
     geom_jitter( aes(color = ssp), size = 2, alpha = .2, width = .4, height = 0)+
     facet_wrap(~site, ncol=4)+
-    scale_y_continuous(limits = c(0,2.5))+
+    coord_cartesian(ylim = c(0, 2.5))+
     stat_summary(aes(color = ssp),
                  fun.data = "mean_cl_normal", 
                  geom = "errorbar", 
@@ -298,13 +300,13 @@ ggplot(plot_data,aes(x = ssp, y = area)) +
 
 ### Digital documents
 
-**For online documents**. Digital formats open up opportunities to engage readers with interactive graphs and animations, making data visualization more dynamic and accessible. Here are some powerful tools to consider:     
+**Digital formats** provide  opportunities to engage readers with interactive graphs and animations. Here are some packages to help generate engaging, interactive figures    
 
-- The [Shiny](https://shiny.rstudio.com/) package allows you to build interactive web applications that let users update graphs, tables, and other visual outputs in real-time, facilitating exploratory data analysis and the creation of interactive dashboards.     
+- The [Shiny](https://shiny.posit.co/) package allows you to build interactive web applications that let users update graphs, tables, and other visual outputs in real-time, facilitating exploratory data analysis and the creation of interactive dashboards.     
    
-- [gganimate](https://gganimate.com/index.html) enables the creation of animations, bringing your data to life and capturing your audience’s attention more effectively.  I used this package to make all of the gifs throughout this book.     
+- [gganimate](https://gganimate.com/index.html) enables the creation of animations. Animations can be fun, and can capture the attention of your audience, but remember not to get carried away. Use animation when appropriate, don't spend time thinking about how to fit your data into  an animation. 
    
-- Other packages, such as [`plotly`](https://plotly.com/ggplot2/getting-started/), [`ggiraph`](https://davidgohel.github.io/ggiraph/), [`rbokeh`](https://hafen.github.io/rbokeh/articles/rbokeh.html), and [`highcharter`](https://jkunst.com/highcharter/), offer additional capabilities for creating interactive and visually engaging graphs. These tools make it easy for users to explore your data in a more hands-on way. For example, Figure @fig-highcharter shows an interactive plot that focuses on a specific penguin species when you hover over its points.
+- Other packages, such as [`plotly`](https://plotly.com/ggplot2/getting-started/), [`ggiraph`](https://davidgohel.github.io/ggiraph/), and [`highcharter`](https://www.highcharts.com/blog/integration/highcharts-for-r-users/), allow for different types of interactive plots. @fig-highcharter shows an interactive plot that focuses on a specific penguin species when you hover over its points.
 
 For more information, check out the [*Interactive Graphs*](https://rkabacoff.github.io/datavis/Interactive.html) chapter in *Modern Data Visualization with R* [@kabacoff2024]. For deeper exploration, see the book [*Interactive Web-Based Data Visualization with R, plotly, and shiny*](https://plotly-r.com/) [@sievert2020].
 
@@ -325,7 +327,7 @@ hchart(penguins, "scatter", hcaes(x = flipper_length_mm,
 
 ### For Scientific Papers: Polishing for Publication
 
-Scientific papers have specific conventions, and your plots should meet them to look professional and be clearly understood. As discussed in the previous section (read the bit on Brown M&Ms) scientists often judge a paper based on features of figures. So be sure to invest time in cleaning up the theme, precisely formatting labels with italics or mathematical symbols, and combining several plots into a single, multi-panel figure. 
+Scientific papers have specific conventions, and your plots should meet them to look professional and be clearly understood. As discussed in the earlier section (read the bit on Brown M&Ms) scientists often judge a paper based on features of figures. So be sure to invest time in cleaning up the theme, precisely formatting labels with italics or mathematical symbols, and combining several plots into a single, multi-panel figure. 
 
 
 ---
@@ -334,9 +336,9 @@ Scientific papers have specific conventions, and your plots should meet them to 
 
 Often, a single figure in a paper needs to tell a complex story by showing multiple views of the data. The [`patchwork`](https://patchwork.data-imaginist.com/) package is the best tool for this job. It lets you combine separate `ggplot` objects into a single, publication-ready figure with panel labels (A, B, C, etc.). 
 
-In @fig-patchwork we create three different plots from our Clarkia hybrid zone data and then combine them into one figure. Doing so, I highlight some tricks of [`patchwork`](https://patchwork.data-imaginist.com/):   
+In @fig-patchwork we create three different plots from our *Clarkia* hybrid zone data and then combine them into one figure. As I do this, I highlight some tricks of [`patchwork`](https://patchwork.data-imaginist.com/):   
 
-- The + sign combines plots right to left (but sometimes you need to give it [further directions](https://patchwork.data-imaginist.com/reference/plot_layout.html?q=plot_layout#value)).   
+- The + sign combines plots left to right (but sometimes you need to give it [further directions](https://patchwork.data-imaginist.com/reference/plot_layout.html?q=plot_layout#value)).   
 - The / sign combines plots up and down (but sometimes you need to give it [further directions](https://patchwork.data-imaginist.com/reference/plot_layout.html?q=plot_layout#value)).  
 - [`plot_layout(guides = "collect")`](https://patchwork.data-imaginist.com/reference/plot_layout.html?q=plot_layout#value) combines like legends to minimize redundancy and prevent wasted space.  
 -  [`plot_annotation(tag_levels = 'A')`](https://patchwork.data-imaginist.com/reference/plot_annotation.html?q=plot_annotation#value) adds  letters to plots.  
@@ -345,27 +347,28 @@ Read the [documentation](https://patchwork.data-imaginist.com/articles/patchwork
 
 ```{r}
 #| fig-height: 6
-#| fig-cap: "A multi-panel figure created with the patchwork package to provide a comprehensive view of two floral traits in Clarkia subspecies. (A) A density plot showing the distribution of Herkogamy, revealing that subspecies 'P' (red) has much lower values than 'X' (green). (B) A similar density plot for Protandry. (C) A scatter plot revealing the positive correlation between the two traits. This combined view effectively shows both the individual trait distributions and their relationship in a single figure."
+#| fig-cap: "A multi-panel figure created with the patchwork package to show two floral traits in Clarkia subspecies. (A) A density plot showing the distribution of Herkogamy, revealing that subspecies 'P' (red) has much lower values than 'X' (green). (B) A similar density plot for Protandry. (C) A scatter plot revealing the positive correlation between the two traits. This plot shows both the individual trait distributions and their relationship in a single figure."
 #| fig-alt: "A figure with three panels labeled A, B, and C. Panels A and B are density plots, showing a tall, narrow red peak near zero and a lower, wider green distribution for Herkogamy and Protandry, respectively. Panel C is a scatter plot showing a large cluster of red points in the bottom-left corner (low values) and a dispersed cloud of green points at higher values. A legend indicates red is subspecies P and green is X."
 #| label: fig-patchwork
 #| code-fold: true
 #| message: false
 #| warning: false
-#| code-summary: "Making mutli-panel plots with patchwork"
-# Create plot 1: A density plot of petal area
-p1 <- ggplot(hz_phenos, aes(x = herk, fill = ssp)) +
+#| code-summary: "Making multi-panel plots with patchwork"
+hz_phenos2 <- dplyr::filter(hz_phenos, ssp != "X?")
+# Create plot 1: A density plot of herkogamy
+p1 <- ggplot(hz_phenos2, aes(x = herk, fill = ssp)) +
   geom_density(alpha = 0.7) +
   theme_bw() +
   labs(subtitle = "Distribution of Herkogamy",  x =  "Herkogamy")
 
 # Create plot 2: A density plot of protandry
-p2 <- ggplot(hz_phenos, aes(x = prot, fill = ssp)) +
+p2 <- ggplot(hz_phenos2, aes(x = prot, fill = ssp)) +
   geom_density(alpha = 0.7) +
   theme_bw() +
   labs(subtitle = "Distribution of Protandry", x = "Protandry")
 
 # Create plot 3: A scatter plot of two traits
-p3 <- ggplot(hz_phenos, aes(x = prot, y = herk, color = ssp)) +
+p3 <- ggplot(hz_phenos2, aes(x = prot, y = herk, color = ssp)) +
   geom_point(alpha = 0.7, size = 3, show.legend = FALSE) +
   theme_bw() +
   labs(subtitle = "Trait Correlation", x = "Protandry", y = "Herkogamy")
@@ -388,7 +391,7 @@ Scientific papers require precision in labels. This can mean adding mathematical
 - Using the [`expression()`](https://stat.ethz.ch/R-manual/R-devel/library/grDevices/html/plotmath.html)  function, which is more "classic R" but a bit of a pain. 
 
 :::aside
-**html help** I don't know how to write greek letter or whatever in html. Luckily you can consult these resources (for html [math symbols](https://www.toptal.com/designers/htmlarrows/math/) and html for [Greek letters](https://www.htmlhelp.com/reference/html40/entities/symbols.html) ) or ask a chatbot to help!
+**html help** I don't know how to write Greek letters or whatever in html. Luckily you can consult these resources (for html [math symbols](https://www.toptal.com/designers/htmlarrows/math/) and html for [Greek letters](https://www.htmlhelp.com/reference/html40/entities/symbols.html) ) or ask a chatbot to help!
 :::
 
 Unfold the code below to see the  [`ggtext`](https://wilkelab.org/ggtext/) approach I used to make @fig-ital. Note however, that you will likely run into code doing it a different way elsewhere.    
@@ -418,13 +421,12 @@ hz_phenos_formatted <- hz_phenos |>
 ggplot(hz_phenos_formatted, aes(x = area, fill = ssp_name)) +
   geom_histogram(bins = 15, color = "white", alpha = 0.8) +
   facet_wrap(~ssp_name) +
-  theme_linedraw() +
   labs(y = "Frequency",
        x = "Petal Area  (in mm<sup>2</sup>)",
        fill = "Subspecies") +
   theme(strip.text = element_markdown(size =18), # Use element_markdown() to render italics
         legend.text = element_markdown(),# Use element_markdown() to render italics
-        axis.title = element_markdown(size = 15),
+        axis.title.x = element_markdown(size = 15),
         legend.position = "bottom")  
 ```
 
@@ -434,7 +436,7 @@ ggplot(hz_phenos_formatted, aes(x = area, fill = ssp_name)) +
 
 #### Using Publication-Ready Themes
 
-The default `ggplot2` theme with its grey background is great for data exploration, but it's not the standard for formal publications. Part of this goes back to the "brown M&M thing" - readers trust  authors who make conscious decisions rather than defaulting to pre-set options. So, a standard step in making "publication-ready" plot is to apply a cleaner, simpler theme. As shown in @fig-theme, functions like `theme_bw()`, `theme_classic()`, or `theme_minimal()` can help! (see above). 
+The default `ggplot2` theme with its grey background is great for data exploration, but it's not the standard for formal publications. Part of this goes back to the "brown M&M thing" - readers trust  authors who make conscious decisions rather than defaulting to pre-set options. So, a standard step in making a "publication-ready" plot is to apply a cleaner, simpler theme. As shown in @fig-theme, functions like `theme_bw()`, `theme_classic()`, or `theme_minimal()` can help! (see above). 
 
 
 
@@ -479,9 +481,9 @@ Be sure to use a consistent theme throughout the manuscript.
 
 So far, we have focused on making excellent charts for scientific communication. But what if you need to explain your findings to the public, on a website, or in a report for a general audience? That's when you move from a chart to an infographic. 
 
-While a scientific plot must show the full, transparent distribution of data, an infographic often simplifies the view to make a single message more powerful and clear.  An infographic is much like poster presentation but with fewer details -- it should grab attention and  make a clear point and assume the audience trusts us. This means shifting your priorities from showing comprehensive data to communicating one single, powerful message. While we don't lie with infographics, our goal is to make the point clear, and not worry as much about transparency. 
+While a scientific plot must show the full, transparent distribution of data, an infographic often simplifies the view to send a single clear message.  An infographic is much like a poster presentation but with fewer details -- it should grab attention and  make a clear point and assume the audience trusts us. This means shifting your priorities from showing all the data to delivering a simple message. While you shouldn't lie with infographics, your goal is to make the point clear, and you should worry less about transparency. 
 
-Let's take our Clarkia hybrid zone data and create one component for an infographic. Our story is simple: **one subspecies has a larger petal area than the other.** Notice how the code below differs from our previous plots. We summarize the data before plotting, remove all axes, and use a bold title to state the main finding directly.  @fig-infographic is designed to be a self-contained story. 
+Let's take our *Clarkia* hybrid zone data and create one component for an infographic. Our story is simple: **one subspecies has a larger petal area than the other.** Notice how the code below differs from our previous plots. We summarize the data before plotting, remove numbers from the y-axis, and use a bold title to state the main finding directly.  @fig-infographic is designed to be a self-contained story. 
 
 ```{r}
 #| fig-height: 9
@@ -490,8 +492,8 @@ Let's take our Clarkia hybrid zone data and create one component for an infograp
 #| warning: false
 #| code-summary: "Making an infographic"
 #| label: fig-infographic 
-#| fig-cap: "An example of an infographic component created from the *Clarkia* dataset. The plot uses horizontal bars and direct labels to clearly show that *xantiana* has a larger average petal area than *parviflora* at each of the four field sites. Including photographs of the flowers makes the comparison more tangible and engaging for a general audience."
-#| fig-alt: "An infographic titled 'Clarkia xantiana Has Larger Petals.' The main chart is split into four horizontal panels, one for each site: S22, S6, SAW, and SM. Each panel contains two horizontal bars comparing 'parviflora' (gray) and 'xantiana' (blue). The blue 'xantiana' bar is consistently longer than the gray 'parviflora' bar in every panel. Each bar is directly labeled with its numerical value. Below the chart are two photographs: a pinkish flower labeled 'parviflora' and a lavender flower labeled 'xantiana'."
+#| fig-cap: "An example of an infographic component created from the *Clarkia* dataset. The plot uses vertical bars and direct labels to clearly show that *xantiana* has a larger average petal area than *parviflora* at each of the four field sites. Including pictures of the flowers makes the comparison more engaging for a general audience."
+#| fig-alt: "An infographic titled 'Clarkia xantiana Has Larger Petals.' The main chart is split into four horizontal panels, one for each site: S22, S6, SAW, and SM. Each panel contains two vertical bars comparing 'parviflora' (gray) and 'xantiana' (blue). The blue 'xantiana' bar is consistently longer than the gray 'parviflora' bar in every panel. Each bar is directly labeled with its numerical value. Below the chart are two photographs: a pinkish flower labeled 'parviflora' and a lavender flower labeled 'xantiana'."
 
 library(dplyr)
 library(ggplot2)
@@ -505,14 +507,13 @@ summary_data <- hz_phenos |>
   mutate(ssp_name = if_else(ssp == "P", "parviflora", "xantiana"))
 
 # 2. Build the infographic-style plot
-ggplot(summary_data, aes(x = ssp_name, y = mean_area, fill = ssp_name, size = mean_area)) +
+ggplot(summary_data, aes(x = ssp_name, y = mean_area, fill = ssp_name)) +
     geom_col(width = 0.6, show.legend = FALSE) +
     # Add direct labels with formatted numbers
     geom_text(
         y=0,
-        aes(label = number(mean_area, accuracy = 0.01)),
+        aes(label = number(mean_area, accuracy = 0.01), size = mean_area),
         vjust = -0.2, # Nudge text just above the bar
-      #  size = 7,
         fontface = "bold",
       show.legend = FALSE
     ) +
@@ -528,9 +529,8 @@ ggplot(summary_data, aes(x = ssp_name, y = mean_area, fill = ssp_name, size = me
     theme_void() +
     labs(
         title = "Clarkia xantiana Has Larger Petals",
-        subtitle = "Average petal area for two Clarkia subspecies across all sites.",
-        x = NULL, y = "petal area" # We don't need axis titles
-    ) +
+        subtitle = "Average petal area for two Clarkia subspecies.",
+        x = NULL, y = "petal area"     ) +
     # Start with a completely blank theme and add back only what we need
     theme(
         plot.title = element_text(size = 22, face = "bold", hjust = 0.5, margin = margin(b = 10)),
@@ -540,6 +540,6 @@ ggplot(summary_data, aes(x = ssp_name, y = mean_area, fill = ssp_name, size = me
         strip.text =  element_text(size = 18, angle = 270),
         # Add a buffer around the plot
         plot.margin = margin(15, 15, 15, 15),
-        panel.border = element_rect(color = "pink", fill = NA, size = 1))+
+        panel.border = element_rect(color = "pink", fill = NA, linewidth = 1))+
     facet_grid(site~., labeller = "label_both")
 ```
