@@ -21,7 +21,7 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
 
-**Motivating Scenario:** You have figured out the story in the data. Before getting sucked into the ggplot vortex, step back, and consider who’s going to see this plot, and how are they going to see it? Undesrtanding your audience is the key to making a great plot. 
+**Motivating Scenario:** You have figured out the story in the data. Before getting sucked into the ggplot vortex, step back, and consider who’s going to see this plot, and how are they going to see it? Understanding your audience is the key to making a great plot. 
 
 **Learning Goals: By the end of this subchapter, you should be able to:**   
 
@@ -144,7 +144,7 @@ include_url("https://ybrandvain.github.io/flipbooks/talk_plot_flipbook.html")
 ```{r}
 #| echo: false
 #| label: fig-postersesh
-#| fig-cap: "(A) A typical hectic scientific poster session. (B) A redesigned scatterplot of Iris data intended for a poster. This plot uses big points, direct labeling, and pictures of the flowers to get the poster notices and make the plot easy to understand."
+#| fig-cap: "(A) A typical hectic scientific poster session. (B) A redesigned scatterplot of Iris data intended for a poster. This plot uses big points, direct labeling, and pictures of the flowers to get the poster noticed and make the plot easy to understand."
 #| fig-alt: "Side-by-side panels. Panel A shows a crowded scientific conference poster session with many people browsing posters in a packed hall. Panel B is a scatterplot of Iris flower data with Sepal Length on the x-axis and Petal Length on the y-axis. Three species are plotted with large colored points and distinct shapes: red circles for I. setosa, blue triangles for I. versicolor, and green squares for I. virginica. Each species is directly labeled in matching color and accompanied by a small photograph of the corresponding flower."
 include_graphics("../../figs/summarizing_data/data_viz/poster_image.png")
 ```
