@@ -74,7 +74,7 @@ df_ratios <- df_students %>%
 
 **Motivating Scenario:**
 
-You're proud of yourself for successfully creating a plot with `ggplot2`. But looking at it, you realize it's not particularly good, and that the plot breaks many of the dataviz guidelines we went over in the last chapter. Now you want to go from this basic plot to a good which clearly and honestly shows your results.   
+You're proud of yourself for successfully creating a plot with `ggplot2`. But looking at it, you realize it's not particularly good, and that the plot breaks many of the dataviz guidelines we went over in the last chapter. Now you want to go from this basic plot to a good one that clearly and honestly shows your results.   
 
 **Learning Goals: By the end of this subchapter, you should be able to:**
 
@@ -104,14 +104,14 @@ You're proud of yourself for successfully creating a plot with `ggplot2`. But lo
 
 ## Making Clear Plots in R
 
-In the previous chapter we discussed that clear plots  (*1*) Have Informative and Readable Labels (*2*) Minimize cognitive burden, (*3*) Make points obvious, and (*4*) Avoid distractions. In this subsection, we focus on how to accomplish these goals in ggplot. 
+In the previous chapter we discussed that clear plots  (*1*) Have informative and readable labels, (*2*) Minimize cognitive burden, (*3*) Make points obvious, and (*4*) Avoid distractions. In this subsection, we focus on how to accomplish these goals in ggplot. 
 
 To do so, we initially focus on a truly heinous plot, which aims to compare petal area across field sites and subspecies. We can see that @fig-bad is basically unreadable:  
 
 - We can't tell which data point is associated with which category. 
 - The x-axis labels bump into each other, so we can't read them anyway.   
 - How are there negative values for area?   
-- The meaning of  `area` `site_ssp`, `ssp`, `P`, `X`, and `X?` are unclear.   
+- The meaning of  `area`, `site_ssp`, and `ssp` is unclear.   
 - It's hard to follow patterns (but there are some bigger things and lower things)!   
 
 So, we give it a "makeover" to turn it into a solid explanatory plot. 
@@ -136,7 +136,7 @@ hz_phenos <- read_csv(hz_pheno_link) |>
 
 ```{r}
 #| label: fig-bad
-#| fig-cap: "Our starting plot. The x-axis labels are unreadable, and the legend labels are unclear, data points are all over the place."
+#| fig-cap: "Our starting plot. The x-axis labels are unreadable, the axis titles are unclear, and data points are all over the place."  
 #| fig-alt: "A scatter plot with 'area' on the y-axis and 'site_ssp' on the x-axis. Black data points are scattered vertically for numerous categories. The text labels for the categories on the x-axis are so long and close together that they overlap into an unreadable black mass."
 #| message: false
 #| warning: false
@@ -153,8 +153,8 @@ After improving this plot and considering alternatives, we conclude by introduci
 
 The first problem to solve is the overlapping text. There are two possible solutions: 
 
-- Flipping the x and y axes is my favorite solution because so the long labels have room to breathe on the y-axis (Panel: *Switch x & y*).  
-- Rotating the labels on the x-axis is also acceptable, but can be a pain in the neck (Panel: *Rotate X label*).   
+- Flipping the x and y axes is my favorite solution because the long labels have room to breathe on the y-axis (Panel: *Switch x & y*).  
+- Rotating the labels on the x-axis is also acceptable, but can be a pain in the neck (Panel: *Rotate X labels*).   
 
 
 
@@ -202,7 +202,7 @@ ggplot(hz_phenos, aes(x = site_ssp, y = area)) +
 
 ```{r}
 #| label: fig-badflipped
-#| fig-cap: "Our starting plot - now with flipped axes. The legend labels are unclear, data points are all over the place, but now we can read the categories, so that's something."
+#| fig-cap: "Our starting plot - now with flipped axes. The axis titles are unclear and data points are all over the place, but now we can read the categories, so that's something."  
 #| fig-alt: "A scatter plot with 'area' on the x-axis and 'site_ssp' on the y-axis. Black data points are scattered vertically for numerous categories. The text labels for the categories on the y-axis can now be read! But patters are still unclear."
 #| message: false
 #| warning: false
@@ -222,7 +222,7 @@ Here is the alternative solution in which we can rotate the x-axis labels, which
 
 ```{r}
 #| label: fig-badrotate
-#| fig-cap: "Our starting plot - now with rotated x-labels. The legend labels are unclear, data points are all over the place, but now we can read the categories, so that's something."
+#| fig-cap: "Our starting plot - now with rotated x-labels. The axis titles are unclear and data points are all over the place, but now we can read the categories, so that's something."
 #| fig-alt: "A scatter plot with 'area' on the y-axis and 'site_ssp' on the x-axis. Black data points are jittered. The text labels for the categories on the x-axis can now be read! But patters are still unclear."
 #| message: false
 #| warning: false
@@ -261,7 +261,7 @@ ggplot(hz_phenos, aes(x = area, y = site_ssp)) +
 
 ```{r}
 #| label: fig-clearlabs1
-#| fig-cap: "Our starting plot - now with flipped axes and better labels. The legend labels are unclear, data points are all over the place, but now we can read the categories and know what X and Y mean, so that's something."
+#| fig-cap: "Our starting plot - now with flipped axes and better labels. Data points are still all over the place, but now we can read the categories and know what X and Y mean, so that's something."
 #| fig-alt: "A scatter plot with 'area' on the x-axis and 'site_ssp' on the y-axis. Black data points are scattered vertically for numerous categories. The text labels for the categories on the y-axis can now be read, and the meaning of X and Y are now clear! But patters are still unclear."
 #| message: false
 #| warning: false
@@ -324,7 +324,7 @@ ggplot(hz_phenos, aes(x = area, y = site_ssp, color = ssp)) +
   labs(x = "Petal area (mm^2)", 
        y = "Site and subspecies combination", 
        color = "subspecies")+
-  scale_color_manual(values = c("yellow", "red3", "cornflowerblue"),
+  scale_color_manual(values = c("yellow3", "red3", "cornflowerblue"),
                      breaks = c("X?", "X", "P"), 
                      labels = c("uncertain", "xantiana", "parviflora"))
 ```
@@ -335,7 +335,7 @@ ggplot(hz_phenos, aes(x = area, y = site_ssp, color = ssp)) +
 ::: {.callout-note collapse="true"}
 ## Choosing Your `ggplot2` Colors
 
-There are many "color palettes" available in R to add some fun to you figures. Check out these options, but be sure to check for accessibility (the [`colorblindcheck` package](https://jakubnowosad.com/colorblindcheck/) can help).
+There are many "color palettes" available in R to add some fun to your figures. Check out these options, but be sure to check for accessibility (the [`colorblindcheck` package](https://jakubnowosad.com/colorblindcheck/) can help).
 
 * **`RColorBrewer`**: This option comes with `ggplot2`. Use [`scale_fill_brewer()`](https://ggplot2.tidyverse.org/reference/scale_brewer.html) or [`scale_color_brewer()`](https://ggplot2.tidyverse.org/reference/scale_brewer.html) for a wide range of well-designed sequential, qualitative, and diverging palettes.
 
@@ -350,18 +350,18 @@ There are many "color palettes" available in R to add some fun to you figures. C
 
 ### Making Patterns Clear   
 
-We've come a long way from @fig-bad -- @fig-clearlabscolor is much improved, and we can now see the *xantiana* likely has larger petals than *parviflora*. But it's still hard to make much sense of these data. Let's further clarify this plot.
+We've come a long way from @fig-bad -- @fig-clearlabscolor is much improved, and we can now see that *xantiana* likely has larger petals than *parviflora*. But it's still hard to make much sense of these data. Let's further clarify this plot.
 
 #### Step 4: Choosing the Appropriate jitter   
 
-A huge problem with this plot are that data points are spread all over the place, because we used the `geom_jitter()` function. At times jittering points is a good way to prevent over-plotting - but it can be a problem when jittered points change our data or make patterns unclear.  In our case jittering introduces both issues: 
+A huge problem with this plot is that data points are spread all over the place, because we used the [`geom_jitter()`](https://ggplot2.tidyverse.org/reference/geom_jitter.html) function. At times jittering points is a good way to prevent over-plotting - but it can be a problem when jittered points change our data or make patterns unclear.  In our case jittering introduces both issues: 
 
 - Because of the large jitter height, data points aren't lined up with their category.  
 - Because of the large jitter width, data points are wrong (notice the negative values for petal area.)
 
 There are two solutions: 
 
-**1. Use `geom_point()`:** I always use geom_point when x, and y are continuous variables. In such cases using **jitter actually changes our data, and should be avoided**.    
+**1. Use `geom_point()`:** I always use geom_point when x and y are continuous variables. In such cases using **jitter actually changes our data, and should be avoided**.    
 
 **2. Choose appropriate jitter sizes:** When an axis is categorical, jittering points along the axis makes sense, but 
 
@@ -376,11 +376,11 @@ There are two solutions:
 #| fig-cap: "This plot improves on previous figures by using color to show which data point came from which subspecies. Colors are chosen intentionally and default category names are replaced with legible names. We can now see the true petal area, and unambiguously determine which category a data point came from (while avoiding overplotting)"
 #| fig-alt: "A scatter plot with 'area' on the x-axis and 'site_ssp' on the y-axis. Data points are scattered and colored by subspecies. The text labels for the categories on the y-axis can now be read, and the meaning of X and Y are now clear! Points are now pretty good!"
 ggplot(hz_phenos, aes(x = area, y = site_ssp, color = ssp)) +
-  geom_jitter(width = 0, height =.25, size=3, slpha = .7)+
+  geom_jitter(width = 0, height =.25, size=3, alpha = .7)+
   labs(x = "Petal area (mm^2)", 
        y = "Site and subspecies combination", 
        color = "subspecies")+
-  scale_color_manual(values = c("yellow", "red3", "cornflowerblue"),
+  scale_color_manual(values = c("yellow3", "red3", "cornflowerblue"),
                      breaks = c("X?", "X", "P"), 
                      labels = c("uncertain", "xantiana", "parviflora"))
 ```
@@ -389,11 +389,11 @@ ggplot(hz_phenos, aes(x = area, y = site_ssp, color = ssp)) +
 
 We are really getting there! The previous plot shows the raw data clearly, but it's still hard to precisely estimate the mean petal area for each group or see the uncertainty in that estimate. Summary statistics can guide the reader's eye and make the main patterns more obvious.
 
-The [`stat_summary()`](https://ggplot2.tidyverse.org/reference/stat_summary.html)  function computes summaries for us and add them to our plot.  We'll explore two common approaches:
+The [`stat_summary()`](https://ggplot2.tidyverse.org/reference/stat_summary.html)  function computes summaries for us and adds them to our plot.  We'll explore two common approaches:
 
 
 - *Adding bars* to show the mean (Panel: *Adding a bar*).   
-- *Adding points and error bars* to show the mean and its uncertainty.(Panel: *Adding errorbars*).  
+- *Adding points and error bars* to show the mean and its uncertainty (Panel: *Adding errorbars*).  
 
 
 
@@ -420,7 +420,7 @@ ggplot(hz_phenos, aes(x = area, y = site_ssp, color = ssp)) +
   labs(x = "Petal area (mm^2)", 
        y = "Site and subspecies combination", 
        color = "subspecies")+
-  scale_color_manual(values = c("yellow", "red3", "cornflowerblue"),
+  scale_color_manual(values = c("yellow3", "red3", "cornflowerblue"),
                      breaks = c("X?", "X", "P"), 
                      labels = c("uncertain", "xantiana", "parviflora"))
 ```
@@ -431,9 +431,9 @@ ggplot(hz_phenos, aes(x = area, y = site_ssp, color = ssp)) +
 An alternative to bars is to show the mean and its uncertainty with a point and error bars. Here, we use stat_summary() again, we need to make some additional choices:  
 
 
-- *What the bars should show* I usually choose 95% Confidence intervals (more on that in a later chapter) with`fun.data = "mean_cl_normal"`.   
-   - **NOTE:** Standard errors, standard deviations, 95% confidence intervals and the like are all different things. But all can be shown with bars. So you must communicate what the bars represent. I usually do this in the figure legend.        
-- *How to display the uncertainty* I usually choose error bars `geom = "errorbar"` of modest width (`width = 0.25`), but `geom = pointrange` can work too.   
+- *What the bars should show* I usually choose 95% Confidence intervals (more on that in a later chapter) with `fun.data = "mean_cl_normal"`.   
+   - **NOTE:** Standard errors, standard deviations, 95% confidence intervals and the like are all different things. But all can be shown with bars. So you must communicate what the bars represent. I usually do this in the caption.        
+- *How to display the uncertainty* I usually choose error bars `geom = "errorbar"` of modest width (`width = 0.25`), but `geom = "pointrange"` can work too.   
    
    
 ```{r}
@@ -451,7 +451,7 @@ ggplot(hz_phenos, aes(x = area, y = site_ssp, color = ssp)) +
   labs(x = "Petal area (mm^2)", 
        y = "Site and subspecies combination", 
        color = "subspecies")+
-  scale_color_manual(values = c("yellow", "red3", "cornflowerblue"),
+  scale_color_manual(values = c("yellow3", "red3", "cornflowerblue"),
                      breaks = c("X?", "X", "P"), 
                      labels = c("uncertain", "xantiana", "parviflora"))
 ```
@@ -470,20 +470,20 @@ We have previously seen that the way we arrange our data can highlight key compa
 
 By default, R orders categorical variables alphabetically, which is rarely the most insightful arrangement. To make patterns stand out, you should order categories based on a meaningful value. Two such meaningful values are:   
 
-- **The order of categories** If categories are ordinal show them in their natural order. (e.g. Months should go in order). Some things aren't exactly ordinal but they may have an order that makes trends clear -- for example our *Clarkia* field sites go (roughly) from south to north, so that order makes sense.   
+- **The order of categories** If categories are ordinal, show them in their natural order. (e.g. Months should go in order). Some things aren't exactly ordinal but they may have an order that makes trends clear -- for example our *Clarkia* field sites go (roughly) from south to north, so that order makes sense.   
 - **The order of values** If categories cannot be sensibly arranged by something about them, it often helps to arrange them by a summary statistic, like the mean or median of the numeric response variable you are plotting. This makes patterns easiest to spot.    
 
 We can achieve either of these aims with functions in the [`forcats`](https://forcats.tidyverse.org/) package. This [pdf](https://raw.githubusercontent.com/rstudio/cheatsheets/main/factors.pdf) explains all the functions in the package, but most often I use:   
 
 :::aside   
-**NOTE** There is no connection between the order categories appear in a tibble and the order they are displayed in a plot. Changing the order of factors in a tibble will not change the way they are displayed in the tibble, and reordering observations in a tibble (e.g. with `arrange()`) will not  change their order in a plot.  
+**NOTE:** There is no connection between the order categories appear in a tibble and the order they are displayed in a plot.   Changing the order of the levels of factors in a tibble  (e.g. with [`fct_relevel()`](https://forcats.tidyverse.org/reference/fct_relevel.html)) will cahnge the plot, but not the way they are displayed in the tibble, and reordering observations in a tibble (e.g. with [`arrange()`](https://dplyr.tidyverse.org/reference/arrange.html)) will not  change their order in a plot. But after ordering the rows in the tibble with [`arrange()`](https://dplyr.tidyverse.org/reference/arrange.html), you can change the levels to reflect this order with [`fct_inorder()`](https://forcats.tidyverse.org/reference/fct_inorder.html).
 :::
 
 Let's give this a shot in our *Clarkia* hybrid zone dataset. 
 
 - First, let's reorder "by hand" with [`fct_relevel()`](https://forcats.tidyverse.org/reference/fct_relevel.html). 
 - Then, let's reorder by some value with [`fct_reorder()`](https://forcats.tidyverse.org/reference/fct_reorder.html).  
-- Finally, let's reorder first by subspecies, and then by latitude with [`fct_reorder2()`](https://forcats.tidyverse.org/reference/fct_reorder.html).
+- Finally, let's order by two things at once (first by subspecies, then by latitude) with [`arrange()`](https://dplyr.tidyverse.org/reference/arrange.html) and [`fct_inorder()`](https://forcats.tidyverse.org/reference/fct_inorder.html).
 
 
 
@@ -535,8 +535,8 @@ To place `S22 uncertain` first, use `fct_relevel(site_ssp, "S22 uncertain", afte
 
 ```{r}
 #| label: fig-uncertainfirst
-#| fig-cap: "A plot showing site and subspecies combinations with S22 uncertain last."
-#| fig-alt: "A horizontal bar plot where the y-axis categories are arranged so that S22 uncertain is last. Each bar has colored, jittered points overlaid, representing individual measurements."
+#| fig-cap: "A plot showing site and subspecies combinations with S22 uncertain first."
+#| fig-alt: "A horizontal bar plot where the y-axis categories are arranged so that S22 uncertain is first. Each bar has colored, jittered points overlaid, representing individual measurements."
 #| message: false
 #| warning: false
 
@@ -544,7 +544,7 @@ library(dplyr)
 library(forcats)
 library(ggplot2)
 
-# Reorder site_ssp placing S22 uncertain first
+# Reorder site_ssp placing S22 uncertain first  
 hz_phenos <- hz_phenos |>
     mutate(site_ssp = fct_relevel(site_ssp, "S22 uncertain", after = 0))
 
@@ -557,7 +557,7 @@ ggplot(hz_phenos, aes(x = area,
                alpha = 0.2) +
   geom_jitter(width = 0.0, height = 0.1, 
               size = 3, alpha = 0.7) +
-  labs(y = "Site & Subspecies (Ordered by Area)", x = "Petal Area")
+  labs(y = "Site & Subspecies", x = "Petal Area")
 ```
 
 
@@ -568,12 +568,12 @@ ggplot(hz_phenos, aes(x = area,
 
 
 
-We can use [`fct_reorder()`](https://forcats.tidyverse.org/reference/fct_reorder.html) to reorder categories by the area of some variable. Below, I include the code to reoder from smallest to largest petal area.  To get better with this approach, try the following challenges:   
+We can use [`fct_reorder()`](https://forcats.tidyverse.org/reference/fct_reorder.html) to reorder categories by the value of some variable. Below, I include the code to reorder from smallest to largest petal area.  To get better with this approach, try the following challenges:   
 
 - Reorder from biggest to smallest petal area by including `.desc = TRUE` in `fct_reorder()`.    
     - Solution  in @fig-areadesc.   
-- Reorder from smallest to biggest longitude (`lon`). .  
-    - Solution  in @fig-long.   
+- Reorder from smallest to biggest latitude (`lat`).    
+    - Solution  in @fig-lat.   
 
 
 *Note:* Due to space  considerations, this plot does not include all the best practices from above. Feel free to add them! 
@@ -598,12 +598,12 @@ ggplot(hz_phenos, aes(x = area,
 
 `r hide("Here's how to order by Descending Petal Area")` 
 
-To reorder the categories from the largest mean petal area to the smallest, we use `fct_reorder()` and set the `.desc = TRUE` argument. This flips the default ascending order.
+To reorder the categories from the largest median petal area to the smallest, we use `fct_reorder()` and set the `.desc = TRUE` argument. This flips the default ascending order.
 
 
 ```{r}
 #| label: fig-areadesc
-#| fig-cap: "A plot showing site and subspecies combinations ordered by mean petal area, from largest (bottom) to smallest (top)."
+#| fig-cap: "A plot showing site and subspecies combinations ordered by median petal area, from largest (bottom) to smallest (top)."
 #| fig-alt: "A horizontal bar plot where the y-axis categories are arranged so that the bars decrease in length from the bottom of the plot to the top. Each bar has colored, jittered points overlaid, representing individual measurements."
 #| message: false
 #| warning: false
@@ -634,16 +634,16 @@ ggplot(hz_phenos, aes(x = area,
 `r unhide()`
 
 
-`r hide("Here's how to order from smallest to biggest longitude")` 
+`r hide("Here's how to order from smallest to biggest latitude")` 
 
-To reorder by longitude, let's put that variable in!
+To reorder by latitude, let's put that variable in!
 
 
 
 ```{r}
-#| label: fig-long
-#| fig-cap: "A plot showing site and subspecies combinations ordered by mean longitude, from smallest (bottom) to largest (top)."
-#| fig-alt: "A horizontal bar plot where the y-axis categories are arranged by longitude. Each bar has colored, jittered points overlaid, representing individual measurements."
+#| label: fig-lat
+#| fig-cap: "A plot showing site and subspecies combinations ordered by median latitude, from smallest (bottom) to largest (top)."
+#| fig-alt: "A horizontal bar plot where the y-axis categories are arranged by latitude. Each bar has colored, jittered points overlaid, representing individual measurements."
 #| message: false
 #| warning: false
 
@@ -651,9 +651,9 @@ library(dplyr)
 library(forcats)
 library(ggplot2)
 
-# Reorder site_ssp by area, in descending order
+# Reorder site_ssp by latitude, in ascending order
 hz_phenos <- hz_phenos |>
-  mutate(site_ssp = fct_reorder(site_ssp, lon))
+  mutate(site_ssp = fct_reorder(site_ssp, lat))
 
 # Plot the reordered data
 ggplot(hz_phenos, aes(x = area,
@@ -664,26 +664,25 @@ ggplot(hz_phenos, aes(x = area,
                alpha = 0.2) +
   geom_jitter(width = 0.0, height = 0.1, 
               size = 3, alpha = 0.7) +
-  labs(y = "Site & Subspecies (Ordered by Area)", x = "Petal Area")
+  labs(y = "Site & Subspecies (Ordered by latitude)", x = "Petal Area")
 ```
 
 `r unhide()`
 
 #### Order by two things
 
-We can order by more than one thing with `fct_reorder2()`. Below I order, first by longitude and then by subspecies, but strangely to do so, we type `ssp` first and then `lon`. 
+To order by more than one thing, we first `arrange()` the rows the way we want, and then use [`fct_inorder()`](https://forcats.tidyverse.org/reference/fct_inorder.html) to set the factor levels to the order in which they now appear. Below, I order first by latitude and then by subspecies.
 
-
-
-**Challenge:** Change the code so that `site_ssp` is ordered first by subspecies and then by longitude.
- 
+**Challenge:** Change the code so that `site_ssp` is ordered first by subspecies and then by latitude.
  
 ```{webr-r}
 library(ggplot2)
 library(forcats)
+library(dplyr)
 
 hz_phenos  <- hz_phenos |>
-  mutate(site_ssp = fct_reorder2(site_ssp, ssp, lon))
+  arrange(lat, ssp) |>
+  mutate(site_ssp = fct_inorder(site_ssp))
 
 # PLOT **Don't change this**  
 ggplot(hz_phenos, aes(x = area, 
@@ -696,19 +695,14 @@ ggplot(hz_phenos, aes(x = area,
               size = 3, alpha = 0.7) 
 ```
 
-:::
+`r hide("Here's how to order by subspecies and then latitude")` 
 
-
-`r hide("Here's how to order by subspecies and then longitude")` 
-
-To reorder by subspecies and the longitude, try `fct_reorder2(site_ssp, lon, ssp)`.
-
-
+To order by subspecies and then latitude, swap the order of the variables in `arrange()`: `arrange(ssp, lat)`.
 
 ```{r}
 #| label: fig-both
-#| fig-cap: "A plot showing site and subspecies combinations ordered by subspecies and the mean longitude."
-#| fig-alt: "A horizontal bar plot where the y-axis categories are arranged by subspecies and longitutde. Each bar has colored, jittered points overlaid, representing individual measurements."
+#| fig-cap: "A plot showing site and subspecies combinations ordered first by subspecies and then by latitude."
+#| fig-alt: "A horizontal bar plot where the y-axis categories are grouped by subspecies and, within each subspecies, arranged by latitude. Each bar has colored, jittered points overlaid, representing individual measurements."
 #| message: false
 #| warning: false
 
@@ -716,11 +710,11 @@ library(dplyr)
 library(forcats)
 library(ggplot2)
 
-# Reorder site_ssp by subspecies and then by longitude.
+# Order rows by subspecies, then latitude, and lock in that order
 hz_phenos  <- hz_phenos |>
-  mutate(site_ssp = fct_reorder2(site_ssp, lon, ssp))
+  arrange(ssp, lat) |>
+  mutate(site_ssp = fct_inorder(site_ssp))
 
-# PLOT **Don't change this**  
 ggplot(hz_phenos, aes(x = area, 
                       y = site_ssp, 
                       color = ssp)) +
@@ -733,9 +727,11 @@ ggplot(hz_phenos, aes(x = area,
 
 `r unhide()`
 
-### Summary Improving a Plot
+:::
 
-We've come a long way from that first "heinous" plot! Let's take a moment to appreciate the journey. We started with a plot that was confusing and basically unreadable. Step-by-step, we identified problems and applied targeted fixes:
+### Summary: Improving a Plot
+
+We've come a long way from that first "heinous" plot! Take a moment to appreciate the journey. Starting with a plot that was confusing and basically unreadable, we built this up step-by-step, to a fine plot:   
 
 - **We made labels readable** by flipping the axes.   
 - **We made them informative** by replacing shorthand with clear names.    
@@ -743,7 +739,7 @@ We've come a long way from that first "heinous" plot! Let's take a moment to app
 - **We added summary bars and error bars** to guide the reader's eye to the key patterns.  
 - **We reordered the categories** to make the comparison between groups clear and intuitive.    
 
-The big takeaway is that making a great explanatory plot is an iterative process. You don't have to get it perfect on the first try. **The key is to critically look at your plot**, identify what's confusing or unclear, and then use the tools at your disposal to fix it. Our final plot isn't just "prettier", it's more honest, more informative, and a clearer story.
+Please remember that making a great plot is an iterative process. You don't have to get it perfect on the first try. **The key is to critically look at your plot**, identify what's confusing or unclear, and then use the tools at your disposal to fix it. The final plot doesn't just look nicer, it's more informative, and conveys the data honestly, while presenting a clearer story.
 
 
 ---
@@ -772,10 +768,10 @@ ggplot(hz_phenos, aes(x = ssp, y = area, color = ssp)) +
                color = "black", width = 0.25, 
                position = position_nudge(x = .35, y=0))+
   labs(y = "Petal area (mm^2)", 
-       x = "Site and subspecies combination", 
+       x = "Subspecies", 
        color = "subspecies")+
   facet_wrap(~site, nrow = 1, labeller = "label_both")+
-  scale_color_manual(values = c("yellow", "red3", "cornflowerblue"),
+  scale_color_manual(values = c("yellow3", "red3", "cornflowerblue"),
                      breaks = c("X?", "X", "P"), 
                      labels = c("uncertain", "xantiana", "parviflora"))+
   theme(axis.text = element_text(size = 12), 
@@ -800,10 +796,10 @@ ggplot(hz_phenos, aes(x = ssp, y = area, color = ssp)) +
                color = "black", width = 0.25, 
                position = position_nudge(x = .35, y=0))+
   labs(y = "Petal area (mm^2)", 
-       x = "Site and subspecies combination", 
+       x = "Subspecies", 
        color = "subspecies")+
   facet_wrap(~site, nrow = 1, labeller = "label_both")+
-  scale_color_manual(values = c("yellow", "red3", "cornflowerblue"),
+  scale_color_manual(values = c("yellow3", "red3", "cornflowerblue"),
                      breaks = c("X?", "X", "P"), 
                      labels = c("uncertain", "xantiana", "parviflora"))+
   theme(axis.text = element_text(size = 12), 
@@ -828,7 +824,7 @@ ggplot(hz_phenos, aes(x = site, y = area, color = site)) +
                color = "black", width = 0.25, 
                position = position_nudge(x = .35, y=0))+
   labs(y = "Petal area (mm^2)", 
-       x = "Site and subspecies combination", 
+       x = "Site", 
        color = "subspecies")+
   facet_wrap(~ssp, nrow = 1, labeller = "label_both")+
   theme(axis.text = element_text(size = 12), 
@@ -870,11 +866,11 @@ ggplot(hz_phenos, aes(x = site, y = area, color = site)) +
 
 
 
-Sometimes, a legend can feel like a detour for your reader's eyes. Forcing them to look back and forth between the data and the key adds cognitive load. A great alternative is direct labeling, where you place labels right next to the data they describe. 
+A legend may force the reader to look back and forth between the data and the key, which adds cognitive load. A great alternative is direct labeling, where you place labels right next to the data they describe. 
 
 There are two main tools for this in ggplot2:   
 
-- **Method 1: The "ggplot Way" with [`geom_label()`](https://ggplot2.tidyverse.org/reference/geom_text.html)**: This approach uses the same aes() aesthetic mapping you're already familiar with. You can map variables from your data to the label, x, and y aesthetics. It's best when the position of your label depends on the data itself (e.g., placing a label at the mean of a group).
+- **Method 1: The "ggplot Way" with [`geom_label()`](https://ggplot2.tidyverse.org/reference/geom_text.html)**: This approach uses the same aes() aesthetic mapping you're already familiar with. You can map variables from your data to the label, x and y aesthetics. It's best when the position of your label depends on the data itself (e.g., placing a label at the mean of a group).
 
 In the example below, we calculate the mean position for each penguin species on the fly and use that to place the labels.
 
@@ -917,7 +913,7 @@ This gives you precise control over label placement, but it comes at a price: it
 #| warning: false 
 ggplot(penguins, aes(x = bill_depth_mm, y = bill_length_mm, color = species)) +
     geom_point(alpha = 0.5) +
-    # Add labels using a summarized data frame
+    # Add labels 
     annotate(geom = "label", label = c("Gentoo", "Chinstrap", "Adelie"), 
              x = c(14, 18.5,20), y = c(55,55,34), 
              color = c("blue","forestgreen","red"), 
