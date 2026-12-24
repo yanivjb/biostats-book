@@ -101,7 +101,7 @@ We know by now that the **standard error is the standard deviation of the sampli
  
 $$\sigma_\bar{x} = \sigma/\sqrt{n}\text{ where: }$$        
 
-- $\sigma = \sqrt{\frac{\Sigma{(x_i-\mu)^2}}{n}}$.    
+- $\sigma = \sqrt{\frac{\Sigma{(x_i-\mu)^2}}{N}}$, where $N$ is the population size.    
 - $n$ is the sample size.     
 
 Let's convince ourselves of this by simulation and then make sure that $\approx 68\%$ of sample means, $\bar{x}$ are within one SE of the population mean $\mu$. 

@@ -186,7 +186,7 @@ filter(penguins,sex == "female",species == "Chinstrap")|>
 ::: 
 
 
-**Q14 - Q16) More than one explanatory variable.** Use the summaries below to conduct a linear regression that models the *response variable, bill depth, as a function of the explanatory variable, bill length*. 
+**Q14 - Q16) More than one explanatory variable.** Use the plot below for Q14 and Q15. It shows a linear model of the *response variable, bill depth, as a function of two explanatory variables, bill length and sex*, in Gentoo penguins. For Q16 you will build a similar model yourself. 
 
 ```{r}
 #| message: false
@@ -263,8 +263,8 @@ library(palmerpenguins)
 
 - **Conditional Mean, $\hat{y}_i$**: The predicted value of a response variable for given explanatory variable values.  
    - **General linear model form**:  $\hat{Y}_i = f(\text{explanatory variables}_i)$. 
-   - **Linear combination form**:  $\hat{Y}_i = b_0 + b_1 x_{1,i} + b_2 x_{2,i} + \dots + b_k x_{k,i}$.    
-- **Intercept (`b₀`)**: The expected value of the response when all explanatory variables are zero (sometimes called $a$). 
+   - **Linear combination form**:  $\hat{Y}_i = a + b_1 x_{1,i} + b_2 x_{2,i} + \dots + b_k x_{k,i}$.    
+- **Intercept (`a`)**: The expected value of the response when all explanatory variables are zero (sometimes called $b_0$). 
 - **Slope (`b₁`)**: The expected change in  $\hat{y}_i$ with change in the predictor.     
    - *For numeric predictor:* The expected change in the response for a one-unit increase in a numeric explanatory variable. $b_1 = \text{cov}_{x,y}/\sigma^2_x$.   
    - *For binary predictor:* The difference in the mean of non-reference and reference level.  

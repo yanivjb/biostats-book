@@ -81,7 +81,6 @@ So we can turn these ideas into parameters to estimate.
 |:-|:-|:-|:-|
 | Model  | $n \times \sigma_\bar{x}^2$ | Mean square model | $\text{MS}_\text{Model}$ |
 | Error | $\sigma^2_x$ | Mean square error | $\text{MS}_\text{Error}$ |
-| Total         | $n \times \sigma_\bar{x}^2 + \sigma^2_x$ | Mean square total  | $\text{MS}_\text{Total}$  |
 
 We can use these values to calculate the  ratio of variance among groups to variance within groups, $F$. **Notice** that when our two samples come from the same population, we expect $F$ to equal one (save for some sampling error).
 
@@ -100,6 +99,6 @@ In one-way ANOVA, what I call "Mean square model" ($\text{MS}_\text{Model}$) is 
 
 * If all groups are drawn from the same population (the null hypothesis), then this equality holds: the variance among group means is exactly what we’d expect from sampling error.  
 
-* If groups come from different populations (the alternative), then the variance among group means will be larger than $\sigma^2$.
+* If groups come from different populations (the alternative), then the variance among group means will be larger than we’d expect from sampling error, so $n \times \sigma_\bar{x}^2$ will be larger than $\sigma^2_x$.
 
 In the next section we will see how we can use this framework to test the null that all samples come from the same statistical population.

@@ -272,7 +272,7 @@ include_graphics("../../figs/linear_models/permute_meme.jpeg")
    1. Analyze the data as if it were normal, with some complementary resampling-based analyses (as in the rest of this chapter).  
    2. Transform the data (as above).   
    3. Bootstrap to estimate uncertainty   and permute to test null hypotheses (@fig-norm).   OR   
-   4. Use a rank-based "non-parametric" test. Such tests are more formally a test for difference in medians. They work by ranking the data and comparing the observed distribution of rankings between groups to the null. We can do this in R as follows, which leads to serious rejection of the null hypothesis: 
+   4. Use a rank-based "non-parametric" test. Such tests ask if values in one group tend to be larger than values in the other. (People often say these tests compare medians, but that is only true if the two distributions have the same shape.) They work by ranking the data and comparing the observed distribution of rankings between groups to the null. We can do this in R as follows, which leads to serious rejection of the null hypothesis: 
    
 ```{r}
 wilcox.test(visits ~ petal_color, data = SR_visits, exact = FALSE)
@@ -304,4 +304,4 @@ So let the weight of these competing obligations guide your decisions about tran
 
 ### What I would do  
 
-The violations here are relatively minor. If it were my analysis, I would do a Welch's t-test (i.e. not assume equal variance), because this test is almost always better than the standard t-test. I would not transform the data, because that makes things harder to interpret. But, to ensure that the violations of assumptions aren't misleading me (and to gain the trust of my readers), I would follow up with a permutation and bootstrap.
+The violations here are relatively minor. If it were my analysis, I would do a Welch's t-test (i.e. not assume equal variance), because this test is universally better than the standard t-test. I would not transform the data, because that makes things harder to interpret. But, to ensure that the violations of assumptions aren't misleading me (and to gain the trust of my readers), I would follow up with a permutation and bootstrap.

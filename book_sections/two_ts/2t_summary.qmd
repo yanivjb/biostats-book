@@ -179,7 +179,7 @@ frogs |>
 
 `r hide("Click here for my justification.")`
 
-The variance is not equal -- the variance in the "preferred" group is 1.20 times greater than the non-preferred group. But remember that we don't worry about differences in variance until the difference is more than 4X. 
+The variance is not equal -- the variance in the "preferred" group is 1.20 times greater than the nonpreferred group. But remember that we don't worry about differences in variance until the difference is more than 4X. 
 
 `r unhide()`
 
@@ -357,7 +357,7 @@ In practice, it is very unlikely that two population means are exactly equal. Ev
 * **Welch’s *t*-Test**: A version of the *t*-test that does not assume equal variance. The denominator uses each group’s variance scaled by its sample size, and $df$ are approximated with the Welch–Satterthwaite equation.
 
 
-* **Wilcoxon Rank-Sum Test**: A non-parametric alternative to the two-sample *t*-test that compares the ranks of values between groups, effectively testing for differences in medians.
+* **Wilcoxon Rank-Sum Test**: A non-parametric alternative to the two-sample *t*-test that compares the ranks of values between groups, testing if values in one group tend to be larger than values in the other.
 
 
 :::
@@ -379,7 +379,7 @@ In practice, it is very unlikely that two population means are exactly equal. Ev
 
 * `t.test()`: Performs a one-sample, two-sample, or paired *t*-test. Use the formula syntax `t.test(y ~ group, data = df, var.equal = TRUE)` for the standard two-sample test. By default, Welch’s test is used (`var.equal = FALSE`).
 
-* `wilcox.test()`: Performs the Wilcoxon rank-sum test (Mann–Whitney U test), a non-parametric alternative that compares medians between two groups.
+* `wilcox.test()`: Performs the Wilcoxon rank-sum test (Mann–Whitney U test), a non-parametric alternative that compares ranks between two groups.
 
 * `broom::tidy()`: Converts test outputs (like from `t.test()`) into tidy data frames, making it easier to report and manipulate results.
 

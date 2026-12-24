@@ -277,7 +277,7 @@ lm(prop_hybrid ~ petal_color + petal_area_mm,  data = rils)|>
     partial_r2()
 ```
 
-We see that petal color and petal area "explain" 16% and 6% of the variance in the proportion of hybrid seeds on a RIL, respectively, after adjusting for the other variable. 
+We see that petal color and petal area "explain" 16% and 6% of the remaining variance in the proportion of hybrid seeds on a RIL, respectively, after adjusting for the other variable. 
 
 ---
 

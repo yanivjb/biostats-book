@@ -50,7 +50,7 @@ clarkia_hz <- read_csv(hz_link)|>
 
 5. Compare effect sizes across explanatory variables with standardized coefficients and partial $R^2$.
 
-6. Use Type II sums of squares (`car::Anova()`) to test model terms, and NEVER conduct type I sums of squares.
+6. Use Type II sums of squares (`car::Anova()`) to test model terms, and explain why there is no reason to use Type I sums of squares.
 
 7. Estimate model-adjusted means, run post-hoc tests, and report uncertainty in models with > 1 predictor.
 

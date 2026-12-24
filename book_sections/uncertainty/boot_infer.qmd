@@ -280,7 +280,7 @@ boot_diffs |>
   get_ci(level = 0.95, type = "percentile")
 ```
 
-Thus, we conclude that a reasonable estimate of the difference in the proportion of hybrid seed lies between  `r ((boot_diffs |>get_ci(level = 0.95, type = "percentile"))|>unlist() |> round(digits =3)) |> paste(collapse = " and ")`. Importantly, this confidence  interval excludes zero so  we are pretty sure that pink RILs do set more hybrid seed than white ones.
+Thus, we conclude that a reasonable estimate of the difference in the proportion of hybrid seed lies between  `r ((boot_diffs |>get_ci(level = 0.95, type = "percentile"))|>unlist() |> round(digits =3)) |> paste(collapse = " and ")`. Importantly, this confidence  interval excludes zero so  we are pretty sure that pink RILs do set more hybrid seed than white ones. Asking if zero is a plausible value is the idea behind null hypothesis significance testing, which we cover in the [next chapter](#nhst).
 
 ### Correlation   
 

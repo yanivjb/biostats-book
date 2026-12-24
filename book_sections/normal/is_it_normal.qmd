@@ -74,7 +74,7 @@ include_graphics("../../figs/linear_models/normal/not_normal.png")
 ## Is it normal?  
 
 
-Many standard statistical  approaches rely, to some extent, on normal data (or more specifically, a normally distributed sampling distribution of residuals).  It is therefore often important to know if our data (or at least the residuals of a linear model) are normally distributed, as this influences how much faith we have in the results of a given statistical procedure.   
+Many standard statistical  approaches rely, to some extent, on normal data (or more specifically, normally distributed residuals).  It is therefore often important to know if our data (or at least the residuals of a linear model) are normally distributed, as this influences how much faith we have in the results of a given statistical procedure.   
 
 While there are ways to  formally test the null hypothesis that data come from a normal distribution, we rarely use these because deviations from normality can be most critical when we have the least power to detect them. For this reason, we typically rely on visual inspection rather than null hypothesis significance testing to assess whether data are approximately normal.   
 
@@ -244,7 +244,7 @@ shinyApp(ui, server)
 Let's compare the samples from a normal distribution in our Shiny app above, to cases in which the data are not normal.   For example,  
 
 - **@fig-msleepqq A-D** makes it clear that across the three *Iris* species, petal length is bimodal.
-- **@fig-msleepqq E-H** makes it clear that across all mammals the distribution of body weights is approximately exponential.  
+- **@fig-msleepqq E-H** makes it clear that across all mammals the distribution of body weights is approximately [log-normal](#normal_transform).  
 
 These examples are a bit extreme. Over the course of the book, we'll get practice in visually assessing if data are normal-ish.
 
@@ -266,7 +266,7 @@ d <- ggplot(iris, aes(x = Petal.Length)) + stat_ecdf()+labs(title = "\nD) All Ir
 
 ```{r}
 #| label: fig-msleepqq
-#| fig-cap: "**A-D.** The distribution of petal lengths for the combined iris dataset. The histogram and density plot clearly show a bimodal distribution with two distinct groups, which causes the points on the QQ plot to form an S-curve rather than a straight line. **E-H.** The distribution of mammal body weights. All four plots reveal a strong right-skew, characteristic of an exponential-like distribution. This is seen in the L-shaped histogram, the long right tail of the density plot, and the pronounced upward curve of the points in the QQ plot." 
+#| fig-cap: "**A-D.** The distribution of petal lengths for the combined iris dataset. The histogram and density plot clearly show a bimodal distribution with two distinct groups, which causes the points on the QQ plot to form an S-curve rather than a straight line. **E-H.** The distribution of mammal body weights. All four plots reveal a strong right-skew, characteristic of a log-normal distribution. This is seen in the L-shaped histogram, the long right tail of the density plot, and the pronounced upward curve of the points in the QQ plot." 
 #| fig-alt: "A multi-panel figure showing two datasets visualized in four different ways. The columns are labeled Histogram, Density Plot, QQ Plot, and CDF. The top row shows \"All iris petal lengths,\" which has a bimodal (two-humped) distribution. The bottom row shows \"Mammal body weights,\" which has a highly right-skewed distribution, with most data clustered near zero and a long tail extending to the right."
 #| fig-height: 5.6
 #| fig-width: 10

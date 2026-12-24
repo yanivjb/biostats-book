@@ -72,12 +72,12 @@ To get started, let's return to the foundational challenge in estimation. **That
 
 ## NHST Example 
 
-Let's work through an example: We planted pink- and white-petaled *parviflora* RILs at the Upper Sawmill Road (US) location. Of the 114 assayed plants with known petal color: 
+Let's work through an example: We planted pink- and white-petaled *parviflora* RILs at the Upper Sawmill (US) location. Of the 114 assayed plants with known petal color: 
 
 - 9 of the 56 pink-petaled RILs (aka 16.1%) set at least one hybrid seed.  
 - 4 of the 58 white-petaled RILs (aka 6.9%) set at least one hybrid seed.    
 
-We may naturally want to compare these values. So, are white-flowered *parviflora* RILs at Upper Sawmill Road less likely to have at least one hybrid seed than pink-petaled plants? Let's consider some ways we could address this question with our tools so far:
+We may naturally want to compare these values. So, are white-flowered *parviflora* RILs at Upper Sawmill less likely to have at least one hybrid seed than pink-petaled plants? Let's consider some ways we could address this question with our tools so far:
 
 
 :::aside 
@@ -98,7 +98,7 @@ We may naturally want to compare these values. So, are white-flowered *parviflor
 #| warning: false
 #| label: fig-us_boot
 #| column: page-right
-#| fig-cap: "**A)** The bootstrap distribution for the proportion of pink-flowered plants setting at least one hybrid seed. **B)** The bootstrap for white-flowered plants. **C)** The distribution of the difference in proportions (pink minus white). The 95% confidence interval, shown with dashed purple lines, slightly overlaps with zero. This sets us up for the chapter's challenge: could the proportion of white and pink moms with one or more hybrid seeds at Upper Sawmill Road plausibly represent samples from the same statistical population?"
+#| fig-cap: "**A)** The bootstrap distribution for the proportion of pink-flowered plants setting at least one hybrid seed. **B)** The bootstrap for white-flowered plants. **C)** The distribution of the difference in proportions (pink minus white). The 95% confidence interval, shown with dashed purple lines, slightly overlaps with zero. This sets us up for the chapter's challenge: could the proportion of white and pink moms with one or more hybrid seeds at Upper Sawmill plausibly represent samples from the same statistical population?"
 #| fig-alt: "Three histograms showing bootstrap results for plant reproduction. Panel A shows the distribution for the proportion of pink-flowered plants setting a hybrid seed, centered around 0.15. Panel B shows the same for white-flowered plants, centered around 0.08. Panel C is a larger histogram showing the distribution of the difference in proportions (pink minus white). Vertical dashed lines on this third plot show a 95 percent confidence interval that only slightly overlaps with zero."
 #| fig-width: 8
 #| fig-height: 4
@@ -168,7 +168,7 @@ US_hyb_boot_diff_plot <- ggplot(US_hyb_boot_diff, aes(x = stat))+
 ((US_hyb_boot_pink_plot / US_hyb_boot_white_plot) |US_hyb_boot_diff_plot )+
   plot_layout(ncol = 2, widths = c(1,2))+
   plot_annotation(tag_levels = 'A',
-                  title = 'Bootstrap distributions for the proportion of moms with one or more hybrid seeds',subtitle = "At Upper Sawmill Road (US)")
+                  title = 'Bootstrap distributions for the proportion of moms with one or more hybrid seeds',subtitle = "At Upper Sawmill (US)")
 ```
 
 ---

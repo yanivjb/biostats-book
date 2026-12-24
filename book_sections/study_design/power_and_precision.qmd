@@ -400,11 +400,13 @@ Once you have a sense of the answers to these questions, we can use the tools be
 
 ### Power: A brief review
 
-Because estimates are influenced by chance, our ability to correctly reject a false null hypothesis (or not) is probabilistic. **Power**, the probability that we correctly reject a false null hypothesis is influenced by two factors:  
+Because estimates are influenced by chance, our ability to correctly reject a false null hypothesis (or not) is probabilistic. **Power**, the probability that we correctly reject a false null hypothesis is influenced by three factors:  
 
-1. The "**effect size**" -- that is the difference between the true parameter and the null, and    
+1. The "**effect size**" -- that is the difference between the true parameter and the null,    
  
-2. The precision of our estimate. This itself is influenced by the nature of the world (which we cannot control) and by choices in experimental design (see above), including sample size (see below).
+2. The precision of our estimate. This itself is influenced by the nature of the world (which we cannot control) and by choices in experimental design (see above), including sample size (see below), and    
+
+3. Our significance threshold, $\alpha$. A stricter (i.e. smaller) $\alpha$ lowers our power.
 
 
 ### Estimating an appropriate sample size

@@ -57,7 +57,7 @@ clarkia_hz <- read_csv(hz_link)|>
 
 ANOVA tells us that at least one group differs, but not which one. So, if you failed to reject the null, you're done! But, if  you did reject the null, this rejection might feel a bit hollow. You know that not all groups are the same, but you don't know which groups differ from one another, so what's the point even? 
 
-Here, we introduce post-hoc tests. Post hoc is Latin for "after this". So, after you reject the null hypothesis that all groups come from the same population, you can run a post hoc test to see which groups differ from one another. Post hoc tests are much like pairwise t-tests, with slight modifications to control for false positives from multiple comparisons and to account for the fact that we’ve already rejected the overall null hypothesis  that all groups are the same.
+Here, we introduce post-hoc tests. Post hoc is Latin for "after this". So, after you reject the null hypothesis that all groups come from the same population, you can run a post hoc test to see which groups differ from one another. Post hoc tests are much like pairwise t-tests, with slight modifications to control for false positives from multiple comparisons.
 
 
 :::warning
@@ -102,7 +102,7 @@ The estimate and standard error are usually interesting and meaningful. However,
 - The t- and p-values test whether each category differs from the reference level. While these hypotheses may be interesting, these summaries should still be ignored because:    
 
    - Because this t value tells you whether this one group differs from the reference group, it doesn't account for the fact that you're implicitly making several such comparisons at once — one for every non-reference group — which inflates your overall false-positive rate. Post-hoc methods like Tukey's fix this by comparing the test statistic to a distribution built for multiple simultaneous comparisons rather than a plain t-distribution, which is what corrects the p-value.
-   - The p-value is wrong because it comes from the wrong t-value, and because it does not acknowledge the multiple comparisons or the fact that we already rejected the null from the ANOVA.
+   - So the t-value is fine, but the p-value is too small because it does not acknowledge the multiple comparisons.
 
 Additionally, this output does not allow us to test differences between two non-reference categories.
 

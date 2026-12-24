@@ -131,9 +131,9 @@ f <- clarkia_hz |>
 
 ## Multiple tests make a liar of your p-value
 
-There are  ${4 \choose 2} = 6$ possible pairwise comparisons of  mean admixture proportions among the four  *Clarkia xantiana parviflora* hybrid zone populations we studied (@fig-sixcomps).   Even when all six nulls are true, there’s roughly a one in four chance that at least one test will falsely appear ‘significant.’ That’s because the probability all six avoid a false positive is $0.95^6 =  0.735$. 
+There are  ${4 \choose 2} = 6$ possible pairwise comparisons of  mean admixture proportions among the four  *Clarkia xantiana parviflora* hybrid zone populations we studied (@fig-sixcomps).   Even when all six nulls are true, there’s roughly a one in four chance that at least one test will falsely appear ‘significant.’ That’s because, if the tests were independent, the probability all six avoid a false positive would be $0.95^6 =  0.735$. (Our tests share groups, so they are not quite independent, and this is only a rough guide.) 
 
-Thus for this study, the probability of at least one false positive is  $1 - 0.735 = 0.265$, a  value much larger than the $\alpha = 0.05$ that was advertised.  This problem gets pretty bad pretty quick (@fig-mutltest). As such, conducting many t-tests on the same data makes your p-values misleading—they no longer represent the 5% false-positive rate we usually assume. When you run multiple tests, the chance of seeing at least one ‘significant’ result just by luck is much higher, so the reported p-values give a false sense of confidence
+Thus for this study, the probability of at least one false positive is roughly  $1 - 0.735 = 0.265$, a  value much larger than the $\alpha = 0.05$ that was advertised.  This problem gets pretty bad pretty quick (@fig-mutltest). As such, conducting many t-tests on the same data makes your p-values misleading—they no longer represent the 5% false-positive rate we usually assume. When you run multiple tests, the chance of seeing at least one ‘significant’ result just by luck is much higher, so the reported p-values give a false sense of confidence
 
 
 

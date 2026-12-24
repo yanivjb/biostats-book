@@ -116,7 +116,7 @@ t.test(visits ~ petal_color, data = SR_visits, var.equal = TRUE)|>
 
 ### A two-sample t-test is often robust  
 
-Now that we know we can reject the null when data are transformed to meet assumptions of the two-sample t-test, and we have an estimate of the bootstrap 95% confidence interval,  we could complement these analyses with an analysis of the untransformed data. This step is not always necessary or reliable - but we are using our brains  to tell a coherent story. 
+We already have a bootstrap 95% confidence interval. Now we can see if our t-test holds up when we do not assume equal variance. This step is not always necessary or reliable - but we are using our brains  to tell a coherent story. 
 
 **First, let's calculate our summary statistics:**
 
@@ -227,8 +227,8 @@ Here, our p-value of 0.00006 is a bit smaller than that estimated from our t-tes
 Now we can write up our results. Note this takes some thinking because we had to make some decisions. Here's my attempt. 
 
 :::aside
-Note that I chose to report values from Welch's t-test (which does not assume equal variance) on untransformed data. To me, this strikes a balance between interpretability and statistical correctness. Although the result is essentially the same as above, the conservatism of Welch's t-test may help build readers' trust. 
+Note that I chose to report values from Welch's t-test (which does not assume equal variance) on untransformed data. To me, this strikes a balance between interpretability and statistical correctness. Although the result is essentially the same as above, not assuming equal variance may help build readers' trust. 
 :::
 
-*At the Sawmill Road site, pink-flowered Clarkia xantiana ssp. parviflora RILs received, on average, more pollinators during a 15-minute observation than white-flowered RILs (mean pink = 1.76, mean white = 0.73). The mean difference of 1.03 visits was statistically significant (Welch's t = 4.05, df = 89.6, p = 0.00011) and associated with a moderate-to-large effect size (Cohen’s D = 0.76). Results were robust to the right-skew in the data -- bootstrap confidence intervals closely matched analytic ones, and a permutation-based p-value was similarly much smaller than 0.0001. We reject the null and conclude that pink-flowered plants attract more pollinators than white-flowered plants at this site.*
+*At the Sawmill Road site, pink-flowered Clarkia xantiana ssp. parviflora RILs received, on average, more pollinators during a 15-minute observation than white-flowered RILs (mean pink = 1.76, mean white = 0.73). The mean difference of 1.03 visits (95% CI: 0.52 to 1.53) was statistically significant (Welch's t = 4.05, df = 89.6, p = 0.00011) and associated with a moderate-to-large effect size (Cohen’s D = 0.76). Results were robust to the right-skew in the data -- bootstrap confidence intervals closely matched analytic ones, and a permutation-based p-value was similarly small (p = 0.00006). We reject the null and conclude that pink-flowered plants attract more pollinators than white-flowered plants at this site.*
 
