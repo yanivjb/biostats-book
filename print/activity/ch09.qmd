@@ -1,0 +1,174 @@
+# Uncertainty {#act-uncertainty}
+
+```{r}
+#| include: false
+PRINT_ROOT <- normalizePath("../..")
+source(file.path(PRINT_ROOT, "print/_figures.R"))
+ggplot2::theme_set(theme_book()); .use_book_plots()
+```
+
+```{=typst}
+#puzzle-title("Crossword", "Borrowed frogs, borrowed certainty")
+#grid(columns: (auto, 1fr), gutter: 1.4em, crossword(("#REPLICATE##", "R##E########", "E##R###C##P#", "PRECISION#O#", "S##E###N##P#", "#B#N#I#F##U#", "#O#T#N#I##L#", "#O#I#T#DATA#", "#T#L#E#E##T#", "#S#E#R#N##I#", "#T###V#C##O#", "#REPLACEMENT", "#A###L##E###", "#P#S####D###", "###I###BIAS#", "###Z####A###", "UNCERTAINTY#",), ("5-1": 7, "11-1": 10, "5-5": 8, "3-0": 6, "16-0": 14, "0-3": 2, "0-1": 1, "2-7": 4, "14-7": 13, "11-8": 11, "2-10": 5, "7-7": 9, "1-0": 3, "13-3": 12), size: 0.308in, solved: false), [
+#clues("Across", ((1, "One simulated resample and its newly calculated statistic."), (6, "A narrower interval usually signals more of this, not necessarily less bias."), (9, "Bootstrapping resamples the observed ____ rather than collecting new observations."), (10, "Sampling with ____ lets the same observed frog appear twice in one bootstrap resample."), (13, "A bootstrap that perfectly mimics a badly selected sample need not remove this."), (14, "The inferential problem you cannot diagnose from just the size of a point estimate."),))
+#clues("Down", ((2, "In get_ci(), type = \"____\" finds the interval’s endpoints from quantiles of the bootstrap estimates."), (3, "In generate(), this argument sets how many bootstrap resamples to create."), (4, "Increasing this stated level from 95% to 99% usually widens the interval."), (5, "What you want to generalize to, not what the bootstrap literally samples from."), (7, "Resample observed cases repeatedly to approximate the sampling variability of an estimate."), (8, "A range from a confidence procedure; its 95% coverage refers to repeated sampling, not the probability for the fixed parameter."), (11, "A resistant measure of center you can bootstrap instead of a mean."), (12, "An ordinary bootstrap resample has the same sample ____ as the original dataset."),))
+])
+```
+
+```{=typst}
+#pagebreak(weak: true)
+#puzzle-title("Word search", "Every pond is a little different")
+#text(style: "italic")[#"Good science allows estimates to wobble."]
+#v(0.4em)
+#align(center)[#wordsearch("SNILPMASGEEDRRAPELPETSTORRICATEOORCISNBBPREIOIAS", 8, ((0,9,10,11,), (12,19,18,17,26,27,28,29,30,), (38,45,46,47,), (39,31,23,22,21,20,13,14,15,), (7,6,5,4,3,2,1,8,16,25,24,32,41,), (40,33,42,34,43,36,35,44,37,),), size: 0.44in, solved: false)]
+#v(0.4em)
+#align(center)[#"6 words, including the spangram"]
+#v(1fr)
+#puzzle-title("Connections", "The sample clones itself")
+#connections(("99% CONFIDENCE", "MISSING SUBPOPULATION", "MORE LONG-RUN COVERAGE", "MANY REPEATS", "WRONG UNITS", "BIASED SAMPLE", "WIDER INTERVAL", "WITH REPLACEMENT", "MISRECORDED VALUES", "SOME ROWS APPEAR TWICE", "LESS PRECISION", "BOOTSTRAP DISTRIBUTION", "CONFIDENCE INTERVAL", "SAMPLING DISTRIBUTION", "SAME SAMPLE SIZE", "STANDARD ERROR",))
+#v(1fr)
+#pagebreak(weak: true)
+```
+
+
+```{r}
+#| include: false
+library(webexercises)
+library(dplyr)
+library(knitr)
+library(infer)
+library(ggplot2)
+source("../../_plot_style.R")
+```
+
+## Practice questions {.unnumbered}
+
+
+
+
+
+**Q1)** The ___ is the key idea we use to think about uncertainty due to sampling error.
+
+A.  Standard error
+B.  Standard deviation
+C.  Sampling distribution
+D.  Error function
+E.  Bootstrap distribution
+
+
+
+
+    
+**Q2)** For real data, we can use the ________, which we make by sampling ________ replacement to estimate uncertainty
+
+A.  Bootstrap distribution, with
+B.  Bootstrap distribution, without
+C.  Sampling distribution, without
+D.  Sampling distribution, with
+
+
+    
+**Q3)** Which of these estimates tend to get bigger as sample sizes got smaller? (there is more than one right answer. find them all). **HINT:** playing with [this webapp](https://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm) can help
+
+A.  Standard error
+B.  Standard deviation
+C.  Mean
+D.  The width of the 95% confidence interval
+
+
+ 
+
+
+**Q4)** You calculated a 95% confidence interval from a random sample. What is the probability that the confidence interval captured the true population parameter? (check all that apply)
+
+A.  There is no probability about this, it either did or it did not
+B.  95%
+C.  It depends on the sample size
+D.  It depends on the sample standard deviation
+
+
+
+
+
+**Q5)** You actually know the population parameter. A bunch of friends sample randomly from this population, and calculate 95% confidence intervals. What proportion of these confidence intervals will catch the true parameter? (check all that apply)
+
+A.  There is no probability about this, it either did or it did not
+B.  95%
+C.  It depends on the sample size
+D.  It depends on the sample standard deviation
+
+
+
+
+
+
+**The faithful data:** Old Faithful is meant to erupt pretty regularly, how regularly is this? Let's look into it by estimating our uncertainty in the mean waiting time in the faithful data set in R.
+
+First, let’s take a glimpse of the [`faithful`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/faithful.html) data.
+
+```{r}
+glimpse(faithful)
+```
+
+We see two columns:  
+- `eruptions` is how long an eruption lasts.  
+- `waiting` is the time until the next eruption.  
+
+**Make a histogram of the `waiting` time between eruptions** in the webr console below!  
+
+
+```{=typst}
+#grid(columns: (1fr, 0.9in), gutter: 0.8em, align: horizon, [
+```
+
+```r
+ggplot(___, aes(___)) +
+  ____(bins = 14, color = "white")+
+  labs(title = "Histogram of waiting time between eruptions")
+```
+
+```{=typst}
+], [#qr-note("qr/practice-uncertainty.png", "Run it online")])
+```
+
+
+**Q6)** The distribution of **waiting** times at Old Faithful is ___
+
+A.  Unimodal
+B.  Bimodal
+C.  Symmetric
+
+
+    
+**Q7)** Return to the code space above and find the mean **waiting** time at Old Faithful. `#blank`{=typst}
+
+    
+**Q8)** Return to the code space above -- generate 5000 bootstrap replicates of mean waiting time. The bootstrap distribution is roughly ___ (select all that apply)
+
+A.  Unimodal
+B.  Bimodal
+C.  Symmetric
+
+
+
+
+
+**Q9)** Following up on the previous question, the **lower bound** of the **99% confidence** interval of mean waiting time is `#blank`{=typst}
+
+
+  
+
+**Q10)** If you were to find the bootstrap standard error, you would calculate the ___ of the bootstrap distribution
+
+A.  Standard deviation
+B.  Mean
+C.  IQR
+
+
+
+
+
+```{=typst}
+#counter(heading).update(9)
+```
+

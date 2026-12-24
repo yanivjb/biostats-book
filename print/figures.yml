@@ -1,0 +1,86 @@
+# Figure decisions for the print book, by chunk label. The web book ignores this file.
+# A figure not listed here prints at the default size, where the chapter puts it.
+
+# Left out: decorative or funny only. Plots and conceptual figures stay.
+drop:
+  - fig-imagination      # ch 9: Spongebob meme
+  - fig-herntweet        # ch 9: tweet about the bootstrap
+  - fig-xkcd_errorbars   # ch 9: xkcd comic
+  - fig-xkcdsig          # ch 10: xkcd null hypothesis comic
+  - fig-russ             # ch 10: reaction gif
+  - fig-xkcdsignif       # ch 10: xkcd p-values comic
+  - fig-skinner          # ch 10: Skinner meme
+  - fig-lmfao            # ch 11: shuffling gif
+  - fig-kermit           # ch 11: Kermit gif
+  - fig-frogpic          # ch 11: photo of a wood frog
+
+  - fig-clarkia_image    # ch 8: a second photo of the same hillside
+  - fig-xkcd_sex         # ch 8: xkcd blind trials comic
+  - fig-survivorshipbias # ch 8: xkcd survivorship bias comic
+  - fig-design           # ch 12: tweet about being the statistician in the room
+  - fig-proxy            # ch 12: xkcd proxy variable comic
+  - fig-cells            # ch 12: xkcd petri dish comic
+  - fig-selbias          # ch 12: xkcd selection bias comic
+  - fig-thedifference    # ch 12: xkcd the difference comic
+
+# Pictures from these sites are left out even when they have no label (ch 12 has two)
+drop-pictures-from:
+  - imgs.xkcd.com
+
+# Videos that don't get a QR code (entertainment, or the text stands without them).
+# Every link in a chapter is also listed on the chapter's code page.
+skip-video:
+  - ax0tDcFkPic          # ch 10 summary: humorous p-value video (its caption goes too)
+  - yDEvXB6ApWc          # ch 9: Crash Course video
+
+# Plots are drawn at the size they print. Two sizes: the full text width (5.35 in), and small
+# (2.5 in, caption beside it) for plots that sit in the margin on the web. Exceptions, width x height in inches:
+size:
+  fig-bootdist: 5.35 x 2.2
+  fig-sampdist: 5.35 x 2.0
+  fig-poscause: 5.35 x 1.35
+
+# Full-width figures float to the top of a page. These stay where the chapter puts them:
+inline: []
+
+# Pictures (not plots): share of the text width
+image-width:
+  fig-CIs: 84%
+  fig-manyxan2: 66%
+  fig-gcmap: 92%
+  fig-holiday: 88%
+  fig-motivation: 88%
+
+# Pixels to trim off the top of a picture, where its title repeats the caption
+crop-top:
+  fig-gcmap: 104
+  fig-holiday: 100
+
+# Variable names on axes and legends, in words
+labels:
+  petal_area_diff: Difference in petal area (mm²)
+  prop_hybrid_diff: Difference in proportion hybrid
+  petal color: Petal color
+  petal_color: Petal color
+  admix_proportion: Admixture proportion
+  proportion moms with a hybrid: Proportion of moms with a hybrid
+  prop_hybrid: Proportion hybrid
+  proportion hybrid: Proportion hybrid
+  proportion hybrid seed: Proportion hybrid seed
+  hatched.eggs: Eggs hatched
+  hatched eggs: Eggs hatched
+  "# Eggs hatched": Eggs hatched
+  treatment: Treatment
+  location: Location
+  count: Count
+  as_extreme: As or more extreme
+  mom id: Mom ID
+  "# of occurrences": Number of occurrences
+  proportion hybrid (for each mom): Proportion hybrid (for each mom)
+  estimated proportion hybrid (for each bootstrap): Estimated proportion hybrid (for each bootstrap)
+  values in sample: Values in sample
+  bootstrap distribution: Bootstrap distribution
+
+# Which frame of an animation to print (default: 90% of the way through)
+gif-frame:
+  boot_dist_cartoon: 34
