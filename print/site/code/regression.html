@@ -5,6 +5,7 @@
 <h2>Load packages and data</h2>
 <pre><code>library(tidyverse)
 library(infer)
+library(broom)
 
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 gc_rils &lt;- readr::read_csv(ril_link) |&gt;
@@ -15,7 +16,11 @@ gc_rils &lt;- readr::read_csv(ril_link) |&gt;
                                     breaks = quantile(petal_area_mm, probs = seq(0, 1, 0.25), na.rm = TRUE),
                                     include.lowest = TRUE))
 shoe_link &lt;- "https://raw.githubusercontent.com/yanivjb/biostats-book-data/refs/heads/main/foot.txt"
-shoe_data &lt;- read.delim(shoe_link)</code></pre>
+shoe_data &lt;- read.delim(shoe_link)
+set.seed(11)
+outlier_point &lt;- slice_sample(tibble(x = c(rnorm(11)), y = c(rnorm(10),-3)),prop = 1)
+highleverage_point &lt;-slice_sample( tibble(x = c(rnorm(10),4), y = rnorm(11)),prop = 1)
+influential_point &lt;- tibble(x = c(rnorm(10),4), y = c(rnorm(10),-3))</code></pre>
 <h2>Why not an ANOVA?</h2>
 <pre><code>qual_model &lt;- lm(prop_hybrid ~ petal_area_quartile, data = gc_rils)
 coef(qual_model)

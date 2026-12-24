@@ -40,6 +40,30 @@ key_chunks <- function(f, mode = "marked") {
   }
   out
 }
+# data the chapter makes in a hidden or folded chunk (a renamed built-in data set, a new column) that the code on the page needs
+made_data <- function(files, used, have) {
+  out <- character()
+  for (f in files) {
+    x <- paste(read(f), collapse = "\n")
+    for (b in regmatches(x, gregexpr("(?s)```\\{r[^\n]*\n.*?\n```", x, perl = TRUE))[[1]]) {
+      code <- strsplit(b, "\n")[[1]]; if (!any(grepl("^#\\|\\s*(echo|include):\\s*false|code-fold", code))) next
+      e <- tryCatch(parse(text = code[!grepl("^(```|#\\|)", code)], keep.source = TRUE), error = function(e) NULL); src <- attr(e, "srcref")
+      for (k in seq_along(e)) if (is.call(e[[k]]) && identical(e[[k]][[1]], as.name("<-")) && is.name(e[[k]][[2]]) && !grepl("lm\\(|ggplot\\(|summari[sz]e\\(|slice_sample\\(", paste(deparse(e[[k]]), collapse = " "))) {
+        n <- as.character(e[[k]][[2]]); rhs <- e[[k]][[3]]; text <- paste(as.character(src[[k]]), collapse = "\n")
+        first <- regmatches(used, regexpr(paste0("(?m)^.*(?<![\\w.])", n, "(?![\\w.]).*$"), used, perl = TRUE)); if (!length(first) || text %in% out || n == "data") next
+        cols <- unlist(regmatches(text, gregexpr("(?<=mutate\\()\\s*[A-Za-z][\\w.]*(?=\\s*=[^=])", text, perl = TRUE)))                          # the new column
+        if (!n %in% have && grepl("^(tibble|data\\.frame)\\(", deparse(rhs)[1]) && any(grepl("set.seed", code))) {                       # simulated data: with its seed, and what was drawn before it
+          a <- vapply(e, function(z) grepl("^set\\.seed|^[A-Za-z_.0-9]+ <- .*(tibble|data\\.frame)\\(", paste(deparse(z), collapse = " ")), TRUE)
+          out <- c(out, vapply(src[which(a & seq_along(e) <= k)], function(r) paste(as.character(r), collapse = "\n"), "")); have <- c(have, n)
+        }
+        else if (n %in% have && n %in% all.vars(rhs)) { if (length(cols) == 1 && grepl(paste0("\\b", trimws(cols), "\\b"), used) && !grepl(paste0("\\b", trimws(cols), "\\s*=[^=]"), used)) out <- c(out, text) }
+        else if (!n %in% have && !n %in% all.vars(rhs) && !grepl(paste0("^\\s*", n, "\\s*<-"), first) && !grepl("read(_csv|\\.csv|_delim)", text) &&
+                 any(all.vars(rhs) %in% c(have, ls("package:datasets")))) { out <- c(out, text); have <- c(have, n) }
+      }
+    }
+  }
+  out
+}
 # the chunks that load the data used on the page (folded or hidden in the chapter), without plotting code
 data_chunk <- function(files, used) {
   found <- list()
@@ -67,17 +91,20 @@ data_chunk <- function(files, used) {
     if (length(new) && any(vapply(new, need, TRUE))) { out <- c(out, setdiff(h$src, out)); have <- c(have, h$names) }
   }
   if (!length(out)) out <- found[[1]]$whole
-  pk <- c("library(tidyverse)", "library(infer)", if (any(grepl("clean_names\\(", out))) "library(janitor)")
+  out <- c(out, made_data(files, used, have))
+  pk <- c("library(tidyverse)", "library(infer)", if (any(grepl("clean_names\\(", out))) "library(janitor)", if (grepl("(?<![\\w.:])(tidy|augment|glance)\\(", used, perl = TRUE)) "library(broom)")
   paste(c(pk, "", out), collapse = "\n")
 }
 # Code page: the data, then the code printed in the chapter, then its *_script section
 code_page <- function(name, title, files) {
   script <- grepl("_script\\.qmd$", files)
   ch <- c(unlist(lapply(files[!script], key_chunks, mode = "open"), recursive = FALSE), unlist(lapply(files[script], key_chunks), recursive = FALSE))
+  for (i in seq_along(ch)) ch[[i]]$code <- gsub("\\s*\\|>\\s*tidy\\(\\)[^\n]*format_scientific[^\n]*", "", ch[[i]]$code)      # formatting for the web table
   load <- data_chunk(files, paste(vapply(ch, `[[`, "", "code"), collapse = "\n"))
   if (!length(ch) && is.null(load)) return(invisible(FALSE))
   if (any(grepl("kable\\(", vapply(ch, `[[`, "", "code")))) load <- sub("library(infer)", "library(infer)\nlibrary(knitr)", load, fixed = TRUE)
-  for (i in seq_along(ch)) ch[[i]]$head <- sub("^(\\S+ )?[0-9]+\\.[0-9]* ", "", gsub("\\*\\*|\\s*\\{[^}]*\\}", "", gsub("\\[([^]]*)\\]\\([^)]*\\)", "\\1", ch[[i]]$head)))      # "9.1 Bootstrap" or "• 9. Bootstrap" -> "Bootstrap"
+  for (i in seq_along(ch)) ch[[i]]$head <- sub("^(\\S+ )?[0-9]+\\.[0-9]* ", "", gsub("\\*\\*|\\s*\\{[-.#][^}]*\\}", "", gsub("\\[([^]]*)\\]\\([^)]*\\)", "\\1", ch[[i]]$head)))      # "9.1 Bootstrap" or "• 9. Bootstrap" -> "Bootstrap"
+  for (i in seq_along(ch)) ch[[i]]$head <- gsub("\\$", "", gsub("\\\\text\\{([^}]*)\\}", "\\1", ch[[i]]$head))      # "$SS_\\text{term}$" -> "SS_term"
   ch <- c(list(list(head = "Load packages and data", code = load)), ch)
   x <- paste(unlist(lapply(files[!script], read)), collapse = "\n")          # links in the text, once each
   for (d in .figs$drop) x <- gsub(paste0("(?s)```\\{r[^`]*?label:\\s*", d, "\\b.*?\n```"), "", x, perl = TRUE)      # not from dropped figures

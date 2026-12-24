@@ -6,6 +6,7 @@
 <pre><code>library(tidyverse)
 library(infer)
 library(janitor)
+library(broom)
 
 hz_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
 clarkia_hz &lt;- read_csv(hz_link)|&gt; 
@@ -15,7 +16,11 @@ clarkia_hz &lt;- read_csv(hz_link)|&gt;
   clean_names() |&gt;
   mutate(site = if_else(site == "SAW", "SR", site)) |&gt;
   dplyr::filter(subsp=="P")|&gt;
-  mutate(site = fct_reorder(site, admix_proportion))</code></pre>
+  mutate(site = fct_reorder(site, admix_proportion))
+plant_growth &lt;- PlantGrowth |&gt; mutate(group = case_when(group == "ctrl"~"control",
+                                        group == "trt1"~"cold",
+                                        group == "trt2"~"warm"))|&gt;
+    rename(biomass = weight)</code></pre>
 <h2>Multiple tests make a liar of your p-value</h2>
 <pre><code>comparisons &lt;- tibble(n_groups= 2:15)|&gt;
     mutate(n_comparisons = choose(n_groups,2),

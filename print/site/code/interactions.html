@@ -5,7 +5,6 @@
 <h2>Load packages and data</h2>
 <pre><code>library(tidyverse)
 library(infer)
-library(knitr)
 
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 rils &lt;- readr::read_csv(ril_link) |&gt;
@@ -131,7 +130,7 @@ lm(n.species ~ Biomass + taxon, bmass) |&gt; Anova()</code></pre>
     facet_wrap(~taxon, ncol = 2, scales = "free_y")+
     theme(legend.position = "none")</code></pre>
 <h2>Does the relationship curve?</h2>
-<pre><code> lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass) |&gt; Anova() |&gt; tidy()|&gt; rename("F value"  =  statistic , "Pr(&gt;F)" = p.value)  |&gt; mutate(`Pr(&gt;F)` = format_scientific(`Pr(&gt;F)`)) |&gt; mutate(`F value` = round(`F value`, digits = 2))|&gt; mutate(sumsq = round(sumsq, digits = 2))|&gt;kable(escape = FALSE)</code></pre>
+<pre><code> lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass) |&gt; Anova()</code></pre>
 <h2>Does the relationship curve?</h2>
 <pre><code>lm(n.species ~ taxon + poly(Biomass ,2, raw = TRUE), bmass) |&gt; Anova()</code></pre>
 <h2>Links in this chapter</h2>

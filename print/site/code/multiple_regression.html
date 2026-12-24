@@ -5,6 +5,7 @@
 <h2>Load packages and data</h2>
 <pre><code>library(tidyverse)
 library(infer)
+library(broom)
 
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 rils &lt;- readr::read_csv(ril_link) |&gt;
@@ -78,11 +79,11 @@ lm(prop_hybrid ~ petal_area_mm + petal_color + location + asd_mm, data = rils)|&
   coef()</code></pre>
 <h2>Standardizing continuous explanatory variables</h2>
 <pre><code>lm(scale(prop_hybrid) ~ scale(petal_area_mm) + scale(asd_mm) + petal_color, data = rils)</code></pre>
-<h2>Partial $R^2$ as a measure of effect size.</h2>
+<h2>Partial R^2 as a measure of effect size.</h2>
 <pre><code>full_model &lt;- lm( prop_hybrid ~ petal_area_mm + asd_mm + petal_color +location, data = rils)
 
 drop1(full_model)</code></pre>
-<h2>Partial $R^2$ as a measure of effect size.</h2>
+<h2>Partial R^2 as a measure of effect size.</h2>
 <pre><code>drop1(full_model)|&gt; 
   dplyr::select(RSS )|&gt;
   as_tibble(rownames = "term")|&gt;
@@ -90,7 +91,7 @@ drop1(full_model)</code></pre>
 <h2>partial_r2()  in  honestlm</h2>
 <pre><code>library(honestlm)
 partial_r2(full_model)</code></pre>
-<h2>Calculating $SS_\text$</h2>
+<h2>Calculating SS_term</h2>
 <pre><code>library(broom)
 
 full_model     &lt;- lm(prop_hybrid ~  asd_mm + petal_color + petal_area_mm + location, data = rils )
@@ -106,7 +107,7 @@ ss_model_reduced &lt;- augment(reduced_model)  |&gt;
 
 ss &lt;- tibble(ss_model_full  , ss_model_reduced  ) |&gt;
   mutate(ss_asd = ss_model_full - ss_model_reduced)</code></pre>
-<h2>Calculating $SS_\text$</h2>
+<h2>Calculating SS_term</h2>
 <pre><code>ss_error_full &lt;- augment(full_model) |&gt; 
   summarize(ss_error_full = sum((.fitted - prop_hybrid)^2))|&gt;
   pull()

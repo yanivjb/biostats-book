@@ -7,6 +7,7 @@
 library(infer)
 library(knitr)
 library(janitor)
+library(broom)
 
 hz_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
 clarkia_hz &lt;- read_csv(hz_link)|&gt; 
@@ -64,12 +65,12 @@ clarkia_hz |&gt;
     ungroup()|&gt;
     mutate(deviation = admix_proportion - mean_admix) |&gt;
     summarise(pooled_var = sum(deviation^2) / (n() - 2))</code></pre>
-<h2>$R^2$ is the square of $r$</h2>
+<h2>R^2 is the square of r</h2>
 <pre><code>library(broom)
 aov(admix_proportion ~ petal_color, data = clarkia_hz) |&gt;
     glance()|&gt; 
     kable()</code></pre>
-<h2>$R^2$ is the square of $r$</h2>
+<h2>R^2 is the square of r</h2>
 <pre><code>clarkia_hz |&gt; 
   filter(!is.na(petal_color))|&gt;
   mutate(petal_color_num = ifelse(petal_color == "white", 0, 1))|&gt;

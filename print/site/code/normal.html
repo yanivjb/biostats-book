@@ -13,7 +13,9 @@ ril_data &lt;- readr::read_csv(ril_link) |&gt;
                 growth_rate = as.numeric(growth_rate),
                 visited = mean_visits &gt; 0)
 gc_rils &lt;- ril_data |&gt;
-  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))</code></pre>
+  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))
+gc_rils &lt;- gc_rils|&gt; 
+  mutate(log10_petal_area_mm = log10(petal_area_mm))</code></pre>
 <h2>A normal-ish distribution</h2>
 <pre><code>gc_petal_summaries &lt;- gc_rils  |&gt; 
   summarise(mean = mean(log10_petal_area_mm, na.rm = TRUE),
