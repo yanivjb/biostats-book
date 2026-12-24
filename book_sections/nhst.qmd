@@ -64,7 +64,7 @@ The major goals of statistics are:
 2. Hypothesis testing, and   
 3. Inferring causation. 
 
-We have spent some effort in estimation, and now know a way to  include uncertainty.  We will put off inferring cause for later in the book.  So, here we will introduce the ideas behind hypothesis testing, why we do it, and what it does and does not mean. 
+We have spent some effort on estimation, and now know a way to  include uncertainty.  We will put off inferring cause for later in the book.  So, here we will introduce the ideas behind hypothesis testing, why we do it, and what it does and does not mean. 
 
 To get started, let's return to the foundational challenge in estimation. **That is, we want to know about parameters from populations, but can only access estimates from samples.** We know that even in the best-designed scientific studies, sampling error will pull sample estimates away from population parameters.  
 
@@ -72,12 +72,12 @@ To get started, let's return to the foundational challenge in estimation. **That
 
 ## NHST Example 
 
-Let's work through an example: We planted pink- and white-petaled *parviflora* RILs at the Upper Sawmill (US) location. Of the 114 assayed plants with known petal color: 
+Let's work through an example: We planted pink- and white-petaled *parviflora* RILs at the Upper Sawmill Road (US) location. Of the 114 assayed plants with known petal color: 
 
 - 9 of the 56 pink-petaled RILs (aka 16.1%) set at least one hybrid seed.  
 - 4 of the 58 white-petaled RILs (aka 6.9%) set at least one hybrid seed.    
 
-We may naturally want to compare these values. So, are white-flowered *parviflora* RILs at Upper Sawmill less likely to have at least one hybrid seed than pink-petaled plants? Let's consider some ways we could address this question with our tools so far:
+We may naturally want to compare these values. So, are white-flowered *parviflora* RILs at Upper Sawmill Road less likely to have at least one hybrid seed than pink-petaled plants? Let's consider some ways we could address this question with our tools so far:
 
 
 :::aside 
@@ -86,8 +86,8 @@ We may naturally want to compare these values. So, are white-flowered *parviflor
 
 - By simple estimation -- 6.9% is way less than  16.1%. But we know by now that we must incorporate uncertainty.   
 - Comparing **@fig-us_boot A** to **@fig-us_boot B**  we see that the 95% confidence intervals of these estimates broadly overlap one another. 
-- But the more appropriate comparison is the 95% confidence interval of the difference in proportions (**@fig-us_boot C**) just barely overlaps zero. 
-- tl/dr: it is unclear.  
+- But the more appropriate comparison is the 95% confidence interval of the difference in proportions (**@fig-us_boot C**), which just barely overlaps zero. 
+- tl;dr: it is unclear.  
 
 
 ---

@@ -56,7 +56,7 @@ html_tag_audio <- function(file, type = c("mp3")) {
 
 You know the magic trick that is an experiment and how a good experiment *could* teach us about causation. So you want to design an experiment that will answer the question you care about, not one that will reject or fail to reject the null for some other reason.
 
-**Learning Goals: By the end of this chapter, you should be able to:**
+**Learning Goals: By the end of this section, you should be able to:**
 
 - Explain why statistical significance doesn't necessarily mean that your pet idea is right. 
 - Explain how random assignment can rule out confounds, and why random assignment is key to the experimental approach.
@@ -71,7 +71,7 @@ You know the magic trick that is an experiment and how a good experiment *could*
 
 ## Correlation Does Not Necessarily Imply Causation  
 
-We found that the larger the petals of a *parviflora* RIL, the greater their proportion of hybrid seeds. This result was highly significant  ($\approx 4.4 \times 10^{-6}$), and the effect size was meaningful ($r = .227$). Additionally, our study included many good practices. We randomly placed plants in the field, we planted them at numerous field sites to increase external validity, etc etc. 
+We found that the larger the petals of a *parviflora* RIL, the greater their proportion of hybrid seeds. This result was highly significant  ($P \approx 4.4 \times 10^{-6}$), and the effect size was meaningful ($r = .227$). Additionally, our study included many good practices. We randomly placed plants in the field, we planted them at numerous field sites to increase external validity, etc etc. 
 
 
 
@@ -81,7 +81,7 @@ We found that the larger the petals of a *parviflora* RIL, the greater their pro
 #| fig-height: 6
 #| column: margin
 #| fig-cap: "In natural hybrid zones, pink-petaled *parviflora* plants tend to carry a greater proportion of *xantiana* ancestry (admixture) than white-petaled plants at the same site, though the size of this gap varies by site. Data from @sianta2026."
-#| fig-alt: "A stack of scatter plots, one per field site, each showing individual wild parviflora plants' estimated xantiana admixture proportion on the y-axis, split by petal color (pink or white) on the x-axis. A dashed line connects the mean admixture proportion for pink versus white plants within each site, with error bars around each mean. At most sites the line slopes upward from white to pink, indicating pink-petaled plants carry more xantiana ancestry than white-petaled plants from the same site; sites are ordered from the largest such gap at the top to the smallest at the bottom."
+#| fig-alt: "A stack of scatter plots, one per field site, each showing individual wild parviflora plants' estimated xantiana admixture proportion on the y-axis, split by petal color (pink or white) on the x-axis. A dashed line connects the mean admixture proportion for pink versus white plants within each site, with error bars around each mean. At most sites the line slopes upward from white to pink, indicating pink-petaled plants carry more xantiana ancestry than white-petaled plants from the same site; sites are ordered from the highest mean admixture at the top to the lowest at the bottom."
 #| echo: false
 #| fig-width: 3
 clarkia_hz |> 
@@ -94,15 +94,15 @@ clarkia_hz |>
     stat_summary(geom = "errorbar", width = .15, color = "black", linewidth = 0.9)
 ```
 
-**But we still cannot say that greater petal area causes** ***parviflora***  **plants to make more hybrids.** This is because,  despite our best efforts in RIL construction, petal area is still associated with other traits in our RILs. So, we don't know if petal area or some associated trait (e.g. anther-stigma distance see the section on internal validity) caused the increase in proportion hybrid seeds with larger petal  area.  
+**But we still cannot say that greater petal area causes** ***parviflora***  **plants to make more hybrids.** This is because,  despite our best efforts in RIL construction, petal area is still associated with other traits in our RILs. So, we don't know if petal area or some associated trait (e.g. anther-stigma distance; see the section on internal validity) caused the increase in proportion hybrid seeds with larger petal  area.  
 
 
 
 More generally, a statistical association between two variables, A and B, does not necessarily mean that B caused A. Rather there are four possible explanations (@fig-poscause): 
 
 - *A could cause B.* It is, of course, quite possible that larger petals do attract more pollinators, ultimately causing RILs with larger flowers to set more hybrid seed.
-- *B could cause A.* In our case, it is impossible for setting more hybrid seed to cause plant petals to be larger. But such a worry is reasonable in a fully observational study. For example, @sianta2026 found that in naturally occurring hybrid zones (rather than RILs) pink-petaled *parviflora* plants had more *xantiana* ancestry than white-petaled *parviflora* plants (@fig-field). We were unsure if this meant that white-petaled plants escaped a history of hybridization with *xantiana* or if *parviflora* plants became pink because they inherited pink petal from *xantiana*.
-- *Both A and B are caused by a third variable C.* This is a classic "confound" as described earlier. In our case it is possible that greater anther stigma-distance causes RILs to make more hybrids, and that this (or some master flower growth regulator) causes petals to be larger. 
+- *B could cause A.* In our case, it is impossible for setting more hybrid seed to cause plant petals to be larger. But such a worry is reasonable in a fully observational study. For example, @sianta2026 found that in naturally occurring hybrid zones (rather than RILs) pink-petaled *parviflora* plants had more *xantiana* ancestry than white-petaled *parviflora* plants (@fig-field). We were unsure if this meant that white-petaled plants escaped a history of hybridization with *xantiana* or if *parviflora* plants became pink because they inherited pink petals from *xantiana*.
+- *Both A and B are caused by a third variable C.* This is a classic "confound" as described earlier. In our case it is possible that greater anther-stigma distance causes RILs to make more hybrids, and that this (or some master flower growth regulator) causes petals to be larger. 
 - *Or the result could even be a false positive*.  Of course NHST just says that the null rarely generates data as extreme as what we observed. It does not directly evaluate whether the null is or is not true.
 
 
@@ -119,7 +119,7 @@ include_graphics("../../figs/stats_foundations/study_design/explanations.jpeg")
 
 ## Experiments Can Reveal Causation
 
-Our RIL study was highly controlled and well designed but not a completely randomized experiment. In contrast to our observational study (@sianta2026), using RILs randomly planted within and between field sites allowed us to conclude that the association between petal area and hybrid formation cannot be attributed to field site, location in the field, or by more hybridization causing larger petals. However, as stated above, we could not conclude that larger petals themselves caused more hybridization -- this would require randomly assigning petal area to different plants.
+Our RIL study was highly controlled and well designed but not a completely randomized experiment. In contrast to our observational study [@sianta2026], using RILs randomly planted within and between field sites allowed us to conclude that the association between petal area and hybrid formation cannot be attributed to field site, location in the field, or by more hybridization causing larger petals. However, as stated above, we could not conclude that larger petals themselves caused more hybridization -- this would require randomly assigning petal area to different plants.
 
 ::: aside
 Our RILs were an attempt to randomize traits across backgrounds. But the linkage and pleiotropy between traits prevented complete randomization.
@@ -154,7 +154,7 @@ Poorly executed experiments can introduce bias. This is bad because the whole po
 
 ::: fyi
 
-**Listen** to the 7-minute clip from [Radiolab](https://www.wnycstudios.org/podcasts/radiolab/segments/91540-pinpointing-the-placebo-effect), below, for examples of the placebo effect and how it may work.
+**Listen** to the 7-minute clip from [Radiolab](https://www.wnycstudios.org/podcasts/radiolab/segments/91540-pinpointing-the-placebo-effect) for examples of the placebo effect and how it may work.
 
 ```{r radiolabplacebo, echo = FALSE}
 html_tag_audio("../../figs/stats_foundations/study_design/placebo.mp3", type = "mp3")
@@ -168,12 +168,12 @@ To minimize bias and allow for causal interpretation of experimental results, st
 
 - **Effective controls.** It's usually a good idea to have a "do nothing" treatment as a control, but this is not enough on its own. We should also include a "sham treatment," or placebo, that is identical to the treatment in every way except the treatment itself. In the hypothetical petal area manipulation example, we could perhaps cut all petals and manipulate area by where we paste them back.</br></br> 
 
-- **Blinding.** If possible, we should do all we can to ensure that neither the experimenter nor the subject knows which treatment they received. A double-blind (neither researcher nor subject knows the treatment) randomized control experiment is the gold standard for inferring causation.
+- **Blinding.** If possible, we should do all we can to ensure that neither the experimenter nor the subject knows which treatment they received. A double-blind (neither researcher nor subject knows the treatment) randomized controlled experiment is the gold standard for inferring causation.
 
 
 ## Warning: Experimental Causation ≠ Real-World Causation 
 
-A cause in experiment  $\neq$ cause in the real world. So, while experiments are amazing, and are among our best ways to demonstrate causation, we have to be careful in interpreting results from a controlled experiment. A causal relationship in an experiment does not imply a causal relationship in the real world, even for a true positive with a well-executed experiment. Here are some things to consider:
+A cause in an experiment  $\neq$ cause in the real world. So, while experiments are amazing, and are among our best ways to demonstrate causation, we have to be careful in interpreting results from a controlled experiment. A causal relationship in an experiment does not imply a causal relationship in the real world, even for a true positive with a well-executed experiment. Here are some things to consider:
 
 --- 
 
@@ -197,7 +197,7 @@ Like  Red Dye No. 3, a treatment whose intensity falls outside the range organis
 
 ### Comparable effect sizes: 
 
-Say an experimental treatment had an effect – say in an experimental study we find that studying an extra hour for an exam increases test scores by 1.5%. This would show that studying can increase test scores, but would not explain a 15% difference in test scores for students who studied, on average, an hour longer than those in another group.
+Say an experiment finds that studying an extra hour for an exam increases test scores by 1.5%. This would show that studying can increase test scores, but would not explain a 15% difference in test scores for students who studied, on average, an hour longer than those in another group.
 
 ---
 
@@ -217,6 +217,6 @@ For some reason, many scientists seem to want one answer to a question or one ca
 
 Experiments can reveal causation -- but only if we actually do them well. Random assignment handles the confounds we never thought to measure. Controls and blinding rule out the ones baked into the manipulation itself. And even a well-executed experiment doesn't automatically tell you the effect size that matters in the real world, generalize beyond the population and context it was run in, or rule out other causes acting alongside the one we found -- ecological validity, comparable effect sizes, WEIRD contexts, and multiple causation are all needed to connect experimental results to the real world. 
 
-We did a bunch of this right in our RIL. We placed RILs in the field randomly, replicated across sites etc...,  but because meiosis let us down, petal area was not randomly assigned to plants, but rather remained associated with numerous floral phenotypes, limiting our ability to make causal claims. 
+We did a bunch of this right in our RIL study. We placed RILs in the field randomly, replicated across sites etc...,  but because meiosis let us down, petal area was not randomly assigned to plants, but rather remained associated with numerous floral phenotypes, limiting our ability to make causal claims. 
 
 Luckily, there are some statistical paths forward as we will see later in this and in forthcoming chapters. 

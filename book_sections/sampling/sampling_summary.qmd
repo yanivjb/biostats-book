@@ -65,7 +65,7 @@ Please interact with this custom chatbot ([**ChatGPT version here**](https://cha
 ## Practice Questions {#sampling_summary_practice-questions}
 
 
-Try these questions! By using the R environment you can work without leaving this "book". To help you jump right into thinking and analysis.
+Try these questions! By using the R environment you can work without leaving this "book", and jump right into thinking and analysis.
 
 
 
@@ -102,7 +102,7 @@ ggplot(gene_lengths, aes(x = gene.length/1000))+
 **Q4)** @fig-genes displays ___  `r longmcq(c( "the sampling distribution",answer = "the population distribution"))`
 :::
 
-**Sampling wrong:** I tried to create a sampling distribution for median human gene length by randomly selecting nucleotides from the human exome, finding the gene they were in, noting its length, and removing it from my list until I had the lengths of fifty genes in the human genome. I did this one thousand times to get medians from one thousand samples of size fifty (@fig-genes-2). 
+**Sampling wrong:** I tried to create a sampling distribution for mean human gene length by randomly selecting nucleotides from the human genome, finding the gene they were in, noting its length, and removing it from my list until I had the lengths of fifty genes in the human genome. I did this one thousand times to get means from one thousand samples of size fifty (@fig-genes-2). 
 
 ```{r}
 #| echo: false
@@ -175,7 +175,7 @@ ggplot(samp_dist_a , aes(x = gene.length/1000))+
 
 :::
 
-**For the following questions, refer to @fig-genes-3 (right).**    
+**For the following questions, refer to @fig-genes-3.**    
 
 ```{r}
 #| echo: false
@@ -215,7 +215,7 @@ samp_dist_e |>
 
 
 
-**Q11)** For the sampling distribution for samples of size n in @fig-genes-3, approximately what proportion samples have a mean greater than 3.8 kb? 
+**Q11)** For the sampling distribution for samples of size n in @fig-genes-3, approximately what proportion of samples have a mean greater than 3.8 kb? 
 
 - **n = 5:** `r mcq(c( "Way less than 0.01",  "about 0.01", answer = "about 0.10", "about 0.25", "about 0.50"))`.  
 - **n = 500:** `r mcq(c(answer =  "Way less than 0.01", "about 0.01", "about 0.10", "about 0.25",  "about 0.50"))`.

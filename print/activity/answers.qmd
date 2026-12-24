@@ -73,7 +73,7 @@ This is the entire population. We have a parameter known without sampling error,
 **Q1** *Explanation of Q1*
 
 
-The **Sampling distribution** is the foundation idea for thinking about uncertainty. It's the distribution of sample estimates, and it's what allows us to think about the nature of sampling error.   
+The **Sampling distribution** is the foundational idea for thinking about uncertainty. It's the distribution of sample estimates, and it's what allows us to think about the nature of sampling error.   
 
 
 
@@ -360,7 +360,7 @@ Start with your pipeline from Q8, then:
     - *Remember* this goes after `hypothesize()`.  
 
 - Replace `get_ci()` with [`get_p_value()`](https://infer.tidymodels.org/reference/get_p_value.html).   
-    - Remember `"obs_stat = 639"`. Actually this is lazy. the better thing to do is calculate this, `pull()`  it, and assign it to variable in R. This will make your answer more exact because the permutation will understand ties correctly. 
+    - Remember `"obs_stat = 639"`. Actually this is lazy. The better thing to do is calculate this, `pull()`  it, and assign it to a variable in R. This will make your answer more exact because the permutation will understand ties correctly. 
     - `direction = "two-sided"` 
 
 
@@ -371,9 +371,10 @@ Start with your pipeline from Q8, then:
 ```r
 adelie_torgersen                            |>     
   specify( A ~ B)                           |> 
+  hypothesize(null = "independence")        |> 
   generate(reps = 5000, type = "permute")   |> 
   calculate(stat = "C", order = c(D,E))     |> 
-  get_p_value(obs_stat = 639, direction = "two-sided")   # Get CI (remember the question asks about the lower bound)
+  get_p_value(obs_stat = 639, direction = "two-sided")
 ```
 
 

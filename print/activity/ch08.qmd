@@ -103,7 +103,7 @@ A.  the sampling distribution
 B.  the population distribution
 
 
-**Sampling wrong:** I tried to create a sampling distribution for median human gene length by randomly selecting nucleotides from the human exome, finding the gene they were in, noting its length, and removing it from my list until I had the lengths of fifty genes in the human genome. I did this one thousand times to get medians from one thousand samples of size fifty (@fig-genes-2). 
+**Sampling wrong:** I tried to create a sampling distribution for mean human gene length by randomly selecting nucleotides from the human genome, finding the gene they were in, noting its length, and removing it from my list until I had the lengths of fifty genes in the human genome. I did this one thousand times to get means from one thousand samples of size fifty (@fig-genes-2). 
 
 
 
@@ -165,7 +165,7 @@ D.  Parameter estimates usually have a tighter distribution than all observed va
 
 
 
-**For the following questions, refer to @fig-genes-3 (right).**    
+**For the following questions, refer to @fig-genes-3.**    
 
 ```{r}
 #| fig-width: 3.8
@@ -230,7 +230,7 @@ E.  about 0.50
 
 
 
-**Q11)** For the sampling distribution for samples of size n in @fig-genes-3, approximately what proportion samples have a mean greater than 3.8 kb? 
+**Q11)** For the sampling distribution for samples of size n in @fig-genes-3, approximately what proportion of samples have a mean greater than 3.8 kb? 
 
 - **n = 5:**
 

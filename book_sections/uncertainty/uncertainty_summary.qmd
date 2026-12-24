@@ -23,7 +23,7 @@ source("../../_plot_style.R")
 
 
 
-Links to: [Summary](#uncertainty_summary_chapter-summary). [Chatbot tutor](#uncertainty_summary_chatbot_tutor). [Games](#uncertainty_summary_games).  [Questions](#uncertainty_summary_practice-questions). [Glossary](#uncertainty_summary_glossary-of-terms). [R packages](#uncertainty_summaryR_packages_introduced). [R functions](#uncertainty_summary_key-r-functions). [More resources](#uncertainty_summary_additional-resources).
+Links to: [Summary](#uncertainty_summary_chapter-summary). [Chatbot tutor](#uncertainty_summary_chatbot_tutor). [Games](#chapter-9-games).  [Questions](#uncertainty_summary_practice-questions). [Glossary](#uncertainty_summary_glossary-of-terms). [R packages](#uncertainty_summaryR_packages_introduced). [R functions](#uncertainty_summary_key-r-functions). [More resources](#uncertainty_summary_additional-resources).
 
 ---
 
@@ -59,7 +59,7 @@ Please interact with this custom chatbot ([**ChatGPT version here**](https://cha
 :::
 
 
-### Games {#uncertainty_summary_games}
+### Games {#chapter-9-games}
 
 [Play this chapter’s games](../../games/assets/biostats-games/index.html?chapter=9){target="_blank"}
 
@@ -77,7 +77,7 @@ Try these questions! By using the R environment you can work without leaving thi
 
 `r hide("Explanation of Q1")`
 
-The **Sampling distribution** is the foundation idea for thinking about uncertainty. It's the distribution of sample estimates, and it's what allows us to think about the nature of sampling error.   
+The **Sampling distribution** is the foundational idea for thinking about uncertainty. It's the distribution of sample estimates, and it's what allows us to think about the nature of sampling error.   
 
 `r hide("Why standard error is not quite right.")`
 If you chose "Standard error": You're on the right track! The standard error is how we quantify or measure the uncertainty. However, the sampling distribution is the larger idea or conceptual framework that allows us to understand where that standard error comes from.   
@@ -104,7 +104,7 @@ Come on. What are you even thinking.
 
 ---
     
-**Q3)** Which of these estimates tend to get bigger as sample sizes got smaller? (there is more than one right answer. find them all). **HINT:** playing with [this webapp](https://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm) can help. `r mcq(c(answer = "Standard error", "Standard deviation","Mean", answer = "The width of the 95% confidence interval"))`
+**Q3)** Which of these estimates tend to get bigger as sample sizes get smaller? (there is more than one right answer. find them all). **HINT:** playing with [this webapp](https://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm) can help. `r mcq(c(answer = "Standard error", "Standard deviation","Mean", answer = "The width of the 95% confidence interval"))`
 
 `r hide("Explanation of Q3")`   
 
