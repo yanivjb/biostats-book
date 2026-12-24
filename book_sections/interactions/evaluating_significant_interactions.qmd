@@ -80,7 +80,7 @@ You may sometimes see people (or computer programs) use Type III sums of squares
 
 ### Testing the nulls
 
-As in our introduction to multiple regression, we do not use the [`anova()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/anova.lm.html) function to test the null, because it conducts Type I sums of squares. We also do not use the [`summary()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html) or [`tidy()`](https://broom.tidymodels.org/reference/tidy.lm.html) functions, as the p-values in that output describe the deviation of model coefficients from zero, rather than the nulls stated above. Instead, we use the [`Anova()`](https://search.r-project.org/CRAN/refmans/car/html/Anova.html) function in the `car` package: 
+As in our introduction to multiple regression, we do not use the [`anova()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/anova.lm.html) function to test the null, because it conducts Type I sums of squares. We also do not use the [`summary()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html) or [`tidy()`](https://broom.tidymodels.org/reference/tidy.lm.html) functions, as the p-values in that output describe the deviation of model coefficients from zero, rather than the nulls stated above. (The p-value for our interaction would match, because it has just one coefficient, but those for the main effects would not.) Instead, we use the [`Anova()`](https://search.r-project.org/CRAN/refmans/car/html/Anova.html) function in the `car` package: 
 
 ```{r}
 library(car)

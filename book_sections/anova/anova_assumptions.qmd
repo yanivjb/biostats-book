@@ -173,7 +173,7 @@ If you're interested in NHST, breaking assumptions means that your p-values aren
 - **Permutation tests:**  are often appealing because they avoid assumptions about the distribution of the data. But they still require independence within groups. A simple permutation test cannot fix this problem. As always, no method gets you out of thinking carefully about how your data were generated.
 
 
-- **Rank-based tests:**  Alternatives like the [Kruskal–Wallis test](https://en.wikipedia.org/wiki/Kruskal%E2%80%93Wallis_test) assess differences in medians rather than means and are less sensitive to assumption violations. However, their effect sizes are harder to interpret in practical or biological terms.
+- **Rank-based tests:**  Alternatives like the [Kruskal–Wallis test](https://en.wikipedia.org/wiki/Kruskal%E2%80%93Wallis_test) compare ranks (i.e. do values in some groups tend to be larger than in others?) rather than means and are less sensitive to assumption violations. However, their effect sizes are harder to interpret in practical or biological terms.
 
 :::fyi
 

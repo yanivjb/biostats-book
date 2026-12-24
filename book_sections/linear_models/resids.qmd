@@ -78,7 +78,7 @@ OPTIONAL: **Understand that the mean minimizes the sum of squared residuals.**
 
 
 
-In a simple linear model with no predictors, the model predicts the same value for every observation: the mean. This means we predict the $i^{th}$ individual's value of the response variable to be $\hat{y}_i = b_0$, where $b_0$ is the mean. 
+In a simple linear model with no predictors, the model predicts the same value for every observation: the mean. This means we predict the $i^{th}$ individual's value of the response variable to be $\hat{y}_i = a$, where $a$ is the mean. 
 
 
 
@@ -124,6 +124,10 @@ Take, for example, individual 14 ($i = 14$, green point in the plot below), wher
 
 
 **CHALLENGE:** Fill in the blank. "The residual for individual 96 equals ___." 
+
+`r hide("Answer")`
+Its observed value is 0.500 and its predicted value is `r mean(gc_rils$prop_hybrid , na.rm = TRUE)|> round(digits = 3)`, so its residual is $0.500 - `r mean(gc_rils$prop_hybrid , na.rm = TRUE)|> round(digits = 3)` = `r 0.5 - mean(gc_rils$prop_hybrid , na.rm = TRUE)|> round(digits = 3)`$. 
+`r unhide()`
 
 
 ```{r}

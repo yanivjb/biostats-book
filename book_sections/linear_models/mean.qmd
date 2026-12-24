@@ -78,9 +78,9 @@ We are beginning our tour of interpreting linear models with the mean. We start 
 
 In a simple linear model with no predictors, the intercept is the mean and the only other term is the residual variation (see next section on residuals). So we predict the $i^{th}$ individual's value of the response variable to be: 
 
-$$\hat{y}_i = b_0$$
+$$\hat{y}_i = a$$
 
-Where $b_0$ is the intercept (i.e. the sample mean). This means that the model predicts the same value for every observation: the mean.
+Where $a$ is the intercept (i.e. the sample mean). This means that the model predicts the same value for every observation: the mean.
 
 ## The [`lm()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html) function in `R`
 

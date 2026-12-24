@@ -42,13 +42,13 @@ frogs <- read_csv("https://raw.githubusercontent.com/ybrandvain/biostat/master/d
 Recall the steps in a permutation test:  
 
 1. State the null ($H_0$) and alternative ($H_A$) hypotheses.  
-   - $H_0$: The number of hatched eggs does not differ between preferred and non-preferred matings.    
-   - $H_A$: The number of hatched eggs differs between preferred and non-preferred matings.    
+   - $H_0$: The number of hatched eggs does not differ between preferred and nonpreferred matings.    
+   - $H_A$: The number of hatched eggs differs between preferred and nonpreferred matings.    
 2. Decide on a test statistic.  
-   - The test statistic for a permutation test can be whatever best captures our biological hypothesis. In this case, we'll use the difference in the mean number of eggs hatched between preferred and non-preferred matings.    
+   - The test statistic for a permutation test can be whatever best captures our biological hypothesis. In this case, we'll use the difference in the mean number of eggs hatched between preferred and nonpreferred matings.    
 
 3. Calculate the test statistic for the actual data.   
-   - We found 345.11 eggs hatching  for preferred matings and 413.93 for non-preferred matings. So our test statistic is: 345.11 - 413.93 = -68.82. That is we summarize our data as a difference of -68.82 eggs hatched between preferred and non-preferred matings.   
+   - We found 345.11 eggs hatching  for preferred matings and 413.93 for nonpreferred matings. So our test statistic is: 345.11 - 413.93 = -68.82. That is we summarize our data as a difference of -68.82 eggs hatched between preferred and nonpreferred matings.   
 
 ---  
 
@@ -81,6 +81,7 @@ include_graphics("https://media.giphy.com/media/pRHkn0CC08Wn6/giphy.gif")
 Now we permute the data by randomly shuffling the `treatment` onto our observed response variable, `hatched.eggs`. We can again use the [`infer` package](https://infer.netlify.app/r) to do this! But now when we [`generate()`](https://infer.netlify.app/reference/generate.html) we set `type = "permute"` instead of `type = "bootstrap"`. We also [`specify()`](https://infer.tidymodels.org/reference/specify.html) the model! 
 
 ```{r}
+set.seed(1) # so you get the same shuffle as me
 one_perm <- frogs |>
   specify(hatched.eggs ~ treatment)   |>
   hypothesize(null = "independence")  |>
@@ -136,6 +137,7 @@ We generate the permuted distribution (to approximate the null sampling distribu
 :::
 
 ```{r}
+set.seed(1) # so you get the same shuffles as me
 many_perms <- frogs |>
   specify(hatched.eggs ~ treatment)   |>
   hypothesize(null = "independence")  |>
@@ -213,7 +215,7 @@ get_p_value(x = many_perms, obs_stat = -68.82, direction = "two-sided")
 **Our p-value  is roughly 0.30** (@fig-permdist). This means that roughly three out of every ten permuted datasets, in which the association between mating treatment and egg number was randomly shuffled, generate a difference in means as or more extreme than the one we observed. 
 
 
-Therefore, we **fail to reject the null hypothesis**, as we do not have enough evidence to support the alternative hypothesis that the number of eggs hatched differs between preferred and non-preferred matings.  
+Therefore, we **fail to reject the null hypothesis**, as we do not have enough evidence to support the alternative hypothesis that the number of eggs hatched differs between preferred and nonpreferred matings.  
 
 ## A write up
 
@@ -224,8 +226,8 @@ pval <-get_p_value(x = many_perms, obs_stat = -68.82, direction = "two-sided")
 
 *Step 9: Write up the results.*   The final step is to write up our results: 
 
-*In this study, we tested whether the number of hatched eggs differed between wood frogs that mated with preferred versus non-preferred females. Using a permutation test, we evaluated the null hypothesis that the number of eggs hatched does not differ between these two groups.*     
+*In this study, we tested whether the number of hatched eggs differed between wood frogs that mated with preferred versus nonpreferred females. Using a permutation test, we evaluated the null hypothesis that the number of eggs hatched does not differ between these two groups.*     
 
-*On average, frogs that mated with their preferred partner hatched 345.11 eggs, while those that mated with their non-preferred partner hatched 413.93 eggs. The observed difference in the number of eggs hatched between the two groups was -68.82 eggs.*   
+*On average, frogs that mated with their preferred partner hatched 345.11 eggs, while those that mated with their nonpreferred partner hatched 413.93 eggs. The observed difference in the number of eggs hatched between the two groups was -68.82 eggs.*   
 
-*To assess the significance of this observed difference, we generated a null distribution of the differences in egg counts by permuting the treatment labels (preferred vs. non-preferred). After running 5,000 permutations, we calculated a two-tailed p-value of `r pull(pval)`. This indicates that in a world where there is no true association between mating treatment and the number of eggs hatched, we would expect to see a difference as extreme as the observed one in about one in three cases due to random chance alone. We therefore fail to reject the null hypothesis. This suggests that there is insufficient evidence to support the claim that the number of hatched eggs is influenced by whether the male mated with a preferred or non-preferred female.* 
+*To assess the significance of this observed difference, we generated a null distribution of the differences in egg counts by permuting the treatment labels (preferred vs. nonpreferred). After running 5,000 permutations, we calculated a two-tailed p-value of `r pull(pval)`. This indicates that in a world where there is no true association between mating treatment and the number of eggs hatched, we would expect to see a difference as extreme as the observed one in about one in three cases due to random chance alone. We therefore fail to reject the null hypothesis. This suggests that there is insufficient evidence to support the claim that the number of hatched eggs is influenced by whether the male mated with a preferred or nonpreferred female.* 

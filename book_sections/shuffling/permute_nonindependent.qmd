@@ -73,7 +73,7 @@ frogs |>
   kable()
 ```
 
-For example, in our frog experiment, the data were collected over two years, and the design was slightly unbalanced. That is, there were more non-preferred couples than preferred ones in 2013. This imbalance makes year a confounding factor, meaning our previous p-value may be misleading, as the difference between years could influence our results.
+For example, in our frog experiment, the data were collected over two years, and the design was slightly unbalanced. That is, there were more nonpreferred couples than preferred ones in 2013. This imbalance makes year a confounding factor, meaning our previous p-value may be misleading, as the difference between years could influence our results.
 
 
 Indeed, the mean number of hatched eggs differs substantially across the two years, which could confound our analysis.

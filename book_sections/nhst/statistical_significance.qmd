@@ -122,7 +122,7 @@ The table above should serve as a reminder that the result of the binary decisio
 
 - **Failure to reject the null does not mean that the null is true.** We will occasionally fail to reject some false nulls. This occurs with probability $\beta$. So, $1-\beta$ is our so-called "power" to reject a false null. Unlike our false positive rate, which always equals $\alpha$, our false negative rate depends on both the sample size and the effect size.  When the null hypothesis is false, we will observe more small p-values as the sample size increases, and the true positive rate will increase with the sample size (@fig-npower).
 
-We address this in some detail in the next subsection!  
+We come back to this [when we plan sample sizes](#sec-power-precision).  
 
 
 

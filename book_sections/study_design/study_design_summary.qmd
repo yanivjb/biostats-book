@@ -22,7 +22,7 @@ library(pwr)
 
 ---
 
-Links to: [Summary](#study_design_summary_chapter-summary). [Chatbot tutor](#study_design_summary_chatbot_tutor). [Games](#chapter-12-games). [Questions](#study_design_summary_practice-questions). [Glossary](#study_design_summary_glossary-of-terms). [R packages](#study_design_summaryR_packages_introduced). [Additional resources](#study_design_summary_additional-resources).
+Links to: [Summary](#study_design_summary_chapter-summary). [Chatbot tutor](#study_design_summary_chatbot_tutor). [Games](#chapter-12-games). [Questions](#study_design_summary_practice-questions). [Glossary](#study_design_summary_glossary-of-terms). [R packages](#study_design_summaryR_packages_introduced). [R functions](#study_design_summary_key-r-functions). [Additional resources](#study_design_summary_additional-resources).
 
 
 ## Chapter summary {#study_design_summary_chapter-summary}
@@ -113,7 +113,7 @@ Random assignment does not model covariates. It works through study design. Trea
 :::
 
 
-**For the remaining questions, consider this setup:** Glyphosate is the active ingredient in Roundup, a very common herbicide. In 2015, the International Agency for Research on Cancer classified it as "probably carcinogenic to humans." By contrast,  the U.S. EPA has maintained that it's unlikely to cause cancer when used as directed. Since 2018, Bayer (which acquired Monsanto, Roundup's manufacturer) has faced roughly 170,000 lawsuits from people who developed non-Hodgkin lymphoma after using the product, including [school groundskeeper Dewayne Johnson](https://www.npr.org/2018/10/23/659848853/california-judge-cuts-award-to-78-5-million-in-monsanto-weedkiller-case), whose 2018 trial was the first to reach a jury, and [Edwin Hardeman](https://www.npr.org/2019/03/27/707439575/jury-awards-80-million-in-damages-in-roundup-weed-killer-cancer-trial), who sprayed Roundup on his own (56-acre) property for 20 years. The company formerly known as Monsanto (Bayer) has [paid > $10  billion](https://www.npr.org/2020/06/24/882949098/bayer-to-pay-more-than-10-billion-to-resolve-roundup-cancer-lawsuits) in settlements and verdicts to date (Sept 2026), while still denying that glyphosate causes cancer. 
+**For the remaining questions, consider this setup:** Glyphosate is the active ingredient in Roundup, a very common herbicide. In 2015, the International Agency for Research on Cancer classified it as "probably carcinogenic to humans." By contrast,  the U.S. EPA has maintained that it's unlikely to cause cancer when used as directed. Since 2018, Bayer (which acquired Monsanto, Roundup's manufacturer) has faced roughly 170,000 lawsuits from people who developed non-Hodgkin lymphoma after using the product, including [school groundskeeper Dewayne Johnson](https://www.npr.org/2018/10/23/659848853/california-judge-cuts-award-to-78-5-million-in-monsanto-weedkiller-case), whose 2018 trial was the first to reach a jury, and [Edwin Hardeman](https://www.npr.org/2019/03/27/707439575/jury-awards-80-million-in-damages-in-roundup-weed-killer-cancer-trial), who sprayed Roundup on his own (56-acre) property for 20 years. The company formerly known as Monsanto (Bayer) has [paid more than $10 billion](https://www.npr.org/2020/06/24/882949098/bayer-to-pay-more-than-10-billion-to-resolve-roundup-cancer-lawsuits) in settlements and verdicts to date (Sept 2026), while still denying that glyphosate causes cancer. 
 
 
 :::exercises
@@ -205,6 +205,16 @@ This is the distinguishing prediction, not just a justification after the fact. 
 - **[`pwr`](https://cran.r-project.org/web/packages/pwr/index.html)**: the most widely used R package for power analysis -- finding the sample size needed to detect a given effect size with a given level of power, or vice versa.
 
 - **[`presize`](https://dcr-unibe-ch.github.io/presize/)**: a complementary package (with an accompanying [web app](https://shiny.ctu.unibe.ch/presize/)) for planning sample size around the *precision* of an estimate, rather than the power to reject a null.
+
+:::
+
+---
+
+## Key R Functions {#study_design_summary_key-r-functions}
+
+:::functions
+
+There are no new functions in this chapter. We will use functions from `pwr` and `presize` to plan sample sizes for [one-sample](#t_experiments) and [two-sample](#two_ts_experiments) designs.
 
 :::
 

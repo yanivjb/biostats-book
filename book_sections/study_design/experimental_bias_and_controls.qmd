@@ -71,7 +71,7 @@ You know the magic trick that is an experiment and how a good experiment *could*
 
 ## Correlation Does Not Necessarily Imply Causation  
 
-We found that the larger the petals of a *parviflora* RIL, the greater their proportion of hybrid seeds. This result was highly significant  ($P \approx 4.4 \times 10^{-6}$), and the effect size was meaningful ($r = .227$). Additionally, our study included many good practices. We randomly placed plants in the field, we planted them at numerous field sites to increase external validity, etc etc. 
+We found that the larger the petals of a *parviflora* RIL, the greater their proportion of hybrid seeds. This result was highly significant  ($P \approx 4.4 \times 10^{-6}$ -- we will learn how to find this p-value in [Section III](#regression)), and the effect size was meaningful ($r = .227$). Additionally, our study included many good practices. We randomly placed plants in the field, we planted them at numerous field sites to increase external validity, etc etc. 
 
 
 
@@ -173,7 +173,7 @@ To minimize bias and allow for causal interpretation of experimental results, st
 
 ## Warning: Experimental Causation ≠ Real-World Causation 
 
-A cause in an experiment  $\neq$ cause in the real world. So, while experiments are amazing, and are among our best ways to demonstrate causation, we have to be careful in interpreting results from a controlled experiment. A causal relationship in an experiment does not imply a causal relationship in the real world, even for a true positive with a well-executed experiment. Here are some things to consider:
+While experiments are amazing, and are among our best ways to demonstrate causation, we have to be careful in interpreting results from a controlled experiment. A causal relationship in an experiment does not imply a causal relationship in the real world, even for a true positive with a well-executed experiment. Here are some things to consider:
 
 --- 
 
@@ -195,7 +195,7 @@ Like  Red Dye No. 3, a treatment whose intensity falls outside the range organis
 
 ---
 
-### Comparable effect sizes: 
+### Comparable effect sizes
 
 Say an experiment finds that studying an extra hour for an exam increases test scores by 1.5%. This would show that studying can increase test scores, but would not explain a 15% difference in test scores for students who studied, on average, an hour longer than those in another group.
 

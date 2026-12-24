@@ -76,6 +76,8 @@ $$SS_\text{term} =SS_\text{model(full model)}-SS_\text{model(model without term)
 ## Reminder: Don't use [`summary()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html) for NHST 
 
 The p-values from  [`summary()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html) (as well as [`broom`](https://broom.tidymodels.org/)'s [`tidy()`](https://generics.r-lib.org/reference/tidy.html) function) test the significance of model coefficients away from zero. These are not the tests we want and these p-values will often mislead you.  
+
+You may notice that these p-values sometimes match those from [`Anova()`](https://search.r-project.org/CRAN/refmans/car/html/Anova.html) (introduced below). This happens when a term has just one coefficient -- like a numeric variable, or a categorical variable with two levels -- and the model has no interactions. But they do not match for categorical variables with three or more levels, because each of those p-values only compares one level to the reference level. They also do not match for main effects in models with interactions.  
 :::
 
 ### Calculating $SS_\text{term}$
@@ -209,7 +211,7 @@ In my view Type I sums of squares are never "right," but there are two cases in 
 
 - If you only care about the p-value of one term in your model, you can enter it last and then use Type I sums of squares, as the last term in a multiple regression will have the same p-value regardless of the type of sums of squares. 
 
-In practice, I think it's best to always use Type II sums of squares for additive multiple regression models as there is no case where Type I is better, just some cases where it doesn't really matter. 
+So when Type I sums of squares are ok, they give the same answer as Type II for the terms we care about. So why not default to Type II? In practice, I think it's best to always use Type II sums of squares for additive multiple regression models as there is no case where Type I is better, just some cases where it doesn't really matter. 
 
 
 ### Post-hoc tests

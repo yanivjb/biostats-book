@@ -82,18 +82,18 @@ The "general linear model" allows us to tackle such questions by modeling  multi
 
 Mathematically, the prediction for an individual becomes:
 
-$$\hat{y}_i = b_0 + b_1 x_{1i} + b_2 x_{2i}$$
+$$\hat{y}_i = a + b_1 x_{1i} + b_2 x_{2i}$$
 Let's work through this as applied to our case:     
 
 - $y$ as proportion of hybrid seed.  </br></br>
 
 
 
-- $b_0$ is the intercept... i.e. the  proportion of hybrid seeds for a pink-petaled plant with petal area equal to zero.    
+- $a$ is the intercept... i.e. the  proportion of hybrid seeds for a pink-petaled plant with petal area equal to zero.    
 
 
 :::aside  
-**$b_0$ is biological nonsense, of course.** A flower with a petal area of zero wouldn't have a color, let alone attract pollinators. The intercept here is a statistical and mathematical construct — not a biological claim. That's ok! Just make sure to never use a linear model to make predictions beyond the range of your data.  
+**$a$ is biological nonsense, of course.** A flower with a petal area of zero wouldn't have a color, let alone attract pollinators. The intercept here is a statistical and mathematical construct — not a biological claim. That's ok! Just make sure to never use a linear model to make predictions beyond the range of your data.  
 :::   
 
 
@@ -106,13 +106,13 @@ Let's work through this as applied to our case:
 
 With this biological grounding we can re-cast our equation as 
 
-$$\widehat{\text{Prop hybrids}}_i = b_0 + b_1   \times  \text{PETAL AREA}_i +  b_2 \times \text{WHITE}_i$$
+$$\widehat{\text{Prop hybrids}}_i = a + b_1   \times  \text{PETAL AREA}_i +  b_2 \times \text{WHITE}_i$$
 
 
 ## General Linear models in R   
 
 
-The mathematical details of estimating parameters (e.g. $b_0$, $b_1$, and $b_2$) in a general linear model exceed what I want you to focus on here. So let's  find these in R with the [`lm()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html) function.   
+The mathematical details of estimating parameters (e.g. $a$, $b_1$, and $b_2$) in a general linear model exceed what I want you to focus on here. So let's  find these in R with the [`lm()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html) function.   
 
 
 To conduct a general linear model in `R`, just add terms to your linear model:  
@@ -175,7 +175,7 @@ augmented_data |>
 ## Conditional means from General linear Models   
 
 
-With the estimates above, we can  return to our general linear model equation to find conditional means:  $$\widehat{\text{Prop hybrids}}_i = b_0 + b_1   \times  \text{PETAL AREA}_i +  b_2 \times \text{WHITE}_i$$ $$\widehat{\text{Prop hybrids}}_i =  -0.0914 + 0.00576  \times  \text{PETAL AREA}_i - 0.2392   \times \text{WHITE}_i$$
+With the estimates above, we can  return to our general linear model equation to find conditional means:  $$\widehat{\text{Prop hybrids}}_i = a + b_1   \times  \text{PETAL AREA}_i +  b_2 \times \text{WHITE}_i$$ $$\widehat{\text{Prop hybrids}}_i =  -0.0914 + 0.00576  \times  \text{PETAL AREA}_i - 0.2392   \times \text{WHITE}_i$$
 
 
 ```{r}
@@ -242,7 +242,7 @@ In the webR session below:
 
 
 
-## Residual Sum of Squares & $SS_\text{resid}$  
+## Residual Sum of Squares & Residual Standard Deviation  
 
 Again we can calculate the sum of squared residuals, and the residual standard deviation. Either with the [`augment()`](https://broom.tidymodels.org/reference/augment.lm.html) output: 
 

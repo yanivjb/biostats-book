@@ -136,7 +136,7 @@ Above we found that $6.68\%$ of the normal distribution is 1.5 standard deviatio
 Because a single value cannot be in both the upper tail and the lower tail at the same time, these events are **mutually exclusive**. To find the total probability of either one OR the other happening, we simply add their individual probabilities.
 
 $$P(A \text{ or }B) = P(A) +P(B)$$
-So the percent of samples from a normal are either 1.5 standard deviations more than or 1.5 standard deviations less than the mean equals $0.0668 + 0.0668 = 0.1336$. Because these are symmetric we could have just multiplied $0.0668$ by two. However this addition rule applies for any combination of mutually exclusive options. 
+So the proportion of a normal distribution that is more than 1.5 standard deviations away from the mean (in either direction) equals $0.0668 + 0.0668 = 0.1336$. Because these are symmetric we could have just multiplied $0.0668$ by two. However this addition rule applies for any combination of mutually exclusive options. 
 
 :::warning
 The simple addition rule only applies to mutually exclusive events. For nonexclusive events we need to subtract off cases where both events happen to avoid double counting.

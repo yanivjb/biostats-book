@@ -71,7 +71,7 @@ pm <- function(x) {
 
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
 
-**Motivating scenario:** We can build models with more than one explanatory variable while assuming that each variable independently influences the response. But now we are interested in whether the influence of one variable changes depending on the value of another.
+**Motivating scenario:** We can build models with more than one explanatory variable while assuming that the contributions of each variable simply add up. But now we are interested in whether the influence of one variable changes depending on the value of another.
 
 **Learning goals: By the end of this section, you should be able to:**  
 
@@ -88,7 +88,7 @@ pm <- function(x) {
 
 ### Review: Linear models without interactions
 
-We aim to understand how numerous floral traits influence the proportion of hybrid seeds on a *parviflora* RIL. In the previous chapter, we increased the sophistication of our analysis by modelling  the proportion of hybrid seed as a function of two or more explanatory variables. In those analyses, we assumed that the contributions of explanatory variables to our response were independent.  
+We aim to understand how numerous floral traits influence the proportion of hybrid seeds on a *parviflora* RIL. In the previous chapter, we increased the sophistication of our analysis by modelling  the proportion of hybrid seed as a function of two or more explanatory variables. In those analyses, we assumed that the contributions of explanatory variables to our response were additive.  
 
 
 --- 
