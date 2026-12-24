@@ -1,0 +1,27 @@
+:root{--wine:#5E1026;--line:#7A2036;--paper:#F6F0E2;--pink:#8E1457;--soft:#6d5f63;--tint:#fbe9f2}
+*{box-sizing:border-box}
+body{font:17px/1.5 "Source Sans 3",system-ui,sans-serif;color:#2b2326;background:#fff;max-width:62rem;margin:0 auto;padding:1.1rem 16px 3rem}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;color:var(--wine);line-height:1.2}h1{font-size:1.7rem;margin:.1rem 0 .5rem}h2{font-size:1.25rem;margin:0 0 .3rem;overflow-wrap:anywhere}
+p{margin:.3rem 0;max-width:46rem}a{color:var(--pink)}header{border-bottom:2px solid var(--line);padding-bottom:1rem}header>p:first-child,.src,.size{color:var(--soft);font-size:.95rem}
+button,select,input{font:inherit;font-size:1rem;min-height:40px;border:1.5px solid var(--pink);border-radius:4px;background:#fff;color:var(--pink);padding:.3rem .8rem}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.4;cursor:default}input,select{color:#2b2326;border-color:#b9a8ad;max-width:100%}
+:focus-visible{outline:3px solid #d6498f;outline-offset:2px}
+.get{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}.get a{display:inline-flex;align-items:center;min-height:40px;background:var(--pink);color:#fff;border-radius:4px;padding:.3rem .9rem;font-weight:600;text-decoration:none}
+.code{position:relative}.code button{position:absolute;top:.35rem;right:.35rem;min-height:30px;padding:.1rem .55rem;font-size:.85rem}
+pre{background:var(--paper);border-left:3px solid var(--line);margin:0;padding:.7rem .9rem;overflow-x:auto;font:.86rem/1.5 Inconsolata,ui-monospace,Menlo,monospace}
+#tour{margin:1.3rem 0}.step{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.7rem}.step select{max-width:15rem;margin-left:.3rem}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);gap:1.5rem;background:var(--tint);border-radius:6px;padding:1rem 1.1rem;min-height:12.5rem}
+#facts{color:var(--soft)}
+.bars{display:flex;align-items:flex-end;gap:2px;height:112px;border-bottom:1.5px solid #8a7379}
+.bars button{flex:1;min-width:0;height:100%;min-height:0;padding:0;border:0;background:linear-gradient(to top,#c06a96 var(--h),transparent var(--h));border-radius:0}.bars button:hover,.bars button.on{background:linear-gradient(to top,var(--pink) var(--h),#f3d0e1 var(--h))}
+.ends{display:flex;justify-content:space-between;font-size:.88rem;color:var(--soft)}
+.kinds button{display:grid;grid-template-columns:minmax(0,8.5rem) minmax(0,1fr) auto;gap:.6rem;align-items:center;width:100%;min-height:28px;border:0;background:none;padding:.1rem .2rem;color:#2b2326;font-weight:400;text-align:left;font-size:.95rem}
+.kinds button span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kinds i{height:14px;background:#c06a96;border-radius:0 2px 2px 0;width:var(--w)}.kinds button:hover i,.kinds button.on i{background:var(--pink)}.kinds button.on{font-weight:700}
+.hint{font-size:.88rem;color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.6rem}.tools input{width:13rem}#count{color:var(--soft)}
+#sheet{max-height:62vh;overflow:auto;border:1px solid #cdbfc4;border-radius:4px}table{border-collapse:separate;border-spacing:0;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:.28rem .7rem;border-bottom:1px solid #ece3e6;border-right:1px solid #f3ecee;white-space:nowrap;max-width:20rem;overflow:hidden;text-overflow:ellipsis;text-align:left}
+thead th{position:sticky;top:0;background:#f3eaed;z-index:1;padding:0}thead button{border:0;background:none;border-radius:0;color:#2b2326;min-height:36px;width:100%;padding:.3rem .7rem;text-align:inherit;font-size:.92rem}thead button:hover{background:#ead9df}
+tbody th{color:#9a858b;font-weight:400;position:sticky;left:0;background:#fff;text-align:right}thead th:first-child{left:0;z-index:2}.num{text-align:right}.na{color:#b39aa2}
+#more{margin-top:.7rem}ul.list{list-style:none;padding:0}ul.list li{padding:.7rem 0;border-bottom:1px solid #ece3e6;color:var(--soft);overflow-wrap:anywhere}ul.list a{font-weight:600;font-size:1.08rem}ul.list span{margin-left:.5rem}
+@media(max-width:700px){.step label{order:-1;width:100%}.card{grid-template-columns:1fr;min-height:0}}

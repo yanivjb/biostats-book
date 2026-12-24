@@ -1,0 +1,159 @@
+# The data sets the book uses. scripts/build_datasets.R makes a page for each one (datasets/<name>.html on the website):
+# a download button, the link for R, what each column is, and the spreadsheet itself.
+#   name:      the page's name
+#   title:     the heading
+#   url:       the link the chapters use (`also:` other links to the same file)
+#   file:      what the download is called, if not the last part of the link
+#   download:  link (send readers to the original file) for data that live on someone else's website
+#   about:     what the data are, in the book's words; from: the page those words are on
+#   columns:   what each column is, in the book's words. Leave one out, or blank, and the page shows only what the data say.
+- name: clarkia_rils
+  title: Clarkia RILs
+  url: https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv
+  about: Aside from pollinator visitation and hybrid seed set, all phenotypes measured come not from the plants in the field, but means from replicates of the genotype grown in the greenhouse.
+  from: clarkia_and_its_data/clarkia_and_its_data
+  columns:
+    ril: Identifier for Recombinant Inbred Line (RIL). This is the 'genotype'.
+    location: Field site where the plant was grown.
+    prop_hybrid: Proportion of genotyped seeds that were hybrids (see num_hybrid and offspring_genotyped for more information).
+    mean_visits: Average number of pollinator visits per plant over a 15-minute observation.
+    growth_rate: Growth rate of the plant.
+    petal_color: Petal color phenotype (in this case 'pink' or 'white').
+    petal_area_mm: Petal area measured in square millimeters (mm²).
+    date_first_flw: Date when the first flower opened (in Julian days, i.e., days since New Year's).
+    node_first_flw: Node position of the first flower on the stem.
+    petal_perim_mm: Petal perimeter measured in millimeters (mm).
+    asd_mm: The Anther-Stigma Distance (ASD) is the linear distance between the closest anther (the floral part that releases pollen) and the stigma (the floral part that accepts pollen) in a flower, measured in millimeters (mm). The smaller this distance, the more opportunity for self-fertilization.
+    protandry: Degree of protandry (e.g., time difference between male and female phase) measured in days. More protandry means more outcrossing.
+    stem_dia_mm: Stem diameter measured in millimeters (mm).
+    lwc: Leaf water content (LWC).
+    crossDir: Cross direction.
+    num_hybrid: The number of seeds that were hybrid.
+    offspring_genotyped: The number of seeds genotyped.
+- name: clarkia_hybrid_zones
+  title: Clarkia hybrid zones, with admixture
+  url: https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv
+  about: We analyze sequence data from pink and white flowered parviflora found in natural hybrid zones and ask if one petal color is associated with more introgression of xantiana ancestry.
+  from: f
+  columns:
+    site: ""
+    subsp: ""
+    cutoff0.9: The admixture proportion. The chapters rename this column admix_proportion.
+    petal_color: ""
+- name: clarkia_hz_phenotypes
+  title: Clarkia hybrid zone phenotypes
+  url: https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_hz_phenotypes.csv
+  about: For this example, let us pretend that our hybrid zone data from Sawmill Road (SR, but called SAW in this dataset) is a population (i.e. that we sampled every individual).
+  from: sampling/sampling
+- name: clarkia_clusters
+  title: Clarkia hybrid zone floral traits
+  url: https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/cz_cluster_assignments_2024july17.csv
+  about: We were particularly interested in examining the distribution of phenotypes in seeds collected from parviflora / xantiana hybrid zones.
+  from: univariate_summaries/summarizing_shape
+- name: admix_sites
+  title: Admixture at six Clarkia sites
+  url: https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/admix_sites.csv
+  about: With my collaborators we estimated the admixture proportion in Clarkia xantiana xantiana (i.e. the proportion of a populations' genome which is derived from recent hybridization with its sister subspecies, Clarkia xantiana parviflora).
+  from: model_evaluation
+  columns:
+    northing: How far north a population was.
+    precip_spring_var: The variation in spring precipitation.
+    admixture_prop: The admixture proportion.
+- name: range_shifts
+  title: Range shifts with climate change
+  url: https://whitlockschluter3e.zoology.ubc.ca/Data/chapter11/chap11q01RangeShiftsWithClimateChange.csv
+  download: link
+  about: The data represent the rate of upward or downward movement of a species' range, measured in meters per decade. Each data point is the mean elevation shift for a particular taxonomic group in a specific geographic region.
+  from: t/t_example
+  source: Chen et al. (2011), from Whitlock and Schluter's website.
+  columns:
+    elevationalRangeShift: A positive value indicates a species has moved uphill, while a negative value means it has moved downhill.
+    taxonAndLocation: The taxonomic group and the geographic region.
+- name: frogs
+  title: Mate choice in wood frogs
+  url: https://raw.githubusercontent.com/ybrandvain/biostat/master/data/Swierk_Langkilde_BEHECO_1.csv
+  about: To evaluate this idea Swierk and Langkilde (2019) identified a male's top choice out of two female wood frogs and then had them mate with the preferred or the nonpreferred female and counted the number of hatched eggs.
+  from: shuffling/the_frogs
+  columns:
+    treatment: Whether the male mated with the preferred or the nonpreferred female.
+    hatched.eggs: The number of hatched eggs.
+- name: hyena_giggles
+  title: Hyena giggles
+  url: https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/chap12q23HyenaGiggles.csv
+  also: [https://whitlockschluter3e.zoology.ubc.ca/Data/chapter12/chap12q23HyenaGiggles.csv]
+  about: They found natural pairs of hyenas hanging out and noted which of the two was dominant and which was subordinate. They provided a measure of giggling (big number means more giggles).
+  from: t/t_summary
+  source: Mathevon et al. (2010), from Whitlock and Schluter's website.
+- name: crabs
+  title: Fiddler crabs and heat
+  url: https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/crabs.csv
+  about: The four groups were intact male crabs; male crabs with the major claw removed; male crabs with the other (minor) claw removed (control), and intact female fiddler crabs. They measured body temperature of crabs every 10 minutes for 1.5 hours.
+  from: anova/anova_summary
+  source: Darnell and Munguia (2011).
+  columns:
+    bodyTemperature: Rate of heat gain for every individual crab in degrees C/log minute.
+- name: foot
+  title: Height and foot length
+  url: https://raw.githubusercontent.com/yanivjb/biostats-book-data/refs/heads/main/foot.txt
+  about: The association between height (in inches) and foot length (in centimeters). The data comes from 33 male college students.
+  from: regression/regression_caveats
+  columns:
+    height: Height, in inches.
+    foot: Foot length, in centimeters.
+- name: species_productivity
+  title: Pond productivity and species
+  url: https://raw.githubusercontent.com/yanivjb/biostats-book-data/refs/heads/main/speciesXproductivity
+  file: speciesXproductivity.csv
+  about: Chase and Leibold (2002) collected data on the number of plant and animal species and the productivity of 30 ponds.
+  from: interactions/polynomial_regression
+  columns:
+    Biomass: Productivity (g cm⁻² / 15 days).
+    n.species: Number of species.
+- name: selenium_lakes
+  title: Selenium in lakes and fish
+  url: https://raw.githubusercontent.com/yanivjb/biostats-book-data/refs/heads/main/Se-lake.csv
+  about: Selenium is a by-product of burning coal. Could selenium bioaccumulate in fish, such that fish from lakes with more selenium have more selenium in them?
+  from: dasEFX
+- name: lizard_speed
+  title: Lizard sprint speed
+  url: https://whitlockschluter3e.zoology.ubc.ca/Data/chapter15/chap15q22LizardSprintSpeed.csv
+  download: link
+  about: Huey and Dunham (1987) were interested in the variability of running speed of the lizard Sceloporus merriami in Big Bend National Park in Texas. So, they built a two-meter raceway, grabbed some lizards and measured their speed.
+  from: dasEFX
+  source: Huey and Dunham (1987), from Whitlock and Schluter's website.
+- name: hemoglobin
+  title: Hemoglobin and elevation
+  url: https://whitlockschluter3e.zoology.ubc.ca/Data/chapter02/chap02e3bHumanHemoglobinElevation.csv
+  download: link
+  about: Hemoglobin levels of people native to different countries.
+  from: data_viz/dataviz_summary
+  source: From Whitlock and Schluter's website.
+- name: salmon
+  title: Salmon body size
+  url: https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/salmon_body_size.csv
+  from: data_viz/honest_plots
+- name: gene_lengths
+  title: Human gene lengths
+  url: https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/geneLengths.csv
+  also: [https://raw.githubusercontent.com/ybrandvain/datasets/master/geneLengths.csv]
+  about: The distribution of lengths for all human genes. Most are very small, the median is less than 3kb!
+  from: sampling/sampling_summary
+- name: gc_hyb_prop_boot
+  title: Bootstrap distribution, proportion hybrid at GC
+  url: https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/gc_hyb_prop_boot.csv
+  about: This histogram was generated by repeatedly resampling from the original data, calculating the mean of each new bootstrap sample, and plotting those means.
+  from: uncertainty/bootstrap
+- name: student_teacher_ratio
+  title: Student to teacher ratios
+  url: https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2019/2019-05-07/student_teacher_ratio.csv
+  download: link
+  from: betteR_plots
+  source: From TidyTuesday.
+- name: compensation
+  title: Compensation
+  url: https://raw.githubusercontent.com/ybrandvain/datasets/master/compensation.csv
+  from: getting_started/getting_started_summary
+- name: diabetes
+  title: Diabetes
+  url: https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/diabetes.csv
+  from: reproducible_science/reproducible_summary

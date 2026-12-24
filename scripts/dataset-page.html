@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{title}}: data</title>
+<link rel="stylesheet" href="datasets.css"></head><body>
+<header><p><a href="index.html">Data sets</a> in Applied Biostatistics</p><h1>{{title}}</h1>
+{{about}}{{source}}
+<p class="size">{{rows}} rows and {{cols}} columns.</p>
+<div class="get"><a class="main" href="{{download}}" download="{{file}}" data-name="{{file}}">Download {{file}}</a><button type="button" data-copy="{{url}}">Copy the link</button></div>
+<div class="code"><button type="button" data-copy='{{read}}("{{url}}")'>Copy</button><pre><code>library(readr)
+{{read}}("{{url}}")</code></pre></div></header>
+<main>
+<section id="tour" aria-live="polite"><div class="step"><button type="button" id="back">Back</button><label>Column <select id="which"></select></label><button type="button" id="next">Next column</button></div>
+<div class="card"><div><h2 id="name"></h2><p id="note"></p><p id="facts"></p></div><div id="chart"></div></div></section>
+<section><div class="tools"><label for="find">Find</label><input id="find" type="search" autocomplete="off"><button type="button" id="clear" hidden>Show all rows</button><span id="count" role="status"></span></div>
+<div id="sheet" tabindex="0" role="region" aria-label="The spreadsheet"><table><thead></thead><tbody></tbody></table></div><button type="button" id="more">Show more rows</button></section>
+</main>
+<script type="application/json" id="data">{{data}}</script><script src="dataset-page.js"></script></body></html>

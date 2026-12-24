@@ -3,6 +3,7 @@
 if (!l10n_info()$`UTF-8`) invisible(Sys.setlocale("LC_CTYPE", "C.UTF-8"))
 source("print/_print.R")                                          # for qr_address()
 SITE <- "https://yanivjb.github.io/biostats-book/"
+.data <- yaml::read_yaml("scripts/datasets.yml")                         # the data files that have a page
 .ids <- read.delim("print/ids.tsv", header = FALSE, quote = "")
 online <- function(x, page) {                                     # links and figure references go to the chapter on the website
   for (id in unique(unlist(regmatches(x, gregexpr("(?<=\\]\\(#)[A-Za-z0-9_.-]+(?=\\))", x, perl = TRUE))))) {
@@ -35,9 +36,11 @@ for (b in yaml::read_yaml("print/run-boxes.yml")) {
   if (!is.null(b$heading)) head <- b$heading
   data <- if (isTRUE(b$data)) c("library(dplyr)", grep("^#\\||^```", chunk(), invert = TRUE, value = TRUE))
   sec <- plain(x[h[1]]); here <- plain(head); id <- qr_address(b$qr)
+  mine <- Filter(function(d) any(grepl(d$url, c(setup, data), fixed = TRUE)), .data)
   out <- c("---", sprintf("title: '%s'", gsub("'", "''", if (here == sec) sub("^[0-9.]+ ", "", sec) else here)), sprintf("subtitle: 'Applied Biostatistics, Section %s'", gsub("'", "''", sec)),
     "webr:", sprintf("  packages: [%s]", paste(sprintf("'%s'", b$packages), collapse = ", ")), "  autoload-packages: true", "---", "",
     "```{r}", "#| include: false", "library(webexercises); library(knitr)", data, "```", "", setup, "", online(part, page), "",
+    vapply(mine, function(d) sprintf("<div data-file=\"%s\"></div>\n", d$name), ""),
     "::: back", sprintf("[Read this part of the chapter](%s%s#%s)", SITE, page, slug(head)), "", sprintf("On a computer, type `%s`", sub("^https://", "", id)), ":::")
   writeLines(out, sprintf("print/run/%s.qmd", b$page)); cat(b$page, "from", basename(f), from, "to", to, "|", here, "\n")
 }

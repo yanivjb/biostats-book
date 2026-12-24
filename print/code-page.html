@@ -8,4 +8,5 @@ header{border-bottom:2px solid var(--line);padding-bottom:.9rem}header p{margin:
 <a class="get" href="{name}.R" download>Download {name}.R</a><a class="get two" href="../book_sections/{name}.html">Read the chapter</a></header>
 {body}
 <script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500) })</script>
+<script src="../datasets/data-links.js"></script>
 </body></html>

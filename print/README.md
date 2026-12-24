@@ -75,6 +75,15 @@ After changing a live R box, or `print/run-boxes.yml`:
 
     Rscript print/build_run.R && quarto render print/run                # R box pages -> run/
 
+## Data sets
+Wherever a page of the web book loads or links to one of the book's data files, a line under it offers the file to download, the
+link to copy, and a page that goes through the data one column at a time. Chapter code pages and R box pages have it too. The list
+is in `scripts/datasets.yml`, and all the pages are listed at `datasets/index.html`.
+
+To add a data set, or to say what a column holds, edit `scripts/datasets.yml`, then run this and commit `datasets/`:
+
+    Rscript scripts/build_datasets.R
+
 ## Sentences that mention a dropped figure
 "(@fig-x)" and "(see @fig-x)" are removed with their brackets. A mention inside a sentence
 ("As @fig-x shows") becomes a link, "the figure online", and the build prints a line starting
