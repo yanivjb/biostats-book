@@ -1,0 +1,250 @@
+# Getting Started with R {#act-getting_started}
+
+```{r}
+#| include: false
+PRINT_ROOT <- normalizePath("../..")
+source(file.path(PRINT_ROOT, "print/_figures.R")); source(file.path(PRINT_ROOT, "print/_tables.R"))
+options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = FALSE); autoplot <- function(object, ...) if (inherits(object, "lm")) .diagnostics(object, nrow = 2, number = 3) else ggplot2::autoplot(object, ...); ggplot2::theme_set(theme_book()); .use_book_plots(); .register_tables()
+```
+
+```{=typst}
+#puzzle-title("Crossword", "The laboratory keyboard incident")
+#grid(columns: (auto, 1fr), gutter: 1.4em, crossword(("L##LOGICAL", "I######O#O", "SCRIPT#N#G", "T###A##S##", "#FUNCTION#", "####K##L##", "CHARACTER#", "####G#####", "#OBJECT#A#", "##A##O##S#", "##S##M##S#", "#SEQ#M##I#", "####DEBUG#", "#####N##NA", "##VECTOR##",), ("14-2": 16, "2-0": 5, "2-4": 6, "8-1": 9, "4-1": 7, "0-3": 2, "8-5": 11, "0-7": 3, "12-4": 14, "8-8": 12, "6-0": 8, "0-0": 1, "0-9": 4, "8-2": 10, "11-1": 13, "13-8": 15), size: 0.320in, solved: false), [
+#clues("Across", ((2, "The type of value returned by asking whether 3 is greater than 7."), (5, "The evidence trail of commands you save so tomorrow-you can rerun today-you."), (7, "Feed it an input; it performs a task and returns a result."), (8, "The kind of value you need for a species name rather than a wing length."), (9, "You give it a name; R uses that name to retrieve what you stored."), (13, "R function for generating a sequence of numbers."), (14, "What to do with a puzzling error instead of announcing that science is over."), (15, "Missing data in R (not in chapter)."), (16, "Five plant heights, held together so you can calculate on all five at once."),))
+#clues("Down", ((1, "An R object that can hold different types of things—like a grocery ____ (not in chapter)."), (3, "Where a quick command runs now, but may vanish from your written record."), (4, "R function that computes the natural logarithm by default."), (6, "Your code knows no new tricks until you load this collection of them."), (8, "One-letter R function used to combine (concatenate) values into a vector."), (10, "The number being raised to a power: in 2^3, this is 2."), (11, "A note to human readers that R ignores when running the code."), (12, "What the left-pointing arrow lets you do to a name and its value."),))
+])
+```
+
+```{=typst}
+#pagebreak(weak: true)
+#puzzle-title("Word search", "The computer pleads the fifth")
+#text(style: "italic")[#"It only follows instructions."]
+#v(0.4em)
+#align(center)[#wordsearch("PAEBUORFEDCCTGNUGAKEVCONETTPTIURRSILIIONLACRSDEC", 8, ((0,1,10,18,17,16,8,), (9,2,3,4,13,), (20,19,11,12,5,6,), (7,15,14,21,28,29,22,23,), (31,30,39,), (47,38,45,46,37,44,35,34,25,24,32,41,40,), (33,42,43,36,27,26,),), size: 0.44in, solved: false)]
+#v(0.4em)
+#align(center)[#"7 words, including the spangram"]
+#v(1fr)
+#puzzle-title("Connections", "The computer that would not read minds")
+#connections(("FIND THE MEAN", "A FUNCTION", "EXPLANATORY COMMENTS", "LEAF LENGTHS", "SPECIES LABEL", "TALENT IS EVERYTHING", "TAKE LOGARITHMS", "TRUE OR FALSE", "ERRORS MEAN FAILURE", "SAVED SCRIPT", "COMPARE TO FIVE", "SQUARE EACH VALUE", "RERUN IN A FRESH SESSION", "NEVER ASK FOR HELP", "MEMORIZE EVERYTHING", "LOAD REQUIRED PACKAGES",))
+#v(1fr)
+#pagebreak(weak: true)
+```
+
+
+```{r}
+#| include: false
+library(knitr)
+library(webexercises)
+```
+
+## Practice questions {.unnumbered}
+
+
+
+
+The interactive R environment below allows you to work without switching tabs.  
+
+
+
+```{=typst}
+#grid(columns: (1fr, 0.95in), gutter: 0.8em, align: horizon, [
+```
+
+```r
+# work here 
+
+```
+
+```{=typst}
+], [#qr-note("qr/practice-getting_started.svg", "Run it online")])
+```
+
+
+
+
+
+**Q1)** Entering *\"p\"^2* into R produces which error?   
+
+
+
+A.  What error? It works great?
+B.  Error: object p not found
+C.  Error: object of type closure is not subsettable
+D.  Error in "p"^2 : non-numeric argument to binary operator
+
+
+
+
+**Q2)** Which logical question provides an unexpected answer?   
+
+
+
+A.  (2.0 + 1.0) == 3.0
+B.  (0.2 + 0.1) == 0.3
+C.  2^2 > 8
+D.  (1/0) == (10 * 1/0)
+
+
+
+
+
+
+
+
+Use the data in the table below for the next question (each column is a leaf). For your convenience I have included a web-r workspace: 
+
+```{r}
+#| echo: false
+kable(data.frame(length = c(5, 6.1, 5.8, 4.9, 6),
+                 width = c(3.2, 3, 4.1, 2.9, 4.5)) |>t())
+```
+
+
+
+```r
+          # Code here
+
+```
+
+
+**Q3)** You collected five leaves of the wild grape (*Vitis riparia*) and measured their length and width. You have a table of lengths and widths of each leaf and a formula for grape leaf area (below). 
+
+
+The area of a grape leaf is: 
+$$\text{leaf area } = 0.851 \times \text{ leaf length } \times \text{ leaf width}$$
+
+
+
+
+The mean leaf area is `#blank`{=typst}
+
+
+
+
+
+
+
+
+
+
+
+```{r}
+#| echo: false
+#| label: fig-praise
+#| fig-cap: "Refer to this for question 4"
+#| fig-alt: "Screenshot of an RStudio script pane titled. The code shows two lines: praise() on the first line and library(praise) on the second line."
+include_graphics("figs/intro_to_r/getting_started/wrongpraise.png")
+```
+
+
+**Q4)** How will running the script in @fig-praise (above) make you feel?
+
+A.  Amazing, I love being praised
+B.  Not good, it won't work :(
+
+
+
+
+
+
+
+```{r}
+#| echo: false
+#| label: fig-a
+#| fig-cap: "Refer to this for questions 5 and 6."
+#| fig-alt: "RStudio screenshot showing x <- 3:5 and y <- 1 in a script. The Global Environment lists only x as an integer vector of length 3."
+include_graphics("figs/intro_to_r/getting_started/badscript.png")
+```
+
+
+**Q5)** Consider the R environment in @fig-a. What will happen if you enter `x^2` in the console?
+
+A.  Error: object x not found
+B.  1 4 9
+C.  9 16 25
+
+
+
+
+**Q6)** Consider the R environment in @fig-a. What will happen if you enter `x* y` in the console?
+
+A.  Error: object x not found
+B.  Error: object y not found
+C.  1 2 3
+D.  3 4 5
+
+
+
+**Q7)** You spend 30 minutes debugging something, and at the end the mistake was so obvious. What is the most accurate interpretation?
+
+A.  You're bad at R
+B.  You wasted time
+C.  Good job! You learned something and solved a problem.
+D.  R is stupid
+
+
+
+
+**Script A**
+```{r}
+a<-c(1,2,3)
+b<-a*2
+```
+
+
+**Script B**
+```{r}
+leaf_length <- c(1,2,3)
+double_length <- leaf_length * 2
+```
+
+**Q8)** While neither script above is perfect, which is better?
+
+A.  They both work - so they are equally good
+B.  It depends on who is reading it
+C.  Script A, it's shorter
+D.  Script B, it's easier to understand
+
+
+
+
+
+a) `x <- 4`    
+b) `class(x)`  
+c) `install.packages("ggplot2")` 
+d) `library(ggplot2)` 
+
+**Q9)** Consider the lines of  code above, which two are best to include in your saved R script (assuming you are using functions from ggplot2)?
+
+A.  a & b
+B.  a & c
+C.  a & d
+D.  b & c
+E.  b & d
+F.  c & d
+
+
+
+
+
+
+
+
+**Q10)** Which of the following is the best long-term strategy for improving in R?
+
+
+
+A.  Memorize as many functions as possible
+B.  Avoid errors
+C.  Write code regularly and reflect on mistakes
+D.  Ask AI to solve all your R problems and copy and paste its answers
+
+
+
+
+
+
+```{=typst}
+#counter(heading).update(1)
+```
+

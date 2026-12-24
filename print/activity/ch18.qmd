@@ -271,6 +271,14 @@ C.  c
 
 
 
+```r
+crabs                                          |>
+    mutate(grand_mean = mean(bodyTemperature)) |>
+    group_by(crabType)                         |>
+    mutate(group_mean = mean(bodyTemperature)) |>
+    ungroup()                                  |>
+    summarise(this_partition = sum((group_mean - grand_mean)^2))
+```
 
 
 

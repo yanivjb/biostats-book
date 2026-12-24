@@ -2,6 +2,578 @@
 
 ```{=typst}
 #block(breakable: false)[
+#chapter-answers("Chapter 1. Getting Started with R")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("L##LOGICAL", "I######O#O", "SCRIPT#N#G", "T###A##S##", "#FUNCTION#", "####K##L##", "CHARACTER#", "####G#####", "#OBJECT#A#", "##A##O##S#", "##S##M##S#", "#SEQ#M##I#", "####DEBUG#", "#####N##NA", "##VECTOR##",), ("14-2": 16, "2-0": 5, "2-4": 6, "8-1": 9, "4-1": 7, "0-3": 2, "8-5": 11, "0-7": 3, "12-4": 14, "8-8": 12, "6-0": 8, "0-0": 1, "0-9": 4, "8-2": 10, "11-1": 13, "13-8": 15), size: 0.170in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("PAEBUORFEDCCTGNUGAKEVCONETTPTIURRSILIIONLACRSDEC", 8, ((0,1,10,18,17,16,8,), (9,2,3,4,13,), (20,19,11,12,5,6,), (7,15,14,21,28,29,22,23,), (31,30,39,), (47,38,45,46,37,44,35,34,25,24,32,41,40,), (33,42,43,36,27,26,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"PACKAGE, DEBUG, VECTOR, FUNCTION, RUN, CODEISLITERAL, SCRIPT"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"Things an R object can hold:"* #"LEAF LENGTHS, SPECIES LABEL, TRUE OR FALSE, A FUNCTION"] #linebreak()
+#text(size: 8.5pt)[*#"Make your analysis easier to rerun:"* #"SAVED SCRIPT, RERUN IN A FRESH SESSION, EXPLANATORY COMMENTS, LOAD REQUIRED PACKAGES"] #linebreak()
+#text(size: 8.5pt)[*#"Questions or calculations for a numeric vector:"* #"FIND THE MEAN, SQUARE EACH VALUE, COMPARE TO FIVE, TAKE LOGARITHMS"] #linebreak()
+#text(size: 8.5pt)[*#"Unhelpful beliefs about learning to code:"* #"ERRORS MEAN FAILURE, TALENT IS EVERYTHING, NEVER ASK FOR HELP, MEMORIZE EVERYTHING"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
+```
+
+
+
+**Q1**&nbsp;D &ensp; **Q2**&nbsp;B &ensp; **Q3**&nbsp;16.89916 &ensp; **Q4**&nbsp;B &ensp; **Q5**&nbsp;C &ensp; **Q6**&nbsp;B &ensp; **Q7**&nbsp;C &ensp; **Q8**&nbsp;D &ensp; **Q9**&nbsp;C &ensp; **Q10**&nbsp;C
+
+
+**Q2** *Explanation of Q2*
+
+
+
+
+This is a [floating-point precision issue](https://en.wikipedia.org/wiki/Floating-point_arithmetic#Accuracy_problems). In R (and most programming languages), some decimal values cannot be represented exactly in the binary code that they use under the hood. To see this, try *(0.2 + 0.1) - 0.3*:
+
+
+```r
+(0.2 + 0.1) - 0.3
+```
+
+
+If you are worried about floating point errors, use the  [*all.equal()*](https://stat.ethz.ch/R-manual/R-devel/library/base/html/all.equal.html) function instead of ==, or round to 10 decimal places before asking logical questions.
+
+
+
+**Q3** *A hint*
+
+
+
+-   First make vectors for length and width   
+   - length = c(5, 6.1, 5.8, 4.9, 6)
+   - width = c(3.2, 3, 4.1, 2.9, 4.5)
+
+- Then multiply these vectors by each other and 0.851.
+- Finally find the mean
+
+
+
+*Solution*
+
+
+
+```r
+# Create length and width vectors
+length <- c(5, 6.1, 5.8, 4.9, 6)
+width <- c(3.2, 3, 4.1, 2.9, 4.5)
+```
+
+
+
+```r
+leaf_areas <- 0.851 * length * width # find area
+mean(leaf_areas)                     # find mean
+
+# or in one step:
+(0.851 * length * width) |>
+  mean()
+```
+
+
+
+
+**Q9** *Explanation*
+
+
+* **a** and **d** are required for your code to work, so they must be included.    
+* **b) `class(x)`** checks the type of an object.   This is useful while exploring or debugging, but it is not required to reproduce the analysis. Scripts should focus on the steps needed to recreate results.
+* **c) `install.package("ggplot2")`** installs a package.  Installing packages is a one-time setup step, not part of a reproducible workflow.
+
+
+```{=typst}
+]
+```
+
+
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 2. Introduction to ggplot")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("##########LM##", "###########A##", "###F#####H#P##", "DATA###G#I#P##", "###C###E#S#I##", "#OVERPLOTTING#", "###T###M#O#G#J", "#########G###I", "###SCATTERPLOT", "##A#O####A#E#T", "BOXPLOT##M#G#E", "##E#O######E#R", "DISTRIBUTION##", "###########D##",), ("8-3": 9, "2-9": 4, "10-0": 13, "2-3": 3, "9-2": 12, "6-13": 8, "8-11": 11, "5-1": 7, "0-11": 2, "12-0": 14, "8-4": 10, "3-0": 5, "3-7": 6, "0-10": 1), size: 0.170in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("TAFACETSADEHOGOHHISTTWRASLTECSRMBETARSCOALELACOL", 8, ((2,3,4,5,6,), (7,15,14,21,20,11,10,9,1,0,8,), (16,17,18,19,12,13,22,23,31,), (38,46,47,39,30,), (29,28,35,34,26,27,36,), (37,45,44,43,42,), (41,40,32,33,25,24,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"FACET, SHOWTHEDATA, HISTOGRAM, COLOR, SCATTER, SCALE, LABELS"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"Reveal a distribution’s shape:"* #"HISTOGRAM, LONG RIGHT TAIL, DENSITY CURVE, TWO PEAKS"] #linebreak()
+#text(size: 8.5pt)[*#"An association involving two numeric variables:"* #"SCATTERPLOT, UPWARD TREND, CLOUD OF POINTS, DOWNWARD TREND"] #linebreak()
+#text(size: 8.5pt)[*#"Ways to compare subgroups visually:"* #"FACETS, SIDE-BY-SIDE BOXES, COLOR BY GROUP, DODGED BARS"] #linebreak()
+#text(size: 8.5pt)[*#"Ways the display might mislead:"* #"OVERPLOTTING, HIDDEN SUBGROUPS, TRUNCATED AXIS, HEAVY SMOOTHING"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
+```
+
+
+
+**Q1**&nbsp;B &ensp; **Q2**&nbsp;A &ensp; **Q3**&nbsp;C &ensp; **Q4**&nbsp;C &ensp; **Q5**&nbsp;C &ensp; **Q6**&nbsp;C
+
+
+**Q1** *Code*
+
+
+
+```r
+ggplot(ril_data, aes(x = petal_area_mm , 
+                     y = asd_mm))+
+  geom_point()
+```
+
+
+
+
+**Q2** *Code*
+
+
+
+```r
+ggplot(ril_data, aes(x = petal_area_mm , y = asd_mm))+
+  geom_point()+
+  geom_smooth(method = "lm")
+```
+
+
+
+
+**Q3** *Code and explanation*
+
+
+The slopes may be a bit different, but it is more obvious that the red line is higher than the turquoise. 
+
+
+```r
+ggplot(ril_data, aes(x = petal_area_mm , 
+                     y = asd_mm, 
+                     color = petal_color))+
+  geom_point()+
+  geom_smooth(method = "lm")
+```
+
+
+
+
+**Q4** *Code and explanation*
+
+
+
+
+```r
+ggplot(ril_data, aes(x = asd_mm))+
+  geom_histogram(binwidth = .25, color = "white")
+```
+
+
+
+
+**Q5** *Explanation*
+
+
+As you can see the bar's color is the standard dark grey. The lines around the bars are reddish. This is because we mapped the variable "green" onto color. Instead keep it out of an `aes()` call. Also be sure to note the difference between `color` and `fill` arguments.
+
+
+```r
+ggplot(ril_data, aes(x = asd_mm))+
+    geom_histogram(color = "green")
+```
+
+
+
+```r
+ggplot(ril_data, aes(x = asd_mm))+
+    geom_histogram(fill = "green")
+```
+
+
+
+
+```{=typst}
+]
+```
+
+
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 3. Reproducible Science")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("#V#####METADATA", "RAWDATA######I#", "#L######M####D#", "#I##DICTIONARY#", "#D#S####S####D#", "#A#C##L#S#R##A#", "#T#RELATIVEPATH", "#I#I##B#N#A##A#", "#O#P##E#G#D####", "UNITS#L###M####", "######S##READR#",), ("3-4": 6, "1-0": 4, "0-7": 2, "5-10": 9, "0-13": 3, "2-8": 5, "6-3": 10, "0-1": 1, "9-0": 11, "4-3": 7, "5-6": 8, "10-9": 12), size: 0.167in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("EBICOMPELSUDDRERHAREAEENEJOCUMRTCROEDOCTPTDSCRIP", 8, ((40,33,26,25,24,32,41,), (42,34,27,28,29,22,23,31,), (38,37,36,35,), (43,44,45,46,47,39,), (30,21,20,12,5,14,), (15,7,6,13,4,11,10,3,2,1,8,0,), (9,16,17,18,19,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"PROJECT, DOCUMENT, CODE, SCRIPT, README, REPRODUCIBLE, SHARE"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"Give a collaborator the means to reproduce it:"* #"RAW DATA, SAVED SCRIPT, RELATIVE PATH, PACKAGE LIST"] #linebreak()
+#text(size: 8.5pt)[*#"Explain what the numbers mean:"* #"DATA DICTIONARY, MEASUREMENT UNITS, VARIABLE DESCRIPTION, MISSING-VALUE CODE"] #linebreak()
+#text(size: 8.5pt)[*#"Problems worth catching before analysis:"* #"TRANSPOSED VALUES, DUPLICATE RECORDS, IMPLAUSIBLE AGE, SWAPPED LABELS"] #linebreak()
+#text(size: 8.5pt)[*#"No clever script can recover these:"* #"UNRECORDED TREATMENT, LOST SAMPLES, UNKNOWN PROTOCOL, NEVER-MEASURED TRAIT"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
+```
+
+
+
+**Q1**&nbsp;E &ensp; **Q2**&nbsp;A,&nbsp;B,&nbsp;C &ensp; **Q3**&nbsp;B &ensp; **Q4**&nbsp;C &ensp; **Q5**&nbsp;D &ensp; **Q6**&nbsp;NA &ensp; **Q7**&nbsp;stab.glu &ensp; **Q8**&nbsp;C &ensp; **Q9**&nbsp;A &ensp; **Q10**&nbsp;D
+
+
+**Q1** *Explanation*
+
+
+While some of these (like the long name for date) are clearly shortcomings, spreadsheets should never leave values implied. 
+
+
+
+```{=typst}
+]
+```
+
+
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 4. Data in R")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("#P#####T###C", "FILTER#I#M#O", "#P#R###D#I#L", "#E#A#V#Y#S#U", "###N#A#D#S#M", "#OBSERVATION", "#N#F#I#T#N##", "#E#O#A#A#G##", "###R#B##F###", "###M#L##A###", "####SELECT##", "########T###", "########O###", "###VECTOR###",), ("1-0": 4, "10-4": 10, "5-1": 8, "3-5": 7, "8-8": 9, "1-9": 6, "0-11": 3, "1-3": 5, "0-7": 2, "13-3": 11, "0-1": 1), size: 0.170in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("RENAMEMUELESETATCTADYTERATFILDITCEORSCMUSWLLSNOL", 8, ((0,1,2,3,4,5,), (6,7,15,14,13,12,), (11,10,9,8,16,17,), (26,27,28,21,22,23,), (31,30,29,20,19,18,25,24,), (32,33,42,43,44,), (37,46,47,39,38,45,36,), (35,34,41,40,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"RENAME, MUTATE, SELECT, FILTER, TIDYDATA, CELLS, COLUMNS, ROWS"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"Possible observational units:"* #"PLANT 17, FROG 8, PENGUIN 23, JOHN DOE BEFORE TREATMENT"] #linebreak()
+#text(size: 8.5pt)[*#"Possible variables:"* #"PETAL LENGTH, SURVIVAL, FIELD SITE, SPECIES NAME"] #linebreak()
+#text(size: 8.5pt)[*#"Warning signs that the table needs cleaning:"* #"UNITS IN A VALUE, TWO MEASUREMENTS IN ONE CELL, REPEATED HEADER ROWS, ONE VARIABLE SPREAD ACROSS COLUMNS"] #linebreak()
+#text(size: 8.5pt)[*#"Select observations without altering their values:"* #"SETOSA ONLY, DROP MISSING HEIGHT, ONLY SITE A, BEFORE TREATMENT"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
+```
+
+
+
+**Q1**&nbsp;B &ensp; **Q2**&nbsp;B &ensp; **Q3**&nbsp;B &ensp; **Q4**&nbsp;C &ensp; **Q5**&nbsp;7 &ensp; **Q6**&nbsp;E,&nbsp;F &ensp; **Q7**&nbsp;D &ensp; **Q8**&nbsp;C &ensp; **Q9**&nbsp;F &ensp; **Q10**&nbsp;B,&nbsp;E
+
+
+**Q1** *Explanation*
+
+
+Here the data are transposed, so the data are not tidy. Remember in tidy data each variable is a column, not a row. This is particularly hard for R because there are numerous types of data in a column. 
+
+
+
+**Q2** *Explanation*
+
+
+Here location and ril are combined in a single column, so the data are not tidy. Remember in tidy data each variable is its own  column. It would be hard to get e.g. means for RILs of locations in this format.  
+
+
+
+**Q3** *Explanation*
+
+
+This is known as "wide format" and is not tidy. Here the variable, location,  is used as a column heading. This can be a fine way to present data to people, but it's not how we are analyzing data.   
+
+
+
+**Q9** *HINT*
+
+Try typing `glimpse(iris)`
+
+
+**Q10** *Reveal: Why did this happen?*
+
+
+**Debugger’s note:** In a hidden setup chunk I wrote: `conflicts_prefer(stats::filter)` to tell R to prefer `stats::filter()` over `dplyr::filter()`.  Because of this, `filter()` no longer understands column names inside a data frame. So I forced this error on you.
+
+In real workflows, it can be hard to predict which version of a function R will use.  This issue arises even when I don't trick you. So always tell R which version of filter() you want to use. `filter()` may work on your computer today without `dplyr::filter()` or `conflicts_prefer(dplyr::filter)`, but it might not work on someone else's computer (it might even fail on your computer next week).
+
+
+
+```{=typst}
+]
+```
+
+
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 5. Simple Summaries")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("######MODE#", "R######U##M", "O##QUARTILE", "B######L##D", "U######I##I", "S#V####E##A", "TRANSFORM#N", "##R#####E##", "#HISTOGRAM#", "##A#####N##", "RANGE######", "##C########", "SKEWNESS###",), ("1-10": 4, "6-8": 8, "0-6": 1, "10-0": 10, "2-3": 5, "12-0": 11, "0-7": 2, "5-2": 6, "1-0": 3, "8-1": 9, "6-0": 7), size: 0.170in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("DREIDIANSEMELTATCRIEDIUOANCBLATAIVESSPRERANAEMDA", 8, ((0,9,8,16,17,18,27,19,20,29,30,31,), (23,22,13,12,3,2,1,), (10,11,4,5,6,7,), (15,14,21,28,35,), (36,37,38,39,47,46,), (45,44,43,42,), (33,41,40,32,24,25,26,34,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"DESCRIBEDATA, OUTLIER, MEDIAN, TAILS, SPREAD, MEAN, VARIANCE"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"One huge observation can pull these around:"* #"MEAN, RANGE, VARIANCE, STANDARD DEVIATION"] #linebreak()
+#text(size: 8.5pt)[*#"More resistant to a single extreme value:"* #"MEDIAN, IQR, FIRST QUARTILE, THIRD QUARTILE"] #linebreak()
+#text(size: 8.5pt)[*#"Clues that a distribution is asymmetric:"* #"SKEWNESS, LONG RIGHT TAIL, MEAN ABOVE MEDIAN, ASYMMETRIC DENSITY"] #linebreak()
+#text(size: 8.5pt)[*#"Rescale or reshape numbers:"* #"LOG, SQUARE ROOT, RECIPROCAL, SQUARING"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
+```
+
+
+
+**Q1**&nbsp;C &ensp; **Q2a**&nbsp;B &ensp; **Q2b**&nbsp;A &ensp; **Q2c**&nbsp;C &ensp; **Q3**&nbsp;B &ensp; **Q4**&nbsp;A &ensp; **Q5**&nbsp;A &ensp; **Q6a**&nbsp;D &ensp; **Q6b**&nbsp;C &ensp; **Q6c**&nbsp;D &ensp; **Q6d**&nbsp;B &ensp; **Q6e**&nbsp;A &ensp; **Q6f**&nbsp;E &ensp; **Q7a**&nbsp;0.0217 &ensp; **Q7b**&nbsp;0.0072 &ensp; **Q7c**&nbsp;0.08485281 &ensp; **Q7d**&nbsp;C &ensp; **Q9**&nbsp;A
+
+
+**Q5** *Help*
+
+
+**Calculate the coefficient of variation as $sd_x / \bar{x}$.** So... e.g.:  
+
+
+```r
+library(dplyr)
+penguins  |> 
+  summarise(sd_mass   =  sd(body_mass, na.rm = T),
+            var_mass  = var(body_mass, na.rm = T),
+            mean_mass = mean(body_mass, na.rm = T),
+            coef_var_mass = sd_mass / mean_mass)
+```
+
+
+
+
+**Q7d** *Hint*
+
+
+We can compare the variability of traits measured on different scales by dividing the standard deviation by the mean. This gives us the **coefficient of variation (CV)**, a standardized measure of spread.
+
+
+
+
+```{=typst}
+]
+```
+
+
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 6. Associations: Part I")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("#D###BINARY##", "#I##G###S####", "#F##R###S####", "#F#BOXPLOT###", "#E##U###C####", "#R##P###I####", "#E####P#A####", "#N##M#R#T####", "#CATEGORICAL#", "#E##A#P#O####", "##CONFOUNDING", "##O###R######", "##U###T######", "CONDITIONAL##", "##T###O######", "##S###NUMERIC",), ("6-6": 6, "0-5": 2, "8-1": 8, "13-0": 10, "10-2": 9, "0-1": 1, "15-6": 11, "0-8": 3, "3-3": 5, "7-4": 7, "1-4": 4), size: 0.170in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("COAEMSPUSNNNSGRORDOPSTNUAITIROPOTOILTROCSENAVIEW", 8, ((0,1,10,17,25,26,34,33,42,43,35,44,45,46,47,), (39,31,23,22,21,20,), (19,28,29,30,38,37,36,27,18,11,12,), (13,14,15,7,6,5,), (4,3,2,9,8,), (16,24,32,41,40,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"CONDITIONALVIEW, COUNTS, PROPORTIONS, GROUPS, MEANS, RATES"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"Biological observations with two possible outcomes:"* #"POLLINATOR VISITED?, PINK OR WHITE, SEED GERMINATED?, DEAD OR ALIVE"] #linebreak()
+#text(size: 8.5pt)[*#"Categorical predictors:"* #"PETAL COLOR, SEX, TREATMENT, SPECIES"] #linebreak()
+#text(size: 8.5pt)[*#"Clues to an association between categories:"* #"TWO-WAY TABLE, CONDITIONAL PROPORTION, STACKED BAR CHART, GROUP PERCENTAGE"] #linebreak()
+#text(size: 8.5pt)[*#"Describe a numeric outcome across groups:"* #"BOX PLOT, GROUP MEAN, COHEN’S D, DIFFERENCE IN MEANS"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
+```
+
+
+
+**Q1**&nbsp;C &ensp; **Q2**&nbsp;A &ensp; **Q3**&nbsp;B &ensp; **Q4a**&nbsp;0.168756 &ensp; **Q4b**&nbsp;0.2401157 &ensp; **Q4c**&nbsp;0.05496625 &ensp; **Q4d**&nbsp;0.326 &ensp; **Q4e**&nbsp;0.223 &ensp; **Q5**&nbsp;A &ensp; **Q6**&nbsp;0.143 &ensp; **Q7**&nbsp;C &ensp; **Q8**&nbsp;D &ensp; **Q9**&nbsp;E
+
+
+**Q4e** *Code for answers:*
+
+
+
+
+*Q4a) What proportion were 1st class?*
+
+
+
+```r
+titanic_males  |>
+  summarise(prop_1st = mean(Class == "1st"))
+```
+
+
+
+
+
+
+
+*Q4b) What proportion survived?*
+
+
+
+```r
+titanic_males  |>
+  summarise(prop_survived = mean(Survived == "Yes"))
+```
+
+
+
+
+
+
+
+*Q4c) What were in 1st class AND survived?*
+
+
+
+```r
+titanic_males  |>
+ summarise(mean(Survived == "Yes" & Class == "1st"))
+```
+
+
+
+
+
+
+*Q4d and e) Find survival conditional on Class*
+
+
+
+```r
+titanic_males                                     |>
+  group_by(Class)                                 |>
+  summarise(p_survived = mean(Survived == "Yes"))
+```
+
+
+
+
+
+
+```{=typst}
+]
+```
+
+
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 7. Associations: Part II")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("ASSOCIATION#####", "#########U######", "#########T######", "#S###P#I#L######", "#CONFOUNDING####", "#A###S#D#E####C#", "#T###I#E#R####A#", "#T###T#P######U#", "NEGATIVE######S#", "#R###V#NONLINEAR", "#P###E#D######T#", "#L#####E######I#", "COVARIANCE####O#", "#T#####C######N#", "###CORRELATION##",), ("14-3": 11, "5-14": 7, "3-5": 4, "8-0": 8, "9-7": 9, "0-9": 2, "3-7": 5, "0-0": 1, "3-1": 3, "12-0": 10, "4-1": 6), size: 0.156in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("TYNAMTNIYLERRETOPEACORJTNTSONLIASGIOFSCNIELBATSK", 8, ((19,20,12,11,10,9,18,25,34,27,28,), (37,38,31,23,14,13,21,), (22,15,7,6,5,), (4,3,2,1,0,8,16,17,26,35,36,29,30,39,47,46,), (45,44,43,42,41,), (32,40,33,24,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"CORRELATION, SCATTER, JOINT, MANYTYPESOFLINKS, TABLE, SIGN"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"Ways to inspect or quantify co-variation of numbers:"* #"SCATTERPLOT, COVARIANCE, CROSS PRODUCT, CORRELATION"] #linebreak()
+#text(size: 8.5pt)[*#"What two categorical variables can tell us:"* #"TWO-WAY TABLE, JOINT PROPORTION, CONDITIONAL PROPORTION, EXPECTED IF INDEPENDENT"] #linebreak()
+#text(size: 8.5pt)[*#"Why association alone does not establish cause:"* #"HIDDEN COMMON CAUSE, REVERSE CAUSATION, SHARED HABITAT, UNMEASURED ENVIRONMENT"] #linebreak()
+#text(size: 8.5pt)[*#"A straight-line summary can miss these:"* #"U-SHAPED PATTERN, TWO CLUSTERS, STRONG CURVE, SLOPE FLIP BY GROUP"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
+```
+
+
+
+**Q1**&nbsp;A &ensp; **Q2**&nbsp;D &ensp; **Q3**&nbsp;D &ensp; **Q4**&nbsp;0.16275 &ensp; **Q5**&nbsp;0.2112958 &ensp; **Q6**&nbsp;0.2129184 &ensp; **Q7**&nbsp;A &ensp; **Q8**&nbsp;C &ensp; **Q9**&nbsp;B &ensp; **Q10**&nbsp;D
+
+
+**Q1** *I don't see my answer*
+
+If you got -0.195, have a look at what you [`filter()`](https://dplyr.tidyverse.org/reference/filter.html)ed...   
+
+**You likely typed:**  
+
+
+```r
+ril_data |> 
+  dplyr::filter(!is.na(petal_area))|>
+  dplyr::filter(!is.na(prop_hyb))  |>
+  summarise(my_cor = cor(lwc, prop_hyb))
+```
+
+
+**Instead of:**     
+
+
+
+```r
+ril_data |> 
+  dplyr::filter(!is.na(lwc))|>
+  dplyr::filter(!is.na(prop_hyb))  |>
+  summarise(my_cor = cor(lwc, prop_hyb))
+```
+
+
+
+
+**Q3** *HINT*
+
+Look for correlations between `lwc` and other variables.
+
+
+
+*CODE*
+
+
+For example: 
+
+
+```r
+# glimpse(ril_data) # un-comment to see all the variables 
+ril_data |> 
+  filter(!is.na(petal_area), !is.na(prop_hyb)) |>
+  summarise(other_cor = cor(petal_area, lwc))
+```
+
+
+
+
+
+
+
+**Q4** *Refresher on the multiplication rule for independent events*
+
+
+If two binary variables are independent, the expected joint proportion (i.e. the probability of A and B) is the product of their proportions:
+
+$$ P(A \text{ and } B) = P(A) \times P(B) $$
+
+
+
+```{=typst}
+]
+```
+
+
+```{=typst}
+#block(breakable: false)[
 #chapter-answers("Chapter 8. Intro to Sampling")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
 #crossword(("##########D######", "###POPULATION####", "##########S######", "##########T######", "##S##N#P##R#ERROR", "#LARGE#A#BIAS####", "##M##S#R##B#T####", "REPEAT#A##UNITS#R", "##L####M##T#M###A", "PSEUDOREPLICATION", "#######T##O#T###D", "#NONINDEPENDENT#O", "#######R########M",), ("4-12": 6, "5-9": 8, "0-10": 1, "11-1": 13, "9-0": 12, "4-7": 5, "7-16": 11, "1-3": 2, "4-2": 3, "5-1": 7, "4-5": 4, "7-10": 10, "7-0": 9), size: 0.147in, solved: true)
@@ -608,6 +1180,17 @@ $$e_3 = y_3 -  \hat{y} = 0.250 - 0.088532 = 0.161$$
 
 
 
+**Normal Properties: Now let's play with this webapp to get more intuition for the normal distribution!**
+
+
+**C1**&nbsp;0.09
+
+
+**C1** *Explanation*
+
+You can solve this in one step with the web app! Click your mouse at x = 1 and drag it to x = 1.5 to find the area between them.
+
+
 **The Normal is Common: How Large Must a Sample Be for the Central Limit Theorem to Work?**
 
 
@@ -627,17 +1210,6 @@ The sampling distribution only starts to look continuous and normal-like when th
 **Q3** *Explanation*
 
 The original data is very skewed, so a large sample size is needed for the CLT to work. At n=25, the sampling distribution is still visibly skewed, but by n=100, it becomes much more symmetric and bell-shaped. 
-
-
-**Normal Properties: Now let's play with this webapp to get more intuition for the normal distribution!**
-
-
-**C1**&nbsp;0.09
-
-
-**C1** *Explanation*
-
-You can solve this in one step with the web app! Click your mouse at x = 1 and drag it to x = 1.5 to find the area between them.
 
 
 **Practice questions**

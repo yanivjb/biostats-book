@@ -1,0 +1,406 @@
+# Simple Summaries {#act-univariate_summaries}
+
+```{r}
+#| include: false
+PRINT_ROOT <- normalizePath("../..")
+source(file.path(PRINT_ROOT, "print/_figures.R")); source(file.path(PRINT_ROOT, "print/_tables.R"))
+options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = FALSE); autoplot <- function(object, ...) if (inherits(object, "lm")) .diagnostics(object, nrow = 2, number = 3) else ggplot2::autoplot(object, ...); ggplot2::theme_set(theme_book()); .use_book_plots(); .register_tables()
+```
+
+```{=typst}
+#puzzle-title("Crossword", "One enormous sunflower")
+#grid(columns: (auto, 1fr), gutter: 1.4em, crossword(("######MODE#", "R######U##M", "O##QUARTILE", "B######L##D", "U######I##I", "S#V####E##A", "TRANSFORM#N", "##R#####E##", "#HISTOGRAM#", "##A#####N##", "RANGE######", "##C########", "SKEWNESS###",), ("1-10": 4, "6-8": 8, "0-6": 1, "10-0": 10, "2-3": 5, "12-0": 11, "0-7": 2, "5-2": 6, "1-0": 3, "8-1": 9, "6-0": 7), size: 0.320in, solved: false), [
+#clues("Across", ((1, "For petal color, the most frequently observed category may be a useful summary."), (5, "Cut point marking one of four quarters of ordered data."), (7, "Taking logs changes scale and may make strongly skewed data easier to examine."), (9, "The plot that would reveal the long right tail."), (10, "The maximum minus the minimum, and highly sensitive to extremes."), (11, "The asymmetry a histogram may reveal when one tail is longer."),))
+#clues("Down", ((2, "That one unusually enormous plant, which deserves investigation rather than automatic deletion."), (3, "A label for a summary that is relatively unmoved by a few extreme observations."), (4, "A single extraordinary height should move this measure of center much less than the mean."), (6, "How spread is measured by squaring deviations and averaging them (with a sample correction for estimation)."), (8, "Adding all twelve heights and dividing by twelve gives this center."),))
+])
+```
+
+```{=typst}
+#pagebreak(weak: true)
+#puzzle-title("Word search", "The enormous sunflower problem")
+#text(style: "italic")[#"One huge observation can steal the show."]
+#v(0.4em)
+#align(center)[#wordsearch("DREIDIANSEMELTATCRIEDIUOANCBLATAIVESSPRERANAEMDA", 8, ((0,9,8,16,17,18,27,19,20,29,30,31,), (23,22,13,12,3,2,1,), (10,11,4,5,6,7,), (15,14,21,28,35,), (36,37,38,39,47,46,), (45,44,43,42,), (33,41,40,32,24,25,26,34,),), size: 0.44in, solved: false)]
+#v(0.4em)
+#align(center)[#"7 words, including the spangram"]
+#v(1fr)
+#puzzle-title("Connections", "The uninvited giant")
+#connections(("RANGE", "MEAN ABOVE MEDIAN", "SKEWNESS", "RECIPROCAL", "SQUARE ROOT", "ASYMMETRIC DENSITY", "MEDIAN", "FIRST QUARTILE", "LOG", "VARIANCE", "THIRD QUARTILE", "SQUARING", "IQR", "MEAN", "LONG RIGHT TAIL", "STANDARD DEVIATION",))
+#v(1fr)
+#pagebreak(weak: true)
+```
+
+
+```{r}
+#| include: false
+source("../../_plot_style.R")
+```
+
+## Practice questions {.unnumbered}
+
+
+
+
+
+
+
+
+### Iris  
+
+
+```{=typst}
+#grid(columns: (1fr, 0.95in), gutter: 0.8em, align: horizon, [
+```
+
+```r
+library(ggplot2)
+library(dplyr)
+
+iris |>
+  ggplot(aes(x = Sepal.Width, fill = 'white'))+
+  geom_histogram(bins = 10)
+```
+
+```{=typst}
+], [#qr-note("qr/practice-univariate_summaries.svg", "Run it online")])
+```
+
+
+### Faithful  
+
+
+
+```r
+library(ggplot2)
+library(dplyr)
+
+ggplot(faithful, aes(x =  waiting))+
+  geom_histogram(bins = 4, color = white)
+```
+
+### Rivers
+
+
+
+
+```r
+library(ggplot2)
+library(dplyr)
+
+tibble(rivers = rivers) |>
+  mutate(log10_rivers = __) |> 
+  ggplot(aes(x = log10_rivers))+
+  geom_histogram(bins = ____ )
+
+```
+
+
+
+**The tabs above** -- Iris, Faithful, and Rivers -- all attempt to make histograms, but include errors, and may have improper bin sizes.  (Click the Iris  tab if they are initially empty).
+
+
+**Q1)** Iris, Faithful, and Rivers -- all attempt to make histograms, but include errors. Which code snippet makes the best version of the Iris plot
+ (ignoring bin size)?
+
+A.  ggplot(iris,aes(x = Sepal.Width, fill = 'white'))+ geom_histogram()
+B.  ggplot(iris,aes(x = Sepal.Width, color = 'white'))+ geom_histogram()
+C.  ggplot(iris,aes(x = Sepal.Width))+ geom_histogram(color = 'white')
+D.  ggplot(iris,aes(x = Sepal.Width))+ geom_histogram(color = white)
+E.  ggplot(iris,aes(x = Sepal.Width))+ geom_histogram(fill = 'white')
+
+
+
+
+**Before addressing this set of questions fix the errors in the histograms of Iris, Faithful, and Rivers, and adjust the bin size of each plot until you think it is appropriate.**  (Click any of the tabs if they are initially empty).  
+
+
+**Q2a)** Which variable is best described as bimodal?
+
+A.  Iris sepal width
+B.  Waiting time between eruptions of old faithful.
+C.  log-10 river length
+
+
+**Q2b)** Which variable is best described as unimodal and symmetric?
+
+A.  Iris sepal width
+B.  Waiting time between eruptions of old faithful.
+C.  log-10 river length
+
+
+**Q2c)** Which variable is best described as unimodal and right skewed?
+
+A.  Iris sepal width
+B.  Waiting time between eruptions of old faithful.
+C.  log-10 river length
+
+
+
+
+
+
+### Penguins
+
+
+
+```r
+library(dplyr)
+# Calculate means
+penguins |>
+  summarise(n_samples = n(),
+     sum_mass = sum(body_mass, na.rm = TRUE),
+     mean_mass_1 = sum_mass / n_samples,
+     mean_mass_2 = mean(body_mass, na.rm = T))
+
+```
+
+
+**Q3)** I calculate means in two different ways above and get different answers. Which is correct?
+
+A.  mean_mass_1
+B.  mean_mass_2
+C.  it depends
+
+
+**Q4)** What went wrong in calculating these means?
+
+A.  n()  counts the number of entries, but we need the number of non-NA entries.
+B.  na.rm should be set to TRUE, not T
+C.  The denominator for the mean is (n - 1), not n.
+D.  Nothing -- they are both potentially correct depending on your goals.
+
+
+
+**Use the head start provided in the webR environment below to answer:**  
+
+**Q5)** Accounting for species differences in mean body mass, which penguin species shows the greatest variability in body mass?
+
+A.  Adelie
+B.  Chinstrap
+C.  Gentoo
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+```r
+library(dplyr)
+
+adelie    <- filter(penguins, species == "Adelie")
+chinstrap <- filter(penguins, species=="Chinstrap")
+gentoo    <- filter(penguins, species == "Gentoo")
+
+# Calculate spread
+adelie  |> 
+  summarise(sd_mass   =  sd(body_mass, na.rm = T),
+            var_mass  = var(body_mass, na.rm = T),
+            mean_mass = mean(body_mass, na.rm = T),
+            #THING_HERE = MATH HERE)
+  )
+```
+
+
+**NOTE:** Here we find separate results for each species by analyzing different, tibbles each [`filter()`](https://dplyr.tidyverse.org/reference/filter.html)ed by a different species. In the next chapter we will see how to [`group_by()`](https://dplyr.tidyverse.org/reference/group_by.html) a categorical variable to smoothly group category specific summaries.
+
+
+
+
+**For the next set of questions consider the boxplot below,** which summarizes the level of Lake Huron in feet every year from 1875 to 1972. 
+
+```{r}
+#| fig-width: 4.8
+#| fig-height: 1.1
+#| out-width: "4.8in"
+#| dev: svglite
+#| echo: false
+#| message: false
+#| warning: false
+library(ggplot2)
+library(dplyr) 
+ggplot(tibble(LakeHuron), aes(x =LakeHuron))+
+    geom_boxplot(varwidth = .5)+scale_y_continuous(limits = c(-.6,.6))
+
+```
+
+
+
+
+**Q6a)** The mean is roughly
+
+A.  Six
+B.  One and three quarters
+C.  Five hundred and seventy nine
+D.  We cannot estimate the mean from this plot.
+
+
+
+**Q6b)** The median is roughly
+
+A.  Six
+B.  One and three quarters
+C.  Five hundred and seventy nine
+D.  We cannot estimate the median from this plot.
+
+
+**Q6c)** The mode is roughly
+
+A.  Six
+B.  One and three quarters
+C.  Five hundred and seventy nine
+D.  We cannot estimate the mode from this plot.
+
+
+
+
+**Q6d)** The interquartile range is roughly
+
+A.  Six
+B.  One and three quarters
+C.  The median
+D.  Five hundred and seventy nine
+E.  We cannot estimate the IQR from this plot.
+
+
+**Q6e)** The  range is roughly
+
+A.  Six
+B.  One and three quarters
+C.  The median
+D.  Five hundred and seventy nine
+E.  We cannot estimate the range from this plot.
+
+
+**Q6f)** The  variance  is roughly
+
+A.  Six
+B.  One and three quarters
+C.  The median
+D.  Five hundred and seventy nine
+E.  We cannot estimate the variance from this plot.
+
+
+
+**Brooke planted RILs at four different locations,  and found tremendous variation in the proportion of hybrid seed across locations.** The first step in quantifying this variation is to calculate the sum of squares, so let's do it. Use the image below (@fig-ss) to calculate sum of squares for proportion hybrid seeds across plants planted at four different locations.
+
+```{r}
+#| fig-width: 3.8
+#| fig-height: 2.1
+#| out-width: "3.8in"
+#| dev: svglite
+#| echo: false
+#| warning: false
+#| message: false
+#| label: fig-ss
+library(ggplot2)
+library(dplyr)
+source("../../_common.R") 
+source("../../_plot_style.R")
+tibble( location = c("GC","LB","SR","US"),
+        prop_hyb = c(0.15, 0.23,0.18,0.03))|>
+  mutate(grand_mean = round(mean(prop_hyb), digits = 2),
+         diff_from_mean = prop_hyb - grand_mean,
+         squared_diff = diff_from_mean^2,
+         group = factor(1:n()))|>
+  mutate(bigger = ifelse(diff_from_mean >=0 , prop_hyb, grand_mean),
+         smaller = ifelse(diff_from_mean <=0 , prop_hyb, grand_mean),
+         to_print = paste( "x = ", prop_hyb, sep= ""))|>
+  ggplot(aes(x = prop_hyb, y = prop_hyb))+
+  geom_hline(yintercept = c(.15  ), alpha = .4, color = "red")+
+  geom_vline(xintercept = c(.15  ), alpha = .4, color = "red")+
+  facet_wrap(~location, nrow=1, labeller = "label_both")+
+  scale_x_continuous(limits = c(0,.3), breaks = c(0,.15,.3), labels = c("0", ".15","0.3"))+
+  scale_y_continuous(limits = c(0,.3), breaks = c(0,.15,.3), labels = c("0", "0.15","0.3"))+
+  geom_rect( aes(xmax = bigger,xmin = smaller, ymax = bigger, ymin = smaller),
+             alpha = .8, fill = "pink")+
+  geom_point(size = 2, alpha = .5)+
+  geom_segment( aes(x = bigger,xend = smaller,  y = smaller, yend = smaller))+
+  geom_segment( aes(y = bigger,yend = smaller,  x = smaller, xend = smaller))+
+  geom_segment( aes(x = smaller,xend = bigger,  y = bigger, yend = bigger))+
+  geom_segment( aes(y = smaller,yend = bigger,  x = bigger, xend = bigger))+
+  geom_label(x = -.01, y = .28, aes(label = to_print), hjust = 0)+
+  labs(title = "Grand mean Proportion Hybrid = 0.15",  
+       x= "Proportion hybrid", y= "Proportion hybrid")
+
+```
+
+
+
+
+```r
+# Use R as a calculator to find the sum of squares for the example above
+
+
+
+```
+
+
+**Q7a)** The sum of squares for differences between proportion hybrids at each location and the grand mean equals:   `#blank`{=typst}   
+
+**Q7b)**  So **the variance is** `#blank`{=typst}
+
+**Q7c)** The **standard deviation** is `#blank`{=typst} 
+
+**Q7d)**  Accounting for differences in their means, how does the variability in the proportion of hybrid seed across locations compare to the variability in petal area among RILs? (refer to the section on [summarizing variability ](https://yanivjb.github.io/biostats-book/book_sections/univariate_summaries/summarizing_variability.html#summarizing_variability) for reference)
+
+A.  They are very similar
+B.  Petal area among RILs is roughly thirty times as variable
+C.  The proportion of hybrid seed among sites is roughly two times as variable
+D.  You cannot compare variability for different traits measured on such different scales
+
+
+
+. 
+
+**Q8)**  Why is it important to standardize by the mean when comparing variability between variables?   
+
+
+
+```{=typst}
+#write-lines(5)
+```
+
+
+        
+        
+        
+```{r}
+#| echo: false
+#{=html}
+#<iframe src="../../widget.html?prompt_id=coefficient-of-variation-1757604089" width="100%" height="800" style="border:none;"></iframe>
+```
+    
+
+
+
+**Q9)** What is wrong with the code below? (Pick the most egregious issue).  
+
+```{r}
+iris <- iris |> 
+  summarise(mean_sepal_length =  mean(Sepal.Length))
+```
+
+
+
+
+A.  I overwrote iris and lost the raw data
+B.  I did not show the output
+C.  I used summarise() rather than summarize()
+D.  I did not tell R to remove missing data when calculating the mean.
+
+
+
+
+
+
+```{=typst}
+#counter(heading).update(5)
+```
+

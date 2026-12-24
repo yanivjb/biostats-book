@@ -20,6 +20,7 @@ library(webexercises)
 library(ggplot2)
 library(tidyr)
 source("../_common.R") 
+source("../_plot_style.R")
 ```
 
 
@@ -106,8 +107,7 @@ ggplot(tidy_anscombe,aes(x = x, y=y))+
                group_by(dataset) |> 
                summarise_all(mean),
              size = 5, color ="red",shape= 17, alpha = .5)+
-  labs(title = "Anscombe's quartet")+
-  theme_light()
+  labs(title = "Anscombe's quartet")
 
 
 ```

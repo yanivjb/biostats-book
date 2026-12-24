@@ -1,0 +1,269 @@
+# Data in R {#act-data_in_R}
+
+```{r}
+#| include: false
+PRINT_ROOT <- normalizePath("../..")
+source(file.path(PRINT_ROOT, "print/_figures.R")); source(file.path(PRINT_ROOT, "print/_tables.R"))
+options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = FALSE); autoplot <- function(object, ...) if (inherits(object, "lm")) .diagnostics(object, nrow = 2, number = 3) else ggplot2::autoplot(object, ...); ggplot2::theme_set(theme_book()); .use_book_plots(); .register_tables()
+```
+
+```{=typst}
+#puzzle-title("Crossword", "The spreadsheet has opinions")
+#grid(columns: (auto, 1fr), gutter: 1.4em, crossword(("#P#####T###C", "FILTER#I#M#O", "#P#R###D#I#L", "#E#A#V#Y#S#U", "###N#A#D#S#M", "#OBSERVATION", "#N#F#I#T#N##", "#E#O#A#A#G##", "###R#B##F###", "###M#L##A###", "####SELECT##", "########T###", "########O###", "###VECTOR###",), ("1-0": 4, "10-4": 10, "5-1": 8, "3-5": 7, "8-8": 9, "1-9": 6, "0-11": 3, "1-3": 5, "0-7": 2, "13-3": 11, "0-1": 1), size: 0.308in, solved: false), [
+#clues("Across", ((4, "The operation that keeps all columns but only plants from the shaded site."), (8, "Under tidy organization, a single row typically represents one of these."), (10, "The operation that keeps the columns for species and mass but drops irrelevant columns."), (11, "A single column of measurements may also be represented as this R object."),))
+#clues("Down", ((1, "The operator |> passes the result of one step into the next."), (2, "When species names are column headings, this organizational principle may be violated."), (3, "Where values of a single variable should line up in tidy data."), (5, "Create log mass from mass; your observations stay but their scale changes."), (6, "A cell marked NA is not automatically a mass of zero."), (7, "A column such as pollen count, not a single flower or a single cell."), (8, "In tidy data, how many values belong in each cell?"), (9, "A category stored with possible levels, like treatment or species."),))
+])
+```
+
+```{=typst}
+#pagebreak(weak: true)
+#puzzle-title("Word search", "The spreadsheet with secrets")
+#text(style: "italic")[#"Every observation needs a place to live."]
+#v(0.4em)
+#align(center)[#wordsearch("RENAMEMUELESETATCTADYTERATFILDITCEORSCMUSWLLSNOL", 8, ((0,1,2,3,4,5,), (6,7,15,14,13,12,), (11,10,9,8,16,17,), (26,27,28,21,22,23,), (31,30,29,20,19,18,25,24,), (32,33,42,43,44,), (37,46,47,39,38,45,36,), (35,34,41,40,),), size: 0.44in, solved: false)]
+#v(0.4em)
+#align(center)[#"8 words, including the spangram"]
+#v(1fr)
+#puzzle-title("Connections", "What is a row, anyway?")
+#connections(("SPECIES NAME", "REPEATED HEADER ROWS", "PENGUIN 23", "DROP MISSING HEIGHT", "FIELD SITE", "SETOSA ONLY", "SURVIVAL", "PETAL LENGTH", "FROG 8", "ONLY SITE A", "TWO MEASUREMENTS IN ONE CELL", "BEFORE TREATMENT", "JOHN DOE BEFORE TREATMENT", "PLANT 17", "UNITS IN A VALUE", "ONE VARIABLE SPREAD ACROSS COLUMNS",))
+#v(1fr)
+#pagebreak(weak: true)
+```
+
+
+```{r}
+#| include: false
+library(knitr)
+library(dplyr)
+library(readr)
+library(webexercises)
+library(tidyr)
+library(ggplot2)
+library(readr)
+library(dplyr)
+
+# load data
+ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data <- read_csv(ril_link, show_col_types = FALSE)|>
+  filter(!is.na(petal_color), !is.na(petal_area_mm), !is.na(asd_mm))
+```
+
+## Practice questions {.unnumbered}
+
+
+
+
+
+
+
+**Q1)** Consider the table below. The data are
+
+A.  tidy
+B.  not tidy
+
+
+
+```{r, echo=FALSE}
+head(ril_data)|> select(location, ril, mean_visits) |> t()|>kable()
+```
+
+
+. 
+
+
+
+**Q2)** Consider the table below. The data are
+
+A.  tidy
+B.  not tidy
+
+
+
+```{r, echo=FALSE}
+head(ril_data)|> select(location, ril, mean_visits) |> mutate(`location-ril` = paste(location,ril, sep = "-"))|> dplyr::select(`location-ril`, mean_visits) |>kable()
+```
+
+
+
+
+
+
+
+
+**Q3)** Consider the table below. The data are
+
+A.  tidy
+B.  not tidy
+
+
+
+```{r, echo=FALSE}
+(bind_rows(head(ril_data), head(ril_data|> filter(location=="SR"), n=6) ))|> 
+  filter(location =="SR"|location == "GC")|>
+  select(location, ril, mean_visits) |> pivot_wider(id_cols = ril, names_from = location, values_from = mean_visits)|>kable()
+```
+
+
+
+
+
+
+
+**Q4)** You should always make sure data are tidy when (pick best answer)
+
+A.  collecting data
+B.  presenting data
+C.  analyzing data with dplyr
+D.  all of the above
+
+
+
+**For the following questions consider the iris data set built into R.** Preview below.  
+
+```{r}
+#| echo: false
+head(iris, n=4)|> kable()
+```
+
+
+
+
+
+
+**Q5)** Consider the table above and code below. What is the value of `pl_pw_ratio` in the first row? `#blank`{=typst}
+
+```r
+iris |> 
+  mutate(pl_pw_ratio = Petal.Length / Petal.Width)
+```
+
+
+**Q6)** Consider the code below. Which  column names will appear in the output? (select all that apply)
+
+A.  Sepal.Length
+B.  Sepal.Width
+C.  Petal.Length
+D.  Petal.Width
+E.  Species
+F.  pl_pw_ratio
+
+
+```r
+iris |> 
+  mutate(pl_pw_ratio = Petal.Length / Petal.Width) |>
+  select(Species, pl_pw_ratio)
+```
+
+
+**Q7)** Say I wanted to use clean_names() from janitor. Which two of the scripts below would work?
+
+A.  A and B
+B.  A and C
+C.  A and D
+D.  B and C
+E.  B and D
+F.  C and D
+
+
+```r
+# A
+iris |> 
+  clean_names() |>
+  mutate(pl_pw_ratio = Petal.Length / Petal.Width)
+```
+
+```r
+# B
+iris |> 
+  mutate(pl_pw_ratio = Petal.Length / Petal.Width)|>
+  clean_names() 
+```
+
+```r
+# C
+iris |> 
+  clean_names()  |>
+  mutate(pl_pw_ratio = petal_length / petal_width)
+```
+
+```r
+# D
+iris |> 
+  clean_names()  |>
+  mutate(pl_pw_ratio = Petal.Length / Petal.Width)
+```
+
+
+**Use the R environment below to answer the next set of questions**   
+
+
+
+
+```{=typst}
+#grid(columns: (1fr, 0.95in), gutter: 0.8em, align: horizon, [
+```
+
+```r
+library(conflicted)
+library(dplyr)
+
+iris |>  
+  filter(Species == "setosa")
+```
+
+```{=typst}
+], [#qr-note("qr/practice-data_in_R.svg", "Run it online")])
+```
+
+
+
+
+
+**As you can see, the code above returns the error: \"Error: object 'Species' not found.\"** 
+
+**Q8)** What was this code aiming to do?
+
+A.  Create a new column called Species
+B.  Convert Species to a factor
+C.  Return only the rows of the iris dataset where Species is "setosa"
+D.  Remove the Species column from the dataset
+E.  Sort the dataset by Species
+
+
+
+**Q9)** Why did the error, \"Error: object 'Species' not found.\" arise?
+
+A.  We use select() to select by values in a row, not filter()
+B.  The iris dataset does not contain a Species column
+C.  The Species column was deleted in the setup chunk
+D.  filter() only works on tibbles, not data frames
+E.  Species must be quoted inside filter()
+F.  R used stats::filter() instead of dplyr::filter(), so Species was looked for as an object (not a column)
+
+
+
+
+
+**Q10)** How to fix the error  \"Error: object 'Species' not found.\"? Find both correct answers: 
+
+
+A.  Convert iris to a tibble first:</br><code>as_tibble(iris) |> filter(Species == "setosa")</code></br></br>
+B.  Tell R to use dplyr's filter:</br><code>iris|>dplyr::filter(Species == "setosa")</code></br></br>
+C.  Rename species to Species:</br><code> iris|>rename(Species=species)|>filter(Species=="setosa")</code></br></br>
+D.  Filter on species, not Species:</br><code>iris|>filter(species == "setosa")</code></br></br>
+E.  Tell R to use dplyr's filter. After library(dplyr), type:</br><code>conflicts_prefer(dplyr::filter)</code></br></br> 
+
+
+
+
+
+
+
+
+
+
+
+```{=typst}
+#counter(heading).update(4)
+```
+

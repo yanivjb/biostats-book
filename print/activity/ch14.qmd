@@ -42,6 +42,36 @@ library(stringr)
 library(DT)
 library(webexercises)
 library(ggplot2)
+library(tidyr)
+source("../../_common.R") 
+source("../../_plot_style.R")
+
+ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data <- readr::read_csv(ril_link) |>
+  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
+                                          .default = growth_rate),  
+                growth_rate = as.numeric(growth_rate),
+                visited = mean_visits > 0)
+gc_rils <- ril_data |>
+  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))
+```
+
+## Normal Properties: Now let's play with this webapp to get more intuition for the normal distribution! {.unnumbered}
+
+
+**C1)** **Practice** What is the probability that a random draw from a normal distribution is between one and one and a half standard deviations greater than the mean? `#blank`{=typst}
+
+
+
+```{r}
+#| include: false
+library(knitr)
+library(dplyr)
+library(readr)
+library(stringr)
+library(DT)
+library(webexercises)
+library(ggplot2)
 library(shinylive)
 library(tidyr)
 library(cowplot)
@@ -100,36 +130,6 @@ B.  5
 C.  25
 D.  100
 
-
-
-
-```{r}
-#| include: false
-library(knitr)
-library(dplyr)
-library(readr)
-library(stringr)
-library(DT)
-library(webexercises)
-library(ggplot2)
-library(tidyr)
-source("../../_common.R") 
-source("../../_plot_style.R")
-
-ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
-ril_data <- readr::read_csv(ril_link) |>
-  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
-                                          .default = growth_rate),  
-                growth_rate = as.numeric(growth_rate),
-                visited = mean_visits > 0)
-gc_rils <- ril_data |>
-  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))
-```
-
-## Normal Properties: Now let's play with this webapp to get more intuition for the normal distribution! {.unnumbered}
-
-
-**C1)** **Practice** What is the probability that a random draw from a normal distribution is between one and one and a half standard deviations greater than the mean? `#blank`{=typst}
 
 
 

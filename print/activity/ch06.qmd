@@ -1,0 +1,259 @@
+# Associations: Part I {#act-associations_I}
+
+```{r}
+#| include: false
+PRINT_ROOT <- normalizePath("../..")
+source(file.path(PRINT_ROOT, "print/_figures.R")); source(file.path(PRINT_ROOT, "print/_tables.R"))
+options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = FALSE); autoplot <- function(object, ...) if (inherits(object, "lm")) .diagnostics(object, nrow = 2, number = 3) else ggplot2::autoplot(object, ...); ggplot2::theme_set(theme_book()); .use_book_plots(); .register_tables()
+```
+
+```{=typst}
+#puzzle-title("Crossword", "Frogs in two hats")
+#align(center, crossword(("#D###BINARY##", "#I##G###S####", "#F##R###S####", "#F#BOXPLOT###", "#E##U###C####", "#R##P###I####", "#E####P#A####", "#N##M#R#T####", "#CATEGORICAL#", "#E##A#P#O####", "##CONFOUNDING", "##O###R######", "##U###T######", "CONDITIONAL##", "##T###O######", "##S###NUMERIC",), ("6-6": 6, "0-5": 2, "8-1": 8, "13-0": 10, "10-2": 9, "0-1": 1, "15-6": 11, "0-8": 3, "3-3": 5, "7-4": 7, "1-4": 4), size: 0.256in, solved: false))
+#v(0.4em)
+#columns(2, gutter: 1.6em)[
+#clues("Across", ((2, "A variable with just two possibilities, like survived or did not survive."), (5, "A plot for comparing the median and quartiles of a numeric response across categories of an explanatory variable."), (8, "Species belongs to this kind of variable, even if its codes happen to be numbers."), (9, "If treatment is more common at warm sites, temperature could distort the apparent treatment effect."), (10, "A survival fraction calculated separately for each treatment is one of these proportions."), (11, "A continuous leaf length should be treated as this kind of variable."),))
+#clues("Down", ((1, "Comparing the mean mass in treatment A with treatment B often begins with their ____ in means."), (3, "Two measured traits can move together without one necessarily causing the other."), (4, "In dplyr, which word comes before _by() to organize rows by category before summarizing?"), (6, "If 12 of 20 frogs survive, the mean of their 0/1 survival indicator is this: 0.6."), (7, "The summary of a numeric outcome calculated separately for each group."), (9, "Before discussing fractions of surviving frogs in each group, these raw tallies help."),))
+]
+```
+
+```{=typst}
+#pagebreak(weak: true)
+#puzzle-title("Word search", "Two flowers enter a bar chart")
+#text(style: "italic")[#"Sometimes the interesting thing is a pairing."]
+#v(0.4em)
+#align(center)[#wordsearch("COAEMSPUSNNNSGRORDOPSTNUAITIROPOTOILTROCSENAVIEW", 8, ((0,1,10,17,25,26,34,33,42,43,35,44,45,46,47,), (39,31,23,22,21,20,), (19,28,29,30,38,37,36,27,18,11,12,), (13,14,15,7,6,5,), (4,3,2,9,8,), (16,24,32,41,40,),), size: 0.44in, solved: false)]
+#v(0.4em)
+#align(center)[#"6 words, including the spangram"]
+#v(1fr)
+#puzzle-title("Connections", "How different are these flowers?")
+#connections(("PETAL COLOR", "CONDITIONAL PROPORTION", "BOX PLOT", "SPECIES", "DEAD OR ALIVE", "SEED GERMINATED?", "TWO-WAY TABLE", "PINK OR WHITE", "COHEN’S D", "GROUP MEAN", "TREATMENT", "STACKED BAR CHART", "DIFFERENCE IN MEANS", "POLLINATOR VISITED?", "SEX", "GROUP PERCENTAGE",))
+#v(1fr)
+#pagebreak(weak: true)
+```
+
+
+```{r}
+#| include: false
+source("../../_plot_style.R")
+```
+
+## Practice questions {.unnumbered}
+
+
+
+
+```{r}
+#| code-fold: true
+#| message: false
+#| warning: false
+#| code-summary: "Code for data formating"
+library(dplyr)
+library(tidyr)
+titanic_males <- Titanic[,"Male","Adult",]     |>
+    data.frame()                               |>
+    mutate(Class = as.character(Class))        |>
+    dplyr::filter(Class %in% c("1st","Crew"))  |>
+     uncount(weights = Freq)                
+```
+
+
+
+
+
+
+
+
+
+```{=typst}
+#grid(columns: (1fr, 0.95in), gutter: 0.8em, align: horizon, [
+```
+
+```r
+library(ggplot2)
+library(dplyr)
+library(tidyr)
+library(janitor)
+
+titanic_males |>
+  ggplot(aes(x = Class, fill = Survived )) +
+  geom_bar(position = "XXX")
+```
+
+```{=typst}
+], [#qr-note("qr/practice-associations_I.svg", "Run it online")])
+```
+
+
+
+**Visualizing associations:** Consider the code above. There are three good options for "XXX" in `position = "XXX"`:   
+
+- "dodge".  
+- "fill"
+- "stack" (the default).    
+
+Replace "XXX", with each of these options, and then answer the following three questions.
+
+
+
+
+**Q1)** Which makes it easiest to read-off the number of males in 1st class?
+
+A.  dodge
+B.  fill
+C.  stack
+
+
+**Q2)** Which makes it easiest to read off the number of males in the crew that did not survive?
+
+A.  dodge
+B.  fill
+C.  stack
+
+
+**Q3)** Which makes it easiest to compare survival probabilities of males in first class vs. the crew?
+
+A.  dodge
+B.  fill
+C.  stack
+
+
+
+
+
+
+```r
+library(dplyr)
+library(tidyr)
+library(janitor)
+
+
+```
+
+Use the web R environment above to answer the following questions about the `titanic_males` data set
+
+
+**Q4)**  In the `titanic_males` dataset (adult males in "1st" class or the "Crew"), what proportion:
+
+
+ 
+- **Q4a)** Were "1st" class? `#blank`{=typst} </br></br>
+
+- **Q4b)** Survived? `#blank`{=typst}  </br></br>
+
+- **Q4c)** Were "1st" class AND survived?  `#blank`{=typst}  </br></br>
+
+- **Q4d)**  Survived, conditional on being in 1st class (i.e. the proportion of first-class males who survived), (i.e. P(Survive | 1st))?    `#blank`{=typst} </br></br>
+
+- **Q4e)**  Survived, conditional on being in crew class (i.e. the proportion of males in the crew who survived),  (i.e. P(Survive | Crew))? `#blank`{=typst} </br></br>
+
+
+
+
+**Q5)** What do you conclude from the answers above?
+
+A.  First-class males were more likely to survive than male crew members.
+B.  Survival was independent of class it was safer to be a crew member.
+C.  Because more crew members survived than first-class passengers.
+D.  Because the joint probability is small, class and survival are unrelated.
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+```r
+library(effectsize)
+glimpse(gc_rils2)
+```
+
+**The set of questions below**  focuses on comparing the association between pollinator visitation (`no_visits` vs `some_visits`) to the association between petal color and proportion hybrid seed. Use the webR console above to work through these!
+
+
+**Q6)** The difference in mean anther stigma distance conditional on being visited (`some_visits - no_visits`)  is: `#blank`{=typst}
+
+**Q7)** According to traditional interpretations of Cohen's D, this "effect" is:
+
+A.  Not worth reporting
+B.  Tiny
+C.  Small
+D.  Medium
+E.  Large
+
+
+**Q8)**From these analyses we conclude (pick best):
+
+A.  Anther–stigma distance causes pollinators to visit plants more often.
+B.  Pollinators prefer plants with greater anther–stigma separation.
+C.  There is no relationship between anther–stigma distance and visitation.
+D.  Visited plants tend to have greater anther–stigma distance than plants that did not receive visits.
+
+
+
+
+
+
+
+
+
+
+```r
+
+# plot 1
+ggplot(gc_rils2,  aes(x = visited, y = anther_stigma_distance))+
+    geom_jitter(width = .2, height = 0)+
+    stat_summary(geom="line", aes(group =1))
+
+# plot 2
+ggplot(gc_rils2,  aes(anther_stigma_distance))+
+    geom_histogram()+
+    facet_wrap(~visited)
+
+# plot 3
+ggplot(gc_rils2,  aes(anther_stigma_distance, fill = visited))+
+    geom_density(alpha = .4)
+
+# plot 4
+ggplot(gc_rils2,  aes(y=anther_stigma_distance, x = visited))+
+    geom_boxplot()+
+    geom_jitter(height = 0, width = .2)
+
+# plot 5    
+ggplot(gc_rils2,  aes(y=anther_stigma_distance, x = visited))+
+    geom_jitter(width = 1)    
+```
+
+
+
+
+```r
+library(ggplot2)
+
+
+```
+
+
+
+**Q9)** Which plot above is the worst?
+
+A.  Plot 1
+B.  Plot 2
+C.  Plot 3
+D.  Plot 4
+E.  Plot 5
+
+
+
+
+```{=typst}
+#counter(heading).update(6)
+```
+

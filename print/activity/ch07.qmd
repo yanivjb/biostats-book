@@ -1,0 +1,232 @@
+# Associations: Part II {#act-associations_II}
+
+```{r}
+#| include: false
+PRINT_ROOT <- normalizePath("../..")
+source(file.path(PRINT_ROOT, "print/_figures.R")); source(file.path(PRINT_ROOT, "print/_tables.R"))
+options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = FALSE); autoplot <- function(object, ...) if (inherits(object, "lm")) .diagnostics(object, nrow = 2, number = 3) else ggplot2::autoplot(object, ...); ggplot2::theme_set(theme_book()); .use_book_plots(); .register_tables()
+```
+
+```{=typst}
+#puzzle-title("Crossword", "The illusion of a straight line")
+#align(center, crossword(("ASSOCIATION#####", "#########U######", "#########T######", "#S###P#I#L######", "#CONFOUNDING####", "#A###S#D#E####C#", "#T###I#E#R####A#", "#T###T#P######U#", "NEGATIVE######S#", "#R###V#NONLINEAR", "#P###E#D######T#", "#L#####E######I#", "COVARIANCE####O#", "#T#####C######N#", "###CORRELATION##",), ("14-3": 11, "5-14": 7, "3-5": 4, "8-0": 8, "9-7": 9, "0-9": 2, "3-7": 5, "0-0": 1, "3-1": 3, "12-0": 10, "4-1": 6), size: 0.273in, solved: false))
+#v(0.4em)
+#columns(2, gutter: 1.6em)[
+#clues("Across", ((1, "A pattern shared by two variables, before the causal story is known."), (6, "If older plants have both thicker stems and more pollinators, age could help create this misleading two-variable link."), (8, "If more shade accompanies fewer flowers, the overall linear trend may be ____."), (9, "A strong U-shaped trend may exist even if correlation is near zero because it is ____."), (10, "A signed measure based on paired deviations from two means; unlike correlation it has units."), (11, "A unit-free summary of how tightly two numeric traits follow a straight-line trend."),))
+#clues("Down", ((2, "One faraway point can change the direction or strength of a correlation."), (3, "The earlier display to inspect before trusting a single correlation number."), (4, "If larger petals accompany more pollinator visits, the direction of association is ____."), (5, "A concept not established just because two variables have zero linear correlation."), (7, "What a high correlation cannot, by itself, establish."),))
+]
+```
+
+```{=typst}
+#pagebreak(weak: true)
+#puzzle-title("Word search", "The flowers, the frogs, and the numbers")
+#text(style: "italic")[#"Different measurements, same question."]
+#v(0.4em)
+#align(center)[#wordsearch("TYNAMTNIYLERRETOPEACORJTNTSONLIASGIOFSCNIELBATSK", 8, ((19,20,12,11,10,9,18,25,34,27,28,), (37,38,31,23,14,13,21,), (22,15,7,6,5,), (4,3,2,1,0,8,16,17,26,35,36,29,30,39,47,46,), (45,44,43,42,41,), (32,40,33,24,),), size: 0.44in, solved: false)]
+#v(0.4em)
+#align(center)[#"6 words, including the spangram"]
+#v(1fr)
+#puzzle-title("Connections", "The trait that looked guilty")
+#connections(("REVERSE CAUSATION", "CROSS PRODUCT", "UNMEASURED ENVIRONMENT", "CONDITIONAL PROPORTION", "COVARIANCE", "SLOPE FLIP BY GROUP", "JOINT PROPORTION", "EXPECTED IF INDEPENDENT", "HIDDEN COMMON CAUSE", "STRONG CURVE", "SHARED HABITAT", "U-SHAPED PATTERN", "TWO CLUSTERS", "TWO-WAY TABLE", "CORRELATION", "SCATTERPLOT",))
+#v(1fr)
+#pagebreak(weak: true)
+```
+
+
+```{r}
+#| include: false
+library(knitr)
+library(webexercises)
+include_graphics("https://imgs.xkcd.com/comics/cohort_and_age_effects_2x.png")
+```
+
+## Practice questions {.unnumbered}
+
+
+
+
+
+
+
+```{r}
+#| code-fold: true
+#| code-summary: "Formatting data"
+#| message: false
+#| warning: false
+library(readr)
+library(dplyr)
+ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data <- readr::read_csv(ril_link) |>
+    mutate(log10_petal_area_mm = log10(petal_area_mm))|>
+  dplyr::filter(!is.na(location))|>
+  rename(petal_area = petal_area_mm,
+         prop_hyb = prop_hybrid)
+```
+
+
+```{=typst}
+#grid(columns: (1fr, 0.95in), gutter: 0.8em, align: horizon, [
+```
+
+```r
+# glimpse(ril_data) # un-comment to see all the variables 
+ril_data |> 
+  dplyr::filter(!is.na(petal_area))|>
+  dplyr::filter(!is.na(prop_hyb))  |>
+  summarise(my_cov = cov(petal_area, prop_hyb),
+            my_cor = cor(petal_area, prop_hyb))
+```
+
+```{=typst}
+], [#qr-note("qr/practice-associations_II.svg", "Run it online")])
+```
+
+
+
+
+**Q1)** Extend the analysis above to examine the association between leaf water content (*lwc*) and the proportion of hybrid seeds (*prop_hybrid*). The correlation between lwc and prop_hybrid is:
+
+A.  -0.202
+B.  -0.000877
+C.  -0.000914
+D.  -0.000403
+
+
+
+**Q2)** Based on the analysis above, which variable  -- leaf water content (*lwc*), or petal area (*log10_petal_area_mm*)  is more plausibly interpreted as influencing proportion hybrid seed set (*prop_hybrid*)?
+
+A.  **Equally likely** — because the absolute values of their correlation coefficients are similar
+B.  **Petal area** — because it has the stronger correlation coefficient
+C.  **Neither** — the covariances are both near zero
+D.  **Petal area** — There is a substantial association, and because these are experimental RILs, it's plausible that pollinators are attracted to larger petals — not low leaf water content.
+E.  **There is no relevant information here** — correlation does not imply causation
+
+
+
+**Q3)** Based on the observed negative association between leaf water content and proportion hybrid seed set, which explanation best accounts for this pattern?
+
+A.  **Chance** — strange associations sometimes appear randomly.
+B.  **Reverse causation** — pollinator visits might reduce leaf water content.
+C.  **A direct causal link** — pollinators are attracted to plants with dry leaves.
+D.  **Confounding** — low leaf water content might be genetically or physiologically linked with a trait that influences pollinator attraction (e.g., it might be negatively associated with petal area) and ultimately hybrid seed set.
+
+
+
+
+
+
+
+**SETUP** We collected 131 plants (74 *parviflora*, 57 *xantiana*) from a natural hybrid zone between *xantiana* and *parviflora* at Sawmill Road. We then genotyped these plants at a chloroplast marker that distinguishes between chloroplasts originating from *parviflora* and *xantiana*. All 74 *parviflora* plants had a *parviflora* chloroplast, while 49 of the 57 *xantiana* plants had a *xantiana* chloroplast (the remaining 8 had a *parviflora* chloroplast).
+
+
+
+```r
+n_plants            <- 131 
+n_parv              <-  74
+n_xan               <-  57
+
+n_parvANDparvChloro <-  74
+n_parvANDxanChloro  <-   0
+n_xanANDparvChloro  <-   8
+n_xanANDxanChloro   <-  49
+
+n_xanChloro         <-  49
+n_parvChloro        <-  82
+
+prop_xanANDxanChloro <- n_xanANDxanChloro / n_plants
+prop_xan             <-  n_xan  / n_plants    
+prop_xanChloro       <- (n_xanChloro) / n_plants
+
+prop_xanANDxanChloro
+```
+
+ 
+
+**Q4)**
+ If having a *xantiana* chloroplast and being a *xantiana* plant were independent, what proportion of plants would you *expect* to be xantiana and have a *xantiana* chloroplast? `#blank`{=typst}  (Include three digits past the decimal).
+
+
+
+**Q5)** Quantify the difference between the proportion of plants that are *xantiana* and have *xantiana* chloroplasts vs. what we expect if these two binary variables were independent. `#blank`{=typst}  (Include three digits past the decimal).
+
+**Q6)**
+What is the covariance between being a *xantiana* plant and having a *xantiana* chloroplast?  **Hint:** remember [Bessel's correction](https://en.wikipedia.org/wiki/Bessel%27s_correction). `#blank`{=typst} (Include three digits past the decimal).
+
+
+**Q9 SETUP** Consider the plots below for the next few questions: 
+
+```{r}
+#| fig-width: 4.8
+#| fig-height: 3.4
+#| out-width: "4.8in"
+#| dev: svglite
+#| echo: false
+#| message: false
+#| warning: false
+library(dplyr)
+library(ggplot2)
+library(tidyr)
+library(ggforce)
+source("../../_common.R") 
+source("../../_plot_style.R")
+bind_rows(
+  tibble(x = rnorm(50, mean = 12, sd = 4))|>
+    mutate( y = rnorm(50, x^4,sd = 120)/1e4,
+        dataset = "a"),
+tibble(x = rnorm(30, mean = 12, sd = 4))|>
+  mutate(y = rnorm(30, x,sd = 4),
+        dataset = "b"),
+tibble(x = rnorm(30, mean = 12, sd = 4))|>
+  mutate( y = rnorm(30, -x,sd = 2),
+        dataset = "c"),
+tibble(x = rnorm(30, mean = 12, sd = 4))|>
+  mutate( y = rnorm(30, 12 +x/10,sd = 2),
+        dataset = "d"))|>
+  ggplot(aes(x=x,y=y))+
+  geom_point(size= 2.2, alpha = .6)+
+  geom_smooth(method = "lm")+
+  facet_wrap(~dataset, scales = "free")
+```
+
+
+
+
+
+**Q7)** In which plot are x and y most tightly associated?
+
+A.  a
+B.  b
+C.  c
+D.  d
+
+
+**Q8)** In which plot are x and y most tightly linearly associated?
+
+A.  a
+B.  b
+C.  c
+D.  d
+
+
+**Q9)** In which plot do x and y have the largest correlation coefficient?
+
+A.  a
+B.  b
+C.  c
+D.  d
+
+
+**Q10)** In which plot does x do the worst job of predicting y?
+
+A.  a
+B.  b
+C.  c
+D.  d
+
+
+
+
+```{=typst}
+#counter(heading).update(7)
+```
+

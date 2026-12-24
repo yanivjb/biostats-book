@@ -3,15 +3,22 @@
 Covers Chapters 1 to 21 (Sections I to III). Tested with Quarto 1.9.18 and 1.11.9. R packages beyond the book's own:
 qrcode, magick, yaml, fs, svglite.
 
+## Making the PDFs
+Open `make_pdfs.R` in RStudio and click Source (or run `Rscript make_pdfs.R`). Both PDFs land in `pdfs/`. The first run draws every
+plot, so it is slow; later runs redo only the chapters that changed, or everything if a print setting changed. Then commit any
+changes in `q/`, `code/` and `print/`, so new QR codes work. `pdfs/` stays on your computer (it is in `.gitignore`).
+
 `_quarto.yml` is now a few lines that select the web book by default. The web settings are
 unchanged, in `_quarto-web.yml`. `quarto render` builds the web book as before.
+
+What `make_pdfs.R` runs, if you want one step at a time:
 
     quarto render --profile print                                       # print book -> _print/
     Rscript print/build_activity.R && quarto render print/activity      # activity book -> print/activity/_book/
     Rscript print/postrender.R                                          # refresh the QR forwarding pages
 
-After changing figures.yml, code-and-tables.yml, _print.R or anything in `print/figures/`, delete the saved results
-first, or some pages keep their old plots:
+If you run the steps yourself after changing figures.yml, code-and-tables.yml, _print.R or anything in `print/figures/`, delete the
+saved results first, or some pages keep their old plots:
 
     rm -rf _freeze .quarto && find book_sections -type d -name "*_files" -prune -exec rm -r {} +
 

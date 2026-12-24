@@ -1,5 +1,5 @@
 # One look for every plot in the book, on the website and in print. A page gets it by loading this file, after _common.R.
-# (Chapter 2 and the two chapters on better figures do not load it, so their plots keep ggplot's own look.)
+# (The two chapters on better figures do not load it, so their plots keep ggplot's own look.)
 # Set text sizes, colours and plot sizes here, not in a chapter.
 #   In the main column:   6 inches wide (the default); set only #| fig-height
 #   In the margin:        #| column: margin, #| fig-width: 3, and a fig-height that suits it

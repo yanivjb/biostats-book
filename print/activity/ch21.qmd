@@ -136,6 +136,10 @@ D.  The proportion of males and females differs among species.
 
 
 
+```r
+# **Additive model**
+coef(penguin_additive_model)
+```
 
 ```{r}
 #| echo: false
@@ -283,6 +287,9 @@ D.  Because Chinstrap penguins were randomly assigned to species.
 
 Consider the following output from [`emmeans()`](https://rvlenth.github.io/emmeans/) (I know we used [modelbased](https://easystats.github.io/modelbased/), but I like the warnings emmeans provides). 
 
+```r
+emmeans(penguin_interaction_model, pairwise ~ sex)
+```
 
 ```{r}
 #| message: true
@@ -291,6 +298,9 @@ emmeans(penguin_interaction_model, pairwise ~ sex)$contrasts
 ```
 
 
+```r
+emmeans(penguin_interaction_model, pairwise ~ species)
+```
 
 ```{r}
 #| message: true

@@ -27,6 +27,7 @@ library(readr)
 library(webexercises)
 library(tidyr)
 library(ggplot2)
+source("../../_plot_style.R")
 library(readr)
 library(dplyr)
 
@@ -334,6 +335,7 @@ ril_data <- readr::read_csv(ril_link)|>
 
 
 ```{r}
+#| fig-height: 4.6
 #| message: false
 #| warning: false
 library(plotly)

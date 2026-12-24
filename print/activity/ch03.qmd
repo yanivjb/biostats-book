@@ -1,0 +1,225 @@
+# Reproducible Science {#act-reproducible_science}
+
+```{r}
+#| include: false
+PRINT_ROOT <- normalizePath("../..")
+source(file.path(PRINT_ROOT, "print/_figures.R")); source(file.path(PRINT_ROOT, "print/_tables.R"))
+options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = FALSE); autoplot <- function(object, ...) if (inherits(object, "lm")) .diagnostics(object, nrow = 2, number = 3) else ggplot2::autoplot(object, ...); ggplot2::theme_set(theme_book()); .use_book_plots(); .register_tables()
+```
+
+```{=typst}
+#puzzle-title("Crossword", "The case of the missing notebook")
+#align(center, crossword(("#V#####METADATA", "RAWDATA######I#", "#L######M####D#", "#I##DICTIONARY#", "#D#S####S####D#", "#A#C##L#S#R##A#", "#T#RELATIVEPATH", "#I#I##B#N#A##A#", "#O#P##E#G#D####", "UNITS#L###M####", "######S##READR#",), ("3-4": 6, "1-0": 4, "0-7": 2, "5-10": 9, "0-13": 3, "2-8": 5, "6-3": 10, "0-1": 1, "9-0": 11, "4-3": 7, "5-6": 8, "10-9": 12), size: 0.320in, solved: false))
+#v(0.4em)
+#columns(2, gutter: 1.6em)[
+#clues("Across", ((2, "Information about the measurements, rather than the measurements themselves."), (4, "Keep the untouched field observations even after correcting typos elsewhere."), (6, "When “length = 12” could mean millimeters or centimeters, this document explains columns and units."), (10, "A file location described from the project folder, portable across machines."), (11, "What makes a mass of 3 interpretable as grams rather than kilograms."), (12, "The tidyverse package that provides read_csv() for importing data."),))
+#clues("Down", ((1, "Data-entry practice that restricts entries to allowed categories or numeric ranges: data ____."), (3, "An organized table with each variable in a column and each observation in a row."), (5, "A blank entry that must not secretly be coded as a perfectly real zero."), (7, "A record of steps that turns raw observations into an auditable result."), (8, "Words on axes that make a figure understandable outside your lab."), (9, "A future labmate opens your project; this file tells them where to begin."),))
+]
+```
+
+```{=typst}
+#pagebreak(weak: true)
+#puzzle-title("Word search", "The vanishing lab notebook")
+#text(style: "italic")[#"A result should survive its author."]
+#v(0.4em)
+#align(center)[#wordsearch("EBICOMPELSUDDRERHAREAEENEJOCUMRTCROEDOCTPTDSCRIP", 8, ((40,33,26,25,24,32,41,), (42,34,27,28,29,22,23,31,), (38,37,36,35,), (43,44,45,46,47,39,), (30,21,20,12,5,14,), (15,7,6,13,4,11,10,3,2,1,8,0,), (9,16,17,18,19,),), size: 0.44in, solved: false)]
+#v(0.4em)
+#align(center)[#"7 words, including the spangram"]
+#v(1fr)
+#puzzle-title("Connections", "The day the lab laptop vanished")
+#connections(("DATA DICTIONARY", "DUPLICATE RECORDS", "SWAPPED LABELS", "VARIABLE DESCRIPTION", "PACKAGE LIST", "UNKNOWN PROTOCOL", "MISSING-VALUE CODE", "IMPLAUSIBLE AGE", "LOST SAMPLES", "SAVED SCRIPT", "NEVER-MEASURED TRAIT", "UNRECORDED TREATMENT", "RAW DATA", "TRANSPOSED VALUES", "RELATIVE PATH", "MEASUREMENT UNITS",))
+#v(1fr)
+#pagebreak(weak: true)
+```
+
+
+```{r}
+#| include: false
+library(knitr)
+library(dplyr)
+library(readr)
+library(webexercises)
+library(tidyr)
+library(ggplot2)
+library(readr)
+library(dplyr)
+#https://coursekata.org/preview/ec26c7bd-0ade-480b-a307-13c141fe28cb/program?version=76314360-dd94-4593-bf1c-4ce440b73eaa&book=3cc54c0e-3b8a-4804-9a2e-186c8c2bf28f
+source("../../_plot_style.R")
+```
+
+## Practice questions {.unnumbered}
+
+
+
+
+
+
+
+Use this table to answer the first two questions: 
+
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+library(lubridate)
+tibble(
+  ID             = c("1-A1","1-1B","3-7","2-B","1-A5"),
+  weight         = c(104, 210, 150, 176,110),
+  date_collected_empty_means_same_as_above = c("2024-03-01", "","" , "2024-03-15","" ))|>
+  kable()
+```
+
+
+
+
+**Q1)** What is the biggest mistake in the table above?
+
+A.  ID should be lower case
+B.  Its perfect, change nothing
+C.  the column name, *weight* is not sufficiently descriptive, it should include the units.
+D.  date_collected_empty_means_same_as_above is too wordy, replace with *date*
+E.  Values for date_collected_empty_means_same_as_above are implied.
+F.  date is in Year-Month-Day format, while Month-Day-Year format is preferred.
+
+
+. 
+
+
+
+**Q2)** What would you expect in a data dictionary accompanying the table above? (select all correct)
+
+A.  The units for weight.
+B.  A statement that date is in Year-Month-Day format
+C.  A statement explaining that in the  date collected column, empty means same as above.
+
+
+
+**Q3)** How do you read data from a Excel sheet, called *raw_data* in an Excel filed named *bird_data.xlsx* located  inside the R project  you are working in?
+
+A.  You cannot load excel files into R. You must save it as a csv, and read it in with <code>read_csv()</code>.
+B.  Assuming the readxl package is installed and loaded, type <code>read_xlsx(path = "bird_data.xlsx", sheet = "raw_data")</code>.
+C.  While you can read excel into R, you cannot specify the sheet.
+
+
+
+**Q4)** What should you do to make code reproducible?  (pick the best answer)
+
+A.  Specify the working directory with <code>setwd()</code>
+B.  Show the packages installed with <code>install.packages()</code>
+C.  Restart R once your done, and rerun your script to see if it works
+
+
+
+
+```{=typst}
+#grid(columns: (1fr, 0.95in), gutter: 0.8em, align: horizon, [
+```
+
+```r
+# feel free to work in R here
+
+```
+
+```{=typst}
+], [#qr-note("qr/practice-reproducible_science.svg", "Run it online")])
+```
+
+
+
+
+
+
+
+
+**Q5)** As we saw in this chapter, R has a built-in dataset called *iris*. You can look at it or give it to functions by typing *iris*. Which variable type is the *Species* in the *iris* dataset?
+
+A.  numeric <code>&lt;dbl&gt;</code>
+B.  logical <code>&lt;lgl&gt;</code>
+C.  character <code>&lt;chr&gt;</code>
+D.  factor <code>&lt;fct&gt;</code>
+
+
+
+**Q6)** Consider the plot generated by the [code in the previous section](https://yanivjb.github.io/biostats-book/book_sections/reproducible_science/reproducible_analyses.html#reproducible-code-example). The plot consists of "small multiples" (or in ggplot language "facets"). The facet on the far left is pink. What is the facet on the far right? `#blank`{=typst}
+
+The [code in the previous section](https://yanivjb.github.io/biostats-book/book_sections/reproducible_science/reproducible_analyses.html#reproducible-code-example) assigns the plot to the object, `visit_plots`. So a plot will not pop up. But you can find it. By: 
+
+1. Looking in your folder for the plot that was saved, `visits_by_petal_perimeter_and_color.png`.  **or**       
+
+2. Entering `visit_plots` into the R console. **or**    
+
+3. Removing the assignment (`visit_plots <-`) from the plotting code, and just retaining the code for plotting. 
+
+
+**For the following question consider the** ***diabetes dataset*** available at: https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/diabetes.csv 
+
+
+
+
+```r
+# feel free to work in R here
+library(dplyr)
+library(readr)
+library(janitor)
+```
+
+
+
+**Q7)** What is the first column in the diabetes dataset that will change its name after going through [`janitor`](https://sfirke.github.io/janitor/reference/index.html)'s [`clean_names()`](https://sfirke.github.io/janitor/articles/janitor.html) function?: `#blank`{=typst}
+
+
+
+
+For the next questions, consider the R script below, which is (sadly) not far from bad code I often have to handle as a data editor.
+
+
+```r
+# My R script
+
+setwd("~/ybrandva/Desktop/silphium_project")
+
+#### load data 
+silphium_data <- read_csv("mydata.csv")
+View(silphium_data)
+
+
+ggplot(silphium_data, aes(x = location, y = yield))+
+  geom_point()
+```
+
+**Q8)** The script above worked fine on my computer yesterday, but today I opened up a new R session on the very same computer and it failed. What went wrong?
+
+A.  I set my working directory
+B.  I loaded data from an absolute path, not a relative path
+C.  I did not load the libraries in my script
+D.  I used the View function
+
+
+
+**Q9)** What about this script would prevent it from working on someone else's computer but allow it to work on mine?
+
+A.  Setting this working directory.
+B.  Loading data from an absolute path, not a relative path.
+C.  Neglecting to load libraies.
+D.  Using the View function
+
+
+
+**Q10)** What about the script is annoying for someone using this code (once it works) and should be removed, but doesn't stop our code from working?
+
+A.  I set my working directory
+B.  I loaded data from an absolute path, not a relative path
+C.  I did not load the libraries in my script
+D.  I used the View function
+
+
+
+
+
+
+
+```{=typst}
+#counter(heading).update(3)
+```
+

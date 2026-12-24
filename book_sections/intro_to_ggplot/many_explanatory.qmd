@@ -13,6 +13,7 @@ library(webexercises)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link)|>
   dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
@@ -211,6 +212,7 @@ For two categorical variables, use the [`facet_grid()`](https://ggplot2.tidyvers
 - I have shown the same data as the previous plot in a different way. But you can see that this adds room for mapping another variable.   
 
 ```{r}
+#| fig-height: 4.6
 #| message: false
 #| warning: false
 ril_data |>
