@@ -58,7 +58,7 @@ augmented_hybrid_lm <- augment(hybrid_lm)
 
 
 
-To me, at least, the idea of having an equation to make predictions is super compelling. I mean you collect some data, fit a model, and now you can suddenly make predictions about the world. I often find myself getting carried away. So before getting too wild, I wanted to provide a few notes about when we can and cannot  trust regression predictions..
+To me, at least, the idea of having an equation to make predictions is super compelling. I mean you collect some data, fit a model, and now you can suddenly make predictions about the world. I often find myself getting carried away. So before getting too wild, I wanted to provide a few notes about when we can and cannot  trust regression predictions.
 
 ## Be Wary of Extrapolation
 
@@ -345,7 +345,7 @@ Whenever you encounter an extreme point,  first verify that the point is real, a
 
 ### An extreme example
 
-Let's take a quick break from our Clarkia data (because there weren't super obvious worrisome points), and turn to a data set that is quite easy to generate - the association between height (in inches) and shoe size (in centimeters). The data (available [here](https://online.stat.psu.edu/stat462/sites/onlinecourses.science.psu.edu.stat462/files/data/height_foot/index.txt) comes from 33 male college students.
+Let's take a quick break from our Clarkia data (because there weren't super obvious worrisome points), and turn to a data set that is quite easy to generate - the association between height (in inches) and foot length (in centimeters). The data (available [here](https://online.stat.psu.edu/stat462/sites/onlinecourses.science.psu.edu.stat462/files/data/height_foot/index.txt)) comes from 33 male college students.
 
 I will  first make a simple x-y scatter plot -- with X as foot length and y as height. But rather than making a simple plot, I will:  
 
@@ -561,7 +561,7 @@ I find these ideas hard to make sense of. Luckily [this fantastic tweet](https:/
 
   <div class="attenuation-controls">
     <button class="attenuation-button" id="play-x-error">Play</button>
-    <label for="x-error-slider">measurment error in x (in SD units):</label>
+    <label for="x-error-slider">measurement error in x (in SD units):</label>
     <input id="x-error-slider" type="range" min="0" max="3" step="0.01" value="0">
     <span id="x-error-value">0.00</span>
   </div>

@@ -58,8 +58,8 @@ To investigate these questions,  @chase2002 collected data on the number of plan
 #| label: fig-bmass
 #| code-fold: true
 #| code-summary: "Loading and plotting data."
-#| fig-cap: "Relationships between pond productivity and animal-producer richness (top) and plant-producer richness (bottom). Points represent ponds, and straight lines show fitted linear relationships. Data from [Chase and Leibold (2002)](https://www.nature.com/articles/416427a)."
-#| fig-alt: "Two vertically arranged scatterplots of species richness against pond productivity. The upper panel shows animal producers and the lower panel shows plant producers. Each point represents a pond. A straight fitted line is drawn through each panel, but the points appear to follow curved rather than strictly linear relationships."
+#| fig-cap: "Relationships between pond productivity and animal richness (top) and plant richness (bottom). Points represent ponds, and straight lines show fitted linear relationships. Data from [Chase and Leibold (2002)](https://www.nature.com/articles/416427a)."
+#| fig-alt: "Two vertically arranged scatterplots of species richness against pond productivity. The upper panel shows animals and the lower panel shows plants. Each point represents a pond. A straight fitted line is drawn through each panel, but the points appear to follow curved rather than strictly linear relationships."
 #| column: margin
 #| warning: false
 #| message: false
@@ -207,8 +207,8 @@ We can add a quadratic fit to our `ggplot` by specifying `formula = y ~ x + I(x^
 #| message: false
 #| fig-height: 3
 #| label: fig-bmass-quadratic
-#| fig-cap: "Fitted quadratic relationship between pond productivity and species richness for animal producers and plant producers. Points represent individual ponds."
-#| fig-alt: "Two scatterplots show species richness against pond productivity for animal and plant producers. A smooth hump-shaped fitted curve rises at low productivity, reaches a maximum at intermediate productivity, and declines at high productivity. The curves have the same shape for both taxa but are vertically separated."
+#| fig-cap: "Fitted quadratic relationship between pond productivity and species richness for animals and plants. Points represent individual ponds."
+#| fig-alt: "Two scatterplots show species richness against pond productivity for animals and plants. A smooth hump-shaped fitted curve rises at low productivity, reaches a maximum at intermediate productivity, and declines at high productivity. The curves have the same shape for both taxa but are vertically separated."
 bmass |>
   ggplot(aes(x = Biomass, y = n.species, color = taxon)) +  
   labs(x = expression("Productivity (g " * cm^{-2} * "/15 days)"),   
@@ -233,8 +233,8 @@ If you look closely at @fig-bmass-separate-quadratics, you can see different cur
 ```{r}
 #| fig-height: 3
 #| label: fig-bmass-separate-quadratics
-#| fig-cap: "Separate quadratic regressions fitted to animal and plant producers by `geom_smooth()`. Because the data are grouped by taxon, each taxon receives its own intercept, linear term, and quadratic term; these curves therefore represent a different model from the additive quadratic model in @fig-bmass-quadratic."
-#| fig-alt: "Side-by-side scatterplots of species richness against pond productivity for animal and plant producers. Each panel has its own independently fitted quadratic curve, so the locations and shapes of the two curves may differ."
+#| fig-cap: "Separate quadratic regressions fitted to animals and plants by `geom_smooth()`. Because the data are grouped by taxon, each taxon receives its own intercept, linear term, and quadratic term; these curves therefore represent a different model from the additive quadratic model in @fig-bmass-quadratic."
+#| fig-alt: "Side-by-side scatterplots of species richness against pond productivity for animals and plants. Each panel has its own independently fitted quadratic curve, so the locations and shapes of the two curves may differ."
 bmass |>
     ggplot(aes(x = Biomass, y = n.species, color = taxon)) +
     geom_point() +

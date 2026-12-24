@@ -319,7 +319,7 @@ So we do this strange thing -- we use our sample estimate and standard error to 
 
 ```{r}
 #| label: fig-eleva1 
-#| fig-cap: "Change in the elevation of 31 species. Data from @Chen2011. [code here](https://raw.githubusercontent.com/ybrandvain/3272-book-code/refs/heads/main/migration_plot.R). The error bar represents the t-based  95% confidence interval."
+#| fig-cap: "Change in the elevation of 31 taxonomic groups. Data from @Chen2011. [code here](https://raw.githubusercontent.com/ybrandvain/3272-book-code/refs/heads/main/migration_plot.R). The error bar represents the t-based  95% confidence interval."
 #| fig-alt: "This plot illustrates **elevational range shifts** (in meters) in response to climate change. The **y-axis** represents the elevational range shift, with values ranging from -100 to 120 meters. Each point on the plot corresponds to a data entry, with **teal-colored points** indicating shifts that are **uphill** (above 0 meters), and **red-colored points** representing shifts that are **downhill** (below 0 meters). The points have been jittered horizontally to improve visibility and reduce overlap. A **dashed horizontal line** at **y = 0 meters** serves as a reference point to separate uphill shifts from downhill shifts. Two labels are positioned next to the groups of points: a teal *uphill* label near the points above the zero line, and a red *downhill* label near the points below the zero line. The plot also includes a **vertical error bar** at x = 0, showing the mean and confidence interval for the elevational range shifts."
 #| message: false
 #| warning: false

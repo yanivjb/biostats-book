@@ -123,7 +123,7 @@ ggplot(rils, aes(x = petal_color, y = petal_area_mm))+
 
 - *ASSUMPTION: Data collected without bias.* We still believe that data are collected without bias.   
 
-- *ASSUMPTION: Data are independent.* We still know data are not fully independent, we have multiple observations per RIL but do not model that. This is not the end of the world and is a great place to start. However, a more proper analysis would include RIL as a "random effect". I hope to introduce those ideas in the coming chapters. For now we will note this deviation from assumptions and move on.
+- *ASSUMPTION: Data are independent.* We still know data are not fully independent: we have multiple observations per RIL but do not model that. This is not the end of the world and is a great place to start. However, a more proper analysis would include RIL as a "random effect". I hope to introduce those ideas in the coming chapters. For now we will note this deviation from assumptions and move on.
 
 ---
 

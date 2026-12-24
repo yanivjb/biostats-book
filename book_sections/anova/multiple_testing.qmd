@@ -39,7 +39,7 @@ clarkia_hz <- read_csv(hz_link)|>
 **Motivating Scenario:**  Your sample has data from more than two groups, and you want to know if group means differ from one another. This section explains why you cannot simply conduct all possible pairwise t-tests, and why you should instead use an ANOVA framework.  
 
 
-**Learning Goals: By the end of this subchapter, you should be able to:**    
+**Learning Goals: By the end of this section, you should be able to:**    
 
 1. Explain how conducting multiple tests inflates the overall (experiment-wise) false positive rate.   
 

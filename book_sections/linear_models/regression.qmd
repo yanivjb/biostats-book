@@ -55,7 +55,7 @@ gc_rils <- ril_data |>
 #| context: setup
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 gc_rils <- readr::read_csv(ril_link) |>
-  filter(location == "GC")|>
+  filter(location == "GC", !is.na(prop_hybrid), !is.na(mean_visits))|>
   dplyr::select(prop_hybrid, petal_area_mm, petal_color,mean_visits, asd_mm)|>
   mutate(log10_petal_area_mm = log10(petal_area_mm))
 ```
@@ -70,7 +70,7 @@ gc_rils <- readr::read_csv(ril_link) |>
 **Motivating Scenario:**   You understand the idea of a correlation and covariance, as well as what linear models are doing. You now want to build and understand a linear model predicting a numeric response from a numeric explanatory variable. 
 
 
-**Learning Goals:** By the end of this subchapter, you should be able to:
+**Learning Goals:** By the end of this section, you should be able to:
 
 1. **Describe linear regression as a modeling tool**  
    - Recognize that a regression line models the conditional mean of the response variable as a function of a predictor.   
@@ -151,7 +151,7 @@ Thus, comparing two groups (and in fact all linear models) can be considered as 
 
 ## Using the lm() function
 
-Rather than doing this math, we can have R's lm() function fit the model for us.  As before, we build a linear model in R as `lm(response ~ explanatory)`. So to predict the proportion of hybrid seed as a function of petal area (in mm) type:
+Rather than doing this math, we can have R's lm() function fit the model for us.  As before, we build a linear model in R as `lm(response ~ explanatory)`. So to predict the proportion of hybrid seed as a function of petal area (in mm²) type:
 
 ```{r}
 lm(prop_hybrid ~ petal_area_mm, data = gc_rils)
@@ -202,14 +202,14 @@ $$\hat{y_i} = -0.200 + 0.005659 \times 100 = 0.3659$$
 :::warning
 ## Don't predict outside the data's range
 
-Predictions from a linear model are only valid within the range of our observed data. For example, while our model estimates an intercept of –0.2, we certainly don’t expect a microscopic flower to receive less than zero percent  hybrid seed. Similarly, we shouldn’t expect a plant with a petal area of $300 \text{ mm}^2$ to produce more than 150% hybrid seeds. 
+Predictions from a linear model are only valid within the range of our observed data. For example, while our model estimates an intercept of –0.2, we certainly don’t expect a microscopic flower to receive less than zero percent  hybrid seed. Similarly, we shouldn’t expect a plant with a petal area of $300 \text{ mm}^2$ to produce about 150% hybrid seeds. 
 
 More broadly, we cannot trust model predictions beyond the range of data we collected, even if predictions are not biologically implausible.
 :::
 
 ## Residuals  
 
-As seen previously, predictions of a linear model do not perfectly match the data. Again, the difference between observed, $y_i$, and expected, $\hat{y}_i$, values is the residual $e_i$. Try to estimate the residual of data point three (green point) in @fig-regression_1. 
+As seen previously, predictions of a linear model do not perfectly match the data. Again, the difference between observed, $y_i$, and expected, $\hat{y}_i$, values is the residual $e_i$. Try to estimate the residual of data point three (turquoise point) in @fig-regression_1. 
 
 ```{r}
 #| eval: false
@@ -226,8 +226,8 @@ ggplot(gc_rils|> mutate(i = 1:n()),
 #| fig-height: 3.5
 #| message: false
 #| warning: false
-#| fig-cap: "A scatterplot showing the relationship between petal area and proportion hybrid seeds. The highlighted point in turquoise marks plant 3, used as an example in the residual calculation. This point’s vertical distance from the regression line represents its residual"
-#| fig-alt: "Scatterplot of proportion of hybrid seed (y-axis) against petal area in mm² (x-axis) for Clarkia plants. Black dots represent individual plants, and a blue line indicates the fitted linear regression. The green dot represents individual three, that you will investigate in more detail below."
+#| fig-cap: "A scatterplot showing the relationship between petal area and proportion hybrid seeds. The highlighted point in turquoise marks plant 3, used as an example in the residual calculation. This point’s vertical distance from the regression line represents its residual."
+#| fig-alt: "Scatterplot of proportion of hybrid seed (y-axis) against petal area in mm² (x-axis) for Clarkia plants. Black dots represent individual plants, and a blue line indicates the fitted linear regression. The turquoise dot represents individual three, that you will investigate in more detail below."
 ggplot(gc_rils|> mutate(i = 1:n()), 
        aes(x = petal_area_mm, y = prop_hybrid))+
     geom_smooth(method = "lm", se = FALSE)+
@@ -239,11 +239,11 @@ ggplot(gc_rils|> mutate(i = 1:n()),
 
 
 :::exercises
-**CONCEPT CHECK** Looking at @fig-regression_1, visually estimate $e_3$ (the residual of point three in green) `r fitb(answer = 0.161,tol = .04)`  
+**CONCEPT CHECK** Looking at @fig-regression_1, visually estimate $e_3$ (the residual of point three in turquoise) `r fitb(answer = 0.161,tol = .04)`  
 
 `r hide("How to solve this.")`
 
-**Solution:** The green point ($i = 3$) is at y = 0.25, and x is just a bit more than 50. At that x value, the regression line (showing $\hat{y}$) is somewhat below 0.125 (I visually estimate $\hat{y}_{\text{petal area} \approx 50 mm}=  0.090$). So 0.250 - 0.090 = 0.160.
+**Solution:** The turquoise point ($i = 3$) is at y = 0.25, and x is just a bit more than 50. At that x value, the regression line (showing $\hat{y}$) is somewhat below 0.125 (I visually estimate $\hat{y}_{\text{petal area} \approx 50 mm}=  0.090$). So 0.250 - 0.090 = 0.160.
 `r unhide()`
 
 `r hide("Math to get us closer")`

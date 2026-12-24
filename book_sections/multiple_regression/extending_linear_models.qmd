@@ -168,7 +168,7 @@ Now let's see how adjusting for petal color or petal area influences the associa
 
 #### Adjusting for petal color  
 
-We can add petal color into the model with a `+` sign. We see that doing so nearly halves the increase in proportion of hybrid seed with increasing ASD:
+We can add petal color into the model with a `+` sign. We see that doing so roughly halves the increase in proportion of hybrid seed with increasing ASD:
 
 ```{r}
 lm(prop_hybrid ~ petal_color + asd_mm, data = rils) 
@@ -249,7 +249,7 @@ coefs_three <- lm(
   data = rils
 ) |> 
   coef() |> 
-  round(digits = 3)
+  round(digits = 4)
 ```
 
 As before, each coefficient tells us how much to add to our prediction. The only difference is that we now have three explanatory variables to account for. 

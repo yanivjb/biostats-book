@@ -31,7 +31,7 @@ gc_rils <- ril_data |>
 
 **Motivation:** You are getting ready to conquer the normal distribution and just need to set a few things in place. 
 
-**Learning goals: By the end of this chapter you should be able to:**
+**Learning goals: By the end of this section you should be able to:**
 
 1.  Identify the key features of a normal distribution and its parameters:   
 
@@ -81,7 +81,7 @@ ggplot(gc_rils, aes(x = log10_petal_area_mm))+
                            mean = gc_rils_mean_log10_petal_area ,
                            sd = gc_rils_sd_log10_petal_area) },
       color = "red", linewidth = 1, xlim = c(1.45,2.1))+
-  labs(x = expression(paste("log"[10], " petal area (mm)")),
+  labs(x = expression(paste("log"[10], " petal area (", mm^2, ")")),
        y = "count")
 ```
 
@@ -129,7 +129,7 @@ For the rest of this section we will deal with a population with a mean $\mu$ of
 #| label: fig-dnorm
 #| fig-height: 3.5
 #| out-width: "70%"
-#| fig-alt: "A line graph showing a red, bell-shaped curve representing the probability density of a normal distribution. The horizontal x-axis is labeled \"log<sub>10</sub> petal area (mm)\" and ranges from approximately 1.5 to 2.1. The vertical y-axis is labeled \"probability density\" and ranges from 0 to 4. The curve peaks around an x-value of 1.78."
+#| fig-alt: "A line graph showing a red, bell-shaped curve representing the probability density of a normal distribution. The horizontal x-axis is labeled \"log<sub>10</sub> petal area (mm²)\" and ranges from approximately 1.5 to 2.1. The vertical y-axis is labeled \"probability density\" and ranges from 0 to 4. The curve peaks around an x-value of 1.78."
 #| fig-cap: "The normal distribution that fits the log-10 transformed petal area data. The curve shows the probability density for any given value, pretending our sample means and standard deviations were actually parameters in a normal distribution. This raw probability density is proportional to the line in the first figure in this subsection, but is not scaled to match our sample size or the bin width of the histogram."
 ggplot(gc_rils, aes(x = log10_petal_area_mm))+
 
@@ -138,7 +138,7 @@ ggplot(gc_rils, aes(x = log10_petal_area_mm))+
                              mean = gc_rils_mean_log10_petal_area ,
                              sd = gc_rils_sd_log10_petal_area) },
         color = "red", linewidth = 1, xlim = c(1.45,2.1))+
-    labs(x = expression(paste("log"[10], " petal area (mm)")),
+    labs(x = expression(paste("log"[10], " petal area (", mm^2, ")")),
          y = "probability density")
 
 ```

@@ -36,7 +36,7 @@ clarkia_hz <- read_csv(hz_link)|>
 
 **Motivating Scenario:**  You're ready to run an ANOVA with more than two groups! 
 
-**Learning Goals: By the end of this subchapter, you should be able to:**    
+**Learning Goals: By the end of this section, you should be able to:**    
 
 
 - Calculate sums of squares, mean squares, the F statistic, and the associated p-value by hand.    
@@ -173,7 +173,7 @@ b <- ggplot(plot_dat,
 
 ---
 
-We can use the logic illustrated in @fig-devs to calculate the relevant sums of squares, and the proportion of variance explained by the model, $r^2$: 
+We can use the logic illustrated in @fig-devs to calculate the relevant sums of squares, and the proportion of variance explained by the model, $R^2$: 
 
 :::aside
 We often see $SS_\text{model}$ and $SS_\text{error}$ calculated as means or variances within groups weighted by the  size of each group. Those definitions are nice for rapid calculation of an ANOVA from summary statistics, but I prefer this observation-centered approach. Of course, because both approaches give the same answer, do what you feel.

@@ -165,7 +165,7 @@ gc_rils |>
 ```
 
 ::: aside 
-The standardized regression coefficient is also equal to both the standardized covariance and standardized correlation coefficient. This makes sense, because the slope is the correlation divided by the variance in X, and the correlation is the covariance divided by the product of standard deviations in X and Y. Because Z- transforming ensures a variance and standard deviation of one, these values are all the same.
+The standardized regression coefficient is also equal to both the standardized covariance and standardized correlation coefficient. This makes sense, because the slope is the covariance divided by the variance in X, and the correlation is the covariance divided by the product of standard deviations in X and Y. Because Z- transforming ensures a variance and standard deviation of one, these values are all the same.
 :::
 
 ---
@@ -189,7 +189,7 @@ In this case the standardized regression coefficient equals the correlation. Thi
 
 ### $R^2$: the proportion of variance explained  
 
-Another standard summary of the strength of a linear relationship is $R^2$, In simple linear regression, $R^2$ is just the square of the correlation coefficient: $R^2 = r^2$. In our example, the correlation between petal area and proportion hybrid seed is about 0.34. So:
+Another standard summary of the strength of a linear relationship is $R^2$. In simple linear regression, $R^2$ is just the square of the correlation coefficient: $R^2 = r^2$. In our example, the correlation between petal area and proportion hybrid seed is about 0.34. So:
 
 $$R^2 = 0.34^2 = 0.12$$
 
@@ -200,7 +200,7 @@ Later in this chapter, we will see that $R^2$ falls out of the  ANOVA table for 
 ::: warning 
 Be careful! An $R^2$ of  0.12 does not mean that petal area causes 12% of hybrid seed production. It also does not mean we will predict each RIL’s hybrid seed production with 88% error. 
 
-Rather, an $R^2$ 0.12  means that, in this sample, a linear model using petal area accounts for about 12% of the total variation in proportion hybrid seed.
+Rather, an $R^2$ of 0.12  means that, in this sample, a linear model using petal area accounts for about 12% of the total variation in proportion hybrid seed.
 
 Unlike the slope, $R^2$ has no meaning outside of the specific data set we are considering.
 :::

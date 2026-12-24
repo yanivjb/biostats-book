@@ -78,7 +78,7 @@ lm(prop_hybrid ~ petal_area_mm + petal_color+ asd_mm, data = rils) |>
 
 **But say I wanted to know which floral phenotype was most strongly associated with the proportion of hybrid seeds**, after adjusting for the other variables. For example,
 
-> The coefficient for ASD, measured in $mm$, is more than eight times greater than the coefficient for petal area, measured in $mm^2$. Does this mean that ASD is nearly eight times more important?
+> The coefficient for ASD, measured in $mm$, is more than eight times greater than the coefficient for petal area, measured in $mm^2$. Does this mean that ASD is more than eight times more important?
 
 
 Not necessarily. Petal area ranges from `r paste(rils |> pull(petal_area_mm) |> range() |> round(), collapse = " to ")` $mm^2$, while ASD ranges from `r paste(rils |> pull(asd_mm) |> range() |> round(digits = 2), collapse = " to ")` $mm$.
@@ -197,7 +197,7 @@ drop1(full_model)|>
 ```
 
 
-This result makes it clear that, after adjusting for other variables in the model, petal color and planting location explain most of the variation in the proportion of hybrid seeds on a RIL (15% and 11%, respectively), with petal area explaining another 5% of this variation. By contrast, ASD explains less than 0.3% of the variation in the proportion of hybrid seed. 
+This result makes it clear that, after adjusting for other variables in the model, petal color and planting location explain the most variation in the proportion of hybrid seeds on a RIL (15% and 11%, respectively), with petal area explaining another 5% of this variation. By contrast, ASD explains less than 0.3% of the variation in the proportion of hybrid seed. 
 
 ---
 
