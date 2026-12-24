@@ -44,7 +44,7 @@ gc_rils <- ril_data |>
 
 **Motivating Scenario:** You can  bootstrap yourself with [`slice_sample()`](https://dplyr.tidyverse.org/reference/slice.html), but it's tedious. You would rather use a simple R package that works for many different estimates and does the hard bits for you.
 
-**Learning Goals: By the end of this subsection, you should be able to:**
+**Learning Goals: By the end of this section, you should be able to:**
 
 1. **Use  [`infer`](https://infer.netlify.app/)'s  [`specify()`](https://infer.netlify.app/reference/specify) → [`generate()`](https://infer.netlify.app/reference/generate) → [`calculate()`](https://infer.netlify.app/reference/calculate) pipeline** to build a bootstrap distribution for a statistic.
 
@@ -69,7 +69,7 @@ gc_rils <- ril_data |>
 
 --- 
 
-We previously generated a bootstrap distribution with [`slice_sample()`](https://dplyr.tidyverse.org/reference/slice.html). But this required some work on our part. As with much in R there are specialized packages that bootstrap for us. I like these packages because they make it easier to use, harder to mess up, and often coded more efficiently. 
+We previously generated a bootstrap distribution with [`slice_sample()`](https://dplyr.tidyverse.org/reference/slice.html). But this required some work on our part. As with much in R there are specialized packages that bootstrap for us. I like these packages because they are easier to use, harder to mess up, and often more efficient. 
 
 
 Here, I show you how to bootstrap with the [`infer`](https://infer.netlify.app/) package. While our first example of bootstrapping a single mean will look similar to our manual approach, you will quickly see how the [`infer`](https://infer.netlify.app/) package's consistent grammar makes bootstrapping more complex statistics (e.g.  a difference in means or a regression slope) surprisingly straightforward.
@@ -85,7 +85,7 @@ To bootstrap with infer, we
    - with [`sd()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/sd.html) to find the bootstrap standard error.    
    - and [`quantile()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html) to find the confidence interval.
 
-The code below shows how to conduct the first two steps -- it makes a **HUGE** tibble -- with `reps` (5000 in this example) replicates. I only show a subset of these replicates here, because the table is too large to be hosted by my server. 
+The code below shows how to conduct the first two steps -- it makes a **HUGE** tibble -- with `reps` (5000 in this example) replicates. I only show a subset of these replicates here, because the full table is too large to show. 
 
 ```{r}
 library(infer)

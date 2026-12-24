@@ -21,7 +21,7 @@ source("../../_plot_style.R")
 
 You're designing a study and need to decide how big to make it.  Too few samples, and a real effect could hide in the noise, but too many samples represent an unnecessary  waste of time, money, and effort. Here we will think about design strategies to get the most information from your study, and how to decide how many samples you need.
 
-**Learning Goals: By the end of this chapter, you should be able to:**
+**Learning Goals: By the end of this section, you should be able to:**
 
 - Describe how to design an experiment to decrease variability and increase precision.
 - Recognize pseudoreplication, how to avoid it, and what to do about it.  
@@ -159,7 +159,7 @@ ggplot() +
 A standard experimental design is to randomize who gets the treatment and who gets the control. But we can do even better than that. When, e.g., pairs of individuals are matched to be nearly identical in every way except the treatment, we have more power to observe the effect of treatment. So, for example, if we could turn some flowers on the same plant pink and others white (@fig-matching), we could remove the plant-to-plant variation in hybrid seed formation, and more precisely estimate the difference in hybrid formation between flower colors. This idea is statistically represented in the [paired t-test, which we will soon encounter](#paired_t_test). 
 
 ###  Blocking
-We can scale up the same principle behind matching to larger groups. Say we're planting RILs at four different field sites. Of course, no two field sites are identical, they  differ in e.g. soil properties, microclimate, pollinator community, etc. Randomly planting pink- and white-petaled RILs across sites isn't the worst thing you could do, but it does add noise to our estimate. The site-to-site variation that has nothing to do with petal color or petal area will just add noise to our estimates. When blocking, we treat each site as a  mini-experiment: planting a balanced set of RILs -- both colors -- at every site (@fig-blocking). That way, when we analyze the data, we can account for the differences between sites directly, instead of having them blur into the uncertainty around our treatment estimate. This approach, known as a [Randomized Complete Block Design](https://online.stat.psu.edu/stat502/lesson/7/7.3), is analyzed statistically by including site as a blocking factor in our model (often with [multiple regression](#multiple_regression) or mixed effect models), allowing us to estimate the effect of petal color or petal area after accounting for site-to-site differences.
+We can scale up the same principle behind matching to larger groups. Say we're planting RILs at four different field sites. Of course, no two field sites are identical, they  differ in e.g. soil properties, microclimate, pollinator community, etc. Randomly planting pink- and white-petaled RILs across sites isn't the worst thing you could do, but the site-to-site variation that has nothing to do with petal color or petal area will add noise to our estimates. When blocking, we treat each site as a  mini-experiment: planting a balanced set of RILs -- both colors -- at every site (@fig-blocking). That way, when we analyze the data, we can account for the differences between sites directly, instead of having them blur into the uncertainty around our treatment estimate. This approach, known as a [Randomized Complete Block Design](https://online.stat.psu.edu/stat502/lesson/7/7.3), is analyzed statistically by including site as a blocking factor in our model (often with [multiple regression](#multiple_regression) or mixed effect models), allowing us to estimate the effect of petal color or petal area after accounting for site-to-site differences.
 
 
 ```{r}
@@ -368,7 +368,7 @@ ggplot() +
 ## Eliminate (or model) non-independence
 
 ::: aside 
-Our *parviflora* RIL study includes pseudoreplication. We have multiple observations of the same RIL in e.g. different field sites. In our scientific papers, we have modeled this non-independence, but this involves statistical techniques about one step further than we will get in this book. So for now, we simply note this non-independence, and move forward for the purposes of teaching and learning. 
+Our *parviflora* RIL study includes pseudoreplication. We have multiple observations of the same RIL in e.g. different field sites. In our scientific papers, we have modeled this non-independence. For now, we simply note this non-independence, and move forward for the purposes of teaching and learning. 
 :::
 
 **Pseudoreplication** describes the case in which our replicates are not independent (see the earlier section on [non-independent sampling](#nonindependence)). Ignoring pseudoreplication makes our estimate look far more precise than it really is.  
@@ -422,11 +422,11 @@ The sample size needed to reject the null for some desired level of power, scale
 
 - **Finding a small effect requires a huge sample.** The required sample size grows as the square of one over the effect size. This means that it takes a hundredfold increase in n to find an effect that is ten times smaller. So  if you really want to find a small effect you will need to invest a lot of time, energy, and money. 
 
-- **Reducing noise is as good as adding data.** Variance ($\sigma^2$), enters the formula linearly. So using the techniques above to decrease variance provides the same  gain in power as doubling your sample size, and can often come with less expense and effort. 
+- **Reducing noise is as good as adding data.** Variance ($\sigma^2$), enters the formula linearly. So using the techniques above to halve the variance provides the same  gain in power as doubling your sample size, and can often come with less expense and effort. 
 
 #### Computational approaches 
 
-There are both  online tools (e.g., [this one from UBC](https://www.stat.ubc.ca/~rollin/stats/ssize/n2.html)) and R packages (the [`pwr`](https://cran.r-project.org/web/packages/pwr/index.html) package is most popular) to find the power you need for a study. Similarly, the  `presize` [R package](https://dcr-unibe-ch.github.io/presize/) and [webapp](https://shiny.ctu.unibe.ch/presize/) provide a way for you to base study sizes on how certain you want to be in your estimate rather than the power you have to reject the null.
+There are both  online tools (e.g., [this one from UBC](https://www.stat.ubc.ca/~rollin/stats/ssize/n2.html)) and R packages (the [`pwr`](https://cran.r-project.org/web/packages/pwr/index.html) package is most popular) to find the sample size you need for a study. Similarly, the  `presize` [R package](https://dcr-unibe-ch.github.io/presize/) and [webapp](https://shiny.ctu.unibe.ch/presize/) provide a way for you to base study sizes on how certain you want to be in your estimate rather than the power you have to reject the null.
 
 Throughout the book, I will try to highlight these power analyses when possible.   However, I note that the tools above are built around relatively simple studies. When your analysis is more complex, you may need to simulate your study to estimate power.
 

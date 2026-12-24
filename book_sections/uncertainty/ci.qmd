@@ -33,7 +33,7 @@ boot_dist <- read_csv("https://raw.githubusercontent.com/ybrandvain/datasets/ref
 
 **Motivating Scenario:** We understand the importance of quantifying uncertainty, and can build a bootstrap distribution. We now want to put a reasonable range on our estimate.  Here, we will learn how a confidence interval solves this problem, and what it does and does not mean.
 
-**Learning Goals: By the end of this subsection, you should be able to:**
+**Learning Goals: By the end of this section, you should be able to:**
     
 1.  **Explain the meaning of a confidence interval**
     
@@ -68,7 +68,7 @@ Confidence intervals can be tricky to interpret and explain. I think about a con
 
 ---
 
-**The [webapp](https://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm) from @whitlock2020,** below, helps  make this idea of a confidence interval more concrete. Here they produce a sample of size $n$ from a population with a true mean of $\mu$,  and population standard deviation of $\sigma$.  Play with this app to see how these variables change our expected confidence intervals.
+**The [webapp](https://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm) from @whitlock2020** helps make this idea of a confidence interval more concrete. Here they produce a sample of size $n$ from a population with a true mean of $\mu$,  and population standard deviation of $\sigma$.  Play with this app to see how these variables change our expected confidence intervals.
 
 
 ```{r}
@@ -110,7 +110,7 @@ boot_dist |>
 ```
 
 
-This result shows that although our estimated hybridization rate is 15%, values between 10% and 20% are plausible.  @fig-bootci visually highlights the 95% bootstrap confidence interval from the bootstrap distribution. 
+This result shows that although our estimated hybridization rate is 15%, values between 11% and 20% are plausible.  @fig-bootci visually highlights the 95% bootstrap confidence interval from the bootstrap distribution. 
 
 :::aside
 **Say no to bright lines!** We found a 95% CI between 0.108 and 0.199. Does this mean that a hybridization rate of 0.198 is plausible and 0.200 is implausible? Of  course not. Confidence intervals help guide our thinking -- but they should not be treated as rigid bounds. 

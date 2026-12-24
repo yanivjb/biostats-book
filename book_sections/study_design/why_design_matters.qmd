@@ -44,7 +44,7 @@ html_tag_audio <- function(file, type = c("mp3")) {
 
 You have a scientific idea that you want to turn into something that can be evaluated statistically.
 
-**Learning Goals: By the end of this chapter, you should be able to:**
+**Learning Goals: By the end of this section, you should be able to:**
 
 - Distinguish a scientific model from a statistical model.
 - Transform a  scientific question into a study to answer it.
@@ -162,7 +162,7 @@ For this question, our key response variable is the proportion of hybrid seeds o
 :::fyi
 ## Advanced stats 
  
-- **Non-independence:** Because we have numerous observations per RIL, we will need to model this non-independence. This can be done by a "mixed effect model." This common technique is about one step further than we will get in this book. But our answers here will be a good start! 
+- **Non-independence:** Because we have numerous observations per RIL, we will need to model this non-independence. This can be done by a "mixed effect model." Our answers here will be a good start! 
 
 - **Non-normality:** Proportions do not perfectly meet assumptions of the linear models we work through in this book. That's ok. Good enough is good enough. But to do even better, we would model the response as a proportion, with a type of "Generalized linear model" known as a logistic regression. 
 

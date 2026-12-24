@@ -16,7 +16,7 @@ webr:
 
 You've collected data and have a sample estimate, and avoided sampling bias, but you know it's not the whole story. Because of sampling error, your estimate is almost certainly not exactly the true parameter value. How should we think about and quantify this uncertainty?
 
-**Learning Goals: By the end of this chapter, you should be able to:**  
+**Learning Goals: By the end of this section, you should be able to:**  
 
 1.  **Define sampling error** and explain why it is an unavoidable aspect of working with samples.
 2.  **Describe the sampling distribution** and explain its role as the foundation for quantifying uncertainty.
@@ -130,11 +130,11 @@ We concluded the [previous subsection on sampling](#sampling) by taking a sample
 
 Estimates from samples (e.g. the opaque bars in @fig-paramvEst2) will differ from population parameters (e.g. the semi-transparent bars in @fig-paramvEst2) due to chance. This chance deviation is called sampling error. **But make no mistake — sampling error cannot be avoided.** 
 
-Larger samples and more precise measurements can reduce sampling error, but it will always exist because we take our samples by chance. In fact, I would call it the rule of sampling rather than sampling error.
+Larger samples and more precise measurements can reduce sampling error, but it will always exist because we take our samples by chance. In fact, I would call it the law of sampling error rather than sampling error.
 
-Much of the material in this chapter — and about half of the content for the rest of this term — focuses on how to handle the law of sampling error. Sampling error is the focus of many statistical methods.
+Much of the material in this chapter — and about half of the content for the rest of this book — focuses on how to handle the law of sampling error. Sampling error is the focus of many statistical methods.
 
-**The interactive document below works us through the idea of sampling and sampling error. Throughout we are pretending that the "sawmill" hybrid zone data represents a complete census of a population. We then "sample" for illustrative purposes.**
+**The steps below work us through the idea of sampling and sampling error. Throughout we are pretending that the SR hybrid zone data represents a complete census of a population. We then "sample" for illustrative purposes.**
 
 ```{webr-r}
 #| context: setup
@@ -291,14 +291,14 @@ makeTable2(saw_hz_sample, parameters)
 
 ### The sampling distribution 
 
-Grasping the concept of the sampling distribution is critical to understanding our goals this term. It requires imagination and creativity because we almost never have or can create an actual sampling distribution (since we don’t have access to the full population). Instead, we have to imagine what it would look like under some model given our single sample. That is, we recognize that we only have one sample and will not take another, but we can imagine what estimates from another round of sampling might look like. Above we took one sample of size ten from a population.  @fig-sampdist builds the distribution of estimates we would get by repeatedly taking many samples of size ten.
+Grasping the concept of the sampling distribution is critical to understanding our goals in this book. It requires imagination and creativity because we almost never have or can create an actual sampling distribution (since we don’t have access to the full population). Instead, we have to imagine what it would look like under some model given our single sample. That is, we recognize that we only have one sample and will not take another, but we can imagine what estimates from another round of sampling might look like. Above we took one sample of size ten from a population.  @fig-sampdist builds the distribution of estimates we would get by repeatedly taking many samples of size ten.
 
 
 ```{r}
 #| echo: false
 #| out-width: "100%"
 #| label: fig-sampdist
-#| fig-cap: "An animation illustrating the creation of a sampling distribution. **The left panel** shows a histogram of each new random sample of 10 Clarkia flowers sampled from our sawmill population. The sample's mean (the estimate) is shown as a dashed blue line. The true population parameter is in red. **The right panel** builds the sampling distribution by cumulatively building up a histogram, noting a new blue point representing the mean from each new sample. By the end we have 500 samples - a good approximation of the sampling distribution. Note that we did not show every sample, as that would be too slow and boring."
+#| fig-cap: "An animation illustrating the creation of a sampling distribution. **The left panel** shows a histogram of each new random sample of 10 Clarkia flowers sampled from our SR population. The sample's mean (the estimate) is shown as a dashed blue line. The true population parameter is in red. **The right panel** builds the sampling distribution by cumulatively building up a histogram, noting a new blue point representing the mean from each new sample. By the end we have 500 samples - a good approximation of the sampling distribution. Note that we did not show every sample, as that would be too slow and boring."
 #| fig-alt: "An animation with two plots that build up over time. The left plot repeatedly shows histograms of new 10-observation samples, each with a blue dashed line for its mean. The right plot accumulates the blue mean from each sample as a single dot. As the animation progresses through 500 samples, the dots on the right form a histogram-like distribution around a fixed, vertical red line, which is present in both plots."
 include_graphics("../../figs/stats_foundations/sampling/petal_area_sampling_dist_cartoon.gif")
 ```
@@ -329,7 +329,7 @@ In case you haven't noticed, I think that understanding the sampling distributio
 
 **Thus, the sampling distribution plays a key role in two of the major goals of statistics — estimation and hypothesis testing.** Below, I introduce how we quantify uncertainty in relation to the sampling distribution.  
 
-But before doing so, I insist that you watch the first five minutes of the video below for the best explanation of the sampling distribution I’ve come across. I am reiterating this so many ways because it's important. 
+But before doing so, I insist that you watch the first five minutes of this video for the best explanation of the sampling distribution I’ve come across. I am reiterating this so many ways because it's important. 
 
 ```{r}
 #| fig-cap: 'Watch the first 5 minutes of this description of the sampling distribution. Burn this into your brain. The later bit is good, but depends on concepts we have not covered yet. Also feel free to watch [this additional video for more context](https://www.youtube.com/watch?v=wyx6JDQCslE).'
@@ -366,7 +366,7 @@ We cannot eliminate sampling error, but we can do things to decrease it. Here ar
   
 
 
-[Return to our web exercise](#sampling_error_unavoidable) to explore how sample size ($n$)  influences the extent of sampling error. To do so, simply change `sample_size` to a small (e.g. 3) and large (e.g. 30) number and compare the difference between estimates and parameters. You will need to rerun all three R bits, in sequential order, and it's probably best to do so a small handful of times.  
+[Return to our sampling exercise](#sampling_error_unavoidable) to explore how sample size ($n$)  influences the extent of sampling error. To do so, simply change `sample_size` to a small (e.g. 3) and large (e.g. 30) number and compare the difference between estimates and parameters. You will need to rerun all three R bits, in sequential order, and it's probably best to do so a small handful of times.  
 
 
 

@@ -185,7 +185,7 @@ structured_perm |>
 
 ## Finding the p-value 
 
-By permuting within years, we've controlled for the potential confounding effect of year in our analysis. Now, let's calculate summary statistics and find the p-value. Since we permuted within year, we no longer have to worry about the confounding effect of year!
+By permuting within years, we've controlled for the potential confounding effect of year in our analysis. Now, let's calculate summary statistics and find the p-value.
 
 But because our null distribution is no longer centered at zero (see @fig-permstructure), we redefine "extreme" as the distance away from the mean of the null sampling distribution (rather than the distance away from zero). We then add up the area in the right and left tails to find our p-value.
 

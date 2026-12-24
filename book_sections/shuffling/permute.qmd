@@ -210,7 +210,7 @@ get_p_value(x = many_perms, obs_stat = -68.82, direction = "two-sided")
 
 *Step 8: Interpret the p-value*.    
 
-**Our p-value  is roughly 0.33** (@fig-permdist). This means that roughly one out of every three permuted datasets in which the association between mating treatment and egg number was randomly associated, generates a difference in means as or more extreme than the one we observed. 
+**Our p-value  is roughly 0.30** (@fig-permdist). This means that roughly three out of every ten permuted datasets, in which the association between mating treatment and egg number was randomly shuffled, generate a difference in means as or more extreme than the one we observed. 
 
 
 Therefore, we **fail to reject the null hypothesis**, as we do not have enough evidence to support the alternative hypothesis that the number of eggs hatched differs between preferred and non-preferred matings.  

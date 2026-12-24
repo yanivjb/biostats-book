@@ -56,7 +56,7 @@ html_tag_audio <- function(file, type = c("mp3")) {
 
 You know the magic trick that is an experiment and how a good experiment *could* teach us about causation. So you want to design an experiment that will answer the question you care about, not one that will reject or fail to reject the null for some other reason.
 
-**Learning Goals: By the end of this chapter, you should be able to:**
+**Learning Goals: By the end of this section, you should be able to:**
 
 - Explain why statistical significance doesn't necessarily mean that your pet idea is right. 
 - Explain how random assignment can rule out confounds, and why random assignment is key to the experimental approach.
@@ -154,7 +154,7 @@ Poorly executed experiments can introduce bias. This is bad because the whole po
 
 ::: fyi
 
-**Listen** to the 7-minute clip from [Radiolab](https://www.wnycstudios.org/podcasts/radiolab/segments/91540-pinpointing-the-placebo-effect), below, for examples of the placebo effect and how it may work.
+**Listen** to the 7-minute clip from [Radiolab](https://www.wnycstudios.org/podcasts/radiolab/segments/91540-pinpointing-the-placebo-effect) for examples of the placebo effect and how it may work.
 
 ```{r radiolabplacebo, echo = FALSE}
 html_tag_audio("../../figs/stats_foundations/study_design/placebo.mp3", type = "mp3")
@@ -197,7 +197,7 @@ Like  Red Dye No. 3, a treatment whose intensity falls outside the range organis
 
 ### Comparable effect sizes: 
 
-Say an experimental treatment had an effect – say in an experimental study we find that studying an extra hour for an exam increases test scores by 1.5%. This would show that studying can increase test scores, but would not explain a 15% difference in test scores for students who studied, on average, an hour longer than those in another group.
+Say an experiment finds that studying an extra hour for an exam increases test scores by 1.5%. This would show that studying can increase test scores, but would not explain a 15% difference in test scores for students who studied, on average, an hour longer than those in another group.
 
 ---
 
