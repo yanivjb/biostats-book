@@ -1,0 +1,444 @@
+# >2 Groups {#act-anova}
+
+```{r}
+#| include: false
+PRINT_ROOT <- normalizePath("../..")
+source(file.path(PRINT_ROOT, "print/_figures.R"))
+ggplot2::theme_set(theme_book()); .use_book_plots()
+```
+
+```{=typst}
+#puzzle-title("Crossword", "Everyone wants a trophy")
+#align(center, crossword(("#P############P###", "#A############O##A", "#I#########T##S##D", "#R######M##U##T##J", "#W#A####E##K##H##U", "SIGNIFICANCEGROUPS", "#S#O##N#N##Y##C##T", "#E#V##T##########M", "##FALSEPOSITIVE##E", "######R##########N", "######V###CONTRAST", "######A###########", "MULTIPLETESTING###",), ("2-11": 4, "1-17": 3, "0-14": 2, "10-10": 10, "0-1": 1, "8-2": 9, "12-0": 11, "5-0": 7, "4-3": 6, "3-8": 5, "5-6": 8), size: 0.315in, solved: false))
+#v(0.4em)
+#columns(2, gutter: 1.6em)[
+#clues("Across", ((7, "Letters beside means summarize pairwise test decisions; a shared letter is not proof of equal means."), (9, "As tests accumulate, the chance of at least one of these tends to rise."), (10, "A specified comparison of means, such as one group against the average of two others."), (11, "The general problem that makes many individual 0.05 tests collectively risky."),))
+#clues("Down", ((1, "Testing every possible pair of groups is called ____ comparison."), (2, "A comparison conducted after an overall group analysis to ask where differences lie."), (3, "Without this, many uncorrected pairwise tests can inflate false positives."), (4, "A common adjustment when comparing all pairs of group means following ANOVA."), (5, "Tukey comparisons involve differences between these fitted group-level quantities, rather than comparing individual plants."), (6, "First ask whether a model with group information improves over a mean-only model."), (8, "Multiplicity adjustments can make these wider for families of comparisons."),))
+]
+```
+
+```{=typst}
+#pagebreak(weak: true)
+#puzzle-title("Word search", "A crab dinner for six groups")
+#text(style: "italic")[#"Every additional comparison has a cost."]
+#v(0.4em)
+#align(center)[#wordsearch("MNOCYEANTASYMEFSRANTNGKATESTIUFMESRPTEIAIWIAYLSL", 8, ((0,9,18,11,12,5,6,7,15,), (14,23,31,38,45,44,), (35,43,42,34,41,40,33,32,), (24,25,26,27,28,20,21,), (30,39,47,46,37,), (36,29,22,13,4,), (3,2,1,8,16,17,10,19,),), size: 0.44in, solved: false)]
+#v(0.4em)
+#align(center)[#"7 words, including the spangram"]
+#v(1fr)
+#puzzle-title("Connections", "A crabby disagreement")
+#connections(("MULTIPLE GROUPS", "ADEQUATE POWER", "TUKEY", "PRECISE ZERO DIFFERENCE", "MODEL SS", "ADJUSTED P", "EQUAL POPULATION MEANS", "ERROR SS", "POST-HOC COMPARISON", "CHERRY-PICKED PAIRS", "NO BIOLOGICAL EFFECT", "PAIRWISE TESTS", "NO ADJUSTMENT", "MANY COMPARISONS", "SIGNIFICANCE LETTERS", "ANOVA F TEST",))
+#v(1fr)
+#pagebreak(weak: true)
+```
+
+
+```{r}
+#| include: false
+library(knitr)
+library(dplyr)
+library(readr)
+library(stringr)
+library(janitor)
+library(ggforce)
+library(webexercises)
+library(ggplot2)
+library(tidyr)
+library(broom)
+library(forcats)
+source("../../_common.R") 
+source("../../_plot_style.R")
+
+hz_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
+
+clarkia_hz <- read_csv(hz_link)|> 
+  select(-weighted)|>
+  rename(admix_proportion = `cutoff0.9`) |>
+  filter(!is.na(admix_proportion))|>
+  clean_names() |>
+  mutate(site = if_else(site == "SAW", "SR", site)) |>
+  filter(subsp=="P")|>
+  mutate(site = fct_reorder(site, admix_proportion, .fun = mean))
+```
+
+## ANOVA is a  linear model: Practice {.unnumbered}
+
+
+**C1)** #### Have a try! 
+
+- **Squirrel Mountain (SM)** `#blank`{=typst}
+- **Site 6 (S6)** `#blank`{=typst}
+
+
+```{r}
+#| include: false
+library(knitr)
+library(dplyr)
+library(readr)
+library(stringr)
+library(janitor)
+library(ggforce)
+library(webexercises)
+library(ggplot2)
+library(tidyr)
+library(broom)
+library(forcats)
+source("../../_common.R") 
+source("../../_plot_style.R")
+
+hz_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
+
+clarkia_hz <- read_csv(hz_link)|> 
+  select(-weighted)|>
+  rename(admix_proportion = `cutoff0.9`) |>
+  filter(!is.na(admix_proportion))|>
+  clean_names() |>
+  mutate(site = if_else(site == "SAW", "SR", site)) |>
+  filter(subsp=="P")|>
+  mutate(site = fct_reorder(site, admix_proportion, .fun = mean))
+```
+
+## ANOVA is a  linear model: Changing reference levels {.unnumbered}
+
+
+**C2)** #### Have a try! 
+
+**Practice** From the output above, we see the mean biomass in the control is (write -99 for NA): `#blank`{=typst}
+
+
+**Practice.** In the new model, the value 0.494 represents:
+
+A.  The mean biomass in the warm treatment
+B.  The difference in mean biomass in the warm and cold treatments
+C.  The difference in mean biomass in the warm and control treatments
+
+
+**Practice.** Compared to the initial model, this new version:
+
+A.  Provides more reliable p-values
+B.  Asks a different statistical question
+C.  Will generate the same statistical conclusions.
+
+
+
+
+```{r}
+#| include: false
+library(webexercises)
+library(dplyr)
+library(janitor)
+library(readr)
+library(knitr)
+library(infer)
+library(ggplot2)
+library(forcats)
+source("../../_plot_style.R")
+```
+
+## Practice questions {.unnumbered}
+
+
+
+
+
+### Setup
+
+Fiddler males have a greatly enlarged "major" claw, which is used to attract females and to defend a burrow. Darnell and Munguia (2011) suggested that this appendage might also act as a heat sink, keeping males cooler while out of the burrow on hot days. To test this, they placed four groups of crabs into separate plastic cups and supplied a source of radiant heat (60-watt light bulb) from above. The four groups were intact male crabs; male crabs with the major claw removed; male crabs with the other (minor) claw removed (control), and intact female fiddler crabs. They measured body temperature of crabs every 10 minutes for 1.5 hours. These measurements were used to calculate a rate of heat gain for every individual crab in degrees C/log minute.
+
+Rates of heat gain for all crabs are loaded here as `crabs` but can be downloaded from this link: 
+https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/crabs.csv 
+
+
+
+
+
+
+
+```{=typst}
+#grid(columns: (1fr, 0.9in), gutter: 0.8em, align: horizon, [
+```
+
+```r
+```
+
+```{=typst}
+], [#qr-note("qr/practice-anova.png", "Run it online")])
+```
+
+
+**Q1.a)** There are four groups. How many potential pairwise comparisons are there? `#blank`{=typst}
+
+
+
+
+**Q1.b)** Assume all samples come from the same population (i.e. the null hypothesis is true). If we conducted all pairwise tests and rejected a null if the p-value was less than 0.05,  what is the probability of rejecting at least one true null across all of these pairwise tests? `#blank`{=typst}
+
+
+
+
+
+
+```r
+library(ggplot2); library(Hmisc); library(broom);
+library(multcomp); library(broom)
+
+crabs |>
+  ggplot(aes(x = crabType , 
+             y = bodyTemperature, 
+             color = crabType))+
+  geom_jitter(height = 0, width = .2, size = 3)+
+  stat_summary(color = "black", 
+               fun.data = "mean_cl_normal")+
+  theme(legend.position= "none")
+```
+
+**Q2)** Consider the plot above. Before running an ANOVA or post-hoc test, which  comparison do you think is most likely to be significantly different?
+
+A.  female x male major removed
+B.  female x male minor removed
+C.  intact x male major removed
+D.  intact x male minor removed
+E.  male major removed x male minor removed
+
+
+
+
+
+**Calculate the sample size, mean, and variance for each treatment** 
+
+
+
+```r
+```
+
+
+
+**Q3)** Compare the variance within each treatment. What is the greatest fold difference in variance between  treatments?
+
+A.  It's exactly the same
+B.  Less than two-fold
+C.  Between two and five-fold
+D.  Between five and ten-fold
+E.  More than ten-fold
+
+
+**Q4)** With this difference in variance among groups, the assumption of homoscedasticity is
+
+A.  Probably not a major concern
+B.  Somewhat worrisome, but we can plow ahead anyway
+C.  A big concern, we must transform or try Welch's ANOVA
+
+
+
+
+
+```{r}
+#| echo: false
+#| column: page-right
+#| label: fig-partition
+#| fig-cap: "Three panels (a–c) show body temperature measurements for individual crabs across four treatment groups. Points represent individual observations, horizontal colored segments indicate group means, and vertical black lines show deviations between observations and means or between means and the overall mean."
+#| fig-alt: "Three plots display body temperature values for four groups of crabs (distinguished by color). In each plot, individual data points are shown with a short horizontal line marking each group’s mean, and a single horizontal black line indicating the overall mean. **Panel a:** Vertical black lines connect each individual observation to its group mean. **Panel b:** Vertical black lines connect each individual observation directly to the overall mean. **Panel c:** vertical black lines connect each group mean to the overall mean."
+include_graphics("figs/linear_models/anova/anova_decomp.png")
+```
+
+
+
+
+**Q5)** Consult @fig-partition to answer the questions below:    
+
+**Q5.a)** Which panel in @fig-partition shows total deviations?
+
+A.  a
+B.  b
+C.  c
+
+**Q5.b)** Which panel in @fig-partition shows model deviations?
+
+A.  a
+B.  b
+C.  c
+
+**Q5.c)** Which panel in @fig-partition shows error deviations?
+
+A.  a
+B.  b
+C.  c
+
+
+
+**Assume we were using the code below to build an ANOVA for the crabs data**  
+
+
+
+
+
+
+**Q6)** What would be the best name for `this_partition`?
+
+A.  MS_total
+B.  MS_model
+C.  MS_error
+D.  SS_total
+E.  SS_model
+F.  SS_error
+
+
+
+
+
+```r
+library(broom)
+
+augmented_crab <- lm(bodyTemperature ~ crabType, data = crabs) |>
+  augment()
+
+augmented_crab |> 
+    ggplot(aes(x= bodyTemperature))+
+    geom_qq()+
+    geom_qq_line()+
+    facet_wrap(~crabType)+
+    labs(title = "Plot 1", x="bodyTemperature")
+
+augmented_crab |> 
+    ggplot(aes(x= bodyTemperature))+
+    geom_qq()+
+    geom_qq_line()+
+    labs(title = "Plot 2", x="bodyTemperature")
+
+augmented_crab |> 
+    ggplot(aes(x= .fitted))+
+    geom_qq()+
+    geom_qq_line()+
+    facet_wrap(~crabType)+
+    labs(title = "Plot 3", x=".fitted")
+
+augmented_crab |> 
+    ggplot(aes(x= .resid))+
+    geom_qq()+
+    geom_qq_line()+
+    facet_wrap(~crabType)+
+    labs(title = "Plot 4", x=".resid")
+```
+   
+
+
+
+**Q7.a)** Why didn't the code above work?
+
+A.  We did not load the *broom* package
+B.  We never generated *augmented_crab*
+C.  You must use the original tibble, not *augment()* output to make a plot
+D.  geom_qq expects the aesthetic to be called *sample*, not *x*
+
+
+
+
+
+
+
+**Q7.b)** Fixing this error, which assumption are these plots meant to evaluate?
+
+A.  Equal variance among groups
+B.  Normal distributions of residuals
+C.  Independence
+D.  Unbiased data
+
+
+**Q7.c)** Which two of the plots are reasonable ways to evaluate this assumption
+
+A.  Plot 1 and Plot 2
+B.  Plot 1 and Plot 3
+C.  Plot 1 and Plot 4
+D.  Plot 2 and Plot 3
+E.  Plot 2 and Plot 4
+F.  Plot 3 and Plot 4
+
+
+
+
+
+
+
+**Q8)**  In the context of an ANOVA, which R code gives you:       
+
+ 
+**Q8.a)** Estimates of model coefficients ONLY?
+
+A.  \*lm(y ~ x) |> anova()* OR *aov(y ~ x) |> summary()*
+B.  \*aov(y ~ x) |> TukeyHSD()*
+C.  \*lm(y ~ x)|> summary()* 
+D.  \*lm(y ~ x)*
+
+
+**Q8.b)** An ANOVA table
+
+A.  \*lm(y ~ x) |> anova()* OR *aov(y ~ x) |> summary()*
+B.  aov(y ~ x) |> TukeyHSD()
+C.  lm(y ~ x)|> summary()
+D.  \*lm(y ~ x)*
+
+
+
+**Q8.c)** Results of a post-hoc test (Note there are other post-hoc options too)
+
+A.  \*lm(y ~ x) |> anova()* OR *aov(y ~ x) |> summary()*
+B.  aov(y ~ x) |> TukeyHSD()
+C.  lm(y ~ x)|> summary() 
+D.  \*lm(y ~ x)*
+
+
+**Q8.d)** Model coefficients and standard errors,  plus numerous potentially misleading p-values and t-values that should largely be ignored
+
+A.  \*lm(y ~ x) |> anova()* OR *aov(y ~ x) |> summary()*
+B.  aov(y ~ x) |> TukeyHSD()
+C.  lm(y ~ x)|> summary() 
+D.  \*lm(y ~ x)*
+
+
+
+
+**Run the relevant statistical tests below**
+
+
+
+```r
+# For stupid reasons crabType must be a factor
+crabs <- mutate(crabs , crabType=factor(crabType))
+
+```
+
+
+
+
+
+**Q9)**  Run an ANOVA on the data. What do we do to the null hypothesis?
+
+A.  Reject it
+B.  Fail to reject it
+C.  Accept it
+D.  Fail to accept it
+
+
+
+**Q10)** According to the post-hoc test, if `female` is in significance group, "a", which group(s) is `intact male` in?
+
+A.  a only
+B.  b only
+C.  c only
+D.  a,b
+E.  a,c
+F.  b,c
+G.  a,b,c
+
+
+
+
+
+
+
+
+
+```{=typst}
+#counter(heading).update(18)
+```
+

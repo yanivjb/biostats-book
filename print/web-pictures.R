@@ -16,8 +16,8 @@
 })
 # ch 19: measurement error of 0, 1 and 2 standard deviations; the same true line and residuals as the live plots
 .noisy <- function(axis) function() {
-  set.seed(12); n <- 200; x <- rnorm(n); y <- 0.75 * x + 0.75 * rnorm(n); e <- rnorm(n)
-  d <- do.call(rbind, lapply(0:2, function(k) data.frame(k = k, x = x, y = y, x2 = x + k * e * (axis == "x"), y2 = y + k * e * (axis == "y"))))
+  set.seed(2339); n <- 200; x <- rnorm(n); y <- 0.75 * x + 0.75 * rnorm(n); e <- list(0, rnorm(n), rnorm(n))      # a sample whose slopes are close to their long-run averages
+  d <- do.call(rbind, lapply(0:2, function(k) data.frame(k = k, x = x, y = y, x2 = x + (if (k == 0) 0 else k * e[[2]]) * (axis == "x"), y2 = y + (if (k == 0) 0 else k * e[[k + 1]]) * (axis == "y"))))
   fit <- do.call(rbind, lapply(split(d, d$k), function(z) { m <- coef(lm(y2 ~ x2, z)); data.frame(k = z$k[1], a = m[[1]], b = m[[2]], r = cor(z$x2, z$y2)) }))
   fit$text <- sprintf("slope %.2f, r %.2f", fit$b, fit$r); name <- function(k) c("No measurement error", paste0("Error in ", axis, ": 1 SD"), paste0("Error in ", axis, ": 2 SD"))[as.integer(k) + 1]
   ggplot(d) + geom_point(aes(x, y), colour = "grey75", size = 0.5) + geom_point(aes(x2, y2), size = 0.5, alpha = 0.7) +

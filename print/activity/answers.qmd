@@ -259,7 +259,7 @@ Remember we should do two-tailed tests!
 
 **C1** *Explanation*
 
-It's an **experimental study** because the researchers actively intervened and manipulated a variable. They **assigned** males to mate with either a preferred or a non-preferred female, rather than just observing which mates they chose on their own.
+It's an **experimental study** because the researchers actively intervened and manipulated a variable. They **assigned** males to mate with either a preferred or a nonpreferred female, rather than just observing which mates they chose on their own.
 
 
 **C2** *Explanation*
@@ -272,14 +272,14 @@ The core biological idea is that mate choice should be adaptive. Therefore, the 
 
 **C3** *Explanation*
 
-The null hypothesis ($H_0$) is the hypothesis of 'no effect.' It posits that there is no true difference in the average number of hatched eggs between the preferred and non-preferred groups in the population. Any difference we see in our sample is assumed to be due to random sampling variation.
+The null hypothesis ($H_0$) is the hypothesis of 'no effect.' It posits that there is no true difference in the average number of hatched eggs between the preferred and nonpreferred groups in the population. Any difference we see in our sample is assumed to be due to random sampling variation.
 
 - *Why not "The observed difference in mean hatched eggs in our sample is zero."?* Because null hypotheses are about population parameters not observed sample estimates. 
 
 
 **C4** *Explanation*
 
-Bias occurs when there is a systematic difference between your treatment groups that is not the treatment itself. If the non-preferred females were also different in another key aspect (like health or size), we wouldn't be able to tell if the results were due to 'preference' or that other factor. Random assignment helps to prevent this.
+Bias occurs when there is a systematic difference between your treatment groups that is not the treatment itself. If the nonpreferred females were also different in another key aspect (like health or size), we wouldn't be able to tell if the results were due to 'preference' or that other factor. Random assignment helps to prevent this.
 
 
 **Q1**&nbsp;B &ensp; **Q2**&nbsp;A &ensp; **Q3**&nbsp;B &ensp; **4a**&nbsp;False &ensp; **4b**&nbsp;False &ensp; **4c**&nbsp;True &ensp; **4d**&nbsp;False &ensp; **5a**&nbsp;False &ensp; **5b**&nbsp;True &ensp; **5c**&nbsp;False &ensp; **5d**&nbsp;True &ensp; **Q6**&nbsp;639 &ensp; **7A**&nbsp;body\_mass\_g &ensp; **7B**&nbsp;sex &ensp; **7C**&nbsp;diff&nbsp;in&nbsp;means &ensp; **7D**&nbsp;male &ensp; **7E**&nbsp;female &ensp; **Q8**&nbsp;455 &ensp; **Q9**&nbsp;B &ensp; **Q10**&nbsp;C &ensp; **Q11**&nbsp;B &ensp; **Q12**&nbsp;A &ensp; **Q13**&nbsp;B &ensp; **Q14**&nbsp;B &ensp; **Q15**&nbsp;D
@@ -524,9 +524,9 @@ This is the distinguishing prediction, not just a justification after the fact. 
 
 **Solution:** 
 
-$$\hat{y_i} = b_0 + b_1 \times x_1$$  
+$$\hat{y_i} = a + b_1 \times x_1$$  
 
-- The intercept, $b_0$, equals -0.200.   
+- The intercept, $a$, equals -0.200.   
 - The slope, $b_1$, equals  0.005659.  
 - The trait value, $x_1$, equals 100. 
 
@@ -542,7 +542,7 @@ $$\hat{y_i} = -0.200 + 0.005659 \times 100 = 0.3659$$
 **C2** *How to solve this.*
 
 
-**Solution:** The green point ($i = 3$) is at y = 0.25, and x is just a bit more than 50. At that x value, the regression line (showing $\hat{y}$) is somewhat below 0.125 (I visually estimate $\hat{y}_{\text{petal area} \approx 50 mm}=  0.090$). So 0.250 - 0.090 = 0.160.
+**Solution:** The turquoise point ($i = 3$) is at y = 0.25, and x is just a bit more than 50. At that x value, the regression line (showing $\hat{y}$) is somewhat below 0.125 (I visually estimate $\hat{y}_{\text{petal area} \approx 50 mm}=  0.090$). So 0.250 - 0.090 = 0.160.
 
 
 *Math to get us closer*
@@ -568,6 +568,882 @@ $$e_3 = y_3 -  \hat{y} = 0.250 - 0.088532 = 0.161$$
 
 
 **Of course you haven't!!** The correct answer, of course, is that you cannot predict outside the range of our data. See [the figure online](https://yanivjb.github.io/biostats-book/book_sections/linear_models/lm_summary.html#fig-trex)!
+
+
+
+```{=typst}
+]
+```
+
+
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 14. Normal Distribution")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("#STANDARDIZE#######", "#A#################", "#M#H##QUANTILE#Z###", "#P#I##Q##O#####S###", "#L#S##P##R#####C#M#", "CENTRALLIMITTHEOREM", "#M#O##O##A#####R#A#", "#E#G##TAILS####E#N#", "#A#R###############", "#N#A###############", "#SYMMETRY##########",), ("2-9": 4, "2-15": 5, "10-1": 9, "7-6": 8, "2-6": 3, "0-1": 1, "5-0": 7, "2-3": 2, "4-17": 6), size: 0.132in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("NTEMMYSERORLTAIVMAMYLSLRDOLBEZSUERSENOCCAAEURDER", 8, ((0,9,8,16,17,26,), (27,28,20,11,), (18,25,24,32,), (40,33,42,41,34,43,36,45,46,47,39,31,23,15,7,), (6,5,4,3,2,1,10,19,), (12,13,14,22,21,), (29,30,38,37,44,35,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"NORMAL, BELL, MODE, AREASUNDERCURVE, SYMMETRY, TAILS, ZSCORE"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"Recognize a normal distribution:"* #"SYMMETRIC, ONE PEAK, MEAN = MEDIAN, 68–95–99.7 RULE"] #linebreak()
+#text(size: 8.5pt)[*#"Turn a measurement into a z score:"* #"VALUE MINUS MEAN, DIVIDE BY SD, NO UNITS, STANDARD SCORE"] #linebreak()
+#text(size: 8.5pt)[*#"Probability on a continuous curve:"* #"AREA BETWEEN CUTPOINTS, UPPER TAIL, TOTAL AREA ONE, DENSITY, NOT POINT PROBABILITY"] #linebreak()
+#text(size: 8.5pt)[*#"What happens when we average independent samples:"* #"SAMPLING DISTRIBUTION, STANDARD ERROR, AVERAGES OF N, CENTRAL LIMIT THEOREM"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+```
+
+
+
+**The Normal is Common: How Large Must a Sample Be for the Central Limit Theorem to Work?**
+
+
+**C2**&nbsp;C &ensp; **C3**&nbsp;D &ensp; **C4**&nbsp;D
+
+
+**C2** *Explanation*
+
+At n=25, the QQ plot is reasonably straight, showing the CLT has taken effect.
+
+
+**C3** *Explanation*
+
+The sampling distribution only starts to look continuous and normal-like when the sample size is large enough. At n=25, the QQ plot straightens out nicely.
+
+
+**C4** *Explanation*
+
+The original data is very skewed, so a large sample size is needed for the CLT to work. At n=25, the sampling distribution is still visibly skewed, but by n=100, it becomes much more symmetric and bell-shaped. 
+
+
+**Normal Properties: Now let's play with this webapp to get more intuition for the normal distribution!**
+
+
+**C5**&nbsp;0.09
+
+
+**C5** *Explanation*
+
+You can solve this in one step with the web app! Click your mouse at x = 1 and drag it to x = 1.5 to find the area between them.
+
+
+****&nbsp;2.9;&nbsp;D;&nbsp;0.0104;&nbsp;False;&nbsp;0.0019;&nbsp;C;&nbsp;C
+
+
+*Explanation*
+
+We calculate the Z-score: $Z = (5 - 3.339) / 0.573 = 1.661 / 0.573 \approx 2.9$. This is roughly 3 standard deviations.
+
+
+*Explanation*
+
+The Z-transform is the procedure of taking a value, subtracting the mean, and dividing by the standard deviation to find out how many standard deviations away it is.
+
+
+*Explanation*
+
+We use the `dnorm()` function for probability **d**ensity: `dnorm(x = 5, mean = 3.339, sd = 0.573)`, which equals 0.0104.
+
+
+*Explanation*
+
+False. Probability **density** is not a direct probability or proportion. For a continuous variable, the probability of any *exact* value is zero. The density is the height of the curve, and the *area* under the curve gives the probability.
+
+
+*Explanation*
+
+We use the `pnorm()` function for cumulative **p**robability. To find the area in the upper tail (greater than), we set `lower.tail = FALSE`: `pnorm(q = 5, mean = 3.339, sd = 0.573, lower.tail = FALSE)`, which equals 0.0019.
+
+
+*Explanation*
+
+We find the area below 4 kg and subtract the area below 3 kg: `pnorm(4, 3.339, 0.573) - pnorm(3, 3.339, 0.573) = 0.876 - 0.277 = 0.599`, or about 60%.
+
+
+*Explanation*
+
+The standard deviation of the sampling distribution is the standard error, calculated as $\sigma / \sqrt{n}$. So, $0.573 / \sqrt{5} = 0.256$.
+
+
+```{=typst}
+]
+```
+
+
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 15. The t Distribution")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("T####P######C###D", "STANDARDERROR###I", "T####I######I###F", "A####R######T###F", "T####EFFECTSIZE#E", "I####D######C###R", "S#######ONESAMPLE", "T###########L###N", "I#####T#####V###C", "C#NORMAL####A###E", "######I##NULL###S", "######L#####U####", "DEGREESOFFREEDOM#",), ("0-0": 1, "12-0": 11, "0-5": 2, "6-8": 7, "8-6": 8, "0-12": 3, "4-5": 6, "0-16": 4, "1-0": 5, "10-9": 10, "9-2": 9), size: 0.147in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("ESTIMATIRPATNIENEREIPSGLVDIRRAMPADEWSEETLONETSAD", 8, ((0,1,2,3,4,5,6,7,15,22,21,20,28,37,46,47,), (39,38,45,44,), (35,26,25,16,8,), (9,10,19,27,34,33,), (41,42,43,36,29,30,31,23,14,), (13,12,11,18,17,24,32,40,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"ESTIMATINGSPREAD, TEST, WIDER, PAIRED, ONESAMPLE, INTERVAL"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"A single mean faces a hypothesis:"* #"ONE SAMPLE, HYPOTHESIZED MEAN, ESTIMATED STANDARD ERROR, T STATISTIC"] #linebreak()
+#text(size: 8.5pt)[*#"Comparisons that belong in pairs:"* #"BEFORE / AFTER, MATCHED SIBLINGS, WITHIN-PAIR DIFFERENCES, MEAN CHANGE"] #linebreak()
+#text(size: 8.5pt)[*#"Why t is not quite the normal curve:"* #"UNKNOWN POPULATION SD, SMALL DEGREES OF FREEDOM, HEAVIER TAILS, SAMPLE SD"] #linebreak()
+#text(size: 8.5pt)[*#"What controls a t-based inference:"* #"DISTANCE FROM NULL, DEGREES OF FREEDOM, ONE- OR TWO-SIDED, TAIL AREA"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+```
+
+
+
+**The paired t-test: Paired t-test version**
+
+
+**C1**&nbsp;F
+
+
+**t: Experiments: R packages and websites for power planning**
+
+
+**Q1**&nbsp;0.51 &ensp; **Q2**&nbsp;2.1
+
+
+**Q1** *Btw*
+
+Width = upper bound − lower bound, same calculation as the n = 270 example above, just using your own n = 60 output this time.
+
+
+**Q2** *Explanation*
+
+Notice that a four-and-a-half-times increase in sample size only shrunk the CI width by a bit more than two times. This is what we expect -- CI width doesn't shrink in direct proportion to sample size, it shrinks with $\sqrt{n}$ (note $\sqrt{4.5} = 2.1$). This reflects our rule of thumb that $n \propto \sigma^2/\text{effect}^2$ (see the section on [Power and Precision in Chapter 12](#sec-power-precision)). This is why it's so much work and money to precisely estimate small effects.
+
+For many questions, small effects don't matter much in practice, so this cost isn't worth paying. But for some topics, even a small effect can have huge implications -- worth knowing which kind of question you're actually asking before you commit to a sample size.
+
+
+****&nbsp;C;&nbsp;B;&nbsp;A;&nbsp;C;&nbsp;B;&nbsp;2.85;&nbsp;E;&nbsp;2.3;&nbsp;A;&nbsp;A;&nbsp;C;&nbsp;B
+
+
+*Code if you're stuck*
+
+
+
+```r
+ggplot(hyenas, aes(sample = diffs))+
+  geom_qq() +
+  geom_qq_line()
+```
+
+
+
+
+*Explanation*
+
+This is the t-value! 
+
+
+*Help*
+
+
+We use the `qt()`function to find the critical t-value. There are two key arguments 
+
+- **`p`: which equals $\alpha/2$.** Because we're looking for the 95% confidence interval, $\alpha = 1.00 -0.95 = 0.05$. So `p` = $\alpha/2 =0.025$.      
+
+- **`df`: The degrees of freedom, which equals $n - 1$.** Because $n=9$, we have eight degrees of freedom.  
+
+`qt()` also takes an optional argument, `lower.tail`. Setting this to `FALSE` returns a positive number. 
+
+
+
+*Return above to try yourself, or click here for code*
+
+
+
+```r
+qt(p = 0.025, df = 8, lower.tail = FALSE)
+```
+
+
+
+
+
+
+
+
+```{=typst}
+]
+```
+
+
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 16. Comparing Two Means")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("BOXPLOT########", "###R######I####", "###E######NULL#", "###C####D#T####", "###I##PAIRED#V#", "###S####F#R##A#", "###I####F#V##R#", "##HOMOSCEDASTIC", "###N####R#L##A#", "####POOLED###N#", "########N#WELCH", "########C####E#", "INDEPENDENT####",), ("10-10": 10, "9-4": 9, "12-0": 11, "3-8": 5, "7-2": 8, "4-6": 6, "0-0": 1, "1-10": 3, "2-10": 4, "4-13": 7, "0-3": 2), size: 0.167in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("TNEROREDCONRELIPEWELFFOAIHCIEDPONEPDHNTADENDECTM", 8, ((35,27,20,21,12,11,2,1,8,16,), (17,18,19,26,25,), (24,32,40,33,34,41,42,43,44,37,46,), (47,39,38,45,36,28,29,), (30,31,22,13,6,7,), (15,23,14,5,4,3,10,9,0,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"DIFFERENCE, WELCH, INDEPENDENT, MATCHED, POOLED, PAIRORNOT"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"One-sample comparison:"* #"ONE SAMPLE, HYPOTHESIZED MEAN, N MINUS ONE DF, MEAN MINUS NULL"] #linebreak()
+#text(size: 8.5pt)[*#"Paired comparison:"* #"SAME PEOPLE TWICE, MATCHED PAIRS, WITHIN-PAIR CHANGE, DIFFERENCE SCORES"] #linebreak()
+#text(size: 8.5pt)[*#"Welch two-sample comparison:"* #"INDEPENDENT GROUPS, SEPARATE SDs, UNEQUAL VARIANCES, ADJUSTED DF"] #linebreak()
+#text(size: 8.5pt)[*#"Machinery they share:"* #"STANDARD ERROR, T RATIO, CONFIDENCE INTERVAL, NULL MODEL"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+```
+
+
+
+**Visualizing two groups: Histogram Practice**
+
+
+**C1**&nbsp;C;&nbsp;False;&nbsp;0.33
+
+
+**Visualizing two groups: Density plot practice**
+
+
+**C2**&nbsp;A;&nbsp;C;&nbsp;B
+
+
+**Two-sample t-test: Testing the null of equal means**
+
+
+**C3**&nbsp;B
+
+
+****&nbsp;A;&nbsp;B;&nbsp;A;&nbsp;61556;&nbsp;C;&nbsp;E;&nbsp;A,&nbsp;G,&nbsp;H &ensp; **Q10**&nbsp;B;&nbsp;C;&nbsp;C;&nbsp;A
+
+
+*My justification.*
+
+
+The variance is not equal -- the variance in the "preferred" group is 1.20 times greater than the nonpreferred group. But remember that we don't worry about differences in variance until the difference is more than 4X. 
+
+
+
+*Pooled variance equation*
+
+$$s^2_p = \frac{\text{df}_1 \times s^2_1 + \text{df}_2 \times s^2_2}{\text{df}_1+\text{df}_2} \text{, and df}_i = n_i-1$$
+
+
+*Worked answer*
+
+
+- We can copy and paste R output into a calculator (that calculator might be R). I think this is best for understanding. 
+
+
+```r
+frogs |> 
+  group_by(treatment)|>
+  summarise(MEAN = mean(hatched_eggs),
+            VAR  = var(hatched_eggs),
+            N    = n())
+
+# Pooled variance
+((56118*(29-1)) +(67412*(27-1))) / (29 + 27 - 2)
+```
+
+
+**OR**  
+
+- We do this in one long workflow in R. I think this is the best practice for getting exact answers. 
+
+
+```r
+frogs |> 
+    group_by(treatment)|>
+    summarise(MEAN = mean(hatched_eggs),
+              VAR  = var(hatched_eggs),
+              N    = n())|>
+    summarise(pooled_var = sum((N-1)*VAR) / (sum(N)-2) )
+```
+
+
+
+
+*Worked answer*
+
+
+
+
+```r
+t.test(hatched_eggs ~ treatment, 
+       data = frogs, 
+       var.equal = TRUE)
+```
+
+
+
+
+**Q10** *Explanation*
+
+
+When the absolute value of t is less than 1.96 we will fail to reject the null hypothesis at $\alpha = 0.05$, regardless of the degrees of freedom.
+
+Whenever  the absolute value of t is greater than 1.96 we may or may not fail to reject the null hypothesis at $\alpha = 0.05$, depending on the degrees of freedom. 
+
+If we have more than five degrees of freedom, we will reject the null when the absolute value of t is greater than 2.5.  
+
+
+
+*This may be controversial. Click for my thinking*
+
+
+In practice, it is very unlikely that two population means are exactly equal. Even if the true difference is small, it is rarely zero. Statistical tests help us decide whether we have enough evidence to detect that difference. Not whether it exists at all.
+
+**This is why we do not accept the null - we simply fail to reject it.**
+
+
+
+```{=typst}
+]
+```
+
+
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 17. F this!")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("##BETWEEN####", "#####I###R###", "###FSTATISTIC", "#####H###Q###", "#####I###U#R#", "##MEANSQUARE#", "####N####R#S#", "##E#O####E#I#", "##R#V####D#D#", "VARIANCE###U#", "##O##U#####A#", "##R##L#MODEL#", "#####L#######",), ("2-3": 4, "0-2": 1, "0-5": 2, "1-9": 3, "5-2": 6, "5-4": 7, "4-11": 5, "9-0": 9, "11-7": 11, "7-2": 8, "9-5": 10), size: 0.170in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("WITTIOVARAAHINIRERUQNABEARECSNATTPQEREWESSSUAMNE", 8, ((0,1,2,11,12,13,), (22,23,31,38,39,47,46,), (45,37,30,29,28,19,18,9,8,16,), (17,10,3,4,5,), (6,7,15,14,21,20,27,26,33,24,25,32,40,), (41,34,43,44,36,35,42,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"WITHIN, BETWEEN, MEANSQUARE, RATIO, VARIANCEPARTS, SQUARES"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"Explained side of the ledger:"* #"MODEL SS, FITTED GROUP MEANS, BETWEEN-GROUP VARIATION, PREDICTOR SIGNAL"] #linebreak()
+#text(size: 8.5pt)[*#"Unexplained side:"* #"RESIDUAL SS, WITHIN-GROUP VARIATION, ERROR MEAN SQUARE, LEFTOVER SCATTER"] #linebreak()
+#text(size: 8.5pt)[*#"What tends to make F large:"* #"LARGE MEAN DIFFERENCES, LOW RESIDUAL NOISE, HIGH SIGNAL/NOISE, STRONG MODEL EFFECT"] #linebreak()
+#text(size: 8.5pt)[*#"When a t-test and an F-test agree:"* #"T SQUARED, F WITH TWO GROUPS, SAME P-VALUE, ONE BINARY PREDICTOR"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+```
+
+
+
+**Q1**&nbsp;B &ensp; **Q2**&nbsp;E &ensp; **Q3**&nbsp;D &ensp; **Q4**&nbsp;A &ensp; **Q5**&nbsp;B &ensp; **Q6**&nbsp;A &ensp; **Q7**&nbsp;C &ensp; **Q8**&nbsp;0.0199 &ensp; **Q9**&nbsp;A &ensp; **Q10**&nbsp;C &ensp; **Q11**&nbsp;B &ensp; **Q12**&nbsp;A &ensp; **Q13**&nbsp;D &ensp; **Q14**&nbsp;0.233 &ensp; **Q15**&nbsp;E
+
+
+**Q8** *Code*
+
+
+
+```r
+#  Group the dataset by petal color, then calculate the mean admixture proportion for each group
+mean_admix_by_petal_color <- clarkia_s22_hz |> 
+  group_by(petal_color) |>                     # group data into pink vs white flowers
+  summarise(mean_admix = mean(admix_proportion))  # calculate mean admixture proportion per group
+
+
+mean_admix_by_petal_color #  View the resulting summary table
+
+#  Calculate the difference in mean admixture proportion between the two petal colors
+# `diff()` takes the second value minus the first value of `mean_admix`
+# (Order depends on how petal_color is sorted in the data!)
+mean_admix_by_petal_color |> 
+  summarise(diff_admix = diff(mean_admix))
+```
+
+
+This is white minus pink, so be sure to enter the absolute value.
+
+
+**Q14** *Help*
+
+
+Recall:   
+
+- $R^2 = \frac{\text{SS}_\text{model}}{\text{SS}_\text{total}}$     
+- $\text{SS}_\text{total} = \text{SS}_\text{model} +\text{SS}_\text{error}$       
+
+
+
+**Q15** *Equation for Cohen's D*
+
+
+$$\text{Cohen's D} = \frac{\text{Difference in group means}}{\text{pooled standard deviation}}$$
+
+
+*Finding the pooled standard deviation*
+
+
+With just two samples the mean squared error equals the pooled variance. So the square root of this is the pooled standard deviation. 
+
+
+
+*Math*
+
+
+$$D = \frac{0.0199}{\sqrt{0.00031557}}$$   
+
+$$D = \frac{0.0199}{0.01776}$$     
+
+$$D = 1.12$$     
+
+
+```{=typst}
+]
+```
+
+
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 18. >2 Groups")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("#P############P###", "#A############O##A", "#I#########T##S##D", "#R######M##U##T##J", "#W#A####E##K##H##U", "SIGNIFICANCEGROUPS", "#S#O##N#N##Y##C##T", "#E#V##T##########M", "##FALSEPOSITIVE##E", "######R##########N", "######V###CONTRAST", "######A###########", "MULTIPLETESTING###",), ("2-11": 4, "1-17": 3, "0-14": 2, "10-10": 10, "0-1": 1, "8-2": 9, "12-0": 11, "5-0": 7, "4-3": 6, "3-8": 5, "5-6": 8), size: 0.139in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("MNOCYEANTASYMEFSRANTNGKATESTIUFMESRPTEIAIWIAYLSL", 8, ((0,9,18,11,12,5,6,7,15,), (14,23,31,38,45,44,), (35,43,42,34,41,40,33,32,), (24,25,26,27,28,20,21,), (30,39,47,46,37,), (36,29,22,13,4,), (3,2,1,8,16,17,10,19,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"MANYMEANS, FAMILY, PAIRWISE, TESTING, FALSE, TUKEY, CONTRAST"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"Ask whether any of several group means differ:"* #"MULTIPLE GROUPS, MODEL SS, ERROR SS, ANOVA F TEST"] #linebreak()
+#text(size: 8.5pt)[*#"Recipes for too many false positives:"* #"PAIRWISE TESTS, NO ADJUSTMENT, MANY COMPARISONS, CHERRY-PICKED PAIRS"] #linebreak()
+#text(size: 8.5pt)[*#"After the omnibus test:"* #"TUKEY, POST-HOC COMPARISON, ADJUSTED P, SIGNIFICANCE LETTERS"] #linebreak()
+#text(size: 8.5pt)[*#"What sharing a significance letter does not prove:"* #"EQUAL POPULATION MEANS, NO BIOLOGICAL EFFECT, PRECISE ZERO DIFFERENCE, ADEQUATE POWER"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+```
+
+
+
+**ANOVA is a  linear model: Practice**
+
+
+**C1**&nbsp;0.0096;&nbsp;0.0292
+
+
+**ANOVA is a  linear model: Changing reference levels**
+
+
+**C2**&nbsp;5.032;&nbsp;C;&nbsp;C
+
+
+****&nbsp;6;&nbsp;0.265 &ensp; **Q2**&nbsp;B &ensp; **Q3**&nbsp;B &ensp; **Q4**&nbsp;A &ensp; **Q5**&nbsp;B;&nbsp;C;&nbsp;A &ensp; **Q6**&nbsp;E;&nbsp;D;&nbsp;B;&nbsp;C &ensp; **Q8**&nbsp;D;&nbsp;A;&nbsp;B;&nbsp;C &ensp; **Q9**&nbsp;A &ensp; **Q10**&nbsp;F
+
+
+*Explanation*
+
+For 4 groups, the number of unique pairs is:
+$$\frac{k(k - 1)}{2} = \frac{4(3)}{2} = 6$$
+
+
+*Explanation*
+
+The probability of not incorrectly rejecting a true null is 0.95. To not falsely reject any true nulls we need six such successes. 
+$$0.95^6 \approx 0.735$$ 
+So the probability of incorrectly rejecting at least one true null is:
+
+$$1 - 0.735 = 0.265 $$
+
+
+
+**Q6** *Click here to see the plots if you couldn't fix the error*
+
+
+
+```r
+library(broom)
+
+crab_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/crabs.csv"
+
+crabs <- read_csv(crab_link)
+augmented_crab <- lm(bodyTemperature ~ crabType, data = crabs) |>
+  augment()
+
+augmented_crab |> 
+    ggplot(aes(sample= bodyTemperature))+
+    geom_qq()+
+    geom_qq_line()+
+    facet_wrap(~crabType)+
+    labs(title = "Plot 1", x="bodyTemperature")
+```
+
+
+
+
+
+
+```r
+augmented_crab |> 
+    ggplot(aes(sample= bodyTemperature))+
+    geom_qq()+
+    geom_qq_line()+
+    labs(title = "Plot 2", x="bodyTemperature")
+```
+
+
+
+
+
+
+
+
+
+```r
+augmented_crab |> 
+    ggplot(aes(sample= .fitted))+
+    geom_qq()+
+    geom_qq_line()+
+    facet_wrap(~crabType)+
+    labs(title = "Plot 3", x=".fitted")
+```
+
+
+
+
+
+
+```r
+augmented_crab |> 
+    ggplot(aes(sample= .resid))+
+    geom_qq()+
+    geom_qq_line()+
+    facet_wrap(~crabType)+
+    labs(title = "Plot 4", x=".resid")
+```
+
+
+
+
+**Q10** *Explanation*
+
+
+
+Let's work through this one, because it wasn't easy.   
+
+- First we run our model, and conduct our post-hoc test: 
+
+
+```r
+# Load Data
+crab_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/crabs.csv"
+crabs <- read_csv(crab_link)
+
+# Format data
+crabs <- mutate(crabs , crabType=factor(crabType))
+
+# Analyze data
+aov(bodyTemperature ~ crabType, data = crabs)|>
+  TukeyHSD()
+```
+
+
+
+```r
+# Load Data
+crab_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/crabs.csv"
+crabs <- read_csv(crab_link)
+
+# Format data
+crabs <- mutate(crabs , crabType=factor(crabType))
+library(tibble)
+(aov(bodyTemperature ~ crabType, data = crabs)|> TukeyHSD())[[1]] |> data.frame()|>rownames_to_column()|> dplyr::select(comparison = rowname,   p.adj)|>
+    mutate(  p.adj = round(  p.adj, digits = 7))
+```
+
+
+
+Let’s hone in on the comparisons with `p.adj` $< 0.05$ (i.e., where we reject the null hypothesis).  
+
+- We see that `female` significantly differs from everyone else (all comparisons involving female have `p.adj` $< 0.05$). So we put female in significance group a. **Because `female` differs from all other groups, no other groups are in significance group a.**   
+
+- The post-hoc test reveals one more significant difference — `male minor removed` differs from `male major removed`. **So, we place one in group say b and one in group c** (it doesn’t matter which is which).    
+
+- Finally, `intact male` only differs significantly from `female`. So, it cannot be in group a, but it does not differ from either `male minor removed` or `male major removed`. So, **`intact male`  belongs to both significance groups b and c.**
+
+
+
+```{=typst}
+]
+```
+
+
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 19. Regression")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("INFLUENTIAL#P######", "#####X##N###R######", "#S###T##T##RESIDUAL", "#LEVERAGE###D######", "#O###A##R###I###I##", "#P###P##C###C###N##", "HETEROSCEDASTICITY#", "#####L##P###I###E##", "#LINEARITY##O###R##", "#####T######N###V##", "#####I##########A##", "#####O##SCATTERPLOT", "#####N#############",), ("2-1": 5, "0-8": 3, "0-5": 2, "3-1": 7, "6-0": 9, "2-11": 6, "11-8": 11, "0-12": 4, "0-0": 1, "8-1": 10, "4-16": 8), size: 0.132in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("EATESLOPGLONITIENAAPUTNLCHRREENIDXTCEDEREETCIPTP", 8, ((40,33,34,26,18,19,10,9,1,2,3,), (4,5,6,7,15,), (23,31,30,29,), (20,11,12,13,), (14,22,21,28,27,35,36,45,46,), (47,39,38,37,44,43,42,41,32,24,25,17,16,8,0,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"EXTRAPOLATE, SLOPE, LINE, UNIT, INTERCEPT, PREDICTEDCHANGE"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"The straight line missed a bend:"* #"U-SHAPED RESIDUALS, RESIDUALS VS FITTED, BENT TREND, MISSING CURVE"] #linebreak()
+#text(size: 8.5pt)[*#"The spread changes with the prediction:"* #"FUNNEL, SCALE-LOCATION PLOT, WIDENING SCATTER, HETEROSCEDASTICITY"] #linebreak()
+#text(size: 8.5pt)[*#"Residuals depart from normality:"* #"QQ PLOT, HEAVY TAILS, SKEWED RESIDUALS, ASYMMETRIC HISTOGRAM"] #linebreak()
+#text(size: 8.5pt)[*#"One point can steer the line:"* #"EXTREME X, HIGH LEVERAGE, COOK’S DISTANCE, SLOPE SHIFTS"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+```
+
+
+
+**Q1**&nbsp;E &ensp; **Q2**&nbsp;B &ensp; **Q3**&nbsp;0.2 &ensp; **Q4**&nbsp;0.27 &ensp; **Q5**&nbsp;0.2617 &ensp; **Q6**&nbsp;C &ensp; **Q7**&nbsp;B &ensp; **Q8**&nbsp;0.339 &ensp; **Q9**&nbsp;NO &ensp; **Q10**&nbsp;A &ensp; **Q11**&nbsp;D &ensp; **Q12**&nbsp;34 &ensp; **Q13**&nbsp;13 &ensp; **Q14**&nbsp;D &ensp; **Q15**&nbsp;C &ensp; **Q16**&nbsp;A &ensp; **Q17**&nbsp;B &ensp; **Q18**&nbsp;A &ensp; **Q19**&nbsp;B &ensp; **Q20**&nbsp;C &ensp; **Q21**&nbsp;A &ensp; **Q22**&nbsp;A &ensp; **Q23**&nbsp;A &ensp; **Q24**&nbsp;7.1 &ensp; **Q25**&nbsp;0.01 &ensp; **Q26**&nbsp;A &ensp; **Q27**&nbsp;D
+
+
+**Q5** *Answer*
+
+
+This question is asking about the slope -- $b = cov_{xy}/var(x)$. 
+
+
+```r
+#covariance / var_x 
+0.039      / 0.149
+```
+
+
+
+
+**Q6** *Answer*
+
+
+This question is asking about the correlation -- $r = \frac{cov_{xy}}{s_xs_y}$. 
+
+
+```r
+#covariance / (sd_x  * sd_y)
+0.039      / (0.386 * 0.280)
+```
+
+
+
+
+**Q8** *Answer*
+
+
+
+```r
+# Intercept + slope  * x_i
+0.208       + 0.2617 * .5
+```
+
+
+
+
+**Q9** *Answer*
+
+
+::: warning
+Do not predict out of range!
+
+
+
+**Q22** *Hint*
+
+
+
+
+```r
+lm(prop_hybrid ~ visits, data1) |>
+  augment()|>
+  summarise( ssa = sum((prop_hybrid - .fitted)^2) , 
+             ssb = sum((.fitted     - mean(prop_hybrid))^2), 
+             ssc = sum((prop_hybrid - mean(prop_hybrid))^2))|>
+  mutate_all(round, digits = 3)|>
+  kable()
+```
+
+
+See which equals the squared correlation coefficient from above. 
+
+
+
+
+```r
+data1|> 
+  summarise(r = cor(prop_hybrid , visits),
+            r2 = r^2) 
+```
+
+
+
+
+
+```r
+# space for you to do some calculations
+
+```
+
+
+
+
+**Q24** *Answer*
+
+**From above**   
+
+- SS_model = 0.493.      
+- SS_error = 3.26.   
+
+**So ...**   
+
+- MS_model = 0.493/1 = 0.493.       
+- MS_error = 3.26/47 = 0.069.    
+- F = 0.493/0.069 = 7.1.  
+
+
+**Q25** *Answer*
+
+**From above**   
+
+
+```r
+pf(7.1,1,47,lower.tail = FALSE)
+```
+
+
+
+```{=typst}
+]
+```
+
+
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 20. Multiple Predictors")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("#C###P###########", "#O#PARTIAL###R#A#", "#N###E#######E#D#", "#F###D####C##F#D#", "#O###I#S##O##E#I#", "MULTICOLLINEARITY", "#N###T#O##D##E#I#", "#D##COMPARISON#V#", "#I###R#E##T##C#E#", "#N###S####I##E###", "#G########O######", "##ADJUSTMENT#####", "##########A######", "###RESIDUAL######",), ("11-2": 10, "3-10": 6, "1-15": 5, "5-0": 8, "1-3": 3, "7-4": 9, "0-5": 2, "13-3": 11, "1-13": 4, "0-1": 1, "4-7": 7), size: 0.147in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("PARTIALHOCGNIDLONSTADNUOIFDAOONFXTJNCNCLDESUTTRO", 8, ((0,1,2,3,4,5,6,), (7,15,14,13,12,11,10,9,8,16,17,18,27,35,44,), (36,28,37,45,46,47,39,), (38,29,30,31,23,22,21,20,), (19,26,34,43,42,33,), (25,24,32,41,40,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"PARTIAL, HOLDINGCONSTANT, CONTROL, CONFOUND, ADJUST, FIXED"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"Interpret an association after accounting for another variable:"* #"CONDITIONAL SLOPE, HOLD THE OTHER FIXED, MODEL-ADJUSTED MEAN, PARTIAL R²"] #linebreak()
+#text(size: 8.5pt)[*#"A model where two predictors add rather than modify each other:"* #"PARALLEL LINES, COMMON SLOPE, SEPARATE INTERCEPTS, ADDITIVE MODEL"] #linebreak()
+#text(size: 8.5pt)[*#"Correlated predictors can create these problems:"* #"MULTICOLLINEARITY, LARGE VIF, INFLATED COEFFICIENT SE, UNSTABLE ESTIMATES"] #linebreak()
+#text(size: 8.5pt)[*#"How sums of squares depend on the question:"* #"SEQUENTIAL ORDER, TYPE I SS, TYPE II SS, TERM-LEVEL TEST"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+```
+
+
+
+**Q1**&nbsp;B &ensp; **Q2**&nbsp;E &ensp; **Q3**&nbsp;D &ensp; **Q4**&nbsp;D &ensp; **Q5**&nbsp;C &ensp; **Q6**&nbsp;B &ensp; **Q7**&nbsp;B &ensp; **Q8**&nbsp;A &ensp; **Q9**&nbsp;C &ensp; **Q10**&nbsp;A &ensp; **Q11**&nbsp;B &ensp; **Q12**&nbsp;B &ensp; **Q13**&nbsp;A &ensp; **Q14**&nbsp;A &ensp; **Q15**&nbsp;C
+
+
+```{=typst}
+]
+```
+
+
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 21. Interactions")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("POLYNOMIAL########", "########D######C##", "#M######D######O##", "#A###Q##I####B#N##", "#I#R#U##T####I#D##", "INTERACTION##O#I##", "#E#F#D##V####L#T##", "#F#E#R##E####O#I##", "#F#R#A####S##G#O##", "#E#EXTRAPOLATION##", "#C#N#I####O##C#A##", "#T#C#C#NONPARALLEL", "###E######E##L####",), ("5-0": 8, "11-7": 11, "2-1": 4, "3-5": 5, "0-0": 1, "3-13": 6, "1-15": 3, "8-10": 9, "0-8": 2, "9-3": 10, "4-3": 7), size: 0.139in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("PNIELEFFRATEVITEALLERTCIOITCAADDTNDEVNUCIDEPERDS", 8, ((0,9,8,16,17,18,11,4,), (5,6,7,15,22,21,), (29,30,31,23,14,13,12,3,), (2,1,10,19,20,28,27,26,25,24,33,), (40,32,41,42,43,44,37,46,47,), (39,38,45,36,35,34,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"PARALLEL, EFFECT, ADDITIVE, INTERACTION, ITDEPENDS, CURVED"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"The additive story:"* #"PARALLEL LINES, SAME GROUP DIFFERENCE, COMMON SLOPE, EFFECTS ADD"] #linebreak()
+#text(size: 8.5pt)[*#"The interaction story:"* #"CROSSING LINES, DIFFERENT SLOPES, GROUP DIFFERENCE CHANGES, EFFECT DEPENDS"] #linebreak()
+#text(size: 8.5pt)[*#"What determines the intercept you interpret:"* #"REFERENCE GROUP, X EQUALS ZERO, CHOICE OF UNITS, CODING CHOICES"] #linebreak()
+#text(size: 8.5pt)[*#"Multivariable traps:"* #"CORRELATED PREDICTORS, OMITTED CONFOUNDER, TYPE I SS, EXTRAPOLATION"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+```
+
+
+
+**Interactions in linear models: **Finding $\hat{Y_i}$****
+
+
+**Q1**&nbsp;0.128 &ensp; **Q2**&nbsp;-0.071 &ensp; **Q3**&nbsp;0.58
+
+
+**Q1** *Answer*
+
+
+
+\begin{aligned}
+\hat{Y}
+&= .1872 - (.0021\times 100) - (.2684 \times .5) + (.0057 \times 100 \times .5) \\
+&= 0.1872 - 0.2100 - 0.1342 + 0.2850 \\
+&= 0.1280
+\end{aligned}
+
+
+
+
+**Q2** *Answer*
+
+
+
+\begin{aligned}
+\hat{Y}
+&= .1872 - (.0021\times 30) - (.2684 \times 2.0) + (.0057 \times 30 \times 2.0) \\
+&= 0.1872 - 0.0630 - 0.5368 + 0.3420 \\
+&= -0.0706
+\end{aligned}
+
+
+
+
+**Q3** *Answer*
+
+
+
+\begin{aligned}
+\hat{Y}
+&= .1872 - (.0021\times 100) - (.2684 \times 2.0) + (.0057 \times 100 \times 2.0) \\
+&= 0.1872 - 0.2100 - 0.5368 + 1.1400 \\
+&= 0.5804
+\end{aligned}
+
+
+
+
+**Q1**&nbsp;C &ensp; **Q2**&nbsp;4750 &ensp; **Q3**&nbsp;5418 &ensp; **Q4**&nbsp;4680 &ensp; **Q5**&nbsp;5485 &ensp; **Q6**&nbsp;C &ensp; **Q7**&nbsp;A &ensp; **Q8**&nbsp;D &ensp; **Q9**&nbsp;A;&nbsp;B &ensp; **Q10**&nbsp;A,&nbsp;B,&nbsp;C &ensp; **Q11**&nbsp;C &ensp; **Q12**&nbsp;B &ensp; **Q13**&nbsp;B &ensp; **Q14**&nbsp;A,&nbsp;C &ensp; **Q15**&nbsp;F
+
+
+**Q10** *Answer*
+
+
+All but the final answer are correct. 
 
 
 

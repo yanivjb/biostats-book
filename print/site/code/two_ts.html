@@ -7,14 +7,12 @@
 library(infer)
 
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
-ril_data &lt;- readr::read_csv(ril_link) |&gt;
-  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
-                                          .default = growth_rate),  
-                growth_rate = as.numeric(growth_rate),
-                visited = mean_visits &gt; 0)
-gc_rils &lt;- ril_data |&gt;
-  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))|&gt;
-  select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm )</code></pre>
+SR_visits &lt;- readr::read_csv(ril_link) |&gt;
+  dplyr::rename(visits = mean_visits)  |&gt;
+  dplyr::filter(location == "SR",
+                !is.na(petal_color),
+                !is.na(visits))        |&gt;
+  dplyr::select(petal_color, visits )</code></pre>
 <h2>Visualizing width and center</h2>
 <pre><code>library(Hmisc)
 

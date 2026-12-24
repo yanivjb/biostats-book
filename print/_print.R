@@ -327,7 +327,12 @@ knitr::knit_hooks$set(document = function(x) {
   # tables the web numbers by hand ("Table 1) ...") are numbered by chapter in print, and so are the mentions of them
   if (any(grepl("Table 1\\)", readLines(knitr::current_input(), warn = FALSE)))) for (ch in strsplit(readLines(file.path(PRINT_ROOT, "print/chapters.txt")), "\t"))
     if (basename(sub("\\..*$", "", knitr::current_input())) == ch[1]) x[!code] <- gsub("\\bTable (\\d)\\b(?!\\.\\d)", paste0("Table ", sub("\\..*", "", ch[2]), ".\\1"), x[!code], perl = TRUE)
-  x[rule] <- "\n***\n"; paste(x, collapse = "\n")
+  x[rule] <- "\n***\n"; x <- paste(x, collapse = "\n"); me <- sub("\\..*$", "", basename(knitr::current_input()))
+  for (w in .figs$wording) if (w$`in` == me) {                                   # "see margin" and the like: where the thing is in print
+    if (!grepl(w$from, x, fixed = TRUE)) message("PRINT CHECK: `wording:` in figures.yml, text not found in ", me, ": ", w$from)
+    x <- sub(w$from, w$to, x, fixed = TRUE)
+  }
+  x
 })
 knitr::opts_chunk$set(print_extra = TRUE)
 knitr::knit_hooks$set(print_extra = function(before, options) {

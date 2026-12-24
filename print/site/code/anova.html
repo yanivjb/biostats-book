@@ -5,6 +5,7 @@
 <h2>Load packages and data</h2>
 <pre><code>library(tidyverse)
 library(infer)
+library(janitor)
 
 hz_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
 clarkia_hz &lt;- read_csv(hz_link)|&gt; 
@@ -77,23 +78,23 @@ lm(biomass ~ group, data = plant_growth)</code></pre>
          ms_error =  ss_error / (n - n_groups),
          F_value   =  ms_model / ms_error,
          p_value  = pf(F_value , n_groups - 1, n - n_groups, lower.tail = FALSE))</code></pre>
-<h2>[aov()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/aov.html) |&gt; [summary()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html)</h2>
+<h2>aov() |&gt; summary()</h2>
 <pre><code>aov(admix_proportion ~ site, data = clarkia_hz)</code></pre>
-<h2>[aov()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/aov.html) |&gt; [summary()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html)</h2>
+<h2>aov() |&gt; summary()</h2>
 <pre><code>aov(admix_proportion ~ site, data = clarkia_hz)|&gt;
   summary()</code></pre>
-<h2>[lm()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html) |&gt; [anova()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/anova.html)</h2>
+<h2>lm() |&gt; anova()</h2>
 <pre><code>lm(admix_proportion ~ site, data = clarkia_hz)</code></pre>
-<h2>[lm()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html) |&gt; [anova()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/anova.html)</h2>
+<h2>lm() |&gt; anova()</h2>
 <pre><code>lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
   anova()</code></pre>
-<h2>P-values from the [lm()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html)  |&gt; [summary()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html) pipeline.</h2>
+<h2>P-values from the lm()  |&gt; summary() pipeline.</h2>
 <pre><code>lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
     summary()</code></pre>
-<h2>From [aov()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/aov.html).</h2>
+<h2>From aov().</h2>
 <pre><code>aov(admix_proportion ~ site, data = clarkia_hz)|&gt; 
   TukeyHSD()</code></pre>
-<h2>From [lm()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html)</h2>
+<h2>From lm()</h2>
 <pre><code>library(multcomp)
 lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
     glht(linfct = mcp(site = "Tukey"))|&gt;

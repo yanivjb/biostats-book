@@ -7,15 +7,12 @@
 library(infer)
 library(knitr)
 
-hz_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
-clarkia_hz &lt;- read_csv(hz_link)|&gt; 
-  select(-weighted)|&gt;
-  rename(admix_proportion = `cutoff0.9`) |&gt;
-  filter(!is.na(admix_proportion))|&gt;
-  clean_names() |&gt;
-  mutate(site = if_else(site == "SAW", "SR", site)) |&gt;
-  filter(subsp=="P")|&gt;
-  mutate(site = fct_reorder(site, mean_petal_area_sq_cm))</code></pre>
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+rils &lt;- readr::read_csv(ril_link) |&gt;
+  dplyr::select( ril, prop_hybrid, petal_area_mm, asd_mm, location, petal_color)|&gt;
+  na.omit()
+link &lt;- "https://raw.githubusercontent.com/yanivjb/biostats-book-data/refs/heads/main/speciesXproductivity"
+bmass &lt;- read_csv(link)</code></pre>
 <h2>Review: Linear models without interactions</h2>
 <pre><code>lm(prop_hybrid ~ petal_color + petal_area_mm, data = rils)</code></pre>
 <h2>Specifying interactions in lm()</h2>
@@ -34,7 +31,7 @@ clarkia_hz &lt;- read_csv(hz_link)|&gt;
 <pre><code>lm(prop_hybrid ~ location * petal_color, data = rils)</code></pre>
 <h2>Interactions between continuous  explanatory vars.</h2>
 <pre><code>lm(prop_hybrid ~ petal_area_mm * asd_mm, data = rils)</code></pre>
-<h2>**Visualizing interacting continuous variables**</h2>
+<h2>Visualizing interacting continuous variables</h2>
 <pre><code>rils &lt;- rils |&gt;
   mutate(asd_quantile = cut(asd_mm,
                             breaks = quantile(asd_mm, na.rm = TRUE),
@@ -57,7 +54,7 @@ Anova(model, type = "II")</code></pre>
 <h2>Evaluating Assumptions</h2>
 <pre><code>ggplot(rils, aes(x = petal_color, y = petal_area_mm))+ 
   geom_jitter(width = .1, height = 0)</code></pre>
-<h2>**Assumptions about the shape of the residuals:**</h2>
+<h2>Assumptions about the shape of the residuals:</h2>
 <pre><code>library(ggfortify)
 autoplot(model, nrow=1)</code></pre>
 <h2>Biological meaning from models</h2>

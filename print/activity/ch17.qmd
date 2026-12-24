@@ -1,0 +1,325 @@
+# F this! {#act-f}
+
+```{r}
+#| include: false
+PRINT_ROOT <- normalizePath("../..")
+source(file.path(PRINT_ROOT, "print/_figures.R"))
+ggplot2::theme_set(theme_book()); .use_book_plots()
+```
+
+```{=typst}
+#puzzle-title("Crossword", "The kingdom of squares")
+#align(center, crossword(("##BETWEEN####", "#####I###R###", "###FSTATISTIC", "#####H###Q###", "#####I###U#R#", "##MEANSQUARE#", "####N####R#S#", "##E#O####E#I#", "##R#V####D#D#", "VARIANCE###U#", "##O##U#####A#", "##R##L#MODEL#", "#####L#######",), ("2-3": 4, "0-2": 1, "0-5": 2, "1-9": 3, "5-2": 6, "5-4": 7, "4-11": 5, "9-0": 9, "11-7": 11, "7-2": 8, "9-5": 10), size: 0.315in, solved: false))
+#v(0.4em)
+#columns(2, gutter: 1.6em)[
+#clues("Across", ((1, "Variation among group fitted means is a ____-group component."), (4, "The ratio comparing model mean square with residual mean square."), (6, "A sum of squares divided by its associated degrees of freedom."), (9, "The basic idea underlying an F ratio: model-explained versus leftover ____."), (11, "Its explained sum of squares contributes to the numerator of the usual overall F test."),))
+#clues("Down", ((2, "Variation remaining inside each group is a ____-group component."), (3, "The fraction of total response variation accounted for by a model."), (5, "Observed minus fitted; squaring and summing these gives error sum of squares."), (7, "A framework that partitions variation and can be expressed as a linear model."), (8, "The leftover variation used as the denominator of the usual F ratio."), (10, "The model F-test asks whether the extra predictors do better than this simpler reference model."),))
+]
+```
+
+```{=typst}
+#pagebreak(weak: true)
+#puzzle-title("Word search", "The leftovers demand a hearing")
+#text(style: "italic")[#"Who explains the variation?"]
+#v(0.4em)
+#align(center)[#wordsearch("WITTIOVARAAHINIRERUQNABEARECSNATTPQEREWESSSUAMNE", 8, ((0,1,2,11,12,13,), (22,23,31,38,39,47,46,), (45,37,30,29,28,19,18,9,8,16,), (17,10,3,4,5,), (6,7,15,14,21,20,27,26,33,24,25,32,40,), (41,34,43,44,36,35,42,),), size: 0.44in, solved: false)]
+#v(0.4em)
+#align(center)[#"6 words, including the spangram"]
+#v(1fr)
+#puzzle-title("Connections", "Where did all the variance go?")
+#connections(("RESIDUAL SS", "FITTED GROUP MEANS", "WITHIN-GROUP VARIATION", "LARGE MEAN DIFFERENCES", "LEFTOVER SCATTER", "BETWEEN-GROUP VARIATION", "MODEL SS", "T SQUARED", "LOW RESIDUAL NOISE", "STRONG MODEL EFFECT", "ERROR MEAN SQUARE", "ONE BINARY PREDICTOR", "HIGH SIGNAL/NOISE", "PREDICTOR SIGNAL", "F WITH TWO GROUPS", "SAME P-VALUE",))
+#v(1fr)
+#pagebreak(weak: true)
+```
+
+
+```{r}
+#| include: false
+library(webexercises)
+library(dplyr)
+library(janitor)
+library(readr)
+library(knitr)
+library(infer)
+library(ggplot2)
+library(forcats)
+source("../../_plot_style.R")
+```
+
+## Practice questions {.unnumbered}
+
+
+
+
+
+### Part 1: Reflecting on this chapter 
+
+*In this chapter we used the ANOVA to test the null hypothesis that pink and white parviflora flowers have the same admixture proportion at Squirrel Mountain.*  
+
+
+
+
+**Q1)** Under the null hypothesis that both groups come from the same population, the expected value of $F$ is
+
+A.  0
+B.  1
+C.  It depends on the degrees of freedom
+
+
+**Q2)** If $F$ is greater than the expected value under the null, *(select all correct)*
+
+A.  The null is false
+B.  The null is true
+C.  We reject the null
+D.  We fail to reject the null
+E.  We may or may not reject the null depending on the degrees of freedom.
+
+
+
+**Q3)** If $F$ is less than the expected value under the null, *(select all correct)*
+
+A.  The null is false
+B.  The null is true
+C.  We reject the null
+D.  We fail to reject the null
+E.  We may or may not reject the null depending on the degrees of freedom.
+
+
+
+**Q4)** Our p-value was very small (much less than the traditional ($\alpha = 0.05$) threshold). This means... *(select all correct)*:
+
+A.  It would be incredibly unlikely to observe such an extreme F statistic if the null hypothesis were true
+B.  Pollinators avoid white flowers
+C.  The pink petal color has introgressed from xantiana
+
+
+
+
+
+
+### Part 2: Recognizing types of sums of squares (from code)
+
+Consider the code below for the next three questions: 
+
+
+
+
+
+**Q5)** Consider the code above. Which calculates $\text{SS}_\text{error}$?
+
+A.  SS_A
+B.  SS_B
+C.  SS_C
+
+
+**Q6)** Consider the code above. Which calculates $\text{SS}_\text{model}$?
+
+A.  SS_A
+B.  SS_B
+C.  SS_C
+
+
+**Q7)** Consider the code above. Which calculates $\text{SS}_\text{total}$?
+
+A.  SS_A
+B.  SS_B
+C.  SS_C
+
+
+
+### Part 3: New analysis 
+
+*Now let's look at the same question in a different location, Site 22. First, let me process the data for you:*  
+
+
+
+
+
+
+
+```{r}
+#| code-fold: true
+#| code-summary: "Processing data for S22 hybrid zone"
+#| message: false
+#| warning: false
+hz_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
+
+
+clarkia_s22_hz <- read_csv(hz_link)|> 
+  rename(admix_proportion = `cutoff0.9`) |>
+  filter(!is.na(admix_proportion), !is.na(petal_color), subsp=="P", site == "S22")|>
+  clean_names() |>
+  mutate(tmp = as.numeric(factor(petal_color)) + admix_proportion,
+         id = as.factor(id),
+         id = fct_reorder(id, tmp))|>
+  select(admix_proportion, petal_color,id)
+```
+
+
+```{=typst}
+#grid(columns: (1fr, 0.9in), gutter: 0.8em, align: horizon, [
+```
+
+```r
+glimpse(clarkia_s22_hz)
+
+## CODE HERE TO FIND GROUP MEANS
+
+```
+
+```{=typst}
+], [#qr-note("qr/practice-f.png", "Run it online")])
+```
+
+
+
+**Q8)** Use the area above to find the difference in the admixture proportion between pink- and white- flowered *parviflora* plants at Site 22. Please return a positive number (pink minus white) `#blank`{=typst}
+
+
+
+
+
+```{r}
+#| fig-width: 3.8
+#| fig-height: 2.1
+#| out-width: "3.8in"
+#| dev: svglite
+#| echo: false
+#| label: fig-devs2 
+#| fig-cap: "Partitioning the contribution of petal color and error to admixture proportion of pink and white parviflora plants in the S22 hybrid zone."
+#| fig-alt: "Three dot-and-line plots (A–C) show admixture proportions for pink and white flowers, ordered by value. **Panel A**: Vertical lines extend from each point to its group’s mean, forming two stepped shapes. **Panel B:** Vertical lines extend from each point to a single horizontal line that spans both groups. **Panel C**: Vertical lines extend from each group’s mean to a single horizontal line across groups."
+library(patchwork)
+clarkia_s22_hz <- clarkia_s22_hz |>
+  group_by(petal_color)|>
+  mutate(yhat = mean(admix_proportion))|>
+  ungroup()|>
+  mutate(resid = admix_proportion -  yhat)
+
+base_plot <- clarkia_s22_hz |>
+  ggplot(aes(x = id, y = admix_proportion, color =  petal_color))+
+  geom_point()+
+  theme(axis.text.x = element_blank(), axis.ticks.x = element_blank())
+
+error <- base_plot + 
+  geom_segment(aes(x = id, xend = id, yend = yhat),show.legend = FALSE)+
+  geom_segment(data = clarkia_s22_hz|> 
+                 group_by(petal_color) |> 
+                 summarise(min_id = min(as.numeric(id)), 
+                           max_id=max(as.numeric(id)), 
+                           mean_admix = unique(yhat)) ,
+               show.legend = FALSE,
+               aes(x = min_id, xend = max_id, yend = mean_admix, y = mean_admix))
+
+model <- base_plot + 
+  geom_segment(data = clarkia_s22_hz |> 
+                 mutate(mean_admix = mean( admix_proportion)),
+               show.legend = FALSE,
+               aes(x = id, xend = id, y = mean_admix, yend = yhat))+
+  geom_segment(data = clarkia_s22_hz|> 
+                 group_by(petal_color) |> 
+                 summarise(min_id = min(as.numeric(id)), 
+                           max_id=max(as.numeric(id)), 
+                           mean_admix = unique(yhat)) ,
+               aes(x = min_id, xend = max_id, yend = mean_admix, y = mean_admix),
+               show.legend = FALSE)+
+  geom_hline(data = clarkia_s22_hz |> 
+               summarise(mean_admix = mean(admix_proportion)),
+             aes(yintercept = mean_admix))
+
+total <- base_plot + 
+  geom_segment(data = clarkia_s22_hz |> 
+                 mutate(mean_admix = mean( admix_proportion)),
+               aes(x = id, xend = id, y = mean_admix, yend =admix_proportion),
+               show.legend = FALSE)+
+  geom_hline(data = clarkia_s22_hz |> 
+               summarise(mean_admix = mean(admix_proportion)),
+             aes(yintercept = mean_admix))
+
+(error + total + model) +
+  plot_layout(guides = "collect",
+              axis_titles = "collect",
+              axes = "collect_y") &
+  plot_annotation(tag_levels = "A")&
+  theme(legend.position = "bottom")
+```
+
+
+
+
+**Q9)** Consider the plots above. Which has lines showing the "error" deviation?
+
+A.  A
+B.  B
+C.  C
+
+
+**Q10)** Consider the plots above. Which has lines showing the "model" deviation?
+
+A.  A
+B.  B
+C.  C
+
+
+**Q11)** Consider the plots above. Which has lines showing the "total" deviation?
+
+A.  A
+B.  B
+C.  C
+
+
+
+Now let's run the model! 
+
+
+
+```r
+lm(admix_proportion ~ petal_color, data = clarkia_s22_hz)|>
+  anova()
+```
+
+**Q12)** Given the p-value, what do you do to the null hypothesis?
+
+A.  Reject it
+B.  Fail to reject it
+C.  Accept it
+D.  Fail to accept it
+
+
+**Q13)** This means, the null
+
+A.  Is true
+B.  Is false
+C.  Has a 0.00805 chance of being true
+D.  We can’t say for sure.
+
+
+**Q14)** From this output, the $R^2$ value is:   `#blank`{=typst}
+
+
+
+**Q15)**  From this output and your answer to question eight ("What's the difference in mean admixture proportion by petal color"), Cohen's D is
+
+A.  Not worth reporting (< 0.01)
+B.  Tiny (0.01 – 0.20)
+C.  Small (0.20 – 0.50)
+D.  Medium (0.50 – 0.80)
+E.  Large (0.80 – 1.20)
+F.  Very large (1.20 – 2.00)
+G.  Huge (> 2.00)
+
+
+
+
+
+
+
+
+
+
+
+
+
+```{=typst}
+#counter(heading).update(17)
+```
+

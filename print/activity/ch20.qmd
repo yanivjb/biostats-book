@@ -1,0 +1,294 @@
+# Multiple Predictors {#act-multiple_regression}
+
+```{r}
+#| include: false
+PRINT_ROOT <- normalizePath("../..")
+source(file.path(PRINT_ROOT, "print/_figures.R"))
+ggplot2::theme_set(theme_book()); .use_book_plots()
+```
+
+```{=typst}
+#puzzle-title("Crossword", "The confounder in the coat closet")
+#align(center, crossword(("#C###P###########", "#O#PARTIAL###R#A#", "#N###E#######E#D#", "#F###D####C##F#D#", "#O###I#S##O##E#I#", "MULTICOLLINEARITY", "#N###T#O##D##E#I#", "#D##COMPARISON#V#", "#I###R#E##T##C#E#", "#N###S####I##E###", "#G########O######", "##ADJUSTMENT#####", "##########A######", "###RESIDUAL######",), ("11-2": 10, "3-10": 6, "1-15": 5, "5-0": 8, "1-3": 3, "7-4": 9, "0-5": 2, "13-3": 11, "1-13": 4, "0-1": 1, "4-7": 7), size: 0.293in, solved: false))
+#v(0.4em)
+#columns(2, gutter: 1.6em)[
+#clues("Across", ((3, "This kind of R-squared asks what extra variation a predictor explains beyond other predictors."), (8, "When predictors strongly track one another, individual coefficient estimates can be unstable."), (9, "Holding temperature fixed when estimating a site effect aims for a more like-with-like ____ across sites."), (10, "Adding site as another predictor can change the treatment association through statistical ____."), (11, "Variation left after accounting for the included predictors."),))
+#clues("Down", ((1, "A crude fertilizer effect weakens after accounting for field site, suggesting this distortion may have affected the crude result."), (2, "With two of these, a one-unit effect is interpreted in the presence of the other."), (4, "Baseline group interpretation can depend on how categories are coded."), (5, "In this model, predictors contribute separate effects without explicit interaction terms."), (6, "A multiple-regression slope describes an association holding the other modeled predictors fixed."), (7, "In an additive multiple regression, this applies with other predictors held fixed."),))
+]
+```
+
+```{=typst}
+#pagebreak(weak: true)
+#puzzle-title("Word search", "The case of the missing third variable")
+#text(style: "italic")[#"One relationship can hide another."]
+#v(0.4em)
+#align(center)[#wordsearch("PARTIALHOCGNIDLONSTADNUOIFDAOONFXTJNCNCLDESUTTRO", 8, ((0,1,2,3,4,5,6,), (7,15,14,13,12,11,10,9,8,16,17,18,27,35,44,), (36,28,37,45,46,47,39,), (38,29,30,31,23,22,21,20,), (19,26,34,43,42,33,), (25,24,32,41,40,),), size: 0.44in, solved: false)]
+#v(0.4em)
+#align(center)[#"6 words, including the spangram"]
+#v(1fr)
+#puzzle-title("Connections", "Two predictors, one argument")
+#connections(("LARGE VIF", "SEQUENTIAL ORDER", "HOLD THE OTHER FIXED", "TYPE II SS", "UNSTABLE ESTIMATES", "TERM-LEVEL TEST", "INFLATED COEFFICIENT SE", "MODEL-ADJUSTED MEAN", "PARTIAL R²", "CONDITIONAL SLOPE", "MULTICOLLINEARITY", "TYPE I SS", "SEPARATE INTERCEPTS", "PARALLEL LINES", "ADDITIVE MODEL", "COMMON SLOPE",))
+#v(1fr)
+#pagebreak(weak: true)
+```
+
+
+```{r}
+#| include: false
+library(webexercises)
+library(dplyr)
+library(ggplot2)
+library(knitr)
+library(palmerpenguins)
+library(broom)
+source("../../_plot_style.R")
+```
+
+## Practice questions {.unnumbered}
+
+
+
+### Setup
+
+To see if you can transfer these ideas beyond the *Clarkia* example, let's use *iris*. Suppose we want to model petal length as a function of sepal length and species.
+
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| column: page-right
+iris_model <- lm(Petal.Length ~ Sepal.Length + Species, data = iris)
+iris_model 
+```
+
+
+
+
+
+
+**Q1)** The model includes
+
+A.  One explanatory variable
+B.  Two explanatory variables
+C.  Three explanatory variables
+D.  Four explanatory variables
+
+
+**Q2)** The coefficient for `Sepal.Length` describes the expected change in `Petal.Length` for a one cm increase in `Sepal.Length`,
+
+A.  Without accounting for species.
+B.  After controlling for species
+C.  After adjusting for species and petal width.
+D.  Only for setosa plants.
+E.  After adjusting for species.
+
+
+
+**Q3)** The coefficient for `Speciesversicolor` compares versicolor petal length to
+
+A.  The average petal length of the other two Iris species.
+B.  Setosa petal length, without accounting for sepal length.
+C.  Virginica petal length, after adjusting for sepal length.
+D.  Setosa petal length, after adjusting for sepal length.
+E.  The extra change in petal length per 1 cm sepal length for versicolor compared with setosa.
+
+
+
+**Q4)** It is better to say this model "adjusts for species" rather than "controls for species" because
+
+A.  Species is a categorical variable.
+B.  The model cannot include species.
+C.  Species has more than two levels.
+D.  Species was not experimentally manipulated  --- whatever that would mean.
+
+
+
+
+
+### Plots should match models
+
+Here are two ways of plotting petal length as a function of sepal length and species.
+
+```{r}
+#| fig-width: 3.8
+#| fig-height: 2.1
+#| out-width: "3.8in"
+#| dev: svglite
+#| echo: false
+#| label: fig-iris-multiple-summary
+#| fig-cap: "Petal length as a function of sepal length and species in iris. The two plots show the same data but with different models."
+#| fig-alt: "Scatterplot of iris petal length  against sepal length, colored by species. Fitted lines are shown for each species with the lines being somewhat different in A (different slopes), and B (same slopes)."
+library(patchwork)
+library(honestlm)
+
+a <- iris |>
+  ggplot(aes(x = Sepal.Length, y = Petal.Length, color = Species)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  labs(
+    x = "Sepal length",
+    y = "Petal length",
+    color = "Species"
+  )
+
+b <- iris |>
+  ggplot(aes(x = Sepal.Length, y = Petal.Length, color = Species)) +
+  geom_point() +
+  geom_lm_smooth() +
+  labs(
+    x = "Sepal length",
+    y = "Petal length",
+    color = "Species"
+  )
+
+a + b +
+  plot_layout(
+    guides = "collect",
+    axes = "collect_y",
+    axis_titles = "collect_y"
+  ) +
+  plot_annotation(tag_levels = "A") &
+  theme(legend.position = "right")
+```
+
+
+
+
+**Q5)** Which plot in @fig-iris-multiple-summary best corresponds to the model, `Petal.Length ~ Sepal.Length + Species`?
+
+A.  A because each species gets its own slope.
+B.  A because the lines minimize the sum of squared residuals separately for each species.
+C.  B because all species share the same slope.
+D.  Trick question, this is an opinion, not a fact.
+
+
+**Q6)** Which function was used to add best fit lines in @fig-iris-multiple-summary B?
+
+A.  geom_smooth(method = 'lm')
+B.  geom_lm_smooth()
+
+
+
+
+### Coefficient p-values are not always the tests we want
+
+Here is the usual `summary()` output:
+
+```{r}
+#| column: page-right
+summary(iris_model)
+```
+
+
+
+
+**Q7)** Why should we avoid using these p-values as our main NHST approach for multiple regression in this chapter?
+
+A.  Because R calculated them incorrectly.
+B.  Because they test individual coefficients, not necessarily whole model terms.
+C.  Because p-values cannot be calculated for linear models.
+D.  Because p-values are wrong. Use Bayesian approaches instead.
+
+
+**Q8)** For the species term, `summary()` gives rows for `Speciesversicolor` and `Speciesvirginica`. These are
+
+A.  Comparisons to setosa, after adjusting for sepal length.
+B.  A test of whether species is significant, after adjusting for sepal length.
+C.  Post-hoc tests to see which species matter, after adjusting for sepal length.
+
+
+
+
+Instead, for additive multiple regression models, we use Type II sums of squares with `car::Anova()`:
+
+```{r}
+#| message: false
+#| warning: false
+car::Anova(iris_model, type = "II")
+```
+
+
+**Q9)** The `car::Anova()` table above is useful because it tests
+
+A.  Only the intercept.
+B.  Only the first term in the model.
+C.  Model terms after accounting for the other terms in the additive model.
+D.  Whether the residuals are normal.
+
+
+**Q10)** Base R's `anova(iris_model)` is inappropriate here because it uses
+
+A.  Type I, sequential sums of squares.
+B.  Type II sums of squares.
+C.  Post-hoc pairwise comparisons.
+D.  Standardized coefficients.
+
+
+**Q11)** If a categorical predictor with more than two levels is significant, the next natural question is often
+
+A.  What is the intercept p-value?
+B.  Which levels differ from which other levels?
+C.  Can I remove the response variable?
+D.  Can I ignore the model assumptions?
+
+
+
+
+### Post-hoc tests and adjusted means
+
+```{r}
+species_means <- emmeans::emmeans(iris_model, ~ Species)
+species_means
+```
+
+```{r}
+emmeans::contrast(species_means, method = "pairwise", adjust = "tukey")
+```
+
+
+**Q12)** The estimated means above are
+
+A.  Raw species means.
+B.  Model-adjusted means.
+C.  Residuals.
+D.  Variance inflation factors.
+
+
+**Q13)** The pairwise contrasts above ask which
+
+A.  Species differ from one another after adjusting for sepal length.
+B.  Individual iris plants are outliers after adjusting for sepal length.
+C.  Variables are normally distributed.
+D.  Terms should be entered first in the model.
+
+
+
+
+### Effect sizes and assumptions
+
+
+**Q14)** Why is it hard to compare the raw coefficient for `Sepal.Length` to the raw coefficient for `Speciesversicolor`?
+
+A.  Because they describe different kinds of comparisons.
+B.  Because one is a response variable and the other is not.
+C.  Because categorical variables cannot be included in regression.
+D.  Because coefficients are always unitless.
+
+
+**Q15)**  What information is conveyed by partial $R^2$ that we cannot get from looking at model coefficients?
+
+A.  The direction of the association between a predictor and the response.
+B.  The expected change in the response for a one-unit change in a predictor.
+C.  How much variation in the response is associated with a term after accounting for the others.
+D.  Which variable causes the response.
+
+
+
+
+
+
+```{=typst}
+#counter(heading).update(20)
+```
+

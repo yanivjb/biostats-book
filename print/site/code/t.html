@@ -6,14 +6,26 @@
 <pre><code>library(tidyverse)
 library(infer)
 
+range_shift_file &lt;- "https://whitlockschluter3e.zoology.ubc.ca/Data/chapter11/chap11q01RangeShiftsWithClimateChange.csv"
+range_shift &lt;- read_csv(range_shift_file) |&gt;
+  mutate(uphill = elevationalRangeShift &gt; 0)|&gt;
+  separate(taxonAndLocation, into = c("taxon", "location"), sep = "_")
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
-ril_data &lt;- readr::read_csv(ril_link) |&gt;
-  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
-                                          .default = growth_rate),  
-                growth_rate = as.numeric(growth_rate),
-                visited = mean_visits &gt; 0)
-gc_rils &lt;- ril_data |&gt;
-  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))</code></pre>
+lb_sr_data &lt;- read_csv(ril_link) |&gt;
+  filter(location %in% c("LB", "SR"),   # keep only the LB and SR sites
+         !is.na(prop_hybrid)) |&gt;        # drop plants with no hybrid-seed data
+  select(ril, location, prop_hybrid)
+wide_LB_SR &lt;- lb_sr_data |&gt;
+  pivot_wider(id_cols     = ril,
+              names_from  = location,     # creates columns LB and SR
+              values_from = prop_hybrid) |&gt;
+  drop_na(LB, SR) |&gt;                      # keep only RILs measured at BOTH sites
+  mutate(
+    diffs  = SR - LB,                     # positive = more hybrid seed at SR
+    bigger = case_when(diffs &gt; 0 ~ "SR",  # which site had more hybrid seed?
+                       diffs &lt; 0 ~ "LB",
+                       .default   = "tie")
+  )</code></pre>
 <h2>Data summaries for t</h2>
 <pre><code># set null to zero
 mu_0 &lt;-0 
@@ -78,7 +90,7 @@ range_shift_summary &lt;- range_shift |&gt;
 <h2>Find the p-value</h2>
 <pre><code># Our p-value
 2 * pt(7.14, df= 30, lower.tail = FALSE) </code></pre>
-<h2>[t.test()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html)</h2>
+<h2>t.test()</h2>
 <pre><code> # **Note:** Because `x` must be a vector, I pull the column out of its tibble.
 t.test(x = pull(range_shift,elevationalRangeShift) , mu = 0)</code></pre>
 <h2>Tidying up R model outputs</h2>
@@ -87,14 +99,14 @@ t.test(x = pull(range_shift,elevationalRangeShift) , mu = 0) |&gt;
   tidy() </code></pre>
 <h2>The general linear model framework in R</h2>
 <pre><code>lm(elevationalRangeShift ~ 1, data = range_shift)</code></pre>
-<h2>[summary()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html) provides p-values and test statistics</h2>
+<h2>summary() provides p-values and test statistics</h2>
 <pre><code>lm(elevationalRangeShift ~ 1, data = range_shift) |&gt;
   summary()</code></pre>
-<h2>[tidy()](https://broom.tidymodels.org/reference/tidy.lm.html) cleans up the output</h2>
+<h2>tidy() cleans up the output</h2>
 <pre><code>library(broom)
 lm(elevationalRangeShift ~ 1, data = range_shift) |&gt;
   tidy()</code></pre>
-<h2>[augment()](https://broom.tidymodels.org/reference/augment.lm.html) shows residuals (and more)</h2>
+<h2>augment() shows residuals (and more)</h2>
 <pre><code>library(broom)
 lm(elevationalRangeShift ~ 1, data = range_shift) |&gt;
   augment()|&gt;

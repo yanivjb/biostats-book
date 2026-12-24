@@ -6,10 +6,20 @@
 <pre><code>library(tidyverse)
 library(infer)
 library(knitr)
+library(janitor)
 
-clarkia_hz &lt;-read_csv("https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv")|&gt;
-  clean_names()|&gt;
-  mutate(site = ifelse(site == "SAW", "SR", site))</code></pre>
+hz_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
+clarkia_hz &lt;- read_csv(hz_link)|&gt; 
+  dplyr::select(-weighted)|&gt;
+  dplyr::rename(admix_proportion = `cutoff0.9`) |&gt;
+  dplyr::filter(!is.na(admix_proportion))|&gt;
+  clean_names() |&gt;
+  mutate(site = if_else(site == "SAW", "SR", site)) |&gt;
+  dplyr::filter(subsp=="P")|&gt;
+  dplyr::filter(site == "SM") |&gt;
+  mutate(tmp = as.numeric(factor(petal_color)) + admix_proportion,
+         id = factor(id),
+         id = fct_reorder(id, tmp))</code></pre>
 <h2>Building a linear model</h2>
 <pre><code># Data already filtered to be from squirrel mountain
 sm_lm &lt;- lm(admix_proportion ~ petal_color, data = clarkia_hz)</code></pre>
@@ -26,18 +36,18 @@ sm_lm_augment &lt;- augment(sm_lm) |&gt;
             SS_total = sum((admix_proportion- grand_mean)^2), 
             n = n(),
             n_groups = n_distinct(petal_color))</code></pre>
-<h2>The [aov()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/aov.html) |&gt; [summary()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html) pipeline</h2>
+<h2>The aov() |&gt; summary() pipeline</h2>
 <pre><code>admix_anova &lt;- aov(admix_proportion ~ petal_color, data= clarkia_hz )</code></pre>
-<h2>The [aov()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/aov.html) |&gt; [summary()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html) pipeline</h2>
+<h2>The aov() |&gt; summary() pipeline</h2>
 <pre><code>summary(admix_anova)</code></pre>
-<h2>The [aov()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/aov.html) |&gt; [summary()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html) pipeline</h2>
+<h2>The aov() |&gt; summary() pipeline</h2>
 <pre><code>library(broom)
 tidy(admix_anova)
 glance(admix_anova)</code></pre>
-<h2>The [lm()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html) |&gt; [anova()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/anova.html) pipeline.</h2>
+<h2>The lm() |&gt; anova() pipeline.</h2>
 <pre><code>lm(admix_proportion ~ petal_color, data= clarkia_hz ) |&gt;
   anova()</code></pre>
-<h2>The [lm()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html) |&gt; [anova()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/anova.html) pipeline.</h2>
+<h2>The lm() |&gt; anova() pipeline.</h2>
 <pre><code>lm(admix_proportion ~ petal_color, data= clarkia_hz ) |&gt;
   glance()</code></pre>
 <h2>Comparing F and t</h2>

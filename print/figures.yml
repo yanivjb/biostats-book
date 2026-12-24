@@ -110,6 +110,22 @@ size:
   fig-residlevshoe: 3.4 x 2.2
   fig-regression-diagnostics: 5.35 x 3.6
 
+# Words that point to a place on the web page (the margin, a Code button), and what print says instead.
+# Only the PDF changes; the chapters keep their own words.
+wording:
+  - {in: normal_properties, from: '(see the margin)', to: '(see the footnote)'}
+  - {in: noRmal, from: '(see simulated data in the margin)', to: '(see simulated data above)'}
+  - {in: noRmal, from: 'as shown in the margin', to: 'as shown below'}
+  - {in: paired_t_test, from: '(see margin)', to: '(see below)'}
+  - {in: 2t_assumptions, from: '(see code in margin)', to: '(see code above)'}
+  - {in: 2t_calcs, from: '(see margin for hand calculation)', to: '(see footnote for hand calculation)'}
+  - {in: sig_groups, from: 'displayed in the right margin', to: 'displayed above'}
+  - {in: regression_uncertainty, from: 'this equation on the right', to: 'this equation in the footnote'}
+  - {in: multivariate_viz, from: ' (Click "Code" to unhide)', to: ''}
+  - {in: multivariate_viz, from: '(see margin)', to: '(see above)'}
+  - {in: interaction_effect_sizes, from: 'Click the section below if you want to see this math:', to: 'This math is below:'}
+  - {in: polynomial_regression, from: 'Expand to learn about fitting quadratic models', to: 'Fitting quadratic models'}
+
 # Full-width figures float to the top of a page. These stay where the chapter puts them:
 inline:
   - fig-mix

@@ -14,10 +14,11 @@ ril_data &lt;- readr::read_csv(ril_link) |&gt;
                 visited = mean_visits &gt; 0)
 gc_rils &lt;- ril_data |&gt;
   filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))|&gt;
-  select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm )</code></pre>
-<h2>The [lm()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html) function in R</h2>
+  select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm,visited )|&gt;
+  mutate(log10_petal_area_mm = log10(petal_area_mm))</code></pre>
+<h2>The lm() function in R</h2>
 <pre><code>lm(prop_hybrid ~ 1, data = gc_rils)</code></pre>
-<h2>The [lm()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html) function in R</h2>
+<h2>The lm() function in R</h2>
 <pre><code>gc_rils |&gt;
   summarise(mean_p_hyb = mean(prop_hybrid, na.rm=TRUE))</code></pre>
 <h2>Use augment() to show residuals (and more!)</h2>
@@ -25,7 +26,7 @@ gc_rils &lt;- ril_data |&gt;
 lm(prop_hybrid ~ 1, data = gc_rils)     |&gt;
   augment()                             |&gt;
   select(prop_hybrid, .fitted, .resid)</code></pre>
-<h2>Calculating $\text{SS}_\text{residual}$ from augment() output</h2>
+<h2>Calculating $\text_\text$ from augment() output</h2>
 <pre><code>library(broom)
 lm(prop_hybrid ~ 1, data = gc_rils)        |&gt;
  augment()                |&gt;

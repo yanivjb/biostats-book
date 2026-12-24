@@ -23,7 +23,7 @@ source(file.path(PRINT_ROOT, "_plot_style.R"))
 .wrap <- function(x, n) if (is.character(x)) paste(strwrap(x, n), collapse = "\n") else x
 .nice <- function(x) {
   if (is.expression(x) || is.call(x)) return(parse(text = gsub('\\], " ', '] ~ "', gsub(' " \\* ', '" ~ ', paste(deparse(if (is.expression(x)) x[[1]] else x), collapse = " ")))))   # keeps "under H0" and "log10 petal area" apart
-   if (is.character(x) && length(x) == 1 && x %in% names(.figs$labels)) .figs$labels[[x]] else x }
+  if (is.character(x) && length(x) == 1 && x %in% names(.figs$labels)) .figs$labels[[x]] else if (is.character(x)) gsub("mm^2", "mm\u00b2", x, fixed = TRUE) else x }
 .book_layer <- function(layer) {
   l <- ggplot2::ggproto(NULL, layer); g <- class(l$geom)[1]; a <- l$aes_params
   for (k in intersect(c("colour", "color", "fill"), names(a))) a[[k]] <- .book_colour(a[[k]])
@@ -57,8 +57,8 @@ source(file.path(PRINT_ROOT, "_plot_style.R"))
   }
   if (identical(p$labels$y, "y") && any(vapply(p$layers, function(l) inherits(l$stat, "StatBin"), TRUE))) p$labels$y <- "Count"      # a histogram with an annotation
   if (any(vapply(p$layers, function(l) inherits(l$stat, "StatQq"), TRUE))) {
-    if (is.null(p$labels$x) || identical(p$labels$x, "x")) p$labels$x <- "Theoretical quantile"
-    if (is.null(p$labels$y) || identical(p$labels$y, "y")) p$labels$y <- "Observed quantile"
+    if (is.null(p$labels$x) || isTRUE(p$labels$x == "x")) p$labels$x <- "Theoretical quantile"
+    if (is.null(p$labels$y) || isTRUE(p$labels$y == "y")) p$labels$y <- "Observed quantile"
   }
   if (!is.null(m$x) && !is.null(m$colour) && identical(rlang::as_label(m$x), rlang::as_label(m$colour))) add$legend.position <- "none"   # the axis says it
   p$layers <- lapply(p$layers, .book_layer)
@@ -121,7 +121,7 @@ source(file.path(PRINT_ROOT, "_plot_style.R"))
   lim <- range(d$std, -2, 2) * 1.15; top <- d[order(-d$cook)[seq_len(number)], ]
   ggplot2::ggplot(d, aes(lev, std)) + ggplot2::geom_hline(yintercept = 0, linetype = "42", linewidth = 0.35, colour = "grey45") +
     ggplot2::geom_line(ggplot2::aes(h, r, group = interaction(D, side), linetype = factor(D)), cook, colour = "#C03A3A", linewidth = 0.4) +
-    ggplot2::geom_point(size = 0.9, alpha = 0.6) + ggplot2::geom_text(aes(label = id), top, size = 2.6, family = BOOK_FONT, vjust = -0.7) +
+    ggplot2::geom_point(size = 0.9, alpha = 0.6) + ggplot2::geom_text(aes(label = id), top, size = 2.6, family = BOOK_FONT, hjust = -0.45, vjust = 0.4) +
     ggplot2::scale_linetype_manual(values = c("0.5" = "42", "1" = "solid"), name = "Cook\u2019s distance") +
     ggplot2::coord_cartesian(ylim = lim, xlim = c(0, max(h))) + ggplot2::labs(x = "Leverage", y = "Standardized residual", title = title) + theme_book()
 }

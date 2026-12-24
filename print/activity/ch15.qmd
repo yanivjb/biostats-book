@@ -1,0 +1,416 @@
+# The t Distribution {#act-t}
+
+```{r}
+#| include: false
+PRINT_ROOT <- normalizePath("../..")
+source(file.path(PRINT_ROOT, "print/_figures.R"))
+ggplot2::theme_set(theme_book()); .use_book_plots()
+```
+
+```{=typst}
+#puzzle-title("Crossword", "The tail gets heavier")
+#align(center, crossword(("T####P######C###D", "STANDARDERROR###I", "T####I######I###F", "A####R######T###F", "T####EFFECTSIZE#E", "I####D######C###R", "S#######ONESAMPLE", "T###########L###N", "I#####T#####V###C", "C#NORMAL####A###E", "######I##NULL###S", "######L#####U####", "DEGREESOFFREEDOM#",), ("0-0": 1, "12-0": 11, "0-5": 2, "6-8": 7, "8-6": 8, "0-12": 3, "4-5": 6, "0-16": 4, "1-0": 5, "10-9": 10, "9-2": 9), size: 0.315in, solved: false))
+#v(0.4em)
+#columns(2, gutter: 1.6em)[
+#clues("Across", ((5, "The estimated spread of the sampling distribution; it appears in a t-test denominator."), (6, "A magnitude can be scientifically interesting even when the p-value is unremarkable."), (7, "A t-test comparing a sample mean with one hypothesized population value."), (9, "The distribution that t approaches as degrees of freedom grow."), (10, "The one-sample t-test for within-frog differences compares their average with this hypothesized value (often zero)."), (11, "For a one-sample t-test with n independent observations, the relevant count is n minus one."),))
+#clues("Down", ((1, "A standardized difference between estimate and null value using estimated standard error."), (2, "Before-and-after measurements from the same frog should be analyzed this way."), (3, "The cutoff statistic for a chosen test level and degrees of freedom."), (4, "For matched pairs, compute these within pairs before a one-sample t-test."), (8, "Compared with the normal, the small-df t-distribution puts more probability here."),))
+]
+```
+
+```{=typst}
+#pagebreak(weak: true)
+#puzzle-title("Word search", "The frog who wanted a second opinion")
+#text(style: "italic")[#"Knowing an average is not the same as knowing how certain it is."]
+#v(0.4em)
+#align(center)[#wordsearch("ESTIMATIRPATNIENEREIPSGLVDIRRAMPADEWSEETLONETSAD", 8, ((0,1,2,3,4,5,6,7,15,22,21,20,28,37,46,47,), (39,38,45,44,), (35,26,25,16,8,), (9,10,19,27,34,33,), (41,42,43,36,29,30,31,23,14,), (13,12,11,18,17,24,32,40,),), size: 0.44in, solved: false)]
+#v(0.4em)
+#align(center)[#"6 words, including the spangram"]
+#v(1fr)
+#puzzle-title("Connections", "One number against the world")
+#connections(("WITHIN-PAIR DIFFERENCES", "DISTANCE FROM NULL", "MEAN CHANGE", "SAMPLE SD", "UNKNOWN POPULATION SD", "ONE SAMPLE", "DEGREES OF FREEDOM", "ONE- OR TWO-SIDED", "HYPOTHESIZED MEAN", "ESTIMATED STANDARD ERROR", "MATCHED SIBLINGS", "T STATISTIC", "HEAVIER TAILS", "TAIL AREA", "BEFORE / AFTER", "SMALL DEGREES OF FREEDOM",))
+#v(1fr)
+#pagebreak(weak: true)
+```
+
+
+```{r}
+#| include: false
+library(knitr)
+library(dplyr)
+library(readr)
+library(stringr)
+library(DT)
+library(webexercises)
+library(ggplot2)
+library(broom)
+library(tidyr)
+source("../../_common.R") 
+source("../../_plot_style.R")
+
+ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data <- readr::read_csv(ril_link) |>
+  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
+                                          .default = growth_rate),  
+                growth_rate = as.numeric(growth_rate),
+                visited = mean_visits > 0)
+```
+
+## The paired t-test: Paired t-test version {.unnumbered}
+
+
+**C1)** **Concept check:**   We failed to reject the null. This means 
+
+
+
+A.  The null is true
+B.  The null is false
+C.  The null is more likely to be true than false
+D.  There is a p = 0.19 chance that the null is false
+E.  There is a p = 0.19 chance that our results are due to sampling error
+F.  Our sample did not provide strong evidence against the null hypothesis.
+
+
+```{r}
+#| include: false
+library(knitr)
+library(dplyr)
+library(readr)
+library(stringr)
+library(DT)
+library(webexercises)
+library(ggplot2)
+library(broom)
+library(tidyr)
+```
+
+## t: Experiments: R packages and websites for power planning {.unnumbered}
+
+
+**C2)** **Now try this yourself.** Use the web-R environment below (which has `presize` loaded) to compare the precision of our underpowered study of 60 pairs, using the same Cohen's *d* as above.
+
+
+```{=typst}
+#grid(columns: (1fr, 0.9in), gutter: 0.8em, align: horizon, [
+```
+
+```r
+# Find the expected 95% CI of our initial smaller study.
+# (n = 60, d = 0.2) 
+library(presize)
+prec_mean(mean        = ,
+          sd          = ,
+          n           = ,
+          conf.level  =  )
+```
+
+```{=typst}
+], [#qr-note("qr/practice-t.png", "Run it online")])
+```
+
+
+
+**C3)** With 270 pairs, the width of the 95% CI is 0.32 − 0.08 = 0.24. Now find the width of the 95% CI from our *original* design (n = 60).
+
+**Q1)** What is the width of the 95% CI at n = 60? `#blank`{=typst}
+
+
+
+
+**Q2)** A sample size of 270 is 4.5 times a sample size of 60. The 95% CI from the n = 60 design is about `#blank`{=typst} times as wide as the CI from the n = 270 design. 
+
+
+
+
+```{r}
+#| include: false
+library(webexercises)
+library(dplyr)
+library(knitr)
+library(infer)
+library(ggplot2)
+source("../../_plot_style.R")
+```
+
+## Practice questions {.unnumbered}
+
+
+
+
+
+### Part 1: Concepts
+
+
+
+
+
+**Q1.**  The difference between a t-value and a z-value is:
+
+A.  The z assumes the mean is zero, the t does not
+B.  The z assumes that samples come from a normal distribution, the t does not
+C.  The z assumes that we know the true population standard deviation, the t assumes we only have an estimate
+
+
+
+**Q2.** If our sample is not perfectly normal:
+
+A.  We cannot use t-based tests, as they assume normality, and are not useful if data aren't normal
+B.  We can use t-based tests so long as the sample is sufficiently large, and the deviations from normality aren't too big, so the central limit theorem bails us out.
+C.  This has no impact on t - that's why we use a t-distribution instead of a z distribution
+
+
+
+
+**Q3.**  The t and z distributions are never perfectly identical. But when will they be super close to one another?
+
+A.  When the sample size is large
+B.  When the standard deviation is small
+C.  When data are normal
+D.  Never, these are very different distributions - this is akin to asking when an orange and apple are similar.
+
+
+
+
+**Q4.** Which is the best summary of the effect size for normally distributed data?
+
+A.  The p-value
+B.  The difference between the parameter and its null value
+C.  The difference between the parameter and its null value, standardized by the standard deviation
+D.  The difference between the parameter and its null value, standardized by the standard error
+
+
+
+
+### Part 2: Example
+
+```{r}
+#| fig-width: 3.8
+#| fig-height: 2.1
+#| out-width: "3.8in"
+#| dev: svglite
+#| echo: false
+#| message: false
+#| warning: false
+#| code-fold: true
+#| code-summary: "Code for the plots below"
+#| fig-cap: "**Paired differences in hyena “giggles” by dominance status.** Each pair comprises one dominant and one subordinate hyena. Top: raw paired measurements with lines connecting each pair. Bottom: the within-pair difference (subordinate − dominant); points above 0 indicate more giggling by subordinates. The black point shows the mean difference with a 95% CI. Most pairs show positive differences, consistent with subordinates giggling more on average. (Data redrawn from Mathevon et al. 2010.)"
+#| fig-alt: "Two stacked panels. Top: A slopegraph with two x-axis categories - \"dominant\" and \"subordinate\" - showing paired hyenas’ giggle measures. Each pair is connected by a line; most lines slope upward (teal), indicating the subordinate giggles more; a few slope slightly downward (red), indicating the dominant giggles more. Bottom: A dot plot of the difference per pair (subordinate minus dominant) jittered horizontally around a single x-position. A horizontal reference line at 0 marks no difference. Most points are above 0 (teal); two are below 0 (red). A black point with a vertical error bar shows the mean difference and its 95% CI, which lies entirely above 0. Annotations label \"Subordinate laughs more\" for positive values and \"Dominant laughs more\" for negative values."
+#| label: fig-giggles
+# Load necessary libraries
+library(stringr)
+library(readr)       # For reading CSV files
+library(ggplot2)     # For creating visualizations
+library(tidyr)       # For data tidying (reshaping data)
+library(dplyr)       # For data manipulation
+library(patchwork)   # For combining ggplot2 plots
+library(ggrepel)     # For repelling text labels in plots (you need this for geom_text_repel)
+library(ggthemes)
+
+# Define the URL to the CSV data file
+link <- "https://whitlockschluter3e.zoology.ubc.ca/Data/chapter12/chap12q23HyenaGiggles.csv"
+
+# Read the CSV file and clean up column names (removing "IndividualGiggleVariation" from column names)
+# Also create new variables: 'subord_minus_dom' (difference between subordinate and dominant giggles)
+# and 'sign' (indicates whether the difference is positive or negative)
+hyenas <-  read_csv(link) %>%
+  rename_all(str_remove, "IndividualGiggleVariation") %>%
+  mutate(subord_minus_dom = subordinate - dominant,
+         sign = case_when(subord_minus_dom > 0 ~ "+",  # Positive sign if subordinate giggles more
+                          subord_minus_dom < 0 ~ "-")) # Negative sign if dominant giggles more
+
+# Reshape data to long format for plotting, with columns for 'dom' (dominance status) and 'giggles' (giggle counts)
+long_hyenas <-  hyenas %>% 
+  pivot_longer(cols = c("subordinate", "dominant"), names_to = "dom", values_to = "giggles")
+
+# Create a slope graph showing the change in giggles between subordinate and dominant pairs
+# The lines connect the subordinate and dominant giggle counts for each pair, colored by 'sign'
+slope_o_graph <- ggplot(long_hyenas, aes(x = dom, y = giggles, group = pair, 
+                                         label = pair, color = sign)) +
+  geom_line(linewidth = 0.9) +   # Add lines connecting subordinate and dominant giggles
+  labs(x = "Dominance\n--------------------------------------------------------") +  # Label for x-axis
+  theme(legend.position = "none")  # No legend
+
+# Create a jitter plot showing the differences in giggles between subordinates and dominants
+# Each point represents the difference in giggles, colored by 'sign'
+diff_graph <- ggplot(hyenas, aes(x = 0, y = subord_minus_dom)) +
+  geom_jitter(aes(color = sign), height = 0, width = .03, size = 1.8, alpha = .7, show.legend = FALSE) + # Jittered points
+  geom_hline(yintercept = 0) +  # Horizontal line at y = 0 to represent no difference
+  stat_summary(fun.data = "mean_cl_normal") +  # Add summary statistics (mean and confidence interval)
+  theme(axis.text.x = element_blank(), axis.title = element_text(size = rel(.85))) +
+  labs(y = "Difference in giggling\n(Subordinate minus dominant)", x = "random jitter to show points") +  # Axis labels
+  coord_cartesian(ylim = c(-.21, .21), xlim = c(-.15, .08)) +  # Set limits for the axes
+  geom_label(data = tibble(sign = c("-", "+"),   # Add text labels indicating what the positive/negative signs mean
+                           x = -.1, 
+                           subord_minus_dom = c(-.1, .1),
+                           label = c("Dominant\nlaughs\nmore", "Subordinate\nlaughs\nmore")),
+             aes(label = label, x = x, color = sign), size = 2.9, show.legend = FALSE)
+
+# Combine the two plots (slope graph and difference graph) side by side using patchwork
+slope_o_graph / diff_graph + plot_annotation(tag_levels = "A")
+```
+
+
+
+```{r}
+#| echo: false
+library(knitr)
+include_url("https://www.youtube.com/embed/FQaSRKP8Dho?si=iUzw0axcFnCypJkQ")
+```
+
+*Enjoy this video of hyena laughter.*   
+
+
+**Setup.** We’re not sure about the function of laughter, but there are ideas that it may function as a signal related to dominance or subordination. [Mathevon and colleagues](https://bmcecol.biomedcentral.com/articles/10.1186/1472-6785-10-9) looked into this idea in hyenas. They found natural pairs of hyenas hanging out and noted which of the two was dominant and which was subordinate. They provided a measure of giggling (big number means more giggles). Because these data come naturally paired, we can conduct a t-test on the difference between pairs by testing the null hypothesis that this difference is zero. The data are available [here](https://whitlockschluter3e.zoology.ubc.ca/Data/chapter12/chap12q23HyenaGiggles.csv), plotted in @fig-giggles, loaded below, and presented in  Table 1:   
+
+
+```{r}
+#| echo: false
+#| column: margin
+#| message: false
+#| warning: false
+library(stringr);  library(dplyr); library(readr); library(ggplot2)
+link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/chap12q23HyenaGiggles.csv"
+hyenas<-read_csv(link) |>
+ rename_all( str_remove, "IndividualGiggleVariation") |>
+ mutate(diffs = subordinate - dominant)
+library(gt)
+gt(hyenas,caption = "Table 1")
+```
+
+```{r}
+#| message: false
+#| warning: false
+library(stringr);  library(dplyr); library(readr); library(ggplot2)
+link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/chap12q23HyenaGiggles.csv"
+hyenas<-read_csv(link) |>
+ rename_all( str_remove, "IndividualGiggleVariation") |>
+ mutate(diffs = subordinate - dominant)
+```
+
+
+
+
+
+
+
+```{=typst}
+#grid(columns: (1fr, 0.9in), gutter: 0.8em, align: horizon, [
+```
+
+```r
+# space for you to make a qqplot
+```
+
+```{=typst}
+], [#qr-note("qr/practice-t.png", "Run it online")])
+```
+
+
+
+**Q5.** Make a qq-plot. Then evaluate it in relation to the normality assumption
+
+A.  The data are perfectly normal
+B.  The data likely deviate somewhat from normality, but a t-test is probably ok
+C.  The data deviate strongly from normality and any test assuming normality cannot be trusted.
+
+
+
+
+
+
+
+For the next few questions, fill in the blanks to find:   
+- The standard deviation of the differences (`sd_diff`).    
+- Cohen’s d (`cohens_d`).         
+- The standard error (`se_diff`).  
+- The t-value (`t`).  
+
+
+
+
+```r
+hyenas |>
+  summarise(
+    n = n(),
+    mean_diff = mean(diffs),
+    sd_diff = __(__),
+    cohens_d = __ / __,
+    se_diff = __ / __,
+    t = __ / __
+  )
+```
+
+
+
+**Q6.** The difference in laughter between subordinate and dominant hyenas is ___ **standard errors** away from zero. `#blank`{=typst}
+
+
+
+
+
+
+**Q7.** The 95% CI is calculated as the mean ± the critical t-value at 𝛼= 0.05 times ___
+
+A.  Cohen's d
+B.  The standard deviation
+C.  The variance
+D.  t
+E.  The standard error
+F.  1.96
+
+
+
+
+
+
+
+```r
+# Find the critical value here
+```
+
+**Q8.** To find this two-tailed, 95% confidence interval, you must find the critical t-value. For this case the critical t-value equals (return the absolute value) `#blank`{=typst}
+
+
+
+
+**Q9.** Given the answers to *Q6* and *Q8* do you think the difference between subordinates and dominants is "statistically significant" (i.e. would you reject the null) at the $\alpha = 0.05$ level?
+
+A.  Yes, because t is greater than the critical value.
+B.  No, because t is greater than the critical value
+C.  we can't know this until we find our p-value.
+
+
+
+**Q10.** Therefore, according to traditional statistical practice, we
+
+A.  Proceed as if the null is false (interpret results accordingly), while recognizing that there is a real chance we're wrong.
+B.  Proceed as if the null is true (interpret results accordingly), while recognizing that there is a real chance we're wrong.
+C.  Reserve all judgement until we prove that the null is true (or false).
+
+
+
+
+
+
+**Q11.** Say you found a p-value of *p*. Which would be a correct  interpretation of  p?
+
+A.  p is the probability that the null hypothesis generated the data (or something more extreme).
+B.  p is the probability that the null hypothesis is true.
+C.  p is the probability that a random sample from the null distribution would be as or more extreme than the data
+
+
+
+
+**Q12.** Say I had data from another two dominant individuals and another two subordinate individuals, but they were not from a pair. Would it be legit to randomly pair them and do a paired t-test?
+
+A.  Yes
+B.  No
+
+
+
+
+
+
+```{=typst}
+#counter(heading).update(15)
+```
+

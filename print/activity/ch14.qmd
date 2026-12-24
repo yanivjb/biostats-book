@@ -1,0 +1,262 @@
+# Normal Distribution {#act-normal}
+
+```{r}
+#| include: false
+PRINT_ROOT <- normalizePath("../..")
+source(file.path(PRINT_ROOT, "print/_figures.R"))
+ggplot2::theme_set(theme_book()); .use_book_plots()
+```
+
+```{=typst}
+#puzzle-title("Crossword", "The bell refuses to ring perfectly")
+#align(center, crossword(("#STANDARDIZE#######", "#A#################", "#M#H##QUANTILE#Z###", "#P#I##Q##O#####S###", "#L#S##P##R#####C#M#", "CENTRALLIMITTHEOREM", "#M#O##O##A#####R#A#", "#E#G##TAILS####E#N#", "#A#R###############", "#N#A###############", "#SYMMETRY##########",), ("2-9": 4, "2-15": 5, "10-1": 9, "7-6": 8, "2-6": 3, "0-1": 1, "5-0": 7, "2-3": 2, "4-17": 6), size: 0.320in, solved: false))
+#v(0.4em)
+#columns(2, gutter: 1.6em)[
+#clues("Across", ((1, "Subtract the mean and divide by SD to move to a common measurement scale."), (3, "A point below which a specified fraction of observations fall."), (7, "Why sample averages can become approximately bell-shaped even when individual values are not."), (8, "Where extreme observations fall in a bell-shaped curve."), (9, "The property that puts equal probability mass on either side of a normal mean."),))
+#clues("Down", ((1, "Across many independent samples, these averages—not the individual observations—can become approximately normal as sample size increases."), (2, "A familiar plot for checking whether the raw observations look bell-shaped."), (3, "If its points systematically curve away from a line, the normal assumption deserves scrutiny."), (4, "A symmetric, bell-shaped family determined by its mean and standard deviation."), (5, "For a value 2 SD above the mean, this standardized quantity equals positive two."), (6, "In a perfectly symmetric normal distribution, this equals the median."),))
+]
+```
+
+```{=typst}
+#pagebreak(weak: true)
+#puzzle-title("Word search", "A bell with a crooked clapper")
+#text(style: "italic")[#"A model for where observations fall."]
+#v(0.4em)
+#align(center)[#wordsearch("NTEMMYSERORLTAIVMAMYLSLRDOLBEZSUERSENOCCAAEURDER", 8, ((0,9,8,16,17,26,), (27,28,20,11,), (18,25,24,32,), (40,33,42,41,34,43,36,45,46,47,39,31,23,15,7,), (6,5,4,3,2,1,10,19,), (12,13,14,22,21,), (29,30,38,37,44,35,),), size: 0.44in, solved: false)]
+#v(0.4em)
+#align(center)[#"7 words, including the spangram"]
+#v(1fr)
+#puzzle-title("Connections", "The bell has a few secrets")
+#connections(("NO UNITS", "MEAN = MEDIAN", "STANDARD SCORE", "CENTRAL LIMIT THEOREM", "ONE PEAK", "AVERAGES OF N", "UPPER TAIL", "STANDARD ERROR", "DIVIDE BY SD", "DENSITY, NOT POINT PROBABILITY", "SYMMETRIC", "68–95–99.7 RULE", "AREA BETWEEN CUTPOINTS", "TOTAL AREA ONE", "SAMPLING DISTRIBUTION", "VALUE MINUS MEAN",))
+#v(1fr)
+#pagebreak(weak: true)
+```
+
+
+```{r}
+#| include: false
+library(knitr)
+library(dplyr)
+library(readr)
+library(stringr)
+library(DT)
+library(webexercises)
+library(ggplot2)
+library(shinylive)
+library(tidyr)
+library(cowplot)
+library(knitr)
+library(dplyr)
+library(readr)
+library(stringr)
+library(shinylive)
+library(tidyr)
+#source("../../_common.R") 
+
+ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data <- readr::read_csv(ril_link) |>
+  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
+                                          .default = growth_rate),  
+                growth_rate = as.numeric(growth_rate),
+                visited = mean_visits > 0)
+gc_rils <- ril_data |>
+  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))
+```
+
+## The Normal is Common: How Large Must a Sample Be for the Central Limit Theorem to Work? {.unnumbered}
+
+**C1)** For each of the populations below, use the app to find the smallest sample size (`n`) where the sampling distribution of the mean becomes approximately normal (i.e., the QQ plot is a straight line).
+
+
+**C2)** **Q1.** What is the minimum sample size for the **petal area** data?
+
+
+A.  2
+B.  5
+C.  25
+D.  100
+
+
+
+
+
+**C3)** **Q2.**  What is the minimum sample size that allows us to reasonably approximate the **proportion hybrid** data with a normal distribution?
+
+
+A.  2
+B.  5
+C.  10
+D.  25
+
+
+
+
+
+**C4)** **Q3.** What is the minimum sample size for the highly skewed **pollinator visits** data?
+
+
+A.  2
+B.  5
+C.  25
+D.  100
+
+
+
+
+```{r}
+#| include: false
+library(knitr)
+library(dplyr)
+library(readr)
+library(stringr)
+library(DT)
+library(webexercises)
+library(ggplot2)
+library(tidyr)
+source("../../_common.R") 
+source("../../_plot_style.R")
+
+ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data <- readr::read_csv(ril_link) |>
+  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
+                                          .default = growth_rate),  
+                growth_rate = as.numeric(growth_rate),
+                visited = mean_visits > 0)
+gc_rils <- ril_data |>
+  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))
+```
+
+## Normal Properties: Now let's play with this webapp to get more intuition for the normal distribution! {.unnumbered}
+
+
+**C5)** **Practice** What is the probability that a random draw from a normal distribution is between one and one and a half standard deviations greater than the mean? `#blank`{=typst}
+
+
+
+```{r}
+#| include: false
+library(webexercises)
+library(dplyr)
+library(knitr)
+library(infer)
+library(ggplot2)
+```
+
+## Practice questions {.unnumbered}
+
+
+
+
+
+```{=typst}
+#grid(columns: (1fr, 0.9in), gutter: 0.8em, align: horizon, [
+```
+
+```r
+# For your R
+```
+
+```{=typst}
+], [#qr-note("qr/practice-normal.png", "Run it online")])
+```
+
+
+
+
+**SETUP:** *The weights of singleton (that is, not twins) babies born in the U.S. are (roughly) normally distributed with a mean of 3.339 kg with a standard deviation of 0.573 kg.*
+
+
+**Q1.** Roughly how many standard deviations away from the mean is a 5kg baby?
+`#blank`{=typst}
+
+
+
+
+**Q2.** What is the name of the procedure you did to find the answer above?
+
+
+A.  The Central Limit Theorem
+B.  The q-transform
+C.  The log-transform
+D.  The Z-transform
+
+
+
+
+
+**Q3.** Use the appropriate `_norm()` function to find the probability density that a baby is 5 kg.
+
+`#blank`{=typst}
+
+
+
+
+**Q4.** The answer above describes the proportion of babies that will weigh 5 kg at birth.
+`#tf`{=typst}
+
+
+
+
+
+**Q5.** Use the appropriate [`_norm()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html) function to find the probability that a baby is greater than 5 kg.
+`#blank`{=typst}
+
+
+
+
+
+**Q6.** What percentage of babies are between three and four kg?
+
+
+A.  40%
+B.  50%
+C.  60%
+D.  70%
+
+
+
+
+
+**Q7.** Imagine we took five babies born in a given hospital and calculated their mean weight. The standard deviation of this sampling distribution would equal:
+
+
+A.  0.11
+B.  0.15
+C.  0.26
+
+
+
+
+
+
+
+
+
+**Q8)** Do you think baby weights are actually perfectly normal? If not, how might they deviate?    
+
+
+
+
+```{=typst}
+#write-lines(5)
+```
+
+
+
+
+
+```{r}
+#| echo: false
+#{=html}
+#<iframe src="../../widget.html?prompt_id=q8-normal-babies-1759264574" width="100%" height="800" style="border:none;"></iframe>
+```
+
+
+
+
+
+
+```{=typst}
+#counter(heading).update(14)
+```
+

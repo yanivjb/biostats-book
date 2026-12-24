@@ -33,11 +33,11 @@ dnorm(x     =  value,
   labs(x = "Theoretical quantiles",
        y = "Observed petal area",
        title = "Normal QQ plot of petal area among parviflora RILs")</code></pre>
-<h2>**Transformation example: The log transformation** {-}</h2>
+<h2>Transformation example: The log transformation</h2>
 <pre><code># Transform
 gc_rils &lt;-gc_rils |&gt;
     mutate(log10_petal_area = log10(petal_area_mm))</code></pre>
-<h2>Simple Simulation with [rnorm()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html)</h2>
+<h2>Simple Simulation with rnorm()</h2>
 <pre><code>normal_sim &lt;- tibble(x = rnorm(mean = 1.78, sd = 0.1, n = 1000) )
 
 normal_sim |&gt;

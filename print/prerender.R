@@ -40,31 +40,44 @@ key_chunks <- function(f, mode = "marked") {
   }
   out
 }
-# the chunk that loads the chapter's data (folded or hidden in the chapter), without plotting code
-data_chunk <- function(files) {
+# the chunks that load the data used on the page (folded or hidden in the chapter), without plotting code
+data_chunk <- function(files, used) {
+  found <- list()
   for (f in files) {
     x <- paste(read(f), collapse = "\n")
     for (b in regmatches(x, gregexpr("(?s)```\\{r[^\n]*\n.*?\n```", x, perl = TRUE))[[1]]) {
-      code <- strsplit(b, "\n")[[1]]; code <- code[!grepl("^(```|#\\|)", code)]
+      code <- strsplit(b, "\n")[[1]]; hidden <- any(grepl("^#\\|\\s*(echo|include):\\s*false", code)); code <- code[!grepl("^(```|#\\|)", code)]
       e <- tryCatch(parse(text = code, keep.source = TRUE), error = function(e) NULL)
       txt <- vapply(e, function(z) paste(deparse(z), collapse = " "), "")
-      load <- which(grepl("read_csv\\(", txt))
-      if (length(load) && !all(grepl("_boot.csv", txt[load]))) {
-        src <- vapply(attr(e, "srcref"), function(r) paste(as.character(r), collapse = "\n"), "")
-        link <- which(grepl("_link\\s*<-", txt)); use <- which(grepl("^(gc_rils|frogs|ril_data|saw_hz_pop|rils)\\s*<-", txt))
-        return(paste(c("library(tidyverse)", "library(infer)", "", src[sort(unique(c(link, load, use)))]), collapse = "\n"))
-      }
+      load <- which(grepl("read(_csv|\\.delim|\\.csv)\\(", txt))
+      if (!length(load) || all(grepl("_boot.csv", txt[load]))) next
+      src <- vapply(attr(e, "srcref"), function(r) paste(as.character(r), collapse = "\n"), "")
+      name <- ifelse(grepl("^[A-Za-z][A-Za-z0-9_.]* <- ", txt), sub(" <- .*$", "", txt), "")
+      keep <- integer(); known <- character()                                      # the link, the load, and what is made from it
+      for (k in seq_along(txt)) if (nzchar(name[k]) && !grepl("lm\\(|ggplot\\(|summari[sz]e|slice_sample\\(", txt[k]) &&
+        (k %in% load || grepl("_(link|file)$|^link$", name[k]) || any(vapply(known, function(n) grepl(paste0("\\b", n, "\\b"), txt[k]), TRUE)))) { keep <- c(keep, k); known <- c(known, name[k]) }
+      found[[length(found) + 1]] <- list(names = known, src = src[keep], hidden = hidden, whole = src[sort(unique(c(which(grepl("_link\\s*<-", txt)), load, which(grepl("^(gc_rils|frogs|ril_data|saw_hz_pop|rils)\\s*<-", txt)))))])
     }
   }
+  if (!length(found)) return(NULL)
+  need <- function(n) grepl(paste0("\\b", gsub(".", "\\.", n, fixed = TRUE), "\\b"), used)
+  out <- character(); have <- character()
+  for (h in found[order(vapply(found, `[[`, TRUE, "hidden"))]) {
+    new <- setdiff(h$names[!grepl("_(link|file)$|^link$", h$names)], have)
+    if (length(new) && any(vapply(new, need, TRUE))) { out <- c(out, setdiff(h$src, out)); have <- c(have, h$names) }
+  }
+  if (!length(out)) out <- found[[1]]$whole
+  pk <- c("library(tidyverse)", "library(infer)", if (any(grepl("clean_names\\(", out))) "library(janitor)")
+  paste(c(pk, "", out), collapse = "\n")
 }
 # Code page: the data, then the code printed in the chapter, then its *_script section
 code_page <- function(name, title, files) {
   script <- grepl("_script\\.qmd$", files)
   ch <- c(unlist(lapply(files[!script], key_chunks, mode = "open"), recursive = FALSE), unlist(lapply(files[script], key_chunks), recursive = FALSE))
-  load <- data_chunk(files)
+  load <- data_chunk(files, paste(vapply(ch, `[[`, "", "code"), collapse = "\n"))
   if (!length(ch) && is.null(load)) return(invisible(FALSE))
   if (any(grepl("kable\\(", vapply(ch, `[[`, "", "code")))) load <- sub("library(infer)", "library(infer)\nlibrary(knitr)", load, fixed = TRUE)
-  for (i in seq_along(ch)) ch[[i]]$head <- sub("^(\\S+ )?[0-9]+\\.[0-9]* ", "", ch[[i]]$head)      # "9.1 Bootstrap" or "• 9. Bootstrap" -> "Bootstrap"
+  for (i in seq_along(ch)) ch[[i]]$head <- sub("^(\\S+ )?[0-9]+\\.[0-9]* ", "", gsub("\\*\\*|\\s*\\{[^}]*\\}", "", gsub("\\[([^]]*)\\]\\([^)]*\\)", "\\1", ch[[i]]$head)))      # "9.1 Bootstrap" or "• 9. Bootstrap" -> "Bootstrap"
   ch <- c(list(list(head = "Load packages and data", code = load)), ch)
   x <- paste(unlist(lapply(files[!script], read)), collapse = "\n")          # links in the text, once each
   for (d in .figs$drop) x <- gsub(paste0("(?s)```\\{r[^`]*?label:\\s*", d, "\\b.*?\n```"), "", x, perl = TRUE)      # not from dropped figures
@@ -88,7 +101,8 @@ code_page <- function(name, title, files) {
 # a chapter's files in print order, then any script section
 order_files <- function(p) {
   all <- c(sprintf("book_sections/%s.qmd", p[1]), list.files(file.path("book_sections", p[3]), "\\.qmd$", full.names = TRUE))
-  printed <- trimws(sub("^\\s*-\\s*", "", grep("book_sections/.*\\.qmd", readLines("_quarto-print.yml"), value = TRUE)))
+  listed <- function(y) trimws(sub("^\\s*-\\s*", "", grep("^\\s*- .*book_sections/.*\\.qmd", readLines(y), value = TRUE)))
+  printed <- listed("_quarto-print.yml"); all <- all[all %in% c(printed, sub("^part: *", "", listed("_quarto-web.yml")))]       # not old drafts left in the folder
   unique(c(intersect(printed, all), all))[!grepl("_summary\\.qmd$", unique(c(intersect(printed, all), all)))]   # summaries hold practice answers
 }
 for (ch in readLines("print/chapters.txt")) {

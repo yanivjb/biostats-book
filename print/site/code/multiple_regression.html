@@ -6,15 +6,10 @@
 <pre><code>library(tidyverse)
 library(infer)
 
-hz_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
-clarkia_hz &lt;- read_csv(hz_link)|&gt; 
-  select(-weighted)|&gt;
-  rename(admix_proportion = `cutoff0.9`) |&gt;
-  filter(!is.na(admix_proportion))|&gt;
-  clean_names() |&gt;
-  mutate(site = if_else(site == "SAW", "SR", site)) |&gt;
-  filter(subsp=="P")|&gt;
-  mutate(site = fct_reorder(site, mean_petal_area_sq_cm))</code></pre>
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+rils &lt;- readr::read_csv(ril_link) |&gt;
+  dplyr::select( ril, prop_hybrid, petal_area_mm, asd_mm, location, petal_color)|&gt;
+  na.omit()</code></pre>
 <h2>Proportion hybrid seed increases with ASD</h2>
 <pre><code>lm(prop_hybrid ~ asd_mm, 
    data = rils) </code></pre>
@@ -92,10 +87,10 @@ drop1(full_model)</code></pre>
   dplyr::select(RSS )|&gt;
   as_tibble(rownames = "term")|&gt;
   mutate(partial_r2 = 1 - min(RSS) / RSS)</code></pre>
-<h2>[partial_r2()](https://yanivjb.github.io/honestlm/reference/partial_r2.html)  in  [honestlm](https://yanivjb.github.io/honestlm/index.html)</h2>
+<h2>partial_r2()  in  honestlm</h2>
 <pre><code>library(honestlm)
 partial_r2(full_model)</code></pre>
-<h2>Calculating $SS_\text{term}$</h2>
+<h2>Calculating $SS_\text$</h2>
 <pre><code>library(broom)
 
 full_model     &lt;- lm(prop_hybrid ~  asd_mm + petal_color + petal_area_mm + location, data = rils )
@@ -111,7 +106,7 @@ ss_model_reduced &lt;- augment(reduced_model)  |&gt;
 
 ss &lt;- tibble(ss_model_full  , ss_model_reduced  ) |&gt;
   mutate(ss_asd = ss_model_full - ss_model_reduced)</code></pre>
-<h2>Calculating $SS_\text{term}$</h2>
+<h2>Calculating $SS_\text$</h2>
 <pre><code>ss_error_full &lt;- augment(full_model) |&gt; 
   summarize(ss_error_full = sum((.fitted - prop_hybrid)^2))|&gt;
   pull()
@@ -126,7 +121,7 @@ f_val         &lt;- ms_asd / ms_error
 p_val         &lt;- pf(f_val, df_asd, df_error,lower.tail = FALSE)
 
 tibble(ss_asd, df_asd, ms_asd, ss_error, df_error, ms_error, f_val, p_val)</code></pre>
-<h2>The [Anova()](https://search.r-project.org/CRAN/refmans/car/html/Anova.html) function can use Type II Sums of Squares</h2>
+<h2>The Anova() function can use Type II Sums of Squares</h2>
 <pre><code>library(car)
 lm(prop_hybrid ~  asd_mm + petal_color + petal_area_mm + location, data = rils ) |&gt;
   Anova(type = "II")</code></pre>
@@ -215,34 +210,6 @@ coef(full_model)</code></pre>
 <pre><code>estimate_means(full_model, by="sex")</code></pre>
 <h2>Ignore these p-values</h2>
 <pre><code>estimate_means(full_model, by="species")</code></pre>
-<h2></h2>
-<pre><code>lm(prop_hybrid ~ petal_area_mm + petal_color + asd_mm, data = rils) </code></pre>
-<h2></h2>
-<pre><code>lm(prop_hybrid ~ location + petal_area_mm + petal_color + asd_mm, data = rils) </code></pre>
-<h2>Petal color: a binary explanatory variable</h2>
-<pre><code>lm(prop_hybrid ~ petal_color, data = rils)</code></pre>
-<h2>Planting location: a categorical explanatory variable</h2>
-<pre><code>lm(prop_hybrid ~ location, data = rils)</code></pre>
-<h2>Anther stigma distance: a continuous explanatory variable</h2>
-<pre><code>lm(prop_hybrid ~ asd_mm, data = rils)</code></pre>
-<h2>Petal area: a continuous explanatory variable</h2>
-<pre><code>lm(prop_hybrid ~ petal_area_mm, data = rils)</code></pre>
-<h2>Location and Petal color: two categorical explanatory variables</h2>
-<pre><code>lm(prop_hybrid ~ location + petal_color, data = rils)</code></pre>
-<h2>Petal color: a binary explanatory variable</h2>
-<pre><code>lm(prop_hybrid ~ petal_color, data = rils)</code></pre>
-<h2>Planting location: a categorical explanatory variable</h2>
-<pre><code>lm(prop_hybrid ~ location, data = rils)</code></pre>
-<h2>Anther-stigma distance: a continuous explanatory variable</h2>
-<pre><code>lm(prop_hybrid ~ asd_mm, data = rils)</code></pre>
-<h2>Petal area: a continuous explanatory variable</h2>
-<pre><code>lm(prop_hybrid ~ petal_area_mm, data = rils)</code></pre>
-<h2>Two categorical explanatory variables</h2>
-<pre><code>lm(prop_hybrid ~ petal_color + location, data = rils)</code></pre>
-<h2>One categorical and one continuous explanatory variable</h2>
-<pre><code>lm(prop_hybrid ~ petal_color + asd_mm, data = rils)</code></pre>
-<h2>Two continuous explanatory variables</h2>
-<pre><code>lm(prop_hybrid ~ asd_mm + petal_area_mm, data = rils)</code></pre>
 <h2>Links in this chapter</h2>
 <ul>
 <li><a href="https://pubmed.ncbi.nlm.nih.gov/15926689/">Moeller and Geber 2005</a></li>

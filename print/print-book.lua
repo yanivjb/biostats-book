@@ -283,7 +283,8 @@ function main.Inlines(inl)
       else
         io.stderr:write("PRINT CHECK: a sentence depends on ", id, ", which is not in print: \"",
           pandoc.utils.stringify(inl):sub(1, 160), "\"\n")
-        out:insert(pandoc.Link({pandoc.Str("the"), pandoc.Space(), pandoc.Str("figure"), pandoc.Space(), pandoc.Str("online")}, SITE .. (pages[id] or "") .. "#" .. id))
+        local prev = out[#out] and out[#out].t == "Space" and out[#out - 1] or out[#out]
+        out:insert(pandoc.Link({pandoc.Str((not prev or pandoc.utils.stringify(prev):match("[%.!?]$")) and "The" or "the"), pandoc.Space(), pandoc.Str("figure"), pandoc.Space(), pandoc.Str("online")}, SITE .. (pages[id] or "") .. "#" .. id))
       end
     end
     i = i + 1
@@ -714,7 +715,7 @@ function display.Para(p)
   if pandoc.utils.stringify(p):match("^Links to:%s*Summary") then return {} end                       -- web menu
   local n = #p.content; if n > 1 and p.content[n].t == "Str" and p.content[n].text:match("^%p$") then n = n - 1 end
   local eq, before = p.content[n], n > 2 and p.content[n - 2]
-  if eq and eq.t == "Math" and eq.mathtype == "InlineMath" and #eq.text > 60 and before and before.t == "Str" and before.text:match(":$") then eq.mathtype = "DisplayMath" end      -- "... as follows: (long equation)"
+  if eq and eq.t == "Math" and eq.mathtype == "InlineMath" and #eq.text > 60 and before and before.t == "Str" and before.text:match(":$") then eq.mathtype = "DisplayMath"; if n < #p.content then p.content:remove(n + 1) end end      -- "... as follows: (long equation)"
   local big = false
   for _, x in ipairs(p.content) do
     if x.t == "Span" and tonumber((x.attributes.style or ""):match("font%-size:%s*(%d+)px") or 0) >= 30 then big = true end

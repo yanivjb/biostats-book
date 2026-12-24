@@ -78,7 +78,7 @@ convert <- function(x, prefix, n = 0) {          # x: lines; n: concept checks s
       if (!inherits(p, "call_text")) { text <- paste0(text, p); next }
       fn <- sub("\\(.*", "", p)
       if (fn == "hide") {
-        hidden <- hidden + 1; t <- eval(parse(text = sub("^hide", "identity", p)))
+        hidden <- hidden + 1; t <- eval(parse(text = sub("^hide", "(function(x = \"Answer\", ...) x)", p)))
         t <- sub("^Click (here )?for (the |an )?", "", t); substr(t, 1, 1) <- toupper(substr(t, 1, 1))
         add_ans(cur, paste0("*", t, "*")); next
       }
@@ -182,7 +182,7 @@ for (ch in chapters) {
     head <- if (is.null(b$head)) "Practice questions" else b$head
     out <- c(out, "", if (!is.null(s$setup)) s$setup, "", paste0("## ", head, " {.unnumbered}"), "")
     if (any(grepl("webr-r", b$lines))) {
-      f <- qr_file(paste0("practice-", ch$id), paste0(SITE, s$page, "#", ch$dir, "_summary_practice-questions"), paste("Practice questions, chapter", ch$num))
+      f <- qr_file(paste0("practice-", ch$id), paste0(SITE, s$page, "#", sub(".*#([A-Za-z0-9_-]*practice-questions).*", "\\1", grep("#[A-Za-z0-9_-]*practice-questions", readLines(s$file, warn = FALSE), value = TRUE)[1])), paste("Practice questions, chapter", ch$num))
       dir.create("print/activity/qr", showWarnings = FALSE); file.copy(f, "print/activity/qr", overwrite = TRUE)
       w <- which(r$ask == "<<web-r>>")
       qr <- typ(sprintf("], [#qr-note(%s, %s)])", q(paste0("qr/", basename(f))), q("Run it online")))

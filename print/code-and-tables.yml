@@ -1876,10 +1876,17 @@
   output: true
   why: The two parallel lines come from these three numbers.
 - in: multivariate_viz
+  find: 'lm(prop_hybrid ~ asd_mm + petal_area_mm, data = rils)|>coef()'
+  title: Model coefficients
+  print: result
+  caption: 'Coefficients of the model with two continuous predictors.'
+  digits: 4
+  run: 'lm(prop_hybrid ~ asd_mm + petal_area_mm, data = rils)|>coef()|>kable(col.names = c("term","coefficient"))'
+- in: multivariate_viz
   find: 'kable(col.names = c("term","coefficient"))'
   title: Model coefficients
   print: result
-  caption: 'Coefficients of the additive model.'
+  caption: 'Coefficients of the model with petal color and petal area.'
   digits: 4
 - in: multivariate_viz
   find: 'lm(prop_hybrid ~ petal_color + location, data = rils)$call'

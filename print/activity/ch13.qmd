@@ -82,10 +82,7 @@ ril_data <- readr::read_csv(ril_link) |>
 
 ## Linear regression: Residuals {.unnumbered}
 
-**C2)** **CONCEPT CHECK** Looking at @fig-regression_1, visually estimate $e_3$ (the residual of point three in green) `#blank`{=typst}  
-
-![A scatterplot showing the relationship between petal area and proportion hybrid seeds. The highlighted point in turquoise marks plant 3, used as an example in the residual calculation. This point’s vertical distance from the regression line represents its residual](figs/fig-regression_1-1.svg){#fig-regression_1 width=4.4in}
-
+**C2)** **CONCEPT CHECK** Looking at [the figure online](https://yanivjb.github.io/biostats-book/book_sections/linear_models/regression.html#fig-regression_1), visually estimate $e_3$ (the residual of point three in turquoise) `#blank`{=typst}  
 
 
 
@@ -140,7 +137,7 @@ E.  There are no differences between scientific and statistical models.
 
 
 
-**Q2**  Consider the `R` code and output below. The `(Intercept)` describes:
+**Q2)**  Consider the `R` code and output below. The `(Intercept)` describes:
 
 A.  The mean bill depth of penguins in this dataset.
 B.  The mean bill depth of all penguins.
@@ -182,7 +179,7 @@ lm(bill_length_mm~species, penguins)
 ```
 
 ```r
-# Use this are for calculations
+# Use this area for calculations
 # This is about understanding concepts
 # So do not run linear models here.
 
@@ -262,7 +259,7 @@ filter(penguins,sex == "female",species == "Chinstrap")|>
 
 
 ```r
-# Use this are for calculations
+# Use this area for calculations
 # This is about understanding concepts
 # So do not run linear models here.
 # Calculate correlation, r, as: r = cov(x,y) / (sd(x)*sd(y))
@@ -295,7 +292,7 @@ filter(penguins,sex == "female",species == "Chinstrap")|>
 
 
 
-**Q14 - Q16) More than one explanatory variable.** Use the summaries below to conduct a linear regression that models the *response variable, bill depth, as a function of the explanatory variable, bill length*. 
+**Q14 - Q16) More than one explanatory variable.** Use the plot below for Q14 and Q15. It shows a linear model of the *response variable, bill depth, as a function of two explanatory variables, bill length and sex*, in Gentoo penguins. For Q16 you will build a similar model yourself. 
 
 ```{r}
 #| fig-width: 3.8
@@ -354,4 +351,9 @@ E.  This plot shows that nearly nothing is nearly identical between male and fem
 
 
 
+
+
+```{=typst}
+#counter(heading).update(13)
+```
 

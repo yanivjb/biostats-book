@@ -1,0 +1,338 @@
+# Interactions {#act-interactions}
+
+```{r}
+#| include: false
+PRINT_ROOT <- normalizePath("../..")
+source(file.path(PRINT_ROOT, "print/_figures.R"))
+ggplot2::theme_set(theme_book()); .use_book_plots()
+```
+
+```{=typst}
+#puzzle-title("Crossword", "The slopes have a disagreement")
+#align(center, crossword(("POLYNOMIAL########", "########D######C##", "#M######D######O##", "#A###Q##I####B#N##", "#I#R#U##T####I#D##", "INTERACTION##O#I##", "#E#F#D##V####L#T##", "#F#E#R##E####O#I##", "#F#R#A####S##G#O##", "#E#EXTRAPOLATION##", "#C#N#I####O##C#A##", "#T#C#C#NONPARALLEL", "###E######E##L####",), ("5-0": 8, "11-7": 11, "2-1": 4, "3-5": 5, "0-0": 1, "3-13": 6, "1-15": 3, "8-10": 9, "0-8": 2, "9-3": 10, "4-3": 7), size: 0.315in, solved: false))
+#v(0.4em)
+#columns(2, gutter: 1.6em)[
+#clues("Across", ((1, "A curved regression built from powers of a predictor is called ____ regression."), (8, "When the effect of water depends on genotype, the model needs this term."), (10, "Interpreting group differences at predictor values no organism reached risks this."), (11, "Different treatment-specific slopes on the same axes will appear ____."),))
+#clues("Down", ((2, "A model without interaction terms is often described this way."), (3, "The water effect must be described at a given genotype, rather than as one universal number."), (4, "With interactions, its meaning can be conditional on the other predictor being zero or at a reference level."), (5, "A model with x and x-squared can capture a U-shaped pattern using this term."), (6, "Statistical interaction may be evidence for, but is not automatically equivalent to, this kind of mechanistic interaction."), (7, "An interaction model’s intercepts and main effects depend on this level of a factor."), (9, "The expected response change per x-unit may differ by group when there is an interaction."),))
+]
+```
+
+```{=typst}
+#pagebreak(weak: true)
+#puzzle-title("Word search", "The penguins disagree about everything")
+#text(style: "italic")[#"The answer can depend on where you look."]
+#v(0.4em)
+#align(center)[#wordsearch("PNIELEFFRATEVITEALLERTCIOITCAADDTNDEVNUCIDEPERDS", 8, ((0,9,8,16,17,18,11,4,), (5,6,7,15,22,21,), (29,30,31,23,14,13,12,3,), (2,1,10,19,20,28,27,26,25,24,33,), (40,32,41,42,43,44,37,46,47,), (39,38,45,36,35,34,),), size: 0.44in, solved: false)]
+#v(0.4em)
+#align(center)[#"6 words, including the spangram"]
+#v(1fr)
+#puzzle-title("Connections", "Toothpaste + orange juice")
+#connections(("CORRELATED PREDICTORS", "PARALLEL LINES", "CHOICE OF UNITS", "EFFECT DEPENDS", "X EQUALS ZERO", "OMITTED CONFOUNDER", "GROUP DIFFERENCE CHANGES", "REFERENCE GROUP", "COMMON SLOPE", "TYPE I SS", "CROSSING LINES", "SAME GROUP DIFFERENCE", "EFFECTS ADD", "DIFFERENT SLOPES", "CODING CHOICES", "EXTRAPOLATION",))
+#v(1fr)
+#pagebreak(weak: true)
+```
+
+
+```{r}
+#| include: false
+library(dplyr)
+library(readr)
+ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+rils <- readr::read_csv(ril_link) |>
+  dplyr::select(ril, prop_hybrid, petal_area_mm, asd_mm, location, petal_color) |>
+  na.omit()
+```
+
+## Interactions in linear models: **Finding $\hat{Y_i}$** {.unnumbered}
+
+
+**Q1)** The predicted proportion of hybrid seeds for a RIL with a petal area of $100\ \text{mm}^2$ and an ASD of $0.5\ \text{mm}$ is `#blank`{=typst}
+
+
+
+
+**Q2)** The predicted proportion of hybrid seeds for a RIL with a petal area of $30\ \text{mm}^2$ and an ASD of $2.0\ \text{mm}$ is `#blank`{=typst}
+
+
+
+
+**Q3)** The predicted proportion of hybrid seeds for a RIL with a petal area of $100\ \text{mm}^2$ and an ASD of $2.0\ \text{mm}$ is `#blank`{=typst}
+
+
+
+
+```{r}
+#| include: false
+source("../../_plot_style.R")
+```
+
+## Practice questions {.unnumbered}
+
+
+Try these questions using the penguins data.
+
+### Setup
+
+```{r, echo=FALSE}
+#| message: false
+#| warning: false
+library(dplyr)
+library(ggplot2)
+library(knitr)
+library(broom)
+library(car)
+library(emmeans)
+library(honestlm)
+library(modelbased)
+data(penguins, package = "datasets")
+penguins <- penguins |>
+  filter(!is.na(sex),!is.na(body_mass),!is.na(flipper_len), !is.na(species))
+
+penguin_model <- lm(body_mass ~ sex + species + sex:species, data = penguins)
+```
+
+```{r}
+#| column: page-right
+penguin_additive_model    <- lm(body_mass ~ sex + species, data = penguins)
+penguin_interaction_model <- lm(body_mass ~ sex + species + sex:species, data = penguins)
+```
+
+
+**Q1)** The `sex:species` interaction in `penguin_interaction_model` asks whether
+
+A.  Male penguins are heavier than female penguins.
+B.  Penguin species differ in average body mass.
+C.  The male-female difference in body mass differs among species.
+D.  The proportion of males and females differs among species.
+
+
+
+
+#### Consider the coefficients from the models
+
+##### **Additive model**
+
+
+```{=typst}
+#grid(columns: (1fr, 0.9in), gutter: 0.8em, align: horizon, [
+```
+
+```r
+# Additive model math here
+# Female Gentoo
+# Male Gentoo
+```
+
+```{=typst}
+], [#qr-note("qr/practice-interactions.png", "Run it online")])
+```
+
+
+
+
+```{r}
+#| echo: false
+#| column: page-right
+coef(penguin_additive_model) |> 
+  round() |> 
+  t() |> 
+  kable()
+```
+
+
+
+
+**Q2)** For the additive model, predict the mean body mass of a **Female Gentoo penguin**: $\widehat{Y}_{\text{female Gentoo}}$ = `#blank`{=typst}
+
+**Q3)** For the additive model, predict the mean body mass of a **Male Gentoo penguin**: $\widehat{Y}_{\text{male Gentoo}}$ = `#blank`{=typst}
+
+
+
+##### **Interaction model**
+
+
+
+```r
+# Interaction model math here
+# Female Gentoo
+# Male Gentoo
+```
+
+```{r}
+#| echo: false
+#| column: page-right
+coef(penguin_interaction_model) |> 
+  round() |> 
+  t() |> 
+  kable()
+```
+
+
+
+**Q4)** For the interaction model, predict the mean body mass of a **Female Gentoo penguin**: $\widehat{Y}_{\text{female Gentoo}}$ = `#blank`{=typst}
+
+**Q5)** For the interaction model, predict the mean body mass of a **Male Gentoo penguin**: $\widehat{Y}_{\text{male Gentoo}}$ = `#blank`{=typst}
+
+
+### Visualizing the interaction
+
+```{r}
+#| fig-width: 3.8
+#| fig-height: 2.1
+#| out-width: "3.8in"
+#| dev: svglite
+#| echo: false
+#| label: fig-intq
+#| fig-cap: "Body mass by sex and species in the penguins data. Points show observed penguins. Large points show group means."
+#| fig-alt: "A plot of penguin body mass by sex, with separate colors for species. Points show individual penguins and larger points show group means."
+penguins |>
+  ggplot(aes(x = sex, y = body_mass, color = species)) +
+  geom_jitter(width = 0.12, alpha = 0.45) +
+  stat_summary(fun = mean, geom = "point", size = 3, aes(group = 1), color = "black", alpha = .3) +
+  stat_summary(fun = mean, geom = "line", aes(group = 1), color = "black", linetype = 2) +
+  labs(
+    x = "Sex",
+    y = "Body mass (g)",
+    color = "Species"
+  )+
+  facet_wrap(~species, nrow = 1)+
+  theme(legend.position = "none")
+```
+
+
+**Q6)** Which aspect of @fig-intq suggests an interaction between sex and species?
+
+A.  That body mass differs by species.
+B.  That body mass differs by sex, i.e. the line connecting male and female means has a non-zero slope.
+C.  That the line connecting male and female means is steeper for Gentoo penguins than for Adelie and Chinstrap penguins.
+D.  Such plots do not convey information about interactions.
+
+
+
+### Testing the interaction
+
+```{r}
+library(car)
+Anova(penguin_interaction_model, type = "II")
+```
+
+
+**Q7)** Why did we use `car::Anova()` rather than base R's `anova()` here?
+
+A.  Because base Rs anova() uses sequential Type I sums of squares, so results can depend on the order of terms in the model.
+B.  Because base R cannot fit models with interactions.
+C.  Because anova() assumes that residuals are normally distributed.
+D.  Because car::Anova() proves that the interaction is causal.
+
+
+**Q8)** The small p-value for `sex:species` means we reject the null that
+
+A.  Male and female penguins have the same average body mass.
+B.  All penguin species have the same average body mass.
+C.  Sex and species are independent.
+D.  The sex difference in body-mass is identical across species.
+
+
+
+
+#### Consider summary() output
+
+```{r}
+summary(penguin_interaction_model)
+```
+
+
+
+**Q9)** Consider the `(Intercept)` p-value.   
+
+- **Q9.A)** This tests the null hypothesis that
+
+A.  The mean body mass of female Adelie penguins is zero.
+B.  The mean body mass of all penguins is zero.
+C.  Sex has no association with body mass.
+D.  Species has no association with body mass.
+
+- **Q9.B)** This test is silly because
+
+A.  Female Adelie penguins are not the reference group.
+B.  We already know penguins do not have an average body mass of zero grams.
+C.  Intercepts cannot be estimated in models with interactions.
+D.  A small intercept p-value means the model is wrong.
+
+
+**Q10)** Why should we be cautious about interpreting the *speciesChinstrap* p-value from *summary(penguin_interaction_model)*? **NOTE:** *Find all correct answers*
+
+A.  It is only one reference-level comparison, not a test of the whole species term.
+B.  Main effects require extra care when interactions are in the model.
+C.  It does not account for the fact that we might make multiple species comparisons.
+D.  Because Chinstrap penguins were randomly assigned to species.
+
+
+
+
+
+
+
+
+### emmeans output
+
+Consider the following output from [`emmeans()`](https://rvlenth.github.io/emmeans/) (I know we used [modelbased](https://easystats.github.io/modelbased/), but I like the warnings emmeans provides). 
+
+
+```{r}
+#| echo: false
+emmeans(penguin_interaction_model, pairwise ~ sex)$contrasts
+```
+
+
+
+```{r}
+#| echo: false
+emmeans(penguin_interaction_model, pairwise ~ species)$contrasts
+```
+
+
+**Q11)** Why does *emmeans()* warn that the sex comparison "may be misleading due to involvement in interactions"?
+
+A.  Because sex cannot be included in a model with species.
+B.  Because the sex effect is not statistically significant.
+C.  Because the estimated sex difference is averaged over species, even though the sex difference differs somewhat among species.
+D.  Because emmeans() cannot calculate contrasts for categorical variables.
+
+
+**Q12)** With the caveat above in mind, is it reasonable to say that males are heavier than females?
+
+A.  No, because any interaction makes main effects meaningless.
+B.  Yes, but we should also say that the size of the male-female difference varies among species.
+C.  Yes, and the interaction means the male-female difference is exactly the same in every species.
+D.  No, because female Gentoo penguins have a greater body mass than male Chinstrap penguins.
+
+
+**Q13)** The *female - male* contrast from *emmeans(penguin_interaction_model, pairwise ~ sex)* estimates
+
+A.  The sex difference for reference group (Adelie penguins) only.
+B.  The sex difference averaged over species.
+C.  The sex:species interaction term.
+
+
+**Q14)** Why does the non-significant *Adelie - Chinstrap* contrast from *emmeans(..., pairwise ~ species)* differ from the significant *speciesChinstrap* p-value in *summary(penguin_interaction_model)*? (**NOTE:** *Find the two correct answers*)
+
+A.  The emmeans() contrast compares Adelie and Chinstrap averaged over sex, while speciesChinstrap compares female Chinstrap to female Adelie.
+B.  The emmeans() contrast tests sex, while speciesChinstrap tests body mass.
+C.  The emmeans() p-value is adjusted by Tukey's method, while the speciesChinstrap p-value is not.
+D.  They are the same test, so one of them must be wrong.
+E.  Sampling error - these values are influenced by chance.
+
+
+**Q15)**  Which of the following are linear models?
+
+A.  Modeling blood glucose in lizards kept at warm vs. cool temperatures.
+B.  Modeling algal growth as a function of nutrient concentration allowing for a hump or trough in this relationship.
+C.  Modeling tadpole growth as a function of pond after adjusting for initial body size.
+D.  Modelling the different effect of fertilizer on plant height in wet and dry soil.
+E.  Modeling (log-transformed) metabolic rate as a function of (log-transformed) body mass.
+F.  All of the above.
+
+
+
+

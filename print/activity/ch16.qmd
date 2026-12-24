@@ -1,0 +1,409 @@
+# Comparing Two Means {#act-two_ts}
+
+```{r}
+#| include: false
+PRINT_ROOT <- normalizePath("../..")
+source(file.path(PRINT_ROOT, "print/_figures.R"))
+ggplot2::theme_set(theme_book()); .use_book_plots()
+```
+
+```{=typst}
+#puzzle-title("Crossword", "Two groups walk into a lab")
+#align(center, crossword(("BOXPLOT########", "###R######I####", "###E######NULL#", "###C####D#T####", "###I##PAIRED#V#", "###S####F#R##A#", "###I####F#V##R#", "##HOMOSCEDASTIC", "###N####R#L##A#", "####POOLED###N#", "########N#WELCH", "########C####E#", "INDEPENDENT####",), ("10-10": 10, "9-4": 9, "12-0": 11, "3-8": 5, "7-2": 8, "4-6": 6, "0-0": 1, "1-10": 3, "2-10": 4, "4-13": 7, "0-3": 2), size: 0.315in, solved: false))
+#v(0.4em)
+#columns(2, gutter: 1.6em)[
+#clues("Across", ((1, "One earlier way to see group centers and spreads before testing."), (4, "When comparing two independent means, the reference claim is a ____ difference of zero."), (6, "If each plant is measured both before and after treatment, use a ____ analysis instead."), (8, "Describes groups with equal population error variance."), (9, "Combining group variability under an equal-variance assumption gives this estimator."), (10, "The default two-independent-group t approach when the population variances may differ."), (11, "Two different sets of randomly sampled plants are this kind of group, not paired by default."),))
+#clues("Down", ((2, "A large estimated difference with a broad CI may have low ____ despite scientific interest."), (3, "Can show which differences remain plausible, rather than only a rejection decision."), (5, "Subtract the two group means to estimate the contrast of interest."), (7, "If this differs markedly between groups, Welch is often safer than pooled t."),))
+]
+```
+
+```{=typst}
+#pagebreak(weak: true)
+#puzzle-title("Word search", "The twins who refused to be independent")
+#text(style: "italic")[#"How many independent pieces of information?"]
+#v(0.4em)
+#align(center)[#wordsearch("TNEROREDCONRELIPEWELFFOAIHCIEDPONEPDHNTADENDECTM", 8, ((35,27,20,21,12,11,2,1,8,16,), (17,18,19,26,25,), (24,32,40,33,34,41,42,43,44,37,46,), (47,39,38,45,36,28,29,), (30,31,22,13,6,7,), (15,23,14,5,4,3,10,9,0,),), size: 0.44in, solved: false)]
+#v(0.4em)
+#align(center)[#"6 words, including the spangram"]
+#v(1fr)
+#puzzle-title("Connections", "Who gets a t-test?")
+#connections(("NULL MODEL", "ADJUSTED DF", "DIFFERENCE SCORES", "UNEQUAL VARIANCES", "N MINUS ONE DF", "INDEPENDENT GROUPS", "WITHIN-PAIR CHANGE", "MATCHED PAIRS", "MEAN MINUS NULL", "HYPOTHESIZED MEAN", "T RATIO", "SAME PEOPLE TWICE", "CONFIDENCE INTERVAL", "SEPARATE SDs", "STANDARD ERROR", "ONE SAMPLE",))
+#v(1fr)
+#pagebreak(weak: true)
+```
+
+
+```{r}
+#| include: false
+library(knitr)
+library(dplyr)
+library(readr)
+library(stringr)
+library(DT)
+library(webexercises)
+library(ggplot2)
+library(tidyr)
+source("../../_common.R") 
+source("../../_plot_style.R")
+```
+
+## Visualizing two groups: Histogram Practice {.unnumbered}
+
+
+**C1)** **Before starting these questions, change the number or width of bins to find a reasonable "smoothing"**. 
+
+**Q1.** Which of the following is **FALSE**?
+
+A.  More white-flowered plants received very few pollinator visits than pink-flowered genotypes.
+B.  More pink-flowered genotypes received many pollinator visits than white-flowered plants
+C.  Within each group the data are normal-ish.
+D.  In both groups, the data are right skewed - with most genotypes receiving few visits and a small number receiving many visits.
+
+
+**Q2.** Because on average pink-flowered genotypes receive more pollinator visits than white-flowered genotypes, the data appear bimodal before considering petal color.    `#tf`{=typst}
+
+
+
+
+**Q3.** Visually approximate the binwidth for the data shown in [the figure online](https://yanivjb.github.io/biostats-book/book_sections/two_ts/2groupviz.html#fig-q).  `#blank`{=typst}
+
+
+```{r}
+#| include: false
+library(knitr)
+library(dplyr)
+library(readr)
+library(stringr)
+library(DT)
+library(webexercises)
+library(ggplot2)
+library(tidyr)
+source("../../_common.R") 
+source("../../_plot_style.R")
+```
+
+## Visualizing two groups: Density plot practice {.unnumbered}
+
+
+**C2)** **Use your R efforts and [the figure online](https://yanivjb.github.io/biostats-book/book_sections/two_ts/2groupviz.html#fig-q2) below to answer the following questions:**   
+ 
+**Q4.** `geom_density(adjust =0.3, alpha= 1)` makes
+
+A.  Plot A
+B.  Plot B
+C.  Neither plot
+
+
+**Q5.**`geom_density(adjust =1, alpha= 1)` makes
+
+A.  Plot A
+B.  Plot B
+C.  Neither plot
+
+
+**Q6.** `geom_density(adjust= 3, alpha= 0.1)` makes
+
+A.  Plot A
+B.  Plot B
+C.  Neither plot
+
+
+```{r}
+#| include: false
+library(knitr)
+library(dplyr)
+library(readr)
+library(stringr)
+library(DT)
+library(webexercises)
+library(ggplot2)
+library(tidyr)
+library(gt)
+source("../../_common.R") 
+```
+
+## Two-sample t-test: Testing the null of equal means {.unnumbered}
+
+**C3)** **Review:** Why do we multiply our p-value by two?
+
+A.  Because p-values from t-tests are biased to be too low
+B.  To capture both ways in which the data could deviate from the null
+C.  We shouldn't. Yaniv messed up
+
+
+```{r}
+#| include: false
+library(webexercises)
+library(dplyr)
+library(knitr)
+library(infer)
+library(ggplot2)
+library(DT)
+
+source("../../_plot_style.R")
+```
+
+## Practice questions {.unnumbered}
+
+
+
+
+
+
+**SETUP:** *There are plenty of reasons to choose your partner carefully. In much of the biological world a key reason is "evolutionary fitness" - presumably organisms evolve to choose mates that will help them make more (or healthier) children. This could, for example, explain Kermit’s resistance in one of the more complex love stories of our time, as frogs and pigs are unlikely to make healthy children.*  
+
+*To evaluate this idea @swierk2019, identified a male's top choice out of two female wood frogs and then had them mate with the preferred or unpreferred female, and counted the number of hatched eggs.*
+
+The R code below loads the data. It is meant to be loaded onto this console below too, but if something goes wrong, just paste this into your R console outside of this book
+
+```{r}
+#| message: false
+#| warning: false
+library(dplyr);    library(readr);  library(ggplot2);   library(janitor)
+frog_link <- "https://raw.githubusercontent.com/ybrandvain/biostat/master/data/Swierk_Langkilde_BEHECO_1.csv"
+frogs <- read_csv(frog_link) |>
+  clean_names()
+```
+
+```{r}
+#| echo: false
+#| column: page-right
+datatable(frogs, options = list(pageLength = 4))
+```
+
+
+
+
+
+
+
+```{=typst}
+#grid(columns: (1fr, 0.9in), gutter: 0.8em, align: horizon, [
+```
+
+```r
+ggplot(frogs, aes( x = treatment, 
+                   y = hatched_eggs, 
+                   color = treatment)) +
+    geom____()   +
+    stat_summary(fun.data = "mean_cl_normal", 
+                 color = "black", 
+                 geom = "errorbar", 
+                 width = .3) +
+  theme(legend.position = "none")
+```
+
+```{=typst}
+], [#qr-note("qr/practice-two_ts.png", "Run it online")])
+```
+
+
+**Q1.** Complete the code above, what pattern do you see?
+
+A.  Similar numbers (or slight differences) of hatched eggs in preferred and nonpreferred treatments
+B.  Way more hatched eggs in the preferred treatment
+C.  Way more hatched eggs in the nonpreferred treatment
+
+
+
+
+```{r}
+#| fig-width: 3.8
+#| fig-height: 2.1
+#| out-width: "3.8in"
+#| dev: svglite
+#| echo: false
+#| message: false
+#| warning: false
+#| label: fig-hists
+#| fig-cap: "Histograms of the number of hatched eggs across treatments. (A) Distribution when pooling both treatments together. (B) Distributions shown separately for the nonpreferred and the preferred treatments."
+#| fig-alt: "Panel A shows a histogram of hatched eggs across all treatments, with most values clustered around 250 but spread up to 1000. Panel B splits this into two histograms: the nonpreferred treatment (red, left) with a broader, flatter spread, and the preferred treatment (teal, right) with a strong peak near 250 hatched eggs. Both panels use the same x-axis (0–1000 hatched eggs) and y-axis (count)."
+library(patchwork)
+
+A <- ggplot(frogs|>mutate(t = "both treatments"), aes( x = hatched_eggs)) +
+    geom_histogram(bins = 16, color = "white")  +
+    facet_wrap(~t)+
+    scale_x_continuous(breaks = c(0,500))
+
+B <- ggplot(frogs, aes( x = hatched_eggs, fill = treatment)) +
+    geom_histogram(bins = 16, color = "white")  +
+    facet_wrap(~treatment)+
+    scale_x_continuous(breaks = c(0,500))+
+  theme(legend.position = "none")
+
+A + B  + 
+  plot_layout(widths = c(1,2))+
+  plot_annotation(tag_levels = "A")
+```
+
+
+
+
+**Q2.** Consider @fig-hists, above. Which plot is more useful to evaluate the normality assumption of the two sample t-test?
+
+
+A.  A) Both treatments combined.
+B.  B) Separate data by treatment.
+C.  It depends, you should integrate information from both.
+D.  Neither plot is appropriate
+
+
+
+
+
+
+```r
+frogs |> 
+  group_by(treatment)|>
+  summarise(MEAN = mean(hatched_eggs),
+            VAR  = var(hatched_eggs),
+            N    = n())
+```
+
+
+**Q3.** Consider the output of the code above. Should you feel comfortable assuming equal variance?
+
+A.  Yes
+B.  No
+C.  Maybe
+D.  I don't know (I need to run a statistical test to evaluate this assumption)
+E.  Can you repeat the question?
+
+
+
+
+
+
+**Q4.** For now we'll go on with a t-test approach, regardless. So find the pooled variance in the R interface above `#blank`{=typst}
+
+
+
+
+
+
+
+
+**Q5.** Given the answers above, characterize this effect size. 
+
+
+
+A.  Not worth reporting (Cohen's D is less than 0.01)
+B.  Tiny	(Cohen's D is between 0.01 and 0.20)
+C.  Small	(Cohen's D is between 0.20 and 0.50)
+D.  Medium	(Cohen's D is between 0.50 and 0.80)
+E.  Large	(Cohen's D is between 0.80 and 1.20)
+F.  Very large	(Cohen's D is between 1.20 and 2.00)
+G.  Huge	(Cohen's D is greater than 2.00)
+
+
+
+
+
+
+**Q6.**  From this Cohen's D value, we conclude that:
+
+
+A.  We should reject the null hypothesis
+B.  We should fail to reject the null hypothesis
+C.  The null is false
+D.  The null is true
+E.  Even if statistically significant, this effect size would be practically negligible.
+
+
+
+**Q7** State the null hypothesis
+
+```{=typst}
+#write-lines(5)
+```
+
+
+
+
+**Q8** State the alternative hypothesis
+
+```{=typst}
+#write-lines(5)
+```
+
+
+
+
+
+
+
+```r
+# Run  a two sample t-test here. 
+# Note for this case assume equal variance
+
+```
+
+
+
+**Q9.** Which values are NOT IN the 95% confidence interval of the difference (i.e. nonpreferred - preferred) select all that apply:
+
+
+A.  \-92
+B.  \-42
+C.  2
+D.  52
+E.  102
+F.  152
+G.  202
+H.  252
+
+
+
+ 
+
+
+**Q10)** The output of the code above shows a p-value of $\approx 0.30$, so we fail to reject the null hypothesis. The output also shows a t-value of $\approx 1$. 
+
+**Q10A)** If all I knew was that $t \approx  1$, but did not know the degrees of freedom, would I be able to reject the null at $\alpha = 0.05$?
+
+A.  Yes
+B.  No
+C.  Can't tell you without the degrees of freedom.
+
+
+**Q10B)** Say for a different dataset I knew that $t = 2$ (rather than one) but did not know the degrees of freedom, would I be able to reject the null at $\alpha = 0.05$?
+
+A.  Yes
+B.  No
+C.  Can't tell you without the degrees of freedom.
+
+
+
+ 
+
+
+**Q11.** We fail to reject the null hypothesis. This means the null is
+
+A.  TRUE
+B.  FALSE
+C.  I dont know
+
+
+
+
+
+
+**Q12.** If you had to make a bet, the safer bet in this case is that the null hypothesis is
+
+A.  TRUE
+B.  FALSE
+
+
+
+
+
+ 
+
+
+
+
+
+```{=typst}
+#counter(heading).update(16)
+```
+
