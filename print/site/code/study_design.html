@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code and data: 12. Study Design</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#222}h1{font-size:1.5rem}h2{font-size:1.05rem;margin:1.6rem 0 .4rem}pre{background:#f5f6f4;border-left:3px solid #3A5F0B;padding:.8rem 1rem;overflow-x:auto;font-size:.85rem;line-height:1.45}a{color:#3A5F0B}</style></head><body>
+<h1>Code and data for 12. Study Design</h1>
+<h2>Load packages and data</h2>
+<pre><code>library(tidyverse)
+library(infer)
+
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+rils &lt;- readr::read_csv(ril_link) |&gt;
+  dplyr::select(ril, prop_hybrid, petal_area_mm, asd_mm, location, petal_color) |&gt;
+  na.omit()</code></pre>
+<h2>Links in this chapter</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Holliday_junction">wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Reinforcement_(speciation">Reinforcement</a></li>
+<li><a href="https://www.wnycstudios.org/podcasts/radiolab/segments/91540-pinpointing-the-placebo-effect">Radiolab</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Ecological_validity">ecological validity</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Dan_Patrick_(sportscaster">Dan Patrick</a></li>
+<li><a href="https://www.espn.com/media/2000/q2/dan_000723contain.wav">catchphrase</a></li>
+<li><a href="https://online.stat.psu.edu/stat502/lesson/7/7.3">Randomized Complete Block Design</a></li>
+<li><a href="https://www.stat.ubc.ca/~rollin/stats/ssize/n2.html">this one from UBC</a></li>
+<li><a href="https://cran.r-project.org/web/packages/pwr/index.html">pwr</a></li>
+<li><a href="https://dcr-unibe-ch.github.io/presize/">R package</a></li>
+<li><a href="https://shiny.ctu.unibe.ch/presize/">webapp</a></li>
+<li><a href="https://en.wikipedia.org/wiki/DeLorean_time_machine">DeLorean</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Multiverse">alternative worlds</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Richard_Feynman">Richard Feynman</a></li>
+<li><a href="https://calteches.library.caltech.edu/51/2/CargoCult.htm">Caltech commencement address</a></li>
+</ul>
+</body></html>

@@ -1,0 +1,271 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code and data: 20. Multiple Predictors</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#222}h1{font-size:1.5rem}h2{font-size:1.05rem;margin:1.6rem 0 .4rem}pre{background:#f5f6f4;border-left:3px solid #3A5F0B;padding:.8rem 1rem;overflow-x:auto;font-size:.85rem;line-height:1.45}a{color:#3A5F0B}</style></head><body>
+<h1>Code and data for 20. Multiple Predictors</h1>
+<h2>Load packages and data</h2>
+<pre><code>library(tidyverse)
+library(infer)
+
+hz_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
+clarkia_hz &lt;- read_csv(hz_link)|&gt; 
+  select(-weighted)|&gt;
+  rename(admix_proportion = `cutoff0.9`) |&gt;
+  filter(!is.na(admix_proportion))|&gt;
+  clean_names() |&gt;
+  mutate(site = if_else(site == "SAW", "SR", site)) |&gt;
+  filter(subsp=="P")|&gt;
+  mutate(site = fct_reorder(site, mean_petal_area_sq_cm))</code></pre>
+<h2>Proportion hybrid seed increases with ASD</h2>
+<pre><code>lm(prop_hybrid ~ asd_mm, 
+   data = rils) </code></pre>
+<h2>White-flowered RILs have smaller ASD than pink-flowered RILs</h2>
+<pre><code>lm(asd_mm ~ petal_color, 
+   data = rils) </code></pre>
+<h2>ASD increases with petal area</h2>
+<pre><code>lm(asd_mm ~ petal_area_mm, 
+   data = rils) </code></pre>
+<h2>Adjusting for petal color</h2>
+<pre><code>lm(prop_hybrid ~ petal_color + asd_mm, data = rils) </code></pre>
+<h2>Adjusting for petal area</h2>
+<pre><code>lm(prop_hybrid ~ petal_area_mm + asd_mm, data = rils) </code></pre>
+<h2>Three predictors</h2>
+<pre><code>lm(prop_hybrid ~ petal_area_mm + asd_mm + petal_color, data = rils) </code></pre>
+<h2>Four predictors</h2>
+<pre><code>lm(prop_hybrid ~ location + petal_area_mm + petal_color + asd_mm, data = rils) </code></pre>
+<h2>Always Be Visualizing!</h2>
+<pre><code>library(remotes)         
+install_github("yanivjb/honestlm")  # To get my package</code></pre>
+<h2>Always Be Visualizing!</h2>
+<pre><code>library(honestlm)                   # To load my package</code></pre>
+<h2>A continuous and categorical explanatory variable</h2>
+<pre><code>library(honestlm)
+ggplot(rils, aes(x = asd_mm, y = prop_hybrid, color = petal_color)) +
+  geom_point() +
+  geom_lm_smooth()</code></pre>
+<h2>Two categorical explanatory variables</h2>
+<pre><code>library(honestlm)
+rils |&gt;
+  ggplot(aes(x = petal_color, y = prop_hybrid, color = petal_color)) +
+  geom_jitter() +
+  facet_wrap(~location, nrow = 1) +
+  stat_lm_means(color = "black") </code></pre>
+<h2>Two continuous explanatory variables</h2>
+<pre><code>library(honestlm)
+av_data &lt;- av_transform(rils,
+        y = prop_hybrid,
+        x = asd_mm, 
+        adjust = c(petal_area_mm, petal_color)) 
+
+ggplot(av_data,aes(x = .adjusted_asd_mm, y = .adjusted_prop_hybrid))+
+  geom_point() +
+  geom_smooth(method = "lm")+  
+  av_labs(av_data)</code></pre>
+<h2>Multiple regression assumes no multicollinearity</h2>
+<pre><code>library(car)
+lm(prop_hybrid ~ petal_area_mm + petal_color + asd_mm , data = rils) |&gt;
+    vif()</code></pre>
+<h2>Multiple regression assumes no multicollinearity</h2>
+<pre><code>library(car)
+lm(prop_hybrid ~ petal_area_mm + petal_color + asd_mm + location, data = rils) |&gt;
+    vif()</code></pre>
+<h2>Evaluating other assumptions</h2>
+<pre><code> rils |&gt; 
+     group_by(ril) |&gt; 
+     tally()|&gt;
+     ggplot(aes(x = n))+
+     geom_histogram()</code></pre>
+<h2>Evaluating other assumptions</h2>
+<pre><code>library(ggfortify)
+lm(prop_hybrid ~ petal_area_mm + petal_color + location + asd_mm, data = rils)|&gt;
+  autoplot(nrow=1)</code></pre>
+<h2>Model coefficients</h2>
+<pre><code>lm(prop_hybrid ~ petal_area_mm + petal_color+ asd_mm, data = rils) |&gt; 
+  coef()</code></pre>
+<h2>Standardizing continuous explanatory variables</h2>
+<pre><code>lm(scale(prop_hybrid) ~ scale(petal_area_mm) + scale(asd_mm) + petal_color, data = rils)</code></pre>
+<h2>Partial $R^2$ as a measure of effect size.</h2>
+<pre><code>full_model &lt;- lm( prop_hybrid ~ petal_area_mm + asd_mm + petal_color +location, data = rils)
+
+drop1(full_model)</code></pre>
+<h2>Partial $R^2$ as a measure of effect size.</h2>
+<pre><code>drop1(full_model)|&gt; 
+  dplyr::select(RSS )|&gt;
+  as_tibble(rownames = "term")|&gt;
+  mutate(partial_r2 = 1 - min(RSS) / RSS)</code></pre>
+<h2>[partial_r2()](https://yanivjb.github.io/honestlm/reference/partial_r2.html)  in  [honestlm](https://yanivjb.github.io/honestlm/index.html)</h2>
+<pre><code>library(honestlm)
+partial_r2(full_model)</code></pre>
+<h2>Calculating $SS_\text{term}$</h2>
+<pre><code>library(broom)
+
+full_model     &lt;- lm(prop_hybrid ~  asd_mm + petal_color + petal_area_mm + location, data = rils )
+reduced_model  &lt;- lm(prop_hybrid ~ petal_color + petal_area_mm + location, data = rils )
+
+ss_model_full &lt;- augment(full_model) |&gt; 
+  summarize(ss_model_full = sum((.fitted - mean(prop_hybrid))^2))|&gt;
+  pull()
+
+ss_model_reduced &lt;- augment(reduced_model)  |&gt; 
+  summarize(ss_model_reduced = sum((.fitted - mean(prop_hybrid))^2))|&gt;
+  pull()
+
+ss &lt;- tibble(ss_model_full  , ss_model_reduced  ) |&gt;
+  mutate(ss_asd = ss_model_full - ss_model_reduced)</code></pre>
+<h2>Calculating $SS_\text{term}$</h2>
+<pre><code>ss_error_full &lt;- augment(full_model) |&gt; 
+  summarize(ss_error_full = sum((.fitted - prop_hybrid)^2))|&gt;
+  pull()
+
+ss_asd        &lt;- pull(ss,ss_asd )
+df_asd        &lt;- 1
+ms_asd        &lt;- ss_asd / df_asd
+ss_error      &lt;- ss_error_full
+df_error      &lt;- df.residual(full_model)
+ms_error      &lt;- ss_error  / df_error
+f_val         &lt;- ms_asd / ms_error
+p_val         &lt;- pf(f_val, df_asd, df_error,lower.tail = FALSE)
+
+tibble(ss_asd, df_asd, ms_asd, ss_error, df_error, ms_error, f_val, p_val)</code></pre>
+<h2>The [Anova()](https://search.r-project.org/CRAN/refmans/car/html/Anova.html) function can use Type II Sums of Squares</h2>
+<pre><code>library(car)
+lm(prop_hybrid ~  asd_mm + petal_color + petal_area_mm + location, data = rils ) |&gt;
+  Anova(type = "II")</code></pre>
+<h2>Watch out for Type I Sums of Squares</h2>
+<pre><code>lm(prop_hybrid ~  asd_mm + petal_color + petal_area_mm + location, data = rils ) |&gt;
+    anova()</code></pre>
+<h2>Watch out for Type I Sums of Squares</h2>
+<pre><code>lm(prop_hybrid ~   petal_color + petal_area_mm + location + asd_mm, data = rils ) |&gt;
+    anova()</code></pre>
+<h2>Post-hoc tests</h2>
+<pre><code>library(emmeans)
+location_means &lt;- emmeans(full_model, ~ location)
+
+emmeans(full_model, ~ location) |&gt;
+  contrast(method = "pairwise", adjust = "tukey")</code></pre>
+<h2>Uncertainty</h2>
+<pre><code>library(broom)
+library(dplyr)
+
+full_model &lt;- lm(prop_hybrid ~  asd_mm + petal_color + petal_area_mm + location, data = rils )
+
+# Because tidy provides a column called `p.value` which can mislead us, 
+# I make sure we don't  see it with select(-p.value). 
+
+# I also rename the column `statistic` to t.value, so its meaning is more obvious 
+
+broom::tidy(full_model, conf.int = TRUE)|&gt; 
+  dplyr::select(-p.value)|&gt;
+  rename(t.value = statistic)</code></pre>
+<h2>Uncertainty in model-adjusted means</h2>
+<pre><code>library(emmeans)
+emmeans(full_model, ~ location)</code></pre>
+<h2>Uncertainty in model-adjusted means</h2>
+<pre><code>emmeans(full_model, ~ petal_color)</code></pre>
+<h2>Uncertainty in model-adjusted means</h2>
+<pre><code>rils |&gt; 
+  group_by(petal_color)|&gt; 
+  summarise(simple_mean = mean(prop_hybrid))</code></pre>
+<h2>Uncertainty in model-adjusted means</h2>
+<pre><code>library(modelbased)
+col_est &lt;- estimate_means(full_model, by="petal_color")
+col_est</code></pre>
+<h2>Visualizing uncertainty in estimates</h2>
+<pre><code>library(modelbased)</code></pre>
+<h2>Visualizing uncertainty in a continuous explanatory variable</h2>
+<pre><code>estimate_means(full_model, by = "petal_area_mm") |&gt;
+  plot()</code></pre>
+<h2>Visualizing uncertainty by levels of a categorical explanatory variable</h2>
+<pre><code>estimate_means(full_model, by = "location") |&gt;
+  plot()</code></pre>
+<h2>Visualizing uncertainty by two categorical explanatory variables</h2>
+<pre><code>estimate_means(full_model, by = c("location", "petal_color")) |&gt;
+  plot()</code></pre>
+<h2>Visualizing uncertainty by many explanatory variables</h2>
+<pre><code>estimate_means(full_model,
+  by = c("petal_area_mm", "petal_color", "location")) |&gt;
+  plot()</code></pre>
+<h2>Getting started with multiple regression</h2>
+<pre><code>library(car)
+library(ggplot2)
+library(dplyr)
+library(honestlm)
+library(emmeans)
+library(modelbased)
+library(parameters)
+library(broom)
+penguins &lt;- penguins |&gt;
+  filter(!is.na(sex),!is.na(body_mass),!is.na(flipper_len))</code></pre>
+<h2>Model building</h2>
+<pre><code>full_model &lt;- lm(flipper_len ~ body_mass  + species +  sex, data = penguins)
+coef(full_model)</code></pre>
+<h2>Evaluating assumptions</h2>
+<pre><code>vif(full_model)</code></pre>
+<h2>Evaluating assumptions</h2>
+<pre><code>plot(full_model)</code></pre>
+<h2>Parsing effect sizes</h2>
+<pre><code>partial_r2(full_model)</code></pre>
+<h2>Evaluating significance</h2>
+<pre><code>Anova(full_model, type = "II")</code></pre>
+<h2>Evaluating significance</h2>
+<pre><code>emmeans(full_model, ~ species) |&gt;
+  contrast(method = "pairwise", adjust = "tukey")</code></pre>
+<h2>Summarizing uncertainty</h2>
+<pre><code>model_parameters(full_model)</code></pre>
+<h2>Ignore these p-values</h2>
+<pre><code>estimate_means(full_model, by="sex")</code></pre>
+<h2>Ignore these p-values</h2>
+<pre><code>estimate_means(full_model, by="species")</code></pre>
+<h2></h2>
+<pre><code>lm(prop_hybrid ~ petal_area_mm + petal_color + asd_mm, data = rils) </code></pre>
+<h2></h2>
+<pre><code>lm(prop_hybrid ~ location + petal_area_mm + petal_color + asd_mm, data = rils) </code></pre>
+<h2>Petal color: a binary explanatory variable</h2>
+<pre><code>lm(prop_hybrid ~ petal_color, data = rils)</code></pre>
+<h2>Planting location: a categorical explanatory variable</h2>
+<pre><code>lm(prop_hybrid ~ location, data = rils)</code></pre>
+<h2>Anther stigma distance: a continuous explanatory variable</h2>
+<pre><code>lm(prop_hybrid ~ asd_mm, data = rils)</code></pre>
+<h2>Petal area: a continuous explanatory variable</h2>
+<pre><code>lm(prop_hybrid ~ petal_area_mm, data = rils)</code></pre>
+<h2>Location and Petal color: two categorical explanatory variables</h2>
+<pre><code>lm(prop_hybrid ~ location + petal_color, data = rils)</code></pre>
+<h2>Petal color: a binary explanatory variable</h2>
+<pre><code>lm(prop_hybrid ~ petal_color, data = rils)</code></pre>
+<h2>Planting location: a categorical explanatory variable</h2>
+<pre><code>lm(prop_hybrid ~ location, data = rils)</code></pre>
+<h2>Anther-stigma distance: a continuous explanatory variable</h2>
+<pre><code>lm(prop_hybrid ~ asd_mm, data = rils)</code></pre>
+<h2>Petal area: a continuous explanatory variable</h2>
+<pre><code>lm(prop_hybrid ~ petal_area_mm, data = rils)</code></pre>
+<h2>Two categorical explanatory variables</h2>
+<pre><code>lm(prop_hybrid ~ petal_color + location, data = rils)</code></pre>
+<h2>One categorical and one continuous explanatory variable</h2>
+<pre><code>lm(prop_hybrid ~ petal_color + asd_mm, data = rils)</code></pre>
+<h2>Two continuous explanatory variables</h2>
+<pre><code>lm(prop_hybrid ~ asd_mm + petal_area_mm, data = rils)</code></pre>
+<h2>Links in this chapter</h2>
+<ul>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/15926689/">Moeller and Geber 2005</a></li>
+<li><a href="https://yanivjb.github.io/honestlm/index.html">honestlm</a></li>
+<li><a href="https://remotes.r-lib.org/">remotes</a></li>
+<li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfeupDq8o1zdIwKXhWPbc2E3p4v8f9ngjIlWF8K-63pxugB6g/viewform?usp=header">Google Forms</a></li>
+<li><a href="https://www.tylermw.com/posts/data_visualization/3d-ggplots-with-rayshader.html">try to make a 3D plot</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Partial_regression_plot">added variable plot</a></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/car/html/vif.html">vif()</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Mixed_model">mixed effect models</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Logistic_regression">logistic regression</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Generalized_linear_model">generalized linear model</a></li>
+<li><a href="https://people.forestry.oregonstate.edu/meg-krawchuk/sites/meg-krawchuk/files/zuckerberg2008.pdf">See this short paper for more</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Standardized_coefficient">standardized regression coefficients</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3328081/">Cohen's $f^2$</a></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/car/html/Anova.html">car::Anova()</a></li>
+<li><a href="https://broom.tidymodels.org/">broom</a></li>
+<li><a href="https://cran.r-project.org/web/packages/multcomp/index.html">multcomp</a></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/multcomp/html/glht.html">glht()</a></li>
+<li><a href="https://rvlenth.github.io/emmeans/">emmeans</a></li>
+<li><a href="https://easystats.github.io/modelbased/">modelbased</a></li>
+<li><a href="https://cran.r-project.org/web/packages/car/index.html">car</a></li>
+<li><a href="https://easystats.github.io/parameters/">parameters</a></li>
+<li><a href="https://easystats.github.io/easystats/">easystats</a></li>
+</ul>
+</body></html>

@@ -1,0 +1,176 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code and data: 16. Comparing Two Means</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#222}h1{font-size:1.5rem}h2{font-size:1.05rem;margin:1.6rem 0 .4rem}pre{background:#f5f6f4;border-left:3px solid #3A5F0B;padding:.8rem 1rem;overflow-x:auto;font-size:.85rem;line-height:1.45}a{color:#3A5F0B}</style></head><body>
+<h1>Code and data for 16. Comparing Two Means</h1>
+<h2>Load packages and data</h2>
+<pre><code>library(tidyverse)
+library(infer)
+
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- readr::read_csv(ril_link) |&gt;
+  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
+                                          .default = growth_rate),  
+                growth_rate = as.numeric(growth_rate),
+                visited = mean_visits &gt; 0)
+gc_rils &lt;- ril_data |&gt;
+  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))|&gt;
+  select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm )</code></pre>
+<h2>Visualizing width and center</h2>
+<pre><code>library(Hmisc)
+
+SR_visits |&gt;
+    ggplot(aes(x = petal_color, y = visits)) +
+    geom_point()+
+    stat_summary(fun.data = "mean_cl_normal")</code></pre>
+<h2>Overplotting and its solution</h2>
+<pre><code>library(Hmisc)
+library(ggforce)
+
+SR_visits |&gt;
+    ggplot(aes(x = petal_color, y = visits)) +
+    geom_sina(alpha = .5)+
+    stat_summary(fun.data = "mean_cl_normal", color = "red")</code></pre>
+<h2>Variance is similar among groups</h2>
+<pre><code># Transform data
+SR_visits  &lt;- SR_visits                      |&gt; 
+  mutate(log_visits = log(.2 + visits))
+
+# Compare variance
+SR_visits                                    |&gt; 
+  group_by(petal_color)                      |&gt;
+  summarise(var_visits     = var(visits),
+            var_log_visits = var(log_visits))</code></pre>
+<h2>Residual thinking</h2>
+<pre><code>library(broom)
+petal_color_model   &lt;- lm(visits ~ petal_color, data = SR_visits)
+petal_color_details &lt;- augment(petal_color_model)  </code></pre>
+<h2>Residual thinking</h2>
+<pre><code>SR_visits |&gt; 
+  group_by(petal_color) |&gt;
+  summarise(Y = mean(visits))</code></pre>
+<h2>Residual thinking</h2>
+<pre><code>petal_color_details  |&gt;
+    ggplot(aes( x = .resid, fill = petal_color))+
+    geom_density(alpha = .85, adjust = 1.5)+
+    scale_fill_manual(values= c("pink","white"))</code></pre>
+<h2>What to do when data violate assumptions</h2>
+<pre><code>wilcox.test(visits ~ petal_color, data = SR_visits, exact = FALSE)</code></pre>
+<h2>Estimating summaries of each group:</h2>
+<pre><code>color_visit_summaries &lt;- SR_visits |&gt;
+  group_by(petal_color)|&gt;
+  summarise(MEAN  = mean(visits),
+            VAR   = var(visits),
+            N     = n())</code></pre>
+<h2>Estimating summaries of differences:</h2>
+<pre><code>color_visit_summaries|&gt;
+    summarise(mean_diff  = diff(MEAN) |&gt; abs(), 
+              pooled_var = sum((N-1)*(VAR)) / (sum(N)-2),
+              pooled_sd  = sqrt(pooled_var),
+              cohens_D   = mean_diff / pooled_sd)</code></pre>
+<h2>Estimating summaries of differences:</h2>
+<pre><code># Not working? Install the effectsize package!
+
+library(effectsize) 
+cohens_d(visits ~ petal_color, data = SR_visits )</code></pre>
+<h2>Estimating uncertainty in the mean difference</h2>
+<pre><code>color_visit_summaries|&gt;
+  mutate(DF = N-1)|&gt;
+  summarise(mean_diff   = diff(MEAN) |&gt; abs(),
+            pooled_var  = sum((N-1)*(VAR)) / (sum(N)-2),
+            df_total    = sum(DF),
+            se          = sqrt(pooled_var*(sum(1/N))),
+            crit_t      = qt(p = 0.025, 
+                             df = df_total, 
+                             lower.tail = FALSE),
+            lower_95_CI = mean_diff - se * crit_t,
+            upper_95_CI = mean_diff + se * crit_t)</code></pre>
+<h2>A complement: Bootstrap to quantify uncertainty</h2>
+<pre><code>library(infer)
+
+# SUMMARIZE THE DATA
+raw_diff &lt;- SR_visits %&gt;%
+  specify(visits ~ petal_color) |&gt;                 # response ~ explanatory
+  calculate(stat = "diff in means",                # difference in group means
+            order = c("pink", "white"))
+
+# BOOTSTRAP
+boot_SR_visits &lt;-  SR_visits %&gt;%
+  specify(visits ~ petal_color) |&gt;                 # specify response ~ explanatory
+  generate(reps = 5000, type = "bootstrap") |&gt;     # resample
+  calculate(stat = "diff in means",                # calculate difference in means
+            order = c("pink", "white"))
+
+# SUMMARIZE THE BOOTSTRAP
+bootsummary &lt;- boot_SR_visits |&gt;
+  summarise(
+    se = sd(stat),
+    lower_95 = quantile(stat, prob = 0.025),
+    estimate = pull(raw_diff ),
+    upper_95 = quantile(stat, prob = 0.975)
+    )</code></pre>
+<h2>A two-sample t-test in R</h2>
+<pre><code>t.test(visits ~ petal_color, data = SR_visits, var.equal = TRUE)</code></pre>
+<h2>A two-sample t-test in R</h2>
+<pre><code>library(broom)
+t.test(visits ~ petal_color, data = SR_visits, var.equal = TRUE)|&gt;
+  tidy()</code></pre>
+<h2>A two-sample t-test is often robust</h2>
+<pre><code>color_visit_summaries &lt;- SR_visits |&gt;
+  group_by(petal_color)|&gt;
+  summarise(MEAN = mean(visits),
+            VAR  = var(visits),
+            N                 = n()) |&gt;
+    summarise(mean_diff  = diff(MEAN) |&gt; abs(), 
+              pooled_var = sum((N-1)*(VAR)) / (sum(N)-2),
+              pooled_sd  = sqrt(pooled_var),
+              cohens_D   = mean_diff / pooled_sd)</code></pre>
+<h2>A two-sample t-test is often robust</h2>
+<pre><code>library(broom)
+
+bind_rows(
+  t.test(visits ~ petal_color, data = SR_visits, var.equal = TRUE)|&gt; tidy(),
+  t.test(visits ~ petal_color, data = SR_visits, var.equal = FALSE)|&gt; tidy()
+)</code></pre>
+<h2>Permutation test</h2>
+<pre><code>library(infer)
+raw_diff &lt;- SR_visits %&gt;%
+  specify(visits ~ petal_color) |&gt;              # response ~ explanatory
+  calculate(stat = "diff in means",             # difference in group means
+            order = c("pink", "white"))
+
+# PERMUTE
+perm_SR_visits &lt;-  SR_visits %&gt;%
+  specify(visits ~ petal_color) |&gt;              # specify response ~ explanatory
+  hypothesize(null = "independence") |&gt;
+  generate(reps = 1000000, type = "permute") |&gt;
+  calculate(stat = "diff in means", order = c("pink", "white"))
+
+perm_SR_visits  |&gt;
+  get_p_value(obs_stat = pull(raw_diff) , direction = "two-sided")</code></pre>
+<h2>Power and Precision Analyses for Two Sample designs</h2>
+<pre><code>library(pwr)
+pwr.t2n.test(d = 0.2,
+            n1 = 270,
+            n2 = 270,
+            sig.level = 0.05,
+    alternative = "two.sided")</code></pre>
+<h2>Power and Precision Analyses for Two Sample designs</h2>
+<pre><code>library(presize)
+prec_meandiff(delta = .2, sd1 = 1,  n1 = 270, r = 1)                                         |&gt; as_tibble()</code></pre>
+<h2>Links in this chapter</h2>
+<ul>
+<li><a href="https://calphotos.berkeley.edu/cgi/img_query?enlarge=0000+0000+0620+1970">posted on CalPhotos</a></li>
+<li><a href="https://hbiostat.org/r/hmisc/">Hmisc</a></li>
+<li><a href="https://ggforce.data-imaginist.com/">ggforce</a></li>
+<li><a href="https://broom.tidymodels.org/">broom</a></li>
+<li><a href="https://easystats.github.io/effectsize/">effectsize</a></li>
+<li><a href="https://easystats.github.io/effectsize/articles/standardized_differences.html">... depending on modeling assumptions. Read more here</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Welch%27s_t-test">Welch's two-sample t-test</a></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/pwr/html/pwr.t2n.test.html">pwr.t2n.test()</a></li>
+<li><a href="https://cran.r-project.org/web/packages/pwr/index.html">pwr</a></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/presize/html/prec_meandiff.html">precmeandiff()</a></li>
+<li><a href="https://dcr-unibe-ch.github.io/presize/">presize</a></li>
+<li><a href="https://www.stat.ubc.ca/~rollin/stats/ssize/n2.html">Inference for Means: Comparing Two Independent Samples</a></li>
+<li><a href="https://shiny.ctu.unibe.ch/presize/">presize webapp</a></li>
+</ul>
+</body></html>

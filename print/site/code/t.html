@@ -1,0 +1,190 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code and data: 15. The t Distribution</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#222}h1{font-size:1.5rem}h2{font-size:1.05rem;margin:1.6rem 0 .4rem}pre{background:#f5f6f4;border-left:3px solid #3A5F0B;padding:.8rem 1rem;overflow-x:auto;font-size:.85rem;line-height:1.45}a{color:#3A5F0B}</style></head><body>
+<h1>Code and data for 15. The t Distribution</h1>
+<h2>Load packages and data</h2>
+<pre><code>library(tidyverse)
+library(infer)
+
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- readr::read_csv(ril_link) |&gt;
+  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
+                                          .default = growth_rate),  
+                growth_rate = as.numeric(growth_rate),
+                visited = mean_visits &gt; 0)
+gc_rils &lt;- ril_data |&gt;
+  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))</code></pre>
+<h2>Data summaries for t</h2>
+<pre><code># set null to zero
+mu_0 &lt;-0 
+
+# summarize data
+range_shift_summary &lt;- range_shift |&gt;
+  summarise(mean     = mean(elevationalRangeShift),
+            sd       = sd(elevationalRangeShift),
+            cohens_d = (mean - mu_0) / sd)  </code></pre>
+<h2>Evaluating Assumptions for our Data</h2>
+<pre><code># Code for qq plot 
+
+range_shift|&gt;
+  ggplot(aes(sample = elevationalRangeShift))+
+  geom_qq()+
+  geom_qq_line()</code></pre>
+<h2>The Standard Error</h2>
+<pre><code># summarize data
+range_shift_summary &lt;- range_shift |&gt;
+  summarise(mean     = mean(elevationalRangeShift),
+            sd       = sd(elevationalRangeShift),
+            n        = n(),
+            se = sd / sqrt(n))  </code></pre>
+<h2>Degrees of Freedom</h2>
+<pre><code># summarize data
+range_shift_summary &lt;- range_shift_summary  |&gt;
+  mutate(df = n -1)</code></pre>
+<h2>Worked example</h2>
+<pre><code>alpha &lt;- 0.05
+range_shift_summary &lt;- range_shift_summary  |&gt;
+  mutate(df = n-1,
+         crit_val = qt(p = alpha/2, df = df, lower.tail = FALSE),
+         lower_CI = mean - se * crit_val,
+         upper_CI = mean + se * crit_val)</code></pre>
+<h2>Comparison to the bootstrap CI</h2>
+<pre><code>library(infer)
+a &lt;- 0.05
+range_shift_boot_summary &lt;-  range_shift                  |&gt;
+  specify(response = elevationalRangeShift)          |&gt;  
+  generate(reps = 10000, type = "bootstrap")         |&gt;
+  summarise(est_shift = mean(elevationalRangeShift)) |&gt;
+  summarise(se  = sd(est_shift),
+        lower_CI = quantile(est_shift, probs = a/2),
+        upper_CI = quantile(est_shift, probs = 1-a/2))</code></pre>
+<h2>Visualizing Confidence Intervals</h2>
+<pre><code>library(ggplot2)
+library(Hmisc)
+ggplot(range_shift, aes(x = 0, y =elevationalRangeShift))+
+    geom_jitter()+
+    stat_summary(fun.data = "mean_cl_normal", geom = "errorbar", width = .2)+
+    scale_x_continuous(limits = c(-1,1))</code></pre>
+<h2>Calculate the t-value</h2>
+<pre><code>mu_0  &lt;- 0 # set the null
+
+range_shift_summary &lt;- range_shift |&gt;
+  summarise(mean     = mean(elevationalRangeShift),
+            sd       = sd(elevationalRangeShift),
+            n        = n(),
+            se       = sd / sqrt(n),
+            df       = n - 1,
+            t        = (mean - mu_0) / se) </code></pre>
+<h2>Find the p-value</h2>
+<pre><code># Our p-value
+2 * pt(7.14, df= 30, lower.tail = FALSE) </code></pre>
+<h2>[t.test()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html)</h2>
+<pre><code> # **Note:** Because `x` must be a vector, I pull the column out of its tibble.
+t.test(x = pull(range_shift,elevationalRangeShift) , mu = 0)</code></pre>
+<h2>Tidying up R model outputs</h2>
+<pre><code>library(broom)
+t.test(x = pull(range_shift,elevationalRangeShift) , mu = 0) |&gt;
+  tidy() </code></pre>
+<h2>The general linear model framework in R</h2>
+<pre><code>lm(elevationalRangeShift ~ 1, data = range_shift)</code></pre>
+<h2>[summary()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html) provides p-values and test statistics</h2>
+<pre><code>lm(elevationalRangeShift ~ 1, data = range_shift) |&gt;
+  summary()</code></pre>
+<h2>[tidy()](https://broom.tidymodels.org/reference/tidy.lm.html) cleans up the output</h2>
+<pre><code>library(broom)
+lm(elevationalRangeShift ~ 1, data = range_shift) |&gt;
+  tidy()</code></pre>
+<h2>[augment()](https://broom.tidymodels.org/reference/augment.lm.html) shows residuals (and more)</h2>
+<pre><code>library(broom)
+lm(elevationalRangeShift ~ 1, data = range_shift) |&gt;
+  augment()|&gt;
+  select(1:3)|&gt;
+  slice_head(n = 5)</code></pre>
+<h2>Evaluating assumptions</h2>
+<pre><code>ggplot(wide_LB_SR, aes(sample = diffs))+
+  geom_qq()+
+  geom_qq_line()+
+  labs(title = "QQ-plot", subtitle = "Difference in hybridization",
+       x = "Theoretical quantile", y= "Observed (SR - LB)")</code></pre>
+<h2>Summarizing data</h2>
+<pre><code>diffs_summaries &lt;- wide_LB_SR  |&gt;
+  summarise(n = n(),
+            mean_diff = mean(diffs), 
+            sd_diffs  = sd(diffs),
+            cohens_D  = (mean_diff - 0) / sd_diffs,
+            
+            se_diffs  = sd_diffs / sqrt(n),
+            t         = (mean_diff - 0) /  se_diffs)</code></pre>
+<h2>One sample t-test version</h2>
+<pre><code>t.test(x = pull(wide_LB_SR, diffs))</code></pre>
+<h2>Paired t-test version</h2>
+<pre><code>t.test(x      = pull(wide_LB_SR, SR), 
+       y      = pull(wide_LB_SR, LB), 
+       paired = TRUE)</code></pre>
+<h2>R packages and websites for power planning</h2>
+<pre><code>library(pwr)
+pwr.t.test(d = 0.2,
+           n = 60,
+           sig.level = 0.05,
+           type = "paired",
+           alternative = "two.sided")</code></pre>
+<h2>R packages and websites for power planning</h2>
+<pre><code>library(presize)
+prec_mean(
+  mean = 0.2,
+  sd = 1,
+  n = 270,
+  conf.level = 0.95
+)</code></pre>
+<h2>OPTIONAL: Simulation for power and precision</h2>
+<pre><code>library(dplyr)
+library(broom)
+
+
+# ONE SIMULATION
+simulatePairs &lt;- function(n_pairs, diff, sd){
+  # simulate paired data
+  pairs &lt;- tibble(control = rnorm(n_pairs)) |&gt;
+    mutate(treatment = control + rnorm(n_pairs, mean = diff, sd = sd))
+  
+  # paired t-test
+  test_result &lt;- with(pairs,
+    t.test(treatment, control, paired = TRUE))
+  
+  # return the quantities we're interested in
+  glance(test_result) |&gt; 
+    mutate(cohens_d_estimate = statistic / sqrt(parameter + 1)) |&gt;
+    dplyr::select(diff_estimate = estimate, cohens_d_estimate, p.value)
+  } 
+
+# MANY REPS (1000 is default)
+pairedPower &lt;- function(n_pairs, diff, sd, n_reps = 1000){
+  many_sims &lt;- replicate( n = n_reps,
+    expr = simulatePairs(n_pairs, diff, sd),
+    simplify = FALSE) |&gt;
+    bind_rows() |&gt; 
+    mutate(diff_param = diff, 
+           replicate = 1:n(),
+           n_pairs = n_pairs,
+           cohens_d_param = diff / sd)
+  return(many_sims)
+}</code></pre>
+<h2>OPTIONAL: Simulation for power and precision</h2>
+<pre><code>power_sim &lt;- pairedPower(n_pairs = 270, diff = 0.2, sd = 1)</code></pre>
+<h2>OPTIONAL: Simulation for power and precision</h2>
+<pre><code>power_sim |&gt;
+  mutate(significant = p.value &lt; 0.05)|&gt;
+  summarise(power = mean(significant))</code></pre>
+<h2>Links in this chapter</h2>
+<ul>
+<li><a href="https://whitlockschluter3e.zoology.ubc.ca/Data/chapter11/chap11q01RangeShiftsWithClimateChange.csv">... The data The data are available here</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Binomial_test">binomial test</a></li>
+<li><a href="https://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm">confidence interval webapp</a></li>
+<li><a href="https://raw.githubusercontent.com/ybrandvain/3272-book-code/refs/heads/main/migration_plot.R">code here</a></li>
+<li><a href="https://broom.tidymodels.org/">broom</a></li>
+<li><a href="https://cran.r-project.org/web/packages/pwr/index.html">pwr</a></li>
+<li><a href="https://dcr-unibe-ch.github.io/presize/">presize</a></li>
+<li><a href="https://www.stat.ubc.ca/~rollin/stats/ssize/n1.html">Inference for a Mean: Comparing a Mean to a Known Value</a></li>
+<li><a href="https://shiny.ctu.unibe.ch/presize/">... is also available as a webapp here</a></li>
+</ul>
+</body></html>

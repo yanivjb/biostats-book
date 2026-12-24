@@ -23,10 +23,62 @@ drop:
   - fig-selbias          # ch 12: xkcd selection bias comic
   - fig-thedifference    # ch 12: xkcd the difference comic
   - fig-trex             # ch 13: xkcd T. rex comic
+  - fig-whale            # section III opening: whale cartoon
+  - fig-paranormal       # ch 14: normal and paranormal distributions
+  - fig-notnorm          # ch 14: "you're not normal" cartoon
+  - fig-norm_meme        # ch 14: transformation meme
+  - fig-greenmountiains  # ch 15: photo of the Green Mountains
+  - fig-easypeezy        # ch 15: easy peasy lemon squeezy
+  - fig-teacherst        # ch 15: xkcd teacher's t comic
+  - fig-norm             # ch 16: bootstrap meme
+  - fig-ts               # ch 16: two-sample t-test cartoon
+  - fig-anova            # ch 17: mathe-magician gif
+  - fig-extrap           # ch 19: xkcd extrapolation comic
+  - fig-meme             # ch 19: school of hard knocks meme
+  - fig-meme2            # ch 19: Mark Wahlberg meme
+  - fig-linear_regression # ch 19: xkcd Rexthor comic
+  - fig-oj               # ch 21: toothpaste and orange juice
 
 # Pictures from these sites are left out even when they have no label (ch 12 has two)
 drop-pictures-from:
   - imgs.xkcd.com
+  - xkcd_multiple_tests.png          # ch 18: xkcd jelly beans comic
+  - anova_joke.jpg                   # ch 17 and 18: insomnia meme
+  - accountingexperiments.com        # ch 17: Spiderman meme
+  - xan_greenhouse.png               # ch 18: photo of plants in the greenhouse
+  - media.giphy.com
+
+# Web apps, games and clickable pictures inside a chapter. `find` is some of their code. In print each becomes a
+# QR code to the live one (to), or a still picture (picture) with a caption and, if there is a `to`, a QR code.
+web-only:
+  - {find: 'normal/flowerpicking.html', name: app-flower-picking, to: 'book_sections/normal.html#sampling-from-a-normal-distribution'}
+  - {find: 'src="pnorm.html"', name: app-pnorm, to: 'book_sections/normal/normal_properties.html#now-lets-play-with-this-webapp-to-get-more-intuition-for-the-normal-distribution'}
+  - {find: 'Getting a feel for normal distributions', name: app-is-it-normal, to: 'book_sections/normal/is_it_normal.html#what-normal-distributions-look-like'}
+  - {find: 'The Central Limit Theorem in Action', name: app-clt, to: 'book_sections/normal/clt.html#how-large-must-a-sample-be-for-the-central-limit-theorem-to-work'}
+  - find: challenge-plot-stacked
+    name: lineup-answer
+    to: 'book_sections/t/t_assumptions.html#evaluating-assumptions-for-our-data'
+    label: See the answer
+    picture: print/pictures/lineup.svg
+    width: 3.9in
+    caption: '**Normal distribution lineup.** One is the actual data. I made the other eight with `rnorm()`.'
+  - find: 'id="x-error-demo"'
+    name: demo-noisy-x
+    to: 'book_sections/regression/regression_caveats.html#x-error-demo'
+    label: Try the live plot
+    picture: print/pictures/noisy-x.svg
+    width: 5.35in
+    caption: 'Gray points show the original data. Black points show the measured data after adding error to *x*. The dashed gray line is the true relationship; the red line is the regression line fit to the measured data. As measurement error in *x* increases, the fitted slope is pulled toward zero.'
+  - find: 'id="yerr2-demo"'
+    name: demo-noisy-y
+    to: 'book_sections/regression/regression_caveats.html#yerr2-demo'
+    label: Try the live plot
+    picture: print/pictures/noisy-y.svg
+    width: 5.35in
+    caption: 'Gray points show the original data. Black points show the measured data after adding error to *y*. The dashed gray line is the true relationship; the red line is the regression line fit to the measured data. Measurement error in *y* makes the relationship noisier, but the fitted slope is not systematically pulled toward zero.'
+  - {find: 'hybrid-seed-predictor.html', name: app-hybrid-seed-predictor, to: 'book_sections/multiple_regression/hybrid-seed-predictor.html'}
+  - {find: '1FAIpQLSfeupDq8o1zdIwKXhWPbc2E3p4v8f9ngjIlWF8K', name: form-two-categorical, to: 'https://docs.google.com/forms/d/e/1FAIpQLSfeupDq8o1zdIwKXhWPbc2E3p4v8f9ngjIlWF8K-63pxugB6g/viewform', label: Answer online}
+  - {find: 'Interaction Prediction Explorer', name: app-interaction-predictions, to: 'book_sections/interactions/linear_models_w_interactions.html#interactions-between-categorical-explanatory-variables'}
 
 # Videos that don't get a QR code (entertainment, or the text stands without them).
 # Every link in a chapter is also listed on the chapter's code page.
@@ -42,15 +94,32 @@ size:
   fig-poscause: 5.35 x 1.35
   fig-minimize_ss_a: 5.35 x 3.5
   fig-minimize_ss: 5.35 x 3.5
+  fig-msleepqq: 5.35 x 2.8
+  fig-boot: 5.35 x 2.3
+  fig-cont_r: 2.5 x 1.7
+  fig-cat-r: 2.5 x 1.7
+  fig-uncertainty-2cat: 2.5 x 2.0
+  fig-mix: 5.35 x 2.6
+  fig-DMI: 4.2 x 2.1
+  fig-interact: 5.35 x 1.75
+  fig-resid: 5.35 x 1.9
+  fig-diag: 5.35 x 1.6
+  fig-diag2: 5.35 x 1.6
+  fig-diagnostic: 5.35 x 1.6
+  fig-resid-leverage-types: 5.35 x 2.1
+  fig-residlevshoe: 3.4 x 2.2
+  fig-regression-diagnostics: 5.35 x 3.6
 
 # Full-width figures float to the top of a page. These stay where the chapter puts them:
-inline: []
+inline:
+  - fig-mix
 
 # Pictures (not plots): share of the text width
 image-width:
   fig-CIs: 84%
   fig-manyxan2: 66%
   fig-gcmap: 92%
+  fig-map-x: 78%
   fig-holiday: 88%
   fig-motivation: 88%
 
@@ -61,6 +130,15 @@ crop-top:
 
 # Variable names on axes and legends, in words
 labels:
+  site: Site
+  visits: Pollinator visits
+  .resid: Residual
+  .fitted: Fitted value
+  density: Density
+  probability density: Probability density
+  n_white: Number of white-flowered plants
+  mean_r2: Mean R²
+  location: Location
   petal_area_diff: Difference in petal area (mm²)
   prop_hybrid_diff: Difference in proportion hybrid
   petal color: Petal color
@@ -75,7 +153,6 @@ labels:
   hatched eggs: Eggs hatched
   "# Eggs hatched": Eggs hatched
   treatment: Treatment
-  location: Location
   count: Count
   as_extreme: As or more extreme
   mom id: Mom ID

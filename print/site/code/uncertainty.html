@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code and data: 9. Uncertainty</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#222}h1{font-size:1.5rem}h2{font-size:1.05rem;margin:1.6rem 0 .4rem}pre{background:#f5f6f4;border-left:3px solid #3A5F0B;padding:.8rem 1rem;overflow-x:auto;font-size:.85rem;line-height:1.45}a{color:#3A5F0B}</style></head><body>
+<h1>Code and data for 9. Uncertainty</h1>
+<h2>Load packages and data</h2>
+<pre><code>library(tidyverse)
+library(infer)
+
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- readr::read_csv(ril_link) |&gt;
+  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
+                                          .default = growth_rate),  
+                growth_rate = as.numeric(growth_rate),
+                visited = mean_visits &gt; 0)
+gc_rils &lt;- ril_data |&gt;
+  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))|&gt;
+  select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm )|&gt;
+  mutate(id = factor(1:n()))</code></pre>
+<h2>Bootstrap</h2>
+<pre><code>gc_rils                          |&gt; 
+    filter(!is.na(prop_hybrid))  |&gt;
+    summarise(mean(prop_hybrid),
+              sample_size = n())</code></pre>
+<h2>Introducing the bootstrap</h2>
+<pre><code>set.seed(10) # so you get the same "random" sample as me
+boot_rep1 &lt;- slice_sample(gc_rils, prop = 1, replace = TRUE)</code></pre>
+<h2>Introducing the bootstrap</h2>
+<pre><code>boot_rep1 |&gt;
+    summarise(mean(prop_hybrid),
+              sample_size = n())</code></pre>
+<h2>Building a bootstrap distribution</h2>
+<pre><code>boot_dist &lt;- lapply(1:5000,function(i){
+    gc_rils |&gt;
+        select(prop_hybrid)|&gt;
+        slice_sample(replace = TRUE, prop = 1) |&gt;
+        summarize(est_prop_hybrid = mean(prop_hybrid))})|&gt;
+    bind_rows()</code></pre>
+<h2>Building a bootstrap distribution</h2>
+<pre><code>boot_dist |&gt;
+  ggplot(aes(x = est_prop_hybrid))+
+  geom_histogram(bins = 50, color= "white")+
+  labs(title = "The bootstrap distribution of proportion hybrids at GC",
+       x = "Mean proportion hybrid (sample estimate)")+
+  theme(axis.title.y = element_blank(),
+        axis.text.y = element_blank())+
+  geom_vline(xintercept = 0.151, color = "red", lty = 2)</code></pre>
+<h2>Quantifying uncertainty: The bootstrap standard error</h2>
+<pre><code>boot_dist |&gt;
+  summarise(se = sd(est_prop_hybrid))</code></pre>
+<h2>Calculating Bootstrap Confidence Intervals</h2>
+<pre><code>alpha &lt;- .05
+boot_dist |&gt;
+  summarise(lower_cl = quantile(est_prop_hybrid, probs = alpha/2),
+            upper_cl = quantile(est_prop_hybrid, probs = 1-alpha/2))</code></pre>
+<h2>Visualizing confidence intervals</h2>
+<pre><code>ggplot(ril_data, aes(x = location, y =prop_hybrid, color = location))+
+  geom_jitter(height = 0, width = .2, alpha = .6)+
+  # THIS IS WHERE WE ADD BOOTSTRAP CONFIDENCE INTERVALS
+  stat_summary(fun.data = "mean_cl_boot", colour = "black")+
+  # YAY WE JUST ADDED BOOTSTRAP CONFIDENCE INTERVALS
+  theme(legend.position = "none")</code></pre>
+<h2>Bootstrapping the mean with infer</h2>
+<pre><code>library(infer)
+boot_phyb &lt;-  gc_rils |&gt;
+  specify(response = prop_hybrid)    |&gt;     # Specify variable of interest
+  generate(reps = 5000, type = "bootstrap") # Generate 5000 bootstrap resamples</code></pre>
+<h2>Bootstrapping the mean with infer</h2>
+<pre><code>alpha &lt;- 0.05
+
+boot_phyb |&gt;
+  summarise(est_prop_hybrid = mean(prop_hybrid)) |&gt;
+  summarise(standard_error  = sd(est_prop_hybrid ),
+            lower_cl = quantile(est_prop_hybrid, probs = alpha/2),
+            upper_cl = quantile(est_prop_hybrid, probs = 1-alpha/2))</code></pre>
+<h2>Bootstrapping the mean with infer</h2>
+<pre><code>library(infer)
+boot_dist_phyb &lt;-  gc_rils %&gt;%
+  specify(response = prop_hybrid)           |&gt;  # Specify variable of interest
+  generate(reps = 5000, type = "bootstrap") |&gt;  # Generate 5000 bootstrap resamples
+  calculate(stat = "mean")</code></pre>
+<h2>Bootstrapping the mean with infer</h2>
+<pre><code>summarise(boot_dist_phyb , se = sd(stat))</code></pre>
+<h2>Bootstrapping the mean with infer</h2>
+<pre><code>get_ci(boot_dist_phyb, level = .95, type = "percentile")</code></pre>
+<h2>Difference in means</h2>
+<pre><code>gc_rils                   |&gt; 
+ group_by(petal_color)    |&gt;
+ summarise(prop_hybrid =
+           mean(prop_hybrid))</code></pre>
+<h2>Difference in means</h2>
+<pre><code>library(infer)
+boot_diffs &lt;- gc_rils                   |&gt;
+  filter(!is.na(petal_color))           |&gt;
+  specify(prop_hybrid ~ petal_color)    |&gt;                      # The linear model we're looking into
+  generate(reps = 5000, type = "bootstrap") |&gt;                   # Bootstrapping
+  calculate(stat = "diff in means", order = c("pink", "white"))  # Summarizing the bootstrap replicate</code></pre>
+<h2>Difference in means</h2>
+<pre><code>boot_diffs |&gt;
+  summarise(se = sd(stat))</code></pre>
+<h2>Difference in means</h2>
+<pre><code>boot_diffs |&gt;
+  get_ci(level = 0.95, type = "percentile")</code></pre>
+<h2>Correlation</h2>
+<pre><code># Estimate the correlation
+gc_rils |&gt;
+  dplyr::filter(!is.na(petal_area_mm)) |&gt;
+  summarise(correlation = cor(petal_area_mm, prop_hybrid) )</code></pre>
+<h2>Correlation</h2>
+<pre><code>boot_cors &lt;- gc_rils                      |&gt;
+  dplyr::filter(!is.na(petal_area_mm))             |&gt;
+  specify(prop_hybrid ~ petal_area_mm)      |&gt;        # The relationship we're looking into
+  generate(reps = 5000, type = "bootstrap") |&gt;        # Bootstrapping
+  calculate(stat = "correlation")                     # Summarizing the bootstrap replicate
+
+summarise(boot_cors , se = sd(stat))                # find SE
+get_ci(boot_cors,level = 0.95, type = "percentile") # 95% CI</code></pre>
+<h2>Overview</h2>
+<pre><code>library(readr)
+library(dplyr)
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- readr::read_csv(ril_link) 
+
+gc_rils &lt;- ril_data |&gt;
+  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))|&gt;
+  select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm )|&gt;
+  mutate(id = factor(1:n()))</code></pre>
+<h2>Set up</h2>
+<pre><code>library(dplyr)
+library(infer)
+alpha   &lt;- .05
+n_boots &lt;- 5000</code></pre>
+<h2>For mean prop_hybrid</h2>
+<pre><code>library(dplyr)
+library(infer)
+gc_rils |&gt;
+    specify(response = prop_hybrid)               |&gt; 
+    generate(reps = n_boots, type = "bootstrap")  |&gt; 
+    calculate(stat = "mean")|&gt;
+    summarise(se = sd(stat),
+            lower_ci = quantile(stat, probs = alpha /2),
+            upper_ci = quantile(stat, probs = 1 - alpha /2))</code></pre>
+<h2>For differences in mean prop_hybrid by petal color</h2>
+<pre><code>gc_rils                                                          |&gt;
+  filter(!is.na(petal_color))                                    |&gt;
+  specify(prop_hybrid ~ petal_color)                             |&gt;                      
+  generate(reps = n_boots, type = "bootstrap")                   |&gt;                   
+  calculate(stat = "diff in means", order = c("pink", "white"))  |&gt;
+  summarise(se = sd(stat),
+            lower_ci = quantile(stat, probs = alpha /2),
+            upper_ci = quantile(stat, probs = 1 - alpha /2))</code></pre>
+<h2>For slopes</h2>
+<pre><code>gc_rils                                           |&gt;
+  filter(!is.na(petal_area_mm))                   |&gt;
+  specify(prop_hybrid ~ petal_area_mm)            |&gt;  # The linear model we're looking into
+  generate(reps = n_boots, type = "bootstrap")    |&gt;  # Bootstrapping
+  calculate(stat = "slope")                       |&gt;
+  summarise(se = sd(stat),
+            lower_ci = quantile(stat, probs = alpha /2),
+            upper_ci = quantile(stat, probs = 1 - alpha /2))</code></pre>
+<h2>Links in this chapter</h2>
+<ul>
+<li><a href="https://fwcb.cfans.umn.edu/people/john-fieberg">John Fieberg</a></li>
+<li><a href="https://peerj.com/articles/9089/">Resampling-based methods for biologists</a></li>
+<li><a href="https://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm">webapp</a></li>
+<li><a href="https://www.youtube.com/watch?v=yDEvXB6ApWc">This video</a></li>
+<li><a href="https://thecrashcourse.com/topic/statistics/">Crash course statistics</a></li>
+<li><a href="https://cran.r-project.org/web/packages/Hmisc/index.html">Hmisc package</a></li>
+</ul>
+</body></html>

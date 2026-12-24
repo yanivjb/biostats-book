@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code and data: 10. Null Hypothesis Significance Testing</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#222}h1{font-size:1.5rem}h2{font-size:1.05rem;margin:1.6rem 0 .4rem}pre{background:#f5f6f4;border-left:3px solid #3A5F0B;padding:.8rem 1rem;overflow-x:auto;font-size:.85rem;line-height:1.45}a{color:#3A5F0B}</style></head><body>
+<h1>Code and data for 10. Null Hypothesis Significance Testing</h1>
+<h2>Load packages and data</h2>
+<pre><code>library(tidyverse)
+library(infer)
+
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- readr::read_csv(ril_link) |&gt;
+  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
+                                          .default = growth_rate),  
+                growth_rate = as.numeric(growth_rate),
+                visited = mean_visits &gt; 0)</code></pre>
+<h2>Links in this chapter</h2>
+<ul>
+<li><a href="https://cknudson.com/">Christina Knudson</a></li>
+<li><a href="https://phdcomics.com/comics.php?f=905">PhD Comic on the \"Analysis of Value\"</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Ronald_Fisher">RA Fisher</a></li>
+<li><a href="https://repository.rothamsted.ac.uk/download/b7bedcda96ac77bbee3c9f750318bbe5d6104fec9db012bfe5d99d8d16049432/4213576/Fisher%20Arrangment%20of%20field%20experiments%20J%20Ministry%20%20of%20Agriculture%201926%20p%20503%20to%20513.pdf">this quote</a></li>
+<li><a href="https://www.nature.com/articles/d41586-019-00857-9?fbclid=IwAR3K6PysQ9FY4togs39BSciW3YsK-Pf6EE0Il9R8zxkW4GvrGBHFuz8yF5c">this article</a></li>
+<li><a href="http://www.harryganzeboom.nl/Teaching/P05.pdf">seemed to waffle on this</a></li>
+<li><a href="https://raw.githubusercontent.com/ybrandvain/3272-book-code/refs/heads/main/simple_power.R">Code is available here</a></li>
+<li><a href="https://www.youtube.com/watch?v=eesUdFlYMh8">Calling Bullshit</a></li>
+<li><a href="https://www.tandfonline.com/doi/pdf/10.1080/01621459.2017.1311263?casa_token=60fh_ztCytkAAAAA:Swz3jXQlf9LWUw-HAHXhHh2r5_OgxJS3-L5g1Waq1GugNX_txrsQJTGsVdjHQodQIsUsVF5ot3kmKQ">Some Natural Solutions to the p-Value Communication Problem—and Why They Won’t Work</a></li>
+</ul>
+</body></html>

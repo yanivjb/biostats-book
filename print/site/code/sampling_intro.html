@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code and data: 8. Intro to Sampling</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#222}h1{font-size:1.5rem}h2{font-size:1.05rem;margin:1.6rem 0 .4rem}pre{background:#f5f6f4;border-left:3px solid #3A5F0B;padding:.8rem 1rem;overflow-x:auto;font-size:.85rem;line-height:1.45}a{color:#3A5F0B}</style></head><body>
+<h1>Code and data for 8. Intro to Sampling</h1>
+<h2>Load packages and data</h2>
+<pre><code>library(tidyverse)
+library(infer)
+
+hz_pheno_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_hz_phenotypes.csv"
+saw_hz_pop &lt;- read_csv(hz_pheno_link)|&gt; 
+  filter(site == "SAW") |&gt;
+  select(id,subspecies, node, protandry = avg_protandry, herkogamy = avg_herkogamy, petal_area = avg_petal_area)|&gt;
+  mutate(petal_area = round(petal_area, digits = 2))</code></pre>
+<h2>Random sampling example</h2>
+<pre><code># set sample size to ten
+sample_size &lt;- 10
+
+# make a sample 
+saw_hz_sample &lt;- saw_hz_pop|&gt; 
+ slice_sample(n=sample_size)</code></pre>
+<h2>Links in this chapter</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=wyx6JDQCslE">this additional video for more context</a></li>
+<li><a href="https://www.americanscientist.org/article/the-most-dangerous-equation">The Most Dangerous Equation</a></li>
+<li><a href="https://sketchplanations.com/sampling-bias">cartoon</a></li>
+<li><a href="https://sketchplanations.com/">sketchplanations</a></li>
+<li><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">Creative Commons Attribution-Share Alike 4.0 International</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Abraham_Wald">Abraham Wald</a></li>
+<li><a href="https://siantalab.com/people/">Shelley Sianta</a></li>
+<li><a href="https://carleylab.uchicago.edu/">Lauren Carley</a></li>
+</ul>
+</body></html>

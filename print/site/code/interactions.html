@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code and data: 21. Interactions</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#222}h1{font-size:1.5rem}h2{font-size:1.05rem;margin:1.6rem 0 .4rem}pre{background:#f5f6f4;border-left:3px solid #3A5F0B;padding:.8rem 1rem;overflow-x:auto;font-size:.85rem;line-height:1.45}a{color:#3A5F0B}</style></head><body>
+<h1>Code and data for 21. Interactions</h1>
+<h2>Load packages and data</h2>
+<pre><code>library(tidyverse)
+library(infer)
+library(knitr)
+
+hz_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
+clarkia_hz &lt;- read_csv(hz_link)|&gt; 
+  select(-weighted)|&gt;
+  rename(admix_proportion = `cutoff0.9`) |&gt;
+  filter(!is.na(admix_proportion))|&gt;
+  clean_names() |&gt;
+  mutate(site = if_else(site == "SAW", "SR", site)) |&gt;
+  filter(subsp=="P")|&gt;
+  mutate(site = fct_reorder(site, mean_petal_area_sq_cm))</code></pre>
+<h2>Review: Linear models without interactions</h2>
+<pre><code>lm(prop_hybrid ~ petal_color + petal_area_mm, data = rils)</code></pre>
+<h2>Specifying interactions in lm()</h2>
+<pre><code>lm(y ~ x1 + x2 + x1:x2, data = dat1)</code></pre>
+<h2>Specifying interactions in lm()</h2>
+<pre><code>lm(y ~ x1 * x2, data = dat1)</code></pre>
+<h2>Linear models with an interaction</h2>
+<pre><code>lm(prop_hybrid ~ petal_color + petal_area_mm + petal_color:petal_area_mm, data = rils)</code></pre>
+<h2>Visualizing a linear model with an interaction</h2>
+<pre><code>ggplot(rils, aes(x = petal_area_mm, 
+                 y = prop_hybrid, 
+                 color = petal_color))+
+    geom_point()+
+    geom_smooth(method = "lm")</code></pre>
+<h2>Interactions between categorical explanatory variables</h2>
+<pre><code>lm(prop_hybrid ~ location * petal_color, data = rils)</code></pre>
+<h2>Interactions between continuous  explanatory vars.</h2>
+<pre><code>lm(prop_hybrid ~ petal_area_mm * asd_mm, data = rils)</code></pre>
+<h2>**Visualizing interacting continuous variables**</h2>
+<pre><code>rils &lt;- rils |&gt;
+  mutate(asd_quantile = cut(asd_mm,
+                            breaks = quantile(asd_mm, na.rm = TRUE),
+                            include.lowest = TRUE,
+                            labels = c("1st", "2nd","3rd","4th")))
+
+rils|&gt;
+  ggplot(aes(x = petal_area_mm, 
+                 y = prop_hybrid, 
+                 color = asd_quantile))+
+    geom_point( alpha = .5) +
+    facet_wrap(~asd_quantile, nrow = 1, labeller = "label_both") +
+    geom_smooth(method = "lm", color = "black")+    
+    theme(legend.position = "none")</code></pre>
+<h2>Significant Interactions</h2>
+<pre><code>model &lt;- lm(prop_hybrid ~ petal_area_mm + petal_color + petal_area_mm:petal_color , data = rils)</code></pre>
+<h2>Testing the nulls</h2>
+<pre><code>library(car)
+Anova(model, type = "II")</code></pre>
+<h2>Evaluating Assumptions</h2>
+<pre><code>ggplot(rils, aes(x = petal_color, y = petal_area_mm))+ 
+  geom_jitter(width = .1, height = 0)</code></pre>
+<h2>**Assumptions about the shape of the residuals:**</h2>
+<pre><code>library(ggfortify)
+autoplot(model, nrow=1)</code></pre>
+<h2>Biological meaning from models</h2>
+<pre><code>model_interaction &lt;- lm(prop_hybrid ~ petal_color * petal_area_mm,data = rils)</code></pre>
+<h2>Biological meaning from models</h2>
+<pre><code># Color: pink; petal area:  45 mm^2 
+-.2356 + 45 * .007477                         
+# Color: white; petal area: 45 mm^2 
+-.2356 + 0.237309  + 45 * (.007477-0.006729)  
+ # Color: pink; petal area:  85 mm^2 
+-.2356 + 85 * .007477       
+# Color: white; petal area: 85 mm^2 
+-.2356 + 0.237309  + 85 * (.007477-0.006729)</code></pre>
+<h2>Biological meaning from models</h2>
+<pre><code>model_additive &lt;- lm(prop_hybrid ~ petal_color + petal_area_mm,  data = rils)</code></pre>
+<h2>Biological meaning from models</h2>
+<pre><code># Color: pink; petal area:  45 mm^2 
+0.007045 + 45 * 0.003563                          
+# Color: white; petal area: 45 mm^2 
+0.007045 - 0.180748  + 45 * 0.003563  
+# Color: pink; petal area:  85 mm^2 
+0.007045 + 85 * 0.003563                        
+# Color: white; petal area: 85 mm^2 
+0.007045 - 0.180748  + 85 * 0.003563 </code></pre>
+<h2>How much does the interaction explain?</h2>
+<pre><code>library(honestlm)
+lm(prop_hybrid ~ petal_color + petal_area_mm,  data = rils)|&gt;
+    partial_r2()</code></pre>
+<h2>How much does the interaction explain?</h2>
+<pre><code>library(honestlm)
+lm(prop_hybrid ~ petal_color * petal_area_mm,  data = rils)|&gt;
+    partial_r2()</code></pre>
+<h2>Describing uncertainty</h2>
+<pre><code>library(modelbased)
+estimate_means(
+    lm(prop_hybrid ~ petal_color * petal_area_mm, data = rils),
+    by = list(
+        petal_color = c("pink", "white"),
+        petal_area_mm = c(45, 85)))</code></pre>
+<h2>Describing uncertainty</h2>
+<pre><code>library(modelbased)
+estimate_slopes(
+    lm(prop_hybrid ~ petal_color * petal_area_mm, data= rils),
+    slope = "petal_area_mm",    
+    by = list(petal_color = c("pink", "white")))</code></pre>
+<h2>Build models to capture the essence of the problem</h2>
+<pre><code>lm(prop_hybrid ~ petal_area_mm + petal_color + petal_area_mm:petal_color + location,
+   data = rils)</code></pre>
+<h2>Biological set up:</h2>
+<pre><code>lm(n.species ~ Biomass + taxon, bmass) </code></pre>
+<h2>Biological set up:</h2>
+<pre><code>library(car)
+lm(n.species ~ Biomass + taxon, bmass) |&gt; Anova()</code></pre>
+<h2>Polynomial regression example</h2>
+<pre><code> lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass)</code></pre>
+<h2>Adding Quadratic Terms to Our Plot</h2>
+<pre><code>bmass |&gt;
+  ggplot(aes(x = Biomass, y = n.species, color = taxon)) +  
+  labs(x = expression("Productivity (g " * cm^{-2} * "/15 days)"),   
+       y = "Number of species",
+       title = "Linear + squared term") +
+  geom_point()+
+  geom_lm_smooth(formula = y ~ x + I(x^2)) +
+  facet_wrap(~taxon, scales = "free_y")+
+  theme(legend.position = "none")</code></pre>
+<h2>Expand to learn about fitting quadratic models with geom_smooth()</h2>
+<pre><code>bmass |&gt;
+    ggplot(aes(x = Biomass, y = n.species, color = taxon)) +
+    geom_point() +
+    labs(x = expression("Productivity (g " * cm^{-2} * "/15 days)"),
+         y = "Number of species") +
+    geom_smooth(method = "lm", formula = y ~ x + I(x^2)) +
+    labs(title = "Linear + squared term")+
+    facet_wrap(~taxon, ncol = 2, scales = "free_y")+
+    theme(legend.position = "none")</code></pre>
+<h2>Does the relationship curve?</h2>
+<pre><code> lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass) |&gt; Anova() |&gt; tidy()|&gt; rename("F value"  =  statistic , "Pr(&gt;F)" = p.value)  |&gt; mutate(`Pr(&gt;F)` = format_scientific(`Pr(&gt;F)`)) |&gt; mutate(`F value` = round(`F value`, digits = 2))|&gt; mutate(sumsq = round(sumsq, digits = 2))|&gt;kable(escape = FALSE)</code></pre>
+<h2>Does the relationship curve?</h2>
+<pre><code>lm(n.species ~ taxon + poly(Biomass ,2, raw = TRUE), bmass) |&gt; Anova()</code></pre>
+<h2>Links in this chapter</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Bateson%E2%80%93Dobzhansky%E2%80%93Muller_model">Dobzhansky Muller Model</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Bateson%E2%80%93Dobzhansky%E2%80%93Muller_model#/media/File:Bateson-Dobzhansky-Muller_model._.jpg">Wikipedia commons</a></li>
+<li><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2845349/">... more on statistical vs physiological epistasis here</a></li>
+<li><a href="https://yanivjb.github.io/honestlm/index.html">honestlm</a></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/car/html/Anova.html">Anova()</a></li>
+<li><a href="https://rvlenth.github.io/emmeans/">emmeans</a></li>
+<li><a href="https://easystats.github.io/modelbased/">modelbased</a></li>
+<li><a href="https://statmodeling.stat.columbia.edu/2018/03/15/need16/">You need 16 times the sample size to estimate an interaction than to estimate a main effect</a></li>
+<li><a href="https://www.nature.com/articles/416427a">Chase and Leibold (2002)</a></li>
+</ul>
+</body></html>

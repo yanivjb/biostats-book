@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code and data: 11. Shuffling</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#222}h1{font-size:1.5rem}h2{font-size:1.05rem;margin:1.6rem 0 .4rem}pre{background:#f5f6f4;border-left:3px solid #3A5F0B;padding:.8rem 1rem;overflow-x:auto;font-size:.85rem;line-height:1.45}a{color:#3A5F0B}</style></head><body>
+<h1>Code and data for 11. Shuffling</h1>
+<h2>Load packages and data</h2>
+<pre><code>library(tidyverse)
+library(infer)
+library(knitr)
+
+frog_link &lt;-"https://raw.githubusercontent.com/ybrandvain/biostat/master/data/Swierk_Langkilde_BEHECO_1.csv"
+frogs &lt;- read_csv(frog_link)|&gt;
+  dplyr::select(year, pond, treatment,hatched.eggs, 
+                total.eggs, num.metamorphosed,field.survival.num) |&gt;
+  mutate_at(.vars = c("hatched.eggs", "total.eggs", 
+                      "num.metamorphosed" , "field.survival.num"), 
+            as.numeric)</code></pre>
+<h2>Estimate Parameters</h2>
+<pre><code>frog_summary &lt;- frogs       |&gt;
+    group_by(treatment)     |&gt;
+    summarise( mean_hatched = mean(hatched.eggs),
+        sd_hatched = sd(hatched.eggs))</code></pre>
+<h2>Calculating a test statistic</h2>
+<pre><code>library(infer)
+frogs |&gt;
+    specify(hatched.eggs ~ treatment) |&gt;
+    calculate(stat = "diff in means", order = c("preferred","nonpreferred"))</code></pre>
+<h2>Bootstrap to estimate the difference in means</h2>
+<pre><code>library(infer)
+ci_preferred &lt;- frogs |&gt;
+    filter(treatment == "preferred")|&gt;
+    specify(response = hatched.eggs) |&gt;
+    generate(reps = 5000, type = "bootstrap") |&gt;
+    calculate(stat = "mean")|&gt;
+    get_ci()
+
+ci_nonpreferred &lt;- frogs |&gt;
+    filter(treatment == "nonpreferred")|&gt;
+    specify(response = hatched.eggs) |&gt;
+    generate(reps = 5000, type = "bootstrap") |&gt;
+    calculate(stat = "mean")|&gt;
+    get_ci()
+
+ci_diff &lt;- frogs |&gt;
+    specify(hatched.eggs ~ treatment) |&gt;
+    generate(reps = 5000, type = "bootstrap") |&gt;
+    calculate(stat = "diff in means", order = c("preferred","nonpreferred"))|&gt;
+    get_ci()
+
+kable(bind_rows(ci_preferred,ci_nonpreferred,ci_diff)|&gt;
+        mutate_all(round)|&gt;
+        mutate(type = c("preferred","nonpreferred","difference in means")))</code></pre>
+<h2>Permuting once</h2>
+<pre><code>set.seed(1) # so you get the same shuffle as me
+one_perm &lt;- frogs |&gt;
+  specify(hatched.eggs ~ treatment)   |&gt;
+  hypothesize(null = "independence")  |&gt;
+  generate(reps = 1, type = "permute")</code></pre>
+<h2>Permuting once</h2>
+<pre><code>one_perm |&gt; 
+  calculate(stat = "diff in means", order = c("preferred","nonpreferred"))</code></pre>
+<h2>The permuted (null) distribution</h2>
+<pre><code>set.seed(1) # so you get the same shuffles as me
+many_perms &lt;- frogs |&gt;
+  specify(hatched.eggs ~ treatment)   |&gt;
+  hypothesize(null = "independence")  |&gt;
+  generate(reps = 5000, type = "permute")|&gt;
+  calculate(stat = "diff in means", order = c("preferred","nonpreferred"))</code></pre>
+<h2>The p-value</h2>
+<pre><code>get_p_value(x = many_perms, obs_stat = -68.82, direction = "two-sided")</code></pre>
+<h2>The problem of nonindependence</h2>
+<pre><code>library(janitor)
+frogs |&gt;
+  tabyl(year, treatment)</code></pre>
+<h2>Permuting with structure</h2>
+<pre><code>library(dplyr)
+library(tidyr)
+# This code creates the structured null distribution.
+# It's an advanced example; the goal is to understand the logical steps,
+# not to memorize the specific syntax.
+
+# `replicate()` runs the code inside it many times (here, 1000 times).
+# We use `simplify = FALSE` so that each result is stored in a list.
+structured_perm &lt;- replicate(1000, simplify = FALSE, {
+  # The code inside the curly braces is what gets repeated.
+  # For each repetition, it starts with the original 'frogs' dataset.
+  frogs |&gt;
+    # First, group the data by the blocking variable, 'year'.
+    group_by(year) |&gt;
+    # This is the key permutation step.
+    # `sample(treatment)` shuffles the treatment labels *within each year*.
+    # We store these newly shuffled labels in a new column.
+    mutate(permuted_treatment = sample(treatment)) |&gt;
+    # Now that the labels are shuffled correctly, we can forget the  
+    # 'year' grouping and re-group the whole dataset by our new
+    # shuffled treatment labels to calculate the overall mean difference.
+    group_by(permuted_treatment) |&gt;
+    summarise(mean_hatched = mean(hatched.eggs, na.rm = TRUE)) |&gt;    # Calculate the mean number of eggs for each shuffled group.
+    # Change data from long to wide format, with separate columns for the 'preferred' and 'nonpreferred' means.
+    pivot_wider(names_from = permuted_treatment,values_from = mean_hatched) |&gt;
+    mutate(diff_in_means = preferred - nonpreferred)}) |&gt; # Calculate the difference in means for this single replicate.
+  bind_rows() # stacks all replicates into a single, clean data frame.</code></pre>
+<h2>Finding the p-value</h2>
+<pre><code>permuted_mean      &lt;- summarise(structured_perm, mean(diff_in_means))|&gt;pull()
+observed_mean      &lt;- -68.8
+distance_from_null &lt;- abs(observed_mean  - permuted_mean)
+right_bound        &lt;- permuted_mean + distance_from_null
+
+structured_perm |&gt;
+  mutate(left_tail  = diff_in_means &lt; observed_mean,
+         right_tail = diff_in_means &gt; right_bound )|&gt;
+  summarise(prop_left_tail = mean(as.numeric(left_tail)),
+            prop_right_tail = mean(as.numeric(right_tail)),
+            p_value = prop_left_tail + prop_right_tail ) |&gt;
+  select(p_value)</code></pre>
+<h2>Links in this chapter</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Monte_Carlo_method">Monte Carlo</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Monte_Carlo_Casino">jk</a></li>
+<li><a href="https://www.insider.com/miss-piggy-and-kermit-relationship-timeline-2018-12">more complex love stories of our time</a></li>
+<li><a href="https://raw.githubusercontent.com/ybrandvain/biostat/master/data/Swierk_Langkilde_BEHECO_1.csv">... eggs. The raw data are available here</a></li>
+</ul>
+</body></html>

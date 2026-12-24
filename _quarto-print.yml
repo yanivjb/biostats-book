@@ -41,6 +41,7 @@ book:
     - book_sections/study_design/power_and_precision.qmd
     - book_sections/study_design/observational_studies.qmd
     - book_sections/study_design/study_design_summary.qmd
+    - book_sections/stats_4_linear_models_index.qmd
     - book_sections/linear_models.qmd
     - book_sections/linear_models/mean.qmd
     - book_sections/linear_models/resids.qmd
@@ -48,6 +49,73 @@ book:
     - book_sections/linear_models/regression.qmd
     - book_sections/linear_models/two_predictors.qmd
     - book_sections/linear_models/lm_summary.qmd
+    - book_sections/normal.qmd
+    - book_sections/normal/normal_intro.qmd
+    - book_sections/normal/normal_properties.qmd
+    - book_sections/normal/p_norm.qmd
+    - book_sections/normal/is_it_normal.qmd
+    - book_sections/normal/clt.qmd
+    - book_sections/normal/transform.qmd
+    - book_sections/normal/normal_summary.qmd
+    - book_sections/normal/noRmal.qmd
+    - book_sections/t.qmd
+    - book_sections/t/t_example.qmd
+    - book_sections/t/summaries_4_t.qmd
+    - book_sections/t/t_assumptions.qmd
+    - book_sections/t/t_CI.qmd
+    - book_sections/t/one_sample_t_test.qmd
+    - book_sections/t/one_sample_t_test_in_R.qmd
+    - book_sections/t/paired_t_test.qmd
+    - book_sections/t/t_experiments.qmd
+    - book_sections/t/t_summary.qmd
+    - book_sections/two_ts.qmd
+    - book_sections/two_ts/2groupviz.qmd
+    - book_sections/two_ts/2t_assumptions.qmd
+    - book_sections/two_ts/2t_calcs.qmd
+    - book_sections/two_ts/uncertain2t.qmd
+    - book_sections/two_ts/nhs2t.qmd
+    - book_sections/two_ts/two_ts_experiments.qmd
+    - book_sections/two_ts/2t_summary.qmd
+    - book_sections/f.qmd
+    - book_sections/f/from_sampling.qmd
+    - book_sections/f/f_calcs.qmd
+    - book_sections/f/FR.qmd
+    - book_sections/f/Finding_connections.qmd
+    - book_sections/f/f_summary.qmd
+    - book_sections/anova.qmd
+    - book_sections/anova/multiple_testing.qmd
+    - book_sections/anova/anova_lm.qmd
+    - book_sections/anova/anova_assumptions.qmd
+    - book_sections/anova/anova_example.qmd
+    - book_sections/anova/post_hoc.qmd
+    - book_sections/anova/sig_groups.qmd
+    - book_sections/anova/Ranova_pipeline.qmd
+    - book_sections/anova/anova_summary.qmd
+    - book_sections/regression.qmd
+    - book_sections/regression/regression_summaries.qmd
+    - book_sections/regression/regression_linear_model.qmd
+    - book_sections/regression/regression_assumptions.qmd
+    - book_sections/regression/regression_uncertainty.qmd
+    - book_sections/regression/regression_NHST.qmd
+    - book_sections/regression/regression_caveats.qmd
+    - book_sections/regression/regression_R_workflow.qmd
+    - book_sections/regression/regression_summary.qmd
+    - book_sections/multiple_regression.qmd
+    - book_sections/multiple_regression/extending_linear_models.qmd
+    - book_sections/multiple_regression/multivariate_viz.qmd
+    - book_sections/multiple_regression/multiple_assumptions.qmd
+    - book_sections/multiple_regression/effect_sizes.qmd
+    - book_sections/multiple_regression/evaluating_significance.qmd
+    - book_sections/multiple_regression/multiple_uncertainty.qmd
+    - book_sections/multiple_regression/multiple_regression_R_workflow.qmd
+    - book_sections/multiple_regression/multiple_regression_summary.qmd
+    - book_sections/interactions.qmd
+    - book_sections/interactions/linear_models_w_interactions.qmd
+    - book_sections/interactions/evaluating_significant_interactions.qmd
+    - book_sections/interactions/interaction_effect_sizes.qmd
+    - book_sections/interactions/interactions_warnings_and_gotchas.qmd
+    - book_sections/interactions/polynomial_regression.qmd
+    - book_sections/interactions/interaction_summary.qmd
 bibliography: ["assets/modeling.bib", "assets/packages.bib"]
 csl: assets/apa-single-spaced.csl
 citeproc: true

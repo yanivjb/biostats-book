@@ -22,12 +22,13 @@ source(file.path(PRINT_ROOT, "_plot_style.R"))
 
 .wrap <- function(x, n) if (is.character(x)) paste(strwrap(x, n), collapse = "\n") else x
 .nice <- function(x) {
-  if (is.expression(x) || is.call(x)) return(parse(text = gsub(' " \\* ', '" ~ ', deparse(if (is.expression(x)) x[[1]] else x))))   # keeps "under H0" apart
+  if (is.expression(x) || is.call(x)) return(parse(text = gsub('\\], " ', '] ~ "', gsub(' " \\* ', '" ~ ', paste(deparse(if (is.expression(x)) x[[1]] else x), collapse = " ")))))   # keeps "under H0" and "log10 petal area" apart
    if (is.character(x) && length(x) == 1 && x %in% names(.figs$labels)) .figs$labels[[x]] else x }
 .book_layer <- function(layer) {
   l <- ggplot2::ggproto(NULL, layer); g <- class(l$geom)[1]; a <- l$aes_params
   for (k in intersect(c("colour", "color", "fill"), names(a))) a[[k]] <- .book_colour(a[[k]])
-  if (g %in% c("GeomText", "GeomLabel")) { a$size <- 2.75; a$family <- BOOK_FONT; a$lineheight <- 0.95; if (g == "GeomLabel") l$geom_params$label.size <- 0 }
+  letter <- isTRUE(a$size >= 6) && is.data.frame(l$data) && !is.null(l$mapping$label) && all(nchar(as.character(l$data[[rlang::as_label(l$mapping$label)]])) <= 2)      # "a", "b" over the groups
+  if (g %in% c("GeomText", "GeomLabel")) { a$size <- if (isTRUE(letter)) 3.8 else 2.75; a$family <- BOOK_FONT; a$lineheight <- 0.95; if (g == "GeomLabel") l$geom_params$label.size <- 0 }
   else if (g == "GeomPointrange") { a$size <- 0.28; a$linewidth <- 0.65 }
   else if (g %in% c("GeomPoint", "GeomSina")) {
     if (is.null(l$mapping$size)) a$size <- 0.75 * c(a$size, 1.5)[1]; if (isTRUE(a$shape %in% 21:25)) { a$size <- a$size * 1.1; a$stroke <- 0.35 }
@@ -55,6 +56,10 @@ source(file.path(PRINT_ROOT, "_plot_style.R"))
     p$labels$title <- .wrap(p$labels$title, 36)
   }
   if (identical(p$labels$y, "y") && any(vapply(p$layers, function(l) inherits(l$stat, "StatBin"), TRUE))) p$labels$y <- "Count"      # a histogram with an annotation
+  if (any(vapply(p$layers, function(l) inherits(l$stat, "StatQq"), TRUE))) {
+    if (is.null(p$labels$x) || identical(p$labels$x, "x")) p$labels$x <- "Theoretical quantile"
+    if (is.null(p$labels$y) || identical(p$labels$y, "y")) p$labels$y <- "Observed quantile"
+  }
   if (!is.null(m$x) && !is.null(m$colour) && identical(rlang::as_label(m$x), rlang::as_label(m$colour))) add$legend.position <- "none"   # the axis says it
   p$layers <- lapply(p$layers, .book_layer)
   sc <- p$scales$clone()
@@ -92,9 +97,34 @@ source(file.path(PRINT_ROOT, "_plot_style.R"))
   code <- options$code
   .original <<- function() { grDevices::pdf(NULL); on.exit(grDevices::dev.off())
     for (e in parse(text = code)) suppressMessages(suppressWarnings(eval(e, globalenv()))); invisible() }
+  if (isTRUE(options$echo)) { options$shown <- options$code; options$echo <- FALSE }          # readers see the chapter's code, not the print version's
   options$code <- readLines(f); options$own_design <- TRUE; options
 }
 
+# The diagnostic plots of a linear model, in place of autoplot() from ggfortify
+.diagnostics <- function(model, nrow = 1) {
+  d <- data.frame(fit = stats::fitted(model), res = stats::resid(model), std = stats::rstandard(model), lev = stats::hatvalues(model)); d$scale <- sqrt(abs(d$std))
+  dot <- function(...) ggplot2::geom_point(size = 0.55, alpha = 0.5, ...); line <- ggplot2::geom_smooth(formula = y ~ x, method = "loess", se = FALSE, colour = "#2F62B5", linewidth = 0.6)
+  zero <- ggplot2::geom_hline(yintercept = 0, linetype = "42", linewidth = 0.35, colour = "grey45"); aes <- ggplot2::aes; labs <- ggplot2::labs
+  p <- list(ggplot2::ggplot(d, aes(fit, res)) + zero + dot() + line + labs(x = "Fitted value", y = "Residual", title = "Residuals vs Fitted"),
+    ggplot2::ggplot(d, aes(sample = std)) + ggplot2::geom_qq(size = 0.55, alpha = 0.5) + ggplot2::geom_qq_line(linewidth = 0.4) + labs(x = "Theoretical quantile", y = "Std. residual", title = "Normal Q-Q"),
+    ggplot2::ggplot(d, aes(fit, scale)) + dot() + line + labs(x = "Fitted value", y = "\u221a|Std. residual|", title = "Scale-Location"),
+    ggplot2::ggplot(d, aes(lev, std)) + zero + dot() + line + labs(x = "Leverage", y = "Std. residual", title = "Residuals vs Leverage"))
+  patchwork::wrap_plots(p, nrow = nrow) & theme_book() & ggplot2::scale_x_continuous(breaks = scales::breaks_extended(3)) &
+    ggplot2::theme(plot.title = ggplot2::element_text(size = 8.6), axis.title = ggplot2::element_text(size = 7.6), axis.text = ggplot2::element_text(size = 7))
+}
+# Residuals vs leverage with Cook's distance contours, in place of plot(model, which = 5); points past |2| or with the most influence are numbered
+.leverage_plot <- function(model, title = NULL, number = 1) {
+  d <- data.frame(id = seq_len(stats::nobs(model)), lev = stats::hatvalues(model), std = stats::rstandard(model), cook = stats::cooks.distance(model))
+  k <- length(stats::coef(model)); h <- seq(0.02, max(d$lev) * 1.08, length.out = 200); aes <- ggplot2::aes
+  cook <- expand.grid(h = h, D = c(0.5, 1), side = c(-1, 1)); cook$r <- cook$side * sqrt(cook$D * k * (1 - cook$h) / cook$h)
+  lim <- range(d$std, -2, 2) * 1.15; top <- d[order(-d$cook)[seq_len(number)], ]
+  ggplot2::ggplot(d, aes(lev, std)) + ggplot2::geom_hline(yintercept = 0, linetype = "42", linewidth = 0.35, colour = "grey45") +
+    ggplot2::geom_line(ggplot2::aes(h, r, group = interaction(D, side), linetype = factor(D)), cook, colour = "#C03A3A", linewidth = 0.4) +
+    ggplot2::geom_point(size = 0.9, alpha = 0.6) + ggplot2::geom_text(aes(label = id), top, size = 2.6, family = BOOK_FONT, vjust = -0.7) +
+    ggplot2::scale_linetype_manual(values = c("0.5" = "42", "1" = "solid"), name = "Cook\u2019s distance") +
+    ggplot2::coord_cartesian(ylim = lim, xlim = c(0, max(h))) + ggplot2::labs(x = "Leverage", y = "Standardized residual", title = title) + theme_book()
+}
 # Traits measured on Clarkia, in words, as one row of panels
 TRAITS <- c(herkogamy = "Herkogamy", node = "Node", petal_area = "Petal area", prop_xan = "Prop. xantiana", protandry = "Protandry")
 .trait_panels <- function(v) ggplot2::facet_wrap(v, nrow = 1, scales = "free_x", labeller = ggplot2::as_labeller(function(x) ifelse(x %in% names(TRAITS), TRAITS[x], x)))

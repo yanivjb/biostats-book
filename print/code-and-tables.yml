@@ -1,6 +1,6 @@
 # What to print for each code chunk, and why. The web book ignores this file.
 #
-#   in:       chapter file
+#   in:       chapter file (with its folder, linear_models/regression, if two files share a name)
 #   find:     some code from the chunk (spacing doesn't matter)
 #   print:    code     the code and its result
 #             result   the result only (table, number or figure)
@@ -11,9 +11,14 @@
 #   caption:  for a table (these are drafts: edit freely)
 #   columns:  new column names, in the order to print them
 #   digits:   decimal places
-#   rows:     all, or first and last (a long table shows its first three and last two rows)
+#   rows:     all, or first and last (a long table shows its first three and last two rows);
+#             one row of results prints as a line, "p_value = 0.231", unless this says all
 #   run:      code to run in print instead of the chunk's own (for the interactive steps)
 #   size:     width x height in inches, for a plot with no figure label
+#   beside:   true to show each result at the end of its line of code (arithmetic, one sum to a line)
+#   folded:   true to print code that is folded on the web (otherwise a folded chunk prints only its result)
+#   empty:    true, in place of `find`, for a web console with no code in it
+#   eval:     true to run code that the web shows but doesn't run
 #   qr:       a QR code beside the text: name, to (page on the website), label
 #   output:   true to show what R itself prints (lm(), sigma()), under the code
 #
@@ -458,7 +463,7 @@
   why: The section then explains the two numbers in this output, one at a time.
 
 # ---- 13.4 Linear regression ----
-- in: regression
+- in: linear_models/regression
   find: 'augment() |> select(-.rownames)'
   title: augment() with a numeric predictor
   print: result
@@ -466,33 +471,33 @@
   why: Four of the eight columns; the others are for checking models, later in the book.
   caption: 'Part of what `augment()` returns for the regression, first three and last two plants.'
   columns: {prop_hybrid: prop_hybrid, petal_area_mm: petal_area_mm, .fitted: .fitted, .resid: .resid}
-- in: regression
+- in: linear_models/regression
   find: 'summarise(SS_resid = sum(sq_resid)'
   title: Residual standard deviation by hand
   print: code
   goal: Define and calculate residuals
   why: Repeats the pattern from 13.2 and 13.3 with a numeric predictor.
-- in: regression
+- in: linear_models/regression
   find: 'lm(prop_hybrid ~ petal_area_mm, data = gc_rils) |> sigma()'
   title: The same with sigma()
   print: code
   output: true
   goal: Define and calculate residuals
   why: The number the conclusion compares.
-- in: regression
+- in: linear_models/regression
   find: 'lm(prop_hybrid ~ petal_area_mm, data = gc_rils) |> augment()'
   title: Using augment()
   print: code
   goal: Inspect residuals and predictions with augment()
   why: The goal names this function.
-- in: regression
+- in: linear_models/regression
   find: 'lm(prop_hybrid ~ petal_area_mm, data = gc_rils)'
   title: Building the model
   print: code
   output: true
   goal: Build models with lm()
   why: The slope and intercept are read off this output.
-- in: regression
+- in: linear_models/regression
   find: 'gc_rils <- readr::read_csv(ril_link)'
   title: Setup for the web console
   print: skip
@@ -554,3 +559,1932 @@
   title: Web console for plant 3
   print: skip
   qr: {name: run-two-predictors, to: 'book_sections/linear_models/two_predictors.html#a-worked-example-and-challenge-questions', label: Work it out online}
+
+# ---- 14 Normal distribution ----
+- in: normal_intro
+  find: 'gc_petal_summaries <- gc_rils |>'
+  title: Mean and standard deviation of petal area
+  print: code
+  goal: none
+  why: These two numbers are the parameters of the curve in the figure.
+- in: normal_intro
+  find: 'value   <- 1.873892'
+  title: Probability density with dnorm()
+  print: code
+  output: true
+  goal: Use R's dnorm() function
+  why: The same number as the calculation above it, in one line.
+- in: p_norm
+  find: 'pnorm(q = __,mean = __'
+  title: Web console for pnorm()
+  print: skip
+  goal: Use pnorm() to find probabilities
+  why: The answers just below show the full calls.
+  qr: {name: run-pnorm, to: 'book_sections/normal/p_norm.html#finding-probabilities-of-a-range-with-pnorm', label: Work it out online}
+- in: is_it_normal
+  find: 'title = "Normal QQ plot of petal area'
+  title: Making a QQ plot
+  print: code
+  goal: Make and interpret QQ plots
+  why: The first QQ plot in the book. Later ones print without their code.
+- in: transform
+  find: 'mutate(log10_petal_area = log10(petal_area_mm))'
+  title: Transforming a variable
+  print: code
+  goal: Transform data in R
+  why: The whole transformation is one mutate().
+- in: noRmal
+  find: 'datatable(normal_sim'
+  title: The simulated values
+  print: result
+  goal: Simulate from a normal distribution with rnorm()
+  why: Shows that a simulation is a column of random numbers.
+  caption: 'Some of the 1,000 values simulated with `rnorm()`: the first three and last two.'
+  digits: 4
+- in: noRmal
+  find: 'mutate(within_sd = x > 1.68'
+  title: Share within one standard deviation
+  print: code
+  goal: Simulate from a normal distribution with rnorm()
+  why: Checks the 68% rule from Section 14.2.
+- in: noRmal
+  find: 'datatable(normal_sampling_sim'
+  title: Many simulated samples
+  print: result
+  goal: Simulate a sampling distribution
+  why: The group column is what the next chunk summarizes by.
+  caption: 'Many samples in one table: `group` says which sample each value belongs to. First three and last two rows.'
+  digits: 4
+- in: noRmal
+  find: 'sample_means <- normal_sampling_sim'
+  title: Simulating a sampling distribution
+  print: code
+  goal: Simulate a sampling distribution
+  why: The code is the lesson.
+- in: noRmal
+  find: 'summarise(se = sd(mean_x))'
+  title: The standard error from the simulation
+  print: code
+  goal: Simulate a sampling distribution
+  why: One line, and the number the text compares with the formula.
+- in: noRmal
+  find: 'mutate(within_one_se'
+  title: Share of sample means within one standard error
+  print: code
+  goal: Simulate a sampling distribution
+  why: Repeats the 68% check for means.
+
+# ---- 15 The t distribution ----
+- in: t_example
+  find: 'datatable(range_shift)'
+  title: The range shift data
+  print: result
+  goal: none
+  why: The example used for the rest of the chapter.
+  caption: 'Elevational range shifts (meters per decade): the first three and last two of 31 taxonomic groups.'
+  digits: 1
+- in: summaries_4_t
+  find: 'mu_0 <-0 # summarize data range_shift_summary <- range_shift |> summarise(mean = mean(elevationalRangeShift), sd = sd(elevationalRangeShift), cohens_d = (mean - mu_0) / sd)'
+  title: Mean, standard deviation and Cohen's D
+  print: code
+  digits: 2
+  goal: Calculate the mean and standard deviation for a sample in R
+  why: The three formulas above, in code.
+- in: t_assumptions
+  find: 'geom_qq()+ geom_qq_line()'
+  title: QQ plot of the range shifts
+  print: code
+  goal: Use visual tools like a QQ plot lineup
+  why: Makes one panel of the lineup that follows.
+- in: t_CI
+  find: 'gt(caption = "Finding the SE'
+  title: Standard error
+  print: result
+  digits: 2
+- in: t_CI
+  find: 'gt(caption = "Range shift summary with df!")'
+  title: Degrees of freedom
+  print: result
+  digits: 2
+- in: t_CI
+  find: 'gt(caption = "Range shift summary with 95% CI")'
+  title: Confidence interval
+  print: result
+  digits: 2
+- in: t_CI
+  find: 'gt(caption = "t vs. Bootstrapped uncertainty")'
+  title: t and bootstrap intervals
+  print: result
+  digits: 2
+  goal: Calculate a confidence interval using the t-distribution
+  why: The comparison this part of the section is about.
+  caption: 'Uncertainty in the mean range shift from the *t*-distribution and from a bootstrap.'
+- in: t_CI
+  find: 'range_shift_boot_summary <- range_shift |> specify(response = elevationalRangeShift)'
+  title: Bootstrap interval with infer
+  print: code
+  goal: Calculate a confidence interval
+  why: The steps from Chapter 9, applied to these data.
+- in: t_CI
+  find: 'se = sd / sqrt(n))'
+  title: Standard error
+  print: code
+  goal: Define and calculate the standard error for the t-distribution
+  why: The formula above, in code.
+- in: t_CI
+  find: 'range_shift_summary <- range_shift_summary |> mutate(df = n -1)'
+  title: Degrees of freedom
+  print: code
+  goal: Explain degrees of freedom
+  why: One line.
+- in: t_CI
+  find: 'crit_val = qt(p = alpha/2'
+  title: Critical value and confidence interval
+  print: code
+  goal: Use qt() to find the critical value
+  why: The goal names this function.
+- in: t_CI
+  find: 'ggplot(range_shift, aes(x = 0, y =elevationalRangeShift))+ geom_jitter()+'
+  title: Plotting a t-based confidence interval
+  print: code
+  goal: Calculate a confidence interval for a population mean
+  why: Four lines, with the one change from the bootstrap version in Chapter 9.
+- in: one_sample_t_test
+  find: 'gt(caption = "Summary for one-sample t-test")'
+  title: Everything needed for the t-test
+  print: result
+  run: 'gt(range_shift_summary)'
+  digits: 2
+- in: one_sample_t_test
+  find: 'range_shift_summary <- range_shift |>'
+  title: Calculating t
+  print: code
+  goal: Calculate a t-statistic from summary data
+  why: Follows the equation above it.
+- in: one_sample_t_test
+  find: '|> formatC()'
+  title: The p-value
+  print: result
+  output: true
+  run: 'noquote(formatC(2 * pt(7.14, df = 30, lower.tail = FALSE), digits = 2, format = "e"))'
+- in: one_sample_t_test
+  find: '2 * pt(7.14, df= 30, lower.tail = FALSE)'
+  title: The p-value with pt()
+  print: code
+  goal: Find the p-value using the pt() function in R
+  why: The goal names this function.
+- in: one_sample_t_test_in_R
+  find: 'gt(caption = "t.test() output piped'
+  title: tidy() applied to t.test()
+  print: result
+  digits: 2
+- in: one_sample_t_test_in_R
+  find: 't.test(x = pull(range_shift,elevationalRangeShift) , mu = 0) |> tidy()'
+  title: Tidying t.test()
+  print: code
+  goal: Use the broom package to generate clean output
+  why: One added line turns the output above into a row of data.
+- in: one_sample_t_test_in_R
+  find: 't.test(x = pull(range_shift,elevationalRangeShift) , mu = 0)'
+  title: t.test()
+  print: code
+  output: true
+  goal: Perform a one-sample t-test using t.test()
+  why: The next paragraph lists what is in this output.
+- in: one_sample_t_test_in_R
+  find: 'gt(caption = "Fitted values and residuals'
+  title: augment() output, shown before its code on the web
+  print: nothing
+- in: one_sample_t_test_in_R
+  find: 'augment()|>'
+  title: augment()
+  print: code
+  eval: true
+  goal: Use the broom package to generate clean output
+  why: Same function as in Chapter 13.
+  caption: 'Observed values, predicted values and residuals for the first five groups.'
+- in: one_sample_t_test_in_R
+  find: 'summary()'
+  title: summary() of the mean-only model
+  print: code
+  output: true
+  goal: Interpret the output of summary() for a simple linear model
+  why: Same t, df and p-value as t.test(), laid out differently.
+- in: one_sample_t_test_in_R
+  find: 'tidy()'
+  title: tidy() of the mean-only model
+  print: code
+  goal: Use the broom package to generate clean output
+  why: Same numbers, as a row of data.
+- in: one_sample_t_test_in_R
+  find: 'lm(elevationalRangeShift ~ 1, data = range_shift)'
+  title: The t-test as a linear model
+  print: code
+  output: true
+  goal: Frame a one-sample t-test as a simple linear model using lm()
+  why: The intercept is the mean, 39.33.
+- in: paired_t_test
+  find: 'ggplot(wide_LB_SR, aes(sample = diffs))'
+  title: QQ plot of the differences
+  print: result
+  goal: Assess the assumptions of a paired t-test
+  why: The code for a QQ plot is in Section 14.4.
+- in: paired_t_test
+  find: 'diffs_summaries |> mutate_all(round'
+  title: Summary of the differences
+  print: result
+- in: paired_t_test
+  find: 'diffs_summaries <- wide_LB_SR'
+  title: Summarizing the differences
+  print: code
+  goal: Calculate and interpret a paired t-test in R
+  why: The one-sample calculation again, on the differences.
+- in: paired_t_test
+  find: 'gt(caption = "Data for paired t-test'
+  title: Paired data in wide format
+  print: result
+  goal: Calculate and interpret a paired t-test in R
+  why: t.test() needs one row for each pair.
+  caption: 'Data for a paired *t*-test, first four rows: proportion hybrid seed for each RIL at Lower Breckenridge (LB) and Sawmill Road (SR), and the difference.'
+- in: paired_t_test
+  find: 't.test(x = pull(wide_LB_SR, diffs))'
+  title: One-sample version
+  print: code
+  output: true
+  goal: Calculate and interpret a paired t-test in R
+  why: The output matches the next one; that is the point.
+- in: paired_t_test
+  find: 'paired = TRUE)'
+  title: Paired version
+  print: code
+  output: true
+  goal: Calculate and interpret a paired t-test in R
+  why: The output matches the one before.
+- in: t_experiments
+  find: 'pwr.t.test(d = 0.2'
+  title: Power of a paired t-test
+  print: code
+  output: true
+  goal: Use the pwr package to find the power of a planned paired t-test
+  why: The text reads the power off this output.
+- in: t_experiments
+  find: 'as_tibble()|> mutate_at(c(4,6:7), round, digits =4)'
+  title: Expected precision
+  print: result
+- in: t_experiments
+  find: 'prec_mean( mean = 0.2,'
+  title: Precision of a paired t-test
+  print: code
+  goal: Use the presize package to find the expected precision
+  why: The goal names this package.
+- in: t_experiments
+  find: '# Find the expected 95% CI of our initial smaller study.'
+  title: Web console for the challenge question
+  print: skip
+- in: t_experiments
+  find: 'simulatePairs <- function'
+  title: Simulating paired experiments
+  print: code
+  goal: none
+  why: Optional, but the code is all there is to read.
+- in: t_experiments
+  find: 'power_sim <- pairedPower('
+  title: Running the simulation
+  print: code
+  goal: none
+  why: Shows how to call the function above.
+- in: t_experiments
+  find: 'summarise(power = mean(significant))'
+  title: Power from the simulation
+  print: code
+  goal: none
+  why: Matches the power from pwr.
+- in: t_experiments
+  find: 'power_sim'
+  title: All 1,000 simulated experiments
+  print: result
+
+# ---- 16 Comparing two means ----
+- in: 2groupviz
+  find: 'geom_histogram(color = "white", bins = 1)'
+  title: Web console for histograms
+  print: skip
+  qr: {name: run-histograms, to: 'book_sections/two_ts/2groupviz.html#histogram-practice', label: Try it online}
+- in: 2groupviz
+  find: 'geom_vline(xintercept = 0:6'
+  title: Histogram for the practice questions
+  print: nothing
+  why: The plot goes with a question in the Activity Book.
+- in: 2groupviz
+  find: 'geom_density(adjust = 15'
+  title: Web console for density plots
+  print: skip
+  qr: {name: run-density, to: 'book_sections/two_ts/2groupviz.html#density-plot-practice', label: Try it online}
+- in: 2groupviz
+  find: 'ggtitle("Plot A")'
+  title: Density plots for the practice questions
+  print: nothing
+  why: The plots go with questions in the Activity Book.
+- in: 2groupviz
+  find: 'SR_visits <- readr::read_csv(ril_link)'
+  title: Setup for the web consoles, and loading the data
+  print: result
+- in: 2groupviz
+  find: 'geom_point()+ stat_summary(fun.data = "mean_cl_normal")'
+  title: Points with a confidence interval
+  print: code
+  goal: Show means and uncertainty in a plot
+  why: The text explains stat_summary() line by line.
+- in: 2groupviz
+  find: 'geom_sina(alpha = .5)'
+  title: A sina plot
+  print: code
+  goal: Identify over-plotting and use simple strategies to address it
+  why: Two changes to the code before it fix the problem.
+- in: 2t_assumptions
+  find: 'gt()'
+  title: Variance by petal color
+  print: result
+  goal: Evaluate the assumptions of a two-sample t-test
+  why: Two variances to compare, before and after the transformation.
+  caption: 'Variance in pollinator visits for each petal color, raw and log-transformed.'
+- in: 2t_assumptions
+  find: 'summarise(var_visits = var(visits)'
+  title: Comparing variances
+  print: code
+  goal: Evaluate the assumptions of a two-sample t-test
+  why: Shows the transformation and the check together.
+- in: 2t_assumptions
+  find: 'petal_color_details <- augment('
+  title: Residuals from a two-group model
+  print: code
+  goal: Evaluate the assumptions of a two-sample t-test
+  why: The same augment() as in Chapter 13.
+- in: 2t_assumptions
+  find: 'summarise(Y = mean(visits))'
+  title: Group means
+  print: code
+  goal: Evaluate the assumptions of a two-sample t-test
+  why: These match the .fitted column in the next table.
+  caption: 'Mean pollinator visits for each petal color.'
+- in: 2t_assumptions
+  find: 'datatable(options = list(pageLength = 5))'
+  title: augment() output
+  print: result
+  digits: 2
+  caption: 'What `augment()` returns, first three and last two RILs.'
+- in: 2t_assumptions
+  find: 'geom_density(alpha = .85'
+  title: Densities of residuals
+  print: result
+  goal: Evaluate the assumptions of a two-sample t-test
+  why: Plot code. The shape of the residuals is what the reader needs.
+- in: 2t_assumptions
+  find: 'wilcox.test('
+  title: A rank-based test
+  print: code
+  output: true
+  goal: Consider what to do when data fail to meet assumptions
+  why: The only place the book runs this test.
+- in: 2t_calcs
+  find: 'mutate_at(-1, round, digits = 3)|>'
+  title: Summaries for each group
+  print: result
+  caption: 'Mean, variance and sample size for each petal color.'
+- in: 2t_calcs
+  find: 'color_visit_summaries <- SR_visits'
+  title: Summarizing each group
+  print: code
+  goal: Calculate the common summaries of two samples
+  why: The next chunk starts from this table.
+- in: 2t_calcs
+  find: 'summarise(mean_diff = diff(MEAN) |> abs(), pooled_var = sum(DF*(VAR))'
+  title: Pooled variance and Cohen's D
+  print: result
+- in: 2t_calcs
+  find: 'cohens_D = mean_diff / pooled_sd'
+  title: Pooled variance and Cohen's D
+  print: code
+  goal: Calculate the common summaries of two samples
+  why: Follows the formulas in the list above.
+- in: 2t_calcs
+  find: 'cohens_d(visits ~ petal_color'
+  title: Cohen's D with effectsize
+  print: code
+  output: true
+  goal: Calculate Cohen's D
+  why: Checks the calculation by hand.
+- in: uncertain2t
+  find: 'pivot_longer(values_to = "value", cols=1:7'
+  title: Standard error and confidence interval
+  print: result
+  run: |-
+    color_visit_summaries|>
+      summarise(mean_diff = diff(MEAN) |> abs(), pooled_var = sum((N-1)*(VAR)) / (sum(N)-2), df_total = sum(N-1),
+                se = sqrt(pooled_var*(sum(1/N))), crit_t = qt(p = 0.025, df = df_total, lower.tail = FALSE),
+                lower_95_CI = mean_diff - se * crit_t, upper_95_CI = mean_diff + se * crit_t) |> gt()
+- in: uncertain2t
+  find: 'crit_t = qt(p = 0.025,'
+  title: Standard error and confidence interval by hand
+  print: code
+  goal: Quantify uncertainty in estimates of difference in means
+  why: Each line is one of the equations above.
+- in: uncertain2t
+  find: 'gt(caption = "Bootstrapped SEs and CIs")'
+  title: Bootstrap interval
+  print: result
+- in: uncertain2t
+  find: '# SUMMARIZE THE BOOTSTRAP'
+  title: Bootstrapping a difference in means
+  print: code
+  goal: Quantify uncertainty in estimates of difference in means
+  why: The infer steps with a two-group formula.
+- in: nhs2t
+  find: 'mutate(p.value= c("1.65e-4"))'
+  title: tidy() applied to t.test()
+  print: result
+- in: nhs2t
+  find: 'bind_rows( t.test(visits ~ petal_color, data = SR_visits, var.equal = TRUE)|> tidy(), t.test(visits ~ petal_color, data = SR_visits, var.equal = FALSE)|> tidy() )|>'
+  title: Standard and Welch's t-tests side by side
+  print: result
+  run: |-
+    bind_rows(t.test(visits ~ petal_color, data = SR_visits, var.equal = TRUE) |> tidy(),
+              t.test(visits ~ petal_color, data = SR_visits, var.equal = FALSE) |> tidy()) |> gt()
+  columns: {estimate: estimate, statistic: statistic, p.value: p.value, parameter: parameter, conf.low: conf.low, conf.high: conf.high, method: method}
+  goal: Test for differences between two groups
+  why: The two rows are close, which is the point.
+  caption: 'The two *t*-tests side by side. `parameter` is the degrees of freedom.'
+- in: nhs2t
+  find: 'bind_rows('
+  title: Standard and Welch's t-tests
+  print: code
+  goal: Test for differences between two groups
+  why: One argument changes, var.equal.
+- in: nhs2t
+  find: 'pivot_longer(values_to = "estimate"'
+  title: Summary statistics
+  print: result
+  run: |-
+    SR_visits |> group_by(petal_color) |> summarise(MEAN = mean(visits), VAR = var(visits), N = n()) |>
+      summarise(mean_diff = diff(MEAN) |> abs(), pooled_var = sum((N-1)*VAR) / (sum(N)-2), pooled_sd = sqrt(pooled_var), cohens_D = mean_diff / pooled_sd) |> gt()
+- in: nhs2t
+  find: 'color_visit_summaries <- SR_visits |> group_by(petal_color)|> summarise(MEAN = mean(visits), VAR = var(visits), N = n()) |>'
+  title: Summary statistics
+  print: code
+  goal: Test for differences between two groups
+  why: Repeats Section 16.3 in one step.
+- in: nhs2t
+  find: 't.test(visits ~ petal_color, data = SR_visits, var.equal = TRUE)|> tidy()'
+  title: Tidying the two-sample t-test
+  print: code
+  goal: Use R's t.test() function to test for differences between two groups
+  why: Same pattern as Section 15.6.
+- in: nhs2t
+  find: 't.test(visits ~ petal_color, data = SR_visits, var.equal = TRUE)'
+  title: Two-sample t-test in R
+  print: code
+  output: true
+  goal: Use R's t.test() function to test for differences between two groups
+  why: The formula version of t.test(), new in this chapter.
+- in: nhs2t
+  find: '# PERMUTE'
+  title: Permutation test
+  print: code
+  goal: Test for differences between two groups
+  why: The infer steps from Chapter 11.
+- in: two_ts_experiments
+  find: 'pwr.t2n.test('
+  title: Power of a two-sample t-test
+  print: code
+  output: true
+  goal: Use the pwr package to find the power of a planned two-sample t-test
+  why: The text reads the 64% power off this output.
+- in: two_ts_experiments
+  find: 'prec_meandiff('
+  title: Precision of a two-sample t-test
+  print: code
+  goal: Use the presize package to find the expected precision
+  why: The goal names this package.
+
+# ---- 17 F ----
+- in: f_calcs
+  find: 'sm_lm_augment <- augment(sm_lm)'
+  title: Predictions and the grand mean
+  print: code
+  goal: Calculate sums of squares
+  why: Makes the three columns the sums of squares are built from.
+- in: f_calcs
+  find: 'sm_lm_augment |> mutate_at('
+  title: What augment() gives
+  print: result
+  digits: 5
+  goal: Calculate sums of squares
+  why: Shows the columns used in the next chunk.
+  caption: 'Observed value, group mean (`.fitted`), residual and grand mean, first three and last two plants.'
+  columns: {admix_proportion: admix_proportion, petal_color: petal_color, .fitted: .fitted, .resid: .resid, grand_mean: grand_mean}
+- in: f_calcs
+  find: 'summarise(SS_model = sum('
+  title: Sums of squares by hand
+  print: code
+  digits: 5
+  goal: Calculate sums of squares
+  why: Each line is one of the three panels in the figure.
+- in: f_calcs
+  find: 'sm_lm <- lm('
+  title: Building the model
+  print: code
+  goal: Calculate sums of squares
+  why: The same lm() as in Chapter 13.
+- in: f_calcs
+  find: 'sm_lm'
+  title: The model
+  print: result
+  output: true
+  goal: Calculate sums of squares
+  why: The two group means come from this output.
+- in: FR
+  find: 'F/aov.png'
+  title: The aov object (a screenshot on the web)
+  print: result
+  output: true
+  run: 'aov(admix_proportion ~ petal_color, data = clarkia_hz)'
+  goal: Run a one-way ANOVA in R using aov() |> summary()
+  why: R's own output prints more clearly than the screenshot.
+- in: FR
+  find: 'admix_anova <- aov('
+  title: aov()
+  print: code
+  goal: Run a one-way ANOVA in R using aov() |> summary()
+  why: The goal names this function.
+- in: FR
+  find: 'summary(admix_anova)'
+  title: The ANOVA table
+  print: code
+  output: true
+  goal: Run a one-way ANOVA in R using aov() |> summary()
+  why: Students need to find F and the p-value in this layout.
+- in: FR
+  find: 'tidy(admix_anova)'
+  title: tidy() and glance()
+  print: code
+  digits: 5
+  goal: Run a one-way ANOVA in R
+  why: The same ANOVA table, then one row that describes the whole model.
+  caption: 'The ANOVA table from `tidy()`.'
+- in: FR
+  find: 'anova()'
+  title: lm() and anova()
+  print: code
+  output: true
+  goal: Run a one-way ANOVA in R using lm() |> anova()
+  why: The second route, with the same result.
+- in: FR
+  find: 'glance()'
+  title: glance()
+  print: code
+  goal: Run a one-way ANOVA in R
+  why: Where to find R-squared.
+- in: Finding_connections
+  find: 't.test(admix_proportion ~ petal_color'
+  title: The t-test
+  print: code
+  output: true
+  goal: See how F and t are related
+  why: The text squares the t in this output.
+- in: Finding_connections
+  find: 'anova()'
+  title: The ANOVA
+  print: code
+  output: true
+  goal: See how F and t are related
+  why: F here is the square of t above.
+- in: Finding_connections
+  find: 'pooled_var = sum(deviation^2)'
+  title: Pooled variance
+  print: code
+  digits: 7
+  goal: See how the mean square error and the pooled variance are related
+  why: The number matches the residual mean square above.
+- in: Finding_connections
+  find: 'glance()|>'
+  title: R-squared from the ANOVA
+  print: code
+  goal: See how R-squared and r are related
+  why: The first number is what the next chunk works out another way.
+- in: Finding_connections
+  find: 'r = cor(petal_color_num'
+  title: R-squared as a squared correlation
+  print: code
+  goal: See how R-squared and r are related
+  why: The two values of R-squared match.
+
+# ---- 18 More than two groups ----
+- in: multiple_testing
+  find: 'comparisons <- tibble(n_groups= 2:15)'
+  title: False positives and the number of groups
+  print: result
+  goal: Explain the multiple testing problem
+  why: Plot code. The curve is what the reader needs.
+- in: anova_lm
+  find: 'hybrid_anova$coefficients |> round'
+  title: Model coefficients
+  print: result
+  output: true
+  goal: Interpret the coefficients of an ANOVA as a linear model
+  why: The next list explains these four numbers, one at a time.
+- in: anova_lm
+  find: 'hybrid_anova <- lm('
+  title: Building the model
+  print: code
+  goal: Interpret the coefficients of an ANOVA as a linear model
+  why: The same lm() as before; only the predictor changes.
+- in: anova_lm
+  find: '# Model output from above'
+  title: Web console for predicted means
+  print: skip
+  qr: {name: run-anova-means, to: 'book_sections/anova/anova_lm.html#practice', label: Work it out online}
+- in: anova_lm
+  find: 'select(1:4)|>head()'
+  title: augment() output
+  print: result
+  goal: Find residuals
+  why: Shows the observed value, the group mean and the residual side by side.
+  digits: 4
+  caption: 'Part of what `augment()` returns, first six plants.'
+- in: anova_lm
+  find: 'augment(hybrid_anova)'
+  title: augment()
+  print: code
+  goal: Find residuals
+  why: Same function as in Chapter 13.
+- in: anova_lm
+  find: 'fct_relevel(x, "<REF LEVEL>")'
+  title: Pattern for changing the reference level
+  print: code
+  goal: Change the reference level
+  why: A pattern to copy.
+- in: anova_lm
+  find: 'mutate(group = fct_relevel(group, "control"))'
+  title: Changing the reference level
+  print: code
+  output: true
+  goal: Change the reference level
+  why: The worked answer. The coefficients change; the model doesn't.
+- in: anova_lm
+  find: 'mutate(...)'
+  title: Web console for the reference level
+  print: skip
+  qr: {name: run-reference-level, to: 'book_sections/anova/anova_lm.html#changing-reference-levels', label: Work it out online}
+- in: anova_lm
+  find: '.course_env <- new.env()'
+  title: Setup for the web console
+  print: skip
+- in: anova_lm
+  find: 'lm(biomass ~ group, data = plant_growth)'
+  title: Default reference level
+  print: code
+  output: true
+  goal: Change the reference level
+  why: R picks "cold" because it comes first in the alphabet.
+- in: anova_assumptions
+  find: 'kable(digits = 2, col.names'
+  title: Variance by site
+  print: result
+  goal: Evaluate the assumptions of an ANOVA
+  why: Four variances to compare by eye.
+  caption: 'Variance in admixture proportion at each site.'
+  digits: 2
+- in: anova_assumptions
+  find: 'summarise(var_admix ='
+  title: Variance by site
+  print: code
+  goal: Evaluate the assumptions of an ANOVA
+  why: One line for each group.
+- in: anova_assumptions
+  find: 'oneway.test('
+  title: Welch's ANOVA
+  print: code
+  output: true
+  goal: Know what to do when assumptions are violated
+  why: The test the text recommends when variances differ.
+- in: anova_example
+  find: 'ss_site_model |> mutate_at('
+  title: Sums of squares
+  print: result
+  digits: 4
+- in: anova_example
+  find: 'mutate(p_value = "3.2 x 10^-25")'
+  title: Mean squares, F and the p-value
+  print: result
+  run: 'anova_results |> select(ms_model, ms_error, F_value, p_value) |> kable()'
+  digits: 5
+- in: anova_example
+  find: 'ss_site_model <- clarkia_hz'
+  title: Sums of squares by hand
+  print: code
+  goal: Calculate an ANOVA by hand
+  why: The code follows the figure, one sum for each panel.
+- in: anova_example
+  find: 'anova_results <- ss_site_model'
+  title: Mean squares, F and the p-value by hand
+  print: code
+  goal: Calculate an ANOVA by hand
+  why: The formulas from Chapter 17 with four groups.
+- in: anova_example
+  find: 'aov(admix_proportion ~ site, data = clarkia_hz)|> summary()'
+  title: aov() and summary()
+  print: code
+  output: true
+  goal: Run an ANOVA in R
+  why: Matches the table made by hand.
+- in: anova_example
+  find: 'aov(admix_proportion ~ site, data = clarkia_hz)'
+  title: aov() on its own
+  print: code
+  output: true
+  goal: Run an ANOVA in R
+  why: Shows why summary() is needed.
+- in: anova_example
+  find: 'anova()'
+  title: lm() and anova()
+  print: code
+  output: true
+  goal: Run an ANOVA in R
+  why: The same table by the other route.
+- in: anova_example
+  find: 'lm(admix_proportion ~ site, data = clarkia_hz)'
+  title: lm() on its own
+  print: code
+  output: true
+  goal: Run an ANOVA in R
+  why: Shows what lm() stores before anova() is asked for.
+- in: post_hoc
+  find: '[["site"]]'
+  title: Tukey's test, tidied
+  print: result
+  run: |-
+    aov(admix_proportion ~ site, data = clarkia_hz) |> TukeyHSD() |> purrr::pluck("site") |> as.data.frame() |> tibble::rownames_to_column(var = "comparison") |> rename(p.adj = `p adj`) |> kable()
+  digits: 4
+  goal: Conduct a post-hoc test and interpret the results
+  why: Six comparisons, the main result of the section.
+  caption: 'Tukey''s test for every pair of sites: the difference in means (`diff`), its 95% confidence interval (`lwr` to `upr`) and the adjusted p-value.'
+- in: post_hoc
+  find: 'TukeyHSD()'
+  title: Tukey's test from aov()
+  print: code
+  goal: Conduct a post-hoc test
+  why: The goal names this function.
+- in: post_hoc
+  find: 'glht(linfct'
+  title: Tukey's test from lm()
+  print: code
+  output: true
+  goal: Conduct a post-hoc test
+  why: The same six comparisons from a linear model.
+- in: post_hoc
+  find: 'mutate_at(4:7, round, digits =4)|>'
+  title: Games-Howell test
+  print: result
+  run: 'rstatix::games_howell_test(admix_proportion ~ site, data = clarkia_hz) |> kable()'
+  digits: 4
+  columns: {group1: group1, group2: group2, estimate: estimate, conf.low: conf.low, conf.high: conf.high, p.adj: p.adj, p.adj.signif: p.adj.signif}
+  goal: Conduct a post-hoc test after Welch's ANOVA
+  why: To compare with Tukey's test above.
+  caption: 'The Games-Howell test for every pair of sites.'
+- in: post_hoc
+  find: 'games_howell_test('
+  title: Games-Howell test
+  print: code
+  goal: Conduct a post-hoc test after Welch's ANOVA
+  why: One line.
+- in: post_hoc
+  find: 'summary()'
+  title: The p-values not to use
+  print: code
+  goal: Know why the p-values from summary() are the wrong ones
+  why: The crossed-out output below comes from this code.
+- in: sig_groups
+  find: '[["site"]]'
+  title: Tukey's test, again
+  print: result
+  run: |-
+    aov(admix_proportion ~ site, data = clarkia_hz) |> TukeyHSD() |> purrr::pluck("site") |> as.data.frame() |> tibble::rownames_to_column(var = "comparison") |> rename(p.adj = `p adj`) |> mutate(significant = p.adj < 0.05) |> select(comparison, p.adj, significant) |> kable()
+  digits: 4
+  goal: Assign groups to significance groups
+  why: The steps that follow are read off these six p-values.
+  caption: 'The post-hoc comparisons from Section 18.5.'
+- in: sig_groups
+  find: 'sig_group = case_when('
+  title: Adding significance letters to a plot
+  print: code
+  size: 5.35x2.2
+  goal: Show significance groups on a plot
+  why: The only plot in the book with letters on it.
+- in: sig_groups
+  find: 'comparison = c("X-Y","X-Z","Y-Z")'
+  title: A tricky case
+  print: result
+  goal: Interpret ambiguous significance groups
+  why: The puzzle the paragraph works through.
+  caption: 'A hypothetical set of post-hoc results.'
+- in: sig_groups
+  find: 'cld()'
+  title: Letters from R
+  print: code
+  output: true
+  goal: Assign groups to significance groups
+  why: Checks the letters worked out by hand.
+- in: Ranova_pipeline
+  find: 'SS_iris |> mutate_at(1:3'
+  title: Sums of squares
+  print: result
+- in: Ranova_pipeline
+  find: 'mutate(p_value = "4.49e-17")'
+  title: The rest of the ANOVA
+  print: result
+  run: 'anova_results |> select(-n_groups, -n_total) |> kable()'
+- in: Ranova_pipeline
+  find: 'SS_iris <- iris'
+  title: Sums of squares by hand
+  print: code
+  goal: Conduct an ANOVA by hand
+  why: The whole calculation in one place, to come back to.
+- in: Ranova_pipeline
+  find: 'anova_results <- SS_iris'
+  title: The rest of the ANOVA by hand
+  print: code
+  goal: Conduct an ANOVA by hand
+  why: The whole calculation in one place, to come back to.
+- in: Ranova_pipeline
+  find: 'anova()|> tidy()'
+  title: A tidy ANOVA table
+  print: code
+  goal: Conduct an ANOVA in R
+  why: The same table as data.
+  caption: 'The ANOVA table from `tidy()`.'
+- in: Ranova_pipeline
+  find: 'anova()'
+  title: ANOVA table
+  print: code
+  output: true
+  goal: Conduct an ANOVA in R
+  why: The short way; the numbers match those above.
+- in: Ranova_pipeline
+  find: 'summary()'
+  title: Post-hoc test
+  print: code
+  output: true
+  goal: Conduct a post-hoc test
+  why: Same pattern as Section 18.5.
+- in: Ranova_pipeline
+  find: 'cld()'
+  title: Significance groups
+  print: code
+  output: true
+  goal: Assign groups to significance groups
+  why: Same pattern as Section 18.6.
+
+# ---- 19 Regression ----
+- in: regression
+  find: 'kable(digits = 3,caption = "Table 1) '
+  title: Coefficients of the categorical model
+  print: result
+  caption: 'Model coefficients for the categorical model.'
+  columns: {term: term, coef.qual_model.: estimate}
+  goal: Explain why ANOVA is not the right tool here
+  why: The text counts these estimates.
+- in: regression
+  find: 'caption = "Table 2) '
+  title: ANOVA table for the categorical model
+  print: result
+  caption: 'ANOVA table for the categorical model.'
+- in: regression
+  find: 'caption = "Table 3) '
+  title: Coefficients of the regression
+  print: result
+  rows: all
+  caption: 'Model coefficients for the linear regression.'
+  columns: {term: term, coef.linear_model.: estimate}
+  digits: 5
+- in: regression
+  find: 'caption = "Table 4) '
+  title: ANOVA table for the regression
+  print: result
+  caption: 'ANOVA table for the linear regression.'
+  digits: 4
+- in: regression
+  find: 'anova(qual_model)'
+  title: The categorical model
+  print: code
+  goal: Explain why ANOVA is not the right tool here
+  why: To compare with the regression code on the next page.
+- in: regression
+  find: 'anova(linear_model)'
+  title: The regression
+  print: code
+  goal: Explain why regression is the right tool here
+  why: Same three lines; only the predictor changes.
+- in: regression_summaries
+  find: 'geom_smooth(method = "lm", se = FALSE)'
+  title: Scatterplot with a regression line
+  print: code
+  goal: Describe an association between two numeric variables
+  why: Three lines that students will use constantly.
+- in: regression_summaries
+  find: 'kable(digits = 4)'
+  title: Covariance, correlation and slope
+  print: result
+  digits: 4
+- in: regression_summaries
+  find: 'standardized_covariance'
+  title: The same three after standardizing
+  print: code
+  digits: 4
+  goal: Explain the correlation as a standardized slope
+  why: All three numbers come out the same, which is the point.
+- in: regression_summaries
+  find: 'slope = covariance / var(petal_area_mm))'
+  title: Covariance, correlation and slope
+  print: code
+  goal: Calculate the covariance, correlation and slope
+  why: One line for each formula.
+- in: regression_linear_model
+  find: 'datatable( options'
+  title: augment() output
+  print: result
+  goal: Find residuals
+  why: Shows the predicted value and residual for some of the plants.
+  caption: 'Part of what `augment()` returns, first three and last two RILs.'
+- in: regression_linear_model
+  find: 'augment()'
+  title: augment()
+  print: code
+  goal: Find residuals
+  why: Same function as in Chapter 13.
+- in: regression_linear_model
+  find: 'lm(prop_hybrid ~ petal_area_mm, data = gc_rils)'
+  title: Fitting the regression
+  print: code
+  output: true
+  goal: Fit a linear regression in R
+  why: The slope and intercept in the next equation come from here.
+- in: regression_assumptions
+  find: 'datatable(augmented_hybrid_lm'
+  title: augment() output
+  print: result
+  goal: Evaluate the assumptions of a linear regression
+  why: The diagnostic plots are drawn from these columns.
+  caption: 'Part of `augmented_hybrid_lm`, first three and last two RILs. `.std.resid` is the standardized residual.'
+  columns: {prop_hybrid: prop_hybrid, petal_area_mm: petal_area_mm, .fitted: .fitted, .resid: .resid, .std.resid: .std.resid}
+- in: regression_assumptions
+  find: 'augmented_hybrid_lm <- augment(hybrid_lm)'
+  title: Saving residuals and predictions
+  print: code
+  goal: Evaluate the assumptions of a linear regression
+  why: The three plots that follow use this object.
+- in: regression_assumptions
+  find: '# Code for residuals vs fitted plot'
+  title: Residuals vs fitted
+  print: code
+  goal: Make and interpret diagnostic plots
+  why: Shows what goes on each axis.
+- in: regression_assumptions
+  find: '# Code for Scale-Location plot'
+  title: Scale-Location
+  print: code
+  goal: Make and interpret diagnostic plots
+  why: Shows what goes on each axis.
+- in: regression_assumptions
+  find: '# Code for Normal QQ plot'
+  title: Normal QQ plot
+  print: code
+  goal: Make and interpret diagnostic plots
+  why: Shows what goes on each axis.
+- in: regression_assumptions
+  find: 'autoplot(hybrid_lm,nrow = 1)'
+  title: All the diagnostic plots at once
+  print: code
+  goal: Make and interpret diagnostic plots
+  why: The line students will really use.
+- in: regression_uncertainty
+  find: 'ggplot(gc_rils , aes(x = petal_area_mm, y = prop_hybrid))+ geom_point() + geom_smooth(method = "lm")'
+  title: Regression line with its confidence band
+  print: code
+  goal: Visualize uncertainty in a regression
+  why: geom_smooth() draws the band by default.
+- in: regression_uncertainty
+  find: 'SE_b = (1/sqrt(n-2))*(sd(.resid)/sd(petal_area_mm)) , lower_95 = slope - crit_t * SE_b, upper_95 = slope + crit_t * SE_b) |>'
+  title: Uncertainty in the slope
+  print: result
+  digits: 5
+- in: regression_uncertainty
+  find: 'summarise(slope = (hybrid_lm'
+  title: Uncertainty in the slope
+  print: code
+  digits: 5
+  goal: Calculate the standard error and confidence interval of a slope
+  why: Follows the equations above, line by line.
+- in: regression_uncertainty
+  find: 'summarise(intercept='
+  title: Uncertainty in the intercept
+  print: code
+  digits: 4
+  goal: Calculate the standard error and confidence interval of an intercept
+  why: Follows the equation above, line by line.
+- in: regression_uncertainty
+  find: 'mutate_at(-1,round, digits = 4)|>'
+  title: Estimates with confidence intervals
+  print: result
+  digits: 4
+  goal: Find confidence intervals in R
+  why: Matches the two calculations by hand.
+  caption: 'Estimates, standard errors and 95% confidence intervals from `tidy()`.'
+- in: regression_uncertainty
+  find: 'tidy(hybrid_lm, conf.int = TRUE, conf.level = 0.95)'
+  title: Confidence intervals from tidy()
+  print: code
+  goal: Find confidence intervals in R
+  why: One line in place of the two calculations by hand.
+- in: regression_uncertainty
+  find: 'confint(hybrid_lm)'
+  title: confint() and summary()
+  print: code
+  output: true
+  goal: Find confidence intervals in R
+  why: The two other places to find the same numbers.
+- in: regression_uncertainty
+  find: 'boot_regression <- gc_rils'
+  title: Bootstrapping a regression
+  print: code
+  goal: Quantify uncertainty with the bootstrap
+  why: The infer steps with fit() in place of calculate().
+- in: regression_uncertainty
+  find: 'slice(1:200)'
+  title: Bootstrap estimates
+  print: result
+  goal: Quantify uncertainty with the bootstrap
+  why: Shows that each bootstrap sample gives both an intercept and a slope.
+  caption: 'Bootstrap estimates: an intercept and a slope from each resampled data set.'
+  digits: 4
+- in: regression_uncertainty
+  find: 'summarise(se = sd(estimate), lower_95_CI = quantile(estimate, prob = 0.025), upper_95_CI = quantile(estimate, prob = 0.975)) |> kable'
+  title: Bootstrap standard errors and intervals
+  print: result
+  digits: 4
+  goal: Quantify uncertainty with the bootstrap
+  why: To compare with the t-based intervals.
+  caption: 'Bootstrap standard errors and 95% confidence intervals.'
+- in: regression_uncertainty
+  find: 'summarise(se = sd(estimate)'
+  title: Summarizing the bootstrap
+  print: code
+  goal: Quantify uncertainty with the bootstrap
+  why: Same summary as in Chapter 9, once for each term.
+- in: regression_NHST
+  find: 'p = 2 * pt(abs_t, df = df, lower.tail = FALSE))|>'
+  title: Testing the slope
+  print: result
+  digits: 5
+- in: regression_NHST
+  find: 'abs_t = abs(slope / se)'
+  title: Testing the slope by hand
+  print: code
+  digits: 5
+  goal: Test the null hypothesis that the slope is zero
+  why: Follows the equations above, line by line.
+- in: regression_NHST
+  find: 'tidy(hybrid_lm)|>'
+  title: tidy() output
+  print: result
+  goal: Test the null hypothesis that the slope is zero
+  why: The slope's row matches the calculation by hand.
+  digits: 4
+  caption: 'Model coefficients from `tidy()`. Each p-value tests the null that the estimate is zero.'
+- in: regression_NHST
+  find: 'anova(hybrid_lm) |> tidy()|>'
+  title: A tidy ANOVA table
+  print: result
+  digits: 4
+  caption: 'The ANOVA table from `tidy()`.'
+- in: regression_NHST
+  find: 'tidy(hybrid_lm)'
+  title: Testing the slope with tidy()
+  print: code
+  goal: Test the null hypothesis that the slope is zero
+  why: The short way.
+- in: regression_NHST
+  find: 'hybrid_anova |> mutate_all('
+  title: F for a regression
+  print: result
+  digits: 5
+- in: regression_NHST
+  find: 'hybrid_anova <- hybrid_lm'
+  title: F for a regression by hand
+  print: code
+  goal: Partition the variance in a regression
+  why: Same steps as in Chapter 17.
+- in: regression_NHST
+  find: 'R2 = ss_model / ss_total'
+  title: R-squared by hand
+  print: code
+  goal: Calculate R-squared
+  why: One division, from the sums of squares above.
+- in: regression_NHST
+  find: 'anova(hybrid_lm) |> tidy()'
+  title: Tidying the ANOVA table
+  print: code
+  goal: Partition the variance in a regression
+  why: Same pattern as in Chapter 17.
+- in: regression_NHST
+  find: 'anova(hybrid_lm)'
+  title: The ANOVA table
+  print: code
+  output: true
+  goal: Partition the variance in a regression
+  why: Matches the calculation by hand.
+- in: regression_NHST
+  find: 'perm_dist <- gc_rils|>'
+  title: Permutation test
+  print: code
+  goal: Test the null with a permutation
+  why: The infer steps with a slope as the statistic.
+- in: regression_caveats
+  find: 'extreme_example <- lm(y ~ x, data = influential_point) augment(extreme_example)'
+  title: Leverage and influence with augment()
+  print: code
+  goal: Identify extreme points
+  why: The columns the text describes come from this line.
+- in: regression_caveats
+  find: 'datatable(options = list(pageLength =3))'
+  title: Leverage and influence for each point
+  print: result
+  goal: Identify extreme points
+  why: The last columns are the ones the text describes.
+  columns: {'y': 'y', x: x, .fitted: .fitted, .resid: .resid, .hat: .hat, .cooksd: .cooksd, .std.resid: .std.resid}
+- in: regression_caveats
+  find: 'plot(extreme_example, which = 5)'
+  title: Residuals vs leverage
+  print: code
+  goal: Identify extreme points
+  why: The goal names this plot.
+- in: regression_caveats
+  find: 'plot(shoe_lm , which = 5)'
+  title: Residuals vs leverage for the shoe data
+  print: code
+  goal: Identify extreme points
+  why: The same line on real data.
+- in: regression_caveats
+  find: 'shoe_plot <- augmented_shoe |> ggplot(aes(x = foot, y = height, ID = sample_id, Leverage = .hat, Std_Resid = .std.resid, Influence = .cooksd))+ geom_point() + geom_smooth(method = "lm") ggplotly(shoe_plot)'
+  title: The shoe data
+  print: code
+  goal: Identify extreme points
+  why: Shows how each point gets its leverage and influence.
+- in: regression_caveats
+  find: 'slice(shoe_data , -28)'
+  title: With and without the extreme point
+  print: code
+  output: true
+  goal: Decide what to do with extreme points
+  why: The comparison of the two slopes is the point.
+- in: regression_R_workflow
+  find: 'geom_smooth(method = "lm", se = TRUE)'
+  title: Plot the data
+  print: code
+  why: Step 1 of the workflow.
+- in: regression_R_workflow
+  find: 'hybrid_lm <- lm(prop_hybrid ~ petal_area_mm'
+  title: Build a model
+  print: code
+  why: Step 2 of the workflow.
+- in: regression_R_workflow
+  find: 'summary(hybrid_lm)'
+  title: Model summary
+  print: code
+  output: true
+  why: Step 3 of the workflow.
+- in: regression_R_workflow
+  find: 'tidy(hybrid_lm, conf.int = TRUE)|>'
+  title: Estimates with confidence intervals
+  print: result
+  digits: 4
+  caption: 'Model estimates with 95% confidence intervals, from `tidy()`.'
+- in: regression_R_workflow
+  find: 'tidy(hybrid_lm, conf.int = TRUE)'
+  title: Estimates with confidence intervals
+  print: code
+  why: Step 3 of the workflow.
+- in: regression_R_workflow
+  find: 'plot(hybrid_lm) # make base r plots 2x2'
+  title: Diagnostic plots in one figure
+  print: code
+  why: Step 4 of the workflow.
+- in: regression_R_workflow
+  find: 'par(mfrow = c(2, 2))'
+  title: The diagnostic plots
+  print: result
+  why: The code is printed just above.
+- in: regression_R_workflow
+  find: 'plot(hybrid_lm)'
+  title: Diagnostic plots
+  print: code
+  why: Step 4 of the workflow.
+- in: regression_R_workflow
+  find: 'boot_dist <- gc_rils'
+  title: Bootstrap interval
+  print: code
+  digits: 5
+  why: What to do when assumptions fail.
+- in: regression_R_workflow
+  find: 'perm_dist <- gc_rils'
+  title: Permutation test
+  print: code
+  digits: 4
+  why: What to do when assumptions fail.
+
+# ---- 20 Multiple predictors ----
+- in: extending_linear_models
+  find: 'lm(prop_hybrid ~ asd_mm, data = rils)'
+  title: One predictor, ASD
+  print: code
+  goal: Review predictions from linear models
+  why: The equation beside it is read off this model.
+- in: extending_linear_models
+  find: 'lm(asd_mm ~ petal_color, data = rils)'
+  title: One categorical predictor
+  print: code
+  goal: Review predictions from linear models
+  why: The equation beside it is read off this model.
+- in: extending_linear_models
+  find: 'lm(asd_mm ~ petal_area_mm, data = rils)'
+  title: One predictor, petal area
+  print: code
+  digits: 5
+  goal: Review predictions from linear models
+  why: The equation beside it is read off this model.
+- in: extending_linear_models
+  find: 'lm(prop_hybrid ~ petal_color + asd_mm, data = rils)'
+  title: Color and ASD
+  print: code
+  output: true
+  goal: Build models with more than one predictor
+  why: The coefficients go straight into the equation that follows.
+- in: extending_linear_models
+  find: 'lm(prop_hybrid ~ petal_area_mm + asd_mm, data = rils)'
+  title: Petal area and ASD
+  print: code
+  output: true
+  goal: Build models with more than one predictor
+  why: The ASD slope changes when petal area is in the model.
+- in: extending_linear_models
+  find: 'lm(prop_hybrid ~ petal_area_mm + asd_mm + petal_color, data = rils)'
+  title: Three predictors
+  print: code
+  output: true
+  goal: Build models with more than one predictor
+  why: The coefficients go straight into the equation that follows.
+- in: extending_linear_models
+  find: 'prediction_examples <- tidyr::expand_grid('
+  title: Worked predictions
+  print: result
+  goal: Find predictions from a model with several predictors
+  why: Shows what each term adds, for eight example flowers.
+  caption: 'Predicted proportion hybrid seed for eight combinations of petal color, petal area and ASD, built up one term at a time.'
+  columns: {petal color: Color, petal area: Area, ASD: ASD, intercept: Intercept, + petal area: '&#8203;+ area', + petal color: '&#8203;+ color', + ASD: '&#8203;+ ASD', predicted hybrid seed: Predicted}
+- in: extending_linear_models
+  find: 'lm(prop_hybrid ~ location + petal_area_mm + petal_color + asd_mm, data = rils)'
+  title: Four predictors
+  print: code
+  output: true
+  goal: Build models with more than one predictor
+  why: Three of the coefficients belong to one variable, location.
+- in: multivariate_viz
+  find: 'library(honestlm)'
+  title: Loading honestlm
+  print: code
+  goal: Plot model predictions
+  why: The package used for the plots in this section.
+- in: multivariate_viz
+  find: 'install_github("yanivjb/honestlm")'
+  title: Installing honestlm
+  print: code
+  goal: Plot model predictions
+  why: The package is not on CRAN, so students need this line.
+- in: multivariate_viz
+  find: 'lm(prop_hybrid ~ petal_color + asd_mm, data = rils)'
+  title: The model behind the plot
+  print: result
+  output: true
+  why: The two parallel lines come from these three numbers.
+- in: multivariate_viz
+  find: 'kable(col.names = c("term","coefficient"))'
+  title: Model coefficients
+  print: result
+  caption: 'Coefficients of the additive model.'
+  digits: 4
+- in: multivariate_viz
+  find: 'lm(prop_hybrid ~ petal_color + location, data = rils)$call'
+  title: The model behind the plot
+  print: result
+  output: true
+- in: multivariate_viz
+  find: 'lm(prop_hybrid ~ asd_mm + petal_area_mm, data = rils)$call'
+  title: The model behind the plot
+  print: result
+  output: true
+- in: multivariate_viz
+  find: 'geom_point() + geom_lm_smooth()'
+  title: Parallel lines with geom_lm_smooth()
+  print: code
+  goal: Plot model predictions
+  why: The function the text explains, without the label code.
+- in: multivariate_viz
+  find: 'geom_jitter() + facet_wrap(~location, nrow = 1) +'
+  title: Adjusted means with stat_lm_means()
+  print: code
+  goal: Plot model predictions
+  why: The function the text explains, without the label code.
+- in: multivariate_viz
+  find: 'av_labs(av_data)'
+  title: Added variable plots
+  print: code
+  goal: Make and interpret added variable plots
+  why: The two honestlm functions the text describes.
+- in: multiple_assumptions
+  find: 'lm(prop_hybrid ~ petal_area_mm + petal_color + asd_mm , data = rils) |>'
+  title: Variance inflation
+  print: code
+  output: true
+  goal: Check for multicollinearity
+  why: The text reads the VIF values off this output.
+- in: multiple_assumptions
+  find: 'lm(prop_hybrid ~ petal_area_mm + petal_color + asd_mm + location, data = rils) |>'
+  title: Variance inflation with a categorical predictor
+  print: code
+  output: true
+  goal: Check for multicollinearity
+  why: The output has an extra column when a predictor has more than two levels.
+- in: multiple_assumptions
+  find: 'geom_histogram(binwidth = 1,color="white")'
+  title: Locations for each RIL
+  print: result
+- in: multiple_assumptions
+  find: 'tally()|>'
+  title: Counting locations for each RIL
+  print: code
+  goal: Evaluate the assumption of independence
+  why: Counting rows for each RIL is how the problem is found.
+- in: multiple_assumptions
+  find: 'lm(prop_hybrid ~ petal_area_mm + petal_color + location + asd_mm, data = rils)|>'
+  title: Diagnostic plots
+  print: code
+  goal: Evaluate the assumptions of a multiple regression
+  why: Same function as in Chapter 19. The next chunk draws the plots.
+- in: effect_sizes
+  find: 'lm(prop_hybrid ~ petal_area_mm + petal_color+ asd_mm, data = rils) |> coef() |>data.frame()'
+  title: Model coefficients
+  print: result
+  caption: 'Coefficients of the model with three predictors.'
+  digits: 4
+- in: effect_sizes
+  find: 'lm(prop_hybrid ~ petal_area_mm + petal_color+ asd_mm, data = rils)'
+  title: Model coefficients
+  print: code
+  goal: Interpret model coefficients as effect sizes
+  why: One line.
+- in: effect_sizes
+  find: '+ petal_color, data = rils) |> coef()'
+  title: Standardized coefficients
+  print: result
+  caption: 'Coefficients after standardizing the response and the two continuous predictors.'
+  digits: 3
+- in: effect_sizes
+  find: 'scale(prop_hybrid) ~ scale(petal_area_mm)'
+  title: Standardizing with scale()
+  print: code
+  goal: Compare effect sizes with standardized coefficients
+  why: scale() inside the formula does all the work.
+- in: effect_sizes
+  find: 'full_model <- lm('
+  title: Dropping one term at a time
+  print: code
+  output: true
+  goal: Calculate partial R-squared
+  why: The next chunk uses the RSS column.
+- in: effect_sizes
+  find: 'mutate(partial_r2 = 1 - min(RSS) / RSS)'
+  title: Partial R-squared by hand
+  print: code
+  goal: Calculate partial R-squared
+  why: Follows the equation above it.
+  caption: 'Partial *R*² for each term, worked out from the residual sums of squares. `<none>` is the full model.'
+  columns: {term: term, RSS: RSS, partial_r2: partial_r2}
+- in: effect_sizes
+  find: 'partial_r2(full_model)'
+  title: partial_r2() from honestlm
+  print: code
+  goal: Calculate partial R-squared
+  why: The same numbers in one step.
+  caption: 'What `partial_r2()` returns.'
+- in: evaluating_significance
+  find: 'mutate(ss_asd = ss_model_full - ss_model_reduced)'
+  title: Sum of squares for one term
+  print: code
+  goal: Calculate the sum of squares for a term
+  why: Follows the definition, full model minus reduced model.
+- in: evaluating_significance
+  find: 'ss_error_full <- augment(full_model)'
+  title: F for one term by hand
+  print: code
+  goal: Calculate F for a term
+  why: The same steps as in Chapters 17 to 19.
+- in: evaluating_significance
+  find: 'tibble(ss_asd, df_asd'
+  title: F for one term
+  print: result
+- in: evaluating_significance
+  find: 'Anova(type = "II")'
+  title: Type II sums of squares
+  print: code
+  output: true
+  goal: Test each term with Anova()
+  why: The function students should use. The ASD row matches the calculation by hand.
+- in: evaluating_significance
+  find: 'lm(prop_hybrid ~ asd_mm + petal_color + petal_area_mm + location, data = rils ) |> anova()'
+  title: Type I, ASD first
+  print: code
+  output: true
+  goal: Know why anova() can mislead
+  why: To compare with the next output.
+- in: evaluating_significance
+  find: 'lm(prop_hybrid ~ petal_color + petal_area_mm + location + asd_mm, data = rils ) |> anova()'
+  title: Type I, ASD last
+  print: code
+  output: true
+  goal: Know why anova() can mislead
+  why: Only the order changed, and so did the ASD row.
+- in: evaluating_significance
+  find: 'contrast(method = "pairwise", adjust = "tukey")'
+  title: Post-hoc test with emmeans
+  print: code
+  output: true
+  goal: Conduct post-hoc tests in a model with several predictors
+  why: New function; the text explains the output.
+- in: multiple_uncertainty
+  find: 'rename(t.value = statistic)|>'
+  title: Estimates with confidence intervals
+  print: result
+  goal: Report uncertainty in model estimates
+  why: One row for each coefficient.
+  caption: 'Estimates, standard errors and 95% confidence intervals for the full model.'
+- in: multiple_uncertainty
+  find: 'rename(t.value = statistic)'
+  title: Estimates with confidence intervals
+  print: code
+  goal: Report uncertainty in model estimates
+  why: Same function as in Chapter 19.
+- in: multiple_uncertainty
+  find: 'emmeans(full_model, ~ location)'
+  title: Adjusted means by location
+  print: code
+  output: true
+  goal: Report uncertainty in adjusted means
+  why: New function; the text explains the output.
+- in: multiple_uncertainty
+  find: 'emmeans(full_model, ~ petal_color)'
+  title: Adjusted means by petal color
+  print: code
+  output: true
+  goal: Report uncertainty in adjusted means
+  why: To compare with the raw means that follow.
+- in: multiple_uncertainty
+  find: 'summarise(simple_mean = mean(prop_hybrid))'
+  title: Raw means by petal color
+  print: code
+  goal: Report uncertainty in adjusted means
+  why: These differ from the adjusted means above.
+  caption: 'Unadjusted mean proportion hybrid seed for each petal color.'
+- in: multiple_uncertainty
+  find: 'col_est <- estimate_means('
+  title: The same with modelbased
+  print: code
+  output: true
+  goal: Report uncertainty in adjusted means
+  why: The plots that follow start from this function.
+- in: multiple_uncertainty
+  find: 'estimate_means(full_model, by = "petal_area_mm")'
+  title: Plotting a continuous predictor
+  print: code
+  goal: Visualize uncertainty in a multiple regression
+  why: Two lines make the plot.
+- in: multiple_uncertainty
+  find: 'estimate_means(full_model, by = "location")'
+  title: Plotting a categorical predictor
+  print: code
+  goal: Visualize uncertainty in a multiple regression
+  why: Only the variable in "by" changes.
+- in: multiple_uncertainty
+  find: 'estimate_means(full_model, by = c("location", "petal_color"))'
+  title: Plotting two categorical predictors
+  print: code
+  goal: Visualize uncertainty in a multiple regression
+  why: Only the variables in "by" change.
+- in: multiple_uncertainty
+  find: 'by = c("petal_area_mm", "petal_color", "location"))'
+  title: Plotting three predictors
+  print: code
+  goal: Visualize uncertainty in a multiple regression
+  why: Only the variables in "by" change.
+- in: multiple_uncertainty
+  find: 'library(modelbased)'
+  title: Loading modelbased
+  print: code
+  goal: Visualize uncertainty in a multiple regression
+  why: The plots need this package.
+- in: multiple_regression_R_workflow
+  find: 'honest_factor_info <- function(model)'
+  title: Setup for the web console
+  print: skip
+- in: multiple_regression_R_workflow
+  find: 'format_means_table <- function('
+  title: Set-up for the tables below
+  print: nothing
+- in: multiple_regression_R_workflow
+  find: 'full_model |> coef() |> signif(digits = 3)'
+  title: Model coefficients
+  print: result
+  run: 'coef(full_model) |> kable(col.names = c("term", "coefficient"))'
+  caption: 'Coefficients of the full model.'
+- in: multiple_regression_R_workflow
+  find: 'penguins <- penguins |> filter(!is.na(sex)'
+  title: Preparing the data
+  print: code
+  why: Keeps the same penguins in every model.
+- in: multiple_regression_R_workflow
+  find: 'coef(full_model)'
+  title: Building the model
+  print: code
+  why: The model used in the rest of the workflow.
+- in: multiple_regression_R_workflow
+  find: 'geom_lm_smooth()'
+  title: Web console for the plots
+  print: skip
+  qr: {name: run-penguin-plots, to: 'book_sections/multiple_regression/multiple_regression_R_workflow.html#visualization', label: Try it online}
+- in: multiple_regression_R_workflow
+  find: 'vif(full_model)'
+  title: Multicollinearity
+  print: code
+  output: true
+  why: A check from Section 20.3.
+- in: multiple_regression_R_workflow
+  find: 'par(mfrow = c(1, 4))'
+  title: Diagnostic plots
+  print: result
+  run: '.diagnostics(full_model)'
+  size: 5.35x1.6
+  why: The four plots from plot().
+- in: multiple_regression_R_workflow
+  find: 'plot(full_model)'
+  title: Diagnostic plots
+  print: code
+  why: One line makes all four plots.
+- in: multiple_regression_R_workflow
+  find: 'partial_r2(full_model)'
+  title: Effect sizes
+  print: code
+  caption: 'Effect size of each term.'
+  why: The method from Section 20.4.
+- in: multiple_regression_R_workflow
+  find: 'Anova(full_model, type = "II")'
+  title: Testing each term
+  print: code
+  output: true
+  why: The method from Section 20.5.
+- in: multiple_regression_R_workflow
+  find: 'contrast(method = "pairwise", adjust = "tukey")'
+  title: Post-hoc test
+  print: code
+  output: true
+  why: The method from Section 20.5.
+- in: multiple_regression_R_workflow
+  find: 'fmt_sig <- function(x, digits = 3)'
+  title: model_parameters() output
+  print: result
+  run: |-
+    d <- as.data.frame(model_parameters(full_model))
+    kable(data.frame(Parameter = d$Parameter, Coefficient = d$Coefficient, SE = d$SE, CI = sprintf("%.3g to %.3g", d$CI_low, d$CI_high), t = d$t))
+  digits: [3, 4, 4, 3, 1]
+  columns: {Parameter: Parameter, Coefficient: Coefficient, SE: SE, CI: 95% CI, t: t}
+  why: One row for each estimate, with its uncertainty.
+  caption: 'What `model_parameters()` returns, without the p-values.'
+- in: multiple_regression_R_workflow
+  find: 'model_parameters(full_model)'
+  title: Estimates and uncertainty
+  print: code
+  why: The method from Section 20.6.
+- in: multiple_regression_R_workflow
+  find: 'format_means_table( full_model, by = "sex" )'
+  title: Adjusted means by sex
+  print: result
+  run: 'kable(as.data.frame(estimate_means(full_model, by = "sex")))'
+  columns: {sex: sex, Mean: Mean, SE: SE, CI_low: CI low, CI_high: CI high}
+  digits: 1
+  why: What estimate_means() is for.
+  caption: 'Adjusted mean flipper length (mm) for each sex.'
+- in: multiple_regression_R_workflow
+  find: 'format_means_table( full_model, by = "species" )'
+  title: Adjusted means by species
+  print: result
+  run: 'kable(as.data.frame(estimate_means(full_model, by = "species")))'
+  columns: {species: species, Mean: Mean, SE: SE, CI_low: CI low, CI_high: CI high}
+  digits: 1
+  why: What estimate_means() is for.
+  caption: 'Adjusted mean flipper length (mm) for each species.'
+- in: multiple_regression_R_workflow
+  find: 'estimate_means(full_model, by="sex")'
+  title: Adjusted means by sex
+  print: code
+  why: The method from Section 20.6.
+- in: multiple_regression_R_workflow
+  find: 'estimate_means(full_model, by="species")'
+  title: Adjusted means by species
+  print: code
+  why: The method from Section 20.6.
+
+# ---- 21 Interactions ----
+- in: linear_models_w_interactions
+  empty: true
+  title: Web console for predictions
+  print: skip
+  goal: Use coefficients from interaction models to calculate predicted values
+  why: The questions are in the Activity Book.
+  qr: {name: run-interaction-predictions, to: 'book_sections/interactions/linear_models_w_interactions.html#interactions-between-continuous-explanatory-vars.', label: Work it out online}
+- in: linear_models_w_interactions
+  find: 'lm(prop_hybrid ~ petal_color + petal_area_mm, data = rils)$coef'
+  title: The model without an interaction
+  print: result
+  digits: 4
+  caption: 'Coefficients of the model without an interaction.'
+  columns: {name: term, value: coefficient}
+- in: linear_models_w_interactions
+  find: 'lm(prop_hybrid ~ petal_color + petal_area_mm, data = rils)'
+  title: The model without an interaction
+  print: code
+  goal: Review linear models without interactions
+  why: To compare with the model that follows.
+- in: linear_models_w_interactions
+  find: 'lm(y ~ x1 + x2 + x1:x2, data = dat1)'
+  title: Interaction syntax, in full
+  print: code
+  goal: Specify interactions in lm()
+  why: A pattern to copy.
+- in: linear_models_w_interactions
+  find: 'lm(y ~ x1 * x2, data = dat1)'
+  title: Interaction syntax, in short
+  print: code
+  goal: Specify interactions in lm()
+  why: A pattern to copy.
+- in: linear_models_w_interactions
+  find: 'enframe(a) |> kable()'
+  title: Coefficients with an interaction
+  print: result
+  digits: 4
+  caption: 'Coefficients of the model with an interaction.'
+  columns: {name: term, value: coefficient}
+  goal: Interpret models with interactions
+  why: The two regression lines are worked out from these four numbers.
+- in: linear_models_w_interactions
+  find: 'petal_color:petal_area_mm, data = rils)'
+  title: The model with an interaction
+  print: code
+  goal: Specify interactions in lm()
+  why: The pattern above with real variables.
+- in: linear_models_w_interactions
+  find: 'color = petal_color))+ geom_point()+ geom_smooth(method = "lm")'
+  title: Plotting an interaction
+  print: code
+  size: 5.35x2.1
+  goal: Visualize an interaction
+  why: geom_smooth() fits one line for each color, which is this model.
+- in: linear_models_w_interactions
+  find: 'lm(prop_hybrid ~ location + petal_color + location:petal_color, data = rils)'
+  title: Two categorical predictors
+  print: result
+  goal: Interpret an interaction between two categorical variables
+  why: The predictions that follow are sums of these numbers.
+  caption: 'Coefficients of the model with an interaction between location and petal color.'
+  columns: {name: term, value: coefficient}
+- in: linear_models_w_interactions
+  find: 'lm(prop_hybrid ~ location * petal_color, data = rils)'
+  title: Two categorical predictors
+  print: code
+  goal: Specify interactions in lm()
+  why: The short form of the pattern.
+- in: linear_models_w_interactions
+  find: 'coef()|> round(digits = 4)'
+  title: Two continuous predictors
+  print: result
+  digits: 4
+  goal: Interpret an interaction between two continuous variables
+  why: The predictions that follow use these numbers.
+  caption: 'Coefficients of the model with an interaction between petal area and ASD.'
+  columns: {name: term, value: coefficient}
+- in: linear_models_w_interactions
+  find: 'lm(prop_hybrid ~ petal_area_mm * asd_mm, data = rils)'
+  title: Two continuous predictors
+  print: code
+  goal: Specify interactions in lm()
+  why: The short form of the pattern.
+- in: linear_models_w_interactions
+  find: 'mutate(asd_quantile = cut(asd_mm,'
+  title: Plotting two continuous variables that interact
+  print: code
+  goal: Visualize an interaction between two continuous variables
+  why: Cutting one variable into quarters is the trick.
+- in: linear_models_w_interactions
+  find: 'na.omit()'
+  title: Setup for the web console, and loading the data
+  print: result
+- in: evaluating_significant_interactions
+  find: 'model <- lm('
+  title: The model
+  print: code
+  goal: Test the null hypothesis of no interaction
+  why: The model from Section 21.1.
+- in: evaluating_significant_interactions
+  find: 'Anova(model, type = "II")'
+  title: Testing the interaction
+  print: code
+  output: true
+  goal: Test the null hypothesis of no interaction
+  why: The text reads the interaction's row.
+- in: evaluating_significant_interactions
+  find: 'geom_jitter(width = .1, height = 0)'
+  title: Checking coverage
+  print: code
+  goal: Evaluate the assumptions of a model with an interaction
+  why: Two lines that show where there are data.
+- in: evaluating_significant_interactions
+  find: 'autoplot(model, nrow=1)'
+  title: Diagnostic plots
+  print: code
+  goal: Evaluate the assumptions of a model with an interaction
+  why: Same function as in Chapter 19.
+- in: interaction_effect_sizes
+  find: 'enframe(a) |> kable()'
+  title: Coefficients with an interaction
+  print: result
+  digits: 4
+  caption: 'Coefficients of the model with an interaction.'
+  columns: {name: term, value: coefficient}
+- in: interaction_effect_sizes
+  find: 'model_interaction <- lm('
+  title: The model with an interaction
+  print: code
+  goal: Quantify an interaction
+  why: The model from Section 21.1.
+- in: interaction_effect_sizes
+  find: '-.2356 + 45 * .007477'
+  title: Predictions with the interaction
+  print: code
+  beside: true
+  goal: Quantify an interaction
+  why: The arithmetic is the lesson.
+- in: interaction_effect_sizes
+  find: 'model_additive <- lm('
+  title: The model without an interaction
+  print: code
+  goal: Quantify an interaction
+  why: To compare predictions.
+- in: interaction_effect_sizes
+  find: '0.007045 + 45 * 0.003563'
+  title: Predictions without the interaction
+  print: code
+  beside: true
+  goal: Quantify an interaction
+  why: The arithmetic is the lesson.
+- in: interaction_effect_sizes
+  find: 'prediction_data <- tidyr::expand_grid('
+  title: Predictions from both models
+  print: result
+  goal: Quantify an interaction
+  why: Puts the eight predictions side by side.
+  caption: 'Predicted proportion hybrid seed for small and large petals, from the models with and without an interaction.'
+  columns: {Petal area: Petal area, Petal color: Petal color, Interaction model: With interaction, No-interaction model: Without interaction}
+- in: interaction_effect_sizes
+  find: 'lm(prop_hybrid ~ petal_color + petal_area_mm, data = rils)|> partial_r2()'
+  title: Effect sizes without the interaction
+  print: code
+  goal: Find how much variation an interaction explains
+  why: To compare with the next table.
+  caption: 'Effect sizes in the model without an interaction.'
+- in: interaction_effect_sizes
+  find: 'lm(prop_hybrid ~ petal_color * petal_area_mm, data = rils)|> partial_r2()'
+  title: Effect sizes with the interaction
+  print: code
+  goal: Find how much variation an interaction explains
+  why: The last row is the interaction.
+  caption: 'Effect sizes in the model with an interaction.'
+- in: interaction_effect_sizes
+  find: 'petal_area_mm = c(45,85) ))|>'
+  title: Predictions with confidence intervals
+  print: result
+  goal: Describe uncertainty in an interaction
+  why: Adds uncertainty to the predictions above.
+  caption: 'Predicted proportion hybrid seed with 95% confidence intervals.'
+  columns: {petal_color: petal_color, petal_area_mm: petal_area_mm, Mean: Mean, SE: SE, CI_low: CI_low, CI_high: CI_high}
+- in: interaction_effect_sizes
+  find: 'petal_area_mm = c(45, 85)))'
+  title: Predictions with confidence intervals
+  print: code
+  goal: Describe uncertainty in an interaction
+  why: Naming values in "by" is new here.
+- in: interaction_effect_sizes
+  find: 'by = list( petal_color = c("pink", "white") ))|>'
+  title: Slopes with confidence intervals
+  print: result
+  digits: 4
+  goal: Describe uncertainty in an interaction
+  why: One slope for each color.
+  caption: 'Slope of proportion hybrid seed on petal area for each petal color, with 95% confidence intervals.'
+  columns: {petal_color: petal_color, Slope: Slope, SE: SE, CI_low: CI_low, CI_high: CI_high}
+- in: interaction_effect_sizes
+  find: 'estimate_slopes('
+  title: Slopes with confidence intervals
+  print: code
+  goal: Describe uncertainty in an interaction
+  why: The goal names this function.
+- in: interaction_effect_sizes
+  find: 'model_interaction'
+  title: The model with an interaction
+  print: result
+  output: true
+- in: interaction_effect_sizes
+  find: 'model_additive'
+  title: The model without an interaction
+  print: result
+  output: true
+- in: interactions_warnings_and_gotchas
+  find: 'petal_area_mm:petal_color + location'
+  title: A model with one interaction
+  print: code
+  goal: Avoid interactions that don't matter to the question
+  why: Shows a sensible model for these data.
+- in: polynomial_regression
+  find: 'format_scientific <- function(x'
+  title: Testing the straight-line model
+  print: result
+  run: 'lm(n.species ~ Biomass + taxon, bmass) |> Anova() |> tidy() |> kable()'
+  columns: {term: term, sumsq: sumsq, df: df, statistic: F value, p.value: Pr(>F)}
+  digits: 2
+  goal: Decide whether a relationship is curved
+  why: Neither p-value for productivity is small, but the plot shows why.
+  caption: 'ANOVA table for the model with a straight line.'
+- in: polynomial_regression
+  find: 'lm(n.species ~ Biomass + taxon, bmass) |> Anova()'
+  title: Testing the straight-line model
+  print: code
+  goal: Decide whether a relationship is curved
+  why: Same function as in Section 20.5.
+- in: polynomial_regression
+  find: 'lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass) |> Anova()'
+  title: Testing the squared term
+  print: result
+  run: 'lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass) |> Anova() |> tidy() |> kable()'
+  columns: {term: term, sumsq: sumsq, df: df, statistic: F value, p.value: Pr(>F)}
+  digits: 2
+  goal: Decide whether a relationship is curved
+  why: The squared term has its own row.
+  caption: 'ANOVA table for the model with a squared term.'
+- in: polynomial_regression
+  find: 'lm(n.species ~ Biomass + taxon, bmass)'
+  title: The straight-line model
+  print: code
+  output: true
+  goal: Fit a polynomial regression
+  why: The model to improve on.
+- in: polynomial_regression
+  find: 'lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass)'
+  title: The model with a squared term
+  print: code
+  output: true
+  goal: Fit a polynomial regression
+  why: I(Biomass^2) is the new syntax.
+- in: polynomial_regression
+  find: 'geom_lm_smooth(formula = y ~ x + I(x^2))'
+  title: Plotting the quadratic model
+  print: code
+  goal: Plot a polynomial regression
+  why: The formula argument is the new part.
+- in: polynomial_regression
+  find: 'geom_smooth(method = "lm", formula = y ~ x + I(x^2))'
+  title: Separate curves with geom_smooth()
+  print: code
+  goal: Plot a polynomial regression
+  why: To compare with the plot before it.
+- in: polynomial_regression
+  find: 'poly(Biomass ,2, raw = TRUE)'
+  title: Testing the whole curve
+  print: code
+  output: true
+  goal: Decide whether a relationship is curved
+  why: poly() tests both Biomass terms together.

@@ -104,6 +104,13 @@ for (ch in readLines("print/chapters.txt")) {
     for (v in unlist(regmatches(read(f), gregexpr("(?<=youtube\\.com/embed/)[A-Za-z0-9_-]+", read(f), perl = TRUE))))
       if (!v %in% .figs$`skip-video`) invisible(qr_file(paste0("video-", tolower(v)), paste0("https://www.youtube.com/watch?v=", v), "Watch the video"))
 }
+# Web apps, games and clickable pictures inside a chapter (`web-only:` in figures.yml): print-book.lua swaps each one for its QR code or picture
+source("print/web-pictures.R")
+writeLines(vapply(.figs$`web-only`, function(w) {
+  label <- if (is.null(w$label)) "Try the web app" else w$label; or <- function(v) if (is.null(v)) "" else v
+  invisible(qr_file(w$name, if (grepl("^https?:", w$to)) w$to else paste0(site, w$to), label))
+  paste(w$find, paste0("print/qr/", w$name, ".png"), label, or(w$picture), or(w$width), or(w$caption), sep = "\t")
+}, ""), "print/web-only.tsv")
 # Check the plan: every entry should still match a chunk (code changes over time)
 for (e in .plan) if (!is.null(e$find)) {
   f <- grep(paste0("(^|/)", e$`in`, "\\.qmd$"), qmds, value = TRUE)

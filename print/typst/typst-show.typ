@@ -15,7 +15,10 @@
 #show enum: set block(above: 1em, below: 1em)
 #show list: it => { show list: set block(above: 0.62em, below: 0.62em); it }
 #show enum: it => { show list: set block(above: 0.62em, below: 0.62em); it }
-#show math.equation.where(block: false): box
+// a tall equation inside a line of text pushes the lines apart instead of running into them
+#show math.equation.where(block: false): it => context { if measure(it).height > 1.3 * text.size { box(inset: (y: 3.2pt), it) } else { box(it) } }
+// an equation wider than the page is set smaller
+#show math.equation.where(block: true): it => layout(size => { let w = measure(it).width; if w > size.width { align(center, scale(calc.max(62%, size.width / w * 100%), reflow: true, it)) } else { it } })
 #set math.equation(numbering: none)                       // as on the web: only a labelled equation gets a number
 #let plain = body => { set par(justify: false, first-line-indent: 0pt); body }
 
@@ -58,7 +61,7 @@
 #let result(body) = block(above: 1em, below: 1em, inset: (left: 8pt), _result(body))
 // what R prints, under the code that made it
 #let _output(body) = { show raw.where(block: true): set block(fill: none, inset: 0pt, above: 0pt, below: 0pt); set par(justify: false, first-line-indent: 0pt, leading: 0.58em); show raw: set text(size: _code-size); body }
-#let console(body) = block(width: 100%, above: 1em, below: 1.2em, fill: tint, inset: (x: 8pt, y: 6.5pt), _output(body))
+#let console(body) = block(width: 100%, above: 1em, below: 1.2em, breakable: false, fill: tint, inset: (x: 8pt, y: 6.5pt), _output(body))
 #let code-and-output(code, out) = block(width: 100%, above: 1.15em, below: 1.25em, breakable: false,
   stack(dir: ttb, code, block(width: 100%, fill: tint, stroke: (top: 1.4pt + white), inset: (x: 8pt, y: 6.5pt), _output(out))))
 #let excerpt-note(body) = block(above: 0.55em, below: 1em, width: 100%, align(right, text(font: sans, size: 8pt, fill: quiet, body)))
@@ -76,9 +79,10 @@
 #show table: it => block(stroke: (top: 0.9pt, bottom: 0.9pt), inset: (y: 1pt), it)
 #show table.cell.where(y: 0): set text(weight: 600)
 #let captioned(stacked: false, cap, body) = {
-  show figure: it => block(width: 100%, above: 1.35em, below: 1.45em, breakable: false, if stacked {
+  // a table wider than about two thirds of the page gets its caption on top
+  show figure: it => block(width: 100%, above: 1.35em, below: 1.45em, breakable: false, layout(size => if stacked or measure(it.body).width > 0.68 * size.width {
     set align(left); block(below: 0.75em, it.caption); it.body
-  } else { grid(columns: (auto, 1fr), column-gutter: 16pt, align: (left + top, left + top), it.body, it.caption) })
+  } else { grid(columns: (auto, 1fr), column-gutter: 16pt, align: (left + top, left + top), it.body, it.caption) }))
   figure(kind: "quarto-float-tbl", supplement: [Table], placement: none, caption: figure.caption(position: top, cap), body)
 }
 #let two-up(n, ..cols) = block(width: 100%, above: 1.1em, below: 1.1em, breakable: false, layout(size => {
@@ -122,6 +126,7 @@
     ..cells.enumerate().map(((i, c)) => if calc.even(i) { text(weight: 600, fill: green, c) } else { c }))
 })
 // notes, and warnings in pink
+#let note-title(body) = block(below: 0.65em, sticky: true, text(size: 11pt, weight: 600, body))
 #let note(warning: false, whole: false, body) = block(width: 100%, above: 1.3em, below: 1.4em, breakable: not whole,
   stroke: (top: 1.6pt + if warning { pink } else { green }), fill: if warning { rgb("#faf1f5") } else { tint }, inset: (x: 11pt, y: 9pt), {
   set text(font: sans, size: 9pt); set par(justify: false, first-line-indent: 0pt, leading: 0.58em, spacing: 0.75em)
@@ -140,6 +145,12 @@
   show figure.caption: it => grid(columns: (1fr, 0.8in), gutter: 13pt, align: (left + top, center + top), it, qr-mark(path, label))
   body
 }
+// a still picture of something interactive on the web, with its QR code beside the caption
+#let web-picture(path, width, qr, label, body) = block(width: 100%, above: 1.35em, below: 1.45em, breakable: false, {
+  align(center, image(path, width: width))
+  v(0.1em)
+  grid(columns: (1fr, 0.8in), gutter: 13pt, align: (left + top, center + top), { set par(justify: false, first-line-indent: 0pt, leading: 0.56em); text(font: sans, size: 8.5pt, fill: luma(45), body) }, qr-mark(qr, label))
+})
 #let display-line(body) = block(width: 100%, above: 0.9em, below: 0.9em, sticky: true, align(center, text(font: sans, size: 21pt, fill: pink, body)))
 #show quote.where(block: true): it => block(above: 1.15em, below: 1.15em, breakable: false, inset: (left: 1.5em, right: 1.5em), { set par(first-line-indent: 0pt); it.body })
 #show <refs>: it => { set text(size: 9pt); set par(justify: false, hanging-indent: 1.4em, first-line-indent: 0pt); set block(spacing: 0.95em); it }
@@ -147,5 +158,6 @@
 #set footnote.entry(separator: line(length: 0.9in, stroke: 0.5pt + luma(110)), gap: 0.7em, clearance: 1.2em, indent: 0pt)
 #show footnote: set text(font: sans, fill: green, weight: 600)
 #show footnote.entry: set text(font: sans, size: 8.5pt)
+#show footnote.entry: set block(breakable: false)
 #show footnote.entry: set par(justify: false, first-line-indent: 0pt, leading: 0.52em)
 #contents()

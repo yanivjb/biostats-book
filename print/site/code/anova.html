@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code and data: 18. &gt;2 Groups</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#222}h1{font-size:1.5rem}h2{font-size:1.05rem;margin:1.6rem 0 .4rem}pre{background:#f5f6f4;border-left:3px solid #3A5F0B;padding:.8rem 1rem;overflow-x:auto;font-size:.85rem;line-height:1.45}a{color:#3A5F0B}</style></head><body>
+<h1>Code and data for 18. &gt;2 Groups</h1>
+<h2>Load packages and data</h2>
+<pre><code>library(tidyverse)
+library(infer)
+
+hz_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
+clarkia_hz &lt;- read_csv(hz_link)|&gt; 
+  select(-weighted)|&gt;
+  rename(admix_proportion = cutoff0.9) |&gt;
+  dplyr::filter(!is.na(admix_proportion))|&gt;
+  clean_names() |&gt;
+  mutate(site = if_else(site == "SAW", "SR", site)) |&gt;
+  dplyr::filter(subsp=="P")|&gt;
+  mutate(site = fct_reorder(site, admix_proportion))</code></pre>
+<h2>Multiple tests make a liar of your p-value</h2>
+<pre><code>comparisons &lt;- tibble(n_groups= 2:15)|&gt;
+    mutate(n_comparisons = choose(n_groups,2),
+           experiment_alpha = 1-.95^n_comparisons)
+
+ggplot(comparisons, aes(x = n_groups,  y =experiment_alpha))+
+    geom_point()+
+    geom_line(linetype = 3)+
+    labs(x = "# groups",
+         y = "P(≥ 1 false positive)", 
+         title ="The multiple testing problem")+
+    scale_x_continuous(breaks = seq(2,14,2))</code></pre>
+<h2>Setting up our linear model</h2>
+<pre><code>hybrid_anova &lt;- lm(admix_proportion ~ site, data = clarkia_hz)</code></pre>
+<h2>Residuals</h2>
+<pre><code>library(broom)
+augment(hybrid_anova)</code></pre>
+<h2>Changing reference levels</h2>
+<pre><code>lm(biomass ~ group, data = plant_growth)</code></pre>
+<h2>Changing reference levels</h2>
+<pre><code># Replace data with the name of the data object
+# Replace x with the name of the explanatory variable
+# Replace "&lt;REF LEVEL&gt;" with the name of the reference level
+
+data &lt;- data |&gt;
+  mutate(x = fct_relevel(x, "&lt;REF LEVEL&gt;"))</code></pre>
+<h2>Run the linear model</h2>
+<pre><code># load packages: 
+library(dplyr)
+library(forcats)
+
+# Change reference level
+plant_growth &lt;- plant_growth |&gt;
+  mutate(group = fct_relevel(group, "control"))
+  
+# Run the linear model  
+lm(biomass ~ group, data = plant_growth)</code></pre>
+<h2>ANOVA assumes equal variance among groups</h2>
+<pre><code>clarkia_hz|&gt;
+    group_by(site)|&gt;
+    summarise(var_admix =
+      var(admix_proportion))</code></pre>
+<h2>Welch's ANOVA when variance differs</h2>
+<pre><code>oneway.test(admix_proportion ~ site, data = clarkia_hz)</code></pre>
+<h2>ANOVA Example</h2>
+<pre><code>ss_site_model &lt;- clarkia_hz |&gt;
+  mutate(grand_mean = mean(admix_proportion))|&gt;
+  group_by(site)|&gt;
+  mutate(y_hat = mean(admix_proportion))|&gt;
+  ungroup()|&gt;
+  summarise( ss_model = sum((y_hat - grand_mean)^2),
+             ss_error = sum((admix_proportion - y_hat)^2),
+             ss_total = sum((admix_proportion - grand_mean)^2),
+             r2       = ss_model /  ss_total,
+             n        = n(),
+             n_groups = n_distinct(site))</code></pre>
+<h2>ANOVA Example</h2>
+<pre><code>anova_results &lt;- ss_site_model |&gt;
+  mutate(ms_model =  ss_model / (n_groups - 1),
+         ms_error =  ss_error / (n - n_groups),
+         F_value   =  ms_model / ms_error,
+         p_value  = pf(F_value , n_groups - 1, n - n_groups, lower.tail = FALSE))</code></pre>
+<h2>[aov()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/aov.html) |&gt; [summary()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html)</h2>
+<pre><code>aov(admix_proportion ~ site, data = clarkia_hz)</code></pre>
+<h2>[aov()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/aov.html) |&gt; [summary()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html)</h2>
+<pre><code>aov(admix_proportion ~ site, data = clarkia_hz)|&gt;
+  summary()</code></pre>
+<h2>[lm()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html) |&gt; [anova()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/anova.html)</h2>
+<pre><code>lm(admix_proportion ~ site, data = clarkia_hz)</code></pre>
+<h2>[lm()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html) |&gt; [anova()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/anova.html)</h2>
+<pre><code>lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
+  anova()</code></pre>
+<h2>P-values from the [lm()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html)  |&gt; [summary()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html) pipeline.</h2>
+<pre><code>lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
+    summary()</code></pre>
+<h2>From [aov()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/aov.html).</h2>
+<pre><code>aov(admix_proportion ~ site, data = clarkia_hz)|&gt; 
+  TukeyHSD()</code></pre>
+<h2>From [lm()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html)</h2>
+<pre><code>library(multcomp)
+lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
+    glht(linfct = mcp(site = "Tukey"))|&gt;
+    summary()</code></pre>
+<h2>From Welch's ANOVA</h2>
+<pre><code>library(rstatix)
+games_howell_test(admix_proportion ~ site, data = clarkia_hz)</code></pre>
+<h2>Significance groups</h2>
+<pre><code>library(ggforce)
+hz_summary &lt;-clarkia_hz |&gt;
+  group_by(site)|&gt;
+  summarise(mean_admix_proportion = mean(admix_proportion ),
+            mean_plus_two_sd = mean_admix_proportion + 2*sd(admix_proportion))|&gt;
+  mutate(sig_group = case_when(site %in% c("SR","SM")~"a",
+                               site %in% c("S22","S6")~"b"))
+
+clarkia_hz |&gt;
+  ggplot(aes(x = site, y = admix_proportion , color = site))+
+  geom_boxplot(outliers = FALSE)+
+  geom_sina(alpha = .64)+
+  geom_text(data = hz_summary, aes(y = .05, label = sig_group),
+            size = 6, position = position_nudge(x = .3))+
+  theme(legend.position = "none")</code></pre>
+<h2>R automation</h2>
+<pre><code>library(multcomp)
+lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
+    glht(linfct = mcp(site = "Tukey"))|&gt;
+    cld()</code></pre>
+<h2>ANOVA calculations by hand</h2>
+<pre><code>SS_iris &lt;- iris |&gt;
+  mutate(grand_mean = mean(Sepal.Width))|&gt;
+  group_by(Species)|&gt;
+  mutate(group_mean = mean(Sepal.Width))|&gt;
+  ungroup()|&gt;
+  summarise(SS_model = sum((group_mean   - grand_mean)^2) , 
+            SS_error = sum((Sepal.Width - group_mean)^2) , 
+            SS_total = sum((Sepal.Width - grand_mean)^2),
+            n_total  = n(),
+            n_groups = n_distinct(Species))</code></pre>
+<h2>ANOVA calculations by hand</h2>
+<pre><code>anova_results &lt;- SS_iris |&gt;
+  mutate(df_model = n_groups - 1,
+         df_error  = n_total  - n_groups,
+         MS_model  = SS_model / df_model,
+         MS_error  = SS_error / df_error,
+         F_stat    = MS_model / MS_error,
+         r2        = SS_model / SS_total,
+         p_value   = pf(F_stat , df1 = df_model, df2 = df_error, 
+                        lower.tail = FALSE)) </code></pre>
+<h2>Or R can do this for you</h2>
+<pre><code>lm(Sepal.Width ~ Species, data = iris) |&gt; 
+  anova()</code></pre>
+<h2>Or R can do this for you</h2>
+<pre><code>library(broom)
+lm(Sepal.Width ~ Species, data = iris) |&gt; 
+  anova()|&gt;
+  tidy()</code></pre>
+<h2>Posthoc tests and significance groups</h2>
+<pre><code>library(multcomp)
+lm(Sepal.Width ~ Species, data = iris)|&gt;
+   glht(linfct = mcp(Species = "Tukey"))|&gt; 
+   summary()</code></pre>
+<h2>Posthoc tests and significance groups</h2>
+<pre><code>lm(Sepal.Width ~ Species, data = iris)|&gt;
+   glht(linfct = mcp(Species = "Tukey"))|&gt; 
+   cld()</code></pre>
+<h2>Links in this chapter</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Multiple_comparisons_problem">Wikipedia</a></li>
+<li><a href="https://broom.tidymodels.org/index.html">broom</a></li>
+<li><a href="https://forcats.tidyverse.org/">forcats package</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Kruskal%E2%80%93Wallis_test">Kruskal–Wallis test</a></li>
+<li><a href="https://statisticsbyjim.com/anova/welchs-anova-compared-to-classic-one-way-anova/">Welch's ANOVA</a></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/multcomp/html/glht.html">glht()</a></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/rstatix/html/games_howell_test.html">gameshowelltest()</a></li>
+<li><a href="https://web.pdx.edu/~newsomj/uvclass/ho_planned%20contrasts.pdf">this resource</a></li>
+<li><a href="https://multcomp.r-forge.r-project.org/">multcomp</a></li>
+<li><a href="https://rpkgs.datanovia.com/rstatix/">rstatix</a></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/multcomp/html/cld.html">cld()</a></li>
+</ul>
+</body></html>

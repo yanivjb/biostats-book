@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code and data: 14. Normal Distribution</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#222}h1{font-size:1.5rem}h2{font-size:1.05rem;margin:1.6rem 0 .4rem}pre{background:#f5f6f4;border-left:3px solid #3A5F0B;padding:.8rem 1rem;overflow-x:auto;font-size:.85rem;line-height:1.45}a{color:#3A5F0B}</style></head><body>
+<h1>Code and data for 14. Normal Distribution</h1>
+<h2>Load packages and data</h2>
+<pre><code>library(tidyverse)
+library(infer)
+
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- readr::read_csv(ril_link) |&gt;
+  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
+                                          .default = growth_rate),  
+                growth_rate = as.numeric(growth_rate),
+                visited = mean_visits &gt; 0)
+gc_rils &lt;- ril_data |&gt;
+  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))</code></pre>
+<h2>A normal-ish distribution</h2>
+<pre><code>gc_petal_summaries &lt;- gc_rils  |&gt; 
+  summarise(mean = mean(log10_petal_area_mm, na.rm = TRUE),
+            sd   = sd(log10_petal_area_mm, na.rm = TRUE))</code></pre>
+<h2>Probability density functions</h2>
+<pre><code>value   &lt;- 1.873892
+my_mean &lt;- 1.7815
+my_sd   &lt;- 0.0998
+dnorm(x     =  value, 
+      mean  =  my_mean, 
+      sd    =  my_sd)</code></pre>
+<h2>"Quantile-Quantile" plots  and the eye test</h2>
+<pre><code>gc_rils |&gt;
+  ggplot(aes(sample = petal_area_mm))+
+  geom_qq()+
+  geom_qq_line()+
+  labs(x = "Theoretical quantiles",
+       y = "Observed petal area",
+       title = "Normal QQ plot of petal area among parviflora RILs")</code></pre>
+<h2>**Transformation example: The log transformation** {-}</h2>
+<pre><code># Transform
+gc_rils &lt;-gc_rils |&gt;
+    mutate(log10_petal_area = log10(petal_area_mm))</code></pre>
+<h2>Simple Simulation with [rnorm()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html)</h2>
+<pre><code>normal_sim &lt;- tibble(x = rnorm(mean = 1.78, sd = 0.1, n = 1000) )
+
+normal_sim |&gt;
+  mutate(within_sd = x &gt; 1.68 &amp; x &lt; 1.88) |&gt;
+  summarise( prop_within_sd = mean(within_sd))</code></pre>
+<h2>Multiple samples from a normal</h2>
+<pre><code>mu               &lt;- 0 
+sigma            &lt;- 1
+sample_size      &lt;- 9 
+n_samples        &lt;- 100000
+
+normal_sampling_sim &lt;- tibble(
+  x = rnorm(mean = mu, sd = sigma, n = sample_size * n_samples),
+  group = rep(1:n_samples, each = sample_size)
+)
+
+sample_means &lt;- normal_sampling_sim |&gt;
+  group_by(group)   |&gt;
+  summarise(mean_x = mean(x))</code></pre>
+<h2>Multiple samples from a normal</h2>
+<pre><code>sample_means |&gt; 
+  summarise(se = sd(mean_x))</code></pre>
+<h2>Multiple samples from a normal within a range</h2>
+<pre><code>se    &lt;- sigma / sqrt(sample_size)
+
+sample_means |&gt; 
+  mutate(within_one_se     = mean_x &gt; mu - se &amp;    mean_x &lt; mu + se) |&gt;
+  summarise(prop_within_se = mean(within_one_se))</code></pre>
+<h2>Links in this chapter</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Complementary_event#Complement_rule">complement rule</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Q%E2%80%93Q_plot">QQ (aka "quantile-quantile") plot</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Galton_board">Galton board</a></li>
+</ul>
+</body></html>
