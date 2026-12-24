@@ -88,44 +88,26 @@ Because the tails are "fatter",  a larger proportion of the area lies beyond $\p
 ```{r}
 #| echo: false
 #| eval: false
-library(colorspace)
-library(gganimate)
+# Makes the animation in @fig-tvz. Not run when the book is built.
+curves <- tibble(value = seq(-5, 5, 0.01))
 
-vals <- seq(-5,5,.01)
-all_dfs <- c(1,2,3,4,5,7,10,17,30,50,100)
-anim <- bind_rows(tibble(value = c(0,0),df = 0, prob_density = c(0,0), id = ""),
-                  tibble(value = rep(vals, times = length(all_dfs)),
-                         df    = rep(all_dfs, each = length(vals)),
-                         prob_density = dt(x = value, df = df)) %>%
-                    mutate(id = sprintf("t, df = %s",df)),
-                  tibble(value = c(0,0),df = 999, prob_density = c(0,0), id = ""))%>%
-  ggplot(aes(x = value, y = prob_density))+
-  geom_line( show.legend = FALSE)+
-  geom_line(data = tibble(x = seq(-5,5,.01), y = dnorm(seq(-5,5,.01))) , aes(x=x,y=y), color = "red") +
-  scale_color_discrete_sequential(palette = "Viridis",rev = FALSE)+
-  theme_light()+
-  annotate(x = -1.8, y = .06, geom = "text", label = "Z", color = "red", hjust= 0, size =5)+
-  geom_text(data = . %>% group_by(df, id) %>% summarise(value = -4.5, prob_density = 0.06),
-            aes(label = id), hjust= 0, size =5)+
-  labs(title = "Comparing Z and t distributions",subtitle = "Across t's degrees of freedom")+
-  theme(axis.text = element_text(size = 8), axis.title = element_text(size = 10),
-        plot.title =  element_text(size = 12),plot.subtitle =  element_text(size = 10))+
-  transition_states(df,
-                    transition_length = .2,
-                    state_length = 2)+
-  exit_disappear()+
-  exit_reset()+
-  enter_reset()
-
-
-animate(anim, height = 2.5, width = 5, units = "in", res = 150 )
-anim_save(path = "figs/linear_models/t/",filename = "tvz.gif")
+draw_t <- function(df) {
+  ggplot(curves, aes(x = value)) +
+    geom_line(aes(y = dnorm(value)), color = "#C03A3A", linewidth = 1) +
+    geom_line(aes(y = dt(value, df = df)), linewidth = 1) +
+    annotate("text", x = 1.15, y = 0.32, label = "Z", color = "#C03A3A", size = 6, fontface = "bold") +
+    annotate("text", x = -4.9, y = 0.075, label = paste("t, df =", df), hjust = 0, size = 5) +
+    coord_cartesian(ylim = c(0, 0.4)) +
+    labs(title = "Comparing Z and t distributions", x = "Value", y = "Probability density")
+}
+save_animation(draw_t, frames = c(1, 2, 3, 4, 5, 7, 10, 17, 30, 50, 100), seconds = c(rep(1, 10), 3), width = 6, height = 3.2, dpi = 200,
+               file = "../figs/linear_models/t/tvz.gif")
 ```
 
 ```{r}
 #| label: fig-tvz 
 #| fig-cap: "Comparing the t (black) and standard normal (Z, red) distributions across different degrees of freedom."
-#| fig-alt: "A gif comparing the Z distribution and t distributions across different degrees of freedom. The x-axis is labeled 'value,' and the y-axis is labeled 'prob_density.' A red curve, representing the Z distribution, is centered at 0, with a peak at approximately 0.4. The plot shows a symmetric bell shape typical of the normal distribution, and the letter 'Z' is displayed near the center of the curve. The black line (indicating the t distribution) gets closer to the red line (the Z-distribution) as the degrees of freedom increase."
+#| fig-alt: "A gif comparing the Z distribution and t distributions across different degrees of freedom. The x-axis is labeled 'Value,' and the y-axis is labeled 'Probability density.' A red curve, representing the Z distribution, is centered at 0, with a peak at approximately 0.4. The plot shows a symmetric bell shape typical of the normal distribution, and the letter 'Z' is displayed near the center of the curve. The black line (indicating the t distribution) gets closer to the red line (the Z-distribution) as the degrees of freedom increase."
 #| echo: false
 include_graphics("../figs/linear_models/t/tvz.gif")
 ```

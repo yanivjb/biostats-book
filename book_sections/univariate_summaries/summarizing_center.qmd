@@ -90,114 +90,32 @@ You are continuing your exploration of a fresh new dataset. You have figured out
 #| message: false
 #| warning: false
 #| eval: false
-library(ggplot2)
-library(gganimate)
-library(gifski)
-library(dplyr)
-library(tidyr)
-library(transformr)
-# Load dataset
-# Assuming gc_rils is already loaded into the R environment
-plot_data <- gc_rils$petal_area_mm[!is.na(gc_rils$petal_area_mm)]  # Remove NAs
+# Makes the animation in @fig-median_cartoon. Not run when the book is built.
+set.seed(1)
+petals <- gc_rils |>
+  filter(!is.na(petal_area_mm)) |>
+  mutate(sorted   = rank(petal_area_mm, ties.method = "first"),
+         shuffled = sample(n()))
+middle <- median(petals$petal_area_mm)
+middle_place <- (nrow(petals) + 1) / 2
 
-# Convert to a dataframe
-df <- data.frame(id = 1:length(plot_data), value = plot_data)
-
-# Compute the median
-median_value <- median(df$value)
-
-# Step 1: Create an "unordered" stage where x-values are fully shuffled
-df_unordered <- df %>%
-    mutate(
-        x = sample(1:n(), n(), replace = FALSE),  # Ensure x-values are completely shuffled
-        stage = "Unordered",
-        highlight = "Other",  # No points highlighted yet
-        value_numeric = value  # Keep numeric version for calculations
-    )
-
-# Step 2: Create a "sorting" stage where x-values are transitioning
-df_sorting <- df_unordered %>%
-    mutate(stage = "Sorting")
-
-# Step 3: Create a "sorted" stage where x-values follow their proper order
-df_sorted <- df_unordered %>%
-    arrange(value_numeric) %>%
-    mutate(
-        x = 1:n(),  # Assign proper sorted positions
-        stage = "Sorted",
-        highlight = ifelse(value_numeric == median_value, "Median", "Other")  # Highlight median only after sorting
-    )
-
-# Find x-position of the median for vertical line placement
-median_x <- df_sorted %>% filter(value_numeric == median_value) %>% pull(x)
-
-# Combine all stages into one dataset, ensuring correct order
-df_anim <- bind_rows(df_unordered, df_sorting, df_sorted) %>%
-    mutate(stage = factor(stage, levels = c("Unordered", "Sorting", "Sorted")))  # Ensure correct order
-
-# Create a text label dataset to control when "Sorting..." and "Sorted!" appear
-df_text <- data.frame(
-    stage = c("Sorting", "Sorted"),
-    label = c("Sorting...", "Sorted!"),
-    x = min(df_anim$x),  # Place text on the left
-    y = max(df_anim$value_numeric)  # Place text at the top
-)
-
-# Create the animation
-p <- ggplot(df_anim, aes(x = x, y = value_numeric, group = id)) +
-    # Plot all points first (so median can be on top)
-    geom_point(size = 4, aes(color = highlight), alpha = 0.7) +  
-    
-    # Ensure the median is plotted **on top**
-    geom_point(data = df_anim %>% filter(highlight == "Median"),
-               aes(x = x, y = value_numeric), size = 6, color = "red") +  
-    
-    transition_states(stage, transition_length = 2, state_length = 1, wrap = FALSE) +
-    
-    labs(
-        title = "Finding the Median: {closest_state}",
-        x = "{ifelse(closest_state == 'Unordered', 'Order in dataset (arbitrary)', 'Sorted order')}",
-        y = "Petal Area (mm)"
-    ) +
-    
-    scale_color_manual(values = c("Median" = "red", "Other" = "black")) +
-    theme_minimal() +
-    theme(legend.position = "none") +
-    
-    # Add dynamic sorting text at the right time
-    geom_text(
-        data = df_text, 
-        mapping = aes(x = x, y = y, label = label, group = stage), 
-        color = "blue", size = 12, hjust = 0, vjust = 1, fontface = "bold"
-    ) +
-    
-    # Add vertical dashed red line at the median *only after sorting*
-    geom_vline(
-        data = df_sorted %>% filter(stage == "Sorted"),
-        aes(xintercept = median_x),
-        color = "red", linetype = "dashed", size = 1
-    ) +
-    
-    # Add horizontal dashed red line at the median *only after sorting*
-    geom_hline(
-        data = df_sorted %>% filter(stage == "Sorted"),
-        aes(yintercept = median_value),
-        color = "red", linetype = "dashed", size = 1
-    ) +
-  theme(axis.text = element_text(size = 20),
-        axis.title = element_text(size = 30),
-        title  = element_text(size = 20))+
-    
-    # Display median value only after sorting
-    geom_text(
-        data = df_sorted %>% filter(highlight == "Median"),
-        aes(x = median_x + 1, y = median_value + 5, label = sprintf("Median = %.2f", median_value)),  
-        color = "red", size = 12, vjust = 0, hjust = 1.5
-    ) +
-    
-    # Ensure smooth diagonal movement
-    ease_aes("cubic-in-out")
-anim_save("../../figs/summarizing_data/univariate_summaries/petal_area_median.gif", animate(p, renderer = gifski_renderer()))
+# step: 0 is the order in the dataset, 1 is sorted, and points slide in between. 2 is sorted, with the median marked.
+draw_median <- function(step) {
+  slide <- min(step, 1)
+  slide <- ifelse(slide < 0.5, 4 * slide^3, 1 - (2 - 2 * slide)^3 / 2)                   # start and stop gently
+  p <- ggplot(petals, aes(x = shuffled + slide * (sorted - shuffled), y = petal_area_mm)) +
+    geom_point(size = 1.7, alpha = 0.7) +
+    coord_cartesian(xlim = c(1, nrow(petals)), ylim = range(petals$petal_area_mm)) +
+    labs(title = case_when(step == 0 ~ "Unordered", step < 1 ~ "Sorting...", step == 1 ~ "Sorted!", .default = paste("Median =", round(middle, 2))),
+         x = ifelse(step == 0, "Order in dataset (arbitrary)", "Sorted order"), y = "Petal area (mm\u00b2)")
+  if (step == 2) p <- p +
+    geom_vline(xintercept = middle_place, color = "#C03A3A", linetype = "42", linewidth = 0.7) +
+    geom_hline(yintercept = middle, color = "#C03A3A", linetype = "42", linewidth = 0.7) +
+    annotate("point", x = middle_place, y = middle, color = "#C03A3A", size = 4)
+  p
+}
+save_animation(draw_median, frames = c(0, seq(0.04, 0.96, by = 0.04), 1, 2), seconds = c(1.6, rep(0.1, 24), 1, 4), width = 3, height = 3, dpi = 220,
+               file = "../../figs/intro_to_r/univariate_summaries/petal_area_median.gif")
 ```
 
 

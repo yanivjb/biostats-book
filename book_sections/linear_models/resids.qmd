@@ -287,156 +287,48 @@ While you should consider the shape of our data when summarizing it, a common cr
 ```{r}
 #| eval: false
 #| echo: false
-library(purrr)
-library(gganimate)
-library(magick)
-# --- Set up data ---
-data <- gc_rils |> 
-  filter(!is.na(prop_hybrid))|>
-  select(prop_hybrid)|>
-  mutate(id = row_number())
+# Makes the animation in @fig-minimize_ss_a. Not run when the book is built.
+library(patchwork)
+hybrids <- gc_rils |>
+  filter(!is.na(prop_hybrid)) |>
+  mutate(i = row_number())
+best <- mean(hybrids$prop_hybrid)
+proposed <- sort(c(seq(0, 0.3, length.out = 51), best))
+ss_resid <- function(value) sum((hybrids$prop_hybrid - value)^2)
+ss <- sapply(proposed, ss_resid)
 
-# Create grid of proposed means
-proposed_means <- seq(0.001, 0.301, length.out = 51)   # safe range based on mean 0.15
+# yellow for a large sum of squared residuals, red in between, purple for a small one
+shade <- function(s) scales::viridis_pal(option = "plasma", end = 0.86)(101)[1 + round(100 * (s - min(ss)) / diff(range(ss)))]
+how_close <- function(s) case_when(s == min(ss)             ~ "The minimum!",
+                                   s < quantile(ss, 0.25)   ~ "Close to the minimum",
+                                   s < quantile(ss, 0.6)    ~ "Far from the minimum",
+                                   .default                 =  "Very far from the minimum")
 
-# For each proposed mean, calculate residuals, SS_resid, etc.
-all_frames <- map_dfr(proposed_means, function(mu) {
-  data |> 
-    mutate(
-      proposed_mean = mu,
-      residual = prop_hybrid - mu,
-      sq_residual = residual^2
-    ) |> 
-    group_by(proposed_mean) |> 
-    mutate(SS_resid = sum(sq_residual) ) |> 
-    ungroup()
-})|>
-  mutate(SS_resid_rank = rank(SS_resid))|>
-  mutate(text = case_when(SS_resid_rank == min(SS_resid_rank) ~  "Minimized SS error!",
-    SS_resid_rank < quantile(all_frames$SS_resid_rank, .2)~ "Close to\nminimizing SS error",
-    SS_resid_rank < quantile(all_frames$SS_resid_rank, .4)~ "Not far from\nminimizing SS error",
-    SS_resid_rank < quantile(all_frames$SS_resid_rank, .75)~ "Far from\nminimizing SS error",
-                          .default = "Very far from\nminimizing SS error"))
+draw_mean <- function(value) {
+  s <- ss_resid(value)
+  data_and_line <- ggplot(hybrids, aes(x = i, y = prop_hybrid)) +
+    geom_segment(aes(xend = i, yend = value), color = shade(s), linewidth = 0.4) +
+    geom_hline(yintercept = value, color = shade(s), linewidth = 1.3) +
+    geom_point(size = 1.2) +
+    labs(title = paste("Proposed mean:", format(round(value, 3), nsmall = 3)), x = "Plant (i)", y = "Proportion hybrid")
 
-# Summarized version just for SS vs proposed_mean plot
-ss_summary <- all_frames |> 
-  distinct(proposed_mean, SS_resid, SS_resid_rank, text)|>
-  mutate(id = 55)
+  square <- ggplot() +
+    annotate("rect", xmin = 0, ymin = 0, xmax = sqrt(s), ymax = sqrt(s), fill = shade(s)) +
+    annotate("label", x = sqrt(s) / 2, y = sqrt(s) / 2, label = format(round(s, 2), nsmall = 2), size = 4.6, fontface = "bold") +
+    coord_equal(xlim = c(0, sqrt(max(ss))), ylim = c(0, sqrt(max(ss)))) +
+    labs(title = "SS residual", x = expression(sqrt("SS residual")), y = expression(sqrt("SS residual")))
 
-# --- Make the animation ---
+  curve <- ggplot(tibble(proposed, ss), aes(x = proposed, y = ss)) +
+    geom_vline(xintercept = best, color = "#C03A3A", linetype = "42", linewidth = 0.7) +
+    geom_line(linewidth = 0.8) +
+    annotate("point", x = value, y = s, color = shade(s), size = 4) +
+    annotate("text", x = best + 0.012, y = max(ss), label = "Arithmetic\nmean", color = "#C03A3A", hjust = 0, vjust = 1, size = 3.6, lineheight = 0.95) +
+    labs(title = how_close(s), x = "Proposed mean", y = "SS residual")
 
-# Panel 1: Data points and proposed mean line
-p1 <- ggplot(all_frames, aes(x = id, y = prop_hybrid)) +
-  geom_point(size = 3, alpha = .75) +
-  geom_segment(aes(xend = id, yend = proposed_mean, color = SS_resid), 
-               linetype = "dotted", linewidth = 3) +
-  geom_hline(aes(yintercept = proposed_mean, 
-                 color = SS_resid_rank), linewidth =2  ) +
-  scale_color_viridis_c(option = "plasma") +
-  labs(y = "Proportion hybrid", x = "i", title = "Proposed mean: {closest_state}") +
-  transition_states(proposed_mean,state_length = 0,transition_length = 1) +
-  geom_label(data = ss_summary, aes(y=-.28,#y = proposed_mean, 
-                                    label = text, 
-                                    color = SS_resid_rank),
-             size= 11)+
-  geom_hline(yintercept = 0)+
-  ease_aes('linear')+ 
-  scale_y_continuous(limits = c(-.5,1), breaks = seq(0,1,.25))+
-  theme(legend.position = "none",
-        axis.text = element_text(size= 22),
-        axis.title = element_text(size= 22),
-        title =element_text(size= 22) )
-
-anim_save("figs/summarizing_data/linear_models/mean1", 
-          animate(p1,fps = 3,width = 400,height = 375, renderer = gifski_renderer()))
-
-# Panel 2: Square area for total SS_resid
-p2 <- ggplot(ss_summary, aes(xmin =0,ymin = 0, 
-                             xmax = sqrt(SS_resid), ymax = sqrt(SS_resid))) +
-  geom_rect(color = "black", aes(fill = SS_resid_rank)) +
-  transition_states(proposed_mean, transition_length = 1, state_length = 0) +
-  ease_aes('linear')+
-  coord_cartesian(ylim = c(0, max(sqrt(ss_summary$SS_resid) )* 1.1),
-                  xlim = c(0, max(sqrt(ss_summary$SS_resid) )* 1.1)) +
-  labs(y = bquote(sqrt("SS Residual")), 
-       x = bquote(sqrt("SS Residual")), 
-       title = "SS Residual") +
-  geom_label(data = ss_summary |>
-               mutate(new_text = paste("SS Residual\n Equals",
-                            round(SS_resid, digits =3))) ,
-             aes(y = 1.2, x = 1.2, label = new_text) ,color = "black",size= 11)+
-  scale_fill_viridis_c(option = "plasma") +
-  scale_color_viridis_c(option = "plasma")  + 
-  theme(legend.position = "none",
-        axis.text = element_text(size= 22),
-        axis.title = element_text(size= 22),
-        title =element_text(size= 22) )
-  
-anim_save("figs/summarizing_data/linear_models/mean2", 
-          animate(p2,fps = 3,width = 375,height = 375, renderer = gifski_renderer()))
-
-# Panel 3: SS vs Proposed Mean plot
-
-# Create grid of proposed means
-proposed_means2 <- seq(0.001, 0.301, length.out = 501)   # safe range based on mean 0.15
-
-# For each proposed mean, calculate residuals, SS_resid, etc.
-all_frames2 <- map_dfr(proposed_means2, function(mu) {
-  data |> 
-    mutate(
-      proposed_mean = mu,
-      residual = prop_hybrid - mu,
-      sq_residual = residual^2
-    ) |> 
-    group_by(proposed_mean) |> 
-    mutate(SS_resid = sum(sq_residual) ) |> 
-    ungroup()
-})|>
-  mutate(SS_resid_rank = rank(SS_resid))|>
-  mutate(text = case_when(SS_resid_rank == min(SS_resid_rank) ~  "Minimized SS error!",
-    SS_resid_rank < quantile(all_frames$SS_resid_rank, .2)~ "Close to minimizing SS error",
-    SS_resid_rank < quantile(all_frames$SS_resid_rank, .4)~ "Not far from minimizing SS error",
-    SS_resid_rank < quantile(all_frames$SS_resid_rank, .75)~ "Far from minimizing SS error",
-                          .default = "Very far from minimizing SS error"))
-
-# Summarized version just for SS vs proposed_mean plot
-ss_summary2 <- all_frames2 |> 
-  distinct(proposed_mean, SS_resid, SS_resid_rank, text)|>
-  mutate(id = 50)|> rename(proposed_mean2 = proposed_mean)
-
-p3 <- ggplot(ss_summary, aes(x = proposed_mean, y = SS_resid)) +
-  geom_line(data=ss_summary2, aes(x = proposed_mean2, y = SS_resid)) +
-  geom_point(aes( color = SS_resid_rank), size = 8) +
-  transition_states(proposed_mean, transition_length = 1, state_length = 0) +
-  geom_vline(xintercept = mean(gc_rils$prop_hybrid, na.rm = TRUE), lty = 2, color = "red")+
-  ease_aes('linear')+
-  scale_color_viridis_c(option = "plasma")+
-  labs(x = "Proposed mean", y = "SS resid", 
-       title = "Finding the Center")  + 
-  annotate(geom = "text", x= .23,y= 8, label = "Arithmetic\nmean", size = 11, color ="red")+
-  theme(legend.position = "none",
-        axis.text = element_text(size= 22),
-        axis.title = element_text(size= 22),
-        title =element_text(size= 22) )
-  
-
-
-# Render the animation as a gif
-
-anim_save("figs/summarizing_data/linear_models/mean3", 
-          animate(p3,fps = 3,width = 375,height = 375, renderer = gifski_renderer()))
-
-
-gif1 <- image_read("figs/summarizing_data/linear_models/mean1")
-gif2 <- image_read("figs/summarizing_data/linear_models/mean2")
-gif3 <- image_read("figs/summarizing_data/linear_models/mean3")
-combined <- image_append(c(gif1[1], gif2[1],gif3[1]))  # init
-for (i in 2:length(gif1)) {
-  frame <- image_append(c(gif1[i], gif2[i],gif3[i]))
-  combined <- c(combined, frame)
+  data_and_line + square + curve + plot_layout(widths = c(1.2, 1, 1))
 }
-
-image_write(combined, "figs/summarizing_data/linear_models/mean_combined.gif")
+save_animation(draw_mean, frames = proposed, seconds = ifelse(proposed == best, 2.8, ifelse(proposed == max(proposed), 1.4, 0.35)),
+               file = "../../figs/summarizing_data/linear_models/mean_combined.gif")
 ```
 
 

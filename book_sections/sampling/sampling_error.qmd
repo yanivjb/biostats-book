@@ -451,90 +451,34 @@ This issue, known as the **file drawer problem** (because underwhelming results 
 ```{r}
 #| echo: false
 #| eval: false
+# Makes the animation in @fig-sampdist. Not run when the book is built.
+library(patchwork)
+set.seed(12)
+shown <- c(1:10, 15, seq(25, 475, 25), 490, 491:500)                     # the samples we show: each one at first, then every 25th
 
-library(gganimate)
-library(gifski)
-library(transformr)
+population <- saw_hz_pop |>
+  filter(!is.na(petal_area)) |>
+  pull(petal_area)
+samples <- replicate(500, sample(population, size = 10))                 # one column for each sample of ten plants
+estimates <- colMeans(samples)
 
-vals <- c(1:10, 15,seq(25,490,25),491:500)
+draw_sample <- function(i) {
+  this_sample <- ggplot(tibble(petal_area = samples[, i]), aes(x = petal_area)) +
+    geom_histogram(binwidth = 0.3, boundary = 0, color = "white") +
+    true_line(mean(population)) +
+    estimate_line(estimates[i]) +
+    coord_cartesian(xlim = c(0, 2.2), ylim = c(0, 8)) +
+    labs(title = paste0("Sample ", i, ": ten plants"), x = "Petal area", y = "Plants")
 
-petal_area_dist<- lapply(500:1,function(i){
-  saw_hz_pop|>
-    filter(!is.na(petal_area))|>
-    select(petal_area)|>
-    slice_sample(n = 10) |>
-    mutate(trial = i)})|>
-  bind_rows()
+  so_far <- ggplot(tibble(estimate = estimates[1:i]), aes(x = estimate)) +
+    geom_histogram(binwidth = 0.07, boundary = 0, color = "white") +
+    true_line(mean(population)) +
+    annotate("point", x = estimates[i], y = 0, color = "#2F62B5", size = 3.5) +
+    coord_cartesian(xlim = c(0, 2.2), ylim = c(0, 85)) +
+    labs(title = paste0("Sampling distribution: ", i, ifelse(i == 1, " mean", " means")), x = "Mean petal area in a sample of ten", y = "Samples")
 
-focal_petal <- petal_area_dist |>
-  filter(trial %in% vals )
-
-petal_means <- petal_area_dist |> group_by(trial)|> summarise(petal_area = mean(petal_area))|>ungroup()
-
-petal_means_for_anim <-lapply(vals,function(X){
-  petal_means  |>
-    filter(trial<=X)|>
-    mutate(new = (trial == X))|>
-    mutate(trial = X)})|>
-  bind_rows()
-
-
-petal_area_sampling_dist <- ggplot(petal_means_for_anim, aes(x = petal_area)) + 
-  geom_histogram( color = "white")+
-  transition_states(trial,transition_length = .2, state_length = .5)+
-  labs(title = 'Sampling distribution', 
-       subtitle = "{closest_state} samples of size 10")+
-  theme(axis.text = element_text(size=25),
-        axis.title = element_text(size=30),
-        title = element_text(size=30),
-        subtitle = element_text(size=25)) + 
-  scale_x_continuous(limits = c(0.09,2.2))+
-  geom_point(aes(alpha = new, y = 0), color = "blue", size = 4,show.legend = FALSE)+
-  geom_vline(xintercept =  0.837, color = "red", lty = 2, size = 1)+
-  scale_alpha_manual(values = c(0,1))
-
-
-anim_save("figs/stats_foundations/sampling/petal_area_sampling_dist", 
-          animate(petal_area_sampling_dist,
-                  nframes = length(vals),
-                  duration = length(vals)/1.5,
-                  width = 500,height = 420, renderer = gifski_renderer()))
-
-petal_area_samples <- ggplot(focal_petal , aes(x = petal_area)) + 
-  geom_histogram( color = "white", bins = 8)+
-  transition_states(trial,transition_length = .2, state_length = .5)+
-  geom_vline(data = petal_means |> filter(trial %in% vals),
-             aes(xintercept = petal_area),
-             color = "blue", lty = 2, size = 1)+
-  labs(title = 'Sample {closest_state} of Petal area', 
-       subtitle = "Samples of size 10")+
-  theme(axis.text = element_text(size=25),
-        axis.title = element_text(size=30),
-        title = element_text(size=30),
-        subtitle = element_text(size=25)) + 
-  scale_x_continuous(limits = c(0.09,2.2))+
-  geom_vline(xintercept =  0.837, color = "red", lty = 2, size = 1)
-
-animate(petal_area_samples,fps = 1.5,width = 500,height = 420)
-anim_save("figs/stats_foundations/sampling/petal_area_samples", 
-          animate(petal_area_samples,width = 500,height = 420, 
-                  nframes = length(vals),
-                  duration = length(vals)/1.5, renderer = gifski_renderer()))
-library(magick)
-
-petal_area_sampling_dist
-# Render the animation as a gif
-
-library(magick)
-gif1 <- image_read("figs/stats_foundations/sampling/petal_area_samples")
-gif2 <- image_read("figs/stats_foundations/sampling/petal_area_sampling_dist")
-combined <- image_append(c(gif1[1], gif2[1]))  # init
-for (i in 2:length(gif1)) {
-  frame <- image_append(c(gif1[i], gif2[i]))
-  combined <- c(combined, frame)
+  this_sample + so_far
 }
-
-
-image_write(combined, "figs/stats_foundations/sampling/petal_area_sampling_dist_cartoon.gif")
-
+save_animation(draw_sample, frames = shown, seconds = c(rep(0.7, length(shown) - 1), 3.5), height = 3.3,
+               file = "../../figs/stats_foundations/sampling/petal_area_sampling_dist_cartoon.gif")
 ```

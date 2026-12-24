@@ -574,148 +574,68 @@ As in leave one out cross validation you can compare  performance of more comple
 ```{r}
 #| eval: false
 #| echo: false
-library(tidyverse)
-library(gganimate)
-library(gifski)
-library(magick)
-
-gg_color_hue <- function(n) {
-  hues = seq(15, 375, length = n + 1)
-  hcl(h = hues, l = 65, c = 100)[1:n]
-}
-big_text <- theme(legend.position = "none",
-                  axis.text = element_text(size = 16),
-                  axis.title = element_text(size = 18),
-                  strip.text = element_text(size = 18, face = "bold"),
-                  plot.title = element_text(size = 26),
-                  plot.subtitle = element_text(size = 16))
-
+# Makes the animation in @fig-loocv. Not run when the book is built.
+library(patchwork)
 admixture <- read_csv("https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/admix_sites.csv") |>
   mutate(northing_km = northing / 1000)
 n_sites <- nrow(admixture)
-
-# The two models to compare, one row each
-models <- tibble(model = c("admixture_prop ~ precip_spring_var", "admixture_prop ~ northing"),
-                 xvar  = c("precip_spring_var", "northing_km")) |>
-  mutate(model = factor(model, levels = model))
+red <- "#C03A3A"
 
 # Leave each population out in turn: fit to the rest, predict the one left out
-loo <- pmap_dfr(models, function(model, xvar) {
-  map_dfr(seq_len(n_sites), function(i) {
-    fit <- lm(reformulate(xvar, "admixture_prop"), data = admixture[-i, ])
-    tibble(model     = model,
-           frame     = i,
-           site      = admixture$site[i],
-           x         = admixture[[xvar]][i],
-           observed  = admixture$admixture_prop[i],
-           predicted = predict(fit, newdata = admixture[i, ]),
-           null_pred = mean(admixture$admixture_prop[-i]),
-           intercept = coef(fit)[1],
-           slope     = coef(fit)[2])
-  })
+leave_one_out <- function(xvar) lapply(seq_len(n_sites), function(i) {
+  fit <- lm(reformulate(xvar, "admixture_prop"), data = admixture[-i, ])
+  tibble(left_out  = i,
+         site      = admixture$site[i],
+         x         = admixture[[xvar]][i],
+         observed  = admixture$admixture_prop[i],
+         predicted = predict(fit, newdata = admixture[i, ]),
+         null_pred = mean(admixture$admixture_prop[-i]),
+         intercept = coef(fit)[1],
+         slope     = coef(fit)[2])
 }) |>
-  group_by(model) |>
-  mutate(error        = observed - predicted,
-         sq_error     = error^2,
-         running_rmse = sqrt(cumsum(sq_error) / frame)) |>
-  ungroup()
+  bind_rows() |>
+  mutate(sq_error = (observed - predicted)^2,
+         running_rmse = sqrt(cumsum(sq_error) / left_out),
+         site = factor(site, levels = site))
+models <- list(precip_spring_var = leave_one_out("precip_spring_var"), northing_km = leave_one_out("northing_km"))
+x_names <- c(precip_spring_var = "Variance in spring precipitation", northing_km = "Northing (km)")
+null_rmse <- with(models[[1]], sqrt(mean((observed - null_pred)^2)))                        # about 0.150
+number <- function(x) sub("-", "\u2212", format(round(x, 3), nsmall = 3, trim = TRUE))
 
-null_rmse <- loo |> filter(model == levels(model)[1]) |>
-  summarise(rmse = sqrt(mean((observed - null_pred)^2))) |> pull(rmse)   # about 0.150
+draw_left_out <- function(i) {
+  one_row <- function(xvar) {
+    loo <- models[[xvar]]
+    this_one <- loo[i, ]
+    fit <- ggplot(admixture[-i, ], aes(x = .data[[xvar]], y = admixture_prop)) +
+      geom_abline(data = this_one, aes(intercept = intercept, slope = slope), linewidth = 0.9) +
+      geom_segment(data = this_one, aes(x = x, xend = x, y = predicted, yend = observed), color = red, linewidth = 0.9) +
+      geom_point(size = 2) +
+      geom_point(data = this_one, aes(x = x, y = observed), color = red, size = 4) +
+      geom_point(data = this_one, aes(x = x, y = predicted), color = red, shape = 4, size = 3.5, stroke = 1.6) +
+      coord_cartesian(xlim = range(admixture[[xvar]]), ylim = c(-0.02, 0.4)) +
+      labs(title = paste("Left out:", this_one$site), subtitle = paste("Observed", number(this_one$observed), " predicted", number(this_one$predicted)),
+           x = x_names[[xvar]], y = "Admixture proportion")
 
-# ---- Column A: the left-out population and the line fit without it ----
-points_by_frame <- models |>
-  pmap_dfr(function(model, xvar) admixture |>
-             transmute(model = model, row = row_number(), x = .data[[xvar]], admixture_prop)) |>
-  mutate(model = factor(model, levels = levels(models$model))) |>
-  crossing(frame = seq_len(n_sites)) |>
-  mutate(held_out = row == frame)
+    errors <- ggplot(loo[1:i, ], aes(x = site, y = sq_error, alpha = left_out == i)) +
+      geom_col(fill = red) +
+      scale_x_discrete(drop = FALSE) +
+      scale_alpha_manual(values = c("FALSE" = 0.4, "TRUE" = 1), guide = "none") +
+      coord_cartesian(ylim = c(0, max(models$northing_km$sq_error))) +
+      labs(title = "Squared errors", subtitle = paste("Sum so far:", number(sum(loo$sq_error[1:i]))), x = "Population left out", y = "Squared error")
 
-loo_plot_a <- ggplot(points_by_frame, aes(x = x, y = admixture_prop)) +
-  geom_abline(data = loo, aes(intercept = intercept, slope = slope), linewidth = 1.2) +
-  geom_segment(data = loo, aes(x = x, xend = x, y = predicted, yend = observed),
-               color = gg_color_hue(2)[1], linewidth = 1.5, inherit.aes = FALSE) +
-  geom_point(aes(color = held_out, size = held_out)) +
-  geom_point(data = loo, aes(x = x, y = predicted), shape = 4, size = 6, stroke = 2,
-             color = gg_color_hue(2)[1], inherit.aes = FALSE) +
-  geom_label(data = loo,
-             aes(x = -Inf, y = Inf,
-                 label = paste0("Left out: ", site, "\nObserved: ", round(observed, 3),
-                                "\nPredicted: ", round(predicted, 3), "\nError: ", round(error, 3))),
-             hjust = -0.05, vjust = 1.1, size = 5, inherit.aes = FALSE) +
-  scale_color_manual(values = c("FALSE" = "black", "TRUE" = gg_color_hue(2)[1])) +
-  scale_size_manual(values = c("FALSE" = 3, "TRUE" = 6)) +
-  facet_wrap(~ model, ncol = 1, scales = "free_x") +
-  coord_cartesian(ylim = c(-0.05, 0.6)) +
-  labs(title = "Leave one out",
-       subtitle = "Fit to the other five (line), predict the one left out (x)",
-       x = "spring precipitation variance (top) / northing in km (bottom)",
-       y = "admixture proportion") +
-  big_text +
-  transition_manual(frame)
+    running <- ggplot(loo[1:i, ], aes(x = site, y = running_rmse, group = 1)) +
+      geom_hline(yintercept = null_rmse, linetype = "42", color = "grey40") +
+      annotate("text", x = 0.6, y = null_rmse, label = ifelse(xvar == "precip_spring_var", "intercept-only model", ""), hjust = 0, vjust = -0.5, size = 3.3, color = "grey40") +
+      geom_line(linewidth = 0.9) +
+      geom_point(size = 2) +
+      scale_x_discrete(drop = FALSE) +
+      coord_cartesian(ylim = c(0, max(models$northing_km$running_rmse) * 1.08)) +
+      labs(title = "Running RMSE", subtitle = paste("So far:", number(loo$running_rmse[i])), x = "Population left out", y = "RMSE")
 
-# ---- Column B: squared errors build up ----
-sq_by_frame <- loo |>
-  select(model, site, step = frame, sq_error) |>
-  mutate(site = factor(site, levels = admixture$site)) |>
-  crossing(display_frame = seq_len(n_sites)) |>
-  filter(step <= display_frame) |>
-  mutate(current = step == display_frame)
-
-sq_labels <- loo |>
-  group_by(model) |>
-  transmute(display_frame = frame,
-            label = paste0("Sum of squared errors\n(so far): ", round(cumsum(sq_error), 3))) |>
-  ungroup()
-
-loo_plot_b <- ggplot(sq_by_frame, aes(x = site, y = sq_error, alpha = current)) +
-  geom_col(fill = gg_color_hue(2)[1]) +
-  geom_label(data = sq_labels, aes(x = -Inf, y = Inf, label = label),
-             hjust = -0.05, vjust = 1.1, size = 5, inherit.aes = FALSE) +
-  scale_x_discrete(drop = FALSE) +
-  scale_alpha_manual(values = c("TRUE" = 1, "FALSE" = 0.35)) +
-  facet_wrap(~ model, ncol = 1) +
-  coord_cartesian(ylim = c(0, max(loo$sq_error) * 1.25)) +
-  labs(title = "Squared errors",
-       subtitle = "Previous values are transparent.",
-       x = "population left out",
-       y = "(observed - predicted)²") +
-  big_text +
-  transition_manual(display_frame)
-
-# ---- Column C: running LOOCV RMSE ----
-loo_plot_c <- ggplot(loo, aes(x = frame, y = running_rmse)) +
-  geom_hline(yintercept = null_rmse, linetype = "dashed", color = "grey40") +
-  annotate("text", x = 1, y = null_rmse, label = "intercept-only model",
-           hjust = 0, vjust = -0.5, size = 5, color = "grey40") +
-  geom_line(color = "darkgreen", linewidth = 1.2) +
-  geom_point(size = 3) +
-  scale_x_continuous(breaks = seq_len(n_sites), labels = admixture$site) +
-  facet_wrap(~ model, ncol = 1) +
-  coord_cartesian(ylim = c(0, max(null_rmse, max(loo$running_rmse)) * 1.2)) +
-  labs(title = "Running RMSE",
-       subtitle = "sqrt(mean squared error so far)",
-       x = "population left out",
-       y = "LOOCV RMSE") +
-  big_text +
-  transition_reveal(along = frame)
-
-# ---- Render each column with the same number of frames, then put them side by side ----
-dir.create("figs/linear_models/model_evaluation", recursive = TRUE, showWarnings = FALSE)
-anim_save("figs/linear_models/model_evaluation/loocv2_a.gif",
-          animate(loo_plot_a, nframes = n_sites, fps = .4, width = 450, height = 830, renderer = gifski_renderer()))
-anim_save("figs/linear_models/model_evaluation/loocv2_b.gif",
-          animate(loo_plot_b, nframes = n_sites, fps = .4, width = 450, height = 830, renderer = gifski_renderer()))
-anim_save("figs/linear_models/model_evaluation/loocv2_c.gif",
-          animate(loo_plot_c, nframes = n_sites, fps = .4, width = 350, height = 830, renderer = gifski_renderer()))
-
-gif1 <- image_read("figs/linear_models/model_evaluation/loocv2_a.gif")
-gif2 <- image_read("figs/linear_models/model_evaluation/loocv2_b.gif")
-gif3 <- image_read("figs/linear_models/model_evaluation/loocv2_c.gif")
-
-combined <- image_append(c(gif1[1], gif2[1], gif3[1]))
-for (i in 2:length(gif1)) {
-  combined <- c(combined, image_append(c(gif1[i], gif2[i], gif3[i])))
+    fit + errors + running
+  }
+  one_row("precip_spring_var") / one_row("northing_km") & theme(axis.text.x = element_text(size = 9.5))
 }
-image_write(image_animate(combined, fps = 0.4), "figs/linear_models/model_evaluation/loocv_precip_vs_northing.gif")
+save_animation(draw_left_out, frames = seq_len(n_sites), seconds = c(rep(2.5, n_sites - 1), 5), width = 9, height = 6,
+               file = "../figs/linear_models/model_evaluation/loocv_precip_vs_northing.gif")
 ```

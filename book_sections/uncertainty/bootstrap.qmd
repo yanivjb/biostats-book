@@ -297,105 +297,35 @@ The bootstrap standard error of 0.024 means that the average distance between an
 ```{r}
 #| echo: false
 #| eval: false
-library(gganimate)
-library(gifski)
-library(transformr)
-library(magick)
-vals <- c(1:10, 15,seq(25,490,25),491:500)
+# Makes the animation in @fig-bootdist. Not run when the book is built.
+library(patchwork)
+set.seed(12)
+shown <- c(1:10, 15, seq(25, 475, 25), 490, 491:500)                     # the bootstrap samples we show: each one at first, then every 25th
 
-prop_hyb_boot_dist<- lapply(500:1,function(i){
-  gc_rils |>
-    select(prop_hybrid,id)|>
-    slice_sample(replace = TRUE, prop = 1) |>
-    mutate(trial = i)})|>
-  bind_rows()
+boots <- lapply(1:500, function(i) slice_sample(gc_rils, prop = 1, replace = TRUE))
+estimates <- sapply(boots, function(boot) mean(boot$prop_hybrid))
+original <- mean(gc_rils$prop_hybrid)
 
+draw_boot <- function(i) {
+  this_boot <- ggplot(boots[[i]], aes(x = prop_hybrid, fill = id)) +
+    geom_histogram(breaks = seq(0, 1, length.out = 10), color = "white", linewidth = 0.2, show.legend = FALSE) +
+    true_line(original) +
+    estimate_line(estimates[i]) +
+    annotate("text", x = 0.62, y = 45, label = paste0("Estimated proportion\nhybrid = ", format(round(estimates[i], 3), nsmall = 3)), size = 4.2) +
+    coord_cartesian(ylim = c(0, 74)) +
+    labs(title = paste("Bootstrap sample", i), x = "Proportion hybrid (individual)") +
+    no_y_axis()
 
+  so_far <- ggplot(tibble(estimate = estimates[1:i]), aes(x = estimate)) +
+    geom_histogram(binwidth = 0.005, boundary = 0, color = "white") +
+    true_line(original) +
+    annotate("point", x = estimates[i], y = 0, color = "#2F62B5", size = 3.5) +
+    coord_cartesian(xlim = range(estimates), ylim = c(0, 60)) +
+    labs(title = "Cumulative bootstrap distribution", x = "Mean proportion hybrid (sample estimate)") +
+    no_y_axis()
 
-focal_boots <- prop_hyb_boot_dist |>
-  filter(trial %in% vals )
-
-boot_means <- prop_hyb_boot_dist |> 
-  group_by(trial)|> 
-  summarise(est_prop_hybrid = mean(prop_hybrid))|>
-  ungroup()
-
-boot_means_for_anim <-lapply(vals,function(X){
-  boot_means  |>
-    filter(trial<=X)|>
-    mutate(new = (trial == X))|>
-    mutate(trial = X)})|>
-  bind_rows()
-
-library(gganimate)
-library(gifski)
-prop_hybrid_boot_dist <- ggplot(boot_means_for_anim, aes(x = est_prop_hybrid)) +
-  geom_histogram( color = "white")+
-  transition_states(trial,transition_length = .2, state_length = .5)+
-  labs(title = 'Bootstrap distribution',
-       subtitle = "Up until bootstrap sample {closest_state}",
-       x = "Mean proportion hybrid (sample estimate)")+
-  theme(axis.text.x = element_text(size=24),
-        axis.title.x = element_text(size=24),
-        axis.text.y = element_blank(),
-        axis.title.y = element_blank(),
-        title = element_text(size=24),
-        subtitle = element_text(size=22)) +
-  geom_point(aes(alpha = new, y = 0), color = "blue", size = 4,show.legend = FALSE)+
-  geom_vline(xintercept = 0.151, color = "red", lty = 2, size = 1)+
-  scale_alpha_manual(values = c(0,1))
-
-
-anim_save("figs/stats_foundations/uncertainty/prop_hybrid_boot_dist",
-          animate(prop_hybrid_boot_dist ,
-                  nframes = length(vals),
-                  duration = length(vals)/1.5,
-                  width = 500,height = 420, renderer = gifski_renderer()))
-
-
-boot_samples <- ggplot(focal_boots , aes(x = prop_hybrid)) +
-  geom_histogram(breaks = seq(0,1,length.out=10), aes(fill = id),
-                 color = "white",show.legend = FALSE)+
-  transition_states(trial,transition_length = .2, state_length = .5)+
-  geom_label(data = boot_means |> 
-                  filter(trial %in% vals) |> 
-                  mutate(est_prop_hybrid = round(est_prop_hybrid,digits = 3),
-                         text = paste("Estimated proportion\nhybrid = ",est_prop_hybrid)),
-                aes(label = text),x = .6, y = 45, size = 10)+
-  geom_vline(xintercept = 0.151, color = "red",lty =2)+
-  geom_vline(data = boot_means |> 
-               filter(trial %in% vals) ,
-             aes( xintercept = est_prop_hybrid), color = "blue",lty =2)+  
-  labs(title = 'Bootstrap sample {closest_state}',
-       subtitle = "Bootstrap sample {closest_state}",
-       x = "Proportion hybrid (individual)")+
-  theme(axis.text.x = element_text(size=24),
-        axis.title.x = element_text(size=24),
-        axis.text.y = element_blank(),
-        axis.title.y = element_blank(),
-        title = element_text(size=24),
-        subtitle = element_text(size=22)) 
-
-
-
-
-
-anim_save("figs/stats_foundations/uncertainty/boot_samples",
-          animate(boot_samples,width = 500,height = 420,
-                  nframes = length(vals),
-                  duration = length(vals)/1.5, renderer = gifski_renderer()))
-
-
-gif1 <- image_read("figs/stats_foundations/uncertainty/boot_samples")
-gif2 <- image_read("figs/stats_foundations/uncertainty/prop_hybrid_boot_dist")
-
-combined <- image_append(c(gif1[1], gif2[1])) # init
-
-for (i in 2:length(gif1)) {
-  frame <- image_append(c(gif1[i], gif2[i]))
-  combined <- c(combined, frame)
+  this_boot + so_far
 }
-
-
-image_write(combined, "figs/stats_foundations/uncertainty/boot_dist_cartoon.gif")
+save_animation(draw_boot, frames = shown, seconds = c(rep(0.7, length(shown) - 1), 3.5), height = 3.3,
+               file = "../../figs/stats_foundations/uncertainty/boot_dist_cartoon.gif")
 ```

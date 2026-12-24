@@ -173,160 +173,46 @@ From the sum of squares we can easily find three common summaries of variability
 ```{r}
 #| echo: false
 #| eval: false
-library(gganimate)
-library(gifski)
-library(transformr)
-
-
-y <- gc_rils |>
-  select(petal_area_mm)|>
+# Makes the animation in @fig-ssgif. Not run when the book is built.
+library(patchwork)
+petals <- gc_rils |>
   filter(!is.na(petal_area_mm)) |>
-  mutate(grand_mean = mean(petal_area_mm),
-         diff_from_mean = petal_area_mm - grand_mean,
-         squared_diff = diff_from_mean^2,
-         group = factor(1:n()))|>
-  mutate(bigger = ifelse(diff_from_mean >=0 , petal_area_mm, grand_mean),
-         smaller = ifelse(diff_from_mean <=0 , petal_area_mm, grand_mean),
-         tmp1 =  round(petal_area_mm,digits=1),
-         tmp2 =  round(grand_mean,digits=1),
-         tmp3 =  round(diff_from_mean,digits=1),
-         tmp4 =  round(diff_from_mean^2,digits=1),
-         to_print = paste( "Deviation² \n-----------------\n(",tmp1,"-",tmp2,")² \n = (",tmp3,")² \n = ",tmp4,sep = ""))
+  mutate(i = row_number(),
+         deviation = petal_area_mm - mean(petal_area_mm))
+grand_mean <- mean(petals$petal_area_mm)
+pink <- "#D6498F"
+number <- function(x) sub("-", "\u2212", format(round(x, 1), nsmall = 1, trim = TRUE))
 
-  
-grand_mean_petal_area <- pull(y,grand_mean)|>unique()
-min_petal_area <- pull(y,petal_area_mm)|>min()
-max_petal_area <- pull(y,petal_area_mm)|>max()
+draw_plant <- function(plant) {
+  this_one <- filter(petals, i == plant)
+  left <- ggplot(petals, aes(x = i, y = deviation)) +
+    geom_segment(aes(xend = i, yend = 0), color = "grey72") +
+    geom_segment(data = this_one, aes(xend = i, yend = 0), color = pink, linewidth = 1.3) +
+    geom_point(data = this_one, color = pink, size = 3) +
+    geom_hline(yintercept = 0) +
+    labs(title = paste("Deviation of plant", plant), subtitle = paste0(number(this_one$petal_area_mm), " \u2212 ", number(grand_mean), " = ", number(this_one$deviation)),
+         x = "Plant (i)", y = "Petal area \u2212 mean")
 
-anim_squared_dev <- ggplot(y, aes(x = petal_area_mm, y = petal_area_mm)) +
-  geom_hline(yintercept = c(20.9 ,103.2 ), alpha = 0)+
-  geom_point(size=3)+
-  geom_vline(xintercept = grand_mean_petal_area)+
-  geom_hline(yintercept = grand_mean_petal_area)+
-  geom_rect( aes(xmax = bigger,xmin = smaller, ymax = bigger, ymin = smaller),
-             alpha = .8, fill = "pink") +
-  geom_segment( aes(x = bigger,xend = smaller,  y = smaller, yend = smaller))+
-  geom_segment( aes(y = bigger,yend = smaller,  x = smaller, xend = smaller))+
-  geom_segment( aes(x = smaller,xend = bigger,  y = bigger, yend = bigger))+
-  geom_segment( aes(y = smaller,yend = bigger,  x = bigger, xend = bigger))+
-  geom_label(aes(label = to_print), size = 6.8,
-            x = 21, y = max_petal_area, hjust = 0, vjust = 1)+
-  scale_y_continuous(breaks = grand_mean_petal_area+c(-25,0,25), 
-                     labels = round(grand_mean_petal_area+c(-25,0,25)))+
-  theme_light()+
-  theme(axis.text = element_text(size= 20),
-        axis.title = element_text(size= 20))+
-  coord_cartesian(xlim = c(20.9,103.2))+
-  transition_manual(group)  # Transition over the frame variable (group)
+  middle <- ggplot(this_one, aes(x = petal_area_mm, y = petal_area_mm)) +
+    geom_rect(aes(xmin = petal_area_mm, xmax = grand_mean, ymin = petal_area_mm, ymax = grand_mean), fill = pink, color = "grey25", alpha = 0.45) +
+    geom_vline(xintercept = grand_mean) +
+    geom_hline(yintercept = grand_mean) +
+    geom_point(color = pink, size = 3) +
+    coord_equal(xlim = range(petals$petal_area_mm), ylim = range(petals$petal_area_mm)) +
+    labs(title = "As the area of a square", subtitle = paste0("(", number(this_one$deviation), ")\u00b2 = ", number(this_one$deviation^2)),
+         x = "Petal area (mm\u00b2)", y = "Petal area (mm\u00b2)")
 
-# Render the animation as a gif
-animate(anim_squared_dev,fps = .5,width = 375,height = 375)
-anim_save("figs/summarizing_data/univariate_summaries/petal_area_sqrd_dev", 
-          animate(anim_squared_dev,fps = .5,width = 375,height = 375, renderer = gifski_renderer()))
+  right <- ggplot(petals, aes(x = i, y = deviation^2)) +
+    geom_segment(aes(xend = i, yend = 0), color = "grey72") +
+    geom_segment(data = this_one, aes(xend = i, yend = 0), color = pink, linewidth = 1.3) +
+    geom_point(data = this_one, color = pink, size = 3) +
+    geom_hline(yintercept = 0) +
+    labs(title = "Squared deviations", subtitle = "All plants, this one in pink", x = "Plant (i)", y = "Squared deviation")
 
-
-
-grand_mean_petal_area <- pull(y,grand_mean)|>unique()
-min_petal_area <- pull(y,petal_area_mm)|>min()
-max_petal_area <- pull(y,petal_area_mm)|>max()
-
-
-y  <- y |> mutate(x = group) |>
-  mutate(to_print_a = paste( "Deviation\n-----------------\n(",tmp1," - ",tmp2,") \n  = ",tmp3,sep = ""))
-y2 <- y |> select(- group)
-
-y  <- y |> mutate()|> mutate(z = petal_area_mm - grand_mean_petal_area)
-y2 <- y |> select(- group)|> mutate(z = petal_area_mm - grand_mean_petal_area)
-
-anim_squared_dev_a <- ggplot(y,aes(x = x , y = z))+
-  geom_hline(yintercept = c(20.9 - grand_mean_petal_area,103.2 - grand_mean_petal_area), alpha = 0)+
-  geom_segment(data = y2, 
-               aes(xend = x, y =0,yend = petal_area_mm - grand_mean_petal_area), alpha = .3)+
-  geom_label(aes(label = to_print_a), size = 6.8,
-             x = 0, y = max_petal_area - grand_mean_petal_area, 
-             hjust = 0, vjust = 1)+
-  geom_segment(data = y, color = "pink", linewidth = 2,
-               aes(xend = x, yend = 0, y=petal_area_mm- grand_mean_petal_area))+
-  geom_point(data = y, size = 4, color = "pink")+
-  theme_light()+
-  geom_label(y = grand_mean_petal_area -max_petal_area+5, 
-             aes(label = paste("i =",x)), size = 6.8)+
-  scale_y_continuous(
-    breaks = c(-25,0,25), 
-    name = "Deviation\n(Petal area - mean petal area)",
-    sec.axis = sec_axis(
-      transform = ~ . + grand_mean_petal_area,
-      breaks = round(grand_mean_petal_area+c(-25,0,25)),
-      name = "") ) +
-  geom_hline(yintercept = 0)+
-  theme_light()+
-  theme(axis.text = element_text(size= 20),
-        axis.title = element_text(size= 20),
-        panel.grid.major.x = element_line(color = "snow"))+
-  coord_cartesian(ylim = c(20.9 - grand_mean_petal_area,103.2 - grand_mean_petal_area), xlim = c(-5,104))+
-  scale_x_discrete(name = "i", 
-                   labels = function(x) ifelse(x %in% as.character(c(seq(5,100,30))), x, ""))+
-  transition_manual(group) 
-
-# Render the animation as a gif
-animate(anim_squared_dev_a,fps = .5,width = 375,height = 375)
-anim_save("figs/summarizing_data/univariate_summaries/petal_area_sqrd_dev_a", 
-          animate(anim_squared_dev_a,fps = .5,width = 375,height = 375, renderer = gifski_renderer()))
-
-
-
-
-anim_squared_dev_c <- ggplot(y,aes(x = x , y = (z^2)))+
-  geom_label(aes(label = to_print), size = 6.8,
-             x = 0, y = 1700, hjust = 0, vjust = 1)+
-  geom_hline(yintercept = 0, alpha = 0)+
-  geom_segment(aes(xend = x, yend = 0 ), linewidth = 2, color = "pink")+
-  geom_point(size= 4)+
-  geom_segment(data = y2, 
-               aes(xend = x, y =0,yend = z), alpha = .3)+
-  theme_light()+
-  geom_label(y = -80, 
-             aes(label = paste("i =",x)), size = 6.8)+
-  scale_y_continuous(
-    name = "Squared Deviation",
-    sec.axis = sec_axis(
-      transform = ~ . + 0,
-      name = "Deviation") ) +
-  geom_hline(yintercept = 0)+
-  theme_light()+
-  theme(axis.text = element_text(size= 20),
-        axis.title = element_text(size= 20),
-        panel.grid.major.x = element_line(color = "snow"),
-        axis.title.y.right = element_text(color = "grey90"),
-        axis.text.y.right = element_blank(),
-        axis.title.y.left = element_text(color = "pink"))+
-  coord_cartesian(x = c(-5,104),y = c(-100,1750))+
-  scale_x_discrete(name = "i", 
-                   labels = function(x) ifelse(x %in% as.character(c(seq(5,100,30))), x, ""))+
-  transition_manual(group) 
-
-  
-
-# Render the animation as a gif
-animate(anim_squared_dev_c,fps = .5,width = 375,height = 375)
-anim_save("figs/summarizing_data/univariate_summaries/petal_area_sqrd_dev_c", 
-          animate(anim_squared_dev_c,fps = .5,width = 375,height = 375, renderer = gifski_renderer()))
-
-
-
-library(magick)
-gif1 <- image_read("../../figs/summarizing_data/univariate_summaries/petal_area_sqrd_dev_a")
-gif2 <- image_read("../../figs/summarizing_data/univariate_summaries/petal_area_sqrd_dev")
-gif3 <- image_read("../../figs/summarizing_data/univariate_summaries/petal_area_sqrd_dev_c")
-combined <- image_append(c(gif1[1], gif2[1],gif3[1]))  # init
-for (i in 2:length(gif1)) {
-  frame <- image_append(c(gif1[i], gif2[i],gif3[i]))
-  combined <- c(combined, frame)
+  left + middle + right
 }
-
-
-
-image_write(combined, "../../figs/summarizing_data/univariate_summaries/3-column-animation_ss.gif")
+save_animation(draw_plant, frames = petals$i, seconds = 2, height = 3.2,
+               file = "../../figs/intro_to_r/univariate_summaries/3-column-animation_ss.gif")
 ```
 
 

@@ -47,3 +47,22 @@ knitr::opts_hooks$set(dev = function(options) {
   if (!picture && (is.null(options$out.width) || options$out.width == "95%")) options$out.width <- "100%"     # 95% is the default in _common.R
   options
 })
+
+# Animations, in the same style. The chapters load the finished GIF, so this runs only when you want to make it again:
+# run the page's chunks down to the one with save_animation() in it. (It needs the gifski package.)
+#   draw:     a function that makes the plot for one frame
+#   frames:   what to give it, one at a time
+#   seconds:  how long a frame shows: one number, or one for each frame
+#   width, height: in inches, as for other plots
+save_animation <- function(draw, frames, file, width = 8, height = 3, seconds = 0.5, dpi = 160) {
+  folder <- tempfile(); dir.create(folder); tick <- min(seconds)
+  png(file.path(folder, "%04d.png"), width = width, height = height, units = "in", res = dpi, type = "cairo")
+  for (f in frames) print(draw(f))
+  dev.off()
+  gifski::gifski(rep(list.files(folder, full.names = TRUE), times = round(rep_len(seconds, length(frames)) / tick)), file,
+                 width = width * dpi, height = height * dpi, delay = tick, progress = FALSE)
+  invisible(file)
+}
+no_y_axis <- function() theme(axis.text.y = element_blank(), axis.title.y = element_blank(), panel.grid.major.y = element_blank())
+true_line <- function(x) geom_vline(xintercept = x, color = "#C03A3A", linetype = "42", linewidth = 0.8)      # the parameter, or the original sample
+estimate_line <- function(x) geom_vline(xintercept = x, color = "#2F62B5", linetype = "42", linewidth = 0.8)  # the estimate in this frame

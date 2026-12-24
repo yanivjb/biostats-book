@@ -322,280 +322,66 @@ ggplot(gc_rils, aes(x = log10_petal_area_mm,
 ```{r}
 #| echo: false  
 #| eval: false
-# Load necessary libraries
-library(ggplot2)
-library(gganimate)
-library(dplyr)
-library(palmerpenguins)
-library(forcats)
+# Makes the animation in @fig-cov. Not run when the book is built.
 library(patchwork)
-y <- gc_rils %>%
-  filter(!is.na(log10_petal_area_mm), !is.na(prop_hybrid))|>
-  mutate(group = factor(1:n()),
-         sign = sign((log10_petal_area_mm - mean(log10_petal_area_mm)) * 
-                       ( prop_hybrid- mean(prop_hybrid))),
-         sign = case_when(sign == -1 ~"negative", sign == 1 ~ "positive" ))
+plants <- gc_rils |>
+  filter(!is.na(log10_petal_area_mm), !is.na(prop_hybrid)) |>
+  mutate(plant  = row_number(),
+         x      = log10_petal_area_mm,
+         y      = prop_hybrid,
+         dev_x  = x - mean(x),
+         dev_y  = y - mean(y),
+         cross_product = dev_x * dev_y,
+         sign   = ifelse(cross_product > 0, "positive", "negative"),
+         so_far = cumsum(cross_product),
+         covariance = so_far / (plant - 1))
+mean_x <- mean(plants$x)
+mean_y <- mean(plants$y)
+sign_colors <- c(negative = "#B02E30", positive = "#1391B5")
+number <- function(x, digits = 3) sub("-", "\u2212", format(round(x, digits), nsmall = digits, trim = TRUE))
+plus_minus <- tibble(x = c(1.56, 1.98, 1.56, 1.98), y = c(0.62, 0.62, 0.05, 0.05), label = c("\u2212", "+", "+", "\u2212"), sign = c("negative", "positive", "positive", "negative"))
 
+draw_plant <- function(i) {
+  this_one <- filter(plants, plant == i)
+  both <- list(annotate("segment", x = mean_x, xend = mean_x, y = -Inf, yend = 1.03), geom_hline(yintercept = mean_y),
+               scale_fill_manual(values = sign_colors), scale_color_manual(values = sign_colors),
+               coord_cartesian(xlim = range(plants$x), ylim = c(0, 1.36)),               # room for the arithmetic above the data
+               scale_y_continuous(breaks = seq(0, 1, 0.25)),
+               labs(x = expression("log"[10] ~ "petal area"), y = "Proportion hybrid"), theme(legend.position = "none"))
 
-y_poly <- bind_rows(
-  # bottom left
-  mutate(y, log10_petal_area_mm  =  case_when(log10_petal_area_mm  < mean(log10_petal_area_mm) ~ log10_petal_area_mm,
-                                              log10_petal_area_mm  > mean(log10_petal_area_mm) ~ mean(log10_petal_area_mm)),
-         prop_hybrid  =             case_when(prop_hybrid          < mean(prop_hybrid)         ~ prop_hybrid,
-                                              prop_hybrid          > mean(prop_hybrid)         ~ mean(prop_hybrid))),
-  #top right
-  mutate(y,  log10_petal_area_mm =  case_when( log10_petal_area_mm > mean( log10_petal_area_mm) ~  log10_petal_area_mm,
-                                          log10_petal_area_mm  < mean( log10_petal_area_mm) ~ mean( log10_petal_area_mm)),
-         prop_hybrid   =         case_when(prop_hybrid         < mean(prop_hybrid)       ~ prop_hybrid,
-                                        prop_hybrid        > mean(prop_hybrid)       ~ mean(prop_hybrid))),
-  # top left
-  mutate(y,  log10_petal_area_mm =  case_when( log10_petal_area_mm > mean( log10_petal_area_mm) ~  log10_petal_area_mm,
-                                          log10_petal_area_mm  < mean( log10_petal_area_mm) ~ mean( log10_petal_area_mm)),
-         prop_hybrid   =  case_when(prop_hybrid                > mean(prop_hybrid) ~ prop_hybrid,
-                                 prop_hybrid                < mean(prop_hybrid) ~ mean(prop_hybrid))),
-  #
-  mutate(y,  log10_petal_area_mm  =  case_when( log10_petal_area_mm  < mean( log10_petal_area_mm) ~  log10_petal_area_mm,
-                                          log10_petal_area_mm  > mean( log10_petal_area_mm) ~ mean( log10_petal_area_mm)),
-         prop_hybrid   =  case_when(prop_hybrid                > mean(prop_hybrid)       ~ prop_hybrid,
-                                 prop_hybrid           < mean(prop_hybrid)       ~ mean(prop_hybrid)))
-) %>%
-  arrange(group)
+  one <- ggplot(this_one, aes(x = x, y = y)) +
+    geom_rect(aes(xmin = x, xmax = mean_x, ymin = y, ymax = mean_y, fill = sign), alpha = 0.75) +
+    geom_text(data = plus_minus, aes(label = label, color = sign), size = 8) +
+    geom_point(size = 3) +
+    both +
+    annotate("text", x = min(plants$x), y = 1.38, hjust = 0, vjust = 1, size = 3.9, lineheight = 1,
+             label = paste0("x: ", number(this_one$x), " \u2212 ", number(mean_x), " = ", number(this_one$dev_x),
+                            "\ny: ", number(this_one$y), " \u2212 ", number(mean_y), " = ", number(this_one$dev_y),
+                            "\nx times y: ", number(this_one$cross_product, 4))) +
+    labs(title = paste("Cross product of plant", i))
 
+  all_so_far <- ggplot(filter(plants, plant <= i), aes(x = x, y = y)) +
+    geom_rect(aes(xmin = x, xmax = mean_x, ymin = y, ymax = mean_y, fill = sign), alpha = 0.1) +
+    geom_rect(data = this_one, aes(xmin = x, xmax = mean_x, ymin = y, ymax = mean_y, fill = sign), alpha = 0.75) +
+    geom_point(size = 1, alpha = 0.4) +
+    geom_point(data = this_one, size = 3) +
+    both +
+    annotate("text", x = min(plants$x), y = 1.38, hjust = 0, vjust = 1, size = 3.9, label = "Earlier plants are pale.") +
+    labs(title = "Cross products so far")
 
-tot_area <- y %>%
-  mutate(l =  ( log10_petal_area_mm - mean( log10_petal_area_mm))*(prop_hybrid-mean(prop_hybrid))  ) %>%
-  group_by(sign) %>%
-  summarise(k=sum(abs(l)) )
+  running <- function(column, title) ggplot(filter(plants, plant <= i, is.finite(.data[[column]])), aes(x = plant, y = .data[[column]])) +
+    geom_area(fill = "#1391B5", alpha = 0.3) +
+    geom_line(color = "#1391B5", linewidth = 0.9) +
+    geom_point(data = filter(this_one, is.finite(.data[[column]])), size = 2) +
+    geom_hline(yintercept = 0) +
+    scale_x_continuous(limits = c(1, nrow(plants))) +
+    coord_cartesian(xlim = c(1, nrow(plants)), ylim = c(0, max(plants[[column]][is.finite(plants[[column]])]))) +
+    labs(title = title, x = NULL, y = NULL)
+  top <- running("so_far", paste("Sum:", number(this_one$so_far)))
+  bottom <- running("covariance", paste("Covariance:", ifelse(i == 1, "...", number(this_one$covariance, 4)))) + labs(x = "Plants so far")
 
-
-gg_color_hue <- function(n) {
-  hues = seq(15, 375, length = n + 1)
-  hcl(h = hues, l = 65, c = 100)[1:n]
+  one + all_so_far + (top / bottom) + plot_layout(widths = c(1, 1, 0.85))
 }
-
-cov_plot_a <- ggplot(y, aes(x =  log10_petal_area_mm, y = prop_hybrid))+
-  geom_polygon(data = y_poly, alpha = .125, aes(fill= sign, group = group))+
-  geom_vline(data = . %>% summarise(mean_body_mass = mean( log10_petal_area_mm)), aes(xintercept = mean_body_mass))+
-  geom_hline(data = . %>% summarise(mean_prop_hybrid = mean(prop_hybrid)), aes(yintercept = mean_prop_hybrid))+
-  geom_point()+
-  labs(title = "Visualizing covariance",
-       subtitle = "Area of rectangles are cross products")+
-  theme(legend.position = "top")
-
-cov_plot_b <- tibble(x = sqrt(c(   0, pull(tot_area[1,2]), pull(tot_area[1,2]), 0,
-                                   0, pull(tot_area[2,2]), pull(tot_area[2,2]), 0)),
-                     y = sqrt(c(0,0,pull(tot_area[1,2]), pull(tot_area[1,2]),
-                                0,0,pull(tot_area[2,2]), pull(tot_area[2,2]))),
-                     sign = rep(c("-","+"), each = 4)) %>%
-  mutate(sign = as.factor(sign),
-         sign = fct_rev(sign))%>%
-  ggplot(aes(x = x, y = y , fill = sign, group = sign))+
-  geom_polygon( alpha = 1) +
-  scale_fill_manual(values = rev(gg_color_hue(2)))+
-  annotate(x = 300, y =  1000, label = "+ Area = 3403285",   color = "blue", geom = "label", hjust = 0, vjust = 0, size = 5)+
-  annotate(x = 300, y =  50, label = "- Area = 53159", color = "red", geom = "label", hjust = 0, vjust = 0, size = 5)+
-  scale_y_continuous(expand = c(0,0))+
-  scale_x_continuous(expand = c(0,0))+
-  #theme(axis.title.x = element_blank(), axis.title.y = element_blank())+
-  labs(title = "Covariance as difference in area", x ="", y="",subtitle = "= (3403285 - 53159) / (n - 1)\n= 3350126 / 341\n= 9824")
-
-plot_grid(cov_plot_a , cov_plot_b+theme(legend.position = "none") ,rel_widths = c(7,6), labels = c("A","B"))
-
-
-# yb change to rank and have the slope move up
-
-# Calculate deviations and cross products for each individual
-y_poly <- y_poly %>%
-  arrange(group) %>%
-  mutate(frame = group)  # Use group as the frame for animation
-
-y <- y %>%
-  mutate(deviation_hybrid = prop_hybrid - mean(prop_hybrid),
-         deviation_petal_area =  log10_petal_area_mm - mean( log10_petal_area_mm),
-         cross_product = deviation_hybrid * deviation_petal_area,
-         frame = group)
-
-# Create the animated plot with dynamic text
-cov_plot_a <- ggplot(y, aes(x =  log10_petal_area_mm, y = prop_hybrid)) +
-  geom_polygon(data = y_poly, aes(fill = sign, group = group), alpha = 1) +
-  geom_vline(data = . %>% summarise(mean_body_mass = mean( log10_petal_area_mm)), aes(xintercept = mean_body_mass)) +
-  geom_hline(data = . %>% summarise(mean_prop_hybrid = mean(prop_hybrid)), aes(yintercept = mean_prop_hybrid)) +
-  geom_point(size = 4) +
-  geom_label(aes(x = min( log10_petal_area_mm), y = max(prop_hybrid), 
-                label = paste0("y deviation: ", 
-                               round(prop_hybrid, digits = 3), " - ", 
-                               round(mean(prop_hybrid),digits = 3), " = ", 
-                               round(deviation_hybrid, digits = 3), "\n",
-                               "x deviation: ", 
-                               round( log10_petal_area_mm, digits = 3), " - ", 
-                               round(mean( log10_petal_area_mm), digits = 3), " = ", 
-                               round(deviation_petal_area, digits = 3), "\n",
-                               "Cross product = ", 
-                               round(deviation_hybrid, digits = 3), " * ", 
-                               round(deviation_petal_area, digits = 3), " = ", 
-                               round(cross_product, digits = 3))),
-            hjust = 0, vjust = 1, size = 6, color = "black") +  # Dynamic text placement
-  scale_fill_manual(values = c("positive" = gg_color_hue(2)[2], "negative" =  gg_color_hue(2)[1])) +  # Custom fill colors
-  annotate(y = c(.5,.05), x = c(1.65, 1.85), label = "-", color = gg_color_hue(2)[1], geom = "text", size = 15)+
-  annotate(y = c(.05,.5), x = c(1.65, 1.85), label = "+", color = gg_color_hue(2)[2], geom = "text", size = 15)+
-  labs(title = "Visualizing covariance",
-       subtitle = "Area of rectangles are cross products",
-       x = "log10 petal area",
-       y = "proportion hybrid") +  # Dynamic frame label
-  theme(legend.position = "none",axis.text = element_text(size = 20),
-        axis.title = element_text(size = 20),plot.title =  element_text(size = 30),plot.subtitle =  element_text(size = 20)
-          ) +
-  transition_manual(as.numeric(frame))  # Transition over the frame variable (group)
-
-
-
-animate(cov_plot_a,fps = .5,width = 415,height = 415)
-anim_save("figs/summarizing_data/associations/cov.gif", 
-          animate(cov_plot_a,fps = .5,width = 415,height = 415, renderer = gifski_renderer()))
-
-
-
-
-y_poly <- y_poly %>%
-  mutate(group = as.numeric(group))
-
-# Build cumulative trail of polygons for each display frame
-y_poly_trail <- purrr::map_dfr(unique(y_poly$group), function(current_group) {
-  y_poly %>%
-    filter(group <= current_group) %>%
-    mutate(display_frame = current_group)
-})
-
-
-
-y_cumsum_area <- y %>%
-  arrange(as.numeric(group)) %>%
-  mutate(
-    frame = as.numeric(group),
-    cross_product = deviation_hybrid * deviation_petal_area,
-    cumulative_sum = cumsum(cross_product),
-    cumulative_cov = cumulative_sum / (frame - 1)
-  )
-
-square_annotations <- y_cumsum_area %>%
-  select(frame, cumulative_sum, cumulative_cov) %>%
-  rename(display_frame = frame) %>%
-  mutate(label = paste0(
-    "Sum of cross products (so far) ", round(cumulative_sum, 3), "\n",
-    "Covariance (as of right now) ", round(cumulative_cov, 4)
-  ))
-
-cov_plot_a_cumulative <- ggplot(y, aes(x =  log10_petal_area_mm, y = prop_hybrid)) +
-  geom_polygon(data = y_poly_trail, aes(fill = sign, group = group, alpha = group == display_frame)) +
-  geom_point(data = y_poly_trail, aes(alpha = group == display_frame)) +
-  geom_vline(data = . %>% summarise(mean_body_mass = mean( log10_petal_area_mm)),
-             aes(xintercept = mean_body_mass)) +
-  geom_hline(data = . %>% 
-               summarise(mean_prop_hybrid = mean(prop_hybrid)), 
-             aes(yintercept = mean_prop_hybrid)) +
-  scale_fill_manual(values = c("positive" = gg_color_hue(2)[2], 
-                               "negative" = gg_color_hue(2)[1])) +
-  scale_alpha_manual(values = c("TRUE" = 1, "FALSE" = 0.1), guide = "none") +
-  labs(title = "Cumulative cross products",
-       x = "log10 petal area",
-       y = "proportion hybrid",
-       subtitle = "Previous values are transparent."
-       ) +
-    geom_label(data = square_annotations, 
-             aes(min(y$log10_petal_area_mm), y = .75, label = label), 
-             inherit.aes = FALSE,
-             hjust = 0, vjust = 0, size = 6, fill = "white") +  
-  theme(legend.position = "none",
-        axis.text = element_text(size = 20),
-        axis.title = element_text(size = 20),
-        plot.title =  element_text(size = 30),
-        plot.subtitle =  element_text(size = 20)) +
-  transition_manual(display_frame)
-
-
-animate(cov_plot_a_cumulative,fps = .5,width = 415,height = 415)
-anim_save("figs/summarizing_data/associations/cov_cumulative.gif", 
-          animate(cov_plot_a_cumulative,fps = .5,width = 415,height = 415, renderer = gifski_renderer()))
-
-
-panel_c_cov_line <- ggplot(square_annotations|>
-           mutate(square_annotations, cumulative_cov = ifelse(is.finite(cumulative_cov) ,
-                                             cumulative_cov,
-                                             .0249)), 
-                                    aes(x = display_frame, y = cumulative_cov)) +
-  geom_area(stat = "identity",fill =  gg_color_hue(2)[2], alpha = 0.6) +
-  geom_line(color = "darkgreen", size = 1.2) +
-   geom_point(size = 2, color = "black") +
-  geom_hline(yintercept = 0, linetype = "dashed") +
-  labs(
-    title = "Running estimate of covariance",
-    subtitle = "",
-    x = "Plant # (index)",
-    y = "Estimated covariance"
-  ) +
-  theme_minimal(base_size = 16) +
-  coord_cartesian(ylim = c(0,.025))+  
-  theme(legend.position = "none",
-        axis.text = element_text(size = 20),
-        axis.title = element_text(size = 20),
-        plot.title =  element_text(size = 30),
-        plot.subtitle =  element_text(size = 20)) +
-  transition_reveal(along = display_frame)
-
-anim_save("figs/summarizing_data/associations/cov_cumulative_line.gif", 
-          animate(panel_c_cov_line,fps = .5,width = 315,height = 415, renderer = gifski_renderer()))
-
-panel_data_long <- square_annotations %>%
-    select(display_frame, cumulative_sum, cumulative_cov) %>%
-    pivot_longer(cols = c(cumulative_sum, cumulative_cov),
-                 names_to = "measure",
-                 values_to = "value") %>%
-    mutate(
-        measure = recode(measure,
-                         cumulative_sum = "Sum of cross-products",
-                         cumulative_cov = "Covariance estimate")
-    )%>%
-    mutate(measure = factor(
-        measure,
-        levels = rev(c("Covariance estimate", "Sum of cross-products"))
-    ))
-
-
-panel_faceted <- ggplot(panel_data_long, aes(x = display_frame, y = value)) +
-    geom_area(stat = "identity", fill = "skyblue", alpha = 0.6) +
-    geom_line(color = "darkblue", size = 1.2) +
-    geom_point(color = "black", size = 2) +
-    geom_hline(yintercept = 0, linetype = "dashed") +
-    facet_wrap(~ measure, ncol = 1, scales = "free_y") +
-    labs(
-        title = "Updating values",
-        subtitle = "Xproduct (top), cov (bottom)",
-        x = "Plant # (index)",
-        y = NULL
-    ) +
-    theme(
-        strip.text =  element_text(size = 20),
-        legend.position = "none",
-      axis.text = element_text(size = 20),
-      axis.title = element_text(size = 20),
-      plot.title =  element_text(size = 30),
-      plot.subtitle =  element_text(size = 20)
-    ) +
-    transition_reveal(along = display_frame)
-
-
-anim_save("figs/summarizing_data/associations/panel_faceted.gif", 
-          animate(panel_faceted ,fps = .5,width = 315,height = 415, renderer = gifski_renderer()))
-
-library(magick)
-gif1 <- image_read("figs/summarizing_data/associations/cov.gif")
-gif2 <- image_read("figs/summarizing_data/associations/cov_cumulative.gif")
-gif3 <- image_read("figs/summarizing_data/associations/panel_faceted.gif")
-
-combined <- image_append(c(gif1[1], gif2[1],gif3[1]))  # init
-for (i in 2:length(gif1)) {
-    frame <- image_append(c(gif1[i], gif2[i], gif3[i]))
-    combined <- c(combined, frame)
-}
-image_write(combined, "figs/summarizing_data/associations/crossprods.gif")
+save_animation(draw_plant, frames = plants$plant, seconds = 2, height = 3.4,
+               file = "../../figs/summarizing_data/associations/crossprods.gif")
 ```
