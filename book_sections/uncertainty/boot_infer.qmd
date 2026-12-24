@@ -19,6 +19,7 @@ library(webexercises)
 library(ggplot2)
 library(tidyr)
 library(tufte)
+source("../../_plot_style.R")
 ```
 
 ```{r}
@@ -174,23 +175,23 @@ To do this, we must:
 #| message: false
 #| warning: false
 #| label: fig-hybbypetal
-#| fig-height: 8
+#| fig-height: 3.4
 #| fig-cap: "The proportion of hybrid seed set for pink- and white-petaled flowers at GC. Each point represents an individual plant. Overlaid in bright green is the mean and the 95% bootstrap confidence interval for each petal color morph." 
 #| fig-alt: "A plot on a dark background comparing 'proportion hybrid seed' for two groups on the x-axis: 'pink' and 'white'. The pink group's data points are clustered higher on the y-axis than the white group's, which are clustered near zero.The mean and bootstrap 95 percent confidence interval error bar are shown for pink and white flowers."
+#| fig-width: 3
 
 gc_rils                           |>
   filter(!is.na(petal_color))     |>
   ggplot(aes(x = petal_color,  y = prop_hybrid, 
              color =  petal_color))                             +
-  geom_jitter(height = 0, width = .2, size = 6, alpha = .6)     +
+  geom_jitter(height = 0, width = .2, size = 1.8, alpha = .8)     +
   stat_summary(fun.data = "mean_cl_boot", colour = "green",
-               linewidth = 1.8, size = 1.5)                     +
+               linewidth = 0.9, size = 0.4)                     +
   scale_color_manual(values = c("pink","white"))                +
   labs(x = "Petal color", y = "proportion hybrid seed")         +
-  theme_dark()                                                  +
   theme(legend.position = "none",
-        axis.text = element_text(size  = 34),
-        axis.title = element_text(size = 30))
+        panel.background = element_rect(fill = "grey25"),
+        panel.grid.major.y = element_line(color = "grey40"))
 ```
 
 
@@ -214,11 +215,23 @@ boot_diffs <- gc_rils                   |>
 We can now visualize this bootstrap distribution of differences as a histogram to see the range of plausible values. Figure @fig-diffhybbypetal shows this distribution and its 95% confidence interval.
 
 ```{r}
+#| eval: false
 #| code-fold: true
+#| code-summary: "Code for plotting the bootstrap distribution of hybrid seed set by petal color with 95% CI"
+boot_diffs_cis <- boot_diffs |>
+  reframe(ci = quantile(stat, probs = c(0.025, 0.975)))
+
+ggplot(boot_diffs, aes(x = stat))+
+  geom_histogram(bins = 50, color = "white")+
+  geom_vline(data = boot_diffs_cis, aes(xintercept = ci), color = "purple", lty = 2)+
+  geom_vline(xintercept = 0)
+```
+
+```{r}
+#| echo: false
 #| message: false
 #| warning: false
 #| label: fig-diffhybbypetal
-#| code-summary: "Code for plotting the bootstrap distribution of hybrid seed set by petal color with 95% CI"
 #| fig-height: 4
 #| fig-cap: "The bootstrap distribution of the difference in mean proportion of hybrid seeds between pink and white morphs. The distribution is centered far from zero, and the 95% confidence interval (bounded by the purple dashed lines) does not overlap with the solid black line at zero."
 #| fig-alt: "A histogram showing the bootstrap distribution for the mean difference in hybrid proportion (pink - white). A solid black vertical line is drawn at zero on the x-axis. The entire distribution is to the right of this line. The central 95 percent of the histogram bars are light blue, while the bars in the outer 2.5 percent tails are dark red. Two dashed purple lines mark the confidence interval, which does not cross the zero line."
@@ -236,16 +249,11 @@ boot_diffs_2  |>
        x = "Mean difference in hybrid proportion (pink - white)",
        fill = "2.5% tail",
        alpha = "2.5% tail")+
-  theme_light()+
   guides(alpha  = guide_legend(position = "inside"),
          fill  = guide_legend(position = "inside"))+
-  theme(axis.title.x = element_text(size = 14),
-        axis.text.x = element_text(size = 14),
-        title =  element_text(size = 14),
-        axis.title.y = element_blank(),
+  theme(axis.title.y = element_blank(),
         axis.text.y = element_blank(),
-        legend.position = c(.2,.8),
-        legend.box.background = element_rect(colour = "black"))+
+        legend.position = c(.2,.8))+
   geom_vline(data =  boot_diffs_2 |>
                reframe(ci = quantile(stat,
                        probs = c(0.025, 0.975))),
@@ -254,7 +262,7 @@ boot_diffs_2  |>
              linewidth = 1, 
              lty = 2)+
   scale_fill_manual(values = c("cornflowerblue","firebrick"))+
-  scale_alpha_manual(values = c(.2,1))+
+  scale_alpha_manual(values = c(.35,1))+
   geom_vline(xintercept = 0)
 ```
 
@@ -309,13 +317,13 @@ get_ci(boot_cors,level = 0.95, type = "percentile") # 95% CI
 #| column: margin
 #| fig-cap: "The relationship between petal area (in mm²) and the proportion of hybrid seed. The blue line is the line of best fit from a linear model, and the gray shaded region represents the 95% confidence interval for this line."
 #| fig-alt: "A scatter plot with petal area (in square mm) on the x-axis and proportion hybrid on the y-axis. The data points show a positive but noisy trend, with many points clustered near a proportion hybrid of zero. A solid blue line of best fit with a positive slope is drawn through the data, enclosed by a light gray, shaded confidence band."
+#| fig-width: 3
+#| fig-height: 2.6
 ggplot( gc_rils, aes(x = petal_area_mm, y = prop_hybrid))+
-  geom_point(size = 6,alpha = .7)+
-  geom_smooth(method = "lm",linewidth = 1.6)+
+  geom_point(alpha = .7)+
+  geom_smooth(method = "lm")+
   labs( x= "Petal area (in square mm)", y = "proportion hybrid")+
-  theme(legend.position = "none",
-        axis.text = element_text(size  = 34),
-        axis.title = element_text(size = 30))
+  theme(legend.position = "none")
 ```
 
 So our estimated correlation lies between  `r ((boot_cors |>get_ci(level = 0.95, type = "percentile"))|>unlist() |> round(digits =3)) |> paste(collapse = " and ")`.  This is super helpful, because without quantifying uncertainty this correlation may reflect noise rather than signal. That is, the correlation could disappear in another sample. Finding that the 95% confidence interval excludes zero, the data provide evidence that the population correlation is greater than zero.

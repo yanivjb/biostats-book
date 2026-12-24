@@ -28,6 +28,7 @@ library(forcats)
 library(broom)
 library(car)
 source("../_common.R") 
+source("../_plot_style.R")
 
 hz_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
 
@@ -135,18 +136,16 @@ However, looking at the data reveals that this model is pretty bad. As you can s
 #| label: fig-modelview
 #| fig-cap: "Showing the data helps us evaluate model fit." 
 #| echo: false
-#| fig-height: 4
-#| fig-width: 9
+#| fig-height: 3
 #| message: false 
 #| warning: false 
+#| fig-width: 8
 a <- ggplot(iris , aes(x = Sepal.Width, y = Petal.Length))+
   geom_smooth(method = "lm")+
-  geom_point(color = NA)+
-  theme(axis.title = element_text(size = 15),axis.text = element_text(size = 12))
+  geom_point(color = NA)
 b <- ggplot(iris , aes(x = Sepal.Width, y = Petal.Length))+
   geom_point()+
-  geom_smooth(method = "lm")+
-  theme(axis.title = element_text(size = 15),axis.text = element_text(size = 12))
+  geom_smooth(method = "lm")
 
 a+b+plot_annotation(tag_levels = 'A')
 ```
@@ -172,8 +171,8 @@ sim_data <- lm(Petal.Length ~ Sepal.Width, data = iris) |>
 ```{r}
 #| label: fig-modelsim 
 #| fig-cap:  "Simulation helps us evaluate model fit. Real data are shown with large black points; data from three simulations are shown in reddish colors."
-#| fig-height: 2
-#| fig-width: 4.5
+#| fig-height: 3.6
+#| fig-width: 8
 #| message: false
 #| warning: false
 #| column: page-right
@@ -190,23 +189,17 @@ sim_data |>pivot_longer(
     geom_line(aes(y = .fitted), color = "black") +
   facet_wrap(~ simulation, ncol = 3) +
   scale_color_manual(values = c("Observed" = "black", "Simulated" = "firebrick")) +
-  labs(x = "Sepal width", y = "Petal length",color = "Data")+
-  theme(#legend.position = "bottom", 
-        axis.text = element_text(size = 5),
-        axis.title = element_text(size = 7),
-        legend.text = element_text(size = 5),
-        legend.title = element_text(size = 7),
-        strip.text = element_text(size = 7))
+  labs(x = "Sepal width", y = "Petal length",color = "Data")
 ```
 
 
 By contrast, the data and simulations look more similar when we include species in our model (@fig-modelsim2).
 
-```{r} 
+```{r}
 #| label: fig-modelsim2
 #| fig-cap: "Simulation helps us evaluate model fit. Real data are shown with large black points; data from three simulations are shown in reddish colors."
-#| fig-height: 2
-#| fig-width: 4.5
+#| fig-height: 3.6
+#| fig-width: 8
 #| column: page-right
 #| message: false
 #| warning: false
@@ -223,15 +216,9 @@ lm(Petal.Length ~ Species + Sepal.Width, data = iris) %>%
   geom_smooth(method = 'lm', se = FALSE) +
   geom_point(size = 2, alpha = 0.8) +
   geom_point(aes(y = sim_petal_length_a), color = "red", alpha = 0.3) +
-  geom_point(aes(y = sim_petal_length_b), color = "pink", alpha = 0.3) +
+  geom_point(aes(y = sim_petal_length_b), color = "hotpink", alpha = 0.3) +
   geom_point(aes(y = sim_petal_length_c), color = "firebrick", alpha = 0.3) +
-  facet_wrap(~Species)+  
-  theme(#legend.position = "bottom", 
-        axis.text = element_text(size = 5),
-        axis.title = element_text(size = 7),
-        legend.text = element_text(size = 5),
-        legend.title = element_text(size = 7),
-        strip.text = element_text(size = 7))
+  facet_wrap(~Species)
 ```
 
 ### Multivariate visualizations     
@@ -240,24 +227,22 @@ The visualizations above can be pretty helpful, but we are most often worried ab
 
 For example @fig-residplot clearly shows the difference in variance across species in our residuals from model predictions of petal length as a function of sepal width and species.
 
-```{r} 
+```{r}
 #| label: fig-residplot
 #| fig-cap: "Residual plots can help us evaluate assumptions." 
-#| fig-height: 4
-#| fig-width: 11
+#| fig-height: 3.1
 #| message: false
 #| warning: false
+#| fig-width: 8
 a <- lm(Petal.Length ~ Species + Sepal.Width, data = iris) %>% 
   augment()%>%
   ggplot(aes(x = Sepal.Width, y = .resid))+
-  geom_point()+
-  theme(axis.title = element_text(size = 15), axis.text = element_text(size = 12))
+  geom_point()
 
 b <- lm(Petal.Length ~ Species + Sepal.Width, data = iris) %>% 
   augment()%>%
   ggplot(aes(x = Species, y = .resid))+
-  geom_sina() +
-  theme(axis.title = element_text(size = 15), axis.text = element_text(size = 12))
+  geom_sina()
 
 a+b +plot_annotation(tag_levels = "A")
 ```
@@ -296,20 +281,20 @@ While heteroscedasticity (non-constant variance) can be observed in the Residual
 ```{r}
 #| label: fig-residloc1
 #| fig-cap: "Residual vs Fitted and Scale-Location for the model, Petal.Length ~ Sepal.Width."
-#| fig-height: 4
-#| fig-width: 11
+#| fig-height: 3.2
 #| message: false
 #| warning: false
+#| fig-width: 8
 autoplot(lm(Petal.Length ~ Sepal.Width, data = iris), which = c(1,3))                                                                                                  +labs(title = "Petal.Length ~ Sepal.Width")
 ```
 
-```{r} 
+```{r}
 #| label: fig-residloc2
 #| fig-cap: "Residual vs Fitted and Scale-Location for the model, Petal.Length ~ Sepal.Width + Species."
-#| fig-height: 4
-#| fig-width: 11
+#| fig-height: 3.2
 #| message: false 
 #| warning: false
+#| fig-width: 8
 autoplot(lm(Petal.Length ~ Sepal.Width+Species, data = iris), which = c(1,3))                                                                                                  +labs(title = "Petal.Length ~ Sepal.Width + Species")
 ```
 
@@ -317,14 +302,14 @@ autoplot(lm(Petal.Length ~ Sepal.Width+Species, data = iris), which = c(1,3))   
 
 We have already seen QQ (Quantile-Quantile) plots. QQ plots compare the quantiles of the residuals, to the quantiles of a theoretical distribution (the normal distribution for linear models). Residuals follow their expected distribution if they fall largely on the 1:1 line. A QQ plot with a curve bending the same way at both ends suggests skew (which can often be fixed by transformation). Diagnostic plots for our model  `lm(Petal.Length ~ Sepal.Width + Species, data = iris)` show that our large values are a bit too large. 
 
-```{r} 
+```{r}
 #| label: fig-qq
 #| fig-cap: "A QQ plot from our model: Petal.Length ~ Sepal.Width + Species."
-#| fig-height: 4 
-#| fig-width: 11
+#| fig-height: 3.2
 #| message: false
 #| warning: false 
 #| echo: false
+#| fig-width: 8
 autoplot(lm(Petal.Length ~ Sepal.Width+Species, data = iris), which = c(2))                                                                                                  +labs(title = "Petal.Length ~ Sepal.Width + Species")
 ```
 
@@ -336,11 +321,11 @@ We may be concerned that our model works too hard to explain a few extreme obser
 ```{r}
 #| label: fig-resid_lev
 #| fig-cap: "A Residuals vs Leverage plot from our model: Petal.Length ~ Sepal.Width + Species."
-#| fig-height: 4
-#| fig-width: 11
+#| fig-height: 3.2
 #| message: false
 #| warning: false
 #| echo: false
+#| fig-width: 8
 
 autoplot(lm(Petal.Length ~ Sepal.Width+Species, data = iris), which = c(6))                                                                                                  +labs(title = "Petal.Length ~ Sepal.Width + Species")
 ```
@@ -362,23 +347,21 @@ Importantly, there are no universal "rules of thumb" for what makes a good or ba
 
 #### Penalizing Additional Parameters
 
-```{r} 
+```{r}
 #| label: fig-modeclomp
 #| fig-cap: "Two models predicting Petal length in the iris data set."
 #| echo: false 
-#| fig-height: 4
-#| fig-width: 9 
+#| fig-height: 3.4
 #| message: false
+#| fig-width: 8
 a <- ggplot(iris , aes(x = Species, y = Petal.Length, color= Species))+
   geom_sina(show.legend = FALSE)+
   stat_summary(fun.data = mean_cl_normal,show.legend = FALSE, color = "black")+
-  labs(title ="Petal Length ~ Species", subtitle = "r2 = 0.941")+
-  theme(axis.title = element_text(size = 15),axis.text = element_text(size = 12))
+  labs(title ="Petal Length ~ Species", subtitle = "r2 = 0.941")
 b <- ggplot(iris , aes(x = Sepal.Width, y = Petal.Length, color= Species))+
   geom_point()+
   geom_smooth(method = "lm")+
-  labs(title = "Petal Length ~ Species + Sepal.Width", subtitle = "r2 = 0.950")+
-  theme(axis.title = element_text(size = 15),axis.text = element_text(size = 12))
+  labs(title = "Petal Length ~ Species + Sepal.Width", subtitle = "r2 = 0.950")
 a+b
 ```
 
@@ -442,28 +425,25 @@ lm(admixture_prop ~ northing + precip_spring_var, data =admixture) %>%  Anova(ty
 ```
 
 
-```{r} 
+```{r}
 #| label: fig-admix
 #| fig-cap: "Relationship between northings, variance in spring precipitation, and admixture proportion."
 #| echo: false
 #| message: false
 #| warning: false
-#| fig-height: 4
-#| fig-width: 9
+#| fig-height: 3
+#| fig-width: 8
 a <- ggplot(admixture, aes(x = northing, y= admixture_prop))+
-  geom_point(size= 3)+
-  geom_smooth(method = "lm")+
-    theme(axis.title = element_text(size = 15),axis.text = element_text(size = 12))
+  geom_point(size= 2.2)+
+  geom_smooth(method = "lm")
 
 b <- ggplot(admixture, aes(x = precip_spring_var, y= admixture_prop))+
-  geom_point(size= 3)+
-  geom_smooth(method = "lm")+
-  theme(axis.title = element_text(size = 15),axis.text = element_text(size = 12))
+  geom_point(size= 2.2)+
+  geom_smooth(method = "lm")
 
 c <- ggplot(admixture, aes(x =  northing, y=  precip_spring_var))+
-  geom_point(size= 3)+
-  geom_smooth(method = "lm") +
-  theme(axis.title = element_text(size = 15),axis.text = element_text(size = 12))
+  geom_point(size= 2.2)+
+  geom_smooth(method = "lm")
 
 a+b+c
 ```
@@ -551,16 +531,14 @@ Our leave-one-out cross validation (illustrated in @fig-loocv) shows that a mode
 
 
 
-```{r} 
+```{r}
 #| label: fig-rmse
 #| fig-cap: "Leave one out model validation."
 #| echo: false
-#| fig-height: 4
-#| fig-width: 9
+#| fig-height: 2.7
 tibble(predictor = c("intercept","precip_spring_var","northing","precip_spring_var + northing"),
        RMSE = c(0.1504829, 0.04943208, 0.1508915,0.1359965))%>%
-    ggplot(aes(x = RMSE, y = predictor ))+geom_col()+
-  theme(axis.title = element_text(size = 15),axis.text = element_text(size = 12))
+    ggplot(aes(x = RMSE, y = predictor ))+geom_col()
 ```
 
 

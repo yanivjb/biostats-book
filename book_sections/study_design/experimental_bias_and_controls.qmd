@@ -23,6 +23,7 @@ library(tufte)
 library(kableExtra)
 library(pwr)
 source("../../_common.R")
+source("../../_plot_style.R")
 
 hz_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
 
@@ -75,24 +76,22 @@ We found that the larger the petals of a *parviflora* RIL, the greater their pro
 
 
 
-```{r} 
+```{r}
 #| label: fig-field
-#| fig-height: 12
+#| fig-height: 6
 #| column: margin
 #| fig-cap: "In natural hybrid zones, pink-petaled *parviflora* plants tend to carry a greater proportion of *xantiana* ancestry (admixture) than white-petaled plants at the same site, though the size of this gap varies by site. Data from @sianta2026."
 #| fig-alt: "A stack of scatter plots, one per field site, each showing individual wild parviflora plants' estimated xantiana admixture proportion on the y-axis, split by petal color (pink or white) on the x-axis. A dashed line connects the mean admixture proportion for pink versus white plants within each site, with error bars around each mean. At most sites the line slopes upward from white to pink, indicating pink-petaled plants carry more xantiana ancestry than white-petaled plants from the same site; sites are ordered from the largest such gap at the top to the smallest at the bottom."
 #| echo: false
+#| fig-width: 3
 clarkia_hz |> 
     filter(subsp == "P", !is.na(petal_color))|>
     mutate(site = fct_reorder(.f = site, .x = -admix_proportion,.fun = mean))|>
     ggplot(aes(x = petal_color, y = admix_proportion, color = petal_color))+
-    geom_jitter(height = 0, width = .15, size = 5, alpha = .5, show.legend = FALSE)+
+    geom_jitter(height = 0, width = .15, size = 1.8, alpha = .5, show.legend = FALSE)+
     facet_wrap(~site, ncol=1, labeller = "label_both")+
-    stat_summary(geom = "line", aes(group=1), color = "black", lty = 2, linewidth = 2)+
-    stat_summary(geom = "errorbar", width = .15, color = "black", linewidth = 2)+
-  theme(axis.title = element_text(size = 35),
-        axis.text = element_text(size = 25),
-        strip.text =  element_text(size = 30))
+    stat_summary(geom = "line", aes(group=1), color = "black", lty = 2, linewidth = 0.9)+
+    stat_summary(geom = "errorbar", width = .15, color = "black", linewidth = 0.9)
 ```
 
 **But we still cannot say that greater petal area causes** ***parviflora***  **plants to make more hybrids.** This is because,  despite our best efforts in RIL construction, petal area is still associated with other traits in our RILs. So, we don't know if petal area or some associated trait (e.g. anther-stigma distance see the section on internal validity) caused the increase in proportion hybrid seeds with larger petal  area.  

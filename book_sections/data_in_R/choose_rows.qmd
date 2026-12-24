@@ -28,6 +28,7 @@ library(webexercises)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 
 ```
 
@@ -63,8 +64,8 @@ ril_data <- ril_data |>
 ---
 
 ```{r}
-#| fig-height: 4
-#| fig-width: 14
+#| fig-height: 2.4
+#| fig-width: 8
 #| label: fig-bad
 #| column: page-right
 #| fig-cap: "Counts of pink and white Clarkia RILs by location, including cases with missing pollinator visit data."

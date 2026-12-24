@@ -54,6 +54,8 @@ library(palmerpenguins)
 library(tufte)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
+trait_names <- c(herkogamy = "Herkogamy", node = "Node", petal_area = "Petal area", prop_xan = "Proportion xantiana", protandry = "Protandry")
 set.seed(5)
 ```
 
@@ -64,8 +66,8 @@ set.seed(5)
 
 ```{r}
 #| column: margin
-#| out-width: "100%"
-#| fig-height: 10
+#| fig-width: 3
+#| fig-height: 6
 #| echo: false
 #| label: fig-paramvEst2
 #| message: false
@@ -115,13 +117,10 @@ bind_rows(long_estimate, long_estimate2, long_param) |>
   rename(trait= name)|>
   ggplot(aes(y = measure, x = value, fill = trait, alpha = measure))+
   geom_col()+
-  labs(y="")+
-  facet_wrap(~trait, scales = "free_x",ncol = 1)+
+  labs(x = NULL, y = NULL)+
+  facet_wrap(~trait, scales = "free_x", ncol = 1, labeller = as_labeller(trait_names))+
   scale_alpha_manual(values = c(1,1,.5))+
-  theme(legend.position = "none",
-        axis.text = element_text(size = 20),
-        axis.title = element_text(size = 20),
-        strip.text =  element_text(size = 20))
+  theme(legend.position = "none")
 ```
 
 
@@ -400,22 +399,14 @@ penguin_samples_by_n <- lapply(sample_size, function(N) {
 
 ggplot(penguin_samples_by_n, aes(x = prop, fill = `Worth reporting`)) +
   geom_histogram(binwidth = 1/30, color = "white", size = .1) +
-  ggtitle("Sampling Distribution of Proportion Chinstrap Penguins") +
-  facet_wrap(~sample_size, labeller = "label_both") +
+  facet_wrap(~sample_size, labeller = as_labeller(function(n) paste("Samples of", n))) +
+  labs(x = "Proportion Chinstrap", y = "Samples") +
   scale_x_continuous(breaks = seq(0,1,1/4), labels = c("0","1/4","1/2","3/4","1"))+
   geom_vline(xintercept = 68/344, color = "red", lty = 2) +
   annotate(x = 80/344, y = 3500, geom = "text", hjust = 0,
-           label = "Parameter", color = "red", alpha = .5) +
+           label = "Parameter", color = "red") +
   scale_fill_manual(values = c("forestgreen", "black"))+
-  theme(legend.position = "bottom",
-        axis.text = element_text(size = 10),
-        axis.title = element_text(size = 10),
-        strip.title = element_text(size = 10),
-        strip.text = element_text(size = 10),
-        legend.title = element_text(size = 10),
-        legend.text = element_text(size = 10),
-        title = element_text(size = 10)
-        )
+  theme(legend.position = "bottom")
 
 ```
 

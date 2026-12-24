@@ -15,6 +15,7 @@ library(webexercises)
 library(ggplot2)
 library(tidyr)
 source("../_common.R") 
+source("../_plot_style.R")
 
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
@@ -130,10 +131,7 @@ left_join(a,b)|> ggplot(aes(x = height , y =`VORP`))+
   labs(x = "Height (inches)",
        y = "Value over replacement player (VORP)",
        title = "Data from 2024-2025 NBA season")+
-    theme(axis.text = element_blank(),  
-        #axis.title = element_text(size= 28),
-        #title = element_text(size= 28)
-        )
+    theme(axis.text = element_blank())
 ```
 
 
@@ -187,12 +185,13 @@ We again see such a case in our RIL data - leaf water content reliably predicts 
 #| label: fig-lwc
 #| fig-cap: "**Predictions might not generalize.** The proportion of hybrid seed set reliably decreases with leaf water content in three locations (GC, LB, SR), but at the upper sawmill road site (US), there is no clear relationship. This cautions against assuming generalizable predictive patterns across environments."
 #| fig-alt: "A faceted scatterplot showing the relationship between leaf water content (x-axis) and the proportion of hybrid seeds (y-axis) across four locations: GC, LB, SR, and US. Each panel contains semi-transparent points representing individual recombinant inbred lines and a fitted linear regression line. In the GC, LB, and SR panels the regression lines slope downward, indicating that higher leaf water content is associated with lower proportions of hybrid seeds. In the US panel, the points are more scattered and the regression line is relatively flat, suggesting little or no relationship between leaf water content and hybrid seed proportion at that site."
-#| fig-height: 2.25
+#| fig-height: 3
+#| fig-width: 8
 filter(ril_data, !is.na(location)) |> 
   ggplot(aes(x= lwc,y =prop_hybrid))+
   facet_wrap(~location,labeller = "label_both",nrow=1)+
-  geom_point(size = 2, alpha = .2)+
-  geom_smooth(method = "lm",se = FALSE, linewidth = 2)+
+  geom_point(alpha = .2)+
+  geom_smooth(method = "lm",se = FALSE)+
   labs(x = "Leaf water content", 
        y = "Proportion hybrid")+
   scale_x_continuous(breaks = seq(.78,.88,.04))

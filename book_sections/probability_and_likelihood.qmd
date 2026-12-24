@@ -30,6 +30,7 @@ library(broom)
 library(tufte)
 library(car)
 source("../_common.R") 
+source("../_plot_style.R")
 html_tag_audio <- function(file, type = c("mp3")) {
   type <- match.arg(type)
   htmltools::tags$audio(
@@ -502,8 +503,7 @@ ggplot(likelihood_curve, aes(x = proposed_mean, y = log_lik)) +
            ymin = -Inf, ymax = Inf, fill = "lightgrey", alpha = 0.6) +
   geom_line() +
   geom_vline(xintercept = pull(MLE, proposed_mean), color = "red") +
-  labs(x = "Proposed mean", y = "Log likelihood") +
-  theme_light()
+  labs(x = "Proposed mean", y = "Log likelihood")
 ```
 
 #### Null hypothesis significance testing  
@@ -713,7 +713,6 @@ ggplot(log_lik_uphill, aes(x = mu, y = log_lik)) +
   geom_line() +
   geom_vline(xintercept = pull(MLE, mu), color = "red") +
   labs(x = "Proposed mean (m)", y = "Log likelihood") +
-  theme_light()+
   coord_cartesian(xlim = c(0, 80), ylim = c(-170, -145))
 ```
 

@@ -21,7 +21,7 @@ library(readr)
 library(stringr)
 library(shinylive)
 library(tidyr)
-#source("../../_common.R") 
+source("../../_plot_style.R")
 
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
@@ -194,10 +194,10 @@ ggplot(rand_num, aes(x=rand_num))+
     geom_hline(yintercept = 0:max(table(pull(rand_num))), color = "white")+
     geom_hline(yintercept = 4.1, color = "blue")+
 geom_point(data = peoples_numbers|>group_by(numbers)|>tally(),
-aes(x = numbers, y = n), color = "firebrick", size = 4)+
-labs(title="Comparing random answers, to students \'randomly\' choosing numbers")+
-annotate(x = 3, y = 9.25,label = paste("χ² random data = " , round(chi2, 2)), geom = "text",size= 6)+
-annotate(x = 3, y = 7.5 ,label = "χ² student data = 10.46" , geom = "text",size= 6, color = "firebrick")+
+aes(x = numbers, y = n), color = "firebrick", size = 2.5)+
+labs(title="Comparing random answers,\nto students \'randomly\' choosing numbers")+
+annotate(x = 3, y = 9.25,label = paste("χ² random data = " , round(chi2, 2)), geom = "text",size= 4)+
+annotate(x = 3, y = 7.5 ,label = "χ² student data = 10.46" , geom = "text",size= 4, color = "firebrick")+
 coord_cartesian(ylim = c(0,10))
 ```
 
@@ -284,13 +284,13 @@ p <- ggplot(counts, aes(x = draw, y = count)) +
   geom_text(
     data = chi2_per_sample,
     aes(x = x, y = y, label = label),
-    size = 6, inherit.aes = FALSE
+    size = 4, inherit.aes = FALSE
   ) +
   # constant χ² label for the student data
   geom_text(
     data = student_label,
     aes(x = x, y = y, label = label),
-    color = "firebrick", size = 6, inherit.aes = FALSE
+    color = "firebrick", size = 4, inherit.aes = FALSE
   ) +
   geom_col() +
   # expected line
@@ -299,13 +299,13 @@ p <- ggplot(counts, aes(x = draw, y = count)) +
   geom_point(
     data = people_counts,
     aes(x = draw, y = count),
-    color = "firebrick", size = 4, inherit.aes = FALSE
+    color = "firebrick", size = 2.5, inherit.aes = FALSE
   ) +
   scale_x_continuous(breaks = 1:n_bins) +
   scale_y_continuous(breaks = seq(0,10,2)) +
   coord_cartesian(ylim = c(0, max_y)) +
   labs(
-    title = "Comparing random answers to students 'randomly' choosing numbers",
+    title = "Comparing random answers\nto students 'randomly' choosing numbers",
     x = "Number",
     y = "Count"
   ) +

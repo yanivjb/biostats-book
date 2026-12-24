@@ -14,6 +14,7 @@ library(ggplot2)
 library(palmerpenguins)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <-  read_csv(ril_link) |>
   filter(!is.na(prop_hybrid), !is.na(petal_color))|>
@@ -97,11 +98,29 @@ Crucially we planted all RILs at all sites, but assume we didn't. What would hav
 **Let's imagine  that we planted pink-flowered plants only at "US" and white-flowered plants only at "LB"**.  As  @fig-pseudorep shows, in that case we would incorrectly and confidently conclude that white-flowered plants are more likely to set hybrid seed than are pink-flowered plants. This is why it is best to  spread treatments evenly across some background environment when possible. 
 
 ```{r}
+#| eval: false
 #| code-fold: true
-#| label: fig-pseudorep
-#| fig-height: 3 
-#| out-width: "70%"
 #| code-summary: "Code for data processesing and plotting."
+ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data <-  read_csv(ril_link) |>
+  filter(!is.na(prop_hybrid), !is.na(petal_color))|>
+  select(location, prop_hybrid, petal_color)
+
+ril_data |> 
+    filter((location == "US" & petal_color == "pink")|
+               (location == "LB" & petal_color == "white"))|>
+    ggplot(aes(x = petal_color, y = prop_hybrid))+
+    stat_summary(fun = "mean", geom = "bar", alpha = .4)+
+    geom_jitter(width = .24, height = 0)+
+    stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = .2)
+```
+
+```{r}
+#| echo: false
+#| label: fig-pseudorep
+#| fig-width: 4.2
+#| fig-height: 3
+#| out-width: "70%"
 #| fig-cap: "The proportion of hybrid offspring produced by pink- and white-flowered *Clarkia* plants. Because the pink-flowered and white-flowered plants were evaluated at different locations (\"US\" and \"LB\", respectively), data are  non-independent. This also creates a confounding bias. Error bars reflect 95% confidence intervals (see next chapter)."
 #| fig-alt: "A boxplot comparing the \"prop_hybrid\" for two categories on the x-axis: \"pink\" and \"white.\" For the \"pink\" category, most data points are clustered near zero. For the \"white\" category, the data points are more spread out, with many points between 0.2 and 0.5. The mean and confidence interval for the \"white\" category is visibly higher than for the \"pink\" category."
 
@@ -114,17 +133,13 @@ ril_data |>
     filter((location == "US" & petal_color == "pink")|
                (location == "LB" & petal_color == "white"))|>
     mutate(`petal color` = ifelse(location == "US", "pink\n(from US)","white\n(from LB)"))|>
-    ggplot(aes(x = `petal color`, y = prop_hybrid, color = petal_color, fill = petal_color))+
-    geom_jitter(height =0, width = .3, size= 3.5, alpha = .8)+
-    stat_summary(fun = "mean", geom= "bar", alpha = .3)+
+    ggplot(aes(x = `petal color`, y = prop_hybrid))+
+    stat_summary(aes(fill = petal_color), fun = "mean", geom= "bar", alpha = .4, color = "grey45")+
+    geom_jitter(aes(fill = petal_color), shape = 21, size = 2.4, width = .24, height = 0)+
+    scale_fill_manual(values = c("pink","white"), guide = "none")+
     stat_summary(fun.data  = mean_cl_boot, geom= "errorbar",
                  width = .2, color = "black",linewidth =1)+
-    scale_color_manual(values = c("pink","white"))+
-    scale_fill_manual(values = c("pink","white"))+
-    theme_dark()+ 
-    theme(legend.position = "none",
-          axis.text = element_text(size = 12),
-          axis.title = element_text(size = 12))
+    labs(y = "Proportion hybrid")
 ```
 
 

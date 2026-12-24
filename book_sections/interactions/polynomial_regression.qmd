@@ -10,6 +10,7 @@ library(honestlm)
 library(patchwork)
 library(knitr)
 library(broom)
+source("../../_plot_style.R")
 ```
 
 
@@ -62,23 +63,20 @@ To investigate these questions,  @chase2002 collected data on the number of plan
 #| column: margin
 #| warning: false
 #| message: false
-#| fig-height: 12
+#| fig-height: 5.1
+#| fig-width: 3
 
 link <- "https://raw.githubusercontent.com/yanivjb/biostats-book-data/refs/heads/main/speciesXproductivity"
 bmass <- read_csv(link)
 bmass |>
     ggplot(aes(x = Biomass, y = n.species, color = taxon)) +
-    geom_point(size = 4) +
+    geom_point() +
     labs(x = expression("Productivity (g " * cm^{-2} * "/15 days)"),
          y = "Number of species") +
-    geom_lm_smooth(method = "lm", linewidth = 1) +
+    geom_lm_smooth(method = "lm") +
     labs(title = "Linear term")+
     facet_wrap(~taxon, ncol = 1, scales = "free_y")+
-    theme(axis.text = element_text(size = 30),
-          axis.title = element_text(size = 30),
-          title = element_text(size = 30), 
-          legend.position = "none",
-          strip.text = element_text(size = 40))
+    theme(legend.position = "none")
 
 ```
 
@@ -217,7 +215,7 @@ bmass |>
        y = "Number of species",
        title = "Linear + squared term") +
   geom_point()+
-  geom_lm_smooth(formula = y ~ x + I(x^2), linewidth = 1) +
+  geom_lm_smooth(formula = y ~ x + I(x^2)) +
   facet_wrap(~taxon, scales = "free_y")+
   theme(legend.position = "none")
 ```
@@ -239,7 +237,7 @@ If you look closely at @fig-bmass-separate-quadratics, you can see different cur
 #| fig-alt: "Side-by-side scatterplots of species richness against pond productivity for animal and plant producers. Each panel has its own independently fitted quadratic curve, so the locations and shapes of the two curves may differ."
 bmass |>
     ggplot(aes(x = Biomass, y = n.species, color = taxon)) +
-    geom_point(size = 4) +
+    geom_point() +
     labs(x = expression("Productivity (g " * cm^{-2} * "/15 days)"),
          y = "Number of species") +
     geom_smooth(method = "lm", formula = y ~ x + I(x^2)) +

@@ -14,6 +14,7 @@ library(webexercises)
 library(ggplot2)
 library(tidyr)
 source("../_common.R") 
+source("../_plot_style.R")
 
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
@@ -56,10 +57,10 @@ gc_rils <- ril_data |>
 #| label: fig-petal_area_hist
 #| code-fold: true
 #| code-summary: "Code to make a histogram" 
+#| fig-width: 3
+#| fig-height: 2.6
 ggplot(gc_rils, aes(x = petal_area_mm))+
-  geom_histogram(bins = 12, color = "white")+
-  theme(axis.title = element_text(size = 30),
-        axis.text = element_text(size = 30))
+  geom_histogram(bins = 12, color = "white")
 ```
 
 

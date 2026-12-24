@@ -3,6 +3,11 @@
 
 
 ```{r}
+#| include: false
+source("../../_plot_style.R")
+```
+
+```{r}
 #| message: false
 #| warning: false
 #| echo: false
@@ -129,8 +134,8 @@ The problem in porting predictions is not that the regression equation stopped w
 ```{r}
 #| message: false
 #| warning: false
-#| fig-height: 3.9
-#| fig-width: 12
+#| fig-height: 2.6
+#| fig-width: 8
 #| column: page-right
 #| echo: false
 #| label: fig-ass 
@@ -145,21 +150,15 @@ readr::read_csv(ril_link) |>
   dplyr::mutate(visited = mean_visits > 0) |>
   filter(location != "GC", !is.na(prop_hybrid), !is.na(petal_area_mm)) |>
   ggplot(aes(x = petal_area_mm, y = prop_hybrid)) +
-  geom_point(size = 4, alpha = .5) +
+  geom_point(size = 2.5, alpha = .5) +
   facet_wrap(~location, ncol = 3, labeller = "label_both") +
   geom_smooth(aes(color = "focal site"),
               method = "lm", linewidth = 0, se = TRUE) +
-  geom_smooth(method = "lm", linewidth = 2, se = TRUE)  +
+  geom_smooth(method = "lm", linewidth = 1.2, se = TRUE)  +
   geom_abline(data = gc_line,
               aes(slope = slope, intercept = intercept, color = model),
-              linewidth = 2, show.legend = TRUE) +
-  theme(
-    axis.title = element_text(size = 15),
-    axis.text = element_text(size = 15),
-    strip.text = element_text(size = 15),
-    legend.text = element_text(size = 15),
-    legend.title = element_text(size = 15),
-    legend.position = "bottom"
+              linewidth = 1.2, show.legend = TRUE) +
+  theme(legend.position = "bottom"
   ) +
   scale_color_manual(
     name = "model",
@@ -178,8 +177,8 @@ A linear model finds the line that best fits all of the data. But not all data p
 - **An Influential Point:** strongly changes the result of a regression. Influential points are both outliers and high leverage points (@fig-extreme C).  
 
 ```{r}
-#| fig-width: 12
-#| fig-height: 3.5
+#| fig-width: 8
+#| fig-height: 2.4
 #| column: page-right
 #| echo: false
 #| label: fig-extreme
@@ -194,9 +193,9 @@ highleverage_point <-slice_sample( tibble(x = c(rnorm(10),4), y = rnorm(11)),pro
 influential_point <- tibble(x = c(rnorm(10),4), y = c(rnorm(10),-3))
 
 
-outlier_plot <- ggplot(outlier_point, aes(x = x, y=y))+ geom_point(size = 4,alpha = .5)+geom_smooth(method = "lm")+ geom_point(data = outlier_point|>filter(abs(x)>=3 | abs(y)>=3), color = "red",size =4)+labs(title = "A) Outlier in y")+theme(axis.text = element_text(size = 15),axis.title =  element_text(size = 15),title =  element_text(size = 15),)
-highleverage_plot <- ggplot(highleverage_point, aes(x = x, y=y))+ geom_point(size = 4,alpha = .5)+geom_smooth(method = "lm")+ geom_point(data = highleverage_point|>filter(abs(x)>=3 | abs(y)>=3), color = "red",size =4)+labs(title = "B) High leverage point")+theme(axis.text = element_text(size = 15),axis.title =  element_text(size = 15),title =  element_text(size = 15),)
-influential_plot <- ggplot(influential_point, aes(x = x, y=y))+ geom_point(size = 4,alpha = .5)+geom_smooth(method = "lm")+ geom_point(data = influential_point|>filter(abs(x)>=3 | abs(y)>=3), color = "red",size =4)+labs(title = "C) Influential point")+theme(axis.text = element_text(size = 15),axis.title =  element_text(size = 15),title =  element_text(size = 15),)
+outlier_plot <- ggplot(outlier_point, aes(x = x, y=y))+ geom_point(size = 2.5,alpha = .5)+geom_smooth(method = "lm")+ geom_point(data = outlier_point|>filter(abs(x)>=3 | abs(y)>=3), color = "red",size =2.5)+labs(title = "A) Outlier in y")
+highleverage_plot <- ggplot(highleverage_point, aes(x = x, y=y))+ geom_point(size = 2.5,alpha = .5)+geom_smooth(method = "lm")+ geom_point(data = highleverage_point|>filter(abs(x)>=3 | abs(y)>=3), color = "red",size =2.5)+labs(title = "B) High leverage point")
+influential_plot <- ggplot(influential_point, aes(x = x, y=y))+ geom_point(size = 2.5,alpha = .5)+geom_smooth(method = "lm")+ geom_point(data = influential_point|>filter(abs(x)>=3 | abs(y)>=3), color = "red",size =2.5)+labs(title = "C) Influential point")
 
 outlier_plot + highleverage_plot + influential_plot
 
@@ -363,6 +362,8 @@ You don't need to do this, but I am trying to give you a more thorough view:
 #| warning: false
 #| eval: false
 #| column: page-inset-right
+#| fig-width: 8
+#| fig-height: 3.2
 # Loading the data and libraries
 library(readr)
 library(ggplot2)

@@ -17,6 +17,7 @@ library(janitor)
 library(forcats)
 library(honestlm)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ```
 
 
@@ -109,6 +110,8 @@ To minimize distraction, I hid the code for the complete plot (Click "Code" to u
 ```{r}
 #| eval: false
 #| column: page-right
+#| fig-width: 8
+#| fig-height: 3.2
 library(honestlm)
 ggplot(rils, aes(x = asd_mm, y = prop_hybrid, color = petal_color)) +
   geom_point() +
@@ -118,8 +121,8 @@ ggplot(rils, aes(x = asd_mm, y = prop_hybrid, color = petal_color)) +
 
 ```{r}
 #| code-fold: true
-#| fig-height: 3.75
-#| fig-width: 12
+#| fig-height: 3
+#| fig-width: 8
 #| column: page-right
 #| label: fig-asd-additive
 #| fig-cap: "Adding petal color changes how we visualize the relationship between ASD and hybrid seed proportion. **(A)** The simple model shows proportion hybrid seeds as a function of ASD alone. **(B)** The additive model includes both ASD and petal color; petal color shifts expected hybrid seed proportion, while ASD has one shared slope."
@@ -174,9 +177,9 @@ This simple additive model is reflected in @fig-catcont A. By contrast @fig-catc
 
 
 ```{r}
-#| fig-height: 3.75
+#| fig-height: 3.3
 #| code-fold: true
-#| fig-width: 12
+#| fig-width: 10
 #| column: page-right
 #| label: fig-catcont
 #| fig-cap: "Two ways to visualize the relationship between petal area, petal color, and the proportion of hybrid seeds. **(A)** `geom_lm_smooth()` draws the additive no-interaction model, with one shared petal-area slope and different intercepts for petal color. **(B)** `geom_smooth(method = \"lm\")` fits separate lines for each petal color, visually suggesting an interaction."
@@ -239,12 +242,27 @@ rils |>
 
 
 ```{r}
+#| eval: false
 #| code-fold: true
-#| fig-height: 4.5
+ggplot(rils, aes(x = petal_color, y = prop_hybrid, color = petal_color)) +
+  geom_jitter(height = .025, width = .2, alpha = .4) +
+  facet_wrap(~location, nrow = 1) +
+  stat_lm_means(interaction = FALSE, color = "black")
+
+ggplot(rils, aes(x = location, y = prop_hybrid, color = location)) +
+  geom_jitter(height = .025, width = .2, alpha = .4) +
+  facet_wrap(~petal_color, nrow = 1) +
+  stat_lm_means(interaction = FALSE, color = "black")
+```
+
+```{r}
+#| echo: false
+#| fig-height: 6
 #| label: fig-2cat
 #| column: page-right
 #| fig-cap: "Two ways to see the proportion of hybrid seed as a function of petal color and location. **(A)** Proportion hybrid seeds by petal color, shown separately for each location. Points show individual RILs; black points and intervals show additive model-predicted means and confidence intervals. **(B)** Proportion hybrid seeds by location, shown separately for each petal color. Points show individual RILs; black points and intervals show the same kind of additive model-predicted means."
 #| fig-alt: "Panel A is a faceted plot with proportion hybrid seeds on the y-axis and petal color on the x-axis, with separate panels for locations. Panel B is a faceted plot with proportion hybrid seeds on the y-axis and location on the x-axis, with separate panels for petal colors. In both panels, individual RILs appear as jittered colored points, and black points with error bars show additive model-predicted means and confidence intervals."
+#| fig-width: 8
 A <- rils |>
   ggplot(aes(x = petal_color, y = prop_hybrid, color = petal_color)) +
   geom_jitter(height = .025, width = .2, show.legend = FALSE, alpha = .4) +
@@ -261,8 +279,7 @@ B <- rils |>
 
 A / B +   plot_layout(axes = "collect_y", 
               axis_titles = "collect_y") &
-  theme(axis.title = element_text(size = 12),
-        axis.text  = element_text(size = 12))
+  theme(plot.title.position = "panel")
   
 ```
 
@@ -298,8 +315,8 @@ After reflecting on these plots, complete this Google questionnaire below, or vi
 
 ```{r}
 #| code-fold: true
-#| fig-height: 6
-#| fig-width: 12
+#| fig-height: 4.8
+#| fig-width: 8
 #| column: page-right
 #| label: fig-two-continuous
 #| fig-cap: "Pairwise views of a model with two continuous predictors. **(A)** Proportion hybrid seeds as a function of ASD. **(B)** Proportion hybrid seeds as a function of petal area. **(C)** The relationship between the two explanatory variables, ASD and petal area. Together, these plots show pieces of the multivariable problem, but no one panel shows the full additive model."
@@ -367,6 +384,8 @@ The code below uses the [`av_transform()`](https://yanivjb.github.io/honestlm/re
 ```{r}
 #| eval: false
 #| column: page-right
+#| fig-width: 8
+#| fig-height: 3.2
 library(honestlm)
 av_data <- av_transform(rils,
         y = prop_hybrid,
@@ -387,8 +406,8 @@ The slope in this plot is the same as the coefficient for the focal explanatory 
 
 ```{r}
 #| code-fold: true
-#| fig-height: 4
-#| fig-width: 12
+#| fig-height: 4.2
+#| fig-width: 10
 #| column: page-right
 #| label: fig-avplot
 #| fig-cap: "Added variable plots showing the adjusted associations between floral traits and the proportion of hybrid seeds produced by Clarkia RILs. In each panel, the X-axis shows the part of the focal explanatory variable left over after accounting for the other explanatory variables, and the Y-axis shows the part of hybrid seed production left over after accounting for those same other variables. The fitted line visualizes the coefficient for the focal explanatory variable in the corresponding additive linear model."
@@ -403,7 +422,6 @@ a <- ggplot(av_data,aes(x = .adjusted_asd_mm, y = .adjusted_prop_hybrid))+
   geom_point() +
   geom_smooth(method = "lm")+  
   av_labs(av_data)+
-  theme(axis.title = element_text(size = 12))+
   labs(title = "A) Association between ASD and prop hybrid seed", 
        subtitle = "Adjusting for petal area and petal color")
 
@@ -417,10 +435,9 @@ b <- ggplot(av_data,aes(x = .adjusted_petal_area_mm, y = .adjusted_prop_hybrid))
   geom_smooth(method = "lm")+  
   av_labs(av_data)+
   labs(title = "B) Association between petal area and prop hybrid seed", 
-       subtitle = "Adjusting for ASD and petal color")+
-  theme(axis.title = element_text(size = 12))
+       subtitle = "Adjusting for ASD and petal color")
 
-a + b
+a + b & theme(axis.title = element_text(size = rel(.8)))
 ```
 
 TL;DR: This is hard, and you can rarely do better than simple scatterplots two variables at a time. 

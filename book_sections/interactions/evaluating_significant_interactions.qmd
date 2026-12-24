@@ -32,6 +32,7 @@ library(tidyr)
 library(janitor)
 library(forcats)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ```
 
 
@@ -98,11 +99,11 @@ The assumptions of a model with an interaction are the same as those of standard
 #| label: fig-pcpa
 #| fig-cap: "To make sure we have data in regions of parameter space for which we claim an interaction, we make sure our data reasonably covers most combinations of values of explanatory variables."
 #| fig-alt: "A jittered dot plot compares petal area for pink- and white-petaled RILs. Both groups contain many observations across a similar middle range of petal area, although white-petaled RILs extend somewhat farther toward both smaller and larger values."
+#| fig-width: 3
+#| fig-height: 2.6
 ggplot(rils ,aes(x = petal_color, y = petal_area_mm, color = petal_color))+ 
-  geom_jitter(width = .2, height = 0, size = 4, alpha =.4)+
-  theme(axis.title = element_text(size = 28),
-        axis.text = element_text(size = 28), 
-        legend.position = "none")
+  geom_jitter(width = .2, height = 0, size = 1.8, alpha =.4)+
+  theme(legend.position = "none")
 ```
 
 
@@ -143,8 +144,8 @@ As with all linear models, interaction models make standard assumptions about th
 ```{r}
 #| column: page-right
 #| label: fig-diag2
-#| fig-width: 12
-#| fig-height: 3.5
+#| fig-width: 10
+#| fig-height: 3.2
 #| fig-cap: "Diagnostic plots for a linear model of proportion of hybrid seeds as a function of petal area, petal color, and their interaction."
 #| fig-alt: "Four linear-model diagnostic plots. The residuals-versus-fitted plot shows banding and slight curvature rather than a random cloud around zero. The normal Q–Q plot departs strongly from the reference line, especially in the upper tail. The scale–location plot shows residual spread increasing with fitted values. The residuals-versus-leverage plot identifies several observations with large residuals or relatively high leverage, but no single point appears overwhelmingly influential."
 library(ggfortify)

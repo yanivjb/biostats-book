@@ -24,6 +24,11 @@
 --- 
 
 ```{r}
+#| include: false
+source("../../_plot_style.R")
+```
+
+```{r}
 #| echo: false
 #| message: false
 #| warning: false
@@ -96,6 +101,8 @@ Below I provide an example of reproducible script that
 #| message: false
 #| warning: false
 #| column: page-right
+#| fig-width: 8
+#| fig-height: 3.2
 # Yaniv Brandvain
 # Loading clarkia data, cleaning names and making a plot
 # Feb 18th 2026

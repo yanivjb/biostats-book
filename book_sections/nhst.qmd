@@ -15,6 +15,7 @@ library(DT)
 library(webexercises)
 library(ggplot2)
 library(tidyr)
+source("../_plot_style.R")
 ```
 
 
@@ -99,7 +100,8 @@ We may naturally want to compare these values. So, are white-flowered *parviflor
 #| column: page-right
 #| fig-cap: "**A)** The bootstrap distribution for the proportion of pink-flowered plants setting at least one hybrid seed. **B)** The bootstrap for white-flowered plants. **C)** The distribution of the difference in proportions (pink minus white). The 95% confidence interval, shown with dashed purple lines, slightly overlaps with zero. This sets us up for the chapter's challenge: could the proportion of white and pink moms with one or more hybrid seeds at Upper Sawmill Road plausibly represent samples from the same statistical population?"
 #| fig-alt: "Three histograms showing bootstrap results for plant reproduction. Panel A shows the distribution for the proportion of pink-flowered plants setting a hybrid seed, centered around 0.15. Panel B shows the same for white-flowered plants, centered around 0.08. Panel C is a larger histogram showing the distribution of the difference in proportions (pink minus white). Vertical dashed lines on this third plot show a 95 percent confidence interval that only slightly overlaps with zero."
-#| fig-width: 11
+#| fig-width: 8
+#| fig-height: 4
 library(ggplot2)
 library(infer)
 library(patchwork)
@@ -123,7 +125,6 @@ US_hyb_boot_pink_plot <- ggplot(US_hyb_boot_pink, aes(x = stat))+
        title = "Pink flowers")+
   theme(axis.text.x = element_blank(),
         axis.title.x = element_blank(),
-        title = element_text(size = 14),
         axis.text.y = element_blank(),
         axis.title.y = element_blank()
         )
@@ -142,10 +143,7 @@ US_hyb_boot_white_plot <- ggplot(US_hyb_boot_white, aes(x = stat))+
                aes(xintercept = ci_95), color = "purple", lty = 2)+
   labs(x = "proportion moms with a hybrid", 
        title = "White flowers")+
-  theme(axis.text.x = element_text(size = 14),
-        axis.title.x = element_text(size = 18),
-        title = element_text(size = 14),
-        axis.text.y = element_blank(),
+  theme(axis.text.y = element_blank(),
         axis.title.y = element_blank()
         )
   
@@ -162,10 +160,7 @@ US_hyb_boot_diff_plot <- ggplot(US_hyb_boot_diff, aes(x = stat))+
              aes(xintercept = ci_95), color = "purple", lty = 2)+  
   labs(x = "Difference in prop. of moms with one or more hybrid (pink - white)", 
        title = "Setting a hybrid seed. White vs pink flowers")+
-  theme(axis.text.x = element_text(size = 14),
-        axis.title.x = element_text(size = 18),
-        title = element_text(size = 14),
-        axis.text.y = element_blank(),
+  theme(axis.text.y = element_blank(),
         axis.title.y = element_blank()
         )
   
@@ -173,9 +168,7 @@ US_hyb_boot_diff_plot <- ggplot(US_hyb_boot_diff, aes(x = stat))+
 ((US_hyb_boot_pink_plot / US_hyb_boot_white_plot) |US_hyb_boot_diff_plot )+
   plot_layout(ncol = 2, widths = c(1,2))+
   plot_annotation(tag_levels = 'A',
-                  title = 'Bootstrap distributions for the proportion of moms with one or more hybrid seeds',subtitle = "At Upper Sawmill Road (US)") & 
-  theme(plot.title = element_text(size = 22), 
-        plot.subtitle = element_text(size = 18))
+                  title = 'Bootstrap distributions for the proportion of moms with one or more hybrid seeds',subtitle = "At Upper Sawmill Road (US)")
 ```
 
 ---

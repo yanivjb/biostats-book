@@ -1,0 +1,49 @@
+# One look for every plot in the book, on the website and in print. A page gets it by loading this file, after _common.R.
+# (Chapter 2 and the two chapters on better figures do not load it, so their plots keep ggplot's own look.)
+# Set text sizes, colours and plot sizes here, not in a chapter.
+#   In the main column:   6 inches wide (the default); set only #| fig-height
+#   In the margin:        #| column: margin, #| fig-width: 3, and a fig-height that suits it
+#   Across the page:      #| column: page-right, #| fig-width: 8 (10 for four plots in a row), and a fig-height that suits it
+# White or pale points: use shape = 21 with a dark outline, so they show on a white background.
+# At these sizes the text is about the size of the page's own text, and still readable on a phone.
+# Print draws the same plots smaller, so it sets a smaller size and its own font (print/_figures.R).
+library(ggplot2)
+
+# (inherit.blank: a chapter can still switch things off with element_blank())
+theme_book <- function(size = getOption("book.text", 12.5), font = getOption("book.font", "")) theme_minimal(base_size = size, base_family = font) + theme(
+  text = element_text(colour = "grey15"),
+  plot.background = element_rect(fill = "white", colour = NA),        # so plots stay readable in dark mode
+  axis.title = element_text(size = size), axis.text = element_text(size = size * 0.9, colour = "grey30"),
+  axis.title.x = element_text(margin = margin(t = size / 2), inherit.blank = TRUE), axis.title.y = element_text(margin = margin(r = size / 1.7), inherit.blank = TRUE),
+  panel.border = element_rect(colour = "grey65", fill = NA, linewidth = 0.5),        # a thin box around every plot and every facet
+  axis.ticks = element_line(colour = "grey45", linewidth = 0.3), axis.ticks.y = element_blank(),
+  axis.ticks.length = unit(size / 4, "pt"),
+  panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(),
+  panel.grid.major.y = element_line(colour = "grey90", linewidth = 0.3, inherit.blank = TRUE), panel.spacing.x = unit(size * 1.2, "pt"), panel.spacing.y = unit(size * 0.5, "pt"),
+  plot.title = element_text(size = size * 1.05, face = "bold", margin = margin(b = size * 0.6)), plot.title.position = "plot",
+  plot.tag = element_text(size = size * 1.1, face = "bold"),
+  strip.background = element_rect(fill = "grey90", colour = "grey65", linewidth = 0.5),   # a shaded title bar on facets
+  strip.text = element_text(size = size, face = "bold", margin = margin(size * 0.25, size * 0.25, size * 0.25, size * 0.25)),
+  legend.title = element_text(size = size * 0.95), legend.text = element_text(size = size * 0.93),
+  legend.key.size = unit(size * 1.05, "pt"), legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(size * 0.6, "pt"),
+  plot.margin = margin(size / 4, size / 2, size / 4, size / 4))
+
+# Colours for groups: one set each for two, three, four and five groups (ggplot picks the right one).
+# Red with teal, and red, green, blue, as in ggplot's own colours, so captions that name a colour stay true,
+# but darker, to show up on white and be told apart by colour-blind readers.
+book_colours <- list(c("#B02E30", "#1391B5"),
+                     c("#B02E30", "#3F9A60", "#3A78D8"),
+                     c("#B02E30", "#CC8412", "#1391B5", "#6B45B0"),
+                     c("#B02E30", "#C27A12", "#3F9A6C", "#3A7FDD", "#6B45B0"))
+book_colours <- c(book_colours, lapply(6:10, function(n) scales::hue_pal(l = 50)(n)))     # six to ten groups: ggplot's own colours, darker
+
+theme_set(theme_book())
+options(ggplot2.discrete.colour = book_colours, ggplot2.discrete.fill = book_colours)
+
+# Plot sizes. Plots fill the column; pictures keep the size they had
+knitr::opts_chunk$set(fig.width = 6, fig.height = 3.4)
+knitr::opts_hooks$set(dev = function(options) {
+  picture <- any(grepl("include_graphics", options$code))
+  if (!picture && (is.null(options$out.width) || options$out.width == "95%")) options$out.width <- "100%"     # 95% is the default in _common.R
+  options
+})

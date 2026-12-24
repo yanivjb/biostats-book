@@ -14,6 +14,7 @@ library(webexercises)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
@@ -59,7 +60,7 @@ Now that we have the basics of the normal distribution down, let's consider some
 We briefly go over these properties below. As we do so, we will also review some basic probability theory.  
 
 
-```{r} 
+```{r}
 #| label: fig-generic_norm
 #| fig-cap: "The probability density function (PDF) of a generic normal distribution. The curve is symmetric with its peak at the mean (μ), and the horizontal axis is marked in units of standard deviation (σ)." 
 #| fig-alt: "A diagram of a normal distribution curve. A symmetric, bell-shaped curve is plotted with \"probability density\" on the y-axis. The x-axis is marked at the \"mean\", and at intervals of \"+1 SD\", \"-1 SD\", \"+2 SD\", and \"-2 SD\". A vertical red line indicates the mean, and dotted black lines extend down from the curve at each standard deviation mark. The area under the curve is shaded light pink."
@@ -83,11 +84,9 @@ tibble(x = seq(-2,6,length=1000), prob_density = dnorm(x,mean=my.mean,sd=my.sd))
 #               arrow = arrow(length = unit(0.075, "inches"),ends = "both")) +
   geom_segment(data = tibble(x = c(0,1,3,4), y = dnorm(x,mean=my.mean,sd=my.sd)), 
                aes(x=x, xend = c(0,1,3,4),y=y, yend = 0), linewidth = 1, lty = 3)+
-  theme(axis.line = element_line(), 
-        axis.title.y = element_text(size =12, angle = 90), 
+  theme(axis.title.y = element_text(angle = 90), 
         axis.title.x = element_blank(), 
-        axis.text.x = element_text(size=12,vjust =0.5),
-        axis.text.y = element_text(size=12))  
+        axis.text.x = element_text(vjust =0.5))  
 ```
 
 

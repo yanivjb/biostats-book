@@ -18,6 +18,7 @@ library(janitor)
 library(forcats)
 library(tufte)
 source("../_common.R") 
+source("../_plot_style.R")
 
 
 ### Maybe for later
@@ -132,8 +133,8 @@ Although biological interactions like DMIs underlie the statistical interactions
 #| label: fig-interact
 #| message: false
 #| warning: false
-#| fig-width: 12
-#| fig-height: 3.2
+#| fig-width: 10
+#| fig-height: 3
 #| column: page-right
 #| fig-cap: "Main effects and interactions between two categorical explanatory variables for four different statistical patterns."
 #| fig-alt: "Four line plots show the response Y across two levels of A for two levels of B. In panel A, the two nearly overlapping lines both slope downward, showing a main effect of A. In panel B, two nearly horizontal parallel lines are separated vertically, showing a main effect of B. In panel C, one line rises while the other falls, with one level of B generally higher, showing both a main effect of B and an interaction. In panel D, the two lines cross, showing an interaction but no overall main effect."
@@ -151,7 +152,7 @@ make_interaction_panel <- function(data, title, label_positions) {
     aes(x = A, y = Y, color = B, group = B)
   ) +
     geom_line(
-      linewidth = 2,
+      linewidth = 1.2,
       lineend = "round"
     ) +
     geom_text(
@@ -160,7 +161,7 @@ make_interaction_panel <- function(data, title, label_positions) {
       inherit.aes = FALSE,
       parse = TRUE,
       hjust = 0,
-      size = 6
+      size = 4
     ) +
     scale_x_continuous(
       breaks = c(1, 2),
@@ -179,26 +180,8 @@ make_interaction_panel <- function(data, title, label_positions) {
       title = title
     ) +
     coord_cartesian(clip = "off") +
-    theme_classic(base_size = 20) +
-    theme(
-      axis.line = element_line(
-        linewidth = 0.8,
-        colour = "black"
-      ),
-      axis.ticks = element_blank(),
-      axis.text.x = element_text(
-        size = 18,
-        margin = margin(t = 10)
-      ),
-      axis.title.y = element_text(
-        size = 22,
-        margin = margin(r = 18)
-      ),
-      plot.title = element_text(
-        size = 15,
-        hjust = 0.5,
-        lineheight = 1.05,
-        margin = margin(b = 15)
+    theme(axis.ticks = element_blank(),
+      axis.text.x = element_text(margin = margin(t = 10)
       ),
       legend.position = "none",
       plot.margin = margin(8, 14, 8, 8)
@@ -286,13 +269,7 @@ plot_interaction <- make_interaction_panel(
 )
 
 (plot_a | plot_b  | plot_b_interaction | plot_interaction) +
-  plot_layout(axis_titles = "collect")&
-  theme(
-    axis.title.y = element_text(
-      size = 22,
-      margin = margin(r = 18)
-    )
-  )
+  plot_layout(axis_titles = "collect")
 ```
 
 

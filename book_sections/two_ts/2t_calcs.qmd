@@ -14,6 +14,7 @@ library(webexercises)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ```
 
 
@@ -50,23 +51,32 @@ SR_visits <- readr::read_csv(ril_link) |>
 ## Estimates  
 
 ```{r}
-#| column: margin
-#| label: fig-visits
+#| eval: false
 #| code-fold: true
 #| code-summary: "Plotting the data"
+library(ggforce)
+ggplot(SR_visits, aes(x = petal_color, y = visits))+
+  geom_sina()+
+  stat_summary(fun.data = "mean_cl_normal", color = "red")
+```
+
+```{r}
+#| echo: false
+#| column: margin
+#| label: fig-visits
 #| fig-cap: "Each point shows an individual RIL's mean pollinator visits. Vertical lines show the 95% confidence intervals for each flower color. The dashed line connects the group means to facilitate comparison."
 #| fig-alt: "A scatterplot with two groups on the x-axis, labeled \"pink\" and \"white.\" Pink points (left) and white points (right) represent visit counts for individual RILs. The pink group has a higher spread of values, many above zero, while the white group clusters closer to zero. Bold black vertical bars indicate the mean and confidence interval for each group, and a dashed black line connects the two means, showing that the pink group has more visits than the white group."
+#| fig-width: 3
+#| fig-height: 2.6
 library(ggforce)
 ggplot(SR_visits, aes(x  = petal_color,
                     y    = visits,
                     fill = petal_color))+
-  geom_sina(pch = 21, size = 7)+
+  geom_sina(pch = 21, size = 1.8)+
   scale_fill_manual(values = c("pink", "white"))+
-  stat_summary(fun.data   = "mean_cl_normal", linewidth = 3)+
-  stat_summary(geom = "line", linewidth = 1, linetype = 2,aes(group = 1))+
-  theme(legend.position = "none",
-        axis.text  = element_text(size = 26),
-        axis.title = element_text(size = 26))+
+  stat_summary(fun.data   = "mean_cl_normal", linewidth = 0.9)+
+  stat_summary(geom = "line", linewidth = 0.9, linetype = 2,aes(group = 1))+
+  theme(legend.position = "none")+
   labs(y = "visits")
 ```
 

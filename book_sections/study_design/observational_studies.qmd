@@ -7,6 +7,7 @@
 #| warning: false
 library(dplyr)
 library(ggplot2)
+source("../../_plot_style.R")
 ```
 
 
@@ -141,7 +142,7 @@ For example, let's return to the question of whether *parviflora* RILs with larg
 #| echo: false
 #| message: false
 #| warning: false
-#| fig-height: 4
+#| fig-height: 4.2
 #| label: fig-match2
 #| fig-cap: "Within pairs of RILs matched on anther-stigma distance (same petal color, same field site), the difference in petal area plotted against the difference in proportion of hybrid seed. Each point is one matched pair; the line is a fitted linear trend per panel. A positive slope means that even after matching on anther-stigma distance, the RIL with larger petals in a pair also tended to have more hybrid seed."
 #| fig-alt: "A grid of scatterplots with two rows -- petal color pink on top, white on bottom -- and one column per field planting location. In each panel, points represent matched pairs of RILs, plotted by the within-pair difference in petal area (x-axis) against the within-pair difference in proportion of hybrid seed (y-axis), with a fitted regression line. In the pink row, the lines trend upward, indicating a positive relationship. In the white row, the lines are closer to flat, showing little or no relationship."
@@ -197,9 +198,9 @@ pairs_wide |>
     ggplot(aes(x = petal_area_diff, y = prop_hybrid_diff, color = petal_color))+
     geom_point()+
     geom_smooth(method = "lm")+
+    scale_x_continuous(breaks = c(-50,0,50))+
     facet_grid(petal_color~location,labeller = "label_both")+
-    theme(legend.position = "none",
-          strip.text = element_text(size = 12))
+    theme(legend.position = "none")
 ```    
 
 

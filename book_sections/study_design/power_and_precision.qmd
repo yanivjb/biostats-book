@@ -10,6 +10,7 @@ library(broom)
 library(pwr)
 library(webexercises)
 library(knitr)
+source("../../_plot_style.R")
 ```
 ---
 
@@ -56,7 +57,8 @@ Balance refers to the similarity in sample sizes across treatments. Say, for exa
 #| fig-cap: "Matching pairs similar units and gives them different treatments. Here, five plants each carry one pink flower and one white flower, so plant-to-plant variation cancels out when we compare colors within a pair."
 #| fig-alt: "A single brown soil-colored panel representing one field site, showing five pairs of flower-like dots. Within each pair, a pink dot and a white dot sit close together and are joined by a thin line, indicating they belong to the same plant. The five pairs themselves are spread apart from one another across the panel."
 #| echo: false
-#| fig-height: 7
+#| fig-height: 3
+#| fig-width: 3
 library(ggplot2)
 library(dplyr)
 
@@ -138,18 +140,13 @@ ggplot() +
   geom_point(
     data = points,
     aes(x = x, y = y, fill = petal_color),
-    shape = 21, size = 10, color = "black", stroke = 0.6
+    shape = 21, size = 3, color = "black", stroke = 0.6
   ) +
   scale_fill_manual(values = c(pink = "pink", white = "white"), name = "Petal color") +
   scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) +
   scale_y_continuous(limits = c(0, 1), expand = c(0, 0)) +
-  theme_void(base_size = 14) +
-  theme(
-    legend.position = "bottom",
-    plot.title = element_text(face = "bold", size = 35, hjust = 0.5),
-    plot.subtitle = element_text(size = 25, hjust = 0.5, margin = margin(b = 10)),
-    legend.text =  element_text(size = 25),
-    legend.title =  element_text(size = 25),
+  theme_void(base_size = 11) +
+  theme(plot.title = element_text(face = "bold"), legend.position = "bottom",
     panel.background = element_rect(fill = "#8B5A2B", color = NA)
   ) +
   labs(
@@ -170,7 +167,7 @@ We can scale up the same principle behind matching to larger groups. Say we're p
 #| fig-cap: "This is a Randomized Complete Block Design (RCBD): each field site (GC, LB, SR, US) is a block, and within every block we plant a balanced, complete set of both petal colors, so the effect of color can be separated from the effect of site."
 #| fig-alt: "One panel per field site (GC, LB, SR, US), each showing a brown soil-colored background with 10 randomly scattered flower-like dots -- 5 pink and 5 white -- spread apart so none overlap, resembling flowers planted in a field. The mix of pink and white is balanced within every site."
 #| echo: false
-#| fig-height: 3
+#| fig-height: 2.6
 
 library(ggplot2)
 library(dplyr)
@@ -232,19 +229,15 @@ block_design <- do.call(rbind, block_list)
 rownames(block_design) <- NULL
 
 ggplot(block_design, aes(x = x, y = y, fill = petal_color)) +
-    geom_point(shape = 21, size = 6, color = "black", stroke = 0.6) +
+    geom_point(shape = 21, size = 3.4, color = "black", stroke = 0.6) +
     facet_wrap(~site, nrow = 1) +
     scale_fill_manual(values = c(pink = "pink", white = "white"), name = "Petal color") +
     scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) +
     scale_y_continuous(limits = c(0, 1), expand = c(0, 0)) +
     theme_void() +
-    theme(
-        strip.text = element_text(face = "bold", size = 16),
+    theme(plot.title = element_text(face = "bold"), strip.text = element_text(face = "bold"),
         legend.position = "bottom",
-        plot.title = element_text(face = "bold", size = 15, hjust = 0.5),
-        plot.subtitle = element_text(size = 12, hjust = 0.5, margin = margin(b = 10)),
-        panel.background = element_rect(fill = "#8B5A2B", color = NA),
-    ) +
+        panel.background = element_rect(fill = "#8B5A2B", color = NA)) +
     labs(
         title = "Randomized Complete Block Design",
         subtitle = "Within each block, units are balanced across petal colors"
@@ -263,8 +256,7 @@ Blocking and matching are just two entries in a much bigger toolbox. Here I brie
 #| fig-cap: "A split-plot design nested within blocks. Each of four field sites (GC, LB, SR, US) is its own block (heavy outer frame, panels separated). Within each site, two contiguous patches -- one High fertilizer, one Low -- are randomly placed side by side; petal color is then randomized within each patch."
 #| fig-alt: "One panel per field site: GC, LB, SR, US. Each panel is a square outlined with a thick black border and clearly separated from the other panels by empty space, representing four independent blocks. Inside each panel, a thin vertical line divides the square into two touching patches with no gap between them -- one dark brown patch labeled High and one light tan patch labeled Low, in random left-right order per site. Within every patch, four flower-like dots are scattered -- two pink and two white -- showing petal color is randomized independently within each patch."
 #| echo: false
-#| fig-width: 8.5
-#| fig-height: 3
+#| fig-height: 2.7
 library(ggplot2)
 library(dplyr)
 
@@ -313,7 +305,7 @@ site_patches <- lapply(sites, function(s) {
 }) |> bind_rows()
 
 site_patches$label_x     <- (site_patches$xmin + site_patches$xmax) / 2
-site_patches$label_y     <- 0.88
+site_patches$label_y     <- 0.93
 site_patches$label_color <- ifelse(site_patches$fertilizer == "High", "white", "grey15")
 
 n_per_color <- 2
@@ -325,7 +317,7 @@ dots <- lapply(seq_len(nrow(site_patches)), function(i) {
   local_pts$petal_color <- rep(c("pink", "white"), each = n_per_color)
   local_pts$site <- site_patches$site[i]
   local_pts$x <- site_patches$xmin[i] + local_pts$x * (site_patches$xmax[i] - site_patches$xmin[i])
-  local_pts$y <- site_patches$ymin[i] + local_pts$y * (site_patches$ymax[i] - site_patches$ymin[i])
+  local_pts$y <- site_patches$ymin[i] + 0.85 * local_pts$y * (site_patches$ymax[i] - site_patches$ymin[i])
   local_pts
 }) |> bind_rows()
 
@@ -343,12 +335,12 @@ ggplot() +
     size = 3.8, fontface = "bold"
   ) +
   scale_color_identity() +
-  geom_point(data = dots, aes(x = x, y = y), size = 5.5, color = "black") +
-  geom_point(data = dots, aes(x = x, y = y, fill = petal_color), size = 4.5, shape = 21, color = "black") +
+  geom_point(data = dots, aes(x = x, y = y), size = 3, color = "black") +
+  geom_point(data = dots, aes(x = x, y = y, fill = petal_color), size = 2.5, shape = 21, color = "black") +
   geom_rect(
     data = outer_frame,
     aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
-    fill = NA, color = "black", linewidth = 2.2
+    fill = NA, color = "black", linewidth = 1.2
   ) +
   facet_wrap(~site, nrow = 1) +
   scale_fill_manual(
@@ -358,20 +350,16 @@ ggplot() +
   ) +
   scale_x_continuous(limits = c(-0.04, 1.04), expand = c(0, 0)) +
   scale_y_continuous(limits = c(-0.04, 1.04), expand = c(0, 0)) +
-  theme_void(base_size = 13) +
-  theme(
-    strip.text = element_text(face = "bold", size = 16),
+  theme_void(base_size = 11) +
+  theme(plot.title = element_text(face = "bold"), strip.text = element_text(face = "bold"),
     legend.position = "bottom",
-    legend.text = element_text(size = 11),
-    legend.title = element_text(size = 12, face = "bold"),
-    plot.title = element_text(face = "bold", size = 16, hjust = 0.5),
-    plot.subtitle = element_text(size = 11.5, hjust = 0.5, margin = margin(b = 10)),
+    legend.title = element_text(face = "bold"),
     panel.spacing = unit(1.8, "lines"),
     plot.margin = margin(10, 15, 10, 15)
   ) +
   labs(
     title = "Split-plot design within blocks",
-    subtitle = "Each site is a block; fertilizer is randomized by patch; petal color is randomized within each patch"
+    subtitle = "Each site is a block; fertilizer is randomized by patch;\npetal color is randomized within each patch"
   )
 ```
 

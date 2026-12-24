@@ -17,6 +17,7 @@ library(ggplot2)
 library(tidyr)
 library(forcats)
 source("../../_common.R") 
+source("../../_plot_style.R")
 
 hz_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
 
@@ -70,9 +71,7 @@ a <- clarkia_hz |>
     stat_summary(fun.data = "mean_cl_normal",geom = "errorbar", color = "black",width = .15)+
     labs(y = "Admixture proportion")+
     scale_color_manual(values = gg_color_hue(4)[c(1,2)])+
-    theme(legend.position = "none", 
-          axis.text = element_text(size = 12), 
-          axis.title = element_text(size = 12))+ coord_cartesian(ylim = ylim_range)
+    theme(legend.position = "none")+ coord_cartesian(ylim = ylim_range)
 
 b <- clarkia_hz |>
   filter(site %in% c("SR","SM"))|>
@@ -82,9 +81,7 @@ b <- clarkia_hz |>
     stat_summary(fun.data = "mean_cl_normal",geom = "errorbar", color = "black",width = .15)+
     labs(y = "Admixture proportion")+
     scale_color_manual(values = gg_color_hue(4)[c(1,3)])+
-    theme(legend.position = "none", 
-          axis.text = element_text(size = 12), 
-          axis.title = element_text(size = 12))+ coord_cartesian(ylim = ylim_range)
+    theme(legend.position = "none")+ coord_cartesian(ylim = ylim_range)
 
 c <- clarkia_hz |>
   filter(site %in% c("SR","S6"))|>
@@ -94,9 +91,7 @@ c <- clarkia_hz |>
     stat_summary(fun.data = "mean_cl_normal",geom = "errorbar", color = "black",width = .15)+
     labs(y = "Admixture proportion")+
     scale_color_manual(values = gg_color_hue(4)[c(1,4)])+
-    theme(legend.position = "none", 
-          axis.text = element_text(size = 12), 
-          axis.title = element_text(size = 12))+ coord_cartesian(ylim = ylim_range)
+    theme(legend.position = "none")+ coord_cartesian(ylim = ylim_range)
 
 d <- clarkia_hz |>
   filter(site %in% c("S22","SM"))|>
@@ -106,9 +101,7 @@ d <- clarkia_hz |>
     scale_color_manual(values = gg_color_hue(4)[c(2,3)])+
     stat_summary(fun.data = "mean_cl_normal",geom = "errorbar", color = "black",width = .15)+
     labs(y = "Admixture proportion")+
-    theme(legend.position = "none", 
-          axis.text = element_text(size = 12), 
-          axis.title = element_text(size = 12))+ coord_cartesian(ylim = ylim_range)
+    theme(legend.position = "none")+ coord_cartesian(ylim = ylim_range)
 
 e <- clarkia_hz |>
   filter(site %in% c("S22","S6"))|>
@@ -118,9 +111,7 @@ e <- clarkia_hz |>
     stat_summary(fun.data = "mean_cl_normal",geom = "errorbar", color = "black",width = .15)+
     labs(y = "Admixture proportion")+
     scale_color_manual(values = gg_color_hue(4)[c(2,4)])+
-    theme(legend.position = "none", 
-          axis.text = element_text(size = 12), 
-          axis.title = element_text(size = 12))+ coord_cartesian(ylim = ylim_range)
+    theme(legend.position = "none")+ coord_cartesian(ylim = ylim_range)
 
 f <- clarkia_hz |>
   filter(site %in% c("S6","SM"))|>
@@ -130,9 +121,7 @@ f <- clarkia_hz |>
     stat_summary(fun.data = "mean_cl_normal",geom = "errorbar", color = "black",width = .15)+
     labs(y = "Admixture proportion")+
     scale_color_manual(values = gg_color_hue(4)[c(3,4)])+
-    theme(legend.position = "none", 
-          axis.text = element_text(size = 12), 
-          axis.title = element_text(size = 12))+ coord_cartesian(ylim = ylim_range)
+    theme(legend.position = "none")+ coord_cartesian(ylim = ylim_range)
 
 (a | b | c |d |e |f)+
     plot_layout(axis_titles  = "collect", axes= "collect_y") 
@@ -161,23 +150,21 @@ $n_\text{pairs} = \binom{n}{2} = \frac{n (n-1)}{2}$, and the experiment-wise fal
 ```{r}
 #| column: margin
 #| label: fig-mutltest
-#| fig-height: 4.75
+#| fig-height: 2.4
 #| fig-cap: "The  probability of rejecting at least one true null hypothesis at the nominal α = 0.05 level when conducting all pairwise comparisons. With ten groups we have 45 pairwise comparisons and true experiment-wide α = 0.90."
 #| fig-alt: "The relationship between the number of groups (x-axis) and the probability of at least one false positive (y-axis). The curve begins near 0 when there are only two groups and rises steeply as the number of groups increases, illustrating how the overall false positive rate inflates as more pairwise tests are performed."
+#| fig-width: 3
 
 comparisons <- tibble(n_groups= 2:15)|>
     mutate(n_comparisons = choose(n_groups,2),
            experiment_alpha = 1-.95^n_comparisons)
 
 ggplot(comparisons, aes(x = n_groups,  y =experiment_alpha))+
-    geom_point(size= 4)+
-    geom_line(linetype = 3, linewidth = 1.4)+
+    geom_point()+
+    geom_line(linetype = 3)+
     labs(x = "# groups",
          y = "P(≥ 1 false positive)", 
          title ="The multiple testing problem")+
-    theme(axis.text = element_text(size = 23),
-          title = element_text(size = 23),
-          axis.title = element_text(size = 23))+
     scale_x_continuous(breaks = seq(2,14,2))
 
 ```

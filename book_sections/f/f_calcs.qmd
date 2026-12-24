@@ -16,6 +16,7 @@ library(tidyr)
 library(DT)
 library(janitor)
 source("../../_common.R") 
+source("../../_plot_style.R")
 hz_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
 clarkia_hz <- read_csv(hz_link)|> 
   dplyr::select(-weighted)|>
@@ -85,8 +86,8 @@ Let's look at the association between petal color and admixture proportion of na
 #| code-fold: true
 #| message: false
 #| warning: false
-#| fig-height: 4
-#| fig-width: 12
+#| fig-height: 3.3
+#| fig-width: 8
 #| column: page-right
 #| label: fig-devs-a 
 #| fig-cap: "Partitioning the contribution of petal color and error to admixture proportion of pink and white parviflora plants in the Squirrel Mountain hybrid zone. **(A)** Model deviation: Lines show the distance between each sample's predicted value (i.e., the group mean) and the grand mean (black line). **(B)** Error (residual) deviation: Lines show the distance between each observation and its predicted value (i.e. group means). **(C)** Total deviation: Lines show the distance between each observation and the grand mean."
@@ -132,7 +133,7 @@ mean_lines <- plot_dat |>
 # --- (C) Total deviation ---
 c <- ggplot(plot_dat,
             aes(x = as.numeric(id), y = admix_proportion, color = petal_color)) +
-  geom_point(alpha = 0.7, size = 2) +
+  geom_point(alpha = 0.7) +
   geom_hline(aes(yintercept = mean_admix)) +
   labs(title = "  (C) Total deviation",
        color = "Petal color",
@@ -140,7 +141,6 @@ c <- ggplot(plot_dat,
   geom_segment(aes(xend = as.numeric(id), 
                    yend = mean_admix),
                color = "black", alpha = 0.5, linewidth = 0.5) +
-  theme_light(base_size = 13) +
   theme(axis.title.x = element_blank(),
         axis.text.x  = element_blank(),
         axis.ticks.x = element_blank())
@@ -148,7 +148,7 @@ c <- ggplot(plot_dat,
 # --- (A) Model deviation ---
 a <- ggplot(plot_dat,
             aes(x = as.numeric(id), y = admix_proportion, color = petal_color)) +
-  geom_point(alpha = 0.7, size = 2) +
+  geom_point(alpha = 0.7) +
   geom_hline(aes(yintercept = mean_admix)) +
   # deviation lines
   geom_segment(aes(xend = as.numeric(id), y = .fitted, yend = mean_admix),
@@ -164,7 +164,6 @@ a <- ggplot(plot_dat,
   labs(title = "(A) Model deviation +",
        color = "Petal color",
        y = "Admixture proportion")  +
-  theme_light(base_size = 13) +
   theme(axis.title.x = element_blank(),
         axis.text.x  = element_blank(),
         axis.ticks.x = element_blank())
@@ -172,7 +171,7 @@ a <- ggplot(plot_dat,
 # --- (B) Error deviation ---
 b <- ggplot(plot_dat,
             aes(x = as.numeric(id), y = admix_proportion, color = petal_color)) +
-  geom_point(alpha = 0.7, size = 2) +
+  geom_point(alpha = 0.7) +
   geom_hline(aes(yintercept = mean_admix)) +
   # deviation lines to fitted
   geom_segment(aes(xend = as.numeric(id), yend = .fitted),
@@ -188,7 +187,6 @@ b <- ggplot(plot_dat,
   labs(title = "(B) Error (residual) deviation =",
        color = "Petal color",
        y = "Admixture proportion")  +
-  theme_light(base_size = 13) +
   theme(axis.title.x = element_blank(),
         axis.text.x  = element_blank(),
         axis.ticks.x = element_blank())
@@ -200,9 +198,7 @@ b <- ggplot(plot_dat,
   plot_layout(guides = "collect",
               axis_titles = "collect",
               axes = "collect_y") &
-  theme(legend.position = "right",
-        legend.text = element_text(size = 20),
-        legend.title = element_text(size = 20))
+  theme(legend.position = "bottom", plot.title = element_text(size = rel(.88)))
 
 ```
 
@@ -331,6 +327,8 @@ It is important to note that, although $R^2$ is a good summary of effect size, i
 #| label: fig-downsamp
 #| fig-alt: "A line plot shows how mean $R^2$ increases as the number of white-flowered samples increases from 3 to 27. The y-axis represents mean $R^2$, ranging from 0.4 to 0.65. A red dashed horizontal line at 0.635 represents the $R^2$ from the full dataset. The trend line, made up of black dots connected by a dashed line, shows a clear upward trend that flattens as sample size increases."
 #| fig-cap: "The impact of relative sampling effort on $R^2$ for a linear model predicting admixture proportion from petal color in parviflora plants from Squirrel Mountain. Each point represents the average $R^2$ across 30 random subsamples of white-flowered individuals (pink-flowered sample size held constant at 18). The red dashed line indicates the $R^2$ value (0.635) from the full dataset with 28 white and 18 pink individuals."
+#| fig-width: 3
+#| fig-height: 2.6
 
 subsample <- function(n_white){dat2 <- bind_rows(
     (clarkia_hz |> 
@@ -349,11 +347,9 @@ tibble(n_white = 3:27, mean_r2 = sapply(3:27, function(X){
     mean()
   }))|>
   ggplot(aes(x = n_white, y = mean_r2))+
-  geom_point(size = 6)+
-  geom_line(lty =2, linewidth = 2)+
-  geom_hline(yintercept = 0.635, color = "red", lty = 2)+
-  theme(axis.title = element_text(size=22),
-        axis.text = element_text(size=18))
+  geom_point(size = 1.8)+
+  geom_line(lty =2, linewidth = 0.9)+
+  geom_hline(yintercept = 0.635, color = "red", lty = 2)
 ```
 
 

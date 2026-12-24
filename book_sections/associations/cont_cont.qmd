@@ -15,6 +15,7 @@ library(kableExtra)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
   dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
@@ -75,20 +76,18 @@ You are continuing your exploration of a new dataset. After checking its shape a
 #| echo: false
 #| message: false
 #| warning: false
-#| fig-height: 5
+#| fig-height: 2.5
 #| fig-cap: "**Association between petal size and hybrid seed production in Clarkia RILs.** Each point represents an individual recombinant inbred line planted at the GC site. The blue line is the line of best fit (more on that later)."
 #| fig-alt: "Scatterplot showing the relationship between log₁₀ petal area (mm²) and the proportion of hybrid seeds produced by individual plants. Points represent individual plants and are widely scattered, with many observations near zero hybrid proportion. A blue fitted line slopes upward, indicating a positive association between larger petal area and higher hybrid seed proportion."
 #| column: margin
 #| label: fig-dists
+#| fig-width: 3
 
 ggplot(gc_rils, aes(x = log10_petal_area_mm,
                     y = prop_hybrid))+
-  geom_point(size = 4, alpha= .6)+
-  geom_smooth(method = "lm", linewidth = 2, se = FALSE)+
-  theme(legend.position = "none",
-        axis.text = element_text(size = 28),
-        axis.title = element_text(size= 28),
-        plot.title = element_text(face = "bold", size=30))+
+  geom_point(size = 1.8, alpha= .6)+
+  geom_smooth(method = "lm", linewidth = 0.9, se = FALSE)+
+  theme(legend.position = "none")+
   labs(x =  expression(log[10]("petal area in mm"^2*"")),
        y = "proportion hybrid seed")
 ```

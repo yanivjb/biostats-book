@@ -22,6 +22,7 @@ library(stringr)
 library(shinylive)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
@@ -117,14 +118,15 @@ We previously evaluated the null hypothesis that students choose an integer betw
 #| label: fig-gofsim
 #| fig-cap: "Simulation-derived null distribution of χ² distribution for our example. The red vertical line shows the observed χ² = 10.46, which falls well within the main body of the simulated distribution. Roughly 29% of simulated χ² values were as large or larger than this observed value, yielding a one-tailed p-value ≈ 0.29."
 #| fig-alt: "A histogram showing the null distribution of χ² statistics based on 100,000 simulated random draws of 41 choices between 1 and 10. The x-axis represents χ² values (ranging from 0 to about 45), and the y-axis shows the proportion of simulations at each value. A thick red vertical line near χ² = 10 marks the observed statistic, labeled \"observed χ²,\" lying well within the center of the simulated distribution."
+#| fig-width: 3
+#| fig-height: 3
 chi2_per_sample<- read_csv( "../../data/chi2_for_sim.csv")
 ggplot(chi2_per_sample, aes(x = chi2))+ 
 geom_histogram(color = "black", bins = 25, aes(y = ..density..), fill = "azure1")+
-geom_vline(xintercept = 10.46,color = "firebrick",linewidth =2)  + 
-annotate(x = 24,y =0.10,color = "firebrick", geom = "label",   
-        label = "observed~chi^2",  parse = TRUE, size = 10)+
-theme(axis.text = element_text(size = 22), axis.title = element_text(size = 24),title = element_text(size =17))+
-labs(x = expression(chi^2), y ="proportion of simulations", title = "Simulation-derived null distribution." )#+
+geom_vline(xintercept = 10.46,color = "firebrick",linewidth =0.9)  + 
+annotate(x = 24,y =0.092,color = "firebrick", geom = "label",   
+        label = "observed~chi^2",  parse = TRUE, size = 4)+
+labs(x = expression(chi^2), y ="proportion of simulations", title = "Simulation-derived\nnull distribution." )#+
 #  stat_function(fun = dchisq, args = list(df = 9), color = "cornflowerblue", linewidth #=2.5) 
 
 
@@ -164,10 +166,10 @@ Not only are these p-values basically identical, but the sampling distributions 
 ```{r}
 #| code-fold: true
 #| label: fig-gofpermvchisq
-#| fig-width: 12
-#| fig-height: 4
+#| fig-height: 3
 #| fig-cap: "Simulated χ² values match the  χ² distribution. (**A**) Histogram of χ² values from 100,000 simulated random samples (41 draws from 10 equally likely categories), overlaid with the theoretical χ² probability density curve for 9 degrees of freedom (red line). (**B**) The relationship between χ² values and their corresponding p-values. Each point represents a simulated χ² statistic (black), and the red line shows the theoretical p-value function for 9 degrees of freedom."
 #| fig-alt: "Two side-by-side plots labeled A and B. **Panel A** shows a histogram of simulated χ² values (x-axis: χ², y-axis: probability) peaking near 9, with a smooth red curve overlaid representing the theoretical χ² distribution with 9 degrees of freedom. **Panel B shows** χ² values on the x-axis and corresponding p-values on the y-axis, forming a steeply declining curve from 1.0 at χ² = 0 to near 0 as χ² increases. A red theoretical line overlaps closely with the simulated data, showing that larger χ² values correspond to smaller p-values."
+#| fig-width: 8
 
 library(patchwork)
 
@@ -176,10 +178,8 @@ chi2_per_sample<- read_csv( "../../data/chi2_for_sim.csv")
 
 plot_a <- ggplot(chi2_per_sample, aes(x = chi2))+
   geom_histogram(color = "black", bins = 25, aes(y = ..density..), fill = "azure1")+
-  theme(axis.text = element_text(size = 16), axis.title = element_text(size = 18),
-      title = element_text(size =16))+
   labs(x = expression(chi^2), y ="probability", title = expression(chi^2~~~df==9) )+
- stat_function(fun = dchisq, args = list(df = 9), color = "red", linewidth =2,alpha = .4) 
+ stat_function(fun = dchisq, args = list(df = 9), color = "red", linewidth =1.2,alpha = .4) 
 
 
 
@@ -188,10 +188,8 @@ plot_b <- chi2_per_sample|>arrange(chi2)|>
     mutate(pval = rank(-chi2) / max(rank(-chi2)))|>
     ggplot(aes(x = chi2, y= pval))+ 
     labs(x = expression(chi^2), y ="p-value", title = expression(chi^2~~~df==9) )+
-    geom_line(size = 1.5)+
-geom_line(data = tibble(chi2 = seq(0,46,.01), pval = pchisq(chi2,9,lower.tail = FALSE)), color = "red", alpha = .3,linewidth = 3.5)+
-  theme(axis.text = element_text(size = 16), axis.title = element_text(size = 18),
-      title = element_text(size =16))
+    geom_line(linewidth = 1)+
+geom_line(data = tibble(chi2 = seq(0,46,.01), pval = pchisq(chi2,9,lower.tail = FALSE)), color = "red", alpha = .3,linewidth = 1.5)
 
 plot_a +plot_b+plot_annotation(tag_levels = "A")
 ```
@@ -268,8 +266,7 @@ write_csv(all_perms_table_chi2, "../../data/chi2_for_perm.csv")
 ```{r}
 #| code-fold: true
 #| label: fig-contingencypermvchisq
-#| fig-width: 12
-#| fig-height: 4
+#| fig-height: 2.4
 #| fig-cap: "Comparing permutation-based p-values (black points, dashed line) to the theoretical χ² distribution with one degree of freedom (smooth red curve). The distributions closely follow one another, but the permutation p-values decrease stepwise because there are a finite number of possible permutations, while the analytical χ² distribution provides a smooth approximation."
 #| fig-alt: "A plot showing p-values on the y-axis and χ² values on the x-axis. Black points connected by a dashed line form a downward stepwise curve from p = 1 at χ² = 0 to near p = 0 at χ² ≈ 10. Overlaid is a smooth red declining curve representing the theoretical χ² distribution with one degree of freedom. The two curves align closely, illustrating that permutation-based and theoretical χ² p-values behave similarly."
 
@@ -281,11 +278,9 @@ all_perms_table_chi2|>arrange(chi2)|>
     mutate(pval = rank(-chi2) / max(rank(-chi2)))|>
     ggplot(aes(x = chi2, y= pval))+ 
     labs(x = expression(chi^2), y ="p-value", title = expression(chi^2~~~df==1) )+
-  geom_step(size = 1, lty =2, alpha = .5)+
-    geom_point(size =4)+
-geom_line(data = tibble(chi2 = seq(0,11,.01), pval = pchisq(chi2,1,lower.tail = FALSE)), color = "red", alpha = .3,linewidth = 3.5)+
-  theme(axis.text = element_text(size = 16), axis.title = element_text(size = 18),
-      title = element_text(size =16))
+  geom_step(linewidth = 1, lty =2, alpha = .5)+
+    geom_point()+
+geom_line(data = tibble(chi2 = seq(0,11,.01), pval = pchisq(chi2,1,lower.tail = FALSE)), color = "red", alpha = .3,linewidth = 1.5)
 
 
 ```

@@ -24,6 +24,11 @@ Links to: [Summary](#summarizing_summaries_chapter-summary). [Chatbot tutor](#su
 
 
 ```{r}
+#| include: false
+source("../../_plot_style.R")
+```
+
+```{r}
 #| echo: false
 #| column: margin
 #| fig-alt: "A close-up photograph of a vibrant pink *Clarkia xantiana* flower with delicate, deeply lobed petals. The petals have a soft gradient, fading from a rich pink at the center to a lighter shade towards the edges. The reproductive structures—dark purple stamens with pollen-covered anthers and a protruding stigma—are prominently visible. The background is softly blurred, showing additional flowers and green stems in what appears to be a greenhouse or controlled growth environment."
@@ -246,6 +251,7 @@ ggplot(tibble(LakeHuron), aes(x =LakeHuron))+
 library(ggplot2)
 library(dplyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 tibble( location = c("GC","LB","SR","US"),
         prop_hyb = c(0.15, 0.23,0.18,0.03))|>
   mutate(grand_mean = round(mean(prop_hyb), digits = 2),

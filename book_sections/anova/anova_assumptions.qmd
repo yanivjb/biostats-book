@@ -22,6 +22,7 @@ library(tidyr)
 library(broom)
 library(forcats)
 source("../../_common.R") 
+source("../../_plot_style.R")
 
 hz_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
 
@@ -108,12 +109,13 @@ As we can see, the variance among groups differs quite substantially. So, we sho
 As in the t-test, and in all linear models, we use the normal framework to evaluate the null hypothesis proposed by an ANOVA. Of course data are rarely perfectly normal, but the data we are  examining here seem particularly far from this assumption (see @fig-notnormal). I will proceed here, not because this is the right thing to do, but simply to show you how an ANOVA works.
 
 ```{r}
-#| fig-width: 12
+#| fig-width: 8
 #| column: page-right
 #| label: fig-notnormal
 #| code-fold: true
 #| fig-cap: "Diagnostic plots for assessing ANOVA assumptions across the four Clarkia xantiana parviflora hybrid-zone populations (SR, S22, SM, S6). (A) Normal Q–Q plots of residuals for each population. The points should follow the 1:1 line if residuals are approximately normally distributed; deviations—especially at the tails—indicate departures from normality. (B) Histograms of the admixture-proportion data within each population. Both A and B show that our data includes extreme outliers (in SR, S22, and S6) and bimodality (in S22, and SM), so we should be cautious in interpreting these ANOVA results (and we may consider an alternative NHST framework)."
 #| fig-alt: "Two rows of four panels show diagnostic plots for ANOVA residuals and data from four Clarkia xantiana parviflora sites labeled SR, S22, SM, and S6.Row A shows Q–Q plots comparing residual quantiles to a normal distribution; SR’s points lie close to the diagonal line, while S22, SM, and S6 show curvature or outliers, suggesting non-normal residuals. Row B shows histograms of admixture proportions; SR and SM have tight, low-variance distributions near zero, whereas S22 and S6 show wider, slightly skewed spreads. Together these visuals illustrate how to check ANOVA’s assumptions of normality and equal variance."
+#| fig-height: 4.6
 library(patchwork)
 qq_clarkia_hz <- clarkia_hz|>
     ggplot(aes(sample = admix_proportion))+
@@ -124,6 +126,7 @@ qq_clarkia_hz <- clarkia_hz|>
 hist_clarkia_hz <- clarkia_hz|>
     ggplot(aes(x = admix_proportion))+
     geom_histogram( bins = 10, color = "white")+
+    scale_x_continuous(n.breaks = 3)+
     facet_wrap(~site, nrow = 1, scales = "free_y")
 
 qq_clarkia_hz / hist_clarkia_hz + plot_annotation( tag_levels = "A" )

@@ -14,6 +14,7 @@ library(webexercises)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ```
 
 
@@ -158,13 +159,14 @@ SR_visits |>
 #| label: fig-q
 #| fig-cap: "Use this snippet of the histogram to answer question three (left)."
 #| fig-alt: "A snippet of a histogram with data for pink-flowered genotypes on top, and white-flowered genotypes on the bottom. The x-axis ranges from one to five with twelve bars between these values, and with the numbers 1, 2, 3, 4, and 5 as x-labels. Y-values are  5, 5, 5,  2, 0, 3, 0, 2, 1, 1, 1, and 1 for pink, and 0, 3, 5, 0, 0, 1, 0, 0, 0, 0, 0, and 1  for white."
+#| fig-width: 3
+#| fig-height: 2.6
 SR_visits |>
     ggplot(aes(x = visits, fill = petal_color)) +
-    geom_vline(xintercept = 0:6, color = "white",  linewidth = 3,alpha = .5)+
+    geom_vline(xintercept = 0:6, color = "white",  linewidth = 0.9,alpha = .5)+
     geom_histogram(color = "white", binwidth = .33, show.legend = FALSE)+
     facet_wrap(~petal_color, ncol = 1)+
-    coord_cartesian(xlim = c(1.02,5), ylim = c(0,10))+
-    theme(axis.text = element_text(size=24),axis.title = element_text(size=28),strip.text =  element_text(size=28))
+    coord_cartesian(xlim = c(1.02,5), ylim = c(0,10))
 
 ```
 
@@ -235,10 +237,11 @@ SR_visits |>
 #| warning: false
 #| echo: false
 #| label: fig-q2
-#| fig-height: 10
+#| fig-height: 5
 #| column: margin
 #| fig-alt: "Two vertically stacked density plots labeled Plot A (top) and Plot B (bottom), each showing distributions of pollinator visits for pink- and white-flowered genotypes. In Plot A, the curves are jagged and sharply peaked due to low smoothing and are fully opaque, making the two groups harder to compare where they overlap. In Plot B, the curves are smoother and wider due to higher smoothing and are semi-transparent, allowing clearer visual comparison of overlap between the two distributions. Axes show number of visits on the x-axis and density on the y-axis, with a legend indicating petal color."
 #| fig-cap: "Use these density plots to answer questions four through six, below."
+#| fig-width: 3
 
 library(patchwork)
 a <- SR_visits |>
@@ -251,7 +254,7 @@ b <- SR_visits |>
     geom_density(color = "black", adjust = 3, alpha = .1)+
   ggtitle("Plot B")
 
-a/b&theme(axis.text = element_text(size=24),axis.title = element_text(size=28),legend.text =  element_text(size=24),legend.title =  element_text(size=28), legend.position = "bottom",title = element_text(size= 28))
+a/b&theme(legend.position = "bottom")
 ```
     
 
@@ -327,9 +330,8 @@ library(ggforce)
 
 SR_visits |>
     ggplot(aes(x = petal_color, y = visits)) +
-    geom_sina(size = 3,alpha = .5)+
-    stat_summary(fun.data = "mean_cl_normal", color = "red", 
-                 size = .7, linewidth = 1)
+    geom_sina(alpha = .5)+
+    stat_summary(fun.data = "mean_cl_normal", color = "red")
 ```
 
 ## What we see in these visualizations

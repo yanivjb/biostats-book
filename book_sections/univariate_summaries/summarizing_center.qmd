@@ -15,6 +15,7 @@ library(kableExtra)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
   dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
@@ -236,17 +237,17 @@ Nonparametric summaries describe the data as it is, without assuming an underlyi
 #| label: fig-mode
 #| fig-cap: "Illustration of the mode in petal areas of *parviflora* RILs. The histogram displays the distribution of petal area (mm), with the mode marked by a blue vertical line and labeled in blue text. The mode represents the most frequently occurring value in the dataset, corresponding to the tallest bar in the histogram."
 #| fig-alt: "A histogram showing the distribution of petal area (mm) in Clarkia. The x-axis represents petal area values, while the y-axis shows the count of observations. A blue vertical line and an arrow highlight the mode, the most frequently occurring value, with the word 'mode' in bold blue text above the peak."
+#| fig-width: 3
+#| fig-height: 2.6
 ggplot(gc_rils, aes(x=petal_area_mm))+
     geom_histogram(bins = 14,color = "white", alpha = .7)+
     geom_segment(x = 64, y = 19, xend = 64, yend = 0, 
-                 arrow = arrow(), 
-                 linewidth = 1, color = "blue") +
+                 arrow = arrow(length = unit(0.1, "inches")), 
+                 linewidth = 0.6, color = "blue") +
     annotate(geom = "text",x = 64, y = 21.5, label = "mode",
-             color = "blue", size = 15)+
+             color = "blue", size = 4)+
     labs(y= "count")+
-    theme(axis.title = element_text(size = 30),
-        axis.text = element_text(size = 30))+
-  scale_y_continuous(limits = c(0,23))
+    scale_y_continuous(limits = c(0,23))
 ``` 
 
 
@@ -340,7 +341,7 @@ kable(tmp, digits = 3) |>
 
 
 ```{r}
-#| fig-height: 2
+#| fig-height: 2.7
 #| echo: false
 #| message: false
 #| warning: false
@@ -348,26 +349,21 @@ kable(tmp, digits = 3) |>
 #| label: fig-dist
 #| fig-cap: "*Distributions of select traits in Clarkia datasets*. This figure shows histograms of three different variables from two datasets: Recombinant Inbred Line (RIL) populations and a hybrid zone dataset. The left panel displays the distribution of petal area (log10 mm^2)  in the RIL dataset, showing a unimodal distribution. The middle panel presents the log10-transformed petal area (log10 cm^2) in the hybrid zone dataset, which appears bimodal. The right panel illustrates the number of pollinator visits at GC in the RIL dataset, showing a highly right-skewed distribution with many zero observations."
 #| fig-alt: "A set of three histograms comparing trait distributions in Clarkia datasets. The left panel, labeled 'RIL dataset,' shows a histogram of petal area (log10 mm^2), with a unimodal distribution centered around 1.8 log10 mm^2. The middle panel, labeled 'Hybrid zone dataset,' displays a histogram of log10-transformed petal area (in log10 cm^2), appearing bimodal with peaks near -0.5 and 0.5. The right panel, also from the RIL dataset, shows pollinator visits at GC, with a strongly right-skewed distribution where most values are close to zero."
+#| fig-width: 8
 library(patchwork)
 
 a <- gc_rils |>
   ggplot(aes(x = log10(petal_area_mm)))+
   geom_histogram(bins = 10,color = "white")+
-  labs(x = "Petal area (mm^2)", title ="RIL dataset")+
-  theme(axis.title = element_text(size = 10),
-        axis.text = element_text(size = 8))
+  labs(x = "Petal area (mm^2)", title ="RIL dataset")
 
 b <-  ggplot(hz_data, aes(x = log10_avg_petal_area_sq_cm)) +
   geom_histogram(bins = 12,color = "white")+
-  labs(x = "log10 petal area (cm^2)", title = "Hybrid zone dataset")+
-  theme(axis.title = element_text(size = 10),
-        axis.text = element_text(size = 8))
+  labs(x = "log10 petal area (cm^2)", title = "Hybrid zone dataset")
 c <- gc_rils |>
   ggplot(aes(x = mean_visits))+
   geom_histogram(bins = 8,color = "white")+
-  labs(x = "Pollinator visits at GC", title ="RIL dataset")+
-  theme(axis.title = element_text(size = 10),
-        axis.text = element_text(size = 8))
+  labs(x = "Pollinator visits at GC", title ="RIL dataset")
 
 a+b+c
 ```

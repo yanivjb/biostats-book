@@ -25,6 +25,7 @@ library(tidyr)
 library(broom)
 library(forcats)
 source("../../_common.R") 
+source("../../_plot_style.R")
 
 hz_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
 
@@ -141,8 +142,7 @@ $$Y_i=\hat{Y_i}+e_i$$
 
 
 ```{r}
-#| fig-height: 3
-#| fig-width: 12
+#| fig-height: 2.4
 #| label: fig-resid
 #| echo: false
 clarkia_hz |>

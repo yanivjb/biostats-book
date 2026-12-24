@@ -15,6 +15,7 @@ library(webexercises)
 library(ggplot2)
 library(infer)
 library(tidyr)
+source("../../_plot_style.R")
 ```
 
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
@@ -119,6 +120,8 @@ Bias occurs when there is a systematic difference between your treatment groups 
 #| code-summary: "Loading, formatting, and plotting the data"
 #| column: margin
 #| label: fig-frogdata  
+#| fig-width: 3
+#| fig-height: 2.6
 library(dplyr)
 library(readr)
 library(ggforce)
@@ -133,10 +136,8 @@ frogs <- read_csv(frog_link)|>
 
 ggplot(frogs, aes(x = treatment, y = hatched.eggs, color = treatment, shape = treatment)) +
   geom_violin(show.legend = FALSE)+
-  geom_sina(show.legend = FALSE, size = 6, alpha = .6) +  # if you don't have ggforce, use geom_jitter
-  stat_summary(fun.data = mean_cl_boot, geom = "pointrange", color = "black", show.legend = FALSE,linewidth = 1.2)+
-  theme(axis.title = element_text(size = 30),
-        axis.text = element_text(size = 30))
+  geom_sina(show.legend = FALSE, alpha = .6) +  # if you don't have ggforce, use geom_jitter
+  stat_summary(fun.data = mean_cl_boot, geom = "pointrange", color = "black", show.legend = FALSE,linewidth = 0.9)
 ```
 
 

@@ -24,6 +24,7 @@ library(knitr)
 library(infer)
 library(ggplot2)
 library(forcats)
+source("../../_plot_style.R")
 ```
 
 
@@ -212,8 +213,8 @@ This is white minus pink, so be sure to enter the absolute value.
 
 ```{r}
 #| echo: false
-#| fig-height: 4
-#| fig-width: 12
+#| fig-height: 2.7
+#| fig-width: 8
 #| column: page-right
 #| label: fig-devs2 
 #| fig-cap: "Partitioning the contribution of petal color and error to admixture proportion of pink and white parviflora plants in the S22 hybrid zone."
@@ -228,7 +229,6 @@ clarkia_s22_hz <- clarkia_s22_hz |>
 base_plot <- clarkia_s22_hz |>
   ggplot(aes(x = id, y = admix_proportion, color =  petal_color))+
   geom_point()+
-  theme_light()+
   theme(axis.text.x = element_blank(), axis.ticks.x = element_blank())
 
 error <- base_plot + 
@@ -271,9 +271,7 @@ total <- base_plot +
               axis_titles = "collect",
               axes = "collect_y") &
   plot_annotation(tag_levels = "A")&
-  theme(legend.position = "bottom",
-        legend.text = element_text(size = 20),
-        legend.title = element_text(size = 20),)
+  theme(legend.position = "bottom")
 ```
 
 

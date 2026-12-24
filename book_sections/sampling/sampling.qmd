@@ -46,6 +46,8 @@ library(ggplot2)
 library(palmerpenguins)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
+trait_names <- c(herkogamy = "Herkogamy", node = "Node", petal_area = "Petal area", prop_xan = "Proportion xantiana", protandry = "Protandry")
 set.seed(5)
 ```
 
@@ -132,8 +134,8 @@ DT::datatable(saw_hz_sample, options = list(pageLength = 10))
 
 ```{r}
 #| column: margin
-#| out-width: "100%"
-#| fig-height: 10
+#| fig-width: 3
+#| fig-height: 5
 #| echo: false
 #| label: fig-paramvEst
 #| message: false
@@ -155,13 +157,10 @@ bind_rows(long_estimate, long_param) |>
   rename(trait= name)|>
   ggplot(aes(y = measure, x = value, fill = trait, alpha = measure))+
   geom_col()+
-  labs(y="")+
-  facet_wrap(~trait, scales = "free_x",ncol = 1)+
+  labs(x = NULL, y = NULL)+
+  facet_wrap(~trait, scales = "free_x", ncol = 1, labeller = as_labeller(trait_names))+
   scale_alpha_discrete(range = c(1,.5))+
-  theme(legend.position = "none",
-        axis.text = element_text(size = 20),
-        axis.title = element_text(size = 20),
-        strip.text =  element_text(size = 20))
+  theme(legend.position = "none")
 ```
 
 
@@ -192,8 +191,8 @@ We can now compare our estimates from our sample of size ten to our "true" param
 
 
 ```{r}
-#| out-width: "100%"
-#| fig-height: 10
+#| fig-width: 3
+#| fig-height: 5
 #| code-fold: true
 #| eval: false
 
@@ -204,11 +203,8 @@ bind_rows(long_estimate, long_param) |>
   rename(trait= name)|>
   ggplot(aes(y = measure, x = value, fill = trait, alpha = measure))+
   geom_col()+
-  labs(y="")+
-  facet_wrap(~trait, scales = "free_x",ncol = 1)+
+  labs(x = NULL, y = NULL)+
+  facet_wrap(~trait, scales = "free_x", ncol = 1, labeller = as_labeller(trait_names))+
   scale_alpha_discrete(range = c(1,.5))+
-  theme(legend.position = "none",
-        axis.text = element_text(size = 20),
-        axis.title = element_text(size = 20),
-        strip.text =  element_text(size = 20))
+  theme(legend.position = "none")
 ```

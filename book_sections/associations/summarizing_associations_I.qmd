@@ -19,6 +19,11 @@ Links to: [Summary](#summarizing_associations_chapter-summary_I). [Chatbot tutor
 
 
 ```{r}
+#| include: false
+source("../../_plot_style.R")
+```
+
+```{r}
 #| echo: false
 #| column: margin
 #| fig-alt: "Correlation doesn't imply causation, but it does waggle its eyebrows suggestively and gesture furtively while mouthing *look over there*."

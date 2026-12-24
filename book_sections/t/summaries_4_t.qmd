@@ -28,6 +28,7 @@ library(ggplot2)
 library(gt)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ```
 
 
@@ -123,7 +124,5 @@ range_shift |>
  geom_histogram(color = "white",
                 breaks = seq(-20,110,10))+
   geom_vline(color = "red", linewidth = 1, xintercept = 0)+
-  labs(x = "Increase in altitude (meters) per decade")+
-  theme(axis.text = element_text(size = 14),
-        axis.title = element_text(size = 18))
+  labs(x = "Increase in altitude (meters) per decade")
 ```

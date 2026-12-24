@@ -19,6 +19,7 @@ library(tidyr)
 library(broom)
 library(forcats)
 source("../../_common.R") 
+source("../../_plot_style.R")
 
 hz_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
 
@@ -87,9 +88,9 @@ hz_summary <-clarkia_hz |>
 clarkia_hz |>
   ggplot(aes(x = site, y = admix_proportion , color = site))+
   geom_boxplot(outliers = FALSE)+
-  geom_sina(size =5, alpha = .64)+
+  geom_sina(alpha = .64)+
   geom_text(data = hz_summary, aes(y = .05, label = sig_group),
-            size = 8, position = position_nudge(x = .3))+
+            size = 6, position = position_nudge(x = .3))+
   theme(legend.position = "none")
 ```
 

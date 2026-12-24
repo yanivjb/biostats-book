@@ -9,6 +9,11 @@ webr:
 ---
 
 ```{r}
+#| include: false
+source("../../_plot_style.R")
+```
+
+```{r}
 #| echo: false
 #| message: false
 #| warning: false
@@ -187,10 +192,11 @@ filter(penguins,sex == "female",species == "Chinstrap")|>
 #| message: false
 #| warning: false
 #| column: margin
-#| fig-height: 7
+#| fig-height: 3
 #| label: fig-penguin
 #| fig-cap: "**Bill depth as a function of bill length for Gentoo penguins, separated by sex.** Solid lines show the predicted values from a multiple regression model including both bill length and sex as predictors. Dashed lines show simple linear fits ignoring other predictors. The plot highlights both the overall trend with bill length and differences in mean depth between males and females."
 #| fig-alt: "Scatterplot of Gentoo penguin bill length (x-axis) versus bill depth (y-axis), colored by sex (red = female, blue = male). Each point represents an individual. Solid lines show model-predicted bill depth based on bill length and sex. Dashed lines show simple linear regression fits for each sex. Male Gentoo penguins generally have deeper bills than females, and bill depth increases slightly with bill length for both sexes."
+#| fig-width: 3
 library(ggplot2)
 library(dplyr)
 library(palmerpenguins)
@@ -203,14 +209,10 @@ gentoo_data <- penguins        |>
 lm(bill_depth_mm ~ bill_length_mm +sex, data = gentoo_data)|>
   augment() |>
   ggplot(aes(x=bill_length_mm , y=bill_depth_mm,color = sex))+
-  geom_point(size = 5, alpha = .7)+
-  geom_smooth(method = "lm",se = FALSE, linetype = "dashed",linewidth = 2)+
-  geom_smooth(aes(y = .fitted), se=FALSE, linewidth = 2)+
-  theme(legend.position = "top", 
-        axis.title  = element_text(size = 28),
-        axis.text   = element_text(size = 28),
-        legend.text = element_text(size = 28),
-        legend.title = element_text(size = 28))
+  geom_point(alpha = .7)+
+  geom_smooth(method = "lm",se = FALSE, linetype = "dashed")+
+  geom_smooth(aes(y = .fitted), se=FALSE)+
+  theme(legend.position = "top")
 ```
 
 ```{webr-r}

@@ -15,6 +15,7 @@ library(DT)
 library(webexercises)
 library(ggplot2)
 library(tidyr)
+source("../../_plot_style.R")
 ```
 
 
@@ -128,13 +129,14 @@ We address this in some detail in the next subsection!
 
 
 
-```{r} 
+```{r}
 #| warning: FALSE
 #| message: FALSE
 #| echo: FALSE
 #| label: fig-npower
 #| fig-cap: "**a)** The cumulative distribution of p-values when the null is true (left facet) and false (right facet), shown for different sample sizes. **b)** The probability of rejecting the null hypothesis as sample size increases. When the null is true (left), this probability remains constant at  α=0.05. When the null is false (right), the probability (power) increases with sample size. In this example, the null hypothesis assumes a value of 0, while the true parameter is 0.3 standard deviations away from zero in the panel on the right. [Code is available here](https://raw.githubusercontent.com/ybrandvain/3272-book-code/refs/heads/main/simple_power.R)"
 #| fig-alt: "This figure contains two panels, labeled *a* and *b.* **Panel *a*** displays the cumulative distribution of p-values across different sample sizes for two scenarios: when the null hypothesis is true and when the null hypothesis is false. Each curve is color-coded by sample size, with smaller p-values more common when the null hypothesis is false. A vertical line is drawn at p = 0.05. **Panel *b*** shows how the probability of rejecting the null hypothesis (y-axis) changes with increasing sample size (x-axis on a log2 scale). When the null hypothesis is true, the rejection probability stays at the alpha level of 0.05, while when the null hypothesis is false, the rejection probability increases as the sample size grows, illustrating increased statistical power." 
+#| fig-height: 5.6
 library(cowplot)
 sample.size <- c(2^(1:9))
 sim <- tibble(p_reject = 
@@ -150,14 +152,12 @@ acceptreject <- ggplot(sim, aes(x = sample.size, y = p_reject)) +
   geom_point(show.legend = FALSE) +
   geom_smooth(se = FALSE, show.legend = FALSE) +
   facet_wrap(~H_0) +
-  scale_x_continuous(trans = "log2") +
+  scale_x_continuous(trans = "log2", breaks = c(2, 8, 32, 128, 512)) +
   geom_hline(yintercept = 0.05, color = "purple") +
-  scale_y_continuous(limits = c(0, 1), expand = c(0, 0), breaks = c(0.05, 0.25, 0.5, 0.75, 1)) +
-  ylab(expression(P~'('~reject~null~'|'~alpha~""==0.05~')')) +
+  scale_y_continuous(limits = c(0, 1), expand = expansion(mult = c(0, .05)), breaks = c(0.05, 0.25, 0.5, 0.75, 1)) +
+  labs(x = "sample size", y = expression("P(reject null | " * alpha * " = 0.05)")) +
   ggtitle("P(reject the null)") +
-  annotation_logticks(sides = "b", base = 10, size = 0.2) +
-  theme(strip.text = element_text(size = 15, color = "blue"))+
-  geom_hline(yintercept = seq(0, 0.75, 1/4), color = "lightgrey")
+  theme(strip.text = element_text(color = "blue"), plot.title.position = "panel")
 
 p.vals <- bind_rows(
   tibble(n = rep(sample.size, each = 1000), 
@@ -173,13 +173,11 @@ p.vals <- bind_rows(
 pvalsfig <- ggplot(p.vals %>% mutate(`sample size` = factor(n)), aes(x = p, color = `sample size`)) +
   stat_ecdf(linewidth = 1) +
   facet_wrap(~H0) + 
-  scale_color_brewer(type = "seq", palette = "RdPu") +
-  xlim(c(0, 1)) + theme_light() +
-  labs(title = "P-value distribution", y = "Cumulative frequency", x = "P-value") +
+  scale_color_manual(values = colorRampPalette(c("#F4A3C1", "#49006A"))(9)) +
+  xlim(c(0, 1)) + labs(title = "P-value distribution", y = "Cumulative frequency", x = "P-value") +
   scale_x_continuous(limits = c(0, 1), expand = c(0, 0), breaks = c(0.05, 0.25, 0.5, 0.75, 1), labels = c(".05", "0.25", "0.50", "0.75", "1")) +
   geom_vline(xintercept = 0.05, color = "purple") +
-  theme(strip.text = element_text(size = 15, color = "blue"))+
-  geom_hline(yintercept = seq(0, 0.75, 1/4), color = "lightgrey")
+  theme(strip.text = element_text(color = "blue"), plot.title.position = "panel")
 
 top <- plot_grid(pvalsfig + theme(legend.position = "none"), get_legend(pvalsfig), rel_widths = c(5, 1), ncol = 2)
 bottom <- plot_grid(acceptreject, NULL, ncol = 2, rel_widths = c(5, 1))

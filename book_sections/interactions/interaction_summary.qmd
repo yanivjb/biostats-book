@@ -10,6 +10,11 @@ webr:
 
 
 ```{r}
+#| include: false
+source("../../_plot_style.R")
+```
+
+```{r}
 #| echo: false
 #| message: false
 #| warning: false
@@ -638,7 +643,7 @@ coef(penguin_interaction_model) |>
 penguins |>
   ggplot(aes(x = sex, y = body_mass, color = species)) +
   geom_jitter(width = 0.12, alpha = 0.45) +
-  stat_summary(fun = mean, geom = "point", size = 5, aes(group = 1), color = "black", alpha = .3) +
+  stat_summary(fun = mean, geom = "point", size = 3, aes(group = 1), color = "black", alpha = .3) +
   stat_summary(fun = mean, geom = "line", aes(group = 1), color = "black", linetype = 2) +
   labs(
     x = "Sex",

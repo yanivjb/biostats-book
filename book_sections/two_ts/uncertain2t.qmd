@@ -14,6 +14,7 @@ library(ggplot2)
 library(tidyr)
 library(gt)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ```
 
 
@@ -169,6 +170,8 @@ As we found in this case, the t can be quite robust to violations of assumptions
 #| fig-cap: "Bootstrap sampling distribution of the difference in mean visits (pink − white). The histogram shows 50,000 bootstrapped estimates of the mean difference; the red vertical lines mark the 95% percentile CI (here ≈ 0.5 to 1.5)."
 #| fig-alt: "A histogram of 50,000 bootstrap estimates of the difference in mean pollinator visits between pink and white RILs (pink - white). The distribution is centered near 1.0, with most mass between roughly 0.5 and 1.5. A dashed vertical line can mark the observed sample difference."
 #| label: fig-boot_x
+#| fig-width: 3
+#| fig-height: 2.6
 library(infer)
 library(tidyr)
 raw_diff <- SR_visits %>%
@@ -195,10 +198,7 @@ boot_SR_visits |>
   labs(x = "Bootstrapped diff in means\n(pink - white)",
        title = "Bootstrapped sampling\ndistribution")+
   theme(axis.text.y = element_blank(),
-        axis.title.y = element_blank(),
-        axis.text.x = element_text(size = 28),
-        axis.title.x = element_text(size = 28),
-        title = element_text(size = 32))
+        axis.title.y = element_blank())
 ```
 
 ```{r}

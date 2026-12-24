@@ -6,6 +6,11 @@
 
 
 ```{r}
+#| include: false
+source("../../_plot_style.R")
+```
+
+```{r}
 #| echo: false
 #| message: false
 #| warning: false
@@ -163,6 +168,7 @@ The bootstrap distribution is similarly limited for somewhat larger sample sizes
 #| label: fig-smallboot
 #| fig-cap: "Three different random samples of size five (top row) and their associated bootstrap distributions of the mean (bottom row). The bootstrap distributions are sparse and irregular due to the small sample size. Purple dashed lines show the 95% confidence interval for each bootstrap, and the red line shows the  actual estimated sample mean of 0.151 from a sample of size 101."
 #| fig-alt: "Three different random samples of size five (top row) and their associated bootstrap distributions of the mean (bottom row). The bootstrap distributions are sparse and irregular due to the small sample size. Purple dashed lines show the 95 percent confidence interval for each bootstrap, and the red line shows the estimate from the original sample of size 101. For two of the three samples, the 95 percent confidence interval fails to capture the true population mean, illustrating the unreliability of bootstrapping with very small samples."
+#| fig-height: 4.6
 library(patchwork)
 set.seed(34)
 sample1 <- slice_sample(gc_rils, n = 5)
@@ -193,9 +199,7 @@ plot1 <- bind_rows(mutate(sample1,sample=1),
   facet_wrap(~sample)+
   labs(x = "proportion hybrid (for each mom)",
        title = "values in sample")+
-  scale_x_continuous(labels = c("0","1/4","1/2","3/4","1"))+
-  theme(axis.text = element_text(size = 14),
-        axis.title = element_text(size = 14))
+  scale_x_continuous(labels = c("0","1/4","1/2","3/4","1"))
 plot2 <- bind_rows(mutate(boot1,sample=1),
           mutate(boot2,sample=2),
           mutate(boot3,sample=3))|>
@@ -210,9 +214,7 @@ plot2 <- bind_rows(mutate(boot1,sample=1),
     aes(xintercept = value), color = "purple", lty =2)+
   labs(x = "estimated proportion hybrid (for each bootstrap)",
        title = "bootstrap distribution")+
-  scale_x_continuous(labels = c("0","1/4","1/2","3/4","1"))+
-  theme(axis.text = element_text(size = 14),
-        axis.title = element_text(size = 14))
+  scale_x_continuous(labels = c("0","1/4","1/2","3/4","1"))
 plot1 / plot2
 ```
 

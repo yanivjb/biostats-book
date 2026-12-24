@@ -17,6 +17,7 @@ library(janitor)
 library(forcats)
 library(honestlm)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ```
 
 
@@ -108,6 +109,8 @@ You can see that we need not worry at all about multicollinearity in our model. 
 ```{r}
 #| column: margin
 #| eval: false
+#| fig-width: 3
+#| fig-height: 2.6
  rils |> 
      group_by(ril) |> 
      tally()|>
@@ -121,14 +124,14 @@ You can see that we need not worry at all about multicollinearity in our model. 
 #| label: fig-rilcounts
 #| fig-cap: "Number of locations represented for each RIL. Most RILs were measured at three or four locations, meaning rows in the data set are not fully independent."
 #| fig-alt: "Histogram showing the number of locations per Clarkia RIL. Most RILs occur in three or four locations, illustrating that multiple rows can come from the same RIL."
+#| fig-width: 3
+#| fig-height: 2.6
  rils |> 
      group_by(ril) |> 
      tally()|>
      ggplot(aes(x = n))+
      geom_histogram(binwidth = 1,color="white")+
-  labs(x = "Number of locations", y = "Number of RILs")+
-  theme(axis.title = element_text(size= 35),
-        axis.text = element_text(size= 35))
+  labs(x = "Number of locations", y = "Number of RILs")
 ```
 
 This is a problem because the model treats each row as a separate piece of information. If the same RIL appears several times, then those rows are not really separate in the same way that rows from different RILs are separate. As a result, our model may act more confident than it should: standard errors may be too small, confidence intervals may be too narrow, and p-values may be too optimistic.
@@ -154,6 +157,8 @@ Later, you may learn about [logistic regression](https://en.wikipedia.org/wiki/L
 ```{r}
 #| column: page-right
 #| eval: false
+#| fig-width: 8
+#| fig-height: 3.2
 library(ggfortify)
 lm(prop_hybrid ~ petal_area_mm + petal_color + location + asd_mm, data = rils)|>
   autoplot(nrow=1)
@@ -162,8 +167,8 @@ lm(prop_hybrid ~ petal_area_mm + petal_color + location + asd_mm, data = rils)|>
 ```{r}
 #| column: page-right
 #| echo: false
-#| fig-width: 12
-#| fig-height: 3.5
+#| fig-width: 10
+#| fig-height: 3.2
 #| label: fig-diag
 #| fig-cap: "Diagnostic plots for a linear model of proportion hybrid seeds as a function of petal area, petal color, location, and ASD."
 #| fig-alt: "Four linear model diagnostic plots. The residuals-versus-fitted plot shows banded residuals rather than a random cloud. The QQ plot shows some departure from normality, especially in the tails. The scale-location plot shows a V-shaped pattern, and the residuals-versus-leverage plot highlights a few observations with higher influence."

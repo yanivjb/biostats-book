@@ -24,6 +24,7 @@ library(tufte)
 library(kableExtra)
 library(pwr)
 source("../../_common.R")
+source("../../_plot_style.R")
 
 
 html_tag_audio <- function(file, type = c("mp3")) {
@@ -120,8 +121,8 @@ In making our RILs we did our best to mix up traits, but some trait correlations
 #| fig-cap: "The proportion of hybrid seed set in parviflora RILs is strongly associated with petal area (A). But petal area is also strongly associated with anther-stigma distance (B), which is also associated with the proportion of hybrid seed (C)."
 #| fig-alt: "Three scatterplots with fitted regression lines. Panel A shows proportion hybrid seed increasing with petal area. Panel B shows petal area increasing with anther-stigma distance. Panel C shows proportion hybrid seed increasing with anther-stigma distance. All three relationships are positive, illustrating that petal area and anther-stigma distance are correlated with each other and both are associated with hybrid seed proportion."
 #| label: fig-pairwise2
-#| fig-height: 3
-#| fig-width: 12
+#| fig-height: 3.3
+#| fig-width: 8
 library(ggplot2)
 library(ggforce)
 library(patchwork)
@@ -133,13 +134,7 @@ rils <- readr::read_csv(ril_link) |>
   dplyr::select(ril, prop_hybrid, petal_area_mm, asd_mm, location, petal_color) |>
   na.omit()
 
-small_theme <- theme(
-  legend.position = "none",
-  axis.title = element_text(size = 14),
-  axis.text  = element_text(size = 14),
-  plot.title = element_text(size = 14),
-  plot.subtitle = element_text(size = 14, face = "italic")
-)
+small_theme <- theme(legend.position = "none", axis.title = element_text(size = rel(.88)))
 
 violin_summary <- function() {
   list(

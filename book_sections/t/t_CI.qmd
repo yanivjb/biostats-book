@@ -14,6 +14,7 @@ library(webexercises)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 
 ```
 
@@ -170,17 +171,16 @@ ggplot(t_30, aes(x = t, y = prob_density)) +
 #| column: margin
 #| fig-cap: "Critical values for the t-distribution with x degrees of freedom (α= 0.05). The dashed red line shows the Z critical value (i.e. df = ∞)."
 #| fig-alt: "A scatterplot showing the critical value of the t-distribution (α = 0.05) versus degrees of freedom from 2 to 25. The critical value starts above 4 for very small degrees of freedom and steadily decreases as degrees of freedom increase, approaching about 2. A dashed red horizontal line at 1.96 shows the corresponding critical value from the normal (Z) distribution, illustrating that t critical values approach the Z value as sample size increases."
+#| fig-width: 3
+#| fig-height: 2.6
 tibble(df = 2:25,crit_val = abs((qt(.025,2:25))))|>
     ggplot(aes(x =df, y = crit_val))+
-    geom_point(size= 3)+
+    geom_point(size= 1.8)+
     labs(x = "Degrees of freedom", 
          y = "Critical value", 
          title = expression(paste("The critical value of t (",alpha ==.05,")")))+
-  theme(axis.text = element_text(size = 22),
-        axis.title = element_text(size = 24),
-        title = element_text(size = 22))+
-  geom_hline(yintercept = 1.96, linewidth =1.8, linetype = 2, color = "red")+
-  annotate(geom = "text", x = 15,y = 1.6, label= "Value from Z distribution", color = "red", size= 8)
+  geom_hline(yintercept = 1.96, linewidth =0.9, linetype = 2, color = "red")+
+  annotate(geom = "text", x = 15,y = 1.6, label= "Value from Z distribution", color = "red", size= 4)
 
 ```
 
@@ -317,7 +317,7 @@ So we do this strange thing -- we use our sample estimate and standard error to 
 
 
 
-```{r} 
+```{r}
 #| label: fig-eleva1 
 #| fig-cap: "Change in the elevation of 31 species. Data from @Chen2011. [code here](https://raw.githubusercontent.com/ybrandvain/3272-book-code/refs/heads/main/migration_plot.R). The error bar represents the t-based  95% confidence interval."
 #| fig-alt: "This plot illustrates **elevational range shifts** (in meters) in response to climate change. The **y-axis** represents the elevational range shift, with values ranging from -100 to 120 meters. Each point on the plot corresponds to a data entry, with **teal-colored points** indicating shifts that are **uphill** (above 0 meters), and **red-colored points** representing shifts that are **downhill** (below 0 meters). The points have been jittered horizontally to improve visibility and reduce overlap. A **dashed horizontal line** at **y = 0 meters** serves as a reference point to separate uphill shifts from downhill shifts. Two labels are positioned next to the groups of points: a teal *uphill* label near the points above the zero line, and a red *downhill* label near the points below the zero line. The plot also includes a **vertical error bar** at x = 0, showing the mean and confidence interval for the elevational range shifts."
@@ -325,25 +325,24 @@ So we do this strange thing -- we use our sample estimate and standard error to 
 #| warning: false
 #| echo: false
 #| column: margin
+#| fig-width: 3
+#| fig-height: 3
 range_shift_file <- "https://whitlockschluter3e.zoology.ubc.ca/Data/chapter11/chap11q01RangeShiftsWithClimateChange.csv"
 range_shift <- read_csv(range_shift_file) %>%
   mutate(x = "", uphill = elevationalRangeShift > 0)
 
 ggplot(range_shift, aes(x = 0, y = elevationalRangeShift)) +
-  geom_jitter(aes(color = uphill), width = .05, height = 0, size = 5, alpha = .7,show.legend = FALSE) +
+  geom_jitter(aes(color = uphill), width = .05, height = 0, size = 1.8, alpha = .7,show.legend = FALSE) +
   geom_hline(yintercept = 0, lty = 2) +
-  stat_summary(fun.data = "mean_cl_normal",linewidth = 2, size = .4, geom = "errorbar",width = .05) +
-  theme(axis.title.x = element_blank())+
+  stat_summary(fun.data = "mean_cl_normal",linewidth = 0.9, geom = "errorbar",width = .05) +
   geom_label(data = . %>% group_by(uphill)%>% 
                summarise(elevationalRangeShift = mean(elevationalRangeShift)) %>% 
                mutate(x = -.15, label = c("downhill","uphill"),
                       elevationalRangeShift = c(-50,50)), 
-             aes(label = label,x=x, color = uphill),  show.legend = FALSE,size = 12)+
+             aes(label = label,x=x, color = uphill),  show.legend = FALSE,size = 4)+
   coord_cartesian(xlim = c(-.25,.25), ylim = c(-120,120))+
   theme(axis.text.x = element_blank(), 
-        axis.title.x = element_text(size = 25),
-        axis.text.y = element_text(size = 21), 
-        axis.title.y = element_text(size = 25,angle = 90),
+        axis.title.y = element_text(angle = 90),
         axis.ticks.x = element_blank(),
         axis.line.x = element_blank(), 
         axis.line.y = element_blank(),

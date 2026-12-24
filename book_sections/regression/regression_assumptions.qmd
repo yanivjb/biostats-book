@@ -14,6 +14,7 @@ library(DT)
 library(infer)
 library(ggforce)
 library(webexercises)
+source("../../_plot_style.R")
 ```
 
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
@@ -197,9 +198,11 @@ augmented_hybrid_lm  |>
 #| fig-cap: "A residuals vs fitted plot from our data. If the relationship was linear, there would be no discernible patterns in these points."
 #| fig-alt: "Scatterplot with fitted values on the x-axis and residuals on the y-axis. Points are not randomly scattered around zero. A blue smooth line starts near zero, dips below zero for intermediate fitted values, and then rises at higher fitted values. A band of points slopes downward below zero, while several large positive residuals appear above the main cloud. The pattern suggests nonlinearity or structure not captured by the model."
 #| label: fig-resid_fitted
+#| fig-width: 3
+#| fig-height: 2.6
 ggplot(augmented_hybrid_lm,  aes(x = .fitted, y = .resid)) +
-  geom_point(size = 4)+
-  geom_smooth(se = FALSE, linewidth = 2) +                                labs(title = "Residuals vs Fitted")+theme(axis.title = element_text(size = 28), axis.text = element_text(size =28),title = element_text(size =28))
+  geom_point(size = 1.8)+
+  geom_smooth(se = FALSE, linewidth = 0.9) +                                labs(title = "Residuals vs Fitted")
 ```
 
 The residual vs fitted plot (@fig-resid_fitted) shows the fitted value, $\hat{Y_i}$, on the x-axis, and the residual, $e_i$, on the y-axis. Ideally, we should see no patterns at all in these data. The curvature of the blue trend line and the distinct downward slope of the set of points in @fig-resid_fitted suggest that this model does not fully fit the data. The set of points with that distinct downward slope are all plants with zero hybrid seeds. Later in this book we will see how to model such data. For now however, these issues are noticeable, but not severe. 
@@ -226,12 +229,13 @@ ggplot(augmented_hybrid_lm,  aes(x = .fitted, y = .resid)) +
 #| fig-cap: "The Scale-Location plot from our model. If residual variance was equal across predicted values, points would randomly deviate about a flat line."
 #| fig-alt: "Scatterplot with fitted values on the x-axis and the square root of the absolute standardized residuals on the y-axis. A blue smooth line rises from left to right, showing that the size of residuals tends to increase with fitted values. Several high points appear at intermediate and high fitted values. This pattern suggests heteroscedasticity, meaning residual variance is not constant across the range of predictions."
 #| label: fig-scale_loc
+#| fig-width: 3
+#| fig-height: 2.6
 
 ggplot(augmented_hybrid_lm,  aes(x = .fitted, y = sqrt(abs(.std.resid)))) +
-  geom_point(size = 4)+
-  geom_smooth(se = FALSE, linewidth = 2) + 
-  labs(title = "Scale-Location")+
-  theme(axis.title = element_text(size = 28), axis.text = element_text(size =28),title = element_text(size =28))
+  geom_point(size = 1.8)+
+  geom_smooth(se = FALSE, linewidth = 0.9) + 
+  labs(title = "Scale-Location")
 ```
 
 The Scale-Location plot (@fig-scale_loc) shows the fitted value, $\hat{Y_i}$, on the x-axis, and the square-root of the absolute value of the residuals (divided by the standard deviation in residuals) on the y-axis. While that y-axis  is a mouthful, it simply communicates how far data are from their predicted value. If the variance of the residual does not change with the prediction (as assumed in linear regression), we should see a cloud of points. Noticeable trends in the best-fit line suggest heteroscedasticity. The positive slope in @fig-scale_loc informs us that the variance in residuals increases with the predicted value. Again, this violation of assumption is real and worth noting, but does not necessarily invalidate any linear regression-based analysis.
@@ -260,13 +264,14 @@ ggplot(augmented_hybrid_lm,  aes(x = .fitted, y = sqrt(abs(.std.resid)))) +
 #| fig-cap: "A Q-Q plot from the model. If residuals were normally distributed data points would roughly land along the one-to-one line."
 #| fig-alt: "Q-Q plot comparing model residuals to theoretical normal quantiles. The points deviate from the diagonal reference line, especially in the upper right tail, where several points rise far above the line. The lower and middle residuals also show curvature rather than following a straight line. This indicates that the residuals are not approximately normally distributed." 
 #| label: fig-qq-y
+#| fig-width: 3
+#| fig-height: 2.6
 
 augmented_hybrid_lm |>
   ggplot( aes(sample = .resid)) +
-  geom_qq(size = 4)+
-  geom_qq_line(linewidth = 2) + 
-  labs(title = "Normal Q-Q")+
-  theme(axis.title = element_text(size = 28), axis.text = element_text(size =28),title = element_text(size =28))
+  geom_qq(size = 1.8)+
+  geom_qq_line(linewidth = 0.9) + 
+  labs(title = "Normal Q-Q")
 ```
 
 
@@ -293,7 +298,7 @@ As noted above, you would rarely write the code (like I did) to make these diagn
 #| message: false
 #| warning: false
 #| label: fig-diagnostic
-#| fig-width: 12
+#| fig-width: 10
 #| fig-height: 3.2
 #| column: page-right 
 #| fig-cap: "All three diagnostic plots shown above, plus the Residuals vs Leverage plot which shows if any data points have a particularly large influence on our model."

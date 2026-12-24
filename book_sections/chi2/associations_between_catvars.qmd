@@ -22,6 +22,7 @@ library(stringr)
 library(shinylive)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
@@ -202,7 +203,7 @@ all_perms |>
   ggplot(aes(x = stat))+
   geom_histogram(bins = 9, color = "white")+
   geom_vline(xintercept = 10.1, color = "firebrick")+
-  annotate(x = 8,y =6000,color = "firebrick", geom = "label",   label = "observed~chi^2",  parse = TRUE, size = 6)+
+  annotate(x = 8,y =6000,color = "firebrick", geom = "label",   label = "observed~chi^2",  parse = TRUE, size = 4)+
 labs(x = expression(chi^2), title = "Permutation based null distribution")
 ```
 

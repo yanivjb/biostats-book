@@ -15,6 +15,7 @@ library(ggplot2)
 library(broom)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
@@ -102,8 +103,8 @@ wide_LB_SR <- lb_sr_data |>
 
 ```{r}
 #| echo: false
-#| fig-height: 4.5
-#| fig-width: 13
+#| fig-height: 2.8
+#| fig-width: 8
 #| label: fig-paired1
 #| column: page-right
 #| fig-cap: "**(A)** Unpaired view: Hybridization proportion for each RIL at Lower Breckenridge (LB) and Sawmill Road (SR), with means ± 95% confidence intervals shown. **(B) Paired view:** Each line connects the same RIL grown at both sites. **(C)** The distribution of differences in hybridization rate for each RIL between sites (SR – LB). The red horizontal error bar shows the 95% confidence interval of the mean difference."
@@ -120,11 +121,8 @@ plot_a <- ggplot(lb_sr_data, aes(x = location, y = prop_hybrid, color = location
                geom = "errorbar", 
                color = "black",
                width = .3)+
-  stat_summary(fun.data = "mean_cl_normal", color = "black", geom = "point", size =3)+
-  theme(legend.position = "bottom", 
-        legend.text = element_text(size = 18), 
-        legend.title = element_text(size = 18),
-        title = element_text(size=18))+
+  stat_summary(fun.data = "mean_cl_normal", color = "black", geom = "point", size =2.2)+
+  theme(legend.position = "bottom")+
   labs(title = "Unpaired")+
   guides(color = guide_legend(override.aes = list(size = 4)))
 
@@ -148,10 +146,7 @@ plot_b <- ggplot(wide_lb_sr, aes(x = location, y = prop_hybrid)) +
   geom_line(aes(group = ril, color = bigger),linewidth = .3)+
   theme(legend.position = "bottom",
         axis.text.y = element_blank(),
-        axis.title.y = element_blank(), 
-        legend.text = element_text(size = 18), 
-        legend.title = element_text(size = 18),
-        title = element_text(size=18) )+
+        axis.title.y = element_blank())+
      guides(color = guide_legend(override.aes = list(linewidth =2)))+
   labs(title = "Paired")
 
@@ -159,8 +154,7 @@ plot_c <- wide_LB_SR |>
   ggplot(aes(x = diffs))+
   geom_histogram(bins = 10, color = "white",alpha = .4)+
   labs(x = "Difference (SR - LB)", title = "Difference in hybridization",y="count")+
-  theme(legend.position = "bottom",
-        title = element_text(size=18) ) +
+  theme(legend.position = "bottom") +
   geom_errorbar(aes(xmin = -0.11535736, xmax = 0.02348236, y = -2),
                 color = "red",linewidth =1, width = 2.5)
  
@@ -188,12 +182,12 @@ But we're not looking for a perfect normal distribution. We want the data to be 
 #| label: fig-qq_diffs
 #| fig-cap: "QQ-plot of differences in hybridization (Sawmill Road – Lower Breckenridge)."
 #| fig-alt: "A quantile-quantile plot with theoretical quantiles on the x-axis and observed quantiles of within-RIL hybridization differences on the y-axis. Most points fall close to the straight reference line, suggesting that the differences are approximately normal."
+#| fig-width: 3
+#| fig-height: 2.6
 
 ggplot(wide_LB_SR, aes(sample = diffs))+
-  geom_qq(size = 4)+
+  geom_qq()+
   geom_qq_line()+
-  theme(axis.text = element_text(size = 24),title  = element_text(size = 24),
-        axis.title = element_text(size = 24),subtitle  = element_text(size = 18))+
   labs(title = "QQ-plot", subtitle = "Difference in hybridization",
        x = "Theoretical quantile", y= "Observed (SR - LB)")
 ```

@@ -209,6 +209,7 @@ library(ggplot2)
 library(tidyr)
 library(ggforce)
 source("../../_common.R") 
+source("../../_plot_style.R")
 bind_rows(
   tibble(x = rnorm(50, mean = 12, sd = 4))|>
     mutate( y = rnorm(50, x^4,sd = 120)/1e4,
@@ -223,7 +224,7 @@ tibble(x = rnorm(30, mean = 12, sd = 4))|>
   mutate( y = rnorm(30, 12 +x/10,sd = 2),
         dataset = "d"))|>
   ggplot(aes(x=x,y=y))+
-  geom_point(size= 3, alpha = .6)+
+  geom_point(size= 2.2, alpha = .6)+
   geom_smooth(method = "lm")+
   facet_wrap(~dataset, scales = "free")
 ```
