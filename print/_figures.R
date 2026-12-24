@@ -30,7 +30,7 @@ source(file.path(PRINT_ROOT, "_plot_style.R"))
   if (g %in% c("GeomText", "GeomLabel")) { a$size <- 2.75; a$family <- BOOK_FONT; a$lineheight <- 0.95; if (g == "GeomLabel") l$geom_params$label.size <- 0 }
   else if (g == "GeomPointrange") { a$size <- 0.28; a$linewidth <- 0.65 }
   else if (g %in% c("GeomPoint", "GeomSina")) {
-    a$size <- 0.75 * c(a$size, 1.5)[1]; if (isTRUE(a$shape %in% 21:25)) { a$size <- a$size * 1.1; a$stroke <- 0.35 }
+    if (is.null(l$mapping$size)) a$size <- 0.75 * c(a$size, 1.5)[1]; if (isTRUE(a$shape %in% 21:25)) { a$size <- a$size * 1.1; a$stroke <- 0.35 }
     if (!is.null(a$alpha)) a$alpha <- max(a$alpha, 0.55)
   }
   else if (g %in% c("GeomBar", "GeomCol")) a$linewidth <- 0.25
@@ -58,6 +58,7 @@ source(file.path(PRINT_ROOT, "_plot_style.R"))
   if (!is.null(m$x) && !is.null(m$colour) && identical(rlang::as_label(m$x), rlang::as_label(m$colour))) add$legend.position <- "none"   # the axis says it
   p$layers <- lapply(p$layers, .book_layer)
   sc <- p$scales$clone()
+  for (s in sc$scales) if ("size" %in% s$aesthetics && is.function(s$palette)) local({ pal <- s$palette; s$palette <- function(...) 0.6 * pal(...) })
   for (s in sc$scales) if (any(c("colour", "fill") %in% s$aesthetics) && is.function(s$palette)) local({
     pal <- s$palette; s$palette <- function(...) .book_colour(pal(...))
   })
@@ -67,6 +68,8 @@ source(file.path(PRINT_ROOT, "_plot_style.R"))
     if (is.logical(v)) for (z in sc$scales) if (k %in% z$aesthetics && inherits(z$labels, "waiver")) z$labels <- function(x) ifelse(as.logical(x), "Yes", "No")
     if (is.logical(v) && length(unique(v)) == 1) add$legend.position <- "none"
   }
+  picks <- function(map) any(vapply(map[intersect(names(map), c("colour", "fill", "size"))], function(q) grepl("==|%in%", rlang::as_label(q)), TRUE))
+  if (picks(m) || any(vapply(p$layers, function(l) picks(l$mapping), TRUE))) add$legend.position <- "none"            # one point picked out: the caption says which
   if (isTRUE(attr(p$theme, "complete"))) { p$theme$text$family <- BOOK_FONT; p$theme$text$size <- getOption("book.text") }      # theme_void() and the like
   if (length(add)) p <- p + do.call(ggplot2::theme, add)
   p

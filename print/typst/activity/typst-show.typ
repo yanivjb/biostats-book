@@ -3,6 +3,7 @@
 #show: style.with(title: "$title$", subtitle: "$subtitle$", author: "$for(by-author)$$it.name.literal$$sep$, $endfor$",
   margin: (x: 0.9in, top: 0.9in, bottom: 0.7in), width: 8in, cover-fill: pink, compact: true)
 #set par(justify: false, leading: 0.65em, spacing: 0.95em)
+#set math.equation(numbering: none)
 #show link: it => if type(it.dest) == str { text(fill: rgb("#33591f"), it) } else { it }
 #set enum(indent: 1.1em)
 #show heading: set text(font: sans, weight: 600)

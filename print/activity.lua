@@ -4,4 +4,5 @@ local function strip(s)
   return s
 end
 return {{ Str = function(e) local t = strip(e.text); if t ~= e.text then return pandoc.Str(t) end end,
+          CodeBlock = function(c) c.text = c.text:gsub("^%s*\n", ""); return c end,
           HorizontalRule = function() return {} end }}
