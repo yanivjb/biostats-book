@@ -69,6 +69,7 @@ convert <- function(x, prefix, n = 0) {          # x: lines; n: concept checks s
     if (grepl("^:::+\\s*$", l)) { in_ex <- FALSE; next }
     if (grepl("^\\s*-{3,}\\s*$", l)) { need_label <- in_ex && !own; next }
     if (grepl("^Try these questions!", l)) next
+    if (grepl("^\\*?Enjoy this video", l)) next                                      # the video itself is only online
     if (grepl("<textarea", l)) {                 # a box to type in becomes lines to write on
       ask <- c(ask, trimws(gsub("</?html>|<textarea.*</textarea>", "", l)), "", typ("#write-lines(5)"), ""); next
     }
