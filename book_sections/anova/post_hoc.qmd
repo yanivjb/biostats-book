@@ -37,7 +37,7 @@ clarkia_hz <- read_csv(hz_link)|>
 
 **Motivating Scenario:** You rejected ANOVA’s null hypothesis that all group means are equal, but you’re still not happy. You want to know which groups differ!
 
-**Learning Goals: By the end of this subchapter, you should be able to:**
+**Learning Goals: By the end of this section, you should be able to:**
 
 * Distinguish between planned and unplanned (post hoc) comparisons.
 * Conduct and interpret post hoc tests in R using functions such as [`TukeyHSD()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TukeyHSD.html), [`glht()`](https://search.r-project.org/CRAN/refmans/multcomp/html/glht.html), and [`games_howell_test()`](https://search.r-project.org/CRAN/refmans/rstatix/html/games_howell_test.html).
@@ -85,7 +85,7 @@ include_graphics("../../figs/linear_models/anova/bad.png")
  
 ---
 
-While not fully meaningless, the outputs of the pipeline below can often be misleading, and should be ignored for multi-group comparisons. Hopefully the rows are familiar by now:   
+While not fully meaningless, the outputs of the pipeline above can often be misleading, and should be ignored for multi-group comparisons. Hopefully the rows are familiar by now:   
 
 -  **Estimate**:  The estimated coefficient for that term in the model. For `(Intercept)`, it's the mean of the reference group. For the other groups, this coefficient represents the deviation from this mean.      
 -  **Std. Error**: Is the uncertainty in this estimated value.   

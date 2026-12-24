@@ -377,7 +377,7 @@ If we want a range where we expect a new observation of $Y$ to fall, conditional
 #| message: false
 #| warning: false
 #| label: fig-pred
-#| fig-cap: "95% prediction interval (in light purple) for the hybrid proportion as a function of petal area data set." 
+#| fig-cap: "95% prediction interval (in light purple) for the hybrid proportion as a function of petal area." 
 #| fig-alt: "Scatterplot of proportion hybrid seed against petal area in square millimeters for Clarkia RILs. Petal area ranges from about 35 to 100 mm², and proportion hybrid seed ranges from 0 to 1. Many points lie at zero across most of the petal-area range, while other points are spread between about 0.1 and 1.0. A blue fitted regression line slopes upward slightly, suggesting higher predicted hybrid seed proportion for larger petals. A narrow gray confidence band surrounds the fitted line, while a much wider purple prediction interval extends from below zero to above much of the observed data. The purple interval is widest near the ends of the petal-area range and includes biologically impossible negative proportions."
 
 augment(hybrid_lm,   interval = "prediction") |>

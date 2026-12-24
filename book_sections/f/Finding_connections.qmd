@@ -34,7 +34,7 @@ clarkia_hz <- read_csv(hz_link)|>
 **Motivating Scenario:**
 You earlier saw how to compare two groups with a two-sample t-test. Then we just basically did the same thing as an ANOVA. Now, you are curious about the relationship between these approaches and why they give the same answer.
 
-**Learning Goals: By the end of this subchapter, you should be able to:**
+**Learning Goals: By the end of this section, you should be able to:**
 
 * Explain why a two-sample t-test and a one-way ANOVA with two groups are mathematically equivalent.
 * Describe how **t** and **F** statistics are related and what each measures.
@@ -109,7 +109,7 @@ lm(admix_proportion ~ petal_color, data = clarkia_hz) |>
 
 - Additionally, when we have two groups, the F value  equals the t-value squared. In this case ($76.539 = 8.7486^2$). This is because:
    - The Mean Square Groups equals the squared difference between group means, weighted by sample size. That is, Mean Square Groups is: $\frac{(\bar{x}_1-\bar{x}_2)^2}{\frac{1}{n_1}+\frac{1}{n_2}}$
-   - The Mean Square Error equals the pooled variance, $s^2_p$ (seecode below).
+   - The Mean Square Error equals the pooled variance, $s^2_p$ (see code below).
    - So $F=\frac{(\bar{x}_1-\bar{x}_2)^2}{s^2_p\Big(\frac{1}{n_1}+\frac{1}{n_2}\Big)}$ and $t=\frac{\bar{x}_1-\bar{x}_2}{SE_p}$, where $SE_p = \sqrt{s^2_p\Big(\frac{1}{n_1}+\frac{1}{n_2}\Big)}$. Squaring $t$ gives $F$.
 
 ```{r}

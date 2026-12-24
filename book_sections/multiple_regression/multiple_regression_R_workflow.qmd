@@ -790,7 +790,7 @@ emmeans(full_model, ~ species) |>
 
 ### Summarizing uncertainty
 
-Here, I will only use the [`model_based`](https://easystats.github.io/modelbased/) and the related [`parameters`](https://easystats.github.io/parameters/) (both in the [`easystats`](https://easystats.github.io/easystats/) family of packages) packages to summarize uncertainty. This deviation from the text just shows you other ways to do things! Pick your favorite.
+Here, I will only use the [`modelbased`](https://easystats.github.io/modelbased/) and the related [`parameters`](https://easystats.github.io/parameters/) (both in the [`easystats`](https://easystats.github.io/easystats/) family of packages) packages to summarize uncertainty. This deviation from the text just shows you other ways to do things! Pick your favorite.
 
 - Uncertainty in model coefficients:
 

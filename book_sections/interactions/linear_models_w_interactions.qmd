@@ -110,11 +110,11 @@ lm(prop_hybrid ~ petal_color + petal_area_mm, data = rils)$coef|> round(digits =
 So, for example, to find the predicted proportion of hybrid seeds for a pink-flowered RIL with a petal area of $100\ \text{mm}^2$:  
 
 - We start with the intercept (0.0070).     
-- We add one hundred times the coefficient for petal area ($100 \times 0.0036$) equals 0.367.   
+- We add one hundred times the coefficient for petal area ($0.0070 + 100 \times 0.0036 = 0.367$).   
 - We do not include a petal color coefficient because pink was the reference level.  
 To find the predicted proportion of hybrid seeds for a white-flowered RIL with a petal area of $100mm^2$, 
 
-- We  add the coefficient for `petal_colorwhite` to our previous prediction for a predicted proportion of $0.367 - 0.180 =  0.187$. 
+- We  add the coefficient for `petal_colorwhite` to our previous prediction for a predicted proportion of $0.367 - 0.181 =  0.186$. 
 
 ### Building models with interactions with `lm()`
 
@@ -259,7 +259,7 @@ The same idea applies to interactions between two categorical explanatory variab
 #| column: page-right
 #| label: fig-2catinteract
 #| fig-height: 2.7
-#| fig-cap: "Proportion of hybrid seed for pink- and white-petaled RILs across planting locations. Points show individual RILs, error bars summarize each group, and dashed lines connect the group means within each location. Data are facetted by location."
+#| fig-cap: "Proportion of hybrid seed for pink- and white-petaled RILs across planting locations. Points show individual RILs, error bars show ± 1 standard error, and dashed lines connect the group means within each location. Data are facetted by location."
 #| fig-alt: "Four faceted plots show proportion of hybrid seed for pink- and white-petaled RILs at different planting locations. Individual points are jittered within each petal-color group, with black error bars and a dashed line connecting the group means. Pink-petaled RILs have substantially higher mean hybrid seed proportion than white-petaled RILs at most locations, but the two means are much closer at Upper Sawmill."
 #| fig-width: 8
 ggplot(rils, aes(x = petal_color, 
@@ -619,7 +619,7 @@ For example, we find the expected proportion of hybrid seeds for a RIL with a pe
 
 It is very hard to visualize more than two continuous variables. It is even harder to spot nonlinear trends in such cases. Rather than forcing all three variables into one plot, let's try making the problem easier.
 
-I usually turn one of the continuous predictors into an ordinal variable, and then visually compare slopes. For example, in @fig-quantint, I break anther stigma into quartiles. I then compare the relationship between petal area and the proportion of hybrid seed across ASD quartiles. @fig-quantint shows a slope near zero for the bottom two quartiles, but a sharp slope for larger values of ASD. Thus, while this does not perfectly reproduce  our model, it is giving interaction. 
+I usually turn one of the continuous predictors into an ordinal variable, and then visually compare slopes. For example, in @fig-quantint, I break anther stigma distance into quartiles. I then compare the relationship between petal area and the proportion of hybrid seed across ASD quartiles. @fig-quantint shows a slope near zero for the bottom two quartiles, but a sharp slope for larger values of ASD. Thus, while this does not perfectly reproduce  our model, it is giving interaction. 
 
 
 
@@ -649,6 +649,6 @@ rils|>
 
 ---
 
-My biological interpretation of this result is as follows. I suspect that this pattern does not primarily reflect a direct effect of ASD. But, because asd is associated with petal color, plants with large asd are more likely pink. Thus, @fig-quantint is just  @fig-interactDATA   in a trench coat. 
+My biological interpretation of this result is as follows. I suspect that this pattern does not primarily reflect a direct effect of ASD. But, because ASD is associated with petal color, plants with large ASD are more likely pink. Thus, @fig-quantint is just  @fig-interactDATA   in a trench coat. 
 
 

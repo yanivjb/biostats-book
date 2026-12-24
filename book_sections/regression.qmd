@@ -84,7 +84,7 @@ gc_rils <- readr::read_csv(ril_link) |>
 
 
 
-<article class="drop-cap">As biologists, we are often interested in whether one measurement can help predict another. Do plants with larger flowers receive more pollinator visits? Do larger animals produce more offspring? Does temperature predict growth rate? In these cases, we aren't comparing groups, but rather we ask how variation in an explanatory numeric variable is associated with variation in the response. Lucky for us, the linear model framework can naturally accommodate such cases.   In this section, we will investigate how well petal area predicts the proportion of hybrid seeds on parviflora RILs planted at the GC field site.</article><br>  
+<article class="drop-cap">As biologists, we are often interested in whether one measurement can help predict another. Do plants with larger flowers receive more pollinator visits? Do larger animals produce more offspring? Does temperature predict growth rate? In these cases, we aren't comparing groups, but rather we ask how variation in an explanatory numeric variable is associated with variation in the response. Lucky for us, the linear model framework can naturally accommodate such cases.   In this chapter, we will investigate how well petal area predicts the proportion of hybrid seeds on parviflora RILs planted at the GC field site.</article><br>  
 
 ## Why not an ANOVA?   
 
@@ -173,7 +173,7 @@ gc_rils|>
 
 
  
-A linear regression circumvents these issues by directly modeling the response variable as a function of the numeric explanatory variable (@fig-regression). Thus, each observation gets its own prediction, and the petal-area term uses only one degree of freedom: the slope (Table 3). As a result, we have both a slightly greater model sum of squares than the categorical case, and a much larger model mean square, so we now strongly reject the null hypothesis (Table 4)!
+A linear regression circumvents these issues by directly modeling the response variable as a function of the numeric explanatory variable (@fig-regression). Thus, each observation gets its own prediction, and the petal-area term uses only one degree of freedom: the slope (Table 3). As a result, we have both a greater model sum of squares than the categorical case, and a much larger model mean square, so we now strongly reject the null hypothesis (Table 4)!
 
 
 ```{r}

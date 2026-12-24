@@ -43,7 +43,7 @@ Linear models provide a unified framework for estimating the expected value (i.e
 
 :::tutor
 
-Please interact with this custom chatbot ([**ChatGPT link here**](https://chatgpt.com/g/g-6832957bbc8c81919f589ce7f76f92a3-linear-models-tutor), [**Gemini link here**](https://gemini.google.com/gem/1gFu959BjAbqhMPLJzAao_ObIxdfLzH8Y?usp=sharing)). I have made to help you with this chapter. I suggest interacting with at least ten back-and-forths to ramp up  and then stopping when you feel like you got what you needed from it. 
+Please interact with this custom chatbot ([**ChatGPT link here**](https://chatgpt.com/g/g-6832957bbc8c81919f589ce7f76f92a3-linear-models-tutor), [**Gemini link here**](https://gemini.google.com/gem/1gFu959BjAbqhMPLJzAao_ObIxdfLzH8Y?usp=sharing)). I have made it to help you with this chapter. I suggest interacting with at least ten back-and-forths to ramp up  and then stopping when you feel like you got what you needed from it. 
 
 :::
 
@@ -68,7 +68,7 @@ Try these questions! By using the R environment you can work without leaving thi
 
 ---
 
-**Q2**  Consider the `R` code and output below. The `(Intercept)` describes: `r longmcq(c( answer = "The mean bill depth of penguins in this dataset.", "The mean bill depth of all penguins.", "The mean bill depth of penguins of the \"reference level\" species.", "The expected bill depth if all the predictors are set zero."))`
+**Q2)**  Consider the `R` code and output below. The `(Intercept)` describes: `r longmcq(c( answer = "The mean bill depth of penguins in this dataset.", "The mean bill depth of all penguins.", "The mean bill depth of penguins of the \"reference level\" species.", "The expected bill depth if all the predictors are set zero."))`
 
 ```{r}
 #| message: false
@@ -95,7 +95,7 @@ lm(bill_length_mm~species, penguins)
 
 
 ```{webr-r}
-# Use this are for calculations
+# Use this area for calculations
 # This is about understanding concepts
 # So do not run linear models here.
 
@@ -146,7 +146,7 @@ filter(penguins,sex == "female",species == "Chinstrap")|>
 ```
 
 ```{webr-r}
-# Use this are for calculations
+# Use this area for calculations
 # This is about understanding concepts
 # So do not run linear models here.
 # Calculate correlation, r, as: r = cov(x,y) / (sd(x)*sd(y))
@@ -265,7 +265,7 @@ library(palmerpenguins)
    - **General linear model form**:  $\hat{Y}_i = f(\text{explanatory variables}_i)$. 
    - **Linear combination form**:  $\hat{Y}_i = b_0 + b_1 x_{1,i} + b_2 x_{2,i} + \dots + b_k x_{k,i}$.    
 - **Intercept (`b₀`)**: The expected value of the response when all explanatory variables are zero (sometimes called $a$). 
-- **Slope (`b₁`)**: The expected change   $\hat{y}_i$ with change in the predictor.     
+- **Slope (`b₁`)**: The expected change in  $\hat{y}_i$ with change in the predictor.     
    - *For numeric predictor:* The expected change in the response for a one-unit increase in a numeric explanatory variable. $b_1 = \text{cov}_{x,y}/\sigma^2_x$.   
    - *For binary predictor:* The difference in the mean of non-reference and reference level.  
 - $x_{1,i}$ The value of explanatory variable, $1$, in individual $i$.    
@@ -294,7 +294,7 @@ library(palmerpenguins)
 #### 📈 **Building Linear Models**
 
 - **[`lm()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html)**: Fits linear models. Syntax: `lm(response ~ explanatory, data = dataset)`.
-- **[`augment()`](https://broom.tidymodels.org/reference/augment.lm.html)** *([broom])*: Adds predictions and residuals to your dataset for easy exploration.
+- **[`augment()`](https://broom.tidymodels.org/reference/augment.lm.html)** *([broom](https://broom.tidymodels.org/))*: Adds predictions and residuals to your dataset for easy exploration.
 - **[`sigma()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/sigma.html)** Find the residual standard deviation from a linear model.  
 
 ---

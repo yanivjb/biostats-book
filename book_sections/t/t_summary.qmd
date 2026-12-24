@@ -116,9 +116,9 @@ Try these questions! By using the R environment you can work without leaving thi
 #| code-fold: true
 #| fig-height: 5.4
 #| code-summary: "Code for the plots below"
-#| fig-cap: "**Paired differences in hyena “giggles” by dominance status.** Each pair comprises one dominant and one subordinate hyena. Left: raw paired measurements with lines connecting each pair. Right: the within-pair difference (subordinate − dominant); points above 0 indicate more giggling by subordinates. The black point shows the mean difference with a 95% CI. Most pairs show positive differences, consistent with subordinates giggling more on average. (Data redrawn from Mathevon et al. 2010.)"
+#| fig-cap: "**Paired differences in hyena “giggles” by dominance status.** Each pair comprises one dominant and one subordinate hyena. Top: raw paired measurements with lines connecting each pair. Bottom: the within-pair difference (subordinate − dominant); points above 0 indicate more giggling by subordinates. The black point shows the mean difference with a 95% CI. Most pairs show positive differences, consistent with subordinates giggling more on average. (Data redrawn from Mathevon et al. 2010.)"
 #| column: margin
-#| fig-alt: "Two side-by-side panels. Left: A slopegraph with two x-axis categories - \"dominant\" and \"subordinate\" - showing paired hyenas’ giggle measures. Each pair is connected by a line; most lines slope upward (teal), indicating the subordinate giggles more; a few slope slightly downward (red), indicating the dominant giggles more. Right: A dot plot of the difference per pair (subordinate minus dominant) jittered horizontally around a single x-position. A horizontal reference line at 0 marks no difference. Most points are above 0 (teal); two are below 0 (red). A black point with a vertical error bar shows the mean difference and its 95% CI, which lies entirely above 0. Annotations label \"Subordinate laughs more\" for positive values and \"Dominant laughs more\" for negative values."
+#| fig-alt: "Two stacked panels. Top: A slopegraph with two x-axis categories - \"dominant\" and \"subordinate\" - showing paired hyenas’ giggle measures. Each pair is connected by a line; most lines slope upward (teal), indicating the subordinate giggles more; a few slope slightly downward (red), indicating the dominant giggles more. Bottom: A dot plot of the difference per pair (subordinate minus dominant) jittered horizontally around a single x-position. A horizontal reference line at 0 marks no difference. Most points are above 0 (teal); two are below 0 (red). A black point with a vertical error bar shows the mean difference and its 95% CI, which lies entirely above 0. Annotations label \"Subordinate laughs more\" for positive values and \"Dominant laughs more\" for negative values."
 #| label: fig-giggles
 #| fig-width: 3
 # Load necessary libraries
@@ -308,7 +308,7 @@ qt(p = 0.025, df = 8, lower.tail = FALSE)
 
 ---
 
-**Q9.** Given the answers to *Q7* and *Q8* do you think the difference between subordinates and dominants is "statistically significant" (i.e. would you reject the null) at the $\alpha = 0.05$ level? `r longmcq(c(answer = "Yes, because t is greater than the critical value.", "No, because t is greater than the critical value","we can't know this until we find our p-value."))`
+**Q9.** Given the answers to *Q6* and *Q8* do you think the difference between subordinates and dominants is "statistically significant" (i.e. would you reject the null) at the $\alpha = 0.05$ level? `r longmcq(c(answer = "Yes, because t is greater than the critical value.", "No, because t is greater than the critical value","we can't know this until we find our p-value."))`
 
 ---
 

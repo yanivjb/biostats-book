@@ -46,7 +46,7 @@ clarkia_hz <- read_csv(hz_link)|>
 **Motivating Scenario:**  You know that many statistical models are simply a type of linear model. How can we think about an ANOVA as a linear model and interpret the coefficients from this model?   
 
 
-**Learning Goals: By the end of this subchapter, you should be able to:**    
+**Learning Goals: By the end of this section, you should be able to:**    
 
 1. Recognize that ANOVA is a special case of a linear model.  
 
@@ -159,7 +159,7 @@ clarkia_hz |>
 
 ```
 
-Recall that [`broom`](https://broom.tidymodels.org/index.html)'s [`augment()`](https://broom.tidymodels.org/reference/augment.lm.html) function in the [`broom`](https://broom.tidymodels.org/index.html) package shows $\hat{Y_i}$ as the `.fitted` column, and the residuals as the `.resid` column: 
+Recall that [`broom`](https://broom.tidymodels.org/index.html)'s [`augment()`](https://broom.tidymodels.org/reference/augment.lm.html) function shows $\hat{Y_i}$ as the `.fitted` column, and the residuals as the `.resid` column: 
 
 ```{r}
 #| eval: false
@@ -242,7 +242,7 @@ data <- data |>
   mutate(x = fct_relevel(x, "<REF LEVEL>"))
 ```
  
-Now you try! Changing the reference level of `group` to `control` in the `plant_growth` data. Then run the relevant linear model.
+Now you try! Change the reference level of `group` to `control` in the `plant_growth` data. Then run the relevant linear model.
 
 ```{webr-r}
 # load packages: 

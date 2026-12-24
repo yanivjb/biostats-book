@@ -51,7 +51,7 @@ gc_rils <- ril_data |>
 **Motivating Scenario:**  
 You are beginning to think about statistical models, and want to use something you understand well to ramp you up to more complex models.
 
-**Learning Goals: By the end of this subchapter, you should be able to:**
+**Learning Goals: By the end of this section, you should be able to:**
 
 1. **Interpret residuals in a simple model.**  
    - Define and calculate residuals: the difference between observed values and model predictions.
@@ -66,6 +66,7 @@ You are beginning to think about statistical models, and want to use something y
 ---
 
 OPTIONAL: **Understand that the mean minimizes the sum of squared residuals.**  
+
    - And understand what the sentence above means.  
 
 
@@ -176,7 +177,7 @@ ggplotly(prop_hybrid_plot)
 
 
 
-You can use the [`augment()`](https://broom.tidymodels.org/reference/augment.lm.html) function in the [`broom`](https://broom.tidymodels.org/) package to see predictions and residuals. The code to the right uses this capability to calculate the sum of squared residuals, while the code below shows (some of) the output from [`augment()`](https://broom.tidymodels.org/reference/augment.lm.html). 
+You can use the [`augment()`](https://broom.tidymodels.org/reference/augment.lm.html) function in the [`broom`](https://broom.tidymodels.org/) package to see predictions and residuals. The code further down uses this capability to calculate the sum of squared residuals, while the code below shows (some of) the output from [`augment()`](https://broom.tidymodels.org/reference/augment.lm.html). 
 
 
 ```{r}
@@ -252,7 +253,7 @@ lm(prop_hybrid ~ 1, data = gc_rils) |>
 
 
 
-**So there are numerous ways to use `R` calculate the residual standard deviation (aka residual standard error) -- a classic description of how well the model fits the data.**
+**So there are numerous ways to use `R` to calculate the residual standard deviation (aka residual standard error) -- a classic description of how well the model fits the data.**
 
 :::aside
 Of course, because we have a model with only a mean at the moment the residual standard deviation is just the standard deviation: `gc_rils |> summarise(sd(prop_hybrid))`: `r gc_rils |> summarise(sd(prop_hybrid)) |>pull() |> round(digits =4)`.

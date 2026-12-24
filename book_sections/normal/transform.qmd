@@ -43,7 +43,7 @@ gc_rils <- ril_data |>
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
 **Motivating scenario:**   After looking at your data you can tell it's pretty far from normal. You know that simply ignoring this violation could lead to incorrect conclusions. What do you do? Data transformation is a valid way to change the shape of your data so that it better meets the assumptions of your statistical model.
 
-**Learning goals:** By the end of this chapter you should be able to:   
+**Learning goals:** By the end of this section you should be able to:   
 
 
 1. Explain the primary reasons for transforming data in statistical analysis.   
@@ -54,7 +54,7 @@ gc_rils <- ril_data |>
 
 
 
-# Transforming Data    
+## Transforming Data    
 
 Because the normal distribution is so common, and because the Central Limit Theorem is so useful, many statistical approaches are built on the assumption of some form of normality. However, sometimes data are too far from normal to be modeled as if they are normal. Other times, certain characteristics of the data's distribution may break other assumptions of statistical tests. When this happens, we have a few options:
 
@@ -63,7 +63,7 @@ Because the normal distribution is so common, and because the Central Limit Theo
 3. We can use or develop tools to model the data based on their actual distribution.  
 4. We can use robust and/or nonparametric approaches.  
 
-We have already discussed option 1 at length, and will return to options 3 and 4 later in the term. Here we visit option 2, transformation, in which we change the shape of our data. This builds on our earlier [introduction to transformation](#changing_shape).
+We have already discussed option 1 at length, and will return to options 3 and 4 later in the book. Here we visit option 2, transformation, in which we change the shape of our data. This builds on our earlier [introduction to transformation](#changing_shape).
 
 ### Rules for Legitimate Transformations   
 
@@ -84,7 +84,7 @@ There are several common transformations that can make data more normal, dependi
 
 | Name | Formula               | What type of data? |
 | ---- | --------------------- | ------------------ |
-| Log  | $(Y'=\log(Y+\epsilon))$ | Right-skewed       |
+| Log  | $Y'=\log(Y+\epsilon)$ | Right-skewed       |
 | Square-root | $Y'=\sqrt{Y+1/2}$             | Right skewed       |
 | Reciprocal  | $Y'=1/Y$                      | Right skewed       |
 | Arcsine     | $\displaystyle p'=arcsin[\sqrt{p}]$ | Proportions   |

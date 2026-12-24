@@ -86,7 +86,7 @@ NOBODY CARES!!! That question is dumb!!! I will not calculate it for the interce
 We will first use a t-based approach to test the null of a slope of zero. Remember the steps of a t-based test
 
 1. Calculate t as the distance, in standard errors, between our estimate and the null.      
-2. Find the p-value as the area in both tails of the t-distribution that is as extreme as, or more extreme than, the observed t-value. Because t is symmetric we usually take the absolute value of t and multiply the area on right tail by two to find the total area. 
+2. Find the p-value as the area in both tails of the t-distribution that is as extreme as, or more extreme than, the observed t-value. Because t is symmetric we usually take the absolute value of t and multiply the area in the right tail by two to find the total area. 
 3. Reject the null if p < 0.05.  
 
 
@@ -144,7 +144,7 @@ This p-value means that, if the true slope were zero, about 0.036% of repeated s
 
 ### Interpreting `R`'s output
 
-Of course, we don't need to do these calculations, R does them for us. We can see this from either the [`summary()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html) function in base R or [`broom`](https://broom.tidymodels.org/)'s [`tidy()`](https://generics.r-lib.org/reference/tidy.html) function. Today we'll do the latter, as [`tidy()`](https://generics.r-lib.org/reference/tidy.html) returns less clutter than [`summary()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html). 
+Of course, we don't need to do these calculations, R does them for us. We can see this from either the [`summary()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html) function in base R or [`broom`](https://broom.tidymodels.org/)'s [`tidy()`](https://generics.r-lib.org/reference/tidy.html) function. Here we'll do the latter, as [`tidy()`](https://generics.r-lib.org/reference/tidy.html) returns less clutter than [`summary()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html). 
 
 ```{r}
 #| eval: false
@@ -165,7 +165,7 @@ The second row, with term `petal_area_mm` describes the slope. The tidy output p
 ```{r}
 #| label: fig-varpartregression 
 #| code-fold: true
-#| code-summary: "Code for a the variance decomposition plot in the margin."
+#| code-summary: "Code for the variance decomposition plot in the margin."
 #| fig-cap: "An ANOVA framework for linear regression. </br></br>**A)** shows the difference between each observation, $Y_i$, and the mean $(\\overline{Y})$ which is the basis for calculating the total sum of squares $(SS_{total})$. </br></br>**B)** shows the difference between each predicted value $(\\widehat{Y_i})$ and the mean $(\\overline{Y})$ which is the basis for calculating the model sum of squares $(SS_{model})$. </br></br>**C)** shows the difference between each observation $(Y_i)$ and its predicted value $(\\widehat{Y_i})$, which is used to calculate the error sum of squares $(SS_{error})$."
 #| fig-height: 6
 #| fig-width: 3
@@ -215,7 +215,7 @@ The code below uses the output of [`broom`](https://broom.tidymodels.org/)'s [`a
 - `MS_model` as $MS_\text{model}  = SS_\text{model} / DF_\text{model}$. 
 - `MS_error` as $MS_\text{error}  = SS_\text{error} / DF_\text{error}$.   
 - `F` as $F = MS_\text{model}/MS_\text{error}$.   
-- `p` as the area more extreme than the observed F. This requires MS_model and MS_error. Because F must be positive, we only look at the right tail of its distribution and do not multiply by two to find p.
+- `p` as the area more extreme than the observed F. This requires df_model and df_error. Because F must be positive, we only look at the right tail of its distribution and do not multiply by two to find p.
 
 
 ```{r}

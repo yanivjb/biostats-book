@@ -53,7 +53,7 @@ Links to: [Summary](#regression_summary_chapter-summary). [Chatbot tutor](#regre
 ## Chapter summary {#regression_summary_chapter-summary}    
 A linear regression is a linear model that describes a numeric response variable as a function of a numeric explanatory variable. It estimates the intercept, $a$, and the slope, $b$. Together with an individual’s value for the explanatory variable, $X_i$, these parameters give the model’s expected value for that individual’s response: $\hat{Y_i} = a + bX_i$. The difference between what we observed and what the model predicted is called the residual.
 
-The slope tells us how much we expect $Y$ to change for a one-unit increase in $X$. Correlation answers a slightly different question: how tightly do $X$ and $Y$ move together along a straight-line trend? This chapter works through these ideas, shows how to fit linear regressions in R, and,  how to interpret regression results.
+The slope tells us how much we expect $Y$ to change for a one-unit increase in $X$. Correlation answers a slightly different question: how tightly do $X$ and $Y$ move together along a straight-line trend? This chapter works through these ideas, shows how to fit linear regressions in R, and how to interpret regression results.
 
 
 
@@ -183,7 +183,7 @@ data_1_lm |>
 
 **Q7)** We find the intercept of `r tidy(data_1_lm )|> slice(1)|> pull(estimate)|>round(digits = 3)`. The associated p-value is very small (`r tidy(data_1_lm)|> slice(1)|> pull(p.value)|>round(digits = 5)`). Why don't we care about this p-value?   `r longmcq(c("Because this p-value is so small, that it is probably wrong.",answer = "Because we cannot have negative visits, the fact that we have some RILs with no visits and some hybrids already destroys the implied biological null hypothesis."," Because p-values are the probability of the data given a model, and we want to know about the probability of the model given the data.", "Tricked you, we do care."))`
 
-**Q8)** Imagine we observed a RIL that received half a visit (on average) per an observation session. Predict its proportion hybrid seeds (include three places past the decimal, or type NO if you are not comfortable making a prediction). `r fitb(0.339, num = TRUE, tol = .001)`
+**Q8)** Imagine we observed a RIL that received half a visit (on average) per observation session. Predict its proportion hybrid seeds (include three places past the decimal, or type NO if you are not comfortable making a prediction). `r fitb(0.339, num = TRUE, tol = .001)`
 
 `r hide()`
 
@@ -194,7 +194,7 @@ data_1_lm |>
 
 `r unhide()`
 
-**Q9)** Imagine we observed a RIL that received three visits (on average) per an observation session. Predict its proportion hybrid seeds (include four places past the decimal, or type NO if you are not comfortable making a prediction). `r fitb("NO")`
+**Q9)** Imagine we observed a RIL that received three visits (on average) per observation session. Predict its proportion hybrid seeds (include four places past the decimal, or type NO if you are not comfortable making a prediction). `r fitb("NO")`
 
 `r hide()`
 

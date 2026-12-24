@@ -130,7 +130,7 @@ lm(Petal.Length ~ Sepal.Width, data = iris) %>%
   tidy()                                                                                                                                  %>% mutate_at(2:4, round,digits=3)%>% mutate(p.value = p.value* c(10^17,10^8), p.value =round(p.value, digits = 2), p.value = paste(p.value,c("x 10^-17", "x 10^-8")))%>% gt()
 ```
 
-However, looking at the data reveals that this model is pretty bad. As you can see in  @fig-modelview. The overall negative relationship is driven by differences between three clusters (which we know to correspond to species). Within each cluster, the relationship appears positive.
+However, looking at the data reveals that this model is pretty bad. As you can see in  @fig-modelview, the overall negative relationship is driven by differences between three clusters (which we know to correspond to species). Within each cluster, the relationship appears positive.
 
 ```{r}
 #| label: fig-modelview
@@ -274,7 +274,7 @@ Linear models assume that residuals and their variance are independent of predic
 
 The **Residuals vs Fitted** plot is useful for identifying patterns in residuals that may indicate issues such as non-linearity, missing predictors, or systematic biases in the model. In this plot, the x-axis represents the model's predicted values, while the y-axis shows the residuals. Ideally, the residuals should appear as a random scatter around zero, with no discernible patterns, indicating no systematic deviations. Clear patterns in the residuals, as seen in the left panel of @fig-residloc1, suggest potential problems with the model. 
 
-While heteroscedasticity (non-constant variance) can be observed in the Residuals vs Fitted plot—for example, larger residual variance for higher fitted values, as shown in the left panel of @fig-residloc2 -- the **Scale-Location** plot is specifically designed to highlight this issue. This plot focuses on the magnitude of the residuals rather than their direction by plotting the square root of the standardized residuals on the y-axis. Similar to the Residuals vs Fitted plot, a random scatter of points in the Scale-Location plot suggests the model fits well. However, a clear pattern, such as the linear trend in the right panel of @fig-residloc2, would indicate heteroscedasticity.
+While heteroscedasticity (non-constant variance) can be observed in the Residuals vs Fitted plot—for example, larger residual variance for higher fitted values, as shown in the left panel of @fig-residloc2 -- the **Scale-Location** plot is specifically designed to highlight this issue. This plot focuses on the magnitude of the residuals rather than their direction by plotting the square root of the absolute standardized residuals on the y-axis. Similar to the Residuals vs Fitted plot, a random scatter of points in the Scale-Location plot suggests the model fits well. However, a clear pattern, such as the linear trend in the right panel of @fig-residloc2, would indicate heteroscedasticity.
 
 
 
@@ -375,11 +375,11 @@ Unlike  $R^2$ , the adjusted  $R^2$  can **decrease** as we add parameters, indi
 
 - **AIC penalizes the log-likelihood.** Specifically, AIC is calculated as:  
 $$2\times\left((k+1) - \ln(\widehat{L})\right)$$
-  where $k$  is the number of parameters in the model (e.g. the slope and intercept), the `+1` accounts for the residual variance (which we also estimate), and $\ln(\widehat{L})$ is the log-likelihood of the model. A lower AIC indicates a model that better balnces fit and complexity. In general, a decrease in AIC of **at least 2** (approximately equivalent to a two-standard-error improvement when adding one parameter) is considered evidence to prefer the model with more parameters. 
+  where $k$  is the number of parameters in the model (e.g. the slope and intercept), the `+1` accounts for the residual variance (which we also estimate), and $\ln(\widehat{L})$ is the log-likelihood of the model. A lower AIC indicates a model that better balances fit and complexity. In general, a decrease in AIC of **at least 2** (approximately equivalent to a two-standard-error improvement when adding one parameter) is considered evidence to prefer the model with more parameters. 
   
 R is happy to calculate these values for us. The adjusted $R^2$ value is provided from the `summary()`function, and the `AIC()` function will return the AIC of your model. Even better, the `glance()` function in the `broom` package gives us these values and more.  
 
-Say we were interested in comparing our model predicting petal length as a function of iris species to a model which included both species and Sepal. We can write down the two models in @fig-modeclomp: 
+Say we were interested in comparing our model predicting petal length as a function of iris species to a model which included both species and Sepal Width. We can write down the two models in @fig-modeclomp: 
 
 ```{r}
 species_only_model   <- lm(Petal.Length ~ Species,data = iris)
@@ -390,7 +390,7 @@ glance(species_and_SW_model)                                                    
 
 We can see here that there is statistical evidence to prefer  the model with Sepal Width and Species over the model with just species -- the adjusted $R^2$ has increased and the AIC went down by more than twenty units!
 
-**Note** this does not mean we should necessarily choose the model with Sepal Length in addition to species. We should think about our goals and priorities when making a model. In this case  adding  this additional parameter explains an additional one percent of  the variation in Petal Length. Another way to say this is that an overwhelming proportion of the variance in petal length is attributable to variation between species. So if you are looking for a short petal  getting one from *Iris setosa* would be a pretty safe bet. But if you want your predictions to be even more accurate, knowing sepal width would help. 
+**Note** this does not mean we should necessarily choose the model with Sepal Width in addition to species. We should think about our goals and priorities when making a model. In this case  adding  this additional parameter explains an additional one percent of  the variation in Petal Length. Another way to say this is that an overwhelming proportion of the variance in petal length is attributable to variation between species. So if you are looking for a short petal  getting one from *Iris setosa* would be a pretty safe bet. But if you want your predictions to be even more accurate, knowing sepal width would help. 
 
 :::warning 
 Just because metrics like AIC or adjusted $R^2$ favor one model does not mean it is universally "better." Choosing a model depends on many factors: does it reflect the biological process? Does it fit assumptions? Is it simpler or easier to interpret? Does it predict future data more accurately? Better should refer to "better for what." Always consider the specific goals of your analysis.
@@ -407,7 +407,7 @@ Just because metrics like AIC or adjusted $R^2$ favor one model does not mean it
 
 
 
-Rather than relying solely on simple measures of significant model improvement (e.g., AIC, BIC, adjusted  $R^2$ , etc.), we are often more practically interested in how well our model predicts new data. This is challenging because we typically have access only to our existing data. But we can approximate this task by building models using a portion of the data and seeing how well we can predict the "hold-out" data that the model was not trained on. This "cross-validation" is especially usefull in evaluating if a  model has *overfit* the data.
+Rather than relying solely on simple measures of significant model improvement (e.g., AIC, BIC, adjusted  $R^2$ , etc.), we are often more practically interested in how well our model predicts new data. This is challenging because we typically have access only to our existing data. But we can approximate this task by building models using a portion of the data and seeing how well we can predict the "hold-out" data that the model was not trained on. This "cross-validation" is especially useful in evaluating if a  model has *overfit* the data.
 
 
 ### Leave one out cross validation
@@ -450,10 +450,10 @@ a+b+c
 
 To evaluate the performance of these models, we conducted leave-one-out cross-validation (LOOCV). In LOOCV, we: 
 1. Build a model with all but one data point.
-2. Use this model to "predict" the value of the repsonse variable for this "held out" observation.  
+2. Use this model to "predict" the value of the response variable for this "held out" observation.  
 3. We find the difference between the actual value and the prediction and square it (aka the squared error). 
 4. Do this for all data points. 
-5. Finf the root-mean squared error as the square root of the average of the mean squared error over all held out data points
+5. Find the root-mean squared error as the square root of the average of the squared errors over all held out data points
 
 
 Here's how you can do this with R's `caret` package:  
@@ -518,16 +518,16 @@ train(
 #| label: fig-loocv
 #| echo: false
 #| column: page-right
-#| fig-cap: "**Leave-one-out cross-validation for models of the admixture proportion in six *Clarkia xantiana* populations.** The animation loops accross all populations, leaving one out at a time.  (large red point). It fits the model to the remaining populations, and predicts the left-out population (red ✕). Admixture as a function of variance in spring precipitation, and  admixture as a function of northing are shown in the top and bottom panels, respectively. The **Middle panels** show squared prediction error for each focal population, and the **Right panels** track the running root mean squared error (RMSE) as we loop over hold-outs. The dashed line shows the RMSE for the intercept only model as a reference."
+#| fig-cap: "**Leave-one-out cross-validation for models of the admixture proportion in six *Clarkia xantiana* populations.** The animation loops across all populations, leaving one out at a time.  (large red point). It fits the model to the remaining populations, and predicts the left-out population (red ✕). Admixture as a function of variance in spring precipitation, and  admixture as a function of northing are shown in the top and bottom panels, respectively. The **Middle panels** show squared prediction error for each focal population, and the **Right panels** track the running root mean squared error (RMSE) as we loop over hold-outs. The dashed line shows the RMSE for the intercept only model as a reference."
 #| fig-alt: "Animated figure with two rows of three panels, cycling through six frames, one for each Clarkia population left out (GC, GRW, SAW, S7, S22, SM). Top row: admixture proportion versus variance in spring precipitation. Bottom row: admixture proportion versus northing in km. In each left panel, the left-out population is a large red point, a black line is fit to the remaining five, and a red X marks that line's prediction, with a red vertical segment showing the error. Middle panels are bar charts of squared prediction errors, one bar added per frame. Right panels show the running RMSE as a line rising or falling as each population is added, with a dashed horizontal line at 0.150 for an intercept-only model. In the top row, errors stay small and the running RMSE ends at 0.049, well below the dashed line. In the bottom row, errors are large for GC and especially S22, and the running RMSE ends at 0.151, about the same as the intercept-only model."
 include_graphics("../figs/linear_models/model_evaluation/loocv_precip_vs_northing.gif")
 ```
 
 ---
 
-Our leave-one-out cross validation (illustrated in @fig-loocv) shows that a model using only `precip_spring_var` does a good job of predicting the "help-out" observation. By contrast, a model with only `northing` does no better at predicting the "hold-out" than that intercept-only model. This is sobering, as we did reject the null in in the "northing only" model. 
+Our leave-one-out cross validation (illustrated in @fig-loocv) shows that a model using only `precip_spring_var` does a good job of predicting the "hold-out" observation. By contrast, a model with only `northing` does no better at predicting the "hold-out" than that intercept-only model. This is sobering, as we did reject the null in the "northing only" model. 
 
-[Bu-bu-bu-but wait it gets worse](https://www.youtube.com/watch?v=7ADgCeYJMN4), a model with both `northing` and `precip_spring_var` are predicts of held-out data **worse** than the  `precip_spring_var` only model (@fig-rmse). 
+[Bu-bu-bu-but wait it gets worse](https://www.youtube.com/watch?v=7ADgCeYJMN4), a model with both `northing` and `precip_spring_var` predicts held-out data **worse** than the  `precip_spring_var` only model (@fig-rmse). 
 
 
 
@@ -547,16 +547,16 @@ tibble(predictor = c("intercept","precip_spring_var","northing","precip_spring_v
 
 Leave-one-out cross-validation is useful, but it is best  for small datasets like the admixture analysis above. This is because it becomes computationally expensive for larger datasets (we need to run it as many times as there are observations). This computational expense is also not particularly well-spent -- because each training set is very similar (only one observation excluded in each iteration), models are highly correlated,  so you don't get much bang out of that extra computation. 
 
-$k$-fold cross-validation splits the dataset into $k$  groups (or "folds"). We train the model on $(k-1)$ "folds" and tested on the remaining fold. We repeat this process $k$  times, each time leaving out a different fold as the test set. We then average results across all folds.  $k$-fold CV provides a more robust estimate of model performance. $k$-fold cross validation uses less compute. than leave one out cross validation, and the training sets differ more substantially across folds.
+$k$-fold cross-validation splits the dataset into $k$  groups (or "folds"). We train the model on $(k-1)$ "folds" and test on the remaining fold. We repeat this process $k$  times, each time leaving out a different fold as the test set. We then average results across all folds.  $k$-fold CV provides a more robust estimate of model performance. $k$-fold cross validation uses less compute than leave one out cross validation, and the training sets differ more substantially across folds.
 
 :::aside
-**Leave-one-out cross validation** is a special class of "k-fold cross validation" where $k = n-1$.
+**Leave-one-out cross validation** is a special class of "k-fold cross validation" where $k = n$.
 :::
 
 
 
 
-Because leave-one-out cross validation is a special case of k-forl cross validation (see aside above), the code for $k$-fold cross-validation in R's [`caret`](https://topepo.github.io/caret/) package is basically identical to that for LOOCV. The only difference is that with $k$-fold cross validation, you specify `trainControl(method = "cv", number = K)`, where `K` is the number of folds. By convention, $K = 10$ is most common.
+Because leave-one-out cross validation is a special case of k-fold cross validation (see aside above), the code for $k$-fold cross-validation in R's [`caret`](https://topepo.github.io/caret/) package is basically identical to that for LOOCV. The only difference is that with $k$-fold cross validation, you specify `trainControl(method = "cv", number = K)`, where `K` is the number of folds. By convention, $K = 10$ is most common.
 
 As in leave one out cross validation you can compare  performance of more complex to simpler models with k fold cross validation, to see whether a more complex model makes better or worse predictions than a simpler model.
 

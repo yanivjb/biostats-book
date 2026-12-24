@@ -512,7 +512,7 @@ include_url("https://www.youtube.com/embed/9EwUl6gyVGQ?si=qVBTVAJ6dRSDlKC9")
 :::tutor
 
 
-Please interact with this custom chatbot ([**ChatGRPT link here**](https://chatgpt.com/g/g-690a6a2ef9c48191ab07696d60a694f4-interaction-tutor), [Gemini link here](https://gemini.google.com/gem/1lfaqYKjjJF0V9iTaf9lvpsC8JgBzLzAb?usp=sharin)). I have made to help you with this chapter. I suggest interacting with at least ten back-and-forths to ramp up  and then stopping when you feel like you got what you needed from it. 
+Please interact with this custom chatbot ([**ChatGPT link here**](https://chatgpt.com/g/g-690a6a2ef9c48191ab07696d60a694f4-interaction-tutor), [Gemini link here](https://gemini.google.com/gem/1lfaqYKjjJF0V9iTaf9lvpsC8JgBzLzAb?usp=sharing)). I have made it to help you with this chapter. I suggest interacting with at least ten back-and-forths to ramp up  and then stopping when you feel like you got what you needed from it. 
 
 :::
 
@@ -735,7 +735,7 @@ emmeans(penguin_interaction_model, pairwise ~ species)$contrasts
 
 **Q11)** Why does *emmeans()* warn that the sex comparison "may be misleading due to involvement in interactions"? `r longmcq(c(  "Because sex cannot be included in a model with species.", "Because the sex effect is not statistically significant.",  answer = "Because the estimated sex difference is averaged over species, even though the sex difference differs somewhat among species.",  "Because emmeans() cannot calculate contrasts for categorical variables."))`
 
-**Q12)** With the caveat above in mind, is it reasonable to say that males are heavier than females? `r longmcq(c("No, because any interaction makes main effects meaningless.",  answer = "Yes, but we should also say that the size of the male-female difference varies among species.",  "Yes, and the interaction means the male-female difference is exactly the same in every species.",  "No, because female Gentoo penguins have a greater body mass than male chinstrap penguins."))`
+**Q12)** With the caveat above in mind, is it reasonable to say that males are heavier than females? `r longmcq(c("No, because any interaction makes main effects meaningless.",  answer = "Yes, but we should also say that the size of the male-female difference varies among species.",  "Yes, and the interaction means the male-female difference is exactly the same in every species.",  "No, because female Gentoo penguins have a greater body mass than male Chinstrap penguins."))`
 
 **Q13)** The *female - male* contrast from *emmeans(penguin_interaction_model, pairwise ~ sex)* estimates `r longmcq(c("The sex difference for reference group (Adelie penguins) only.", answer = "The sex difference averaged over species.", "The sex:species interaction term."))`
 
@@ -798,7 +798,7 @@ emmeans(penguin_interaction_model, pairwise ~ species)$contrasts
 
 - `modelbased::estimate_means(model, by = ...)` estimates model-based means or predictions.
 
-- `modelbased::estimate_slopes(model, trend = ..., by = ...)` estimates slopes within levels or values of another predictor.
+- `modelbased::estimate_slopes(model, slope = ..., by = ...)` estimates slopes within levels or values of another predictor.
 
 - `geom_smooth(method = "lm")` plots fitted linear-model relationships, including separate fitted lines when data are grouped.
 :::

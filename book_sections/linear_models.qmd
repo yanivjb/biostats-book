@@ -53,7 +53,7 @@ You want to move beyond simply plotting and summarizing associations and start m
 <article class="drop-cap">Reality is messy. There's too much going on to notice everything at once. That's why we make models — simplified, abstract descriptions of the world — that help us focus on patterns we care about. Models aren't perfect copies of reality — they leave things out — and that's the point. A good model keeps what's important and ignores the rest. In statistics, models help us summarize what we observe, understand relationships,  make predictions, and even allow us to test hypotheses.</br></br></article>
 
 
-In this section, we'll introduce statistical models as simplified descriptions of the world. You'll notice that you're already familiar with some simple models. For example, the mean and variance provide a basic model for a single numeric variable, while a conditional mean and pooled variance describe a numeric response variable with a categorical explanatory variable. 
+In this chapter, we'll introduce statistical models as simplified descriptions of the world. You'll notice that you're already familiar with some simple models. For example, the mean and variance provide a basic model for a single numeric variable, while a conditional mean and pooled variance describe a numeric response variable with a categorical explanatory variable. 
 
 
 ### Scientific & statistical models revisited: The *Clarkia* case study
@@ -97,7 +97,7 @@ To make this more concrete, we may aim to predict the number of pollinator visit
 
 ## Assumptions, Caveats and our limited ambitions 
 
-In this section, we focus on building and interpreting linear models as descriptions of data. 
+In this chapter, we focus on building and interpreting linear models as descriptions of data. 
 
 But, it should leave us well positioned to evaluate the uncertainty in estimates from linear models, test null hypotheses and the like. Because we're just introducing linear models here, we will save the important questions about what makes a linear model reasonable, and evaluate if a model meets its assumptions until later in the book. 
 
@@ -124,7 +124,7 @@ Throughout this chapter we will model a single response variable -- the proporti
 
 
 :::learnmore
-**OPTIONAL / ADVANCED, FOR MATH NERDS:**.  If you have a background in linear algebra, it might help to see a linear model in matrix notation. 
+**OPTIONAL / ADVANCED, FOR MATH NERDS:**  If you have a background in linear algebra, it might help to see a linear model in matrix notation. 
 
 The first matrix below is known as the  *design matrix*. Each row corresponds to an individual, and each entry in the $i$th row corresponds to that individual's value for a given explanatory variable. We take the dot product of this matrix and our estimated parameters to get the predictions for each individual. The equation below has $n$ individuals and $k$ explanatory variables. Note that every individual has a value of 1 for the intercept.
 
