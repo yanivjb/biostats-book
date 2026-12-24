@@ -186,7 +186,7 @@ The code below demonstrates how to [`filter()`](https://dplyr.tidyverse.org/refe
 
 
 ```{=typst}
-#grid(columns: (1fr, 0.9in), gutter: 0.8em, align: horizon, [
+#grid(columns: (1fr, 0.95in), gutter: 0.8em, align: horizon, [
 ```
 
 ```r
@@ -198,7 +198,7 @@ penguins             |>
 ```
 
 ```{=typst}
-], [#qr-note("qr/practice-shuffling.png", "Run it online")])
+], [#qr-note("qr/practice-shuffling.svg", "Run it online")])
 ```
 
 

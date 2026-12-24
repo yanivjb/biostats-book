@@ -157,7 +157,7 @@ clarkia_s22_hz <- read_csv(hz_link)|>
 
 
 ```{=typst}
-#grid(columns: (1fr, 0.9in), gutter: 0.8em, align: horizon, [
+#grid(columns: (1fr, 0.95in), gutter: 0.8em, align: horizon, [
 ```
 
 ```r
@@ -168,7 +168,7 @@ glimpse(clarkia_s22_hz)
 ```
 
 ```{=typst}
-], [#qr-note("qr/practice-f.png", "Run it online")])
+], [#qr-note("qr/practice-f.svg", "Run it online")])
 ```
 
 

@@ -4,7 +4,7 @@ if (!isTRUE(l10n_info()$`UTF-8`)) invisible(Sys.setlocale("LC_CTYPE", "C.UTF-8")
 PRINT_ROOT <- normalizePath(getwd())
 PRINT_SITE <- "https://yanivjb.github.io/biostats-book/"
 
-source(file.path(PRINT_ROOT, "print/_figures.R"))
+source(file.path(PRINT_ROOT, "print/_figures.R")); source(file.path(PRINT_ROOT, "print/_stamp_qr.R"))
 # Interactive (webR) chunks listed in code-and-tables.yml run as ordinary R chunks in print, so their results can be printed.
 local({
   p <- knitr::all_patterns
@@ -17,15 +17,23 @@ local({
 
 rel_from_here <- function(path) as.character(fs::path_rel(path, getwd()))
 
-# A QR code for a short, permanent link (go/<slug>), which redirects to `target`.
+# Every QR code has a short name (print/qr/names.tsv) and the address q/<name>/ on the website, which forwards to the page.
+# A name never changes once it is printed. A new code gets the chapter's letters and the next number.
+.qr_letters <- c(sampling = "sam", uncertainty = "unc", nhst = "nhs", shuffling = "shu", study_design = "des", linear_models = "lin", normal = "nor", t = "t", two_ts = "2t", f = "f", anova = "aov",
+                 regression = "reg", multiple_regression = "mul", interactions = "int")
+qr_name <- function(slug) {
+  f <- file.path(PRINT_ROOT, "print/qr/names.tsv"); n <- utils::read.delim(f, header = FALSE, colClasses = "character", quote = "")
+  if (slug %in% n$V1) return(n$V2[match(slug, n$V1)])
+  here <- c(tryCatch(knitr::current_input(dir = TRUE), error = function(e) NULL), slug); at <- names(.qr_letters)[vapply(names(.qr_letters), function(k) any(grepl(paste0("(/|-)", k, "(/|\\.qmd|$)"), here)), TRUE)]
+  p <- if (length(at)) .qr_letters[[at[1]]] else "x"; k <- 1; while (paste0(p, k) %in% n$V2) k <- k + 1
+  id <- if (grepl("^practice-", slug)) paste0(p, "q") else paste0(p, k); cat(slug, "\t", id, "\n", sep = "", file = f, append = TRUE); message("QR CHECK: new code ", id, " for ", slug, " (print/qr/names.tsv)"); id
+}
+qr_address <- function(slug) paste0(PRINT_SITE, "q/", qr_name(slug))
+.qr_word <- c(code = "Code", animation = "Watch", video = "Watch", listen = "Listen", app = "Try it", plot = "Try it", demo = "Try it", run = "Run it", try = "Run it", practice = "Practice", lineup = "Answer", form = "Answer", link = "Look")
 qr_file <- function(slug, target, label) {
   dir.create(file.path(PRINT_ROOT, "print/qr"), showWarnings = FALSE, recursive = TRUE)
-  f <- file.path(PRINT_ROOT, "print/qr", paste0(slug, ".png"))
-  if (!file.exists(f)) {
-    code <- qrcode::qr_code(paste0(PRINT_SITE, "go/", slug), ecl = "M")
-    grDevices::png(f, width = 360, height = 360)
-    op <- graphics::par(mar = c(0, 0, 0, 0)); plot(code); graphics::par(op); grDevices::dev.off()
-  }
+  f <- file.path(PRINT_ROOT, "print/qr", paste0(slug, ".svg"))
+  if (!file.exists(f)) { word <- .qr_word[sub("-.*", "", slug)]; stamp_qr(qr_address(slug), if (is.na(word)) "Look" else word, qr_name(slug), f) }
   links <- file.path(PRINT_ROOT, "print/qr/links.tsv")
   row <- paste(slug, target, label, sep = "\t")
   if (!file.exists(links) || !row %in% readLines(links, warn = FALSE)) cat(row, "\n", sep = "", file = links, append = TRUE)
@@ -33,7 +41,7 @@ qr_file <- function(slug, target, label) {
 }
 qr_note <- function(slug, target, label) {
   f <- rel_from_here(qr_file(slug, target, label))
-  paste0("\n\n::: {.qr-note}\n![](", f, "){width=0.7in}\n\n", label, "\n:::\n\n")
+  paste0("\n\n::: {.qr-note}\n![](", f, "){width=0.95in}\n\n", label, "\n:::\n\n")
 }
 .slug <- function(x) gsub("(^-|-$)", "", gsub("[^a-z0-9]+", "-", tolower(x)))
 
@@ -132,7 +140,7 @@ unhide <- function(...) ""
 
 # keep the helpers alive if a chapter clears its workspace with rm(list = ls())
 .print_fns <- mget(c("include_graphics", "include_app", "include_url", "ggplotly", "layout", "datatable", "kable", "gt", "opt_css", "opt_table_font", "tab_options", "mcq", "longmcq",
-                     "fitb", "torf", "hide", "unhide", "rel_from_here", "qr_file", "qr_note", "include_audio", "PRINT_ROOT", "PRINT_SITE"))
+                     "fitb", "torf", "hide", "unhide", "rel_from_here", "qr_file", "qr_name", "qr_address", "stamp_qr", "qr_note", "include_audio", "PRINT_ROOT", "PRINT_SITE"))
 .restore_helpers <- function() for (n in names(.print_fns))
   if (!exists(n, envir = globalenv(), inherits = FALSE)) assign(n, .print_fns[[n]], envir = globalenv())
 

@@ -117,13 +117,16 @@ code_page <- function(name, title, files) {
     trimws(paste("...", paste(utils::tail(w, 6), collapse = " "), sub("^\\[(.*)\\]\\(.*", "\\1", z))) }, "")
   keep <- !duplicated(url) & !grepl("drive\\.google|chatgpt|gemini\\.google|/reference/|stat\\.ethz|infer\\.(netlify|tidymodels)", url)
   links <- if (any(keep)) c("<h2>Links in this chapter</h2>", "<ul>", sprintf("<li><a href=\"%s\">%s</a></li>", esc(url[keep]), esc(txt[keep])), "</ul>")
-  body <- vapply(ch, function(k) sprintf("<h2>%s</h2>\n<pre><code>%s</code></pre>", esc(gsub("`", "", k$head)), esc(k$code)), "")
-  html <- c("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
-    sprintf("<title>Code and data: %s</title>", esc(title)),
-    "<style>body{font:17px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#222}h1{font-size:1.5rem}h2{font-size:1.05rem;margin:1.6rem 0 .4rem}pre{background:#f5f6f4;border-left:3px solid #3A5F0B;padding:.8rem 1rem;overflow-x:auto;font-size:.85rem;line-height:1.45}a{color:#3A5F0B}</style></head><body>",
-    sprintf("<h1>Code and data for %s</h1>", esc(title)), body, links, "</body></html>")
-  dir.create("print/site/code", recursive = TRUE, showWarnings = FALSE)
-  writeLines(html, sprintf("print/site/code/%s.html", name)); invisible(TRUE)
+  heads <- vapply(ch, function(k) gsub("`", "", k$head), ""); part <- cumsum(c(TRUE, heads[-1] != heads[-length(heads)]))          # one heading for chunks that follow each other
+  block <- function(code) sprintf("<div class=\"code\"><button type=\"button\">Copy</button><pre><code>%s</code></pre></div>", esc(gsub("^\n+|\n+$", "", code)))
+  body <- vapply(split(ch, part), function(g) paste0(sprintf("<h2>%s</h2>\n", esc(gsub("`", "", g[[1]]$head))), paste(vapply(g, function(k) block(k$code), ""), collapse = "\n")), "")
+  address <- qr_address(paste0("code-", name)); dir.create("code", showWarnings = FALSE)
+  html <- gsub("{title}", esc(title), gsub("{name}", name, gsub("{address}", sub("^https://", "", address), readLines("print/code-page.html", encoding = "UTF-8"), fixed = TRUE), fixed = TRUE), fixed = TRUE)
+  at <- grep("{body}", html, fixed = TRUE); writeLines(c(html[seq_len(at - 1)], body, links, html[-seq_len(at)]), sprintf("code/%s.html", name))
+  rule <- function(h) paste0("\n# ", h, " ", strrep("-", max(4, 70 - nchar(h))), "\n")                                             # the same code as one R script
+  writeLines(c(sprintf("# Applied Biostatistics, Chapter %s: code and data\n# %s", title, address),
+    vapply(split(ch, part), function(g) paste0(rule(gsub("`", "", g[[1]]$head)), "\n", paste(vapply(g, function(k) gsub("^\n+|\n+$", "", k$code), ""), collapse = "\n\n")), "")), sprintf("code/%s.R", name))
+  invisible(TRUE)
 }
 # a chapter's files in print order, then any script section
 order_files <- function(p) {
@@ -138,19 +141,18 @@ for (ch in readLines("print/chapters.txt")) {
   if (isTRUE(code_page(p[1], p[2], files)))
     invisible(qr_file(paste0("code-", p[1]), paste0(site, "code/", p[1], ".html"), paste("Code and data for", p[2])))
 }
-# Videos embedded as raw HTML get a QR code too (print-book.lua puts it in the margin)
-for (ch in readLines("print/chapters.txt")) {
-  p <- strsplit(ch, "\t")[[1]]
-  for (f in c(sprintf("book_sections/%s.qmd", p[1]), list.files(file.path("book_sections", p[3]), "\\.qmd$", full.names = TRUE)))
-    for (v in unlist(regmatches(read(f), gregexpr("(?<=youtube\\.com/embed/)[A-Za-z0-9_-]+", read(f), perl = TRUE))))
-      if (!v %in% .figs$`skip-video`) invisible(qr_file(paste0("video-", tolower(v)), paste0("https://www.youtube.com/watch?v=", v), "Watch the video"))
+# Videos embedded as raw HTML get a QR code too (print-book.lua puts it beside the text)
+for (ch in readLines("print/chapters.txt")) for (f in order_files(strsplit(ch, "\t")[[1]])) {
+  frames <- grep("<iframe", read(f), value = TRUE)
+  for (v in unlist(regmatches(frames, gregexpr("(?<=youtube\\.com/embed/)[A-Za-z0-9_-]+", frames, perl = TRUE))))
+    if (!v %in% .figs$`skip-video`) invisible(qr_file(paste0("video-", tolower(v)), paste0("https://www.youtube.com/watch?v=", v), "Watch the video"))
 }
 # Web apps, games and clickable pictures inside a chapter (`web-only:` in figures.yml): print-book.lua swaps each one for its QR code or picture
 source("print/web-pictures.R")
 writeLines(vapply(.figs$`web-only`, function(w) {
   label <- if (is.null(w$label)) "Try the web app" else w$label; or <- function(v) if (is.null(v)) "" else v
   invisible(qr_file(w$name, if (grepl("^https?:", w$to)) w$to else paste0(site, w$to), label))
-  paste(w$find, paste0("print/qr/", w$name, ".png"), label, or(w$picture), or(w$width), or(w$caption), sep = "\t")
+  paste(w$find, paste0("print/qr/", w$name, ".svg"), label, or(w$picture), or(w$width), or(w$caption), sep = "\t")
 }, ""), "print/web-only.tsv")
 # Check the plan: every entry should still match a chunk (code changes over time)
 for (e in .plan) if (!is.null(e$find)) {

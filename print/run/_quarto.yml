@@ -1,0 +1,17 @@
+# The small pages for live R boxes. The .qmd files here are made by print/build_run.R; nothing in them is edited by hand.
+project:
+  type: website
+  output-dir: ../../run
+website:
+  title: "Applied Biostatistics"
+  search: false
+  page-navigation: false
+filters: [webr]
+format:
+  html:
+    theme: default
+    css: [webex.css, run.css]
+    include-after-body: [webex.js]
+    toc: false
+    anchor-sections: false
+    html-math-method: mathml      # no outside service needed

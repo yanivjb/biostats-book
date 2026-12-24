@@ -178,7 +178,7 @@ lm(bill_length_mm~species, penguins)
 
 
 ```{=typst}
-#grid(columns: (1fr, 0.9in), gutter: 0.8em, align: horizon, [
+#grid(columns: (1fr, 0.95in), gutter: 0.8em, align: horizon, [
 ```
 
 ```r
@@ -190,7 +190,7 @@ lm(bill_length_mm~species, penguins)
 ```
 
 ```{=typst}
-], [#qr-note("qr/practice-linear_models.png", "Run it online")])
+], [#qr-note("qr/practice-linear_models.svg", "Run it online")])
 ```
 
 

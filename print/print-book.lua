@@ -228,7 +228,7 @@ end
 function main.RawBlock(el)
   if el.format == "html" then local r = print_version(el.text); if r then return r end end
   local id = el.format == "html" and el.text:match("youtube%.com/embed/([%w_%-]+)")
-  local qr = id and "print/qr/video-" .. id:lower() .. ".png"
+  local qr = id and "print/qr/video-" .. id:lower() .. ".svg"
   if qr and exists(qr) then
     return pandoc.Div({pandoc.Para({pandoc.Image({}, qr)}), pandoc.Para({pandoc.Str("Watch the video")})}, pandoc.Attr("", {"qr-note", "qr-next"}))
   end
@@ -543,8 +543,8 @@ function main.Pandoc(doc)
         end
       end
     end
-    if raw and b.t == "Header" and b.level == 1 and exists("print/qr/code-" .. b.identifier:lower() .. ".png") then
-      raw.text = raw.text:gsub("#title%-qr%.update%(none%)", '#title-qr.update((pic: image("print/qr/code-' .. b.identifier:lower() .. '.png", width: 0.74in), label: "Code and data"))')
+    if raw and b.t == "Header" and b.level == 1 and exists("print/qr/code-" .. b.identifier:lower() .. ".svg") then
+      raw.text = raw.text:gsub("#title%-qr%.update%(none%)", '#title-qr.update((pic: image("print/qr/code-' .. b.identifier:lower() .. '.svg", width: 1.02in)))')
     end
     if not skipping then blocks:insert(raw or b) end
   end

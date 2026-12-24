@@ -1,0 +1,45 @@
+---
+title: 'The `presize` package to plan for precision'
+subtitle: 'Applied Biostatistics, Section 15.8 t: Experiments'
+webr:
+  packages: ['presize']
+  autoload-packages: true
+---
+
+```{r}
+#| include: false
+library(webexercises); library(knitr)
+```
+
+
+**Now try this yourself.** Use the web-R environment below (which has `presize` loaded) to compare the precision of our underpowered study of 60 pairs, using the same Cohen's *d* as above.
+
+```{webr-r}
+# Find the expected 95% CI of our initial smaller study.
+# (n = 60, d = 0.2) 
+library(presize)
+prec_mean(mean        = ,
+          sd          = ,
+          n           = ,
+          conf.level  =  )
+```
+
+---
+
+With 270 pairs, the width of the 95% CI is 0.32 − 0.08 = 0.24. Now find the width of the 95% CI from our *original* design (n = 60).
+
+**Q1)** What is the width of the 95% CI at n = 60? `r fitb(0.51, tol = 0.05, num = TRUE)`
+
+`r hide("btw")`
+Width = upper bound − lower bound, same calculation as the n = 270 example above, just using your own n = 60 output this time.
+`r unhide()`
+
+---
+
+**Q2)** A sample size of 270 is 4.5 times a sample size of 60. The 95% CI from the n = 60 design is about `r fitb(2.1, tol = 0.3, num = TRUE)` times as wide as the CI from the n = 270 design. 
+
+::: back
+[Read this part of the chapter](https://yanivjb.github.io/biostats-book/book_sections/t/t_experiments.html#the-presize-package-to-plan-for-precision)
+
+On a computer, type `yanivjb.github.io/biostats-book/q/t4`
+:::

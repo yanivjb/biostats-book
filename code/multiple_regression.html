@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 20. Multiple Predictors</title>
+<style>:root{--wine:#5E1026;--line:#7A2036;--paper:#F6F0E2;--pink:#8E1457}*{box-sizing:border-box}body{font:17px/1.5 "Source Sans 3",system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.1rem 16px 3rem;color:#2b2326;background:#fff}
+header{border-bottom:2px solid var(--line);padding-bottom:.9rem}header p{margin:.15rem 0;color:#6d5f63;font-size:.95rem}h1{font:600 1.55rem/1.2 "Source Serif 4",Georgia,serif;color:var(--wine);margin:.1rem 0 .3rem}h2{font:600 1.05rem/1.3 "Source Serif 4",Georgia,serif;color:var(--wine);margin:1.7rem 0 .5rem}
+.get{display:inline-block;margin:.7rem .6rem 0 0;padding:.5rem .9rem;border-radius:4px;background:var(--pink);color:#fff;text-decoration:none;font-weight:600;border:0;font-size:1rem;font-family:inherit}.get.two{background:#fff;color:var(--pink);box-shadow:inset 0 0 0 1.5px var(--pink)}
+.code{position:relative;margin:.5rem 0}pre{background:var(--paper);border-left:3px solid var(--line);margin:0;padding:.75rem .9rem;overflow-x:auto;font:.84rem/1.5 Inconsolata,ui-monospace,Menlo,monospace}.code button{position:absolute;top:.35rem;right:.35rem;border:1px solid #cdbfa8;background:#fffdf8;border-radius:4px;font:.78rem system-ui;padding:.2rem .5rem;color:var(--wine);cursor:pointer}a{color:var(--pink)}li{margin:.25rem 0}</style></head><body>
+<header><p>Applied Biostatistics</p><h1>Chapter 20. Multiple Predictors: code and data</h1><p>On a computer, type yanivjb.github.io/biostats-book/q/mul1</p>
+<a class="get" href="multiple_regression.R" download>Download multiple_regression.R</a><a class="get two" href="../book_sections/multiple_regression.html">Read the chapter</a></header>
+<h2>Load packages and data</h2>
+<div class="code"><button type="button">Copy</button><pre><code>library(tidyverse)
+library(infer)
+library(broom)
+
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+rils &lt;- readr::read_csv(ril_link) |&gt;
+  dplyr::select( ril, prop_hybrid, petal_area_mm, asd_mm, location, petal_color)|&gt;
+  na.omit()</code></pre></div>
+<h2>Proportion hybrid seed increases with ASD</h2>
+<div class="code"><button type="button">Copy</button><pre><code>lm(prop_hybrid ~ asd_mm, 
+   data = rils) </code></pre></div>
+<h2>White-flowered RILs have smaller ASD than pink-flowered RILs</h2>
+<div class="code"><button type="button">Copy</button><pre><code>lm(asd_mm ~ petal_color, 
+   data = rils) </code></pre></div>
+<h2>ASD increases with petal area</h2>
+<div class="code"><button type="button">Copy</button><pre><code>lm(asd_mm ~ petal_area_mm, 
+   data = rils) </code></pre></div>
+<h2>Adjusting for petal color</h2>
+<div class="code"><button type="button">Copy</button><pre><code>lm(prop_hybrid ~ petal_color + asd_mm, data = rils) </code></pre></div>
+<h2>Adjusting for petal area</h2>
+<div class="code"><button type="button">Copy</button><pre><code>lm(prop_hybrid ~ petal_area_mm + asd_mm, data = rils) </code></pre></div>
+<h2>Three predictors</h2>
+<div class="code"><button type="button">Copy</button><pre><code>lm(prop_hybrid ~ petal_area_mm + asd_mm + petal_color, data = rils) </code></pre></div>
+<h2>Four predictors</h2>
+<div class="code"><button type="button">Copy</button><pre><code>lm(prop_hybrid ~ location + petal_area_mm + petal_color + asd_mm, data = rils) </code></pre></div>
+<h2>Always Be Visualizing!</h2>
+<div class="code"><button type="button">Copy</button><pre><code>library(remotes)         
+install_github("yanivjb/honestlm")  # To get my package</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code>library(honestlm)                   # To load my package</code></pre></div>
+<h2>A continuous and categorical explanatory variable</h2>
+<div class="code"><button type="button">Copy</button><pre><code>library(honestlm)
+ggplot(rils, aes(x = asd_mm, y = prop_hybrid, color = petal_color)) +
+  geom_point() +
+  geom_lm_smooth()</code></pre></div>
+<h2>Two categorical explanatory variables</h2>
+<div class="code"><button type="button">Copy</button><pre><code>library(honestlm)
+rils |&gt;
+  ggplot(aes(x = petal_color, y = prop_hybrid, color = petal_color)) +
+  geom_jitter() +
+  facet_wrap(~location, nrow = 1) +
+  stat_lm_means(color = "black") </code></pre></div>
+<h2>Two continuous explanatory variables</h2>
+<div class="code"><button type="button">Copy</button><pre><code>library(honestlm)
+av_data &lt;- av_transform(rils,
+        y = prop_hybrid,
+        x = asd_mm, 
+        adjust = c(petal_area_mm, petal_color)) 
+
+ggplot(av_data,aes(x = .adjusted_asd_mm, y = .adjusted_prop_hybrid))+
+  geom_point() +
+  geom_smooth(method = "lm")+  
+  av_labs(av_data)</code></pre></div>
+<h2>Multiple regression assumes no multicollinearity</h2>
+<div class="code"><button type="button">Copy</button><pre><code>library(car)
+lm(prop_hybrid ~ petal_area_mm + petal_color + asd_mm , data = rils) |&gt;
+    vif()</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code>library(car)
+lm(prop_hybrid ~ petal_area_mm + petal_color + asd_mm + location, data = rils) |&gt;
+    vif()</code></pre></div>
+<h2>Evaluating other assumptions</h2>
+<div class="code"><button type="button">Copy</button><pre><code> rils |&gt; 
+     group_by(ril) |&gt; 
+     tally()|&gt;
+     ggplot(aes(x = n))+
+     geom_histogram()</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code>library(ggfortify)
+lm(prop_hybrid ~ petal_area_mm + petal_color + location + asd_mm, data = rils)|&gt;
+  autoplot(nrow=1)</code></pre></div>
+<h2>Model coefficients</h2>
+<div class="code"><button type="button">Copy</button><pre><code>lm(prop_hybrid ~ petal_area_mm + petal_color+ asd_mm, data = rils) |&gt; 
+  coef()</code></pre></div>
+<h2>Standardizing continuous explanatory variables</h2>
+<div class="code"><button type="button">Copy</button><pre><code>lm(scale(prop_hybrid) ~ scale(petal_area_mm) + scale(asd_mm) + petal_color, data = rils)</code></pre></div>
+<h2>Partial R^2 as a measure of effect size.</h2>
+<div class="code"><button type="button">Copy</button><pre><code>full_model &lt;- lm( prop_hybrid ~ petal_area_mm + asd_mm + petal_color +location, data = rils)
+
+drop1(full_model)</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code>drop1(full_model)|&gt; 
+  dplyr::select(RSS )|&gt;
+  as_tibble(rownames = "term")|&gt;
+  mutate(partial_r2 = 1 - min(RSS) / RSS)</code></pre></div>
+<h2>partial_r2()  in  honestlm</h2>
+<div class="code"><button type="button">Copy</button><pre><code>library(honestlm)
+partial_r2(full_model)</code></pre></div>
+<h2>Calculating SS_term</h2>
+<div class="code"><button type="button">Copy</button><pre><code>library(broom)
+
+full_model     &lt;- lm(prop_hybrid ~  asd_mm + petal_color + petal_area_mm + location, data = rils )
+reduced_model  &lt;- lm(prop_hybrid ~ petal_color + petal_area_mm + location, data = rils )
+
+ss_model_full &lt;- augment(full_model) |&gt; 
+  summarize(ss_model_full = sum((.fitted - mean(prop_hybrid))^2))|&gt;
+  pull()
+
+ss_model_reduced &lt;- augment(reduced_model)  |&gt; 
+  summarize(ss_model_reduced = sum((.fitted - mean(prop_hybrid))^2))|&gt;
+  pull()
+
+ss &lt;- tibble(ss_model_full  , ss_model_reduced  ) |&gt;
+  mutate(ss_asd = ss_model_full - ss_model_reduced)</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code>ss_error_full &lt;- augment(full_model) |&gt; 
+  summarize(ss_error_full = sum((.fitted - prop_hybrid)^2))|&gt;
+  pull()
+
+ss_asd        &lt;- pull(ss,ss_asd )
+df_asd        &lt;- 1
+ms_asd        &lt;- ss_asd / df_asd
+ss_error      &lt;- ss_error_full
+df_error      &lt;- df.residual(full_model)
+ms_error      &lt;- ss_error  / df_error
+f_val         &lt;- ms_asd / ms_error
+p_val         &lt;- pf(f_val, df_asd, df_error,lower.tail = FALSE)
+
+tibble(ss_asd, df_asd, ms_asd, ss_error, df_error, ms_error, f_val, p_val)</code></pre></div>
+<h2>The Anova() function can use Type II Sums of Squares</h2>
+<div class="code"><button type="button">Copy</button><pre><code>library(car)
+lm(prop_hybrid ~  asd_mm + petal_color + petal_area_mm + location, data = rils ) |&gt;
+  Anova(type = "II")</code></pre></div>
+<h2>Watch out for Type I Sums of Squares</h2>
+<div class="code"><button type="button">Copy</button><pre><code>lm(prop_hybrid ~  asd_mm + petal_color + petal_area_mm + location, data = rils ) |&gt;
+    anova()</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code>lm(prop_hybrid ~   petal_color + petal_area_mm + location + asd_mm, data = rils ) |&gt;
+    anova()</code></pre></div>
+<h2>Post-hoc tests</h2>
+<div class="code"><button type="button">Copy</button><pre><code>library(emmeans)
+location_means &lt;- emmeans(full_model, ~ location)
+
+emmeans(full_model, ~ location) |&gt;
+  contrast(method = "pairwise", adjust = "tukey")</code></pre></div>
+<h2>Uncertainty</h2>
+<div class="code"><button type="button">Copy</button><pre><code>library(broom)
+library(dplyr)
+
+full_model &lt;- lm(prop_hybrid ~  asd_mm + petal_color + petal_area_mm + location, data = rils )
+
+# Because tidy provides a column called `p.value` which can mislead us, 
+# I make sure we don't  see it with select(-p.value). 
+
+# I also rename the column `statistic` to t.value, so its meaning is more obvious 
+
+broom::tidy(full_model, conf.int = TRUE)|&gt; 
+  dplyr::select(-p.value)|&gt;
+  rename(t.value = statistic)</code></pre></div>
+<h2>Uncertainty in model-adjusted means</h2>
+<div class="code"><button type="button">Copy</button><pre><code>library(emmeans)
+emmeans(full_model, ~ location)</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code>emmeans(full_model, ~ petal_color)</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code>rils |&gt; 
+  group_by(petal_color)|&gt; 
+  summarise(simple_mean = mean(prop_hybrid))</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code>library(modelbased)
+col_est &lt;- estimate_means(full_model, by="petal_color")
+col_est</code></pre></div>
+<h2>Visualizing uncertainty in estimates</h2>
+<div class="code"><button type="button">Copy</button><pre><code>library(modelbased)</code></pre></div>
+<h2>Visualizing uncertainty in a continuous explanatory variable</h2>
+<div class="code"><button type="button">Copy</button><pre><code>estimate_means(full_model, by = "petal_area_mm") |&gt;
+  plot()</code></pre></div>
+<h2>Visualizing uncertainty by levels of a categorical explanatory variable</h2>
+<div class="code"><button type="button">Copy</button><pre><code>estimate_means(full_model, by = "location") |&gt;
+  plot()</code></pre></div>
+<h2>Visualizing uncertainty by two categorical explanatory variables</h2>
+<div class="code"><button type="button">Copy</button><pre><code>estimate_means(full_model, by = c("location", "petal_color")) |&gt;
+  plot()</code></pre></div>
+<h2>Visualizing uncertainty by many explanatory variables</h2>
+<div class="code"><button type="button">Copy</button><pre><code>estimate_means(full_model,
+  by = c("petal_area_mm", "petal_color", "location")) |&gt;
+  plot()</code></pre></div>
+<h2>Getting started with multiple regression</h2>
+<div class="code"><button type="button">Copy</button><pre><code>library(car)
+library(ggplot2)
+library(dplyr)
+library(honestlm)
+library(emmeans)
+library(modelbased)
+library(parameters)
+library(broom)
+penguins &lt;- penguins |&gt;
+  filter(!is.na(sex),!is.na(body_mass),!is.na(flipper_len))</code></pre></div>
+<h2>Model building</h2>
+<div class="code"><button type="button">Copy</button><pre><code>full_model &lt;- lm(flipper_len ~ body_mass  + species +  sex, data = penguins)
+coef(full_model)</code></pre></div>
+<h2>Evaluating assumptions</h2>
+<div class="code"><button type="button">Copy</button><pre><code>vif(full_model)</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code>plot(full_model)</code></pre></div>
+<h2>Parsing effect sizes</h2>
+<div class="code"><button type="button">Copy</button><pre><code>partial_r2(full_model)</code></pre></div>
+<h2>Evaluating significance</h2>
+<div class="code"><button type="button">Copy</button><pre><code>Anova(full_model, type = "II")</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code>emmeans(full_model, ~ species) |&gt;
+  contrast(method = "pairwise", adjust = "tukey")</code></pre></div>
+<h2>Summarizing uncertainty</h2>
+<div class="code"><button type="button">Copy</button><pre><code>model_parameters(full_model)</code></pre></div>
+<h2>Ignore these p-values</h2>
+<div class="code"><button type="button">Copy</button><pre><code>estimate_means(full_model, by="sex")</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code>estimate_means(full_model, by="species")</code></pre></div>
+<h2>Links in this chapter</h2>
+<ul>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/15926689/">Moeller and Geber 2005</a></li>
+<li><a href="https://yanivjb.github.io/honestlm/index.html">honestlm</a></li>
+<li><a href="https://remotes.r-lib.org/">remotes</a></li>
+<li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfeupDq8o1zdIwKXhWPbc2E3p4v8f9ngjIlWF8K-63pxugB6g/viewform?usp=header">Google Forms</a></li>
+<li><a href="https://www.tylermw.com/posts/data_visualization/3d-ggplots-with-rayshader.html">try to make a 3D plot</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Partial_regression_plot">added variable plot</a></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/car/html/vif.html">vif()</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Mixed_model">mixed effect models</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Logistic_regression">logistic regression</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Generalized_linear_model">generalized linear model</a></li>
+<li><a href="https://people.forestry.oregonstate.edu/meg-krawchuk/sites/meg-krawchuk/files/zuckerberg2008.pdf">See this short paper for more</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Standardized_coefficient">standardized regression coefficients</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3328081/">Cohen's $f^2$</a></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/car/html/Anova.html">car::Anova()</a></li>
+<li><a href="https://broom.tidymodels.org/">broom</a></li>
+<li><a href="https://cran.r-project.org/web/packages/multcomp/index.html">multcomp</a></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/multcomp/html/glht.html">glht()</a></li>
+<li><a href="https://rvlenth.github.io/emmeans/">emmeans</a></li>
+<li><a href="https://easystats.github.io/modelbased/">modelbased</a></li>
+<li><a href="https://cran.r-project.org/web/packages/car/index.html">car</a></li>
+<li><a href="https://easystats.github.io/parameters/">parameters</a></li>
+<li><a href="https://easystats.github.io/easystats/">easystats</a></li>
+</ul>
+<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500) })</script>
+</body></html>

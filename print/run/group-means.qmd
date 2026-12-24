@@ -1,0 +1,38 @@
+---
+title: 'Practice'
+subtitle: 'Applied Biostatistics, Section 18.2 ANOVA is a  linear model'
+webr:
+  packages: []
+  autoload-packages: true
+---
+
+```{r}
+#| include: false
+library(webexercises); library(knitr)
+```
+
+
+Use the linear model output to find the estimated admixture proportion at each of the following locations:
+
+```{webr-r}
+# Model output from above
+#(Intercept)  siteS22   siteSM   siteS6 
+#     0.0071   0.0183   0.0025   0.0221 
+#--------------------------------------
+# Run Calculations below
+0.0071           # SR
+0.0071 + 0.0183  # Site 22
+                 # Site SM
+                 # Site S6
+```
+
+
+
+- **Squirrel Mountain (SM)** `r fitb(0.0096,tol = 0.0005,num = TRUE)`.  
+- **Site 6 (S6)** `r fitb( 0.0292,tol = 0.0003,num = TRUE)`.  
+
+::: back
+[Read this part of the chapter](https://yanivjb.github.io/biostats-book/book_sections/anova/anova_lm.html#practice)
+
+On a computer, type `yanivjb.github.io/biostats-book/q/aov2`
+:::

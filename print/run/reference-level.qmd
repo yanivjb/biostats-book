@@ -1,0 +1,54 @@
+---
+title: 'Changing reference levels'
+subtitle: 'Applied Biostatistics, Section 18.2 ANOVA is a  linear model'
+webr:
+  packages: ['dplyr', 'forcats']
+  autoload-packages: true
+---
+
+```{r}
+#| include: false
+library(webexercises); library(knitr)
+```
+
+```{webr-r}
+#| context: setup
+library(dplyr)
+library(forcats)
+# 1. Create a hidden, protected environment
+.course_env <- new.env()
+
+# 2. Define your "permanent" objects
+.course_env$plant_growth  <- plant_growth <- PlantGrowth |> 
+  mutate(group = case_when(group == "ctrl"~"control",
+                           group == "trt1"~"cold",
+                           group == "trt2"~"warm"))|>
+  rename(biomass = weight)
+
+# 3. Attach it to the search path (placed right behind the Global Environment)
+# name = "CourseData" makes it easy to find if you need to debug
+attach(.course_env, name = "CourseData")
+
+
+```
+
+Now you try! Change the reference level of `group` to `control` in the `plant_growth` data. Then run the relevant linear model.
+
+```{webr-r}
+# load packages: 
+library(dplyr)
+library(forcats)
+
+# Change reference level
+plant_growth <- plant_growth |>
+  mutate(...)
+
+# Run the linear model  
+
+```
+
+::: back
+[Read this part of the chapter](https://yanivjb.github.io/biostats-book/book_sections/anova/anova_lm.html#changing-reference-levels)
+
+On a computer, type `yanivjb.github.io/biostats-book/q/aov3`
+:::

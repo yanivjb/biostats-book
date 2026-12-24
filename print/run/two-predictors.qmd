@@ -1,0 +1,66 @@
+---
+title: 'A worked example and challenge questions'
+subtitle: 'Applied Biostatistics, Section 13.5 Two predictors'
+webr:
+  packages: []
+  autoload-packages: true
+---
+
+```{r}
+#| include: false
+library(webexercises); library(knitr)
+library(dplyr)
+ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+gc_rils <- readr::read_csv(ril_link) |>
+  filter(location == "GC", !is.na(prop_hybrid), !is.na(mean_visits))|>
+  dplyr::select(prop_hybrid, petal_area_mm, petal_color,mean_visits, asd_mm)|>
+  mutate(log10_petal_area_mm = log10(petal_area_mm))
+```
+
+
+```{r}
+#| echo: false
+gc_rils |> mutate(i=1:n()) |> slice(1:4)|>mutate(prop_hybrid = round(prop_hybrid, digits =4), petal_area_mm= round(petal_area_mm, digits = 4))|> select(i, petal_area_mm, petal_color, prop_hybrid)|>kable()
+```
+
+
+
+The table above shows values of the explanatory and response variables for the first four samples in the `gc_rils` dataset. Individuals $i = 1$ and $i = 3$ are shown in black and red x's in [the figure in the chapter](https://yanivjb.github.io/biostats-book/book_sections/linear_models/two_predictors.html#fig-plotly_ancova), and I provide R code for calculating the prediction and residual for individual $i=1$ below. 
+
+
+```{r}
+#| column: page-right
+# prediction for i = 1
+# prediction = intercept + slope * petal area + effect of white * white (1) or pink(0)
+y_1_pred <- -0.0914 + 0.00576 * 44 - 0.2392 * 1       
+
+### The prediction for individual 1 is
+y_1_pred
+
+# Residual equals observation minus prediction 
+# So the residual for individual 1 is (the observed value is 0, from the table above)
+0 - y_1_pred 
+```
+
+In the webR session below: 
+
+- Find the predicted proportion of hybrid seed for individual $i=3$ `r fitb(num = TRUE, 0.206, tol = 0.002)`.  
+
+- Find the residual proportion of hybrid seed for individual $i=3$ `r fitb(num = TRUE, 0.044, tol = 0.003)`.
+
+
+
+```{webr-r}
+# prediction for i = 3
+
+
+# residual for i = 3
+
+
+```
+
+::: back
+[Read this part of the chapter](https://yanivjb.github.io/biostats-book/book_sections/linear_models/two_predictors.html#a-worked-example-and-challenge-questions)
+
+On a computer, type `yanivjb.github.io/biostats-book/q/lin6`
+:::

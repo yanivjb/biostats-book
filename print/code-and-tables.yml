@@ -320,7 +320,7 @@
   print: nothing
   goal: none
   why: Hidden on the web too. The QR code beside the introduction opens the live version, where students can change the sample size.
-  qr: {name: run-sampling-error, to: 'book_sections/sampling/sampling_error.html#sampling_error_unavoidable', label: Run it yourself}
+  qr: {name: run-sampling-error, to: 'run/sampling-error.html', label: Run it yourself}
 - in: sampling_error
   find: 'kable(saw_hz_sample)'
   title: 'Step 1: a sample of ten'
@@ -558,7 +558,7 @@
   find: '# prediction for i = 3'
   title: Web console for plant 3
   print: skip
-  qr: {name: run-two-predictors, to: 'book_sections/linear_models/two_predictors.html#a-worked-example-and-challenge-questions', label: Work it out online}
+  qr: {name: run-two-predictors, to: 'run/two-predictors.html', label: Work it out online}
 
 # ---- 14 Normal distribution ----
 - in: normal_intro
@@ -580,7 +580,7 @@
   print: skip
   goal: Use pnorm() to find probabilities
   why: The answers just below show the full calls.
-  qr: {name: run-pnorm, to: 'book_sections/normal/p_norm.html#finding-probabilities-of-a-range-with-pnorm', label: Work it out online}
+  qr: {name: run-pnorm, to: 'run/pnorm.html', label: Work it out online}
 - in: is_it_normal
   find: 'title = "Normal QQ plot of petal area'
   title: Making a QQ plot
@@ -869,7 +869,7 @@
   find: 'geom_histogram(color = "white", bins = 1)'
   title: Web console for histograms
   print: skip
-  qr: {name: run-histograms, to: 'book_sections/two_ts/2groupviz.html#histogram-practice', label: Try it online}
+  qr: {name: run-histograms, to: 'run/histograms.html', label: Try it online}
 - in: 2groupviz
   find: 'geom_vline(xintercept = 0:6'
   title: Histogram for the practice questions
@@ -879,7 +879,7 @@
   find: 'geom_density(adjust = 15'
   title: Web console for density plots
   print: skip
-  qr: {name: run-density, to: 'book_sections/two_ts/2groupviz.html#density-plot-practice', label: Try it online}
+  qr: {name: run-density, to: 'run/density-plots.html', label: Try it online}
 - in: 2groupviz
   find: 'ggtitle("Plot A")'
   title: Density plots for the practice questions
@@ -1207,7 +1207,7 @@
   find: '# Model output from above'
   title: Web console for predicted means
   print: skip
-  qr: {name: run-anova-means, to: 'book_sections/anova/anova_lm.html#practice', label: Work it out online}
+  qr: {name: run-anova-means, to: 'run/group-means.html', label: Work it out online}
 - in: anova_lm
   find: 'select(1:4)|>head()'
   title: augment() output
@@ -1239,7 +1239,7 @@
   find: 'mutate(...)'
   title: Web console for the reference level
   print: skip
-  qr: {name: run-reference-level, to: 'book_sections/anova/anova_lm.html#changing-reference-levels', label: Work it out online}
+  qr: {name: run-reference-level, to: 'run/reference-level.html', label: Work it out online}
 - in: anova_lm
   find: '.course_env <- new.env()'
   title: Setup for the web console
@@ -2145,7 +2145,7 @@
   find: 'geom_lm_smooth()'
   title: Web console for the plots
   print: skip
-  qr: {name: run-penguin-plots, to: 'book_sections/multiple_regression/multiple_regression_R_workflow.html#visualization', label: Try it online}
+  qr: {name: run-penguin-plots, to: 'run/penguin-plots.html', label: Try it online}
 - in: multiple_regression_R_workflow
   find: 'vif(full_model)'
   title: Multicollinearity
@@ -2234,7 +2234,7 @@
   print: skip
   goal: Use coefficients from interaction models to calculate predicted values
   why: The questions are in the Activity Book.
-  qr: {name: run-interaction-predictions, to: 'book_sections/interactions/linear_models_w_interactions.html#interactions-between-continuous-explanatory-vars.', label: Work it out online}
+  qr: {name: run-interaction-predictions, to: 'run/interaction-predictions.html', label: Work it out online}
 - in: linear_models_w_interactions
   find: 'lm(prop_hybrid ~ petal_color + petal_area_mm, data = rils)$coef'
   title: The model without an interaction

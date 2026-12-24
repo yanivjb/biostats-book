@@ -8,7 +8,7 @@ unchanged, in `_quarto-web.yml`. `quarto render` builds the web book as before.
 
     quarto render --profile print                                       # print book -> _print/
     Rscript print/build_activity.R && quarto render print/activity      # activity book -> print/activity/_book/
-    Rscript print/postrender.R                                          # refresh the QR redirect pages
+    Rscript print/postrender.R                                          # refresh the QR forwarding pages
 
 After changing figures.yml, code-and-tables.yml, _print.R or anything in `print/figures/`, delete the saved results
 first, or some pages keep their old plots:
@@ -60,8 +60,20 @@ a page. The print build prints `NUMBER CHECK:` if a web number and a print numbe
 - Big figures float to the top or bottom of a page.
 
 ## QR codes
-Each code points to `go/<name>/` on the book's website, which redirects. Publish `print/site/go`
-and `print/site/code` with the web book. To change where a printed code leads, change its redirect page.
+Each code is drawn as a stamp (`print/_stamp_qr.R`) that says what it opens (Code, Run it, Watch, Listen, Try it, Practice, Answer)
+and shows its short name. It points to `q/<name>/` on the book's website, which forwards to the page. So a printed code never goes
+out of date: to change where one leads, change its target and rebuild.
+
+- `print/qr/names.tsv` has the short names. Never change a name that has been printed. A new code gets the next number, and the
+  build prints `QR CHECK:`.
+- `q/`, `code/` and `run/` are published with the web book (`resources:` in `_quarto-web.yml`). Commit them after a build:
+  - `q/`: the forwarding pages, made by `print/postrender.R`
+  - `code/`: each chapter's code and data, as a page and as one R file, made by `print/prerender.R` from the chapter's own code
+  - `run/`: one small page for each live R box that has a code
+
+After changing a live R box, or `print/run-boxes.yml`:
+
+    Rscript print/build_run.R && quarto render print/run                # R box pages -> run/
 
 ## Sentences that mention a dropped figure
 "(@fig-x)" and "(see @fig-x)" are removed with their brackets. A mention inside a sentence

@@ -17,7 +17,7 @@
 #let tf = box(inset: (left: 6pt))[#box(baseline: 1.5pt, circle(radius: 4pt, stroke: 0.6pt)) True #h(6pt) #box(baseline: 1.5pt, circle(radius: 4pt, stroke: 0.6pt)) False]
 #let blank = box(width: 1.1in, baseline: 1pt, line(length: 100%, stroke: 0.6pt))
 #let puzzle-title(kind, name) = block(above: 1em, below: 1em, sticky: true)[#text(font: sans, size: 14pt, weight: 600, kind) #h(0.6em) #text(font: sans, size: 11pt, fill: pink, name)]
-#let qr-note(path, label) = align(center)[#block(below: 0.4em, image(path, width: 0.66in)) #text(font: sans, size: 7.8pt, fill: quiet, label)]
+#let qr-note(path, label) = image(path, width: 0.95in, alt: label)
 #let chapter-answers(t) = block(above: 1.6em, below: 1.1em, sticky: true, width: 100%, stroke: (top: 0.8pt + black), inset: (top: 7pt), text(font: sans, size: 13pt, weight: 600, t))
 
 #let crossword(rows, nums, size: 0.3in, solved: false) = box(grid(

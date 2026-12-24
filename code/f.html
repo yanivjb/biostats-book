@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 17. F this!</title>
+<style>:root{--wine:#5E1026;--line:#7A2036;--paper:#F6F0E2;--pink:#8E1457}*{box-sizing:border-box}body{font:17px/1.5 "Source Sans 3",system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.1rem 16px 3rem;color:#2b2326;background:#fff}
+header{border-bottom:2px solid var(--line);padding-bottom:.9rem}header p{margin:.15rem 0;color:#6d5f63;font-size:.95rem}h1{font:600 1.55rem/1.2 "Source Serif 4",Georgia,serif;color:var(--wine);margin:.1rem 0 .3rem}h2{font:600 1.05rem/1.3 "Source Serif 4",Georgia,serif;color:var(--wine);margin:1.7rem 0 .5rem}
+.get{display:inline-block;margin:.7rem .6rem 0 0;padding:.5rem .9rem;border-radius:4px;background:var(--pink);color:#fff;text-decoration:none;font-weight:600;border:0;font-size:1rem;font-family:inherit}.get.two{background:#fff;color:var(--pink);box-shadow:inset 0 0 0 1.5px var(--pink)}
+.code{position:relative;margin:.5rem 0}pre{background:var(--paper);border-left:3px solid var(--line);margin:0;padding:.75rem .9rem;overflow-x:auto;font:.84rem/1.5 Inconsolata,ui-monospace,Menlo,monospace}.code button{position:absolute;top:.35rem;right:.35rem;border:1px solid #cdbfa8;background:#fffdf8;border-radius:4px;font:.78rem system-ui;padding:.2rem .5rem;color:var(--wine);cursor:pointer}a{color:var(--pink)}li{margin:.25rem 0}</style></head><body>
+<header><p>Applied Biostatistics</p><h1>Chapter 17. F this!: code and data</h1><p>On a computer, type yanivjb.github.io/biostats-book/q/f1</p>
+<a class="get" href="f.R" download>Download f.R</a><a class="get two" href="../book_sections/f.html">Read the chapter</a></header>
+<h2>Load packages and data</h2>
+<div class="code"><button type="button">Copy</button><pre><code>library(tidyverse)
+library(infer)
+library(knitr)
+library(janitor)
+library(broom)
+
+hz_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
+clarkia_hz &lt;- read_csv(hz_link)|&gt; 
+  dplyr::select(-weighted)|&gt;
+  dplyr::rename(admix_proportion = `cutoff0.9`) |&gt;
+  dplyr::filter(!is.na(admix_proportion))|&gt;
+  clean_names() |&gt;
+  mutate(site = if_else(site == "SAW", "SR", site)) |&gt;
+  dplyr::filter(subsp=="P")|&gt;
+  dplyr::filter(site == "SM") |&gt;
+  mutate(tmp = as.numeric(factor(petal_color)) + admix_proportion,
+         id = factor(id),
+         id = fct_reorder(id, tmp))</code></pre></div>
+<h2>Building a linear model</h2>
+<div class="code"><button type="button">Copy</button><pre><code># Data already filtered to be from squirrel mountain
+sm_lm &lt;- lm(admix_proportion ~ petal_color, data = clarkia_hz)</code></pre></div>
+<h2>SS  Calculations</h2>
+<div class="code"><button type="button">Copy</button><pre><code>library(broom)
+sm_lm_augment &lt;- augment(sm_lm) |&gt;
+  select(admix_proportion, petal_color, .fitted, .resid)|&gt;
+  mutate(grand_mean = mean(admix_proportion))</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code>sm_lm_augment |&gt;
+  summarise(SS_model = sum((.fitted - grand_mean)^2),
+            SS_resid  = sum((.fitted - admix_proportion)^2),# OR alternatively
+            other_SS_resid_calc = sum(.resid^2),
+            SS_total = sum((admix_proportion- grand_mean)^2), 
+            n = n(),
+            n_groups = n_distinct(petal_color))</code></pre></div>
+<h2>The aov() |&gt; summary() pipeline</h2>
+<div class="code"><button type="button">Copy</button><pre><code>admix_anova &lt;- aov(admix_proportion ~ petal_color, data= clarkia_hz )</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code>summary(admix_anova)</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code>library(broom)
+tidy(admix_anova)
+glance(admix_anova)</code></pre></div>
+<h2>The lm() |&gt; anova() pipeline.</h2>
+<div class="code"><button type="button">Copy</button><pre><code>lm(admix_proportion ~ petal_color, data= clarkia_hz ) |&gt;
+  anova()</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code>lm(admix_proportion ~ petal_color, data= clarkia_hz ) |&gt;
+  glance()</code></pre></div>
+<h2>Comparing F and t</h2>
+<div class="code"><button type="button">Copy</button><pre><code>t.test(admix_proportion ~ petal_color, data = clarkia_hz, var.equal=TRUE)</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code>lm(admix_proportion ~ petal_color, data = clarkia_hz) |&gt;
+  anova()</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code># finding the pooled variance
+clarkia_hz |&gt;
+    filter(!is.na(petal_color))|&gt;
+    group_by(petal_color)|&gt;
+    mutate(mean_admix = mean(admix_proportion ))|&gt;
+    ungroup()|&gt;
+    mutate(deviation = admix_proportion - mean_admix) |&gt;
+    summarise(pooled_var = sum(deviation^2) / (n() - 2))</code></pre></div>
+<h2>R^2 is the square of r</h2>
+<div class="code"><button type="button">Copy</button><pre><code>library(broom)
+aov(admix_proportion ~ petal_color, data = clarkia_hz) |&gt;
+    glance()|&gt; 
+    kable()</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code>clarkia_hz |&gt; 
+  filter(!is.na(petal_color))|&gt;
+  mutate(petal_color_num = ifelse(petal_color == "white", 0, 1))|&gt;
+  summarise(r = cor(petal_color_num , admix_proportion),
+            r.squared = r^2)</code></pre></div>
+<h2>Links in this chapter</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Introgression">Introgression</a></li>
+<li><a href="https://broom.tidymodels.org/">broom</a></li>
+<li><a href="https://dplyr.tidyverse.org/">dplyr</a></li>
+<li><a href="https://online.stat.psu.edu/stat415/lesson/13/13.2">ANOVA table</a></li>
+</ul>
+<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500) })</script>
+</body></html>

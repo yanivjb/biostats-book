@@ -222,14 +222,16 @@ for (ch in chapters) {
     r$ask <- add_figures(r$ask, s$file); r$ans <- lapply(r$ans, function(a) { if (!isTRUE(a$key)) a$text <- gsub("@(fig-[A-Za-z0-9_-]+)", sprintf("[the figure online](%s%s#\\1)", SITE, s$page), a$text); a })
     head <- if (is.null(b$head)) "Practice questions" else b$head
     out <- c(out, "", if (!is.null(s$setup)) s$setup, "", paste0("## ", head, " {.unnumbered}"), "")
-    if (any(grepl("webr-r", b$lines))) {
+    if (any(r$ask == "<<web-r>>")) {
       at <- if (is.null(b$at)) sub(".*#([A-Za-z0-9_-]*practice-questions).*", "\\1", grep("#[A-Za-z0-9_-]*practice-questions", readLines(s$file, warn = FALSE), value = TRUE)[1]) else b$at
-      f <- qr_file(if (is.null(b$at)) paste0("practice-", ch$id) else paste0("try-", sub("\\.html$", "", basename(s$page))), paste0(SITE, s$page, "#", at), paste("Practice questions, chapter", ch$num))
+      name <- if (is.null(b$at)) paste0("practice-", ch$id) else paste0("try-", sub("\\.html$", "", basename(s$page)))
+      own <- Filter(function(r) r$qr == name, yaml::read_yaml("print/run-boxes.yml"))                                     # a live R box with a page of its own
+      f <- qr_file(name, if (length(own)) paste0(SITE, "run/", own[[1]]$page, ".html") else paste0(SITE, s$page, "#", at), paste("Practice questions, chapter", ch$num))
       dir.create("print/activity/qr", showWarnings = FALSE); file.copy(f, "print/activity/qr", overwrite = TRUE)
       w <- which(r$ask == "<<web-r>>")
       qr <- typ(sprintf("], [#qr-note(%s, %s)])", q(paste0("qr/", basename(f))), q("Run it online")))
       for (i in seq_along(w)) { e <- w[i] + which(r$ask[(w[i] + 2):length(r$ask)] == "```")[1] + 1
-        r$ask[w[i]] <- if (i == 1) typ("#grid(columns: (1fr, 0.9in), gutter: 0.8em, align: horizon, [") else ""
+        r$ask[w[i]] <- if (i == 1) typ("#grid(columns: (1fr, 0.95in), gutter: 0.8em, align: horizon, [") else ""
         if (i == 1) r$ask[e] <- paste0("```\n\n", qr) }
     }
     out <- c(out, r$ask)

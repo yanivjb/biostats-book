@@ -75,7 +75,7 @@
           text(font: display, size: 25pt, weight: 600, hyphenate: false, bottom-edge: "baseline", it.body)) } else { grid(columns: (1fr, auto), align: (left + bottom, center + bottom), column-gutter: 0.3in, {
             if it.numbering != none { block(below: 0.27in, text(font: display, size: 74pt, weight: 400, fill: green, top-edge: "cap-height", bottom-edge: "baseline", counter(heading).display("1"))) }
             balanced(text(font: display, size: 30pt, weight: 600, hyphenate: false, bottom-edge: "baseline", it.body))
-          }, if qr != none { block(below: 5pt, qr.pic); text(font: sans, size: 8pt, weight: 400, fill: quiet, qr.label) }) }
+          }, if qr != none { qr.pic }) }
       })
     }
   }

@@ -1,0 +1,75 @@
+# The live R boxes that get a page of their own (run/<page>.html on the website), for the "Run it" QR codes.
+# print/build_run.R copies the words and the code from the chapter, so nothing is written twice.
+#   qr:        name of the QR code, as in code-and-tables.yml
+#   in:        chapter file
+#   from, to:  the first and last lines to copy (some words from each); `to` can be code in the box, and the box is kept whole
+#   heading:   the chapter heading to use as the title, when it isn't the nearest one
+#   setup:     true to run the chapter's hidden set-up code first (the data)
+#   packages:  only what this box needs, so that it starts quickly
+#   drop:      set-up lines this box doesn't need
+- page: sampling-error
+  qr: run-sampling-error
+  in: sampling/sampling_error
+  from: 'The steps below work us through the idea of sampling'
+  to: 'makePlot2(saw_hz_sample, saw_hz_pop, parameters)'
+  setup: true
+  packages: [dplyr, readr, ggplot2, tidyr, knitr]
+- page: two-predictors
+  qr: run-two-predictors
+  in: linear_models/two_predictors
+  from: 'gc_rils |> mutate(i=1:n())'
+  to: '# prediction for i = 3'
+  data: true
+- page: pnorm
+  qr: run-pnorm
+  in: normal/p_norm
+  from: 'Now, try it yourself. Use the webR console below'
+  to: 'pnorm(q = __'
+- page: histograms
+  qr: run-histograms
+  in: two_ts/2groupviz
+  from: 'white- and pink-flowered Clarkia RILs'
+  to: 'geom_histogram(color = "white", bins = 1)'
+  setup: true
+  drop: ggforce
+  packages: [dplyr, readr, ggplot2]
+- page: density-plots
+  qr: run-density
+  in: two_ts/2groupviz
+  from: 'white- and pink-flowered Clarkia RILs'
+  to: 'geom_density(adjust = 15'
+  setup: true
+  drop: ggforce
+  packages: [dplyr, readr, ggplot2]
+- page: precision
+  qr: try-t_experiments
+  in: t/t_experiments
+  from: 'Now try this yourself.'
+  to: 'times as wide as the CI from the n = 270 design'
+  packages: [presize]
+- page: group-means
+  qr: run-anova-means
+  in: anova/anova_lm
+  from: 'Use the linear model output to find the estimated'
+  to: '**Site 6 (S6)**'
+  heading: '### Practice'
+- page: reference-level
+  qr: run-reference-level
+  in: anova/anova_lm
+  from: 'Now you try! Change the reference level'
+  to: 'mutate(...)'
+  setup: true
+  drop: ggplot2
+  packages: [dplyr, forcats]
+- page: penguin-plots
+  qr: run-penguin-plots
+  in: multiple_regression/multiple_regression_R_workflow
+  from: 'So, rather than making you a static plot'
+  to: 'geom = "errorbar"'
+  setup: true
+  packages: [dplyr, ggplot2]
+- page: interaction-predictions
+  qr: run-interaction-predictions
+  in: interactions/linear_models_w_interactions
+  from: 'For example, we find the expected proportion of hybrid seeds for a RIL'
+  to: '= 0.5804'

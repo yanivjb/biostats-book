@@ -303,6 +303,9 @@ resources:
   - widget-script.js 
   - study_guide/**
   - study_guide_exam2/**
+  - q/**          # QR codes in the print book: forwarding pages (print/postrender.R)
+  - code/**       # each chapter's code and data (print/prerender.R)
+  - run/**        # live R boxes with a page of their own (print/build_run.R)
 # bootstraping  https://acclab.github.io/dabestr/articles/tutorial_basics.html
 # causal inference https://ngreifer.github.io/software/ causal
 # fix honest_plots chatbot

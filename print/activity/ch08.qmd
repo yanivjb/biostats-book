@@ -256,7 +256,7 @@ E.  about 0.50
 
 
 ```{=typst}
-#grid(columns: (1fr, 0.9in), gutter: 0.8em, align: horizon, [
+#grid(columns: (1fr, 0.95in), gutter: 0.8em, align: horizon, [
 ```
 
 ```r
@@ -269,7 +269,7 @@ gene_lengths <- read_csv(link)
 ```
 
 ```{=typst}
-], [#qr-note("qr/practice-sampling_intro.png", "Run it online")])
+], [#qr-note("qr/practice-sampling_intro.svg", "Run it online")])
 ```
 
 

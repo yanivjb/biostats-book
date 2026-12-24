@@ -51,8 +51,8 @@ drop-pictures-from:
 # Web apps, games and clickable pictures inside a chapter. `find` is some of their code. In print each becomes a
 # QR code to the live one (to), or a still picture (picture) with a caption and, if there is a `to`, a QR code.
 web-only:
-  - {find: 'normal/flowerpicking.html', name: app-flower-picking, to: 'book_sections/normal.html#sampling-from-a-normal-distribution'}
-  - {find: 'src="pnorm.html"', name: app-pnorm, to: 'book_sections/normal/normal_properties.html#now-lets-play-with-this-webapp-to-get-more-intuition-for-the-normal-distribution'}
+  - {find: 'normal/flowerpicking.html', name: app-flower-picking, to: 'book_sections/normal/flowerpicking.html'}
+  - {find: 'src="pnorm.html"', name: app-pnorm, to: 'book_sections/normal/pnorm.html'}
   - {find: 'Getting a feel for normal distributions', name: app-is-it-normal, to: 'book_sections/normal/is_it_normal.html#what-normal-distributions-look-like'}
   - {find: 'The Central Limit Theorem in Action', name: app-clt, to: 'book_sections/normal/clt.html#how-large-must-a-sample-be-for-the-central-limit-theorem-to-work'}
   - find: challenge-plot-stacked
@@ -85,6 +85,7 @@ web-only:
 skip-video:
   - ax0tDcFkPic          # ch 10 summary: humorous p-value video (its caption goes too)
   - yDEvXB6ApWc          # ch 9: Crash Course video
+  - FQaSRKP8Dho          # ch 15 practice questions: hyena laughter
 
 # Plots are drawn at the size they print. Two sizes: the full text width (5.35 in), and small
 # (2.5 in, caption beside it) for plots that sit in the margin on the web. Exceptions, width x height in inches:

@@ -90,7 +90,7 @@ library(tidyr)
 
 
 ```{=typst}
-#grid(columns: (1fr, 0.9in), gutter: 0.8em, align: horizon, [
+#grid(columns: (1fr, 0.95in), gutter: 0.8em, align: horizon, [
 ```
 
 ```r
@@ -104,7 +104,7 @@ prec_mean(mean        = ,
 ```
 
 ```{=typst}
-], [#qr-note("qr/try-t_experiments.png", "Run it online")])
+], [#qr-note("qr/try-t_experiments.svg", "Run it online")])
 ```
 
 
@@ -291,7 +291,7 @@ hyenas<-read_csv(link) |>
 
 
 ```{=typst}
-#grid(columns: (1fr, 0.9in), gutter: 0.8em, align: horizon, [
+#grid(columns: (1fr, 0.95in), gutter: 0.8em, align: horizon, [
 ```
 
 ```r
@@ -299,7 +299,7 @@ hyenas<-read_csv(link) |>
 ```
 
 ```{=typst}
-], [#qr-note("qr/practice-t.png", "Run it online")])
+], [#qr-note("qr/practice-t.svg", "Run it online")])
 ```
 
 

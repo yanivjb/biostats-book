@@ -118,7 +118,7 @@ We see two columns:
 
 
 ```{=typst}
-#grid(columns: (1fr, 0.9in), gutter: 0.8em, align: horizon, [
+#grid(columns: (1fr, 0.95in), gutter: 0.8em, align: horizon, [
 ```
 
 ```r
@@ -128,7 +128,7 @@ ggplot(___, aes(___)) +
 ```
 
 ```{=typst}
-], [#qr-note("qr/practice-uncertainty.png", "Run it online")])
+], [#qr-note("qr/practice-uncertainty.svg", "Run it online")])
 ```
 
 

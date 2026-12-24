@@ -1,0 +1,172 @@
+---
+title: 'Sampling error is unavoidable'
+subtitle: 'Applied Biostatistics, Section 8.2 Sampling Error'
+webr:
+  packages: ['dplyr', 'readr', 'ggplot2', 'tidyr', 'knitr']
+  autoload-packages: true
+---
+
+```{r}
+#| include: false
+library(webexercises); library(knitr)
+```
+
+```{webr-r}
+#| context: setup
+#| label: shared-session
+
+hz_pheno_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_hz_phenotypes.csv"
+
+saw_hz_pop <- read_csv(hz_pheno_link)|> 
+  filter(site == "SAW") |>
+  select(id,subspecies, 
+         node, 
+         protandry = avg_protandry, 
+         herkogamy = avg_herkogamy, 
+         petal_area = avg_petal_area)|>
+  mutate(petal_area = round(petal_area, digits = 2))
+
+parameters <- saw_hz_pop |>
+  mutate(prop_xan = subspecies != "P")|>
+  select(-(1:2))|>
+  summarise_all(mean, na.rm=TRUE)
+
+
+
+makePlot1 <- function(saw_hz_sample, saw_hz_pop, parameters){
+  to_plot <-saw_hz_sample |> pivot_longer(-(1:2))
+  range_of_data <- saw_hz_pop |> pivot_longer(-(1:2))
+  ggplot(to_plot, aes(x = value))+
+  geom_histogram(color = "white", bins = 5)+
+  geom_blank(data = range_of_data)+
+  geom_vline(data = to_plot |> 
+               group_by(name)|>
+               summarise(value = mean(value,na.rm=TRUE)),
+             aes(xintercept = value),
+             linewidth = 3,color = "blue" ,
+             alpha = .4)+
+    facet_wrap(~name, scales ="free_x")+
+    scale_y_continuous(limits = c(0,sample_size),breaks = seq(0,10,2))
+}
+
+
+makeTable1 <- function(saw_hz_sample,parameters){
+  estimates <- saw_hz_sample            |> # estimate
+  mutate(prop_xan = subspecies != "P")|>
+  select(-(1:2))|>
+  summarise_all(mean, na.rm=TRUE)
+# -------------------------------------------------
+# Combine & format
+  bind_rows(estimates, parameters)           |>
+    mutate(measure = c("estimate","param"))|>
+    pivot_longer(cols = -measure)                   |>
+    pivot_wider(id_cols = name,names_from = measure)|>
+    kable(digits = 2)
+}
+
+makePlot2 <- function(saw_hz_sample, saw_hz_pop, parameters){
+  to_plot <-saw_hz_sample |> pivot_longer(-(1:2))
+  range_of_data <- saw_hz_pop |> pivot_longer(-(1:2))
+
+  ggplot(to_plot, aes(x = value))+
+  geom_histogram(color = "white", bins = 5)+
+  geom_blank(data = range_of_data)+
+  geom_vline(data = pivot_longer(parameters, 1:4),
+             aes(xintercept = value),
+                 linewidth = 3,color = "red",
+             alpha = .4)+
+  geom_vline(data = to_plot |> 
+               group_by(name)|>
+               summarise(value = mean(value,na.rm=TRUE)),
+             aes(xintercept = value),
+             linewidth = 3,color = "blue" ,
+             alpha = .4)+
+    facet_wrap(~name, scales ="free_x")+
+    scale_y_continuous(limits = c(0,sample_size),breaks = seq(0,10,2))
+}
+
+
+makeTable2 <- function(saw_hz_sample,parameters){
+  estimates <- saw_hz_sample            |> # estimate
+  mutate(prop_xan = subspecies != "P")|>
+  select(-(1:2))|>
+  summarise_all(mean, na.rm=TRUE)
+# -------------------------------------------------
+# Compare estimates to parameters
+# (I calculated parameters for you)
+  diffs <- abs((estimates - parameters)/parameters)|> 
+    round(digits = 3)
+# -------------------------------------------------
+# Combine & format
+  bind_rows(estimates, parameters, diffs)           |>
+    mutate(measure = c("estimate","param", "diffs"))|>
+    pivot_longer(cols = -measure)                   |>
+    pivot_wider(id_cols = name,names_from = measure)|>
+    kable(digits = 2)
+}
+```
+
+**The steps below work us through the idea of sampling and sampling error. Throughout we are pretending that the SR hybrid zone data represents a complete census of a population. We then "sample" for illustrative purposes.**
+
+
+---
+
+####  Step 1: Sample from a population
+
+To consider the process of sampling, let's take a sample from our population.  How big should this sample be? It should be the same size as the sample in your study. Remember we are simulating the process of sampling by taking a sample from our population. This is what we do in statistics! 
+
+**The code below takes a random sample of ten plants from our population.** 
+
+Run the code to see our sample! 
+
+
+```{webr-r}
+#| autorun: false
+#| label: shared-session
+sample_size <- 10 # feel free to change this!
+# -------------------------------------------------
+saw_hz_sample <- saw_hz_pop           |> # sample
+ slice_sample(n=sample_size)
+
+kable(saw_hz_sample)
+```
+---
+
+####  Step 2: Estimate  
+
+From our sample we make an estimate. **The code below shows a histogram of our sample and estimated means (<span style="color:blue">blue lines</span>).**   
+
+Run the code to see our estimates! 
+
+
+```{webr-r}
+#| label: shared-session
+#| warning: false
+makePlot1(saw_hz_sample, saw_hz_pop, parameters)
+makeTable1(saw_hz_sample, parameters)
+```
+
+---
+
+####  Sample estimates differ from population parameters
+
+
+We know we sampled randomly and without bias (because we used a computer to sample for us). But still parameter estimates will differ from population parameters by chance because sampling is random. This random difference between parameters and estimates is called sampling error. 
+
+**Run the code below to visualize sampling error as the difference between <span style="color:blue">estimates  from our sample</span>, and  true <span style="color:red">parameters from a population</span>.**
+
+
+
+
+```{webr-r}
+#| label: shared-session
+#| warning: false
+makePlot2(saw_hz_sample, saw_hz_pop, parameters)
+makeTable2(saw_hz_sample, parameters)
+```
+
+::: back
+[Read this part of the chapter](https://yanivjb.github.io/biostats-book/book_sections/sampling/sampling_error.html#sampling_error_unavoidable)
+
+On a computer, type `yanivjb.github.io/biostats-book/q/sam2`
+:::

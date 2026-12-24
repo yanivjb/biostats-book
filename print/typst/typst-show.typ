@@ -138,19 +138,19 @@
   set text(font: sans, size: 9pt); set par(justify: false, first-line-indent: 0pt, leading: 0.56em)
   grid(columns: (1.35in, 1fr), column-gutter: 12pt, text(weight: 600, hyphenate: false, term), body) })
 
-// QR code with a label under it, set beside a paragraph or a caption
-#let qr-mark(path, label) = align(center)[#set par(justify: false, leading: 0.4em); #set text(hyphenate: false); #block(below: 0.4em, image(path, width: 0.66in)) #text(font: sans, size: 7.8pt, fill: quiet, label)]
+// QR code, drawn as a stamp that says what it opens, set beside a paragraph or a caption
+#let qr-mark(path, label) = image(path, width: 0.95in, alt: label)
 #let beside-qr(path, label, body) = block(width: 100%, above: 1.05em, below: 1.05em, breakable: false,
-  grid(columns: (1fr, 0.8in), gutter: 13pt, align: (left + top, center + top), plain(body), qr-mark(path, label)))
+  grid(columns: (1fr, 0.95in), gutter: 13pt, align: (left + top, center + top), plain(body), qr-mark(path, label)))
 #let caption-qr(path, label, body) = {
-  show figure.caption: it => grid(columns: (1fr, 0.8in), gutter: 13pt, align: (left + top, center + top), it, qr-mark(path, label))
+  show figure.caption: it => grid(columns: (1fr, 0.95in), gutter: 13pt, align: (left + top, center + top), it, qr-mark(path, label))
   body
 }
 // a still picture of something interactive on the web, with its QR code beside the caption
 #let web-picture(path, width, qr, label, body) = block(width: 100%, above: 1.35em, below: 1.45em, breakable: false, {
   align(center, image(path, width: width))
   v(0.1em)
-  grid(columns: (1fr, 0.8in), gutter: 13pt, align: (left + top, center + top), { set par(justify: false, first-line-indent: 0pt, leading: 0.56em); text(font: sans, size: 8.5pt, fill: luma(45), body) }, qr-mark(qr, label))
+  grid(columns: (1fr, 0.95in), gutter: 13pt, align: (left + top, center + top), { set par(justify: false, first-line-indent: 0pt, leading: 0.56em); text(font: sans, size: 8.5pt, fill: luma(45), body) }, qr-mark(qr, label))
 })
 #let display-line(body) = block(width: 100%, above: 0.9em, below: 0.9em, sticky: true, align(center, text(font: sans, size: 21pt, fill: pink, body)))
 #show quote.where(block: true): it => block(above: 1.15em, below: 1.15em, breakable: false, inset: (left: 1.5em, right: 1.5em), { set par(first-line-indent: 0pt); it.body })

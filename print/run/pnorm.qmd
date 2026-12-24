@@ -1,0 +1,32 @@
+---
+title: 'Intro to `pnorm()`'
+subtitle: 'Applied Biostatistics, Section 14.3 Normal Math'
+webr:
+  packages: []
+  autoload-packages: true
+---
+
+```{r}
+#| include: false
+library(webexercises); library(knitr)
+```
+
+
+Now, try it yourself. Use the webR console below to calculate the probability that a random draw from our distribution ($X \sim \mathcal{N}(1.78,\,0.01)$) is
+
+**Remember the notation:** $\mathcal{N}(1.78,\,0.01)$ means a normally distributed random variable with mean 1.78 and variance 0.01 (i.e. standard deviation of $\sqrt{0.01}=0.1$).
+
+- Less than 1.63 (1.5 sd less than the mean): `r fitb(0.0668072, num = TRUE, tol = 0.001)`. 
+- Greater than 1.93 (1.5 sd more than the mean): `r fitb(0.0668072, num = TRUE, tol = 0.001)`. 
+
+
+
+```{webr-r}
+pnorm(q = __,mean = __, sd = __, lower.tail = __)
+```
+
+::: back
+[Read this part of the chapter](https://yanivjb.github.io/biostats-book/book_sections/normal/p_norm.html#intro-to-pnorm)
+
+On a computer, type `yanivjb.github.io/biostats-book/q/nor4`
+:::

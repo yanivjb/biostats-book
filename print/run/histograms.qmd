@@ -1,0 +1,53 @@
+---
+title: 'Histogram Practice'
+subtitle: 'Applied Biostatistics, Section 16.1 Visualizing two groups'
+webr:
+  packages: ['dplyr', 'readr', 'ggplot2']
+  autoload-packages: true
+---
+
+```{r}
+#| include: false
+library(webexercises); library(knitr)
+```
+
+```{webr-r}
+#| context: setup
+library(readr)
+library(ggplot2)
+library(dplyr)
+
+
+ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+SR_visits <- readr::read_csv(ril_link) |>
+  dplyr::rename(visits = mean_visits)  |>
+  dplyr::filter(location == "SR",
+                !is.na(petal_color),
+                !is.na(visits))        |>
+  dplyr::select(petal_color, visits )
+```
+
+**Use the webR environment, below, to compare the distribution of the pollinator visits of white- and pink-flowered Clarkia RILs.** Then answer the challenge questions.  In doing so: 
+
+- Be sure to change the "smoothing".    
+- Experiment with different arrangements of "small multiples" with `ncol` and `nrow` arguments in the `facet_wrap` function.   
+
+
+```{webr-r}
+#| autorun: true
+SR_visits |>
+  ggplot(aes(x = visits, fill = petal_color)) +
+  geom_histogram(color = "white", bins = 1)
+
+# SR_visits |>
+  # ggplot(aes(x = visits, fill = petal_color)) +
+  # geom_histogram(color = "white", binwidth = 20)+
+  # facet_wrap(~petal_color, ncol = 1)
+  
+```
+
+::: back
+[Read this part of the chapter](https://yanivjb.github.io/biostats-book/book_sections/two_ts/2groupviz.html#histogram-practice)
+
+On a computer, type `yanivjb.github.io/biostats-book/q/2t2`
+:::

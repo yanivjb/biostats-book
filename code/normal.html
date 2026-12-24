@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 14. Normal Distribution</title>
+<style>:root{--wine:#5E1026;--line:#7A2036;--paper:#F6F0E2;--pink:#8E1457}*{box-sizing:border-box}body{font:17px/1.5 "Source Sans 3",system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.1rem 16px 3rem;color:#2b2326;background:#fff}
+header{border-bottom:2px solid var(--line);padding-bottom:.9rem}header p{margin:.15rem 0;color:#6d5f63;font-size:.95rem}h1{font:600 1.55rem/1.2 "Source Serif 4",Georgia,serif;color:var(--wine);margin:.1rem 0 .3rem}h2{font:600 1.05rem/1.3 "Source Serif 4",Georgia,serif;color:var(--wine);margin:1.7rem 0 .5rem}
+.get{display:inline-block;margin:.7rem .6rem 0 0;padding:.5rem .9rem;border-radius:4px;background:var(--pink);color:#fff;text-decoration:none;font-weight:600;border:0;font-size:1rem;font-family:inherit}.get.two{background:#fff;color:var(--pink);box-shadow:inset 0 0 0 1.5px var(--pink)}
+.code{position:relative;margin:.5rem 0}pre{background:var(--paper);border-left:3px solid var(--line);margin:0;padding:.75rem .9rem;overflow-x:auto;font:.84rem/1.5 Inconsolata,ui-monospace,Menlo,monospace}.code button{position:absolute;top:.35rem;right:.35rem;border:1px solid #cdbfa8;background:#fffdf8;border-radius:4px;font:.78rem system-ui;padding:.2rem .5rem;color:var(--wine);cursor:pointer}a{color:var(--pink)}li{margin:.25rem 0}</style></head><body>
+<header><p>Applied Biostatistics</p><h1>Chapter 14. Normal Distribution: code and data</h1><p>On a computer, type yanivjb.github.io/biostats-book/q/nor1</p>
+<a class="get" href="normal.R" download>Download normal.R</a><a class="get two" href="../book_sections/normal.html">Read the chapter</a></header>
+<h2>Load packages and data</h2>
+<div class="code"><button type="button">Copy</button><pre><code>library(tidyverse)
+library(infer)
+
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- readr::read_csv(ril_link) |&gt;
+  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
+                                          .default = growth_rate),  
+                growth_rate = as.numeric(growth_rate),
+                visited = mean_visits &gt; 0)
+gc_rils &lt;- ril_data |&gt;
+  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))
+gc_rils &lt;- gc_rils|&gt; 
+  mutate(log10_petal_area_mm = log10(petal_area_mm))</code></pre></div>
+<h2>A normal-ish distribution</h2>
+<div class="code"><button type="button">Copy</button><pre><code>gc_petal_summaries &lt;- gc_rils  |&gt; 
+  summarise(mean = mean(log10_petal_area_mm, na.rm = TRUE),
+            sd   = sd(log10_petal_area_mm, na.rm = TRUE))</code></pre></div>
+<h2>Probability density functions</h2>
+<div class="code"><button type="button">Copy</button><pre><code>value   &lt;- 1.873892
+my_mean &lt;- 1.7815
+my_sd   &lt;- 0.0998
+dnorm(x     =  value, 
+      mean  =  my_mean, 
+      sd    =  my_sd)</code></pre></div>
+<h2>"Quantile-Quantile" plots  and the eye test</h2>
+<div class="code"><button type="button">Copy</button><pre><code>gc_rils |&gt;
+  ggplot(aes(sample = petal_area_mm))+
+  geom_qq()+
+  geom_qq_line()+
+  labs(x = "Theoretical quantiles",
+       y = "Observed petal area",
+       title = "Normal QQ plot of petal area among parviflora RILs")</code></pre></div>
+<h2>Transformation example: The log transformation</h2>
+<div class="code"><button type="button">Copy</button><pre><code># Transform
+gc_rils &lt;-gc_rils |&gt;
+    mutate(log10_petal_area = log10(petal_area_mm))</code></pre></div>
+<h2>Simple Simulation with rnorm()</h2>
+<div class="code"><button type="button">Copy</button><pre><code>normal_sim &lt;- tibble(x = rnorm(mean = 1.78, sd = 0.1, n = 1000) )
+
+normal_sim |&gt;
+  mutate(within_sd = x &gt; 1.68 &amp; x &lt; 1.88) |&gt;
+  summarise( prop_within_sd = mean(within_sd))</code></pre></div>
+<h2>Multiple samples from a normal</h2>
+<div class="code"><button type="button">Copy</button><pre><code>mu               &lt;- 0 
+sigma            &lt;- 1
+sample_size      &lt;- 9 
+n_samples        &lt;- 100000
+
+normal_sampling_sim &lt;- tibble(
+  x = rnorm(mean = mu, sd = sigma, n = sample_size * n_samples),
+  group = rep(1:n_samples, each = sample_size)
+)
+
+sample_means &lt;- normal_sampling_sim |&gt;
+  group_by(group)   |&gt;
+  summarise(mean_x = mean(x))</code></pre></div>
+<div class="code"><button type="button">Copy</button><pre><code>sample_means |&gt; 
+  summarise(se = sd(mean_x))</code></pre></div>
+<h2>Multiple samples from a normal within a range</h2>
+<div class="code"><button type="button">Copy</button><pre><code>se    &lt;- sigma / sqrt(sample_size)
+
+sample_means |&gt; 
+  mutate(within_one_se     = mean_x &gt; mu - se &amp;    mean_x &lt; mu + se) |&gt;
+  summarise(prop_within_se = mean(within_one_se))</code></pre></div>
+<h2>Links in this chapter</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Complementary_event#Complement_rule">complement rule</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Q%E2%80%93Q_plot">QQ (aka "quantile-quantile") plot</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Galton_board">Galton board</a></li>
+</ul>
+<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500) })</script>
+</body></html>
