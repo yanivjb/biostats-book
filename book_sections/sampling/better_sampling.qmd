@@ -27,7 +27,7 @@ library(tidyr)
 **Motivating Scenario:**
 Because chance is inherent in sampling, some sampling error is unavoidable. We've also seen that in the real world sampling bias  and non-independence can further complicate our aims of estimation and hypothesis testing. In this section I go over sampling strategies to generate precise and accurate estimates.
 
-**Learning Goals: By the end of this chapter, you should be able to:**
+**Learning Goals: By the end of this section, you should be able to:**
 
 1.  Identify the two key features of an ideal sample (large and random) and explain what problems they solve.  
 2.  Know how to generate a random sample. 
@@ -51,13 +51,13 @@ Later, we will spend time considering experimental design, but given that we jus
 
 **The ideal sample is a large random sample.**   
 
-- **A large sample minimizes the extent of sampling error.**  Sampling error is unavoidable, but it can be minimized -- the larger the sample the less sampling error  (see the previous section on [Sampling error](#sampling_error)).  Of course, larger samples come at a cost of time and energy, and each additional sample becomes less useful as our sample size gets large. So later in the term we will consider how to balance these issues in planning for a good sample size. 
+- **A large sample minimizes the extent of sampling error.**  Sampling error is unavoidable, but it can be minimized -- the larger the sample the less sampling error  (see the previous section on [Sampling error](#sampling_error)).  Of course, larger samples come at a cost of time and energy, and each additional sample becomes less useful as our sample size gets large. So later in the book we will consider how to balance these issues in planning for a good sample size. 
 
 ::: aside
 According to the **law of large numbers** the average of a large random sample converges to the true population parameter.
 :::
 
-- **A random sample prevents non-independence and bias.** If you can, use a random number generator (e.g. the [`sample()`](https://stat.ethz.ch/R-manual//R-patched/library/base/html/sample.html) or [`runif()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Uniform.html)  functions in R) to select coordinates, individuals from a numbered list, or experimental plots to ensure that every individual has an equal and independent chance of being chosen. 
+- **A random sample of individuals helps prevent non-independence and bias.** If you can, use a random number generator (e.g. the [`sample()`](https://stat.ethz.ch/R-manual//R-patched/library/base/html/sample.html) or [`runif()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Uniform.html)  functions in R) to select coordinates, individuals from a numbered list, or experimental plots to ensure that every individual has an equal and independent chance of being chosen. 
 
 
 ```{r}
@@ -81,4 +81,4 @@ Of course, while getting a random sample is ideal, it's not always plausible. Yo
 
 There are also things we can do to minimize bias and non-independence in experiments. As stated previously, when conducting human trials a double blind study is best. Similarly, when working in non-humans (plants, animals, bacteria etc) it's best if the observer is "blind" to the treatment.  However, in some cases "blinding" is impossible or impractical -- e.g. how can you watch pollinators and not see petal color? (see also @fig-xkcd_sex).
 
-Finally, it is best to avoid pseudoreplication by spreading treatments across conditions, however, this is not always possible. For example, because pesticides often  "drift" we usually need to put distance between a pesticide and no pesticide treatment. Later in the term we will learn how to model such non-independence with random effect models. 
+Finally, it is best to avoid pseudoreplication by spreading treatments across conditions. However, this is not always possible. For example, because pesticides often  "drift" we usually need to put distance between a pesticide and no pesticide treatment. Later in the book we will learn how to model such non-independence with random effect models. 

@@ -18,7 +18,7 @@ source("../../_plot_style.R")
 
 You cannot do an experiment, but you really want to rigorously learn from observations. 
 
-**Learning Goals: By the end of this chapter, you should be able to:**
+**Learning Goals: By the end of this section, you should be able to:**
 
 - Explain why observational studies need to (and can) be designed just as carefully as experiments.  
 - Make meaningful comparisons in an observational study.
@@ -30,7 +30,7 @@ You cannot do an experiment, but you really want to rigorously learn from observ
 
 I just wrote a bunch about the magic of experiments. By randomly assigning a manipulation of the thing we care about, experiments are the way to learn about causation etc. etc.   *Why then am I even introducing the idea of conducting observational studies?* In my view there are two clear answers: 
 
-1. **I give zero shits about what happens in test tubes, petri dishes or greenhouses, I care about understanding the real world**. By design, experiments are highly controlled and isolate a small number of potential explanatory variables. But the world is complex, with a bunch of stuff happening at the same time. While an experiment can tell us about cause -- in my view at least -- experimental evidence makes a claim about the world plausible; it does not make it correct. So while we should worry about external and ecological viability in our study design,  to me, the proof is in the pudding, and the pudding is in the natural world.</br></br>
+1. **I give zero shits about what happens in test tubes, petri dishes or greenhouses, I care about understanding the real world**. By design, experiments are highly controlled and isolate a small number of potential explanatory variables. But the world is complex, with a bunch of stuff happening at the same time. While an experiment can tell us about cause -- in my view at least -- experimental evidence makes a claim about the world plausible; it does not make it correct. So while we should worry about external and ecological validity in our study design,  to me, the proof is in the pudding, and the pudding is in the natural world.</br></br>
 
 ```{r}
 #| echo: false
@@ -42,7 +42,7 @@ library(knitr)
 include_graphics("https://imgs.xkcd.com/comics/experimental_astrophysics_2x.png")
 ```
 
-2. **Sometimes experiments are unethical, impractical, too expensive, or biologically impossible.** I study evolution, and do not own a [DeLorean](https://en.wikipedia.org/wiki/DeLorean_time_machine) required for time travel, and set up and replicate a bunch of experiments on [alternative worlds](https://en.wikipedia.org/wiki/Multiverse). So, the best I can do is make sense of the world we see. Similarly, if we want to know if vaping is bad for you I can't make some people vape and others not vape -- that's unethical, etc. So we often are forced to make decisions from observational data. 
+2. **Sometimes experiments are unethical, impractical, too expensive, or biologically impossible.** I study evolution, and do not own a [DeLorean](https://en.wikipedia.org/wiki/DeLorean_time_machine), so I cannot travel in time or replicate experiments on [alternative worlds](https://en.wikipedia.org/wiki/Multiverse). So, the best I can do is make sense of the world we see. Similarly, if we want to know if vaping is bad for you I can't make some people vape and others not vape -- that's unethical, etc. So we often are forced to make decisions from observational data. 
 
 So, we want to learn things from patterns in nature, but nature contains covariates, patterns that can play into our own cognitive biases and the like -- all things that challenge such inference. How can we conduct meaningful observational studies? That is the question we explore in this section, and return to in our discussion of causal inference later.
 
@@ -69,7 +69,7 @@ Don't just look at two groups and compare means, think hard about potential conf
 
 #### Stratify 
 
-For example, one useful strategy is to **stratify** observations. That is, we compare within a suspected confounder's levels -- much like we try to do with blocking in experimental design. So, for example, if we want to see whether pink petals and hybridity are associated, we learn more from comparing the admixture proportion of white- and pink-flowered *parviflora* at sites SM and SR, where both floral phenotypes exist, than from relying on comparisons that include S6, where there are no white flowers at all (because a lot of things could influence admixture proportion across field sites).
+For example, one useful strategy is to **stratify** observations. That is, we compare within a suspected confounder's levels -- much like we try to do with blocking in experimental design. So, for example, if we want to see whether pink petals and hybridity are associated, we learn more from comparing the admixture proportion of white- and pink-flowered *parviflora* at sites SM and S22, where both floral phenotypes exist, than from relying on comparisons that include S6, where there are no white flowers at all (because a lot of things could influence admixture proportion across field sites).
 
 ---
 
@@ -128,12 +128,12 @@ clarkia_hz |>
 
 In an observational study, we cannot randomly assign petal area to flowers, but (as noted above) we can choose the comparisons to make. One useful strategy is to match pairs of individuals who are the same in every possible way except the thing we want to know about. 
 
-For example, let's return to the question of whether *parviflora* RILs with larger petals have more hybrid seeds. If you recall, we found that they did, but these plants also had greater anther stigma distance, so we couldn't know if the observation was attributable to petal area or anther stigma distance. The plot below tries to answer this question by implementing the following matching technique: 
+For example, let's return to the question of whether *parviflora* RILs with larger petals have more hybrid seeds. If you recall, we found that they did, but these plants also had greater anther-stigma distance, so we couldn't know if the observation was attributable to petal area or anther-stigma distance. The plot below tries to answer this question by implementing the following matching technique: 
 
-- I matched RILs by petal color (white or pink).   
-- I then matched RILs on anther-stigma distance. That is: for each petal color, I found pairs of RILs with the closest value of anther stigma distance.  
-- I then found the difference in anther stigma distance, petal area, and proportion hybrid seeds.
-- I then checked for **residual confounding**. That is, I tested to ensure that this matching did not incidentally generate an association between difference in petal area and difference in anther stigma distance. 
+- I matched RILs by petal color (white or pink) and field site.   
+- I then matched RILs on anther-stigma distance. That is: for each petal color at each site, I found pairs of RILs with the closest value of anther-stigma distance.  
+- I then found the difference in anther-stigma distance, petal area, and proportion hybrid seeds.
+- I then checked for **residual confounding**. That is, I tested to ensure that this matching did not incidentally generate an association between difference in petal area and difference in anther-stigma distance. 
 - I then examined the association between the difference in petal area and the difference in the proportion hybrid across field sites and petal colors (@fig-match2).
 
 @fig-match2 shows that -- among pairs matched on anther-stigma distance --  across all field sites, pink-petaled RILs with larger petals had a greater proportion of hybrid seeds, but that no such pattern was observed in white-petaled RILs. 
@@ -231,7 +231,7 @@ library(knitr)
 include_graphics("https://imgs.xkcd.com/comics/selection_bias_2x.png")
 ```
 
-Formal observational studies can be inspired by informal observations. But when conducting an observational study we must ensure that we are systematically investigating, not "noticing." Thus be sure to follow best practices in sampling presented in the [sampling better](#better_sampling) of  [Chapter 8](#sampling):  
+Formal observational studies can be inspired by informal observations. But when conducting an observational study we must ensure that we are systematically investigating, not "noticing." Thus be sure to follow best practices in sampling presented in the [sampling better](#better_sampling) section of  [Chapter 8](#sampling):  
 
 - Define your target population first 
 - Sample from the population randomly or systematically, rather than reaching for whatever is easiest to find. 
@@ -263,7 +263,7 @@ Below, I work through how we can triangulate lines of evidence to try to learn t
 
 #### Triangulation: Does introgression cause pink flowers, or vice versa?
 
-For example, our observational study of natural hybrid zones (@sianta2026) found that white-petaled *parviflora* plants had less *xantiana* ancestry than pink-petaled *parviflora* plants. We noted two potential explanations for this observation:
+For example, our observational study of natural hybrid zones [@sianta2026] found that white-petaled *parviflora* plants had less *xantiana* ancestry than pink-petaled *parviflora* plants. We noted two potential explanations for this observation:
 
 - **Pink causes introgression.** Pink-petaled plants likely came from pink-petaled parents, grandparents, and so on, who were themselves more likely to receive pollen from *xantiana*. Thus, a lineage of pink flowers could accumulate more *xantiana* ancestry over generations simply because pink flowers attract pollinators that will bring *xantiana* pollen.  
 

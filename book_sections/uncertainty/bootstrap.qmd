@@ -28,7 +28,7 @@ source("../../_plot_style.R")
 
 **Motivating Scenario:** We want to understand the idea of bootstrapping - how we can just use our sample and a computer to approximate the sampling distribution. Here, we will learn a powerful computational approach called the bootstrap to do exactly that, using only the sample we already have!
 
-**Learning Goals: By the end of this subsection, you should be able to:**
+**Learning Goals: By the end of this section, you should be able to:**
     
 1.  **Know the difference between sampling with and without replacement.**  
 
@@ -81,7 +81,7 @@ gc_rils <- ril_data |>
 
 A major question in evolution is how often two recently diverged species hybridize. If they almost never hybridize we don't need to consider how gene flow impacts the process of speciation. If hybridization is frequent, we must ask how populations maintain divergence despite ongoing gene flow. 
 
-How frequent is hybridization? It differs by species-pair, field site, individual phenotypes etc. For example $\approx 15\%$ of seeds on *Clarkia xantiana ssp parviflora* RILs planted at site GC were actually hybrids. This estimate comes from averaging across all individuals in our sample. We know by now that we could have sampled other individuals from the population, and we must quantify uncertainty in this estimate.
+How frequent is hybridization? It differs by species-pair, field site, individual phenotypes etc. For example $\approx 15\%$ of seeds on *Clarkia xantiana ssp. parviflora* RILs planted at site GC were actually hybrids. This estimate comes from averaging across all individuals in our sample. We know by now that we could have sampled other individuals from the population, and we must quantify uncertainty in this estimate.
 
 ```{r}
 #| column: margin
@@ -146,7 +146,7 @@ Bootstrapping allows us to approximate the sampling distribution by choosing n i
 
 After completing this you have one bootstrap replicate! We simply repeat this a bunch of times to get the bootstrap distribution. 
 
-**Let's get started by generating one bootstrap replicate from our GC data!** As in the sampling chapter, we use dplyr's slice_sample() function, but this time we set prop (it defaults to our sample size) and we do need to specify `replace = TRUE` to sample with replacement:
+**Let's get started by generating one bootstrap replicate from our GC data!** As in the sampling chapter, we use dplyr's slice_sample() function, but this time we set `prop` (`prop = 1` keeps the sample the same size) and we do need to specify `replace = TRUE` to sample with replacement:
 
 ```{r}
 #| echo: false
@@ -166,7 +166,7 @@ boot_rep1 |>
 ```
 
 
-This new mean of 0.136 is different from our original 0.151. @fig-boot1 shows that in this bootstrap replicate we happened to only select one of the three moms with the greatest proportion hybrid seed. This difference is the essence of sampling variability. The bootstrap allows us to recreate this variability computationally to see how much our estimate might have changed by chance.
+This new mean of 0.138 is different from our original 0.151. @fig-boot1 shows that in this bootstrap replicate we happened to only select one of the three moms with the greatest proportion hybrid seed. This difference is the essence of sampling variability. The bootstrap allows us to recreate this variability computationally to see how much our estimate might have changed by chance.
 
 By repeating this process thousands of times, we can see the full range of estimates we might have gotten, which is the key to measuring our uncertainty.
 
@@ -256,7 +256,7 @@ boot_dist <- read_csv("https://raw.githubusercontent.com/ybrandvain/datasets/ref
 `lapply()` is one of R's ways of just doing the same thing a lot of times.
 :::
 
-**Now that we have the bootstrap distribution we can visualize it!** @fig-boot_dist shows the bootstrap distribution as a histogram. We can see that estimates are centered around our sample mean of 0.15, but that by chance, some bootstrap replicates are as low as 0.08 or as high as 0.24. This spread is the uncertainty we were looking for, made visible. Now we can move from visualizing it to summarizing it with a single number: the standard error.
+**Now that we have the bootstrap distribution we can visualize it!** @fig-boot_dist shows the bootstrap distribution as a histogram. We can see that estimates are centered around our sample mean of 0.15, but that by chance, some bootstrap replicates are as low as 0.07 or as high as 0.25. This spread is the uncertainty we were looking for, made visible. Now we can move from visualizing it to summarizing it with a single number: the standard error.
 
 ```{r}
 #| eval: false

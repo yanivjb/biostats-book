@@ -26,7 +26,7 @@ library(tidyr)
 
 **Motivating Scenario:** You understand the idea of sampling and the sampling distribution. At your best, you even have your head around the standard error and 95% confidence interval. But, you're confused -- how can you generate a sampling distribution or estimate a standard error when you have a sample and not a population? This chapter will show you how.
 
-**Learning Goals: By the end of this section, you should be able to:**
+**Learning Goals: By the end of this chapter, you should be able to:**
 
 1.  **Recognize how we can approximate sampling distributions from a sample (not a population).**
     * Using math tricks, or
@@ -43,7 +43,7 @@ library(tidyr)
 4. **Use the infer package to bootstrap** to quantify uncertainty in estimates including: 
     * The mean.  
     * The difference in conditional means.  
-    * The slope. 
+    * A correlation. 
 
 5. **Recognize why/when we would (or would not) use the bootstrap to quantify uncertainty.** 
 
@@ -96,7 +96,7 @@ The **standard error** quantifies the uncertainty in our estimate due to samplin
 :::note
 **Reflect on the sentence above. It's full of stats words and concepts that are the foundation of what we are doing here.**  
 
-- Would this have made sense to you before the term?    
+- Would this have made sense to you before reading this book?    
 - Does it make sense now? If not, take a moment, talk to a friend, a chatbot, a professor or TA, whatever you need. This is important stuff and should not be glossed over.    
 :::  
 
@@ -125,7 +125,7 @@ include_graphics("https://i.imgflip.com/4qga05.jpg")
 
 
 
-Don't worry about the first two too much – we revisit them throughout the course. For now, just know that whenever you see this, we are imagining an appropriate sampling distribution. Here we focus on bootstrapping.
+Don't worry about the first two too much – we revisit them throughout the book. For now, just know that whenever you see this, we are imagining an appropriate sampling distribution. Here we focus on bootstrapping.
 
 :::note
 **Here we focus on estimating uncertainty first by bootstrapping. This is not the only way to estimate uncertainty.**

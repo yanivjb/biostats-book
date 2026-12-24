@@ -44,7 +44,7 @@ html_tag_audio <- function(file, type = c("mp3")) {
 
 You have a scientific idea that you want to turn into something that can be evaluated statistically.
 
-**Learning Goals: By the end of this chapter, you should be able to:**
+**Learning Goals: By the end of this section, you should be able to:**
 
 - Distinguish a scientific model from a statistical model.
 - Transform a  scientific question into a study to answer it.
@@ -85,7 +85,7 @@ The [next section](#stats_4_linear_models) introduces linear models -- a standar
 ```{r}
 #| echo: false
 #| label: fig-holiday
-#| fig-cap: "The Holliday Junction -- one of my favorite scientific models, and an associated  statistical model.  (A) A scientific model of the idealized process of double-strand break repair (DSBR) and synthesis-dependent strand annealing (SDSA) pathways, leading to crossover or non-crossover products. From [wikipedia](https://en.wikipedia.org/wiki/Holliday_junction). (B) A statistical model of the observed frequencies of different DNA joint molecule types (X-shape, Type I, Type II, Complex) under different biochemical conditions (with or without RecU protein, and varying magnesium concentrations). From @suzuki2014"
+#| fig-cap: "The Holliday junction -- one of my favorite scientific models, and an associated  statistical model.  (A) A scientific model of the idealized process of double-strand break repair (DSBR) and synthesis-dependent strand annealing (SDSA) pathways, leading to crossover or non-crossover products. From [wikipedia](https://en.wikipedia.org/wiki/Holliday_junction). (B) A statistical model of the observed frequencies of different DNA joint molecule types (X-shape, Type I, Type II, Complex) under different biochemical conditions (with or without RecU protein, and varying magnesium concentrations). From @suzuki2014"
 #| fig-alt: "A two-panel figure. Panel A shows a diagram of double-strand break repair: broken DNA strands undergo resection, strand invasion, and DNA synthesis, leading to either double-strand break repair (DSBR) or synthesis-dependent strand annealing (SDSA) pathways, resulting in crossover or non-crossover products. Panel B is a bar graph showing frequencies of different DNA joint molecule types (X-shape, Type I, Type II, Complex) across three conditions (without RecU, RecU with low magnesium, and RecU with high magnesium). The X-shape structure is most common, with lower frequencies of other types."
 include_graphics("../../figs/stats_foundations/study_design/holliday.png")
 ```
@@ -135,7 +135,7 @@ This biological hypothesis rests on the idea that smaller *parviflora* flowers m
 
 - *Who to measure?* We had some options. We could have taken seeds from  allopatric and sympatric parviflora populations, grown them with *xantiana* and measured the proportion of hybrid seeds (we did that but I don't report it here). Or we could have artificially lengthened and/or shortened  flowers. Or we could have generated RILs (this is our focus). etc. etc.
 
-- *What to measure?* We could have (and did) measured pollinator visitation  as a proxy for hybridization. Or we could have estimated the probability of hybridization by genotyping some number of seeds per mom.  
+- *What to measure?* We could have measured (and did measure) pollinator visitation  as a proxy for hybridization. Or we could have estimated the probability of hybridization by genotyping some number of seeds per mom.  
 - *How many replicates?* These experiments are hard and expensive. We had to decide how many individuals to measure. 
 - *Where to measure?* We could have put these plants anywhere. But, we decided to plant them in four locations where these plants grow naturally.  
 - *and more...* There are many decisions to make with any such study.
@@ -155,14 +155,14 @@ But now I will reflect on the relationship between our design and the downstream
 
 #### The statistical model    
 
-We have yet to learn enough stats to analyze these data with the full sophistication they require. In fact, we may not introduce all of these ideas by the end of this book. But that's ok. We can get started on these ideas, anyway, and consider any potential roadblocks and how to deal with them. Before starting an experiment, don't need a perfect plan for analysis, but it really helps to have a vaible direction for you analysis that can be adapted to realities of messy data. 
+We have yet to learn enough stats to analyze these data with the full sophistication they require. In fact, we may not introduce all of these ideas by the end of this book. But that's ok. We can get started on these ideas, anyway, and consider any potential roadblocks and how to deal with them. Before starting an experiment, you don't need a perfect plan for analysis, but it really helps to have a viable direction for your analysis that can be adapted to realities of messy data. 
 
 For this question, our key response variable is the proportion of hybrid seeds on a RIL, and our key explanatory variable is petal area. Because we are using RILs we will need to adjust our analysis for associations between petal area and other variables (e.g. petal color). We will also want to account for differences in hybridization rates at different locations. 
 
 :::fyi
 ## Advanced stats 
  
-- **Non-independence:** Because we have numerous observations per RIL, we will need to model this non-independence. This can be done by a "mixed effect model." This common technique is about one step further than we will get in this book. But our answers here will be a good start! 
+- **Non-independence:** Because we have numerous observations per RIL, we will need to model this non-independence. This can be done by a "mixed effect model." Our answers here will be a good start! 
 
 - **Non-normality:** Proportions do not perfectly meet assumptions of the linear models we work through in this book. That's ok. Good enough is good enough. But to do even better, we would model the response as a proportion, with a type of "Generalized linear model" known as a logistic regression. 
 

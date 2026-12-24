@@ -196,7 +196,7 @@
   print: result
   goal: none
   why: Summarizing by group belongs to an earlier chapter. The printed code also saved a table without showing it, so the table below seemed to come from nowhere.
-  caption: 'Number of eggs hatched when males mated with their preferred or nonpreferred female.'
+  caption: 'Number of eggs hatched when males mated with their preferred or non-preferred female.'
   columns: {treatment: Female, mean_hatched: Mean, sd_hatched: Standard deviation}
   digits: 2
 - in: the_frogs
@@ -213,7 +213,7 @@
   to: 'get_ci()'
   goal: Remember how we use infer to bootstrap and quantify uncertainty
   why: Folded on the web, but it is a stated goal. The chunk runs one pipeline three times; the last run, for the difference, is enough of a reminder.
-  caption: 'Bootstrapped 95% confidence intervals for the mean number of eggs hatched with each kind of female, and for the difference in means (preferred minus nonpreferred).'
+  caption: 'Bootstrapped 95% confidence intervals for the mean number of eggs hatched with each kind of female, and for the difference in means (preferred minus non-preferred).'
   columns: {type: '', lower_ci: Lower limit, upper_ci: Upper limit}
 - in: the_frogs
   find: 'kable(frog_summary'
@@ -253,7 +253,7 @@
   goal: Explain why a standard permutation assumes independence
   why: The counts show the imbalance. tabyl() is a one-off helper from another package.
   caption: 'Number of couples in each year, by the kind of female.'
-  columns: {year: Year, nonpreferred: Nonpreferred, preferred: Preferred}
+  columns: {year: Year, nonpreferred: Non-preferred, preferred: Preferred}
 - in: permute_nonindependent
   find: 'structured_perm <- replicate('
   title: Shuffling within years
@@ -290,7 +290,7 @@
   rows: all
   goal: Distinguish a population parameter and a sample estimate
   why: '"The output is the individuals we sampled!" Ten rows are few enough to print them all, and they give the next figure something to be an estimate of.'
-  caption: 'The sample: ten plants chosen at random from the SAW hybrid zone. Subspecies is P for *parviflora* and X for *xantiana*.'
+  caption: 'The sample: ten plants chosen at random from the SR hybrid zone. Subspecies is P for *parviflora* and X for *xantiana*.'
   columns: {id: Plant, subspecies: Subspecies, node: Node, protandry: Protandry, herkogamy: Herkogamy, petal_area: Petal area}
   digits: 2
 - in: sampling
