@@ -31,6 +31,7 @@ qr_name <- function(slug) {
 qr_address <- function(slug) paste0(PRINT_SITE, "q/", qr_name(slug))
 .qr_word <- c(code = "Code", animation = "Watch", video = "Watch", listen = "Listen", app = "Try it", plot = "Try it", demo = "Try it", run = "Run it", try = "Run it", practice = "Practice", lineup = "Answer", form = "Answer", link = "Look")
 qr_file <- function(slug, target, label) {
+  target <- sub("^https://www\\.youtube\\.com/embed/([A-Za-z0-9_-]+).*", "https://www.youtube.com/watch?v=\\1", target)      # an embed address doesn't always play when opened by itself
   dir.create(file.path(PRINT_ROOT, "print/qr"), showWarnings = FALSE, recursive = TRUE)
   f <- file.path(PRINT_ROOT, "print/qr", paste0(slug, ".svg"))
   if (!file.exists(f)) { word <- .qr_word[sub("-.*", "", slug)]; stamp_qr(qr_address(slug), if (is.na(word)) "Look" else word, qr_name(slug), f) }
