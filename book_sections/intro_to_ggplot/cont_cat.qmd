@@ -1,4 +1,4 @@
-### 2.3 Continuous y/categorical x {.unnumbered #cont_cat}
+# 2.3 Continuous y/categorical x {.unnumbered #cont_cat}
 
 
 
@@ -77,7 +77,7 @@ gc_sr_rils <- ril_data |>
 ::: 
 ---  
 
-### Visualizing associations between a continuous response and a categorical explanatory variable.  
+## Visualizing associations between a continuous response and a categorical explanatory variable.  
 
 
 We often want to know more than just the distribution of variables, we want to know which, if any, explanatory variables are associated with this variation. So, for example, we may want to know if pollinator visitation differs by location. In this case we map the categorical variable (location) onto the x-axis and the continuous response (visitation) onto the y-axis. 

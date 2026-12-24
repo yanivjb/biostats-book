@@ -4,8 +4,8 @@
 # Load packages and data ------------------------------------------------
 
 library(tidyverse)
-library(infer)
 library(knitr)
+library(infer)
 
 frog_link <-"https://raw.githubusercontent.com/ybrandvain/biostat/master/data/Swierk_Langkilde_BEHECO_1.csv"
 frogs <- read_csv(frog_link)|>

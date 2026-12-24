@@ -1,0 +1,76 @@
+---
+title: 'Warning: Consider order'
+subtitle: 'Applied Biostatistics, Section 4.1 Prepping data'
+webr:
+  packages: ['dplyr', 'readr', 'tidyr', 'conflicted']
+  autoload-packages: true
+---
+
+```{r}
+#| include: false
+library(webexercises); library(knitr)
+```
+
+```{webr-r}
+#| context: setup
+library(dplyr)
+library(readr)
+library(tidyr)
+library(conflicted)
+conflicts_prefer(dplyr::select)
+
+
+path <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data <- read_csv(path)
+```
+
+Remember: once you rename a column, the old name no longer exists in the pipeline. With this in mind, consider the code below. Which code will work? `r mcq(c("A" , "B", "C", "A and B", answer = "A and C", "B and C", "It all works", "none of it works"))`
+
+Feel free to mess around in the webR environment below (data and packages are loaded for you) to see for yourself.
+
+
+
+```{r}
+#| eval: false
+# A)
+ril_data |> 
+  select(location,  prop_hybrid,  
+         mean_visits, petal_color, 
+         petal_area_mm, asd_mm, growth_rate) |>
+  rename(petal_area = petal_area_mm, 
+         asd        = asd_mm,
+         visits     = mean_visits)
+
+# B) 
+ril_data |> 
+  rename(petal_area = petal_area_mm,  
+         asd        = asd_mm,
+         visits     = mean_visits) |>
+  select(location,  prop_hybrid,  
+         mean_visits, petal_color, 
+         petal_area_mm, asd_mm, growth_rate) 
+
+# C) 
+ril_data |> 
+  rename(petal_area = petal_area_mm,
+         asd        = asd_mm,
+         visits     = mean_visits) |>
+  select(location,  prop_hybrid,  
+         visits, petal_color, petal_area, 
+         asd, growth_rate) 
+```
+
+```{webr-r}
+library(dplyr)
+library(readr)
+# TRY HERE!
+
+```
+
+<div data-file="clarkia_rils"></div>
+
+::: back
+[Read this part of the chapter](https://yanivjb.github.io/biostats-book/book_sections/data_in_R/select_vars.html#warning-consider-order)
+
+On a computer, type `yanivjb.github.io/biostats-book/q/dat2`
+:::

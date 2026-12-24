@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 2. Introduction to ggplot</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
+<header><h1>Chapter 2. Introduction to ggplot: code and data</h1>
+<p class="get"><b>intro_to_ggplot.R:</b> <a href="intro_to_ggplot.R" download>Download</a> &middot; <a href="../book_sections/intro_to_ggplot.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/ggp1</p></header>
+<main>
+<h2>Load packages and data</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
+
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- readr::read_csv(ril_link)|&gt;
+  dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
+                petal_color, petal_area_mm,  asd_mm)|&gt;
+  dplyr::mutate(visited = mean_visits &gt; 0)
+gc_sr_rils &lt;- ril_data |&gt; 
+  dplyr::filter(location == "GC" | location == "SR")
+ril_data_binary &lt;- ril_data |&gt; 
+    filter(!is.na(petal_color), !is.na(mean_visits))|&gt;
+    mutate(visited = mean_visits &gt;0)
+aggregated_pollinator_obs &lt;- ril_data_binary |&gt;
+    group_by(location, petal_color, visited)|&gt;
+    tally()</code></pre></div>
+<h2>The idea of ggplot</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>install.packages("ggplot2") # Do this the 1st time!</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(ggplot2)</code></pre></div>
+<h2>Unscroll for code to access the ril_data dataset for this section</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Be sure the readr, dplyr, and ggplot2 packages are installed
+library(readr)
+library(dplyr)
+library(ggplot2)
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- readr::read_csv(ril_link)|&gt;
+  dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
+                petal_color, petal_area_mm,  asd_mm)|&gt;
+  dplyr::mutate(visited = mean_visits &gt; 0)</code></pre></div>
+<h2>Set up</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(data = ril_data, aes(x = mean_visits))</code></pre></div>
+<h2>Adding a geom</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data,aes(x = mean_visits))+
+  geom_histogram()</code></pre></div>
+<h2>Elaborations</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data, aes(x = mean_visits))+
+  geom_histogram(binwidth = .2, color = "white", fill = "pink")</code></pre></div>
+<h2>Density plot</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data, aes(x = mean_visits))+
+  geom_density(color = "white", fill = "pink")</code></pre></div>
+<h2>Unscroll for code to access the ril_data dataset for this section</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Be sure the readr, dplyr, and ggplot2 packages are installed
+library(readr)
+library(dplyr)
+library(ggplot2)
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- readr::read_csv(ril_link)|&gt;
+  dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
+                petal_color, petal_area_mm,  asd_mm)|&gt;
+  dplyr::mutate(visited = mean_visits &gt; 0)</code></pre></div>
+<h2>Saving Your ggplot.</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data, aes(x = mean_visits))+
+  geom_histogram(binwidth = .2, color = "white", fill = "pink")
+
+ggsave("ril_visit_hist.pdf", width = 6, height = 4)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>my_plot &lt;- ggplot(ril_data, aes(x = mean_visits))+
+  geom_histogram(binwidth = .2, color = "white", fill = "pink")
+
+ggsave("ril_visit_hist.pdf", plot = my_plot,  width = 6, height = 4)</code></pre></div>
+<h2>Unscroll for code to access the ril_data and gc_sr_rils datasets for this section</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Be sure the readt, dplyr, and ggplot2 packages are installed
+library(readr)
+library(dplyr)
+library(ggplot2)
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- readr::read_csv(ril_link)|&gt;
+  dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
+                petal_color, petal_area_mm,  asd_mm)|&gt;
+  dplyr::mutate(visited = mean_visits &gt; 0)
+
+gc_sr_rils &lt;- ril_data |&gt; 
+  dplyr::filter(location == "GC" | location == "SR")</code></pre></div>
+<h2>Visualizing associations between a continuous response and a categorical explanatory variable.</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_sr_rils &lt;- ril_data |&gt; 
+  dplyr::filter(
+      location == "GC" | 
+      location == "SR")</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Example: Pipe data into ggplot
+gc_sr_rils |&gt;                           
+  ggplot(aes(x = location, y = mean_visits))</code></pre></div>
+<h2>point()</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_sr_rils |&gt;
+  ggplot(aes(x = location, y = mean_visits)) +
+  geom_point(size =2, alpha = 0.5) +
+  stat_summary(size = 1.2, color = "red")</code></pre></div>
+<h2>jitter()</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_sr_rils|&gt;
+  ggplot(aes(x = location, y = mean_visits))+
+  geom_jitter(height = 0, width = .3, size = 3, alpha = .5)+
+  stat_summary(size = 1.2,color = "red")</code></pre></div>
+<h2>boxplot() + jitter()</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_sr_rils |&gt;
+  ggplot(aes(x = location, y = mean_visits))+
+  geom_boxplot(outlier.shape = NA) + 
+  geom_jitter(height = 0, width = .3, size = 3, alpha = .5)</code></pre></div>
+<h2>Unscroll for code to access the ril_data &amp; ril_data_binary datasets for this section</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Be sure the readr, dplyr, and ggplot2 packages are installed
+library(readr)
+library(dplyr)
+library(ggplot2)
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- readr::read_csv(ril_link)|&gt;
+  dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
+                petal_color, petal_area_mm,  asd_mm)|&gt;
+  dplyr::mutate(visited = mean_visits &gt; 0)
+
+ril_data_binary &lt;- ril_data |&gt; 
+    filter(!is.na(petal_color), !is.na(mean_visits))|&gt;
+    mutate(visited = mean_visits &gt;0)</code></pre></div>
+<h2>Stacked barplot</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data_binary |&gt;
+  ggplot(aes(x = petal_color, fill = visited))+
+  geom_bar()</code></pre></div>
+<h2>Grouped barplot</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data_binary |&gt;
+  ggplot(aes(x = petal_color, fill = visited))+
+  geom_bar(position = "dodge")</code></pre></div>
+<h2>Aggregated data</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(data = aggregated_pollinator_obs, 
+       aes(x = petal_color, y = n, fill = visited))+
+  geom_col()</code></pre></div>
+<h2>Unscroll for code to access the ril_data dataset for this section</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Be sure the readr, dplyr, and ggplot2 packages are installed
+library(readr)
+library(dplyr)
+library(ggplot2)
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- readr::read_csv(ril_link)|&gt;
+  dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
+                petal_color, petal_area_mm,  asd_mm)|&gt;
+  dplyr::mutate(visited = mean_visits &gt; 0)</code></pre></div>
+<h2>point()</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data, aes(x = mean_visits, y  = prop_hybrid))+
+  geom_point(size = 3, alpha = .4)</code></pre></div>
+<h2>transform</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data, aes(x = mean_visits, y  = prop_hybrid))+
+  geom_point(size = 3, alpha = .4)+
+  scale_x_continuous(trans = "log1p")</code></pre></div>
+<h2>linear trend</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data, aes(x = mean_visits, y  = prop_hybrid))+
+  geom_point(size = 3, alpha = .4)+
+  geom_smooth(method = "lm")+
+  scale_x_continuous(trans = "log1p")</code></pre></div>
+<h2>smoothed average</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data, aes(x = mean_visits, y  = prop_hybrid))+
+  geom_point(size = 3, alpha = .4)+
+  geom_smooth(method = "loess", se = FALSE)+
+  scale_x_continuous(trans = "log1p")</code></pre></div>
+<h2>Unscroll for code to access the ril_data dataset for this section</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Be sure the readr, dplyr, and ggplot2 packages are installed
+library(readr)
+library(dplyr)
+library(ggplot2)
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- readr::read_csv(ril_link)|&gt;
+  dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
+                petal_color, petal_area_mm,  asd_mm)|&gt;
+  dplyr::mutate(visited = mean_visits &gt; 0)</code></pre></div>
+<h2>Two explanatory variables</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data |&gt;
+  filter(!is.na(petal_color))|&gt;
+  ggplot(aes(x = petal_area_mm, 
+             y = mean_visits, 
+             color  = petal_color))+
+  geom_point(size = 3, alpha = .4)+
+  geom_smooth(method = "lm", se = FALSE)</code></pre></div>
+<h2>Three explanatory variables</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data |&gt;
+  filter(!is.na(petal_color))|&gt;
+  ggplot(aes(x = petal_area_mm, 
+             y = mean_visits, 
+             color  = petal_color))+
+  geom_point(aes(size = asd_mm), alpha = .4)+
+  geom_smooth(method = "lm",show.legend = FALSE, se = FALSE)</code></pre></div>
+<h2>One explanatory "facet"</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data |&gt;
+  filter(!is.na(petal_color))|&gt;
+  ggplot(aes(x = petal_area_mm, 
+             y = prop_hybrid, 
+             color  = petal_color))+
+  geom_point(size = 3, alpha = .4)+
+  facet_wrap(~ location, nrow = 1, labeller = "label_both")+
+  geom_smooth(method = "lm", se = FALSE)+
+  theme(legend.position = "bottom")</code></pre></div>
+<h2>Two explanatory "facets"</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data |&gt;
+  filter(!is.na(petal_color))|&gt;
+  ggplot(aes(x = petal_area_mm, 
+             y = prop_hybrid))+ 
+  geom_point(size = 3, alpha = .4)+
+  facet_grid(petal_color ~ location, labeller = "label_both")+
+  geom_smooth(method = "lm", se = FALSE)</code></pre></div>
+<h2>Links in this chapter</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Anscombe%27s_quartet">Anscombe's quartet</a></li>
+<li><a href="https://x.com/webbshasta/status/1263894431268106241">Tweet</a></li>
+<li><a href="https://www.shastawebb.com/">Shasta E. Webb</a></li>
+<li><a href="https://www.youtube.com/watch?v=cqcQT44mJTM">this video</a></li>
+<li><a href="https://medium.com/@blakewilliford/information-design-9-29-ee995efb584e">this link</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Edward_Tufte">Edward Tufte</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Small_multiple">small multiples</a></li>
+</ul>
+</main>
+<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script src="../datasets/data-links.js"></script>
+</body></html>

@@ -4,7 +4,6 @@
 # Load packages and data ------------------------------------------------
 
 library(tidyverse)
-library(infer)
 
 hz_pheno_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_hz_phenotypes.csv"
 saw_hz_pop <- read_csv(hz_pheno_link)|> 

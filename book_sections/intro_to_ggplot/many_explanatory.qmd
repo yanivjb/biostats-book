@@ -1,4 +1,4 @@
-### 2.6 Many explanatory vars {.unnumbered #many_explanatory}
+# 2.6 Many explanatory vars {.unnumbered #many_explanatory}
 
 
 ```{r}
@@ -67,14 +67,14 @@ ril_data <- readr::read_csv(ril_link)|>
 ::: 
 --- 
 
-### The challenge of many explanatory variables   
+## The challenge of many explanatory variables   
 
 There is usually more than one thing going on in a scientific study, and we may want to see how different combinations of explanatory variables are associated with a response. This can be a challenge. Over the term you will encounter many tips and tricks to help in this task. For now we will look at two useful approaches:   
 
 - Mapping different explanatory variables to different aesthetics.   
 - The use of "small multiples".
 
-### Multiple aesthetic mappings  
+## Multiple aesthetic mappings  
 
 We saw that the number of pollinator visits increased with petal size and was greater for pink than white flowers. However, visualizing a response variable as a function of its multiple explanatory variables  together can clarify the patterns.  
 
@@ -146,7 +146,7 @@ ril_data |>
 
 **Interpretation:**     Returning to the motivating question, we see that visitation increases with both  petal area (positive slope) and pink petals (the red line is higher than the blue line). Later in the term, we will address this question more rigorously.     
 
-### Small multiples  
+## Small multiples  
 
 
 ```{r}

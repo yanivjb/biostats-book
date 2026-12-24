@@ -37,6 +37,8 @@ kable <- function(x, ..., caption = NULL, digits = NULL, col.names = NULL)
     .show_table(x, caption = caption, digits = digits, names = col.names)
 gt <- function(data, ..., caption = NULL) if (.single(data)) .one_row(data) else .show_table(data, caption = caption)
 .single <- function(x) identical(nrow(x), 1L) && !identical(.cur$rows, "all")
+kable_styling <- kable_classic <- kable_paper <- function(kable_input, ...) kable_input      # web styling, from kableExtra
+kbl <- function(x, ...) kable(x, ...)
 opt_css <- opt_table_font <- tab_options <- function(data, ...) data
 # Interactive tables: the first and last rows, so readers see what the data look like
 datatable <- function(data, ...) {

@@ -1,4 +1,4 @@
-## 5.4 Summarizing variability {.unnumbered #summarizing_variability}
+# 5.4 Summarizing variability {.unnumbered #summarizing_variability}
 
 
 ```{r}
@@ -91,7 +91,7 @@ include_url("https://www.youtube.com/embed/GncQtURdcE4?si=x2CF5uIynqaokSo5")
 In a world where everything was the same every day (see video above), describing the center would be enough. Luckily, our world is more exciting than Phil Connors'. In many cases, describing variability is as important as, or even more important than, describing the center. For example, the amount of genetic variance in a population determines how effectively it can respond to natural selection. Similarly, we are often more interested in income inequality than in mean or median income. In an ecological context, if two populations have the same average rates of survival and reproduction but different levels of demographic stochasticity, the population with more variability is more likely to go extinct.
 
 
-### Nonparametric measures of variability  {#summarizing_variability_nonparametric-measures-of-variability}
+## Nonparametric measures of variability  {#summarizing_variability_nonparametric-measures-of-variability}
 
 Perhaps the most intuitive summary of variation in a dataset is the range, that is the difference between the largest and smallest values. While the range is often worth reporting, it is a pretty poor summary of variability because it is highly sensitive to outliers (a single unexpectedly extreme observation can strongly influence the range) and is biased with respect to sample size (the more samples you collect, the greater the expected difference between the smallest and largest values).
 
@@ -144,7 +144,7 @@ gc_rils |>
             iqr_petal_area = IQR(petal_area_mm, na.rm = TRUE))
 ```
 
-### Parametric summaries of variability  {#summarizing_variability_parametric-summaries-of-variability}      
+## Parametric summaries of variability  {#summarizing_variability_parametric-summaries-of-variability}      
 
 Mathematical summaries of variability aim to describe how far we expect an observation to deviate from the mean. Such summaries start by finding the sum of squared deviations, $SS_X$ (i.e. the sum of squared differences between each observation and the mean). We square deviations rather than taking their absolute value because squared deviations (1) are mathematically tractable, (2) emphasize large deviations, and (3) allow the mean to be the value that minimizes them (this ties directly into least squares methods we’ll use later in regression). We find $SS_X$, known as "the sum of squares" as:  
 $$\text{Sum of Squares} = SS_X = \Sigma{(X_i-\overline{X})^2}$$
@@ -166,7 +166,7 @@ From the sum of squares we can easily find three common summaries of variability
 <br><br>**It's ok to be MAD.** The mean absolute deviation (aka MAD, which equals $\frac{\Sigma{|x_i-\bar{x}|}}{n}$) is a valid, and robust, but non-standard summary of variation. The *MAD* is most relevant when presenting the median. This is because the  median minimizes the sum of absolute deviations, while the mean minimizes the sum of squared deviations. 
 :::
 
-### Parametric summaries of variability: Example  {#summarizing_variability_parametric-summaries-of-variability-example}    
+## Parametric summaries of variability: Example  {#summarizing_variability_parametric-summaries-of-variability-example}    
 
 
 

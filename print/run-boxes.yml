@@ -7,6 +7,26 @@
 #   setup:     true to run the chapter's hidden set-up code first (the data)
 #   packages:  only what this box needs, so that it starts quickly
 #   drop:      set-up lines this box doesn't need
+- page: first-math
+  qr: run-first-math
+  in: getting_started
+  from: 'Now try it yourself! To make your life easy'
+  to: '2^2 == 4'
+  packages: []
+- page: assignment
+  qr: run-assignment
+  in: getting_started/assignment
+  from: 'must have a value defined before it can use it'
+  to: 'evaluates it properly.'
+  heading: '### Challenges in variable assignment'
+  packages: []
+- page: order-of-steps
+  qr: run-order
+  in: data_in_R/select_vars
+  from: 'Remember: once you rename a column'
+  to: '# TRY HERE!'
+  setup: true
+  packages: [dplyr, readr, tidyr, conflicted]
 - page: sampling-error
   qr: run-sampling-error
   in: sampling/sampling_error

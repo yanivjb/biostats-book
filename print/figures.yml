@@ -38,6 +38,18 @@ drop:
   - fig-meme2            # ch 19: Mark Wahlberg meme
   - fig-linear_regression # ch 19: xkcd Rexthor comic
   - fig-oj               # ch 21: toothpaste and orange juice
+  - fig-wereoff          # ch 1: the hillside, already in the section opening
+  - fig-wereoff-stats    # section II opening: the hillside again
+  - fig-Rheart           # ch 1: R heart gif
+  - fig-xkcd             # ch 5 and 7: xkcd box plot and cell phone comics
+  - fig-themoon          # ch 2: phases of the moon
+  - fig-select-a         # ch 3: picture on another site; Figure 4.3 shows the same idea
+
+# Videos used as a figure: print shows a QR code, and mentions of the figure are treated as if it were left out
+qr-instead:
+  - fig-sketch           # ch 2: video of sketching a plot first
+  - fig-train            # ch 6: a man and a train
+  - fig-visit-vid        # ch 6: carpenter bees
 
 # Pictures from these sites are left out even when they have no label (ch 12 has two)
 drop-pictures-from:
@@ -46,7 +58,24 @@ drop-pictures-from:
   - anova_joke.jpg                   # ch 17 and 18: insomnia meme
   - accountingexperiments.com        # ch 17: Spiderman meme
   - xan_greenhouse.png               # ch 18: photo of plants in the greenhouse
-  - media.giphy.com
+  - giphy.com
+  - phdcomics.com                    # ch 3: comics
+  - reproducible_science/repro.png   # ch 3: PhD comic
+  - cdn.myportfolio.com              # ch 1: two cartoons
+  - Rgif.gif                         # ch 1: R heart gif
+  - Green_floppy_disk                # ch 2: floppy disk
+  - ggplo2_logo.png                  # ch 2: logo
+  - intro_to_ggplot/hist_sketch.png          # ch 2: these five repeat one panel of the sketch at the top of the section
+  - intro_to_ggplot/jitter_sketch.png
+  - intro_to_ggplot/two_categoricals.png
+  - intro_to_ggplot/clarkia_sketch_twocont.png
+  - intro_to_ggplot/multexplain.png
+  - ASN_logo.jpg                     # ch 3: logo
+  - Rlogo.png                        # ch 5: logo
+  - rfortherestofus.com              # ch 5 and 6: animations on another site
+  - corneqcaus.png                   # ch 6: cartoon characters at the blackboard
+  - associations/xkcd_correlation.png
+  - pretty_stressed_clarkia.png      # ch 4 and 5: photo on the summary page
 
 # Web apps, games and clickable pictures inside a chapter. `find` is some of their code. In print each becomes a
 # QR code to the live one (to), or a still picture (picture) with a caption and, if there is a `to`, a QR code.
@@ -117,6 +146,16 @@ size:
   fig-resid-leverage-types: 5.35 x 2.1
   fig-residlevshoe: 3.4 x 2.2
   fig-regression-diagnostics: 5.35 x 3.6
+  fig-confound: 5.35 x 1.7
+  fig-num_hyb: 5.35 x 1.7
+  fig-dists2: 5.35 x 2.2
+  fig-prop_hyb: 5.35 x 1.7
+  fig-prop_hyb_hist: 5.35 x 1.7
+  fig-prop_hyb_hist2: 5.35 x 2.1
+  fig-ne: 2.9 x 2.0
+  fig-pnas: 5.35 x 4             # ch 1: too detailed to read when small
+  fig-balanced: 5.35 x 4
+  fig-experience: 2.5 x 1.8
 
 # Words that point to a place on the web page (the margin, a Code button), and what print says instead.
 # Only the PDF changes; the chapters keep their own words.
@@ -132,11 +171,45 @@ wording:
   - {in: multivariate_viz, from: ' (Click "Code" to unhide)', to: ''}
   - {in: multivariate_viz, from: '(see margin)', to: '(see above)'}
   - {in: interaction_effect_sizes, from: 'Click the section below if you want to see this math:', to: 'This math is below:'}
+  - {in: one_continuous, from: 'Unscroll for code to access', to: 'Code to access'}
+  - {in: check_and_prep, from: 'Expand to see output of', to: 'Output of'}
+  - {in: check_and_prep, from: 'Expand to see how', to: 'How'}
+  - {in: check_and_prep, from: 'Expand the box below for an example', to: 'See the box below for an example'}
+  - {in: check_and_prep, from: '(see output on the right)', to: '(see the output above)'}
+  - {in: collecting_data, from: 'As shown in the margin', to: 'As shown in the footnote'}
+  - {in: cont_cat, from: 'in the margin here', to: 'below'}
+  - {in: collecting_data, from: '**Table 1.**', to: '**Table 3.1.**'}
+  - {in: cont_cat, from: 'In the tabs below I show', to: 'Below I show'}
+  - {in: two_categorical, from: 'In the hidden code below', to: 'In the code below'}
+  - {in: two_categorical, from: ' Unfold the box below to see how.', to: ''}
+  - {in: univariate_summaries, from: ' (in the *Num hybrid bar plot* tab)', to: ''}
+  - {in: univariate_summaries, from: ' (in the *Prop hybrid bar plot* tab)', to: ''}
+  - {in: univariate_summaries, from: ' (in the *Prop hybrid hist* tab)', to: ''}
+  - {in: associations_I, from: 'Take the video in @fig-train', to: 'Take the video online'}
+  - {in: intro_to_ggplot, from: 'As described in the [video above]', to: 'As described in the [video]'}
+  - {in: summarizing_variability, from: ' (see video above)', to: ' (see the video)'}
+  - {in: cat_cont, from: '(see guide in margin)', to: '(see guide below)'}
+  - {in: cat_cont, from: 'Where:</br>* $s^2_i$', to: 'Where $s^2_i$'}
+  - {in: cat_cont, from: ' </br>* $n_i$ is the size of each group, and </br>*n is', to: ' $n_i$ is the size of each group, and *n* is'}
   - {in: polynomial_regression, from: 'Expand to learn about fitting quadratic models', to: 'Fitting quadratic models'}
+
+# Folded boxes print does without: some words from the box's title
+leave-out:
+  - {in: saving_ggplots, box: 'Unscroll for code to access'}
+  - {in: cont_cat, box: 'Unscroll for code to access'}
+  - {in: two_categorical, box: 'Unscroll for code to access'}
+  - {in: two_continuous, box: 'Unscroll for code to access'}
+  - {in: many_explanatory, box: 'Unscroll for code to access'}
+  - {in: check_and_prep, box: 'Expand to see output of `View('}
+  - {in: univariate_summaries, box: 'R for the rest of us'}          # an animation on another site
+  - {in: cat_cont, box: 'R for the rest of us'}
 
 # Full-width figures float to the top of a page. These stay where the chapter puts them:
 inline:
   - fig-mix
+  - fig-num_hyb          # ch 5: each plot under its code
+  - fig-prop_hyb
+  - fig-prop_hyb_hist
 
 # Pictures (not plots): share of the text width
 image-width:
@@ -146,6 +219,12 @@ image-width:
   fig-map-x: 78%
   fig-holiday: 88%
   fig-motivation: 88%
+  fig-pnas: 74%
+  fig-balanced: 60%
+  fig-RSTUDIO: 74%
+  fig-RSTUDIO11: 74%
+  fig-RSTUDIO11enter: 74%
+  fig-script1: 74%
 
 # Pixels to trim off the top of a picture, where its title repeats the caption
 crop-top:
@@ -188,4 +267,5 @@ labels:
 
 # Which frame of an animation to print (default: 90% of the way through)
 gif-frame:
+  petal_area_median: 30     # sorted, with the median marked
   boot_dist_cartoon: 34

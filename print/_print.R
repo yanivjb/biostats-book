@@ -15,18 +15,25 @@ local({
 })
 .print_pending <- character()
 
+# a chapter's pages, in the web book's order
+chapter_files <- function(id) {
+  main <- sprintf("book_sections/%s.qmd", id); web <- yaml::read_yaml(file.path(PRINT_ROOT, "_quarto-web.yml"))$book$chapters
+  c(main, unlist(Filter(function(x) is.list(x) && identical(x$part, main), web)[[1]]$chapters))
+}
 rel_from_here <- function(path) as.character(fs::path_rel(path, getwd()))
 
 # Every QR code has a short name (print/qr/names.tsv) and the address q/<name>/ on the website, which forwards to the page.
 # A name never changes once it is printed. A new code gets the chapter's letters and the next number.
-.qr_letters <- c(sampling = "sam", uncertainty = "unc", nhst = "nhs", shuffling = "shu", study_design = "des", linear_models = "lin", normal = "nor", t = "t", two_ts = "2t", f = "f", anova = "aov",
+.qr_letters <- c(intro2r_index = "get", getting_started = "get", intro_to_ggplot = "ggp", reproducible_science = "rep", data_in_R = "dat", univariate_summaries = "sum", associations_II = "asc", associations_I = "asc", associations = "asc", sampling = "sam", uncertainty = "unc", nhst = "nhs", shuffling = "shu", study_design = "des", linear_models = "lin", normal = "nor", t = "t", two_ts = "2t", f = "f", anova = "aov",
                  regression = "reg", multiple_regression = "mul", interactions = "int")
 qr_name <- function(slug) {
   f <- file.path(PRINT_ROOT, "print/qr/names.tsv"); n <- utils::read.delim(f, header = FALSE, colClasses = "character", quote = "")
   if (slug %in% n$V1) return(n$V2[match(slug, n$V1)])
-  here <- c(tryCatch(knitr::current_input(dir = TRUE), error = function(e) NULL), slug); at <- names(.qr_letters)[vapply(names(.qr_letters), function(k) any(grepl(paste0("(/|-)", k, "(/|\\.qmd|$)"), here)), TRUE)]
+  here <- c(tryCatch(knitr::current_input(dir = TRUE), error = function(e) NULL), slug); at <- names(.qr_letters)[vapply(names(.qr_letters), function(k) any(grepl(paste0("(/|-)", k, "(/|\\.|$)"), here, ignore.case = TRUE)), TRUE)]
   p <- if (length(at)) .qr_letters[[at[1]]] else "x"; k <- 1; while (paste0(p, k) %in% n$V2) k <- k + 1
-  id <- if (grepl("^practice-", slug)) paste0(p, "q") else paste0(p, k); cat(slug, "\t", id, "\n", sep = "", file = f, append = TRUE); message("QR CHECK: new code ", id, " for ", slug, " (print/qr/names.tsv)"); id
+  id <- paste0(p, k)
+  if (grepl("^practice-", slug)) { id <- paste0(p, "q"); k <- 2; while (id %in% n$V2) { id <- paste0(p, "q", k); k <- k + 1 } }
+  cat(slug, "\t", id, "\n", sep = "", file = f, append = TRUE); message("QR CHECK: new code ", id, " for ", slug, " (print/qr/names.tsv)"); id
 }
 qr_address <- function(slug) paste0(PRINT_SITE, "q/", qr_name(slug))
 .qr_word <- c(code = "Code", animation = "Watch", video = "Watch", listen = "Listen", app = "Try it", plot = "Try it", demo = "Try it", run = "Run it", try = "Run it", practice = "Practice", lineup = "Answer", form = "Answer", link = "Look")
@@ -48,6 +55,18 @@ qr_note <- function(slug, target, label) {
 
 # Images: animated GIFs become one still frame plus a QR code to the animation.
 include_graphics <- function(path, ...) {
+  if (length(path) == 1 && grepl("\\.mp4$", path, ignore.case = TRUE)) {              # a video file: a QR code, no picture
+    at <- fs::path_rel(normalizePath(path), PRINT_ROOT)
+    .print_pending <<- c(.print_pending, qr_note(paste0("video-", substr(.slug(tools::file_path_sans_ext(basename(path))), 1, 24)), paste0(PRINT_SITE, utils::URLencode(at)), "Watch the video") |> sub(pattern = ".qr-note", replacement = ".qr-note .qr-next", fixed = TRUE))
+    return(invisible(NULL))
+  }
+  if (length(path) == 1 && grepl("^https?://.*\\.gif$", path, ignore.case = TRUE)) {   # an animation on another site: a still if it can be fetched, and a QR code to the site
+    url <- path; path <- .fetch_picture(url); id <- .slug(tools::file_path_sans_ext(basename(url)))
+    .print_pending <<- c(.print_pending, qr_note(paste0("animation-", id), url, "Watch the animation"))
+    if (grepl("missing-", path)) return(invisible(NULL))
+    g <- magick::image_read(path); k <- .figs$`gif-frame`[[tools::file_path_sans_ext(basename(url))]]; if (is.null(k)) k <- ceiling(0.9 * length(g))
+    still <- file.path(PRINT_ROOT, "print/pictures", paste0("still-", id, ".png")); magick::image_write(magick::image_flatten(g[k]), still, format = "png"); path <- rel_from_here(still)
+  }
   if (length(path) == 1 && grepl("\\.gif$", path, ignore.case = TRUE)) {
     src <- normalizePath(path); id <- tools::file_path_sans_ext(basename(src))
     still <- file.path(PRINT_ROOT, "print/stills", paste0(id, ".png"))
@@ -92,7 +111,7 @@ include_app <- function(url, ...) {
   invisible(NULL)
 }
 include_url <- function(url, ...) {
-  video <- grepl("youtu", url)
+  video <- grepl("youtu|vimeo", url)
   if (sub("\\?.*", "", basename(url)) %in% .figs$`skip-video`) return(invisible(NULL))
   .print_pending <<- c(.print_pending, qr_note(paste0(if (video) "video-" else "link-", .slug(basename(url))), url, if (video) "Watch the video" else "See online"))
   invisible(NULL)
@@ -105,6 +124,7 @@ include_audio <- function(path, label = "Listen to the clip") {
 }
 # Interactive plots (plotly) print as the plain plot, with a QR code to the live one
 ggplotly <- function(p = ggplot2::last_plot(), ...) {
+  if (!is.null(.cur$qr)) return(p)                                       # the plan gives its QR code
   lab <- knitr::opts_current$get("label"); page <- sub("\\..*$", ".html", sub(".*/book_sections/", "book_sections/", file.path(getwd(), knitr::current_input())))
   .print_pending <<- c(.print_pending, qr_note(paste0("plot-", .slug(sub("^fig-", "", lab))), paste0(PRINT_SITE, page, "#", lab), "Try the live plot"))
   p
@@ -113,15 +133,17 @@ layout <- function(p, ...) if (inherits(p, "ggplot")) p else graphics::layout(p,
 # What to print for each chunk (print/code-and-tables.yml)
 .plan <- yaml::read_yaml(file.path(PRINT_ROOT, "print/code-and-tables.yml"))
 .squash <- function(x) gsub("\\s", "", paste(sub("(^|\\s)#[^\"']*$", "", x), collapse = ""))
+.webr_now <- FALSE
 .plan_for <- function(file, code) {
   path <- sub("\\.[^/]*$", "", sub("^.*book_sections/", "", if (grepl("/", file)) file else file.path(getwd(), file)))      # "mean", or "linear_models/mean" where two files share a name
   file <- basename(path); raw <- paste(code, collapse = "\n"); code <- .squash(code)
   if (!nzchar(trimws(raw))) { for (e in .plan) if (e$`in` %in% c(file, path) && isTRUE(e$empty)) return(e); return(NULL) }      # a web console with nothing in it
   hit <- function(find) if (nzchar(.squash(find))) grepl(.squash(find), code, fixed = TRUE) else grepl(find, raw, fixed = TRUE)     # a chunk of comments only
-  for (e in .plan) if (e$`in` %in% c(file, path) && !is.null(e$find) && hit(e$find)) {
+  for (e in .plan) if (e$`in` %in% c(file, path) && !is.null(e$find) && hit(e$find) && (!isTRUE(e$webr) || .webr_now)) {
     if (!is.null(e$`same-as`)) for (o in .plan) if (o$`in` %in% c(file, path) && identical(o$find, e$`same-as`)) return(o)
     return(e)
   }
+  for (e in .plan) if (e$`in` %in% c(file, path) && isTRUE(e$rest)) return(e)      # every other chunk the page shows
   NULL
 }
 .excerpt <- function(e, code) {
@@ -140,7 +162,7 @@ hide <- function(label = "", ...) if (grepl("^Show ", label)) paste0("**", sub("
 unhide <- function(...) ""
 
 # keep the helpers alive if a chapter clears its workspace with rm(list = ls())
-.print_fns <- mget(c("include_graphics", "include_app", "include_url", "ggplotly", "layout", "datatable", "kable", "gt", "opt_css", "opt_table_font", "tab_options", "mcq", "longmcq",
+.print_fns <- mget(c("include_graphics", "include_app", "include_url", "ggplotly", "layout", "datatable", "kable", "gt", "opt_css", "opt_table_font", "tab_options", "kbl", "kable_styling", "kable_classic", "kable_paper", "mcq", "longmcq",
                      "fitb", "torf", "hide", "unhide", "rel_from_here", "qr_file", "qr_name", "qr_address", "stamp_qr", "qr_note", "include_audio", "PRINT_ROOT", "PRINT_SITE"))
 .restore_helpers <- function() for (n in names(.print_fns))
   if (!exists(n, envir = globalenv(), inherits = FALSE)) assign(n, .print_fns[[n]], envir = globalenv())
@@ -152,7 +174,7 @@ unhide <- function(...) ""
     ch <- strsplit(l, "")[[1]]; inside <- cumsum(ch == "\"") %% 2 == 1; open <- which(ch == "(" & !inside)
     depth <- cumsum(ch == "(" & !inside) - cumsum(ch == ")" & !inside)
     at <- which(ch == " " & !inside & seq_along(ch) <= max & seq_along(ch) > nchar(indent) + 1); if (!length(open) || !length(at)) break
-    comma <- at[ch[at - 1] == "," & at > 30]; plus <- at[ch[at - 1] == "+" & at > 30]
+    comma <- at[ch[at - 1] == "," & at > 30]; plus <- at[ch[at - 1] %in% c("+", "&", "/", "*") & at > 30]
     k <- if (length(comma) && nchar(l) - max(comma) < max - 6) max(comma) else if (length(plus)) max(plus) else if (length(comma)) max(comma) else break
     o <- open[open < k & vapply(open, function(p) !any(depth[p:k] < depth[p]), TRUE)]; if (!length(o)) break
     out <- c(out, substr(l, 1, k - 1)); l <- paste0(strrep(" ", max(o)), substring(l, k + 1)); indent <- strrep(" ", max(o))
@@ -209,17 +231,23 @@ unhide <- function(...) ""
   ggplot2::theme_set(theme_book())                       # some pages load a different default
   # Code: print/code-and-tables.yml decides; otherwise print what the chapter shows openly on the web
   open <- isTRUE(options$echo) && isTRUE(options$include) && is.null(options$`code-fold`)
+  .webr_now <<- isTRUE(options$webr)
   .cur <<- e <- .plan_for(knitr::current_input(), options$code)
+  if (.webr_now && identical(options$context, "setup") && (isTRUE(e$webr) || identical(e$print, "code"))) .cur <<- e <- list(print = "skip")      # hidden on the web too
+  if (isTRUE(e$rest) && (!open || isTRUE(options$webr))) .cur <<- e <- NULL
+  options$message <- options$warning <- isTRUE(e$messages)                             # "Attaching package ..." and the like
   if (isTRUE(options$webr) && is.null(e)) {              # an interactive chunk runs in print only if the plan lists it
-    if (!grepl("_summary", knitr::current_input())) message("CODE CHECK: no decision yet for an interactive chunk in ", knitr::current_input())
+    if (!grepl("_summary|summarizing_", knitr::current_input())) message("CODE CHECK: no decision yet for an interactive chunk in ", knitr::current_input())
     options$eval <- options$include <- FALSE; return(options)
   }
-  if (open && is.null(e) && length(options$code) && !grepl("_summary", knitr::current_input())) message("CODE CHECK: no decision yet for a chunk in ", knitr::current_input(), ": ", trimws(options$code[1]))
+  if (open && is.null(e) && length(options$code) && !grepl("_summary|summarizing_", knitr::current_input())) message("CODE CHECK: no decision yet for a chunk in ", knitr::current_input(), ": ", trimws(options$code[1]))
   options$echo <- if (is.null(e)) open else identical(e$print, "code") && isTRUE(options$echo) && (is.null(options$`code-fold`) || isTRUE(e$folded))
   options$console <- isTRUE(e$output)
+  options(width = if (is.null(e$width)) 80 else e$width)
   if (options$console) options(digits = 7) else if (getOption("digits") == 7) options(digits = 5)      # R's own output, with R's own digits
   if (identical(e$print, "skip")) { options$code <- "invisible()"; options$echo <- FALSE; options$results <- "hide" }                             # not run: set-up for the web consoles, or an answer
   if (identical(e$print, "nothing")) { options$results <- "hide"; options$fig.show <- "hide" }
+  if (isFALSE(e$eval)) { options$shown <- options$code; options$code <- "invisible()"; options$echo <- FALSE; options$eval <- TRUE }                 # printed, not run
   if (isTRUE(e$eval)) options$eval <- TRUE                                             # code the web shows but doesn't run
   if (!is.null(e$run)) { options$code <- c(if (identical(e$print, "result")) grep("^\\s*library\\(", options$code, value = TRUE), strsplit(e$run, "\n")[[1]]); if (startsWith(e$run, ".")) options$own_design <- TRUE }
   if (isTRUE(e$`beside`)) { options$code <- .with_results(options$code); options$eval <- FALSE }
@@ -235,8 +263,9 @@ unhide <- function(...) ""
   # One text column in print: nothing goes in the margin. Plots that sit in the margin on
   # the web print small, with the caption beside them; wide ones fill the column.
   column <- paste(c("", options$column, options$fig.column), collapse = " ")
-  options$column <- options$fig.column <- options$`cap-location` <- options$`fig-cap-location` <- options$`tbl-cap-location` <- NULL
+  options$column <- options$fig.column <- options$`fig-column` <- options$`cap-location` <- options$`fig-cap-location` <- options$`tbl-cap-location` <- NULL
   if (grepl("margin", column) && !options$echo && !grepl("^fig-", options$label)) options$classes <- c(options$classes, "was-margin")
+  if (grepl("margin", column) && !grepl("^fig-", options$label) && !is.null(options$fig.cap) && any(grepl("include_graphics", options$code))) options$out.width <- "45%"
   small <- grepl("margin", column) && grepl("^fig-", options$label)
   if (grepl("^fig-", options$label) && grepl("ggplot(", paste(options$code, collapse = " "), fixed = TRUE) && isTRUE(as.numeric(sub("%", "", options$out.width)) < 75)) small <- TRUE      # narrow on the web, small in print
   if (!is.null(.figs$size[[options$label]]) && as.numeric(sub(" *x.*", "", .figs$size[[options$label]])) > 3) small <- FALSE      # given the full width
@@ -266,6 +295,19 @@ knitr::knit_hooks$set(document = function(x) {
   }
   rule <- rule & c(TRUE, grepl("^\\s*(:::.*|<.*>)?\\s*$", utils::head(x, -1)))                                    # text over dashes is a heading
   x[!code] <- sub("^(:::+) *\\{\\.callout-(note|tip)[^}]*\\}", "\\1 note", sub("^(:::+) *\\{\\.callout-(warning|important|caution)[^}]*\\}", "\\1 warning", x[!code]))
+  # tabs print one after another under small headings; a "Solution" tab stays on the web, where the QR code leads
+  .open <- function(x) grepl("^\\s*:{3,}\\s*[^: ]", x) & !code; .close <- function(x) grepl("^\\s*:{3,}\\s*$", x) & !code; .end <- function(i) { d <- cumsum(.open(x) - .close(x)); j <- which(seq_along(x) > i & d < d[i]); if (length(j)) j[1] else length(x) }
+  gone <- rep(FALSE, length(x))
+  for (i in which(.open(x) & grepl("panel-tabset", x))) {
+    j <- .end(i); d <- cumsum(.open(x) - .close(x)); tab <- which(seq_along(x) > i & seq_along(x) < j & !code & d == d[i] & grepl("^#{1,6} ", x))
+    for (k in tab) if (grepl("^#+ Solution", x[k])) gone[k:(min(c(tab[tab > k], j)) - 1)] <- TRUE
+    x[tab] <- paste0("**", trimws(gsub("^#+ |\\{[^}]*\\}\\s*$", "", x[tab])), "**"); x[c(i, j)] <- ""
+  }
+  for (b in .figs$`leave-out`) if (b$`in` == sub("\\..*$", "", basename(knitr::current_input()))) {                 # a folded box print does without
+    k <- which(grepl(b$box, x, fixed = TRUE) & !code)[1]; i <- if (!is.na(k)) max(c(0, which(.open(x) & seq_along(x) < k)))
+    if (is.na(k) || !i) message("PRINT CHECK: `leave-out:` in figures.yml, box not found: ", b$box) else gone[i:.end(i)] <- TRUE
+  }
+  x <- x[!gone]; rule <- rule[!gone]; code <- code[!gone]
   # tables the web numbers by hand ("Table 1) ...") are numbered by chapter in print, and so are the mentions of them
   if (any(grepl("Table 1\\)", readLines(knitr::current_input(), warn = FALSE)))) for (ch in strsplit(readLines(file.path(PRINT_ROOT, "print/chapters.txt")), "\t"))
     if (basename(sub("\\..*$", "", knitr::current_input())) == ch[1]) x[!code] <- gsub("\\bTable (\\d)\\b(?!\\.\\d)", paste0("Table ", sub("\\..*", "", ch[2]), ".\\1"), x[!code], perl = TRUE)

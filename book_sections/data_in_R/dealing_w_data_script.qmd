@@ -1,11 +1,11 @@
-### Data in R: Code {.unnumbered #dealing_w_data_script}
+# Data in R: Code {.unnumbered #dealing_w_data_script}
 
 ::: {style="font-size: 0.85em; color: #6b7280; margin-top: 0.8em; margin-bottom: 0em;"}
 
 **Alternative formats:** 🎥 [Watch](https://drive.google.com/file/d/1IGSlt_SA5Kh_2EyAkEzSEnINF8QL9ybc/view?usp=sharing) &nbsp;·&nbsp; 🎧 [Listen](../../audio/intro_to_r/data_in_R/data_in_R_code.mp3)
 :::
 
-### Overview
+## Overview
 
 **The past two chapters have introduced the basic function and workflow for preparing to analyze your data in R.** Below I provide an example script for this process. Remember that:
 
@@ -13,7 +13,7 @@
 
 - Reproducibility requires a reliable file structure. I cheated by reading data from the web. If your data reside on your computer be sure to include a .zip file with the R script, the data and an R project that will work on a naive computer.
 
-### Functions
+## Functions
 
 I used the following functions to handle the data (let's not focus on the ggplot functions) for now. 
 
@@ -26,7 +26,7 @@ I used the following functions to handle the data (let's not focus on the ggplot
    - Using the [`conflicts_prefer()`](https://conflicted.r-lib.org/reference/conflicts_prefer.html) function in the [`conflicted`](https://conflicted.r-lib.org/) package: `conflicts_prefer(dplyr::filter)`.  OR
    - Using the package::function() convention: `dplyr::filter()`.  
 
-### Reproducible script   
+## Reproducible script   
 
 Now here it is!
 

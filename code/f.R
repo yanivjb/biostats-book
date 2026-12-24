@@ -4,7 +4,6 @@
 # Load packages and data ------------------------------------------------
 
 library(tidyverse)
-library(infer)
 library(knitr)
 library(janitor)
 library(broom)

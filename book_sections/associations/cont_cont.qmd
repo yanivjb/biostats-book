@@ -1,4 +1,4 @@
-## 7.2 Two numeric vars {.unnumbered #cont_cont}
+# 7.2 Two numeric vars {.unnumbered #cont_cont}
 
 
 ```{r}
@@ -80,7 +80,7 @@ You are continuing your exploration of a new dataset. After checking its shape a
 #| fig-cap: "**Association between petal size and hybrid seed production in Clarkia RILs.** Each point represents an individual recombinant inbred line planted at the GC site. The blue line is the line of best fit (more on that later)."
 #| fig-alt: "Scatterplot showing the relationship between log₁₀ petal area (mm²) and the proportion of hybrid seeds produced by individual plants. Points represent individual plants and are widely scattered, with many observations near zero hybrid proportion. A blue fitted line slopes upward, indicating a positive association between larger petal area and higher hybrid seed proportion."
 #| column: margin
-#| label: fig-dists
+#| label: fig-petal_hybrid
 #| fig-width: 3
 
 ggplot(gc_rils, aes(x = log10_petal_area_mm,
@@ -234,7 +234,7 @@ Much like the variance and the difference in means, the covariance is  a very us
 
 
 - ***r*** **values near zero** mean that we cannot  accurately predict values of one variable from another (i.e. points are not near a line on a scatterplot).       
-- **The sign of** ***r*** describes if the values increase with each other ($r > 0$, a positive slope), or if one variable decreases as the other increases ($ r < 0$, a negative slope).  
+- **The sign of** ***r*** describes if the values increase with each other ($r > 0$, a positive slope), or if one variable decreases as the other increases ($r < 0$, a negative slope).  
 
 Mathematically *r* is simply the covariance divided by the product of standard deviations ($s_X$ and $s_Y$), and we can find it in `R` with the  [`cor()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html) function: 
 
@@ -307,7 +307,7 @@ For now, I am setting `se = FALSE` to highlight the trend, and not the uncertain
 #| message: false
 #| warning: false
 #| fig-height: 5
-#| fig-cap: "**Association between petal size and hybrid seed production in Clarkia RILs.** This is a recreation of Figure 1."
+#| fig-cap: "**Association between petal size and hybrid seed production in Clarkia RILs.** This is a recreation of @fig-petal_hybrid."
 #| fig-alt: "Figure 1 -- again."
 #| label: fig-dists2
 

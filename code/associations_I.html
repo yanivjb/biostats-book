@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 6. Associations: Part I</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
+<header><h1>Chapter 6. Associations: Part I: code and data</h1>
+<p class="get"><b>associations_I.R:</b> <a href="associations_I.R" download>Download</a> &middot; <a href="../book_sections/associations_I.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/asc1</p></header>
+<main>
+<h2>Load packages and data</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
+
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+gc_rils &lt;- readr::read_csv(ril_link) |&gt;
+    rename(visits = mean_visits)|&gt;
+    mutate(visited = ifelse(visits &gt; 0,"some_visits","no_visits")) |&gt;
+    dplyr::filter(location == "GC", !is.na(prop_hybrid), ! is.na(visits),!is.na(petal_color))|&gt;
+    select(petal_color, visits, visited, prop_hybrid)
+ril_data &lt;- readr::read_csv(ril_link)
+pink_gc_rils &lt;- ril_data |&gt;
+  dplyr::filter(location == "GC",  petal_color == "pink", !is.na(petal_area_mm), !is.na(mean_visits))|&gt;
+  mutate(visited = ifelse(mean_visits &gt; 0,"some_visits","no_visits")) |&gt;
+  select( petal_area_mm,  visited)</code></pre></div>
+<h2>Associations: Part I</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(GGally)
+ggpairs(gc_rils)</code></pre></div>
+<h2>Unconditional proportions</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
+  summarise(n_pink       = sum(petal_color == "pink"),
+            n_visits     = sum(visited == "some_visits"),
+            n            = n(),
+            prop_pink    = mean(petal_color == "pink"),
+            prop_visited = mean(visited == "some_visits")) </code></pre></div>
+<h2>Conditional proportions</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(janitor)
+gc_rils |&gt;
+  tabyl(petal_color, visited) </code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>conditional_table &lt;- gc_rils                                |&gt;
+  tabyl(petal_color, visited)                               |&gt; 
+  mutate(n_tot =  no_visits + some_visits)                  |&gt;
+  mutate(prop_visited =  some_visits / n_tot)      </code></pre></div>
+<h2>One categorical variable</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># PLOT A 
+ggplot(gc_rils,aes(x = 1, fill = visited))+
+  geom_bar()
+
+# PLOT B 
+ggplot(gc_rils,aes(x = 1, fill = visited))+
+  geom_bar(position = "fill")+
+  labs(y = "proportion")
+
+# PLOT C 
+ggplot(gc_rils,aes(x = visited, fill = visited))+
+  geom_bar()</code></pre></div>
+<h2>Two categorical variables</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># PLOT A 
+ggplot(gc_rils,aes(x = petal_color, fill = visited))+
+  geom_bar()
+
+# PLOT B 
+ggplot(gc_rils,aes(x = petal_color, fill = visited))+
+  geom_bar(position = "fill")+
+  labs(y = "proportion")
+
+# PLOT C 
+ggplot(gc_rils,aes(x = petal_color, fill = visited))+
+  geom_bar(position = "dodge")</code></pre></div>
+<h2>Summarizing associations:</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
+  summarise(mean_prop_hybrid = mean(prop_hybrid, na.rm =TRUE))</code></pre></div>
+<h2>Difference in conditional means</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils                                                        |&gt;
+  group_by(visited)                                            |&gt;
+  summarise(mean_prop_hybrid = mean(prop_hybrid, na.rm =T))</code></pre></div>
+<h2>Ratio of conditional means</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyr)
+gc_rils                                                          |&gt;
+    group_by(visited)                                            |&gt;
+    summarise(mean_prop_hybrid = mean(prop_hybrid, na.rm =T))    |&gt;
+    pivot_wider(names_from = visited, 
+                values_from = mean_prop_hybrid)                  |&gt;
+  mutate(difference = some_visits - no_visits,
+         ratio      = some_visits / no_visits)                     </code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Difference in conditional means 
+0.375 - 0.076 </code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Ratio of conditional means 
+0.375 / 0.076</code></pre></div>
+<h2>Summarizing associations: Cohen's D</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>each_var &lt;- gc_rils                                              |&gt;
+  filter(!is.na(prop_hybrid))                                    |&gt;
+  group_by(visited)                                              |&gt;
+  summarise(var_prop_hybrid = var(prop_hybrid),
+            n_minus_1       = n() - 1,
+            mean_prop_hybrid = mean(prop_hybrid))                         
+
+each_var |&gt; 
+  summarise(pooled_var = sum(var_prop_hybrid * n_minus_1) / 
+                                                   sum(n_minus_1),
+            pooled_sd  = sqrt(pooled_var),
+            difference = diff(mean_prop_hybrid), 
+            Cohens_D   = abs(difference)  / pooled_sd )</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(effectsize)
+cohens_d(prop_hybrid ~ visited, data = gc_rils)</code></pre></div>
+<h2>Visualizing two distributions</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Plot A
+ggplot(gc_rils, aes(x = prop_hybrid))+
+  geom_histogram(binwidth = 1/8,color = "white")+
+  facet_wrap(~visited, ncol=2)
+
+# Plot B
+ggplot(gc_rils, aes(x = prop_hybrid, fill = visited))+
+  geom_density(alpha = .3)</code></pre></div>
+<h2>Visualizing two sets of points</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>#plot a) 
+ggplot(gc_rils, aes(x = visited, y = prop_hybrid))+
+  geom_point()
+
+#plot b) Jittering
+ggplot(gc_rils, aes(x = visited, y = prop_hybrid))+
+    geom_jitter(height = 0, width = .2, alpha = .5)
+
+#plot c) Bells and whistles
+ggplot(gc_rils, aes(x = visited, y = prop_hybrid))+
+    geom_jitter(height = 0, width = .2, alpha = .5)+
+    stat_summary(fun = "mean",color = "red", alpha = .5)+
+    stat_summary(aes(group =  1), fun= "mean", geom = "line", linetype = 2)</code></pre></div>
+<h2>Two categorical variables</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyr) # for "uncount"
+library(dplyr)
+library(janitor)
+library(ggplot2)
+titanic_first_class_adults &lt;- Titanic["1st",,,]  |&gt;
+    data.frame()                                 |&gt; 
+    filter(Age == "Adult")                       |&gt; 
+    select(-Age)                                 |&gt;
+    uncount(weights = Freq)                      |&gt;
+  slice_sample(prop = 1)
+
+glimpse(titanic_first_class_adults)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(dplyr)
+library(janitor)
+library(ggplot2)
+
+# making plot
+titanic_first_class_adults |&gt;
+  ggplot(aes(x = Sex, fill = Survived))+
+  geom_bar()
+
+# finding conditional proportions
+titanic_first_class_adults                     |&gt;
+  tabyl(Sex, Survived)                         |&gt; 
+  mutate(n_tot =  No + Yes)                    |&gt;
+  mutate(prop_survived =  Yes / n_tot)         |&gt;
+  select(Sex, prop_survived)</code></pre></div>
+<h2>Dealing with Count Data</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>titanic_first_class_adults_counts  &lt;- Titanic["1st",,,]  |&gt;
+    data.frame()                                 |&gt; 
+    filter(Age == "Adult")                       |&gt; 
+    select(-Age)  
+
+titanic_first_class_adults_counts</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(dplyr)
+library(janitor)
+library(ggplot2)
+library(tidyr)
+# making plot
+titanic_first_class_adults_counts |&gt;
+  ggplot(aes(x = Sex, y = Freq, fill = Survived))+
+  geom_col()
+
+# finding conditional proportions
+titanic_first_class_adults_counts                        |&gt;
+  pivot_wider(names_from = Survived, values_from = Freq) |&gt; #make it wide
+  # now were back to the previous version after tabyl
+  mutate(n_tot =  No + Yes)                    |&gt;
+  mutate(prop_survived =  Yes / n_tot)         |&gt;
+  select(Sex, prop_survived)</code></pre></div>
+<h2>A binary and continuous variable</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(readr)
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- readr::read_csv(ril_link) 
+
+pink_gc_rils &lt;- ril_data |&gt;
+  dplyr::filter(location == "GC",  petal_color == "pink", !is.na(petal_area_mm), !is.na(mean_visits))|&gt;
+  mutate(visited = ifelse(mean_visits &gt; 0,"some_visits","no_visits")) |&gt;
+  select( petal_area_mm,  visited)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(effectsize)
+library(ggplot2)
+library(dplyr)
+
+# Make a plot
+pink_gc_rils |&gt; 
+    ggplot(aes(x = visited, y = petal_area_mm))+ 
+    geom_jitter(width = .2)+
+    stat_summary(aes(group = 1), geom = "line", lty = 2)+
+    stat_summary(geom = "point", color = "red",size = 2)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Conditional means
+pink_gc_rils |&gt; 
+    group_by(visited) |&gt;
+    summarise(mean_petal_area = mean(petal_area_mm))</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(effectsize)
+cohens_d(petal_area_mm ~ visited, data = pink_gc_rils,reference = "no_visits" )</code></pre></div>
+<h2>Links in this chapter</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Causality">Wikipedia</a></li>
+<li><a href="https://x.com/universoviral/status/1155765554583613441">tweet</a></li>
+<li><a href="https://sfirke.github.io/janitor/index.html">janitor</a></li>
+<li><a href="https://dplyr.tidyverse.org/">dplyr</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Odds_ratio">odds ratios</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Relative_risk">relative risk</a></li>
+<li><a href="https://www.instagram.com/thesunmonsters/">sunmonsters</a></li>
+<li><a href="https://www.instagram.com/thesunmonsters/reel/CtI6IJxLORC/">... [sunmonsters] https://www.instagram.com/thesunmonsters/) Instagram. See their post here</a></li>
+<li><a href="https://rfortherestofus.com/2024/07/dplyr-functions-animated">R for the rest of us</a></li>
+<li><a href="https://easystats.github.io/effectsize/">effectsize</a></li>
+</ul>
+</main>
+<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script src="../datasets/data-links.js"></script>
+</body></html>

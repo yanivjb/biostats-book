@@ -52,3 +52,4 @@
 }
 #show figure: set block(above: 1.3em, below: 1.3em)
 #let write-lines(n) = block(above: 1.5em, below: 1.3em, stack(spacing: 1.55em, ..range(n).map(_ => line(length: 100%, stroke: 0.5pt + luma(150)))))
+#show table: it => block(breakable: false, it)                               // a table stays on one page

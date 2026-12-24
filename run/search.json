@@ -7,11 +7,18 @@
     "text": "Applied Biostatistics\n\n\n\n\n\n\n\n\nNow, try it yourself. Use the webR console below to calculate the probability that a random draw from our distribution (X∼𝒩(1.78,0.01)X \\sim \\mathcal{N}(1.78,\\,0.01)) is\nRemember the notation: 𝒩(1.78,0.01)\\mathcal{N}(1.78,\\,0.01) means a normally distributed random variable with mean 1.78 and variance 0.01 (i.e. standard deviation of 0.01=0.1\\sqrt{0.01}=0.1).\n\nLess than 1.63 (1.5 sd less than the mean): .\nGreater than 1.93 (1.5 sd more than the mean): .\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nRead this part of the chapter\nOn a computer, type yanivjb.github.io/biostats-book/q/nor4"
   },
   {
-    "objectID": "density-plots.html",
-    "href": "density-plots.html",
-    "title": "Density plot practice",
+    "objectID": "order-of-steps.html",
+    "href": "order-of-steps.html",
+    "title": "Warning: Consider order",
     "section": "",
-    "text": "Applied Biostatistics\n\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nUse the webR environment, below, to compare the distribution of the pollinator visits of white- and pink-flowered Clarkia RILs. Then answer the challenge questions. In doing so:\n\nExperiment with different transparencies. Try setting alpha to 0.8, 0.5, 0.2, and 0.\n\nBe sure to change the “smoothing”. Note that I initially set adjust to a stupidly large number. Start by trying adjust values of 2, 1, and 0.5.\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\nRead this part of the chapter\nOn a computer, type yanivjb.github.io/biostats-book/q/2t3"
+    "text": "Applied Biostatistics\n\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nRemember: once you rename a column, the old name no longer exists in the pipeline. With this in mind, consider the code below. Which code will work? ABCA and BA and CB and CIt all worksnone of it works\nFeel free to mess around in the webR environment below (data and packages are loaded for you) to see for yourself.\n\n# A)\nril_data |&gt; \n  select(location,  prop_hybrid,  \n         mean_visits, petal_color, \n         petal_area_mm, asd_mm, growth_rate) |&gt;\n  rename(petal_area = petal_area_mm, \n         asd        = asd_mm,\n         visits     = mean_visits)\n\n# B) \nril_data |&gt; \n  rename(petal_area = petal_area_mm,  \n         asd        = asd_mm,\n         visits     = mean_visits) |&gt;\n  select(location,  prop_hybrid,  \n         mean_visits, petal_color, \n         petal_area_mm, asd_mm, growth_rate) \n\n# C) \nril_data |&gt; \n  rename(petal_area = petal_area_mm,\n         asd        = asd_mm,\n         visits     = mean_visits) |&gt;\n  select(location,  prop_hybrid,  \n         visits, petal_color, petal_area, \n         asd, growth_rate) \n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\nRead this part of the chapter\nOn a computer, type yanivjb.github.io/biostats-book/q/dat2"
+  },
+  {
+    "objectID": "penguin-plots.html",
+    "href": "penguin-plots.html",
+    "title": "Visualization",
+    "section": "",
+    "text": "Applied Biostatistics\n\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nSo, rather than making you a static plot, I am providing this webR environment, with my honestlm package loaded, with geom_lm_smooth() and stat_lm_means() ready to go!\nHave a look at the output and see what you notice. Then try swapping mapping of sex and species (i.e. facet by sex and color by species). Then try putting body mass on the y. What do you notice? How does this guide your understanding of the data and model?\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nRead this part of the chapter\nOn a computer, type yanivjb.github.io/biostats-book/q/mul4"
   },
   {
     "objectID": "interaction-predictions.html",
@@ -21,25 +28,11 @@
     "text": "Applied Biostatistics\n\n\n\n\n\n\n\n\nFor example, we find the expected proportion of hybrid seeds for a RIL with a petal area of 30mm230 mm^2 and an anther stigma distance of 0.5 mm as:\nŶ=0.187−(0.0021×30)−(0.2684×0.5)+(0.0057×30×0.5)=0.187−0.063−0.134+0.086=0.076\\begin{aligned}\n\\hat{Y}\n&= 0.187 - (0.0021 \\times 30) - (0.2684 \\times 0.5) + (0.0057 \\times 30 \\times 0.5)  \\\\\n&= 0.187 - 0.063 - 0.134 + 0.086 \\\\\n&= 0.076\n\\end{aligned}\n\nNOW YOU TRY: Use the webr environment below to find additional Yî\\hat{Y_i} values.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nQ1) The predicted proportion of hybrid seeds for a RIL with a petal area of 100mm2100\\ \\text{mm}^2 and an ASD of 0.5mm0.5\\ \\text{mm} is .\n\n\nClick for answer\n\nŶ=.1872−(.0021×100)−(.2684×.5)+(.0057×100×.5)=0.1872−0.2100−0.1342+0.2850=0.1280\\begin{aligned}\n\\hat{Y}\n&= .1872 - (.0021\\times 100) - (.2684 \\times .5) + (.0057 \\times 100 \\times .5) \\\\\n&= 0.1872 - 0.2100 - 0.1342 + 0.2850 \\\\\n&= 0.1280\n\\end{aligned}\n\nQ2) The predicted proportion of hybrid seeds for a RIL with a petal area of 30mm230\\ \\text{mm}^2 and an ASD of 2.0mm2.0\\ \\text{mm} is .\n\n\nClick for answer\n\nŶ=.1872−(.0021×30)−(.2684×2.0)+(.0057×30×2.0)=0.1872−0.0630−0.5368+0.3420=−0.0706\\begin{aligned}\n\\hat{Y}\n&= .1872 - (.0021\\times 30) - (.2684 \\times 2.0) + (.0057 \\times 30 \\times 2.0) \\\\\n&= 0.1872 - 0.0630 - 0.5368 + 0.3420 \\\\\n&= -0.0706\n\\end{aligned}\n\nQ3) The predicted proportion of hybrid seeds for a RIL with a petal area of 100mm2100\\ \\text{mm}^2 and an ASD of 2.0mm2.0\\ \\text{mm} is .\n\n\nClick for answer\n\nŶ=.1872−(.0021×100)−(.2684×2.0)+(.0057×100×2.0)=0.1872−0.2100−0.5368+1.1400=0.5804\\begin{aligned}\n\\hat{Y}\n&= .1872 - (.0021\\times 100) - (.2684 \\times 2.0) + (.0057 \\times 100 \\times 2.0) \\\\\n&= 0.1872 - 0.2100 - 0.5368 + 1.1400 \\\\\n&= 0.5804\n\\end{aligned}\n\n\nRead this part of the chapter\nOn a computer, type yanivjb.github.io/biostats-book/q/int3"
   },
   {
-    "objectID": "histograms.html",
-    "href": "histograms.html",
-    "title": "Histogram Practice",
+    "objectID": "first-math.html",
+    "href": "first-math.html",
+    "title": "Your turn!",
     "section": "",
-    "text": "Applied Biostatistics\n\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nUse the webR environment, below, to compare the distribution of the pollinator visits of white- and pink-flowered Clarkia RILs. Then answer the challenge questions. In doing so:\n\nBe sure to change the “smoothing”.\n\nExperiment with different arrangements of “small multiples” with ncol and nrow arguments in the facet_wrap function.\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\nRead this part of the chapter\nOn a computer, type yanivjb.github.io/biostats-book/q/2t2"
-  },
-  {
-    "objectID": "sampling-error.html",
-    "href": "sampling-error.html",
-    "title": "Sampling error is unavoidable",
-    "section": "",
-    "text": "Applied Biostatistics\n\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nThe steps below work us through the idea of sampling and sampling error. Throughout we are pretending that the SR hybrid zone data represents a complete census of a population. We then “sample” for illustrative purposes.\n\n\nStep 1: Sample from a population\nTo consider the process of sampling, let’s take a sample from our population. How big should this sample be? It should be the same size as the sample in your study. Remember we are simulating the process of sampling by taking a sample from our population. This is what we do in statistics!\nThe code below takes a random sample of ten plants from our population.\nRun the code to see our sample!\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nStep 2: Estimate\nFrom our sample we make an estimate. The code below shows a histogram of our sample and estimated means (blue lines).\nRun the code to see our estimates!\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nSample estimates differ from population parameters\nWe know we sampled randomly and without bias (because we used a computer to sample for us). But still parameter estimates will differ from population parameters by chance because sampling is random. This random difference between parameters and estimates is called sampling error.\nRun the code below to visualize sampling error as the difference between estimates from our sample, and true parameters from a population.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\nRead this part of the chapter\nOn a computer, type yanivjb.github.io/biostats-book/q/sam2"
-  },
-  {
-    "objectID": "two-predictors.html",
-    "href": "two-predictors.html",
-    "title": "A worked example and challenge questions",
-    "section": "",
-    "text": "Applied Biostatistics\n\n\n\n\n\n\n\n\n\n\n\n\n\ni\npetal_area_mm\npetal_color\nprop_hybrid\n\n\n\n\n1\n43.9522\nwhite\n0.000\n\n\n2\n55.7863\npink\n0.125\n\n\n3\n51.7031\npink\n0.250\n\n\n4\n57.2810\nwhite\n0.000\n\n\n\n\n\nThe table above shows values of the explanatory and response variables for the first four samples in the gc_rils dataset. Individuals i=1i = 1 and i=3i = 3 are shown in black and red x’s in the figure in the chapter, and I provide R code for calculating the prediction and residual for individual i=1i=1 below.\n\n# prediction for i = 1\n# prediction = intercept + slope * petal area + effect of white * white (1) or pink(0)\ny_1_pred &lt;- -0.0914 + 0.00576 * 44 - 0.2392 * 1       \n\n### The prediction for individual 1 is\ny_1_pred\n\n[1] -0.07716\n\n# Residual equals observation minus prediction \n# So the residual for individual 1 is (the observed value is 0, from the table above)\n0 - y_1_pred \n\n[1] 0.07716\n\n\nIn the webR session below:\n\nFind the predicted proportion of hybrid seed for individual i=3i=3 .\nFind the residual proportion of hybrid seed for individual i=3i=3 .\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\nRead this part of the chapter\nOn a computer, type yanivjb.github.io/biostats-book/q/lin6"
+    "text": "Applied Biostatistics\n\n\n\n\n\n\n\n\nNow try it yourself! To make your life easy, I provide a mini R console below, but you can try it on your own R console if you prefer.\nCommenting code The hash, #, tells R to stop reading your code. This allows you to “comment” your code – keeping notes to yourself and other readers about what the code is doing. Commenting your code is very valuable and you should do it often!Commenting code The hash, #, tells R to stop reading your code. This allows you to “comment” your code – keeping notes to yourself and other readers about what the code is doing. Commenting your code is very valuable and you should do it often!\nChallengeSolution\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\nRead this part of the chapter\nOn a computer, type yanivjb.github.io/biostats-book/q/get3"
   },
   {
     "objectID": "precision.html",
@@ -49,6 +42,27 @@
     "text": "Applied Biostatistics\n\n\n\n\n\n\n\n\nNow try this yourself. Use the web-R environment below (which has presize loaded) to compare the precision of our underpowered study of 60 pairs, using the same Cohen’s d as above.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nWith 270 pairs, the width of the 95% CI is 0.32 − 0.08 = 0.24. Now find the width of the 95% CI from our original design (n = 60).\nQ1) What is the width of the 95% CI at n = 60? \n\n\nbtw\n\nWidth = upper bound − lower bound, same calculation as the n = 270 example above, just using your own n = 60 output this time.\n\n\nQ2) A sample size of 270 is 4.5 times a sample size of 60. The 95% CI from the n = 60 design is about  times as wide as the CI from the n = 270 design.\n\nRead this part of the chapter\nOn a computer, type yanivjb.github.io/biostats-book/q/t4"
   },
   {
+    "objectID": "two-predictors.html",
+    "href": "two-predictors.html",
+    "title": "A worked example and challenge questions",
+    "section": "",
+    "text": "Applied Biostatistics\n\n\n\n\n\n\n\n\n\n\n\n\n\ni\npetal_area_mm\npetal_color\nprop_hybrid\n\n\n\n\n1\n43.9522\nwhite\n0.000\n\n\n2\n55.7863\npink\n0.125\n\n\n3\n51.7031\npink\n0.250\n\n\n4\n57.2810\nwhite\n0.000\n\n\n\n\n\nThe table above shows values of the explanatory and response variables for the first four samples in the gc_rils dataset. Individuals i=1i = 1 and i=3i = 3 are shown in black and red x’s in the figure in the chapter, and I provide R code for calculating the prediction and residual for individual i=1i=1 below.\n\n# prediction for i = 1\n# prediction = intercept + slope * petal area + effect of white * white (1) or pink(0)\ny_1_pred &lt;- -0.0914 + 0.00576 * 44 - 0.2392 * 1       \n\n### The prediction for individual 1 is\ny_1_pred\n\n[1] -0.07716\n\n# Residual equals observation minus prediction \n# So the residual for individual 1 is (the observed value is 0, from the table above)\n0 - y_1_pred \n\n[1] 0.07716\n\n\nIn the webR session below:\n\nFind the predicted proportion of hybrid seed for individual i=3i=3 .\nFind the residual proportion of hybrid seed for individual i=3i=3 .\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\nRead this part of the chapter\nOn a computer, type yanivjb.github.io/biostats-book/q/lin6"
+  },
+  {
+    "objectID": "sampling-error.html",
+    "href": "sampling-error.html",
+    "title": "Sampling error is unavoidable",
+    "section": "",
+    "text": "Applied Biostatistics\n\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nThe steps below work us through the idea of sampling and sampling error. Throughout we are pretending that the SR hybrid zone data represents a complete census of a population. We then “sample” for illustrative purposes.\n\n\nStep 1: Sample from a population\nTo consider the process of sampling, let’s take a sample from our population. How big should this sample be? It should be the same size as the sample in your study. Remember we are simulating the process of sampling by taking a sample from our population. This is what we do in statistics!\nThe code below takes a random sample of ten plants from our population.\nRun the code to see our sample!\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nStep 2: Estimate\nFrom our sample we make an estimate. The code below shows a histogram of our sample and estimated means (blue lines).\nRun the code to see our estimates!\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nSample estimates differ from population parameters\nWe know we sampled randomly and without bias (because we used a computer to sample for us). But still parameter estimates will differ from population parameters by chance because sampling is random. This random difference between parameters and estimates is called sampling error.\nRun the code below to visualize sampling error as the difference between estimates from our sample, and true parameters from a population.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\nRead this part of the chapter\nOn a computer, type yanivjb.github.io/biostats-book/q/sam2"
+  },
+  {
+    "objectID": "histograms.html",
+    "href": "histograms.html",
+    "title": "Histogram Practice",
+    "section": "",
+    "text": "Applied Biostatistics\n\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nUse the webR environment, below, to compare the distribution of the pollinator visits of white- and pink-flowered Clarkia RILs. Then answer the challenge questions. In doing so:\n\nBe sure to change the “smoothing”.\n\nExperiment with different arrangements of “small multiples” with ncol and nrow arguments in the facet_wrap function.\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\nRead this part of the chapter\nOn a computer, type yanivjb.github.io/biostats-book/q/2t2"
+  },
+  {
     "objectID": "group-means.html",
     "href": "group-means.html",
     "title": "Practice",
@@ -56,11 +70,18 @@
     "text": "Applied Biostatistics\n\n\n\n\n\n\n\n\nUse the linear model output to find the estimated admixture proportion at each of the following locations:\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nSquirrel Mountain (SM) .\n\nSite 6 (S6) .\n\n\nRead this part of the chapter\nOn a computer, type yanivjb.github.io/biostats-book/q/aov2"
   },
   {
-    "objectID": "penguin-plots.html",
-    "href": "penguin-plots.html",
-    "title": "Visualization",
+    "objectID": "assignment.html",
+    "href": "assignment.html",
+    "title": "Challenges in variable assignment",
     "section": "",
-    "text": "Applied Biostatistics\n\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nSo, rather than making you a static plot, I am providing this webR environment, with my honestlm package loaded, with geom_lm_smooth() and stat_lm_means() ready to go!\nHave a look at the output and see what you notice. Then try swapping mapping of sex and species (i.e. facet by sex and color by species). Then try putting body mass on the y. What do you notice? How does this guide your understanding of the data and model?\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nRead this part of the chapter\nOn a computer, type yanivjb.github.io/biostats-book/q/mul4"
+    "text": "Applied Biostatistics\n\n\n\n\n\n\n\n\nBut R must have a value defined before it can use it. The code below aims to set y equal to five, and see what y plus one is (it should be six). However, it returns an error. Run the code to see the error message, then fix it!\n\nChallengeSolution\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\nHint\n\nR reads and executes each line of code sequentially, from top to bottom. Think about what y + 1 means to R if it hasn’t seen a definition of y yet.\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\nHint\n\nIn R, variables must be defined before they are used. When you try to use y + 1 before assigning a value to y, R throws an error because it doesn’t know what y is yet. When we switch the order—assigning y &lt;- 5 before using y + 1—R understands the command and evaluates it properly.\n\n\n\n\n\nRead this part of the chapter\nOn a computer, type yanivjb.github.io/biostats-book/q/get4"
+  },
+  {
+    "objectID": "density-plots.html",
+    "href": "density-plots.html",
+    "title": "Density plot practice",
+    "section": "",
+    "text": "Applied Biostatistics\n\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nUse the webR environment, below, to compare the distribution of the pollinator visits of white- and pink-flowered Clarkia RILs. Then answer the challenge questions. In doing so:\n\nExperiment with different transparencies. Try setting alpha to 0.8, 0.5, 0.2, and 0.\n\nBe sure to change the “smoothing”. Note that I initially set adjust to a stupidly large number. Start by trying adjust values of 2, 1, and 0.5.\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\nRead this part of the chapter\nOn a computer, type yanivjb.github.io/biostats-book/q/2t3"
   },
   {
     "objectID": "reference-level.html",

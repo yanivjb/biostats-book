@@ -18,11 +18,277 @@
 #   beside:   true to show each result at the end of its line of code (arithmetic, one sum to a line)
 #   folded:   true to print code that is folded on the web (otherwise a folded chunk prints only its result)
 #   empty:    true, in place of `find`, for a web console with no code in it
-#   eval:     true to run code that the web shows but doesn't run
+#   eval:     true to run code that the web shows but doesn't run; false to print code without running it
 #   qr:       a QR code beside the text: name, to (page on the website), label
 #   output:   true to show what R itself prints (lm(), sigma()), under the code
+#   messages: true to show R's messages too
+#   width:    characters to a line in R's own output
+#   webr:     true for an entry that is only about an interactive (webR) chunk
+#   rest:     true, in place of `find`: every other chunk the page shows openly is printed this way
 #
 # A chunk not listed here prints its code if the chapter shows it openly on the web.
+
+# ==== Section I: learning R. The code is the lesson, so what the web shows, print shows too, with what R answers. ====
+# ---- 1 Getting started with R ----
+- in: getting_started
+  find: '2 * 3 == 6'
+  title: One or two equal signs
+  print: code
+  output: true
+  goal: Ask logical questions in R using comparison operators
+  why: The error is the point.
+- in: getting_started
+  find: "1 + 1\n2^3"
+  title: First calculations, to try
+  print: code
+  eval: false
+  qr: {name: run-first-math, to: 'run/first-math.html', label: Run it online}
+  goal: Use R as a calculator; ask logical questions; add comments
+  why: The tasks are typed as comments in the code. The answers are on the page the QR code opens.
+- in: getting_started
+  find: '1122^2'
+  print: skip
+- in: functions
+  rest: true
+  print: code
+  output: true
+- in: robjects
+  rest: true
+  print: code
+  output: true
+- in: assignment
+  find: "y + 1\ny <- 5"
+  title: Using y before it has a value
+  print: code
+  eval: false
+  qr: {name: run-assignment, to: 'run/assignment.html', label: Run it online}
+  goal: Diagnose simple errors caused by using variables before they are defined
+  why: Students fix it themselves. The answer is on the page the QR code opens.
+- in: assignment
+  find: "y <- 5\ny + 1"
+  print: skip
+- in: assignment
+  rest: true
+  print: code
+  output: true
+- in: packages
+  rest: true
+  print: code
+  output: true
+- in: Rscripts
+  find: 'You are kickass'
+  title: What praise() said
+  print: result
+  output: true
+- in: Rscripts
+  rest: true
+  print: code
+  goal: Know how to write an R script
+  why: The example script is what the section teaches.
+
+# ---- 2 Introduction to ggplot ----
+- in: intro_to_ggplot
+  find: 'cor = cor(x,y), mean.x'
+  title: Anscombe's quartet, in numbers
+  print: result
+  digits: 2
+- in: intro_to_ggplot
+  rest: true
+  print: code
+- in: one_continuous
+  rest: true
+  print: code
+  size: 5.35 x 2
+  goal: Make a histogram and a density plot
+  why: Each plot adds one line to the one before.
+- in: saving_ggplots
+  rest: true
+  print: code
+- in: cont_cat
+  rest: true
+  print: code
+  size: 5.35 x 2
+- in: two_categorical
+  find: 'mutate(visited = mean_visits >0)'
+  title: Making ril_data_binary
+  print: code
+  folded: true
+  why: The text says to look at it, and the next plots use it.
+- in: two_categorical
+  find: 'kable(aggregated_pollinator_obs'
+  title: Data already counted
+  print: result
+  rows: all
+  caption: '**Aggregated data.** One row for each combination of location, petal color, and whether plants were visited. *n* is the number of plants.'
+  why: geom_col() makes sense once the reader sees that the counts are already in the data.
+- in: two_categorical
+  rest: true
+  print: code
+  size: 5.35 x 2
+- in: two_continuous
+  rest: true
+  print: code
+  size: 5.35 x 2
+- in: many_explanatory
+  find: 'facet_wrap(~ location'
+  title: One explanatory "facet"
+  print: code
+  size: 5.35 x 2.5
+- in: many_explanatory
+  find: 'facet_grid(petal_color ~ location'
+  title: Two explanatory "facets"
+  print: code
+  size: 5.35 x 3
+- in: many_explanatory
+  rest: true
+  print: code
+  size: 5.35 x 2.3
+
+- in: ggplot_summary
+  find: 'ggplotly(big_plot)'
+  title: An interactive plot
+  print: code
+  size: 5.35 x 2.6
+  qr: {name: plot-ggplotly, to: 'book_sections/intro_to_ggplot/ggplot_summary.html#ggplot_summaryGgploty', label: Try the live plot}
+  why: The point of ggplotly() is to hover and zoom, which needs a screen.
+
+# ---- 3 Reproducible science ----
+- in: loading_data
+  rest: true
+  print: code
+- in: check_and_prep
+  find: '# loading packages'
+  title: Loading the data, with R's message
+  print: code
+  messages: true
+  width: 74
+  why: The next paragraph describes the message.
+- in: check_and_prep
+  find: 'glimpse(ril_data)'
+  title: glimpse() output
+  print: result
+  output: true
+  width: 70
+- in: check_and_prep
+  find: 'glimpse(iris)'
+  title: iris before and after clean_names()
+  print: code
+  output: true
+  width: 70
+- in: check_and_prep
+  rest: true
+  print: code
+- in: reproducible_analyses
+  rest: true
+  print: code
+  goal: Make an R script file following best practices in reproducibility
+  why: The whole script is the example.
+
+# ---- 4 Data in R ----
+- in: data_in_R
+  rest: true
+  print: code
+  output: true
+  width: 74
+- in: select_vars
+  find: "library(dplyr)\nlibrary(readr)"
+  webr: true
+  title: Web console for the order of steps
+  print: skip
+  qr: {name: run-order, to: 'run/order-of-steps.html', label: Try it online}
+- in: select_vars
+  rest: true
+  print: code
+  output: true
+  width: 74
+  goal: Use glimpse(), select() and rename()
+  why: Seeing the columns change is the point.
+- in: add_vars
+  find: 'mutate(growth_rate = as.numeric(growth_rate))'
+  title: From text to numbers, with R's warning
+  print: code
+  messages: true
+  width: 74
+  why: The next sentence explains the warning.
+- in: add_vars
+  find: 'datatable(ril_data |> select(-location)'
+  title: The new columns
+  print: result
+  columns: {prop_hyb: prop_hyb, visits: visits, petal_area: petal_area, asd: asd, visited: visited, has_hyb: has_hyb, rel_asd: rel_asd}
+  caption: '**The new columns.** The first three and last two rows. `petal_color` and `growth_rate` are left out here to save space.'
+- in: add_vars
+  rest: true
+  print: code
+- in: choose_rows
+  rest: true
+  print: code
+- in: dealing_w_data_script
+  rest: true
+  print: code
+  goal: Generate a reproducible R script which documents your data wrangling efforts
+  why: The whole script is the example.
+
+# ---- 5 Simple summaries ----
+- in: univariate_summaries
+  find: 'summarize(avg_visits = mean(mean_visits))'
+  title: The mean is NA
+  print: code
+  output: true
+  why: The text points out that the answer is NA, and a tibble.
+- in: univariate_summaries
+  rest: true
+  print: code
+- in: changing_shape
+  find: 'datatable(options = list( pageLength = 5'
+  title: The transformed data
+  print: result
+  caption: '**A log base 10 transformation.** The first three and last two plants.'
+- in: changing_shape
+  rest: true
+  print: code
+- in: summary_script
+  rest: true
+  print: code
+
+# ---- 6 Associations: Part I ----
+- in: associations_I
+  rest: true
+  print: code
+- in: two_categorical_vars
+  rest: true
+  print: code
+- in: cat_cont
+  find: '0.375 - 0.076'
+  title: Difference and ratio of the two means
+  print: code
+  output: true
+- in: cat_cont
+  rest: true
+  print: code
+- in: associationsI_script
+  find: 'ggplot(aes(x = Sex, fill = Survived))'
+  title: Survival on the Titanic
+  print: code
+  size: 5.35 x 1.9
+- in: associationsI_script
+  find: 'ggplot(aes(x = visited, y = petal_area_mm))'
+  title: Petal area of visited and unvisited plants
+  print: code
+  size: 5.35 x 2.1
+- in: associationsI_script
+  rest: true
+  print: code
+
+# ---- 7 Associations: Part II ----
+- in: two_categorical_vars_II
+  rest: true
+  print: code
+- in: cont_cont
+  rest: true
+  print: code
+- in: associationsII_script
+  rest: true
+  print: code
 
 # ---- 9.1 Bootstrap ----
 - in: bootstrap

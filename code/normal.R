@@ -4,7 +4,6 @@
 # Load packages and data ------------------------------------------------
 
 library(tidyverse)
-library(infer)
 
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>

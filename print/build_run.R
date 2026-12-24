@@ -25,7 +25,8 @@ for (b in yaml::read_yaml("print/run-boxes.yml")) {
   h <- which(grepl("^#{1,5} ", x) & !inside); head <- x[max(h[h < from])]; if (slug(head) == slug(x[h[1]])) head <- x[h[1]]
   if (inside[from]) from <- open(from); if (inside[to]) to <- shut(to)
   part <- x[from:to]; hidden <- sum(grepl("`r hide\\(", part)) - sum(grepl("`r unhide\\(", part)); if (hidden > 0) { to <- to + grep("`r unhide\\(", x[(to + 1):length(x)])[1]; part <- x[from:to] }
-  part <- part[!grepl("^:::", part)]
+  if (any(grepl("panel-tabset", part)) && sum(grepl("^:::+ *[^: ]", part)) == sum(grepl("^:::+ *$", part)) + 1) part <- c(part, ":::")
+  if (!any(grepl("panel-tabset", part)) || sum(grepl("^:::+ *[^: ]", part)) != sum(grepl("^:::+ *$", part))) part <- part[!grepl("^:::", part)]      # whole tabs are kept
   k <- grep("^#{1,5} ", part); k <- k[!(cumsum(grepl("^\\s*```", part)) %% 2 == 1)[k]]; if (length(k) == 1) { head <- part[k]; part <- part[-k] }      # a single heading inside becomes the page's title
   chunk <- function(test) {                                       # the chapter's own set-up chunk for the live boxes
     s <- grep("^```\\{webr-r\\}", x); s <- s[vapply(s, function(i) any(grepl("context: *setup", x[i + 1:3])), TRUE)]

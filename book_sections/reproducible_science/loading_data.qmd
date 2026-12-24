@@ -1,4 +1,4 @@
-## 3.3 Loading data {.unnumbered #loading_data}  
+# 3.3 Loading data {.unnumbered #loading_data}  
 
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
 
@@ -30,7 +30,7 @@ The even bigger challenge is knowing how to point `R` to your data. This can be 
 - **I then introduce the idea of folder organization and R projects** which makes it both easier to load data from your computer into R, and for your code to work on another person's computer.    
 - **Finally, I introduce how to combine these tools** to load data into R from your computer.  
 
-### Loading data   {#loading-data} 
+## Loading data   {#loading-data} 
 
 The first step of loading data into R is knowing what kind of data file you're dealing with. There are many different types of files, that R can load, but most likely you're dealing with a .csv file or a .xlsx file:   
  
@@ -99,7 +99,7 @@ ril_data <- read_excel(path)
 ::::::
 
 
-### R Projects {#making-an-r-project}
+## R Projects {#making-an-r-project}
 
 ```{r}
 #| echo: false
@@ -126,7 +126,7 @@ While data often exist online, in your actual analyses, the data are more likely
 
 
 
-#### Loading data from your computer  {#loading-data2} 
+### Loading data from your computer  {#loading-data2} 
 
 
 

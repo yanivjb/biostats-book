@@ -41,9 +41,12 @@ inline_calls <- function(line) {
 # a plot that questions refer to: drawn in the book's style, at the size it prints (size: in figures.yml)
 plot_chunk <- function(code) {
   lab <- sub("^#\\|\\s*label:\\s*[\"']?([^\"' ]+).*", "\\1", grep("^#\\|\\s*label:", code, value = TRUE))
-  if (!length(lab) || !grepl("^fig-", lab[1]) || any(grepl("include_graphics", code))) return(code)
-  sz <- .figs$size[[lab[1]]]; v <- if (is.null(sz)) c(3.8, 2.1) else as.numeric(strsplit(sz, "x")[[1]])
-  code <- code[!grepl("^#\\|\\s*(column|fig-height|fig-width|out-width):", code)]
+  if (!grepl("^```\\{r", code[1]) || any(grepl("include_graphics", code)) || !any(grepl("ggplot\\(", code)) && !length(lab)) return(code)
+  own <- function(k, else_) { v <- as.numeric(sub(".*: *", "", grep(paste0("^#\\| *fig[.-]", k, ":"), code, value = TRUE))); if (length(v)) v[1] else else_ }
+  if (!length(lab)) v <- c(4.8, max(1.1, round(4.8 * own("height", 5) / own("width", 7), 1)))      # no label: 4.8 in wide, its own shape
+  else if (!grepl("^fig-", lab[1])) return(code)
+  else { sz <- .figs$size[[lab[1]]]; v <- if (is.null(sz)) c(3.8, 2.1) else as.numeric(strsplit(sz, "x")[[1]]) }
+  code <- code[!grepl("^#\\|\\s*(column|fig[.-]height|fig[.-]width|out[.-]width):", code)]
   append(code, c(sprintf("#| fig-width: %s", v[1]), sprintf("#| fig-height: %s", v[2]), sprintf("#| out-width: \"%sin\"", v[1]), "#| dev: svglite"), 1)
 }
 convert <- function(x, prefix, n = 0) {          # x: lines; n: concept checks so far in the chapter; returns list(questions, answers)
@@ -55,7 +58,10 @@ convert <- function(x, prefix, n = 0) {          # x: lines; n: concept checks s
       if (!fence) { fence <- TRUE; code <- l; next }
       fence <- FALSE; code <- c(code, l)
       web <- grepl("webr", code[1]); body <- code[-c(1, length(code))]
-      if (any(grepl("context: *setup|eval: *false", body)) && hidden == 0) next
+      off <- any(grepl("^#\\| *eval: *false", body))
+      if (hidden == 0 && (any(grepl("context: *setup", body)) || (off && any(grepl("^#\\| *(echo: *false|code-fold: *true)", body))))) next   # loads data for the web page's consoles
+      if (hidden > 0 && any(grepl("include_graphics", body))) next                                # a comic in an answer
+      if (off) code <- c("```r", body[!grepl("^#\\|", body)], "```")                                # code to read, not to run
       if (web || hidden > 0) code <- c("```r", body[!grepl("^#\\|", body)], "```")
       if (web && !any(nzchar(trimws(code[-c(1, length(code))])))) code <- c("```r", "# your R code", "```")
       code <- code[!grepl("^#\\|\\s*(column|fig-column|cap-location|fig-cap-location):", code)]
@@ -128,10 +134,11 @@ add_figures <- function(x, f) {
 fences <- function(x) cumsum(grepl("^\\s*```", x)) %% 2 == 1 | grepl("^\\s*```", x)
 practice <- function(f) {                        # list of question blocks in one chapter file
   x <- readLines(f, warn = FALSE, encoding = "UTF-8"); code <- fences(x); out <- list()
-  heads <- which(grepl("^#{1,4} ", x) & !code); p <- heads[grepl("practice-questions", x[heads])]
+  heads <- which(grepl("^#{1,4} ", x) & !code); p <- heads[grepl("practice[-_]questions", x[heads], ignore.case = TRUE)]
   span <- integer()
   if (length(p)) {
-    nx <- heads[heads > p[1] & grepl("^#{1,2} ", x[heads])]; e <- if (length(nx)) nx[1] - 1 else length(x)
+    level <- function(h) nchar(sub("^(#+) .*", "\\1", h))                                        # the section ends at the next heading as big as its own
+    nx <- heads[heads > p[1] & level(x[heads]) <= level(x[p[1]])]; e <- if (length(nx)) nx[1] - 1 else length(x)
     span <- p[1]:e; out[[1]] <- list(head = NULL, lines = x[(p[1] + 1):e], prefix = "")
   }
   opens <- setdiff(which(grepl("^:::+ *\\{?\\.?exercises", x) & !code), span)
@@ -209,7 +216,7 @@ stand_alone <- function(x) {
 answers <- c("# Answers {.unnumbered}", "")
 for (ch in chapters) {
   p <- list(cw = pick(cw, ch$num), ws = pick(ws, ch$num), co = pick(conn, ch$num))
-  files <- c(sprintf("book_sections/%s.qmd", ch$id), list.files(file.path("book_sections", ch$dir), "\\.qmd$", full.names = TRUE))
+  files <- chapter_files(ch$id)
   sets <- Filter(function(s) length(s$blocks), lapply(files, practice))
   out <- c(sprintf("# %s {#act-%s}", ch$title, ch$id), "",
            "```{r}", "#| include: false", "PRINT_ROOT <- normalizePath(\"../..\")", "source(file.path(PRINT_ROOT, \"print/_figures.R\")); source(file.path(PRINT_ROOT, \"print/_tables.R\"))", "options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = FALSE); autoplot <- function(object, ...) if (inherits(object, \"lm\")) .diagnostics(object, nrow = 2, number = 3) else ggplot2::autoplot(object, ...); ggplot2::theme_set(theme_book()); .use_book_plots(); .register_tables()", "```", "",
@@ -223,7 +230,7 @@ for (ch in chapters) {
     head <- if (is.null(b$head)) "Practice questions" else b$head
     out <- c(out, "", if (!is.null(s$setup)) s$setup, "", paste0("## ", head, " {.unnumbered}"), "")
     if (any(r$ask == "<<web-r>>")) {
-      at <- if (is.null(b$at)) sub(".*#([A-Za-z0-9_-]*practice-questions).*", "\\1", grep("#[A-Za-z0-9_-]*practice-questions", readLines(s$file, warn = FALSE), value = TRUE)[1]) else b$at
+      at <- if (is.null(b$at)) sub(".*#([A-Za-z0-9_-]*[Pp]ractice[-_]questions[A-Za-z0-9_-]*).*", "\\1", grep("#[A-Za-z0-9_-]*[Pp]ractice[-_]questions", readLines(s$file, warn = FALSE), value = TRUE)[1]) else b$at
       name <- if (is.null(b$at)) paste0("practice-", ch$id) else paste0("try-", sub("\\.html$", "", basename(s$page)))
       own <- Filter(function(r) r$qr == name, yaml::read_yaml("print/run-boxes.yml"))                                     # a live R box with a page of its own
       f <- qr_file(name, if (length(own)) paste0(SITE, "run/", own[[1]]$page, ".html") else paste0(SITE, s$page, "#", at), paste("Practice questions, chapter", ch$num))

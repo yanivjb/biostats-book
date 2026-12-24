@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 3. Reproducible Science</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
+<header><h1>Chapter 3. Reproducible Science: code and data</h1>
+<p class="get"><b>reproducible_science.R:</b> <a href="reproducible_science.R" download>Download</a> &middot; <a href="../book_sections/reproducible_science.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/rep1</p></header>
+<main>
+<h2>Load packages and data</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
+
+path     &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- read_csv(path)</code></pre></div>
+<h2>load .csv</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Reading in .csv data from a web link
+
+# Load packages
+library(conflicted)
+library(readr)
+
+path     &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- read_csv(path)</code></pre></div>
+<h2>Load .xlsx</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Reading in .xlsx data from a web link
+
+# Load packages
+library(conflicted)
+library(readxl)
+
+path     &lt;- "https://github.com/yanivjb/biostats-book-data/raw/refs/heads/main/clarkia_rils.xlsx"
+
+
+ril_data &lt;- read_excel(path)</code></pre></div>
+<h2>Loading data from your computer</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>read_csv("data/clarkia_rils.csv")</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>read_csv("/Users/ybrandvain/Desktop/clarkia_reinforcement/data/clarkia_rils.csv")</code></pre></div>
+<h2>Best practices for managing data in R</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># loading packages
+library(dplyr)
+library(conflicted)
+library(praise)
+library(readr)
+
+# loading data
+path     &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- read_csv(path)</code></pre></div>
+<h2>Expand to see how clean_names() changes column names</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(janitor)
+library(dplyr)
+
+# initial names
+glimpse(iris)
+
+# clean names
+iris &lt;- clean_names(iris)
+glimpse(iris)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(dplyr)
+library(readr)
+
+# loading data
+path     &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- read_csv(path) |&gt;        #pipe data
+  rename(petal_area = petal_area_mm) #rename(new_name = old_name)</code></pre></div>
+<h2>Selecting columns</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(dplyr)
+library(readr)
+
+# loading data
+path     &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- read_csv(path) |&gt;        #pipe data
+ select(location, prop_hybrid, mean_visits, petal_color) </code></pre></div>
+<h2>Reproducible Code: Example</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Yaniv Brandvain
+# Loading clarkia data, cleaning names and making a plot
+# Feb 18th 2026
+
+#################################################
+#                 Loading packages              #
+#################################################
+library(conflicted)
+library(readr)
+library(dplyr)
+library(janitor)
+library(ggplot2)
+
+
+#################################################
+#                  Loading data                 #
+#################################################
+
+path     &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- read_csv(path)
+
+
+#################################################
+#                 Cleaning names                #
+#################################################
+
+ril_data &lt;- clean_names(ril_data) |&gt;        # Convert to standard naming 
+  rename(petal_area       = petal_area_mm,  # Remove units &amp; clarify names
+         petal_perimeter  = petal_perim_mm, 
+         stem_diameter    = stem_dia_mm,
+         anther_stigma_distance = asd_mm)
+
+##################################################
+# Plot pollinator visits by petal size and color #
+##################################################
+
+visit_plots &lt;- ril_data |&gt; 
+  ggplot(aes(x = petal_perimeter, 
+             y = mean_visits,
+             color = petal_color ))+
+    geom_point()+
+    facet_wrap(~petal_color)+
+    geom_smooth(method = "lm")+
+    theme(legend.position = "bottom")
+
+# save the plot
+ggsave("visits_by_petal_perimeter_and_color.png", visit_plots)</code></pre></div>
+<h2>Links in this chapter</h2>
+<ul>
+<li><a href="https://www.journals.uchicago.edu/journals/an/about">The American Naturalist</a></li>
+<li><a href="https://www.youtube.com/watch?v=dLECCmKnrys">Gary Gulman's description of the history behind this challenge.</a></li>
+<li><a href="https://datadryad.org/stash">DRYAD</a></li>
+<li><a href="https://figshare.com/">figshare</a></li>
+<li><a href="https://conservancy.umn.edu/collections/6c548d8b-0f3a-4f6b-b16e-4154c88136c0">DRUM</a></li>
+<li><a href="https://readr.tidyverse.org/">readr</a></li>
+<li><a href="https://readxl.tidyverse.org/index.html">readxl</a></li>
+<li><a href="https://r4ds.had.co.nz/tibbles.html">Here's a quick introduction to tibbles</a></li>
+<li><a href="https://readxl.tidyverse.org/">readxl</a></li>
+<li><a href="https://tidyverse.org/blog/2017/12/workflow-vs-script/">Jenny Bryan to set your computer on fire</a></li>
+<li><a href="https://dplyr.tidyverse.org/index.html">dplyr</a></li>
+<li><a href="https://sfirke.github.io/janitor/index.html">janitor</a></li>
+<li><a href="https://sfirke.github.io/janitor/articles/janitor.html">cleannames()</a></li>
+<li><a href="https://dplyr.tidyverse.org">dplyr</a></li>
+<li><a href="https://tidyr.tidyverse.org/articles/tidy-data.html">tidy data</a></li>
+<li><a href="https://tidyr.tidyverse.org/">tidyr</a></li>
+<li><a href="https://simonschoelzel.rbind.io/">Simon Schölzel's</a></li>
+<li><a href="https://simonschoe.github.io/introduction-to-the-tidyverse/">Machine learning in R: Introduction to the tidyverse</a></li>
+<li><a href="https://dcl-wrangle.stanford.edu/pivot-basic.html">this webpage</a></li>
+<li><a href="https://comments.amnat.org/2021/12/guidelines-for-archiving-code-with-data.html">The American Naturalist's  policy</a></li>
+</ul>
+</main>
+<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script src="../datasets/data-links.js"></script>
+</body></html>

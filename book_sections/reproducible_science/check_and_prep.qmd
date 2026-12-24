@@ -1,4 +1,4 @@
-## 3.4 Check & prep data {.unnumbered #check_and_prep}  
+# 3.4 Check & prep data {.unnumbered #check_and_prep}  
 
 
 
@@ -51,7 +51,7 @@ If you're lucky (or better said, if you and your collaborators carefully entered
 
 Here we introduce our first steps to look into our data, and to lightly modify how R "sees" your spreadsheet to make your analyses easier. In this subsection, I introduce the key functions and packages I use to get to know and manage data sheets. The two key packages here are [`dplyr`](https://dplyr.tidyverse.org/index.html) and  [`janitor`](https://sfirke.github.io/janitor/index.html), so be sure to install them now!
 
-### Best practices for managing data in R 
+## Best practices for managing data in R 
 
 Raw data sheets are often imperfect. Names might be inconsistent or inconvenient. Data might be entered wrong etc etc etc. While this is true, you should never edit a data sheet, as that could remove the initial data and obscure what you did to it. Rather, you should manage data in a reproducible `R` script! 
 
@@ -78,7 +78,7 @@ ril_data <- read_csv(path)
 ```
 
 
-### Peeking at data in `R`
+## Peeking at data in `R`
 
 
 After loading your data with [`read_csv()`](https://readr.tidyverse.org/reference/read_delim.html), `R` will provide some information about these data (see output on the right). Specifically it will list the different "classes" of data in the columns, and show the names of the first few columns in each class. This is a great start, but provides a limited view of your dataset. 
@@ -111,7 +111,7 @@ datatable(ril_data)
 
 
 
-### Cleaning column names {#cleaning-names} 
+## Cleaning column names {#cleaning-names} 
 
 R makes it very hard to work with column names that start with a number or include most punctuation (! @ # $ % ^ & * ( ) - + = { } [ ] | \ : ; " ' < > , ? / ~, or a space). It is also a waste of your mental faculties to remember if a column name included a capital or not, and/or if words in a column name are separated by a period or an underscore. The [`clean_names()`](https://sfirke.github.io/janitor/articles/janitor.html) function in the [`janitor`](https://sfirke.github.io/janitor/index.html) package makes column names standard (all lower case and separated by an underscore) and legally valid. Expand the box below for an example:  
 
@@ -150,10 +150,10 @@ ril_data <- read_csv(path) |>        #pipe data
   rename(petal_area = petal_area_mm) #rename(new_name = old_name)
 ```
 
-### Optional extras
+## Optional extras
 
 
-#### **Tidying data**
+### **Tidying data**
 :::fyi
 
 
@@ -174,7 +174,7 @@ See [this webpage](https://dcl-wrangle.stanford.edu/pivot-basic.html) for more i
 :::
 
 
-#### **Selecting columns**
+### **Selecting columns**
 
 
 

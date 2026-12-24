@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 7. Associations: Part II</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
+<header><h1>Chapter 7. Associations: Part II: code and data</h1>
+<p class="get"><b>associations_II.R:</b> <a href="associations_II.R" download>Download</a> &middot; <a href="../book_sections/associations_II.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/asc5</p></header>
+<main>
+<h2>Load packages and data</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
+
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+gc_rils &lt;- readr::read_csv(ril_link) |&gt;
+    rename(visits = mean_visits)|&gt;
+    mutate(visited = ifelse(visits &gt; 0,"some_visits","no_visits")) |&gt;
+    dplyr::filter(location == "GC", !is.na(prop_hybrid), ! is.na(visits),!is.na(petal_color))|&gt;
+    select(petal_color, visits, visited, prop_hybrid)
+ril_data &lt;- readr::read_csv(ril_link) |&gt;
+  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
+                                          .default = growth_rate),  
+                growth_rate = as.numeric(growth_rate),
+                visited = mean_visits &gt; 0)
+gc_rils &lt;- ril_data |&gt;
+  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))|&gt;
+  select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm,visited )|&gt;
+  mutate(log10_petal_area_mm = log10(petal_area_mm))
+ril_data &lt;- readr::read_csv(ril_link)
+pink_sr_rils &lt;- ril_data |&gt;
+    dplyr::filter(location == "SR",  petal_color == "pink", 
+                  !is.na(petal_area_mm), !is.na(mean_visits)) |&gt;
+    rename(visits = mean_visits)</code></pre></div>
+<h2>Associations: Part II</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code></code></pre></div>
+<h2>Unconditional &amp; joint proportions</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
+  summarise(n_pink             = sum(petal_color == "pink"),
+            n_visited          = sum(visited == "some_visits"),
+            n_pink_visited     = sum(petal_color == "pink" &amp; visited == "some_visits"),
+            n_total            = n(),                           #assuming no NAs
+            prop_pink          = n_pink / n_total,
+            prop_visited       = n_visited / n_total,
+            p_pink_AND_visited = n_pink_visited / n_total) </code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
+  summarise(n_white             = sum(petal_color == "white"),
+            n_visited           = sum(visited == "some_visits"),
+            n_white_AND_visited = sum(petal_color == "white" &amp; visited == "some_visits"),
+            n_total             = n(),                           #assuming no NAs
+            prop_white          = n_white / n_total,
+            prop_visited        = n_visited / n_total,
+            p_white_AND_visited = n_white_AND_visited / n_total) </code></pre></div>
+<h2>Conditional proportions</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
+  summarise(n_pink        = sum(petal_color == "pink"),
+            n_white       = sum(petal_color == "white"),
+            p_visit_pink  = sum(petal_color == "pink"  &amp; visited == "some_visits") / n_pink ,
+            p_visit_white = sum(petal_color == "white" &amp; visited == "some_visits") / n_white) </code></pre></div>
+<h2>Covariance</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
+  summarise(p_pink_and_visited   = mean(petal_color == "pink" &amp; visited  == "some_visits"),
+            p_pink               = mean(petal_color == "pink"),
+            p_visited            = mean(visited  == "some_visits"),
+            cov_pink_and_visited = p_pink_and_visited - p_pink  * p_visited)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
+  summarise(cov_pink_visited = cov(petal_color == "pink", visited  == "some_visits"))</code></pre></div>
+<h2>From covariance to correlation</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
+  summarise(var_pink = mean(petal_color == "pink") * (1 - mean(petal_color == "pink")),
+            var_visited = mean(visited == "some_visits") * (1 -  mean(visited == "some_visits")),
+            cov_pink_visited = cov(petal_color == "pink", visited  == "some_visits"),
+            cor_pink_visited =  cov_pink_visited / (sqrt(var_pink) * sqrt(var_visited ))) </code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
+  summarise(cor_pink_visited = cor(petal_color == "pink", visited  == "some_visits"))</code></pre></div>
+<h2>The covariance as a deviation from expectations</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
+  filter(!is.na(log10_petal_area_mm), !is.na(prop_hybrid))|&gt;
+  summarise(mean_product        = mean(log10_petal_area_mm * prop_hybrid),
+            product_of_mean     = mean(log10_petal_area_mm) * mean(prop_hybrid),
+            approx_covariance   = mean_product - product_of_mean,
+            sample_covariance   = approx_covariance * n() / (n()-1) )</code></pre></div>
+<h2>The covariance as the mean of cross products</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils                                                        |&gt;
+  filter(!is.na(log10_petal_area_mm),   !is.na(prop_hybrid))   |&gt;
+  rename(x      = log10_petal_area_mm,  y = prop_hybrid )      |&gt; # easier to read, not essential
+  mutate(mean_x = mean(x),              mean_y = mean(y) )     |&gt; 
+  mutate(dev_x  = x - mean(x),          dev_y  = y - mean(y))  |&gt;
+  summarise(sum_X_prod = sum(dev_x * dev_y),
+            covar   = sum_X_prod / (n()-1))</code></pre></div>
+<h2>The cov() function</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
+  summarise(covariance = cov(log10_petal_area_mm, prop_hybrid, use = "pairwise.complete.obs"))</code></pre></div>
+<h2>The correlation</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
+  dplyr::filter(!is.na(log10_petal_area_mm))  |&gt;
+  dplyr::filter(!is.na(prop_hybrid))          |&gt;
+  summarise(r = cov(log10_petal_area_mm, prop_hybrid) /
+                   ## -- Divide by product of standard deviations -- ##
+                   (sd(log10_petal_area_mm) * sd(prop_hybrid)))</code></pre></div>
+<h2>Two categorical variables</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyr) # for "uncount"
+library(dplyr)
+library(janitor)
+library(ggplot2)
+titanic_first_class_adults &lt;- Titanic["1st",,,]  |&gt;
+    data.frame()                                 |&gt; 
+    filter(Age == "Adult")                       |&gt; 
+    select(-Age)                                 |&gt;
+    uncount(weights = Freq)                      |&gt;
+  slice_sample(prop = 1)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>titanic_first_class_adults                                      |&gt;
+  # turn sex and survival into new, logical columns
+  mutate(   female     = Sex == "Female", lived = Survived == "Yes") |&gt;
+  summarise(sample_cov = cov(female, lived),
+            sample_cor = cor(female, lived))</code></pre></div>
+<h2>Two continuous variables</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(readr)
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- readr::read_csv(ril_link) 
+
+pink_sr_rils &lt;- ril_data |&gt;
+    dplyr::filter(location == "SR",  petal_color == "pink", 
+                  !is.na(petal_area_mm), !is.na(mean_visits)) |&gt;
+    rename(visits = mean_visits)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(effectsize)
+library(ggplot2)
+library(dplyr)
+
+# Make a plot
+pink_sr_rils |&gt;
+  ggplot(aes(x = petal_area_mm, y = visits))+
+  geom_point(alpha = .4)+
+  geom_smooth(method = "lm", se = FALSE)
+
+# Covariance &amp; Correlation
+pink_sr_rils |&gt; 
+    summarise(cov_petal_area_visited = cov(petal_area_mm, visits),
+              cor_petal_area_visited = cor(petal_area_mm, visits))</code></pre></div>
+<h2>Links in this chapter</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Countergradient_variation">Countergradient variation</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Arrested_Development">Arrested Development</a></li>
+<li><a href="https://www.youtube.com/watch?v=2iiw4Z95pgE">youtube link</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Bessel%27s_correction">Bessel's correction</a></li>
+<li><a href="https://cooplab.github.io/popgen-notes/#hardyweinberg-proportions">Hardy-Weinberg Equilibrium principle</a></li>
+<li><a href="https://cooplab.github.io/popgen-notes/#correlations-between-loci-linkage-disequilibrium-and-recombination">Linkage disequilibrium</a></li>
+<li><a href="https://ybrandvain.github.io/flipbooks/cov_flipbook.html">flipbook</a></li>
+<li><a href="https://ggplot2.tidyverse.org/">ggplot2</a></li>
+</ul>
+</main>
+<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script src="../datasets/data-links.js"></script>
+</body></html>

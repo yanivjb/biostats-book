@@ -68,10 +68,10 @@ include_graphics("../figs/intro_to_r/reproducible_science/tidy.png")
 >
 > Hadley Wickham. *Tidy data*. @wickham2014.
 
-Data can be structured in different ways: in a tidy format, each variable has its own column, and each row represents an observation. In contrast, messy data might combine multiple variables into a single column or store observations in a less structured format.  @fig-tidy A  shows "long" data with one variable per column. @fig-tidy B contains boxes (rather than rows or columns) with petals from a given flower laid  out neatly, and information about the flower and plant written beneath it. Both formats have their costs and benefits:   
+Data can be structured in different ways: in a tidy format, each variable has its own column, and each row represents an observation. In contrast, messy data might combine multiple variables into a single column or store observations in a less structured format.  @fig-tidy_clarkia A  shows "long" data with one variable per column. @fig-tidy_clarkia B contains boxes (rather than rows or columns) with petals from a given flower laid  out neatly, and information about the flower and plant written beneath it. Both formats have their costs and benefits:   
 
-- **@fig-tidy A is  "tidy":** Each row is an observation (a petal), and each column is a variable related to that observation. Because this style is so predictable, this format simplifies computational analyses.  
-- **@fig-tidy B is  not "tidy":** There are not simple rows and columns, and variables are combined in a long string. This format is useful in many ways: e.g., humans can easily identify patterns, and data can be stored compactly, but it is not tidy.   
+- **@fig-tidy_clarkia A is  "tidy":** Each row is an observation (a petal), and each column is a variable related to that observation. Because this style is so predictable, this format simplifies computational analyses.  
+- **@fig-tidy_clarkia B is  not "tidy":** There are not simple rows and columns, and variables are combined in a long string. This format is useful in many ways: e.g., humans can easily identify patterns, and data can be stored compactly, but it is not tidy.   
 
 So tidy data is not necessarily "prettier" or easier to read, or an efficient use of computer memory -- in fact, when preparing data table fora human audience, we often choose an untidy format. But when analyzing data on our computer, a tidy format simplifies our work. For this reason we will work with tidy data when possible in this book. 
 

@@ -1,0 +1,48 @@
+---
+title: 'Your turn!'
+subtitle: 'Applied Biostatistics, Section 1. Getting started with R'
+webr:
+  packages: []
+  autoload-packages: true
+---
+
+```{r}
+#| include: false
+library(webexercises); library(knitr)
+```
+
+
+Now try it yourself! To make your life easy, I provide a mini R console below, but you can try it on your own R console if you prefer. 
+
+::: {.panel-tabset group="language"}
+
+## Challenge  
+
+[**Commenting code** The hash, #, tells R to stop reading your code. This allows you to "comment" your code -- keeping notes to yourself and other readers about what the code is doing. Commenting your code is very valuable and you should do it often!]{.column-margin}
+
+```{webr-r}
+1 + 1  # One plus one
+2^3    # Two cubed
+       # Try finding 1122 squared
+       # Is 1122 squared greater than 122 cubed?
+       # Ask if two squared equals four
+```  
+
+## Solution  
+
+[**Commenting code** The hash, #, tells R to stop reading your code. This allows you to "comment" your code -- keeping notes to yourself and other readers about what the code is doing. Commenting your code is very valuable and you should do it often!]{.column-margin}
+
+```{webr-r}
+1 + 1           # One plus one
+2^3             # Two cubed
+1122^2          # 1122 squared
+1122^2 > 122^3  # Is 1122^2 greater than 122^3?
+2^2 == 4        # Does two squared equal four?
+```  
+:::
+
+::: back
+[Read this part of the chapter](https://yanivjb.github.io/biostats-book/book_sections/getting_started.html#your-turn)
+
+On a computer, type `yanivjb.github.io/biostats-book/q/get3`
+:::

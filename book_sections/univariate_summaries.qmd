@@ -252,7 +252,7 @@ It helps to remember that in contrast to a bar plot, where the value on the x ax
 ```{r}
 #| echo: false
 #| label: fig-prop_hyb_hist2
-#| fig-cap: "A histogram showing the proportion of genotyped plants shown to be hybrid. Most of the time, we genotyped eight seeds per mom. This is identical to Figure @fig-prop_hyb_hist, except, the x-label shows the range of x values rather than the center of the bins."
+#| fig-cap: "A histogram showing the proportion of genotyped plants shown to be hybrid. Most of the time, we genotyped eight seeds per mom. This is identical to @fig-prop_hyb_hist, except, the x-label shows the range of x values rather than the center of the bins."
 gc_rils |> 
     ggplot(aes(x = prop_hybrid))+
     geom_histogram(binwidth = 1/8, color = "white")+

@@ -1,4 +1,4 @@
-## 5.2 Changing shape {.unnumbered #changing_shape}
+# 5.2 Changing shape {.unnumbered #changing_shape}
 
 ```{r}
 #| message: false
@@ -64,7 +64,7 @@ gc_rils <- ril_data |>
 
 --- 
 
-### Statistical approaches should follow biology   
+## Statistical approaches should follow biology   
  
 
 ```{r}
@@ -103,7 +103,7 @@ By contrast, variables that exhibit diminishing returns or are constrained by ha
 
 ---
 
-### To transform or not to transform? That is the question {#changing_shape_to-transform-or-not-to-transform-that-is-the-question}    
+## To transform or not to transform? That is the question {#changing_shape_to-transform-or-not-to-transform-that-is-the-question}    
 
 When the underlying biological process results in nonlinear data with asymmetric distributions, transforming the data is often appropriate (even if you don't know the mechanism underlying this nonlinearity). But being statistically valid is one thing; being a good idea is another thing. 
 
@@ -112,7 +112,7 @@ When the underlying biological process results in nonlinear data with asymmetric
 
 ---
 
-### Rules for Transforming Data   {#changing_shape_rules-for-transforming-data}   
+## Rules for Transforming Data   {#changing_shape_rules-for-transforming-data}   
 
 In addition to letting biology guide your decisions, there are some actual rules that determine when a transformation is legitimate:
 
@@ -122,7 +122,7 @@ In addition to letting biology guide your decisions, there are some actual rules
 
 
 
-### Transformation in R   {#changing_shape_transformation-in-r}   
+## Transformation in R   {#changing_shape_transformation-in-r}   
 
 
 ```{r}
@@ -168,7 +168,7 @@ dplyr::select(gc_rils ,   petal_color, prop_hybrid ,petal_area_mm, log10_petal_a
 datatable(options = list( pageLength = 5, lengthMenu = c(5, 10, 15, 20) ))
 ```
 
-### Common Transformations  {#changing_shape_common-transformations}    
+## Common Transformations  {#changing_shape_common-transformations}    
 
 Applying the right transformation can improve interpretability, meet statistical assumptions, and connect patterns to process. The table below introduces some of the more common transformations you will run into. 
 

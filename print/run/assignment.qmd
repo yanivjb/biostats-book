@@ -1,0 +1,52 @@
+---
+title: 'Challenges in variable assignment'
+subtitle: 'Applied Biostatistics, Section 1.4 Variable assignment'
+webr:
+  packages: []
+  autoload-packages: true
+---
+
+```{r}
+#| include: false
+library(webexercises); library(knitr)
+```
+
+
+But `R` must have a value defined before it can use it. The code below aims to set `y` equal to five, and see what `y` plus one is (it should be six). However, it returns an error. Run the code to see the error message, then fix it!  
+
+
+
+::: {.panel-tabset group="language"}
+
+### Challenge  
+
+```{webr-r}
+# First, run this code and note the error.
+# Then, fix the code by assigning a value to y.
+y + 1  # y plus one
+y <- 5 # Set y equal to 5 
+```  
+
+`r hide("Hint")`
+R reads and executes each line of code sequentially, from top to bottom. Think about what `y + 1` means to R if it hasn’t seen a definition of `y` yet.
+`r unhide()`
+
+
+### Solution  
+
+```{webr-r}
+# Just switch the order!
+y <- 5  # Assign 5 to y
+y + 1   # y plus one
+```  
+
+`r hide("Hint")`
+In R, variables must be defined before they are used. When you try to use `y + 1` before assigning a value to `y`, R throws an error because it doesn’t know what `y` is yet. When we switch the order—assigning `y <- 5` before using `y + 1`—R understands the command and evaluates it properly.
+`r unhide()`
+:::
+
+::: back
+[Read this part of the chapter](https://yanivjb.github.io/biostats-book/book_sections/getting_started/assignment.html#challenges-in-variable-assignment)
+
+On a computer, type `yanivjb.github.io/biostats-book/q/get4`
+:::

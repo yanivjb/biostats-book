@@ -73,6 +73,7 @@
 }
 // tables: sans type, thin rules, caption beside the table or above it when stacked
 #set table(inset: (x: 7pt, y: 3.4pt), stroke: none)
+#set table.cell(breakable: false)                                             // a row stays on one page
 #set table.hline(stroke: 0.5pt)
 #show table: set text(font: sans, size: 8.8pt, number-width: "tabular")
 #show table: set par(justify: false, first-line-indent: 0pt, leading: 0.5em)

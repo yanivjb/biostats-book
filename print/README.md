@@ -1,6 +1,6 @@
 # Print edition
 
-Covers Chapters 8 to 21 (Sections II and III). Tested with Quarto 1.9.18 and 1.11.9. R packages beyond the book's own:
+Covers Chapters 1 to 21 (Sections I to III). Tested with Quarto 1.9.18 and 1.11.9. R packages beyond the book's own:
 qrcode, magick, yaml, fs, svglite.
 
 `_quarto.yml` is now a few lines that select the web book by default. The web settings are
@@ -54,6 +54,7 @@ a page. The print build prints `NUMBER CHECK:` if a web number and a print numbe
 - Diagnostic plots: `.diagnostics(model)` and `.leverage_plot(model)` in `print/_figures.R` stand in for `autoplot(model)` and `plot(model)`.
 - `wording:` in figures.yml: phrases that only make sense on the web page ("see margin") and what print says instead.
   The chapters keep their own words.
+- `qr-instead:` in figures.yml: videos used as a figure, which print as a QR code. `leave-out:` skips a folded box.
 - `web-only:` in figures.yml: things that need a screen (a rollover plot, an app). Print shows a QR code, or a still picture
   drawn by `print/web-pictures.R`.
 - A chunk result with one row prints as a line (`p_value = 0.302`) instead of a table.

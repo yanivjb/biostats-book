@@ -1,4 +1,4 @@
-## 3.5 Reproducible analyses {.unnumbered #reproducible_analyses}  
+# 3.5 Reproducible analyses {.unnumbered #reproducible_analyses}  
 
 
 
@@ -44,7 +44,7 @@ It is now expected that your research is reproducible. By reproducible, we mean 
 
 Here I provide a checklist for best practices in reproducible code, and then provide an example of a reproducible R script. 
 
-### Reproducible Code: A Checklist From AmNat  {#reproducible-code-a-checklist-from-amnat} 
+## Reproducible Code: A Checklist From AmNat  {#reproducible-code-a-checklist-from-amnat} 
 
 What you do to data and how you analyze it is as much a part of science as how you collect it. As such, it is essential to make sure your code:  
 
@@ -86,7 +86,7 @@ As a guide, I provide the principles from the scientific journal [The American N
 -  **Omit extraneous code not used for generating the results of your publication,** or place any such code in a Coda at the end of your script.  
 ::: 
 
-### Reproducible Code: Example  {#reproducible-code-example}
+## Reproducible Code: Example  {#reproducible-code-example}
 
 Below I provide an example of reproducible script that 
 

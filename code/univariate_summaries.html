@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 5. Simple Summaries</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
+<header><h1>Chapter 5. Simple Summaries: code and data</h1>
+<p class="get"><b>univariate_summaries.R:</b> <a href="univariate_summaries.R" download>Download</a> &middot; <a href="../book_sections/univariate_summaries.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/sum1</p></header>
+<main>
+<h2>Load packages and data</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
+
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- readr::read_csv(ril_link) |&gt;
+  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
+                                          .default = growth_rate),  
+                growth_rate = as.numeric(growth_rate),
+                visited = mean_visits &gt; 0)
+gc_rils &lt;- ril_data |&gt;
+  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))|&gt;
+  select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm )
+ril_data &lt;- readr::read_csv(ril_link)
+gc_visits &lt;- ril_data            |&gt; 
+  select(location, mean_visits)  |&gt;   # Focus on two columns of interest
+  rename(visits = mean_visits)   |&gt;   # "mean visits" confuses me because it was mean per plant, so let's call it visits
+  filter(location == "GC",            # let's focus on plants at GC 
+         !is.na(visits))</code></pre></div>
+<h2>Simple Summaries</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(ggplot2)
+gc_rils |&gt; 
+  filter(!is.na(petal_color))|&gt;
+  ggplot(aes(x = petal_color))+
+  geom_bar()</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
+  summarise(mean(petal_color == "white", na.rm = TRUE))</code></pre></div>
+<h2>summarize()ing data</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data      |&gt;
+  summarize(avg_visits = mean(mean_visits))</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data      |&gt;
+  summarize(avg_visits = mean(mean_visits, na.rm = TRUE))</code></pre></div>
+<h2>Num hybrid bar plot</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt; 
+  ggplot(aes(x = num_hybrid))+
+  geom_bar()+
+  scale_x_continuous(breaks = 0:8)</code></pre></div>
+<h2>Prop hybrid bar plot</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt; 
+  ggplot(aes(x = prop_hybrid))+
+  geom_bar()</code></pre></div>
+<h2>Prop hybrid hist</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt; 
+  ggplot(aes(x = prop_hybrid))+
+  geom_histogram(binwidth = 1/8, color = "white")+
+  scale_x_continuous(breaks= seq(0,1,1/8))</code></pre></div>
+<h2>Transformation in R</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils  &lt;- gc_rils |&gt;
+  mutate(log10_petal_area = log10(petal_area_mm))</code></pre></div>
+<h2>Parametric summaries</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils|&gt;
+  mutate(log10_petal_area_mm = log10(petal_area_mm))|&gt;
+  summarise(mean_log10_petal_area_mm = mean(log10_petal_area_mm, na.rm=TRUE),
+            median_log10_petal_area_mm = median(log10_petal_area_mm, na.rm = TRUE))
+
+# and
+
+gc_rils|&gt;
+  mutate(mean_mean_visits = mean(mean_visits, na.rm=TRUE),
+         median_mean_visits = median(mean_visits, na.rm = TRUE))</code></pre></div>
+<h2>Nonparametric measures of variability</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
+  ggplot(aes(x = 1,
+      y = petal_area_mm))+
+  geom_boxplot()</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
+  summarise(Q3 = quantile(petal_area_mm,.75, na.rm = TRUE),
+            Q1 = quantile(petal_area_mm,.25, na.rm = TRUE),
+            iqr_petal_area = IQR(petal_area_mm, na.rm = TRUE))</code></pre></div>
+<h2>Parametric summaries of variability: Example</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Using equations to calculate summaries of variability in R
+gc_rils |&gt;
+  filter(!is.na(petal_area_mm))|&gt;
+  summarise(mean_petal_area = mean(petal_area_mm),
+            ss_petal_area = sum((petal_area_mm - mean_petal_area)^2),
+            var_petal_area = ss_petal_area / (n()-1),
+            sd_petal_area = sqrt(var_petal_area),
+            CV_petal_area = sd_petal_area / mean_petal_area )</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Using R functions to calculate summaries of variability
+gc_rils |&gt;
+  filter(!is.na(petal_area_mm))|&gt;
+  summarise(mean_petal_area = mean(petal_area_mm),
+            var_petal_area = var(petal_area_mm),
+            sd_petal_area  = sd(petal_area_mm),
+            CV_petal_area = sd_petal_area / mean_petal_area,
+            mad_petal_area = mad(petal_area_mm ))</code></pre></div>
+<h2>Overview</h2>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>###--------------------------
+### Load Packages
+library(dplyr)
+library(readr)
+library(ggplot2)
+
+
+###--------------------------
+### Load data
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- readr::read_csv(ril_link)
+
+###--------------------------
+### Format data
+gc_visits &lt;- ril_data            |&gt; 
+  select(location, mean_visits)  |&gt;   # Focus on two columns of interest
+  rename(visits = mean_visits)   |&gt;   # "mean visits" confuses me because it was mean per plant, so let's call it visits
+  filter(location == "GC",            # let's focus on plants at GC 
+         !is.na(visits))                  # with non-na-visits
+
+###--------------------------
+### Visualize before you summarize
+# Boxplot
+ggplot(gc_visits, aes(x = location, y = visits))+
+  geom_boxplot()
+
+# histogram
+ggplot(gc_visits, aes(x = visits))+
+  geom_histogram(binwidth = 0.15, color = "white")</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># The plots show highly right skewed data - most plants 
+#   receive zero or few visits, some receive many
+# I will continue with the standard run of summaries, 
+#   but note, some are less appropriate for this shape
+
+###--------------------------
+### Data summaries
+
+## Summarizing center
+gc_visits |&gt;
+  summarise(mean_visits   = mean(visits),                # Mean
+            median_visits = median(visits))              # Median
+
+## Summarizing variability
+gc_visits |&gt;
+  summarise(iqr_visits    = IQR(visits),                 # Interquartile range
+            sd_visits     = sd(visits),                  # Standard deviation
+            var_visits    = var(visits),                 # Variance
+            coef_var_visits = sd(visits) / mean(visits)) # Coefficient of variation</code></pre></div>
+<h2>Links in this chapter</h2>
+<ul>
+<li><a href="https://rfortherestofus.com/2024/07/dplyr-functions-animated">R for the rest of us</a></li>
+<li><a href="https://calphotos.berkeley.edu/cgi/img_query?enlarge=0000+0000+0620+1969">CalPhotos</a></li>
+<li><a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a></li>
+<li><a href="https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/cz_cluster_assignments_2024july17.csv">... parviflora hybrid zones. Data are available here</a></li>
+<li><a href="https://onlinelibrary.wiley.com/doi/10.1111/cogs.12615">some research (review by @asmuth2018)</a></li>
+<li><a href="https://dplyr.tidyverse.org/">dplyr</a></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/DescTools/html/Hmean.html">Hmean()</a></li>
+<li><a href="https://andrisignorell.github.io/DescTools/">DescTools</a></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/DescTools/html/Gmean.html">Gmean()</a></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/r2spss/html/trimmed_mean.html">trimmedmean()</a></li>
+<li><a href="https://github.com/aalfons/r2spss">r2spss</a></li>
+<li><a href="https://www.math.ucla.edu/~anderson/rw1001/library/base/html/IQR.html">IQR()</a></li>
+</ul>
+</main>
+<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script src="../datasets/data-links.js"></script>
+</body></html>
