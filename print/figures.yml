@@ -22,6 +22,7 @@ drop:
   - fig-cells            # ch 12: xkcd petri dish comic
   - fig-selbias          # ch 12: xkcd selection bias comic
   - fig-thedifference    # ch 12: xkcd the difference comic
+  - fig-trex             # ch 13: xkcd T. rex comic
 
 # Pictures from these sites are left out even when they have no label (ch 12 has two)
 drop-pictures-from:
@@ -39,6 +40,8 @@ size:
   fig-bootdist: 5.35 x 2.2
   fig-sampdist: 5.35 x 2.0
   fig-poscause: 5.35 x 1.35
+  fig-minimize_ss_a: 5.35 x 3.5
+  fig-minimize_ss: 5.35 x 3.5
 
 # Full-width figures float to the top of a page. These stay where the chapter puts them:
 inline: []
@@ -65,6 +68,7 @@ labels:
   admix_proportion: Admixture proportion
   proportion moms with a hybrid: Proportion of moms with a hybrid
   prop_hybrid: Proportion hybrid
+  petal_area_mm: Petal area (mm²)
   proportion hybrid: Proportion hybrid
   proportion hybrid seed: Proportion hybrid seed
   hatched.eggs: Eggs hatched

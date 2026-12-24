@@ -5,7 +5,8 @@
 #   print:    code     the code and its result
 #             result   the result only (table, number or figure)
 #             excerpt  the lines from `from` to `to`, then the result
-#             nothing
+#             nothing  (it still runs, because later chunks may need it)
+#             skip     not run at all
 #   why:      the reason, tied to the section's learning goals
 #   caption:  for a table (these are drafts: edit freely)
 #   columns:  new column names, in the order to print them
@@ -14,6 +15,7 @@
 #   run:      code to run in print instead of the chunk's own (for the interactive steps)
 #   size:     width x height in inches, for a plot with no figure label
 #   qr:       a QR code beside the text: name, to (page on the website), label
+#   output:   true to show what R itself prints (lm(), sigma()), under the code
 #
 # A chunk not listed here prints its code if the chapter shows it openly on the web.
 
@@ -362,3 +364,193 @@
   goal: Make meaningful comparisons in an observational study
   why: Stratifying means reading across a row, so the table is what matters. Its code is hidden on the web.
   columns: {Location: Field site, 'pink Admix prop +/- 2 SE (n)': Pink, 'white Admix prop +/- 2 SE (n)': White}
+
+# ---- 13.1 The mean ----
+- in: mean
+  find: 'lm(prop_hybrid ~ 1, data = gc_rils)'
+  title: The mean-only model
+  print: code
+  output: true
+  goal: Fit a mean-only model using lm() and interpret its output
+  why: The first lm() in the book. The next paragraph reads the intercept off this output.
+- in: mean
+  find: 'summarise(mean_p_hyb = mean(prop_hybrid'
+  title: The same number with summarise()
+  print: code
+  goal: Recognize the mean as a linear model with no predictors
+  why: Seeing 0.151 twice is the point of the section.
+
+# ---- 13.2 Residuals ----
+- in: resids
+  find: 'augment() |> select(prop_hybrid, .fitted, .resid) |> mutate_all'
+  title: What augment() gives you
+  print: result
+  goal: Use augment() to extract fitted values and residuals
+  why: Shows the columns that the code just above makes.
+  caption: 'What `augment()` returns, first three and last two plants: the observed value, the value the model predicts (`.fitted`) and the residual (`.resid`).'
+- in: resids
+  find: 'augment() |> select(prop_hybrid, .fitted, .resid)'
+  title: Using augment()
+  print: code
+  goal: Use augment() to extract fitted values and residuals
+  why: The goal names this function.
+- in: resids
+  find: 'summarise(SS=sum(sq_resid))'
+  title: Sum of squared residuals
+  print: code
+  goal: Calculate the sum of squared residuals
+  why: Each line is one step of the formula - residual, square, sum.
+- in: resids
+  find: 'summarise(SS_resid = sum(sq_resid)'
+  title: Residual standard deviation by hand
+  print: code
+  goal: Calculate the residual standard deviation
+  why: The code follows the formula above it.
+- in: resids
+  find: 'lm(prop_hybrid ~ 1, data = gc_rils) |> sigma()'
+  title: The same with sigma()
+  print: code
+  output: true
+  goal: Calculate the residual standard deviation
+  why: The short way, and the number matches.
+
+# ---- 13.3 Categorical predictor ----
+- in: lm_cat_pred
+  find: 'augment() |> select(prop_hybrid, petal_color, .fitted, .resid) |> mutate_at'
+  title: augment() with a categorical predictor
+  print: result
+  goal: Calculate and interpret residuals
+  why: Shows two predicted values, one for each petal color.
+  caption: 'What `augment()` returns with petal color in the model, first three and last two plants. Pink flowers share one predicted value and white flowers share another.'
+- in: lm_cat_pred
+  find: 'augment() |> select(prop_hybrid, petal_color, .fitted, .resid)'
+  title: Using augment()
+  print: code
+  goal: Calculate and interpret residuals
+  why: The only change from 13.2 is the predictor.
+- in: lm_cat_pred
+  find: 'summarise(mean_prop_hybrid = mean(prop_hybrid))'
+  title: Conditional means
+  print: code
+  goal: Show that an individual's predicted value equals the conditional mean
+  why: These two means have to match the model above.
+  caption: 'Mean proportion of hybrid seed for each petal color.'
+  columns: {petal_color: petal_color, mean_prop_hybrid: mean_prop_hybrid}
+- in: lm_cat_pred
+  find: 'summarise(SS_resid = sum(sq_resid)'
+  title: Residual standard deviation by hand
+  print: code
+  goal: Calculate and interpret residuals
+  why: Shows n - 2 in place of n - 1, which the footnote explains.
+- in: lm_cat_pred
+  find: 'lm(prop_hybrid ~ petal_color, data = gc_rils) |> sigma()'
+  title: The same with sigma()
+  print: code
+  output: true
+  goal: Calculate and interpret residuals
+  why: The number the conclusion compares.
+- in: lm_cat_pred
+  find: 'lm(prop_hybrid ~ petal_color, data = gc_rils)'
+  title: Building the model
+  print: code
+  output: true
+  goal: Build and interpret a linear model with a categorical predictor
+  why: The section then explains the two numbers in this output, one at a time.
+
+# ---- 13.4 Linear regression ----
+- in: regression
+  find: 'augment() |> select(-.rownames)'
+  title: augment() with a numeric predictor
+  print: result
+  goal: Inspect residuals and predictions with augment()
+  why: Four of the eight columns; the others are for checking models, later in the book.
+  caption: 'Part of what `augment()` returns for the regression, first three and last two plants.'
+  columns: {prop_hybrid: prop_hybrid, petal_area_mm: petal_area_mm, .fitted: .fitted, .resid: .resid}
+- in: regression
+  find: 'summarise(SS_resid = sum(sq_resid)'
+  title: Residual standard deviation by hand
+  print: code
+  goal: Define and calculate residuals
+  why: Repeats the pattern from 13.2 and 13.3 with a numeric predictor.
+- in: regression
+  find: 'lm(prop_hybrid ~ petal_area_mm, data = gc_rils) |> sigma()'
+  title: The same with sigma()
+  print: code
+  output: true
+  goal: Define and calculate residuals
+  why: The number the conclusion compares.
+- in: regression
+  find: 'lm(prop_hybrid ~ petal_area_mm, data = gc_rils) |> augment()'
+  title: Using augment()
+  print: code
+  goal: Inspect residuals and predictions with augment()
+  why: The goal names this function.
+- in: regression
+  find: 'lm(prop_hybrid ~ petal_area_mm, data = gc_rils)'
+  title: Building the model
+  print: code
+  output: true
+  goal: Build models with lm()
+  why: The slope and intercept are read off this output.
+- in: regression
+  find: 'gc_rils <- readr::read_csv(ril_link)'
+  title: Setup for the web console
+  print: skip
+
+# ---- 13.5 Two predictors ----
+- in: two_predictors
+  find: 'mutate(i=1:n()) |> slice(1:4)'
+  title: The first four plants
+  print: result
+  goal: Manually calculate predicted values and residuals
+  why: The worked example uses plants 1 and 3.
+  caption: 'The first four plants in `gc_rils`.'
+  columns: {i: i, petal_area_mm: Petal area (mm²), petal_color: Petal color, prop_hybrid: Proportion hybrid}
+- in: two_predictors
+  find: 'y_1_pred <- -0.0914'
+  title: Prediction and residual for plant 1
+  print: code
+  output: true
+  goal: Manually calculate predicted values and residuals
+  why: The arithmetic is the lesson.
+- in: two_predictors
+  find: '-0.0914 + 5.76e-3 * 51.7'
+  title: Answer for plant 3
+  print: skip
+  goal: none
+  why: On the web this answer is behind a button. It belongs with the other answers.
+- in: two_predictors
+  find: 'summarise(SS_resid = sum(sq_resid)'
+  title: Residual standard deviation by hand
+  print: code
+  goal: Fit a general linear model with two predictors
+  why: Shows n - 3, for three parameters.
+- in: two_predictors
+  find: 'lm(prop_hybrid ~ petal_area_mm + petal_color, data = gc_rils) |> sigma()'
+  title: The same with sigma()
+  print: code
+  output: true
+  goal: Fit a general linear model with two predictors
+  why: The number the conclusion compares.
+- in: two_predictors
+  find: 'lm(prop_hybrid ~ petal_area_mm + petal_color, data = gc_rils)'
+  title: Building the model
+  print: code
+  output: true
+  goal: Fit a general linear model with two predictors
+  why: The three coefficients are used in the worked example.
+- in: two_predictors
+  find: 'geom_smooth(aes(y = .fitted))'
+  title: Plotting the model's own predictions
+  print: code
+  goal: Fit a general linear model with two predictors
+  why: The figure's caption sends readers to this code.
+- in: two_predictors
+  find: 'gc_rils <- readr::read_csv(ril_link)'
+  title: Setup for the web console
+  print: skip
+- in: two_predictors
+  find: '# prediction for i = 3'
+  title: Web console for plant 3
+  print: skip
+  qr: {name: run-two-predictors, to: 'book_sections/linear_models/two_predictors.html#a-worked-example-and-challenge-questions', label: Work it out online}

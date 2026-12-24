@@ -16,6 +16,7 @@
 #show list: it => { show list: set block(above: 0.62em, below: 0.62em); it }
 #show enum: it => { show list: set block(above: 0.62em, below: 0.62em); it }
 #show math.equation.where(block: false): box
+#set math.equation(numbering: none)                       // as on the web: only a labelled equation gets a number
 #let plain = body => { set par(justify: false, first-line-indent: 0pt); body }
 
 // headings: a section starts under a full-width rule; two quieter levels below it
@@ -55,6 +56,11 @@
 #let run(code, result) = block(width: 100%, above: 1.15em, below: 1.25em, breakable: false,
   stack(dir: ttb, code, block(width: 100%, fill: tint, stroke: (top: 1.4pt + white), inset: (x: 8pt, y: 6.5pt), _result(result))))
 #let result(body) = block(above: 1em, below: 1em, inset: (left: 8pt), _result(body))
+// what R prints, under the code that made it
+#let _output(body) = { show raw.where(block: true): set block(fill: none, inset: 0pt, above: 0pt, below: 0pt); set par(justify: false, first-line-indent: 0pt, leading: 0.58em); show raw: set text(size: _code-size); body }
+#let console(body) = block(width: 100%, above: 1em, below: 1.2em, fill: tint, inset: (x: 8pt, y: 6.5pt), _output(body))
+#let code-and-output(code, out) = block(width: 100%, above: 1.15em, below: 1.25em, breakable: false,
+  stack(dir: ttb, code, block(width: 100%, fill: tint, stroke: (top: 1.4pt + white), inset: (x: 8pt, y: 6.5pt), _output(out))))
 #let excerpt-note(body) = block(above: 0.55em, below: 1em, width: 100%, align(right, text(font: sans, size: 8pt, fill: quiet, body)))
 
 // captions: small sans, the number in green

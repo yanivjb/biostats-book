@@ -1,0 +1,357 @@
+# Linear Models {#act-linear_models}
+
+```{r}
+#| include: false
+PRINT_ROOT <- normalizePath("../..")
+source(file.path(PRINT_ROOT, "print/_figures.R"))
+ggplot2::theme_set(theme_book()); .use_book_plots()
+```
+
+```{=typst}
+#puzzle-title("Crossword", "Different outfits, same engine")
+#grid(columns: (auto, 1fr), gutter: 1.4em, crossword(("#INDICATOR#", "#########E#", "######G##S#", "##INTERCEPT", "######O##O#", "####M#U##N#", "#F##E#P##S#", "LINEARMODEL", "#T##N#E####", "#T#R##A####", "REFERENCE##", "#D#S##S####", "###I#######", "PREDICTOR##", "###U#######", "###A#######", "##SLOPE####",), ("9-3": 8, "6-1": 6, "3-2": 4, "16-2": 11, "13-0": 10, "0-9": 2, "10-0": 9, "0-1": 1, "7-0": 7, "5-4": 5, "2-6": 3), size: 0.320in, solved: false), [
+#clues("Across", ((1, "A zero-or-one variable representing group membership in a linear model."), (4, "The expected response when numeric predictors are zero and categorical predictors are at reference levels."), (7, "The broad family that includes a mean-only model, group comparisons, and straight-line regression."), (9, "The category used as the baseline when model coefficients are coded as differences."), (10, "An explanatory variable used by the model to account for variation in the response."), (11, "The expected response change for a one-unit increase in a numeric predictor, in a simple additive model."),))
+#clues("Down", ((2, "The outcome whose expected value the model tries to explain."), (3, "With a categorical predictor for soil type, a linear model can estimate one of these for each soil category."), (5, "What an intercept-only linear model estimates."), (6, "The model’s prediction for an observation, not the observation itself."), (8, "What remains after subtracting a fitted response from the observed response."),))
+])
+```
+
+```{=typst}
+#pagebreak(weak: true)
+#puzzle-title("Word search", "A model with several disguises")
+#text(style: "italic")[#"The questions change. The basic framework stays."]
+#v(0.4em)
+#align(center)[#wordsearch("ONEMODELSERNAEAMIDUGLEMNUORALOFYTPEMRPITSRDNSMUL", 8, ((0,1,2,3,4,5,6,7,15,14,23,31,30,29,36,35,44,), (45,46,47,39,38,37,28,21,), (22,13,12,11,), (10,9,8,16,17,18,27,20,), (19,26,25,24,33,40,), (32,41,34,43,42,),), size: 0.44in, solved: false)]
+#v(0.4em)
+#align(center)[#"6 words, including the spangram"]
+#v(1fr)
+#puzzle-title("Connections", "Many ways to predict a penguin")
+#connections(("OBSERVED VALUE", "STRAIGHT-LINE FIT", "REFERENCE GROUP", "GRAND MEAN", "FITTED VALUE", "SLOPE", "MEAN DIFFERENCE", "FLAT FIT", "RESIDUAL", "ONE INTERCEPT", "GROUP INDICATOR", "Y INTERCEPT", "SAME PREDICTION", "PREDICTION ERROR", "PER-UNIT CHANGE", "TWO FITTED MEANS",))
+#v(1fr)
+#pagebreak(weak: true)
+```
+
+
+```{r}
+#| include: false
+library(knitr)
+library(dplyr)
+library(readr)
+library(stringr)
+library(DT)
+library(webexercises)
+library(kableExtra)
+library(ggplot2)
+library(tidyr)
+source("../../_common.R") 
+source("../../_plot_style.R")
+ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data <- readr::read_csv(ril_link) |>
+  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
+                                          .default = growth_rate),  
+                growth_rate = as.numeric(growth_rate),
+                visited = mean_visits > 0)
+```
+
+## Linear regression: Interpretation {.unnumbered}
+
+**C1)** **CONCEPT CHECK** Predict the "mean"  proportion hybrid seed for a plant with a petal area of 100 $mm^2$. `#blank`{=typst}  
+
+
+
+
+```{r}
+#| include: false
+library(knitr)
+library(dplyr)
+library(readr)
+library(stringr)
+library(DT)
+library(webexercises)
+library(kableExtra)
+library(ggplot2)
+library(tidyr)
+source("../../_common.R") 
+source("../../_plot_style.R")
+ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data <- readr::read_csv(ril_link) |>
+  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
+                                          .default = growth_rate),  
+                growth_rate = as.numeric(growth_rate),
+                visited = mean_visits > 0)
+```
+
+## Linear regression: Residuals {.unnumbered}
+
+**C2)** **CONCEPT CHECK** Looking at @fig-regression_1, visually estimate $e_3$ (the residual of point three in green) `#blank`{=typst}  
+
+![A scatterplot showing the relationship between petal area and proportion hybrid seeds. The highlighted point in turquoise marks plant 3, used as an example in the residual calculation. This point’s vertical distance from the regression line represents its residual](figs/fig-regression_1-1.svg){#fig-regression_1 width=4.4in}
+
+
+
+
+
+
+```{r}
+#| include: false
+library(knitr)
+library(dplyr)
+library(readr)
+library(stringr)
+library(DT)
+library(webexercises)
+library(kableExtra)
+library(ggplot2)
+library(tidyr)
+source("../../_common.R") 
+source("../../_plot_style.R")
+ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data <- readr::read_csv(ril_link) |>
+  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
+                                          .default = growth_rate),  
+                growth_rate = as.numeric(growth_rate),
+                visited = mean_visits > 0)
+```
+
+## Linear regression: Residuals with `lm()|>augment()` pipeline {.unnumbered}
+
+**C3)** **CONCEPT CHECK:**  Use the augment function to find the exact residual of data point 3 to three decimal places `#blank`{=typst}
+
+```{r}
+#| include: false
+source("../../_plot_style.R")
+```
+
+## Practice questions {.unnumbered}
+
+
+
+
+
+
+
+
+**Q1)** What is the key difference between a scientific and a statistical model?
+
+A.  Statistical models make predictions, scientific models do not.
+B.  Statistical models can be wrong, scientific models cannot.
+C.  Statistical models describe patterns, scientific models are built on understanding processes.
+D.  Statistical models make assumptions, scientific models do not.
+E.  There are no differences between scientific and statistical models.
+
+
+
+**Q2**  Consider the `R` code and output below. The `(Intercept)` describes:
+
+A.  The mean bill depth of penguins in this dataset.
+B.  The mean bill depth of all penguins.
+C.  The mean bill depth of penguins of the "reference level" species.
+D.  The expected bill depth if all the predictors are set zero.
+
+
+```{r}
+#| message: false
+#| warning: false
+library(palmerpenguins)
+lm(bill_depth_mm~1, penguins)
+```
+
+
+
+**Q3)** Without running this code, predict which sex will be the reference level in the model: *lm(bill_length_mm ~ sex, penguins)*?
+
+A.  male
+B.  female
+C.  whichever has the smaller mean
+D.  impossible to predict
+
+
+
+
+**Q4 - Q7) Linear models with categorical predictors.** The penguins data has data from three species of penguins -- Adelie, Chinstrap and Gentoo. **To answer the following questions, consider the R code and output below and no other information** (that is, do not load these data into R). 
+
+```{r}
+lm(bill_length_mm~species, penguins)
+```
+
+
+
+
+
+```{=typst}
+#grid(columns: (1fr, 0.9in), gutter: 0.8em, align: horizon, [
+```
+
+```r
+# Use this are for calculations
+# This is about understanding concepts
+# So do not run linear models here.
+
+
+```
+
+```{=typst}
+], [#qr-note("qr/practice-linear_models.png", "Run it online")])
+```
+
+
+
+**Q4)** What is the mean bill length of Adelie penguins in the dataset?
+
+A.  38.791
+B.  10.042
+C.  48.833
+D.  not enough information
+
+
+**Q5)** What is the mean bill length of Chinstrap penguins in the dataset?
+
+A.  38.791
+B.  10.042
+C.  48.833
+D.  not enough information
+
+
+**Q6)** How many mm longer are Chinstrap bills as compared to Gentoo bills in this dataset?
+
+A.  10.042
+B.  8.713
+C.  1.329
+D.  not enough information
+
+
+**Q7)** What is the mean bill length of all penguins in this dataset?
+
+A.  38.791
+B.  19.182
+C.  45.04267
+D.  43.92
+E.  not enough information
+
+
+
+
+
+
+
+**Q8 - Q13) Mathematics of linear regression.** Use the summaries below to conduct a linear regression that models the *response variable, bill depth, as a function of the explanatory variable, bill length*. 
+
+
+```{r}
+#| echo: false
+filter(penguins,sex == "female",species == "Chinstrap")|>
+    na.omit()|>
+    summarise(mean_depth = mean(bill_depth_mm),
+              mean_length = mean(bill_length_mm),
+              cov_length = cov(bill_depth_mm,bill_length_mm),
+              sd_depth = sd(bill_depth_mm),
+              sd_length = sd(bill_length_mm))|>
+  mutate_all(round,digits = 2)|>
+  kable()
+
+filter(penguins,sex == "female",species == "Chinstrap")|>
+    na.omit()|>
+    summarise(min_depth = min(bill_depth_mm),
+              max_depth = max(bill_depth_mm),
+              min_length = min(bill_length_mm),
+              max_length = max(bill_length_mm),
+              sample_size = n())|>
+  mutate_all(round,digits = 2)|>
+  kable()
+```
+
+
+
+```r
+# Use this are for calculations
+# This is about understanding concepts
+# So do not run linear models here.
+# Calculate correlation, r, as: r = cov(x,y) / (sd(x)*sd(y))
+
+# Calculate slope as: b = cov(x,y) / var(x)
+
+# Calculate intercept as: a = mean(y) - b * mean(x)
+
+# Other calcs below
+
+```
+
+
+**Q8)** The correlation between these variables is `#blank`{=typst}
+
+**Q9)** The slope in this model is `#blank`{=typst}
+
+
+**Q10)** The intercept in this model is `#blank`{=typst}
+
+**Q11)** According to the model, what is the predicted bill depth (in mm) for a penguin with a 50 mm long bill?  `#blank`{=typst}
+
+**Q12)** A penguin with a 20 mm deep and 50 mm long bill will have a residual of  `#blank`{=typst} mm.
+
+**Q13)**  According to the model, what is the predicted bill depth for a penguin with a 500 mm long bill? `#blank`{=typst}
+
+
+
+
+
+
+
+**Q14 - Q16) More than one explanatory variable.** Use the summaries below to conduct a linear regression that models the *response variable, bill depth, as a function of the explanatory variable, bill length*. 
+
+```{r}
+#| fig-width: 3.8
+#| fig-height: 2.1
+#| out-width: "3.8in"
+#| dev: svglite
+#| message: false
+#| warning: false
+#| label: fig-penguin
+#| fig-cap: "**Bill depth as a function of bill length for Gentoo penguins, separated by sex.** Solid lines show the predicted values from a multiple regression model including both bill length and sex as predictors. Dashed lines show simple linear fits ignoring other predictors. The plot highlights both the overall trend with bill length and differences in mean depth between males and females."
+#| fig-alt: "Scatterplot of Gentoo penguin bill length (x-axis) versus bill depth (y-axis), colored by sex (red = female, blue = male). Each point represents an individual. Solid lines show model-predicted bill depth based on bill length and sex. Dashed lines show simple linear regression fits for each sex. Male Gentoo penguins generally have deeper bills than females, and bill depth increases slightly with bill length for both sexes."
+library(ggplot2)
+library(dplyr)
+library(palmerpenguins)
+library(broom)
+
+
+gentoo_data <- penguins        |>
+  filter(species == "Gentoo") 
+
+lm(bill_depth_mm ~ bill_length_mm +sex, data = gentoo_data)|>
+  augment() |>
+  ggplot(aes(x=bill_length_mm , y=bill_depth_mm,color = sex))+
+  geom_point(alpha = .7)+
+  geom_smooth(method = "lm",se = FALSE, linetype = "dashed")+
+  geom_smooth(aes(y = .fitted), se=FALSE)+
+  theme(legend.position = "top")
+```
+
+
+
+```r
+library(dplyr)
+library(broom)
+library(ggplot2)
+library(palmerpenguins)
+# Work here! You will build a linear model
+
+```
+
+
+**Q14)** In @fig-penguin there is a male penguin with a bill that is about 56 mm long (the second most extreme right point). Visually approximate its residual.`#blank`{=typst}
+
+**Q15)** Based on @fig-penguin, which of the following are nearly identical for male and female Gentoo penguins? (Select all that apply.)
+
+A.  Mean bill lengths
+B.  Mean bill depths
+C.  Slopes
+D.  Intercepts
+E.  This plot shows that nearly nothing is nearly identical between male and female Gentoo penguins
+
+
+
+**Q16)** Use the web R space above to model flipper length as a function of body mass and sex of **Chinstrap penguins**. The sum of squared residuals is:`#blank`{=typst}
+
+
+
+
+

@@ -123,6 +123,13 @@ local function defs(div)
   return out
 end
 
+-- equations written as LaTeX blocks (\\begin{equation} ...)
+local function tex_math(s)
+  local env, inner = s:match("^%s*\\begin{(%a+%*?)}(.*)\\end{%a+%*?}%s*$")
+  if not env then return end
+  if env:match("^equation") then return inner end
+  if env:match("^align") or env:match("^gather") then return "\\begin{aligned}" .. inner .. "\\end{aligned}" end
+end
 local function pointer(text)
   return pandoc.RawBlock("typst", "#pointer[" .. text .. "]")
 end
@@ -137,6 +144,11 @@ function main.Div(div)
     return pointer("Practice questions for this section are in the Activity Book.")
   end
   if cls:includes("cell-output-stdout") then return {} end  -- raw console output
+  if cls:includes("console") then                            -- unless the plan asks for it
+    div = div:walk({CodeBlock = function(c) return pandoc.RawBlock("typst", '#raw(block: true, "' .. c.text:gsub("\\", "\\\\"):gsub('"', '\\"'):gsub("\n", "\\n") .. '")') end})
+    div.content:insert(1, pandoc.RawBlock("typst", "#console[")); div.content:insert(pandoc.RawBlock("typst", "]"))
+    return div.content
+  end
   for c, _ in pairs(DROP_DIVS) do if cls:includes(c) then return {} end end
   if cls:includes("aside") then
     return div.content
@@ -278,19 +290,26 @@ place_qr = function(blocks)
       if to == i and flat[i - 1] and flat[i - 1].t == "Header" and flat[i + 1] and flat[i + 1].t == "Para" then to = i + 1 end
       local before, after = flat[i - 1], flat[i + 1]     -- don't split "we must:" from its list
       if to == i and before and before.t == "Para" and pandoc.utils.stringify(before):match(":%s*$")
-         and after and (after.t == "OrderedList" or after.t == "BulletList") then to = i - 1 end
+         and after and (after.t == "OrderedList" or after.t == "BulletList" or (after.t == "Div" and after.classes:includes("cell"))) then to = i - 1 end
       local fig = pandoc.Div({typ("#side-caption["), b, typ("]")})
       flat:remove(i); flat:insert(to, fig)
       if to <= i then i = i + 1 end
     else i = i + 1 end
   end
   local out, next_qr = pandoc.List(), nil
-  for _, b in ipairs(flat) do
+  local function ends_section(k)                       -- nothing but empty cells between here and the next heading
+    for j = k + 1, #flat do
+      if flat[j].t == "Header" or (flat[j].t == "RawBlock" and flat[j].text:match("#heading%(")) then return true end
+      if not (flat[j].t == "Div" and #flat[j].content == 0) then return false end
+    end
+    return true
+  end
+  for k, b in ipairs(flat) do
     if b.t == "Div" and b.classes:includes("qr-note") then
       local prev = out[#out]
       if b.classes:includes("qr-caption") then
         out:remove(#out); out:extend({typ("#caption-qr(" .. qr_info(b) .. ")["), prev, typ("]")})
-      elseif prev and prev.t == "Para" and not b.classes:includes("qr-next") then
+      elseif prev and (prev.t == "Para" or (prev.t == "BulletList" and ends_section(k))) and not b.classes:includes("qr-next") then
         out:remove(#out); out:extend({typ("#beside-qr(" .. qr_info(b) .. ")["), prev, typ("]")})
       else next_qr = b end
     elseif next_qr and (b.t == "Para" or b.t == "Plain") then
@@ -344,6 +363,8 @@ local function keep_together(blocks)
           new:extend({typ("#run(["), c[i], typ("], ["), n.content[2], typ("])")}); i = i + 2
         elseif is_code(c[i]) and c[i + 1] and c[i + 1].t == "RawBlock" and c[i + 1].text == "#result[" and c[i + 3] then
           new:extend({typ("#run(["), c[i], typ("], ["), c[i + 2], typ("])")}); i = i + 4
+        elseif is_code(c[i]) and n and n.t == "RawBlock" and n.text == "#console[" and c[i + 3] then
+          new:extend({typ("#code-and-output(["), c[i], typ("], ["), c[i + 2], typ("])")}); i = i + 4
         else new:insert(c[i]); i = i + 1 end
       end
       if #new > 1 and is_code(new[1]) then new:insert(2, typ("]")); new:insert(1, typ("#stay-code[")) end      -- code stays with its table
@@ -357,9 +378,12 @@ local function keep_together(blocks)
     local bare = b.t == "Div" and nxt and nxt.t == "Div" and b.classes:includes("cell") and has(b, "CodeBlock") and not has(b, "Table")
       and has(nxt, "Table") and not has(nxt, "CodeBlock")                                                                  -- code, then its table
     if (step and nxt) or bare then intro = true
+    elseif b.t == "Para" and #b.content == 1 and b.content[1].t == "Math" then intro = false                             -- an equation keeps its own spacing
     elseif b.t == "Para" and nxt and #pandoc.utils.stringify(b) < (pandoc.utils.stringify(b):match(":%s*$") and 330 or 200) and not has(b, "Note") then
       local result = false
       if nxt.t == "Div" then nxt:walk({RawBlock = function(r) if (r.text:match("^#result") or r.text:match("^#captioned") or r.text:match("^#run")) then result = true end end, Table = function() result = true end, CodeBlock = function() result = true end}) end
+      if nxt.t == "RawBlock" and nxt.text:match("^#beside%-qr") and pandoc.utils.stringify(b):match(":%s*$") then result = true end
+      if nxt.t == "Para" and #nxt.content == 1 and nxt.content[1].t == "Math" then result = true end                     -- a sentence and its equation
       intro = result or nxt.t == "Table" or (#pandoc.utils.stringify(b) < 120 and (nxt.t == "BulletList" or nxt.t == "OrderedList")) or (pandoc.utils.stringify(b):match(":%s*$") and (nxt.t == "BulletList" or nxt.t == "OrderedList"))
     end
     local head = b.t == "Para" and b.content[1] and b.content[1].t == "Strong" and #pandoc.utils.stringify(b) < 70
@@ -380,6 +404,19 @@ local function keep_together(blocks)
   return out
 end
 
+-- one "Practice questions ..." line per section, after the last set
+local function one_pointer(blocks)
+  local out, waiting = pandoc.List(), nil
+  local function flush() if waiting then out:insert(waiting); waiting = nil end end
+  for _, b in ipairs(blocks) do
+    if b.t == "RawBlock" and b.text:match("^#pointer%[Practice") then waiting = b
+    else
+      if b.t == "RawBlock" and (b.text:match("^#heading%(level: [12]%)") or b.text:match("chapter%-end") or b.text:match("#title%-qr")) then flush() end
+      out:insert(b)
+    end
+  end
+  flush(); return out
+end
 function main.Pandoc(doc)
   local blocks, skipping, level, shift, chapter, section = pandoc.List(), false, 0, 0, "", 0
   for _, b in ipairs(doc.blocks) do
@@ -433,7 +470,7 @@ function main.Pandoc(doc)
     if b.t == "Plain" then blocks[i] = pandoc.Para(b.content) end            -- text wrapped in <article> is a paragraph too
     if b.t == "Div" and b.classes:includes("in-place") then blocks[i] = pandoc.Div({typ("#in-place["), b, typ("]")}) end
   end
-  blocks = place_qr(blocks)
+  blocks = place_qr(one_pointer(blocks))
   blocks = keep_together(blocks)
   blocks:insert(pandoc.RawBlock("typst", "#metadata(none) <chapter-end>\n#title-qr.update(none)"))   -- before the references
   -- links to sections that were left out of print go to the website
@@ -455,16 +492,18 @@ end
 -- Tables written in HTML in a chapter arrive as loose tags; read them back in as one table
 -- Asides become footnotes on the text they follow (an aside holding a picture stays in the text)
 local function last_text(b)
-  if b.t == "Para" or b.t == "Plain" then return b end
+  if (b.t == "Para" or b.t == "Plain") and not (#b.content == 1 and b.content[1].t == "Math") then return b end
   if (b.t == "BulletList" or b.t == "OrderedList") and #b.content > 0 then
     local item = b.content[#b.content]
     return #item > 0 and last_text(item[#item]) or nil
   end
 end
 local function add_note(text, notes)
-  local c = text.content
+  local c, tail = text.content, pandoc.List()
+  while #c > 1 and (c[#c].t == "Space" or c[#c].t == "SoftBreak" or (c[#c].t == "Math" and c[#c].mathtype == "DisplayMath")) do tail:insert(1, c:remove(#c)) end      -- the mark goes before an equation, not under it
   while #c > 0 and (c[#c].t == "Space" or c[#c].t == "SoftBreak") do c:remove(#c) end
   for _, n in ipairs(notes) do c:insert(pandoc.Note(n)) end
+  c:extend(tail)
 end
 local function is_text_aside(b)
   if b.t ~= "Div" or not b.classes:includes("aside") then return false end
@@ -557,12 +596,21 @@ end
 local display = {}
 function display.BlockQuote(q)
   local c = q.content; local by = c[#c]
+  if #c > 1 and by.t == "BulletList" and #by.content == 1 and #by.content[1] == 1 and #pandoc.utils.stringify(by) < 60 then by = pandoc.Para(by.content[1][1].content) end      -- "- You, probably."
   if #c > 1 and by.t == "Para" and #pandoc.utils.stringify(by) < 140 and pandoc.utils.stringify(by):sub(1, 1) ~= '"' and pandoc.utils.stringify(by):sub(1, 3) ~= "\226\128\156" then
     by.content = by.content:filter(function(x) return x.t ~= "LineBreak" and x.t ~= "RawInline" end)
     c[#c] = pandoc.RawBlock("typst", "#quote-by[")
     c:insert(pandoc.Plain(by.content)); c:insert(pandoc.RawBlock("typst", "]"))
     return q
   end
+end
+function display.RawInline(el)
+  local eq = (el.format == "tex" or el.format == "latex") and tex_math(el.text)
+  if eq then return pandoc.Math("DisplayMath", eq) end
+end
+function display.RawBlock(el)
+  local eq = (el.format == "tex" or el.format == "latex") and tex_math(el.text)
+  if eq then return pandoc.Para({pandoc.Math("DisplayMath", eq)}) end
 end
 -- a small fraction inside a sentence is set on the line, a/b, so it can't run into the lines around it
 function display.Math(m)
@@ -582,6 +630,18 @@ function display.Para(p)
     if x.t == "Span" and tonumber((x.attributes.style or ""):match("font%-size:%s*(%d+)px") or 0) >= 30 then big = true end
   end
   if big then return {pandoc.RawBlock("typst", "#display-line["), p, pandoc.RawBlock("typst", "]")} end
+  local parts, now = pandoc.List(), pandoc.List()                                                     -- an equation typed inside a paragraph gets its own line
+  local function flush()
+    while now[1] and (now[1].t == "Space" or now[1].t == "SoftBreak" or now[1].t == "LineBreak" or now[1].t == "RawInline") do now:remove(1) end
+    if #now == 0 then return end
+    if #parts > 0 and pandoc.utils.stringify(now):match("^%p$") then parts[#parts].content:extend(now) else parts:insert(pandoc.Para(now)) end
+    now = pandoc.List()
+  end
+  for _, x in ipairs(p.content) do
+    if x.t == "Math" and x.mathtype == "DisplayMath" then flush(); parts:insert(pandoc.Para({x})) else now:insert(x) end
+  end
+  flush()
+  if #parts > 1 then return parts end
 end
 -- even spacing in lists: short items are set tight
 local function tighten(l)

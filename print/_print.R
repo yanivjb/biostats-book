@@ -94,12 +94,20 @@ include_audio <- function(path, label = "Listen to the clip") {
     paste0(PRINT_SITE, sub("^(\\.\\./)+", "", path)), label))
   invisible(NULL)
 }
+# Interactive plots (plotly) print as the plain plot, with a QR code to the live one
+ggplotly <- function(p = ggplot2::last_plot(), ...) {
+  lab <- knitr::opts_current$get("label"); page <- sub("\\..*$", ".html", sub(".*/book_sections/", "book_sections/", file.path(getwd(), knitr::current_input())))
+  .print_pending <<- c(.print_pending, qr_note(paste0("plot-", .slug(sub("^fig-", "", lab))), paste0(PRINT_SITE, page, "#", lab), "Try the live plot"))
+  p
+}
+layout <- function(p, ...) if (inherits(p, "ggplot")) p else graphics::layout(p, ...)
 # What to print for each chunk (print/code-and-tables.yml)
 .plan <- yaml::read_yaml(file.path(PRINT_ROOT, "print/code-and-tables.yml"))
 .squash <- function(x) gsub("\\s", "", paste(sub("(^|\\s)#[^\"']*$", "", x), collapse = ""))
 .plan_for <- function(file, code) {
-  file <- sub("\\..*$", "", basename(file)); code <- .squash(code)
-  for (e in .plan) if (identical(e$`in`, file) && !is.null(e$find) && grepl(.squash(e$find), code, fixed = TRUE)) {
+  file <- sub("\\..*$", "", basename(file)); raw <- paste(code, collapse = "\n"); code <- .squash(code)
+  hit <- function(find) if (nzchar(.squash(find))) grepl(.squash(find), code, fixed = TRUE) else grepl(find, raw, fixed = TRUE)     # a chunk of comments only
+  for (e in .plan) if (identical(e$`in`, file) && !is.null(e$find) && hit(e$find)) {
     if (!is.null(e$`same-as`)) for (o in .plan) if (identical(o$`in`, file) && identical(o$find, e$`same-as`)) return(o)
     return(e)
   }
@@ -135,7 +143,7 @@ include_audio <- function(path, label = "Listen to the clip") {
 kable <- function(x, ...) if (identical(.cur$rows, "first and last")) datatable(x) else .show_table(x)
 # Interactive tables: the first and last rows, so readers see what the data look like
 datatable <- function(data, ...) {
-  if (ncol(data) > 6) return(invisible(NULL))
+  if (ncol(data) > 6 && is.null(.cur$columns)) return(invisible(NULL))
   data <- dplyr::ungroup(data)
   if (identical(.cur$rows, "all")) return(.show_table(data))
   .show_table(if (nrow(data) > 6) data[c(1:3, nrow(data) - 1:0), ] else data, gap = if (nrow(data) > 6) 3)
@@ -162,7 +170,7 @@ unhide <- function(...) ""
   registerS3method("knit_print", cl, .print_table, envir = asNamespace("knitr"))
 
 # keep the helpers alive if a chapter clears its workspace with rm(list = ls())
-.print_fns <- mget(c("include_graphics", "include_app", "include_url", "datatable", "kable", "mcq", "longmcq",
+.print_fns <- mget(c("include_graphics", "include_app", "include_url", "ggplotly", "layout", "datatable", "kable", "mcq", "longmcq",
                      "fitb", "torf", "hide", "unhide", "rel_from_here", "qr_file", "qr_note", "include_audio", "PRINT_ROOT", "PRINT_SITE"))
 .restore_helpers <- function() for (n in names(.print_fns))
   if (!exists(n, envir = globalenv(), inherits = FALSE)) assign(n, .print_fns[[n]], envir = globalenv())
@@ -184,12 +192,24 @@ unhide <- function(...) ""
   }))
 }
 
+# What R itself prints (lm(), sigma() ...) is left out unless the plan says `output: true`
+.keep_output <- function() {
+  old <- knitr::knit_hooks$get("output")
+  if (isTRUE(attr(old, "book"))) return(invisible())
+  new <- function(x, options) if (!isTRUE(options$console)) old(x, options) else {
+    x <- unlist(strsplit(sub("^\\s*\n", "", x), "\n")); x <- sub("\\s+$", "", x)
+    while (length(x) && !nzchar(x[length(x)])) x <- x[-length(x)]
+    paste0("\n\n::: {.console}\n```\n", paste(x[!(x == "" & c("", head(x, -1)) == "")], collapse = "\n"), "\n```\n:::\n\n")
+  }
+  attr(new, "book") <- TRUE; knitr::knit_hooks$set(output = new)
+}
 # One hook, run for every chunk ("label" is the option Quarto itself doesn't hook)
 .seeded <- ""
 .per_chunk <- function(options) {
-  .restore_helpers(); .register_tables(); .use_book_plots()
+  .restore_helpers(); .register_tables(); .use_book_plots(); .keep_output()
   if (options$engine %in% c("webr", "webr-r")) { options$engine <- "R"; options$webr <- TRUE }
   options$code <- gsub("DT::datatable(", "datatable(", options$code, fixed = TRUE)
+  options$code <- sub("^(\\s*)library\\(plotly\\)\\s*$", "\\1", options$code)                       # its ggplotly() would replace the one above
   if (any(grepl("html_tag_audio(", options$code, fixed = TRUE)) && !any(grepl("html_tag_audio <- function", options$code, fixed = TRUE)))
     options$code <- sub("html_tag_audio\\((\"[^\"]+\").*$", "include_audio(\\1)", options$code)
   # one fixed seed per chapter file, so numbers don't shift from one print build to the next
@@ -203,6 +223,9 @@ unhide <- function(...) ""
   }
   if (open && is.null(e) && length(options$code) && !grepl("_summary", knitr::current_input())) message("CODE CHECK: no decision yet for a chunk in ", knitr::current_input(), ": ", trimws(options$code[1]))
   options$echo <- if (is.null(e)) open else identical(e$print, "code") && isTRUE(options$echo)
+  options$console <- isTRUE(e$output)
+  if (options$console) options(digits = 7) else if (getOption("digits") == 7) options(digits = 5)      # R's own output, with R's own digits
+  if (identical(e$print, "skip")) { options$code <- "invisible()"; options$echo <- FALSE; options$results <- "hide" }                             # not run: set-up for the web consoles, or an answer
   if (identical(e$print, "nothing")) { options$results <- "hide"; options$fig.show <- "hide" }
   if (!is.null(e$run)) options$code <- strsplit(e$run, "\n")[[1]]
   if (!is.null(e$size)) { v <- as.numeric(strsplit(e$size, "x")[[1]]); options$fig.width <- v[1]; options$fig.height <- v[2]; options$dev <- "svglite"; options$out.width <- "100%" }
@@ -211,12 +234,13 @@ unhide <- function(...) ""
   if (options$echo) options$code <- .fit_code(options$code)
   hosts <- .figs$`drop-pictures-from`
   if (options$label %in% .figs$drop || (length(hosts) && any(grepl(paste(gsub(".", "\\.", hosts, fixed = TRUE), collapse = "|"), options$code)))) {                   # dropped figure
-    options$include <- FALSE; options$eval <- FALSE; options$fig.cap <- NULL
+    options$code <- grep("^\\s*(library|source)\\(", options$code, value = TRUE)          # later chunks may need what it loads
+    options$include <- FALSE; options$eval <- length(options$code) > 0; options$fig.cap <- NULL
   }
   # One text column in print: nothing goes in the margin. Plots that sit in the margin on
   # the web print small, with the caption beside them; wide ones fill the column.
   column <- paste(c("", options$column, options$fig.column), collapse = " ")
-  options$column <- options$fig.column <- NULL
+  options$column <- options$fig.column <- options$`cap-location` <- options$`fig-cap-location` <- options$`tbl-cap-location` <- NULL
   small <- grepl("margin", column) && grepl("^fig-", options$label)
   if (grepl("^fig-", options$label) && grepl("ggplot(", paste(options$code, collapse = " "), fixed = TRUE) && isTRUE(as.numeric(sub("%", "", options$out.width)) < 75)) small <- TRUE      # narrow on the web, small in print
   if (!is.null(.figs$size[[options$label]]) && as.numeric(sub(" *x.*", "", .figs$size[[options$label]])) > 3) small <- FALSE      # given the full width

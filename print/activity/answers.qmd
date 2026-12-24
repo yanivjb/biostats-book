@@ -487,3 +487,92 @@ This is the distinguishing prediction, not just a justification after the fact. 
 ```
 
 
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 13. Linear Models")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("#INDICATOR#", "#########E#", "######G##S#", "##INTERCEPT", "######O##O#", "####M#U##N#", "#F##E#P##S#", "LINEARMODEL", "#T##N#E####", "#T#R##A####", "REFERENCE##", "#D#S##S####", "###I#######", "PREDICTOR##", "###U#######", "###A#######", "##SLOPE####",), ("9-3": 8, "6-1": 6, "3-2": 4, "16-2": 11, "13-0": 10, "0-9": 2, "10-0": 9, "0-1": 1, "7-0": 7, "5-4": 5, "2-6": 3), size: 0.170in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("ONEMODELSERNAEAMIDUGLEMNUORALOFYTPEMRPITSRDNSMUL", 8, ((0,1,2,3,4,5,6,7,15,14,23,31,30,29,36,35,44,), (45,46,47,39,38,37,28,21,), (22,13,12,11,), (10,9,8,16,17,18,27,20,), (19,26,25,24,33,40,), (32,41,34,43,42,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"ONEMODELMANYFORMS, MULTIPLE, MEAN, RESIDUAL, GROUPS, TREND"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"Mean-only model:"* #"ONE INTERCEPT, FLAT FIT, GRAND MEAN, SAME PREDICTION"] #linebreak()
+#text(size: 8.5pt)[*#"One binary predictor:"* #"GROUP INDICATOR, TWO FITTED MEANS, MEAN DIFFERENCE, REFERENCE GROUP"] #linebreak()
+#text(size: 8.5pt)[*#"A continuous predictor:"* #"SLOPE, Y INTERCEPT, PER-UNIT CHANGE, STRAIGHT-LINE FIT"] #linebreak()
+#text(size: 8.5pt)[*#"Parts of an observed-versus-predicted comparison:"* #"OBSERVED VALUE, FITTED VALUE, RESIDUAL, PREDICTION ERROR"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+```
+
+
+
+**Linear regression: Interpretation**
+
+
+**C1**&nbsp;0.3659
+
+
+**C1** *How to solve this.*
+
+
+**Solution:** 
+
+$$\hat{y_i} = b_0 + b_1 \times x_1$$  
+
+- The intercept, $b_0$, equals -0.200.   
+- The slope, $b_1$, equals  0.005659.  
+- The trait value, $x_1$, equals 100. 
+
+$$\hat{y_i} = -0.200 + 0.005659 \times 100 = 0.3659$$
+
+
+**Linear regression: Residuals**
+
+
+**C2**&nbsp;0.161
+
+
+**C2** *How to solve this.*
+
+
+**Solution:** The green point ($i = 3$) is at y = 0.25, and x is just a bit more than 50. At that x value, the regression line (showing $\hat{y}$) is somewhat below 0.125 (I visually estimate $\hat{y}_{\text{petal area} \approx 50 mm}=  0.090$). So 0.250 - 0.090 = 0.160.
+
+
+*Math to get us closer*
+
+**Math Approach:** As above, let's visually approximate the petal area of observation 3 as 51 mm. Plugging this visual estimate into our equation (with coefficients from our linear model):
+
+
+$$\hat{y}_{\text{petal area} \approx 50 mm} =-0.200077 + 0.005659 \times 51 = 0.088532$$
+$$e_3 = y_3 -  \hat{y} = 0.250 - 0.088532 = 0.161$$
+
+
+
+**Linear regression: Residuals with `lm()|>augment()` pipeline**
+
+
+**C3**&nbsp;0.157
+
+
+**Q1**&nbsp;C &ensp; **Q2**&nbsp;A &ensp; **Q3**&nbsp;B &ensp; **Q4**&nbsp;A &ensp; **Q5**&nbsp;C &ensp; **Q6**&nbsp;C &ensp; **Q7**&nbsp;E &ensp; **Q8**&nbsp;0.2555858 &ensp; **Q9**&nbsp;0.0641019 &ensp; **Q10**&nbsp;14.58863 &ensp; **Q11**&nbsp;17.80913 &ensp; **Q12**&nbsp;2.19 &ensp; **Q13**&nbsp;no&nbsp;number&nbsp;is&nbsp;right&nbsp;(see&nbsp;below) &ensp; **Q14**&nbsp;0.6 &ensp; **Q15**&nbsp;C &ensp; **Q16**&nbsp;1748
+
+
+**Q13** *Haven't gotten it yet?*
+
+
+**Of course you haven't!!** The correct answer, of course, is that you cannot predict outside the range of our data. See [the figure online](https://yanivjb.github.io/biostats-book/book_sections/linear_models/lm_summary.html#fig-trex)!
+
+
+
+```{=typst}
+]
+```
+
+

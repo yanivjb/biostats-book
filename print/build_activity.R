@@ -46,8 +46,8 @@ plot_chunk <- function(code) {
   code <- code[!grepl("^#\\|\\s*(column|fig-height|fig-width|out-width):", code)]
   append(code, c(sprintf("#| fig-width: %s", v[1]), sprintf("#| fig-height: %s", v[2]), sprintf("#| out-width: \"%sin\"", v[1]), "#| dev: svglite"), 1)
 }
-convert <- function(x, prefix) {                 # x: lines; returns list(questions, answers)
-  ask <- character(); ans <- list(); cur <- ""; n <- 0; hidden <- 0; fence <- FALSE; in_ex <- FALSE; need_label <- FALSE
+convert <- function(x, prefix, n = 0) {          # x: lines; n: concept checks so far in the chapter; returns list(questions, answers)
+  ask <- character(); ans <- list(); cur <- ""; hidden <- 0; fence <- FALSE; in_ex <- FALSE; need_label <- FALSE
   add_ans <- function(label, text, key = FALSE) ans[[length(ans) + 1]] <<- list(label = label, text = text, key = key)
   skip <- FALSE; code <- NULL
   for (l in x) {
@@ -68,7 +68,7 @@ convert <- function(x, prefix) {                 # x: lines; returns list(questi
     if (grepl("<textarea", l)) {                 # a box to type in becomes lines to write on
       ask <- c(ask, trimws(gsub("</?html>|<textarea.*</textarea>", "", l)), "", typ("#write-lines(5)"), ""); next
     }
-    lab <- regmatches(l, regexec("\\*\\*Q(\\d+)\\)", l))[[1]]
+    lab <- regmatches(l, regexec("\\*\\*Q(\\d+)(\\)|\\*\\*)", l))[[1]]
     if (length(lab)) { cur <- lab[2]; need_label <- FALSE }
     if (need_label && prefix != "" && nzchar(trimws(l)) && hidden == 0 && !grepl("`r (hide|unhide)", l)) {
       n <- n + 1; cur <- paste0(prefix, n); l <- paste0("**", cur, ")** ", l); need_label <- FALSE
@@ -90,14 +90,31 @@ convert <- function(x, prefix) {                 # x: lines; returns list(questi
         after <- c(after, "", paste0(LETTERS[seq_along(r$opts)], ".  ", sub("^([>#+*-]|\\d+[.)](?=\\s))", "\\\\\\1", sub("^\\([A-H]\\) ", "", r$opts), perl = TRUE)), "")
         add_ans(label, paste0("", paste(LETTERS[r$right], collapse = ", ")), key = TRUE)
       } else if (r$kind == "tf") { text <- paste0(text, "`#tf`{=typst}"); add_ans(label, if (r$right) "True" else "False", key = TRUE) }
-      else { text <- paste0(text, "`#blank`{=typst}"); add_ans(label, paste0("", r$right), key = TRUE) }
+      else { text <- paste0(text, "`#blank`{=typst}"); add_ans(label, if (is.numeric(r$right) && abs(r$right) > 1e9) "no number is right (see below)" else paste0("", r$right), key = TRUE) }
     }
     if (length(after)) text <- sub("\\s*\\.?\\s*$", "", sub("\\s+\\.$", "", text))
     text <- sub("(`\\{=typst\\})\\s*\\.\\s*$", "\\1", text)
     if (hidden > 0) { if (length(ans) && nzchar(trimws(text))) ans[[length(ans)]]$text <- c(ans[[length(ans)]]$text, text) else if (length(ans)) ans[[length(ans)]]$text <- c(ans[[length(ans)]]$text, "") }
     else ask <- c(ask, text, after)
   }
-  list(ask = ask, ans = ans)
+  list(ask = ask, ans = ans, n = n)
+}
+# A question about a figure in the chapter gets that figure under it (as drawn for the print book, so build that first);
+# a comic or photo that print leaves out becomes a link.
+add_figures <- function(x, f) {
+  labs <- unique(unlist(regmatches(x, gregexpr("(?<=@)fig-[A-Za-z0-9_-]+", x, perl = TRUE)))); src <- readLines(f, warn = FALSE, encoding = "UTF-8")
+  for (l in labs) {
+    if (any(grepl(paste0("label: *[\"']?", l, "\\b"), x))) next                                # the question brings its own figure
+    svg <- file.path("_freeze", sub("\\.qmd$", "", f), "figure-typst", paste0(l, "-1.svg"))
+    if (l %in% .figs$drop || !file.exists(svg)) {
+      x <- gsub(paste0("@", l, "\\b"), sprintf("[the figure online](%s%s#%s)", SITE, sub("\\.qmd$", ".html", f), l), x); next
+    }
+    dir.create("print/activity/figs", showWarnings = FALSE); file.copy(svg, "print/activity/figs", overwrite = TRUE)
+    cap <- src[grep(paste0("label: *[\"']?", l, "\\b"), src)[1] + 0:8]; cap <- sub("^#\\| *fig-cap: *\"(.*)\" *$", "\\1", grep("^#\\| *fig-cap:", cap, value = TRUE)[1])
+    at <- grep(paste0("@", l, "\\b"), x)[1]
+    x <- append(x, c("", sprintf("![%s](figs/%s){#%s width=4.4in}", cap, basename(svg), l), ""), at)
+  }
+  x
 }
 fences <- function(x) cumsum(grepl("^\\s*```", x)) %% 2 == 1 | grepl("^\\s*```", x)
 practice <- function(f) {                        # list of question blocks in one chapter file
@@ -116,7 +133,7 @@ practice <- function(f) {                        # list of question blocks in on
     out[[length(out) + 1]] <- list(head = paste0(title, ": ", trimws(sub("^#+ ", "", sub("\\s*\\{.*\\}\\s*$", "", x[max(heads[heads < o])])))), lines = body, prefix = "C")
   }
   setup <- if (length(out)) { s <- which(grepl("^```\\{r", x))[1]; paste(c("```{r}", "#| include: false", grep("^#\\|", x[(s + 1):(s + which(grepl("^```\\s*$", x[(s + 1):length(x)]))[1] - 1)], invert = TRUE, value = TRUE), "```"), collapse = "\n") }
-  list(blocks = out, setup = setup, page = sub("\\.qmd$", ".html", f))
+  list(blocks = out, setup = setup, file = f, page = sub("\\.qmd$", ".html", f))
 }
 
 # ---- puzzles -----------------------------------------------------------------
@@ -158,9 +175,10 @@ for (ch in chapters) {
            typ(crossword(p$cw)), typ("#pagebreak(weak: true)", wordsearch(p$ws), "#v(1fr)", connections(p$co), "#v(1fr)", "#pagebreak(weak: true)"))
   key <- c(typ("#block(breakable: false)[", sprintf("#chapter-answers(%s)", q(sprintf("Chapter %d. %s", ch$num, ch$title))),
                "#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)", crossword(p$cw, TRUE), "], [*Word search*#v(0.3em)", wordsearch(p$ws, TRUE), "])", "#v(0.4em)", "*Connections* #linebreak()", connections(p$co, TRUE), "]", "#v(0.4em)"), "", typ("#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)"), "")
-  first <- TRUE
+  checks <- 0
   for (s in sets[order(!vapply(sets, function(s) is.null(s$blocks[[1]]$head), TRUE), decreasing = TRUE)]) for (b in s$blocks) {
-    r <- convert(b$lines, b$prefix)
+    r <- convert(b$lines, b$prefix, checks); checks <- r$n
+    r$ask <- add_figures(r$ask, s$file); r$ans <- lapply(r$ans, function(a) { if (!isTRUE(a$key)) a$text <- gsub("@(fig-[A-Za-z0-9_-]+)", sprintf("[the figure online](%s%s#\\1)", SITE, s$page), a$text); a })
     head <- if (is.null(b$head)) "Practice questions" else b$head
     out <- c(out, "", if (!is.null(s$setup)) s$setup, "", paste0("## ", head, " {.unnumbered}"), "")
     if (any(grepl("webr-r", b$lines))) {
