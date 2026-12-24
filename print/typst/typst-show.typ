@@ -133,6 +133,7 @@
   set list(spacing: 0.56em); set enum(spacing: 0.6em)
   body })
 // glossary, packages, functions: term on the left, meaning on the right
+#let def-text(body) = block(above: 1em, below: 1em, text(font: sans, size: 9pt, plain(body)))      // a sentence between the entries
 #let def(term, body) = block(width: 100%, above: 0pt, below: 0pt, breakable: false, stroke: (top: 0.4pt + luma(170)), inset: (y: 4.2pt), {
   set text(font: sans, size: 9pt); set par(justify: false, first-line-indent: 0pt, leading: 0.56em)
   grid(columns: (1.35in, 1fr), column-gutter: 12pt, text(weight: 600, hyphenate: false, term), body) })

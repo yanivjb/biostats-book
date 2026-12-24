@@ -103,7 +103,8 @@ local function defs(div)
     else entries:insert(b) end
   end
   for _, b in ipairs(entries) do
-    if b.t ~= "BulletList" then out:insert(b)
+    if b.t == "Para" then out:extend({T("#def-text["), b, T("]")})
+    elseif b.t ~= "BulletList" then out:insert(b)
     else for _, item in ipairs(b.content) do
       local inl, term, k = item[1].content, pandoc.List(), nil
       if inl[1] and (inl[1].t == "Code" or inl[1].t == "Link") then inl[1] = pandoc.Strong({inl[1]}) end
@@ -325,7 +326,8 @@ place_qr = function(blocks)
   local i = 1
   while i <= #flat do
     local b = flat[i]
-    if b.t == "Div" and b.classes:includes("small-fig") then
+    if b.t == "Div" and b.classes:includes("small-fig") and not has_image(b) then flat:remove(i)         -- a figure print leaves out
+    elseif b.t == "Div" and b.classes:includes("small-fig") then
       local id, to = nil, i
       for _, c in ipairs(b.classes) do id = c:match("^label%-(.+)$") or id end
       for j = i + 1, math.min(i + 4, #flat) do

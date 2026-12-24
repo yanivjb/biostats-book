@@ -49,7 +49,7 @@ plot_chunk <- function(code) {
 convert <- function(x, prefix, n = 0) {          # x: lines; n: concept checks so far in the chapter; returns list(questions, answers)
   ask <- character(); ans <- list(); cur <- ""; hidden <- 0; fence <- FALSE; in_ex <- FALSE; need_label <- FALSE
   add_ans <- function(label, text, key = FALSE) ans[[length(ans) + 1]] <<- list(label = label, text = text, key = key)
-  skip <- FALSE; code <- NULL
+  skip <- FALSE; code <- NULL; own <- any(grepl("\\*\\*Q\\d+", x))            # the box numbers its own questions
   for (l in x) {
     if (grepl("^\\s*```", l)) {                  # code blocks: web-R consoles print as plain code
       if (!fence) { fence <- TRUE; code <- l; next }
@@ -57,21 +57,26 @@ convert <- function(x, prefix, n = 0) {          # x: lines; n: concept checks s
       web <- grepl("webr", code[1]); body <- code[-c(1, length(code))]
       if (any(grepl("context: *setup|eval: *false", body)) && hidden == 0) next
       if (web || hidden > 0) code <- c("```r", body[!grepl("^#\\|", body)], "```")
+      if (web && !any(nzchar(trimws(code[-c(1, length(code))])))) code <- c("```r", "# your R code", "```")
+      code <- code[!grepl("^#\\|\\s*(column|fig-column|cap-location|fig-cap-location):", code)]
+      if (any(grepl("emmeans\\(", code)) && grepl("^```\\{r", code[1])) code <- append(code, "#| message: true", 1)      # its warning is part of the question
       if (hidden > 0) { if (length(ans)) ans[[length(ans)]]$text <- c(ans[[length(ans)]]$text, "", code, "") } else ask <- c(ask, if (web) c("", "<<web-r>>"), if (web) code else plot_chunk(code))
       next
     }
     if (fence) { code <- c(code, l); next }
-    if (grepl("^:::+ *\\{?\\.?exercises", l)) { in_ex <- TRUE; need_label <- TRUE; next }
+    if (grepl("^:::+ *\\{?\\.?exercises", l)) { in_ex <- TRUE; need_label <- !own; next }
+    if (grepl("^:::+ *\\{?\\.?[a-z]", l)) next                                       # a note or warning box around part of an answer
     if (grepl("^:::+\\s*$", l)) { in_ex <- FALSE; next }
-    if (grepl("^\\s*-{3,}\\s*$", l)) { need_label <- in_ex; next }
+    if (grepl("^\\s*-{3,}\\s*$", l)) { need_label <- in_ex && !own; next }
     if (grepl("^Try these questions!", l)) next
     if (grepl("<textarea", l)) {                 # a box to type in becomes lines to write on
       ask <- c(ask, trimws(gsub("</?html>|<textarea.*</textarea>", "", l)), "", typ("#write-lines(5)"), ""); next
     }
-    lab <- regmatches(l, regexec("\\*\\*Q(\\d+)(\\)|\\*\\*)", l))[[1]]
-    if (length(lab)) { cur <- lab[2]; need_label <- FALSE }
+    lab <- regmatches(l, regexec("\\*\\*Q(\\d+\\.?[A-Za-z]?)(\\)|\\.?\\*\\*)", l))[[1]]
+    if (length(lab)) { cur <- sub(".", "", lab[2], fixed = TRUE); need_label <- FALSE }
+    if (need_label && grepl("^#+ ", l)) next                                             # "#### Have a try!"
     if (need_label && prefix != "" && nzchar(trimws(l)) && hidden == 0 && !grepl("`r (hide|unhide)", l)) {
-      n <- n + 1; cur <- paste0(prefix, n); l <- paste0("**", cur, ")** ", l); need_label <- FALSE
+      n <- n + 1; cur <- paste0(prefix, n); if (grepl("^\\s*[-*] ", l)) ask <- c(ask, paste0("**", cur, ")**"), "") else l <- paste0("**", cur, ")** ", l); need_label <- FALSE
     }
     text <- ""; after <- character()
     for (p in inline_calls(l)) {
@@ -79,7 +84,7 @@ convert <- function(x, prefix, n = 0) {          # x: lines; n: concept checks s
       fn <- sub("\\(.*", "", p)
       if (fn == "hide") {
         hidden <- hidden + 1; t <- eval(parse(text = sub("^hide", "(function(x = \"Answer\", ...) x)", p)))
-        t <- sub("^Click (here )?for (the |an )?", "", t); substr(t, 1, 1) <- toupper(substr(t, 1, 1))
+        t <- sub("^Click (here )?(for|to see) (the |an )?", "", t); substr(t, 1, 1) <- toupper(substr(t, 1, 1))
         add_ans(cur, paste0("*", t, "*")); next
       }
       if (fn == "unhide") { hidden <- max(0, hidden - 1); next }
@@ -87,7 +92,9 @@ convert <- function(x, prefix, n = 0) {          # x: lines; n: concept checks s
       sub_lab <- regmatches(l, regexec("^\\s*[-*]\\s+\\*?([0-9]*[A-Za-z]):", l))[[1]]
       label <- if (length(sub_lab)) (if (grepl("^\\d", sub_lab[2])) sub_lab[2] else paste0(cur, sub_lab[2])) else cur
       if (r$kind == "mc") {
-        after <- c(after, "", paste0(LETTERS[seq_along(r$opts)], ".  ", sub("^([>#+*-]|\\d+[.)](?=\\s))", "\\\\\\1", sub("^\\([A-H]\\) ", "", r$opts), perl = TRUE)), "")
+        fun <- grepl("^\\*?[a-z_.]+\\(.*(~|\\|>)", r$opts)                              # "*lm(y ~ x) |> anova()*": code, not italics
+        r$opts[fun] <- vapply(strsplit(r$opts[fun], " OR "), function(s) paste0("`", gsub(")|>", ") |>", trimws(gsub("*", "", s, fixed = TRUE)), fixed = TRUE), "`", collapse = " or "), "")
+        after <- c(after, "", paste0(LETTERS[seq_along(r$opts)], ".  ", sub("^(>|[#+*-](?=\\s)|\\d+[.)](?=\\s))", "\\\\\\1", sub("^\\(?[A-H]\\) ", "", r$opts), perl = TRUE)), "")
         add_ans(label, paste0("", paste(LETTERS[r$right], collapse = ", ")), key = TRUE)
       } else if (r$kind == "tf") { text <- paste0(text, "`#tf`{=typst}"); add_ans(label, if (r$right) "True" else "False", key = TRUE) }
       else { text <- paste0(text, "`#blank`{=typst}"); add_ans(label, if (is.numeric(r$right) && abs(r$right) > 1e9) "no number is right (see below)" else paste0("", r$right), key = TRUE) }
@@ -112,7 +119,8 @@ add_figures <- function(x, f) {
     dir.create("print/activity/figs", showWarnings = FALSE); file.copy(svg, "print/activity/figs", overwrite = TRUE)
     cap <- src[grep(paste0("label: *[\"']?", l, "\\b"), src)[1] + 0:8]; cap <- sub("^#\\| *fig-cap: *\"(.*)\" *$", "\\1", grep("^#\\| *fig-cap:", cap, value = TRUE)[1])
     at <- grep(paste0("@", l, "\\b"), x)[1]
-    x <- append(x, c("", sprintf("![%s](figs/%s){#%s width=4.4in}", cap, basename(svg), l), ""), at)
+    inches <- as.numeric(sub(".*?width=['\"]([0-9.]+)pt.*", "\\1", paste(readLines(svg, n = 4, warn = FALSE), collapse = " "), perl = TRUE)) / 72
+    x <- append(x, c("", sprintf("![%s](figs/%s){#%s width=%.1fin}", cap, basename(svg), l, min(4.4, 1.2 * inches, na.rm = TRUE)), ""), at)
   }
   x
 }
@@ -132,7 +140,14 @@ practice <- function(f) {                        # list of question blocks in on
     title <- sub("^#+ ((• )?\\d+\\.\\d* )?", "", sub("\\s*\\{.*\\}\\s*$", "", x[heads[1]]))
     out[[length(out) + 1]] <- list(head = paste0(title, ": ", trimws(sub("^#+ ", "", sub("\\s*\\{.*\\}\\s*$", "", x[max(heads[heads < o])])))), lines = body, prefix = "C")
   }
-  setup <- if (length(out)) { s <- which(grepl("^```\\{r", x))[1]; paste(c("```{r}", "#| include: false", grep("^#\\|", x[(s + 1):(s + which(grepl("^```\\s*$", x[(s + 1):length(x)]))[1] - 1)], invert = TRUE, value = TRUE), "```"), collapse = "\n") }
+  # set-up: the file's first chunk, and any others before the questions that load packages or data
+  setup <- if (length(out)) {
+    s <- which(grepl("^```\\{r", x)); s <- if (length(p) && any(s < p[1])) s[s < p[1]] else s[1]
+    off <- vapply(s, function(k) any(grepl("^#\\| *eval: *false", x[k + 1:6])), TRUE); s <- s[!off | seq_along(s) == 1]
+    parts <- lapply(s, function(k) grep("^#\\|", x[(k + 1):(k + which(grepl("^```\\s*$", x[(k + 1):length(x)]))[1] - 1)], invert = TRUE, value = TRUE))
+    use <- vapply(parts, function(b) any(grepl("library\\(|read_csv\\(|source\\(", b)) && !any(grepl("include_graphics|ggplot\\(", b)), TRUE); use[1] <- TRUE
+    paste(c("```{r}", "#| include: false", unlist(parts[use]), "```"), collapse = "\n")
+  }
   list(blocks = out, setup = setup, file = f, page = sub("\\.qmd$", ".html", f))
 }
 
@@ -164,6 +179,30 @@ connections <- function(p, solved = FALSE) {
 }
 
 file.copy(c("print/typst/book.typ", "print/typst/cover.svg", "print/typst/stamp.png"), "print/activity", overwrite = TRUE)
+# The activity book has no reference list and only its own pages: citations are written out, links to the chapters go to the website
+.bib <- readLines("assets/modeling.bib", warn = FALSE, encoding = "UTF-8")
+cite <- function(key) {
+  i <- grep(paste0("\\{", key, " *,"), .bib)[1]; if (is.na(i)) return(NULL)
+  b <- .bib[i:min(length(.bib), i + 20)]; field <- function(f) gsub("[{}\"]", "", sub("^[^=]*= *(.*?),? *$", "\\1", grep(paste0("^\\s*", f, "\\s*="), b, value = TRUE, ignore.case = TRUE)[1]))
+  who <- trimws(sub(",.*", "", strsplit(field("author"), " and ")[[1]]))
+  c(if (length(who) > 2) paste(who[1], "et al.") else paste(who, collapse = " and "), field("year"))
+}
+.ids <- read.delim("print/ids.tsv", header = FALSE, quote = "")
+stand_alone <- function(x) {
+  for (i in grep("^\\s*\\\\begin\\{align", x)) if (!grepl("\\$\\$\\s*$", tail(c("", x[seq_len(i - 1)][nzchar(trimws(x[seq_len(i - 1)]))]), 1))) {      # bare LaTeX becomes a displayed equation
+    e <- i + grep("\\\\end\\{align", x[i:length(x)])[1] - 1; x[i] <- "$$\\begin{aligned}"; x[e] <- "\\end{aligned}$$"
+    blank <- which(!nzchar(trimws(x[i:e]))) + i - 1; x[blank] <- "<<drop>>"
+  }
+  x <- x[x != "<<drop>>"]
+  for (k in unique(unlist(regmatches(x, gregexpr("(?<![A-Za-z0-9])@(?!fig-)[A-Za-z][A-Za-z0-9_:-]+", x, perl = TRUE))))) {
+    r <- cite(sub("^@", "", k)); if (is.null(r)) next
+    x <- gsub(paste0("\\[", k, "\\]"), sprintf("(%s, %s)", r[1], r[2]), x); x <- gsub(paste0(k, "\\b"), sprintf("%s (%s)", r[1], r[2]), x)
+  }
+  for (id in unique(unlist(regmatches(x, gregexpr("(?<=\\]\\(#)[A-Za-z0-9_.-]+(?=\\))", x, perl = TRUE))))) {
+    page <- .ids$V2[match(id, .ids$V1)]; if (!is.na(page)) x <- gsub(paste0("](#", id, ")"), sprintf("](%s%s#%s)", SITE, page, id), x, fixed = TRUE)
+  }
+  x
+}
 # ---- write the book -----------------------------------------------------------
 answers <- c("# Answers {.unnumbered}", "")
 for (ch in chapters) {
@@ -171,10 +210,10 @@ for (ch in chapters) {
   files <- c(sprintf("book_sections/%s.qmd", ch$id), list.files(file.path("book_sections", ch$dir), "\\.qmd$", full.names = TRUE))
   sets <- Filter(function(s) length(s$blocks), lapply(files, practice))
   out <- c(sprintf("# %s {#act-%s}", ch$title, ch$id), "",
-           "```{r}", "#| include: false", "PRINT_ROOT <- normalizePath(\"../..\")", "source(file.path(PRINT_ROOT, \"print/_figures.R\")); source(file.path(PRINT_ROOT, \"print/_tables.R\"))", "options(activity.book = TRUE); ggplot2::theme_set(theme_book()); .use_book_plots(); .register_tables()", "```", "",
+           "```{r}", "#| include: false", "PRINT_ROOT <- normalizePath(\"../..\")", "source(file.path(PRINT_ROOT, \"print/_figures.R\")); source(file.path(PRINT_ROOT, \"print/_tables.R\"))", "options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = FALSE); autoplot <- function(object, ...) if (inherits(object, \"lm\")) .diagnostics(object, nrow = 2, number = 3) else ggplot2::autoplot(object, ...); ggplot2::theme_set(theme_book()); .use_book_plots(); .register_tables()", "```", "",
            typ(crossword(p$cw)), typ("#pagebreak(weak: true)", wordsearch(p$ws), "#v(1fr)", connections(p$co), "#v(1fr)", "#pagebreak(weak: true)"))
   key <- c(typ("#block(breakable: false)[", sprintf("#chapter-answers(%s)", q(sprintf("Chapter %d. %s", ch$num, ch$title))),
-               "#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)", crossword(p$cw, TRUE), "], [*Word search*#v(0.3em)", wordsearch(p$ws, TRUE), "])", "#v(0.4em)", "*Connections* #linebreak()", connections(p$co, TRUE), "]", "#v(0.4em)"), "", typ("#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)"), "")
+               "#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)", crossword(p$cw, TRUE), "], [*Word search*#v(0.3em)", wordsearch(p$ws, TRUE), "])", "#v(0.4em)", "*Connections* #linebreak()", connections(p$co, TRUE), "]", "#v(0.4em)"), "", typ("#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)"), "")
   checks <- 0
   for (s in sets[order(!vapply(sets, function(s) is.null(s$blocks[[1]]$head), TRUE), decreasing = TRUE)]) for (b in s$blocks) {
     r <- convert(b$lines, b$prefix, checks); checks <- r$n
@@ -191,8 +230,8 @@ for (ch in chapters) {
         if (i == 1) r$ask[e] <- paste0("```\n\n", qr) }
     }
     out <- c(out, r$ask)
-    key <- c(key, if (!is.null(b$head)) c("", paste0("**", b$head, "**"), ""))
-    lab <- function(l) if (grepl("^\\d+$", l)) paste0("Q", l) else l
+    key <- c(key, if (!is.null(b$head) || sum(lengths(lapply(sets, `[[`, "blocks"))) > 1) c("", paste0("**", gsub("**", "", head, fixed = TRUE), "**"), ""))
+    lab <- function(l) if (grepl("^\\d", l)) paste0("Q", l) else l
     k <- Filter(function(a) isTRUE(a$key), r$ans); w <- Filter(function(a) !isTRUE(a$key), r$ans)
     for (i in rev(seq_along(k))[-length(k)]) if (length(k) > 1 && k[[i]]$label == k[[i - 1]]$label) {      # parts of one question: "Q10 E; E"
       k[[i - 1]]$text <- paste0(k[[i - 1]]$text, "; ", k[[i]]$text); k[[i]] <- NULL
@@ -210,11 +249,11 @@ for (ch in chapters) {
   figs <- unique(unlist(regmatches(out, gregexpr("(?<=\\.\\./\\.\\./)figs/[^\"' )]+", out, perl = TRUE))))   # figures used in questions
   for (g in figs) { dir.create(dirname(file.path("print/activity", g)), recursive = TRUE, showWarnings = FALSE); file.copy(g, file.path("print/activity", g), overwrite = TRUE) }
   out <- gsub("../../figs/", "figs/", out, fixed = TRUE)
-  writeLines(out, sprintf("print/activity/ch%02d.qmd", ch$num)); answers <- c(answers, key)
+  writeLines(stand_alone(out), sprintf("print/activity/ch%02d.qmd", ch$num)); answers <- c(answers, key)
   cat(sprintf("chapter %d: %d question blocks\n", ch$num, sum(lengths(lapply(sets, `[[`, "blocks")))))
 }
 answers <- gsub("https?://[^ )]*undefined", "", answers)
-writeLines(answers, "print/activity/answers.qmd")
+writeLines(stand_alone(answers), "print/activity/answers.qmd")
 # How to play: the directions from the web games
 writeLines(c("# How to play {.unnumbered}", "",
   "**Crossword.** Fill in the grid from the clues.", "",

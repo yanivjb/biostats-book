@@ -43,7 +43,7 @@ source(file.path(PRINT_ROOT, "_plot_style.R"))
 .book_plot <- function(p, single = TRUE, letters = NULL) {
   if (inherits(p, "patchwork")) {
     ann <- p$patches$annotation
-    if (length(ann$tag_levels)) { letters <- new.env(); letters$n <- 0; letters$set <- if (identical(ann$tag_levels[[1]], "a")) base::letters else LETTERS }
+    if (length(ann$tag_levels) && is.null(letters)) { letters <- new.env(); letters$n <- 0; letters$set <- if (identical(ann$tag_levels[[1]], "a")) base::letters else LETTERS }
     p$patches$plots <- lapply(p$patches$plots, function(q) if (inherits(q, "ggplot")) .book_plot(q, FALSE, letters) else q)     # panels in reading order
     ann$tag_levels <- ann$title <- ann$subtitle <- NULL; p$patches$annotation <- ann                  # the caption says it
     single <- FALSE
@@ -102,15 +102,17 @@ source(file.path(PRINT_ROOT, "_plot_style.R"))
 }
 
 # The diagnostic plots of a linear model, in place of autoplot() from ggfortify
-.diagnostics <- function(model, nrow = 1) {
-  d <- data.frame(fit = stats::fitted(model), res = stats::resid(model), std = stats::rstandard(model), lev = stats::hatvalues(model)); d$scale <- sqrt(abs(d$std))
+.diagnostics <- function(model, nrow = 1, number = 0) {
+  d <- data.frame(fit = stats::fitted(model), res = stats::resid(model), std = stats::rstandard(model), lev = stats::hatvalues(model)); d$scale <- sqrt(abs(d$std)); d$id <- seq_len(nrow(d))
+  q <- stats::qqnorm(d$std, plot.it = FALSE); d$q <- q$x; far <- d[order(-abs(d$std))[seq_len(number)], ]; heavy <- d[order(-stats::cooks.distance(model))[seq_len(number)], ]
+  tag <- function(top, x, y) ggplot2::geom_text(ggplot2::aes(.data[[x]], .data[[y]], label = id), top, inherit.aes = FALSE, size = 2.5, hjust = -0.35, family = BOOK_FONT)      # row numbers of the points to look at
   dot <- function(...) ggplot2::geom_point(size = 0.55, alpha = 0.5, ...); line <- ggplot2::geom_smooth(formula = y ~ x, method = "loess", se = FALSE, colour = "#2F62B5", linewidth = 0.6)
   zero <- ggplot2::geom_hline(yintercept = 0, linetype = "42", linewidth = 0.35, colour = "grey45"); aes <- ggplot2::aes; labs <- ggplot2::labs
-  p <- list(ggplot2::ggplot(d, aes(fit, res)) + zero + dot() + line + labs(x = "Fitted value", y = "Residual", title = "Residuals vs Fitted"),
-    ggplot2::ggplot(d, aes(sample = std)) + ggplot2::geom_qq(size = 0.55, alpha = 0.5) + ggplot2::geom_qq_line(linewidth = 0.4) + labs(x = "Theoretical quantile", y = "Std. residual", title = "Normal Q-Q"),
-    ggplot2::ggplot(d, aes(fit, scale)) + dot() + line + labs(x = "Fitted value", y = "\u221a|Std. residual|", title = "Scale-Location"),
-    ggplot2::ggplot(d, aes(lev, std)) + zero + dot() + line + labs(x = "Leverage", y = "Std. residual", title = "Residuals vs Leverage"))
-  patchwork::wrap_plots(p, nrow = nrow) & theme_book() & ggplot2::scale_x_continuous(breaks = scales::breaks_extended(3)) &
+  p <- list(ggplot2::ggplot(d, aes(fit, res)) + zero + dot() + line + labs(x = "Fitted value", y = "Residual", title = "Residuals vs Fitted") + tag(far, "fit", "res"),
+    ggplot2::ggplot(d, aes(sample = std)) + ggplot2::geom_qq(size = 0.55, alpha = 0.5) + ggplot2::geom_qq_line(linewidth = 0.4) + labs(x = "Theoretical quantile", y = "Std. residual", title = "Normal Q-Q") + tag(far, "q", "std"),
+    ggplot2::ggplot(d, aes(fit, scale)) + dot() + line + labs(x = "Fitted value", y = "\u221a|Std. residual|", title = "Scale-Location") + tag(far, "fit", "scale"),
+    ggplot2::ggplot(d, aes(lev, std)) + zero + dot() + line + labs(x = "Leverage", y = "Std. residual", title = "Residuals vs Leverage") + tag(heavy, "lev", "std"))
+  patchwork::wrap_plots(p, nrow = nrow) & theme_book() & ggplot2::scale_x_continuous(breaks = scales::breaks_extended(3), expand = ggplot2::expansion(mult = c(0.05, if (number > 0) 0.14 else 0.05))) &
     ggplot2::theme(plot.title = ggplot2::element_text(size = 8.6), axis.title = ggplot2::element_text(size = 7.6), axis.text = ggplot2::element_text(size = 7))
 }
 # Residuals vs leverage with Cook's distance contours, in place of plot(model, which = 5); points past |2| or with the most influence are numbered
