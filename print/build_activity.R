@@ -137,8 +137,9 @@ practice <- function(f) {                        # list of question blocks in on
   for (o in opens) {
     e <- o + which(grepl("^:::+\\s*$", x[(o + 1):length(x)]))[1]
     body <- x[o:e]; if (!any(grepl("`r (mcq|longmcq|fitb|torf)\\(", body))) next
+    h <- x[max(heads[heads < o])]; at <- if (grepl("\\{#", h)) sub(".*\\{#([^ }]+).*", "\\1", h) else gsub("[^a-z0-9_-]", "", gsub(" ", "-", tolower(trimws(sub("^#+ ", "", h)))))
     title <- sub("^#+ ((• )?\\d+\\.\\d* )?", "", sub("\\s*\\{.*\\}\\s*$", "", x[heads[1]]))
-    out[[length(out) + 1]] <- list(head = paste0(title, ": ", trimws(sub("^#+ ", "", sub("\\s*\\{.*\\}\\s*$", "", x[max(heads[heads < o])])))), lines = body, prefix = "C")
+    out[[length(out) + 1]] <- list(head = paste0(title, ": ", trimws(sub("^#+ ", "", sub("\\s*\\{.*\\}\\s*$", "", x[max(heads[heads < o])])))), lines = body, prefix = "C", at = at)
   }
   # set-up: the file's first chunk, and any others before the questions that load packages or data
   setup <- if (length(out)) {
@@ -221,7 +222,8 @@ for (ch in chapters) {
     head <- if (is.null(b$head)) "Practice questions" else b$head
     out <- c(out, "", if (!is.null(s$setup)) s$setup, "", paste0("## ", head, " {.unnumbered}"), "")
     if (any(grepl("webr-r", b$lines))) {
-      f <- qr_file(paste0("practice-", ch$id), paste0(SITE, s$page, "#", sub(".*#([A-Za-z0-9_-]*practice-questions).*", "\\1", grep("#[A-Za-z0-9_-]*practice-questions", readLines(s$file, warn = FALSE), value = TRUE)[1])), paste("Practice questions, chapter", ch$num))
+      at <- if (is.null(b$at)) sub(".*#([A-Za-z0-9_-]*practice-questions).*", "\\1", grep("#[A-Za-z0-9_-]*practice-questions", readLines(s$file, warn = FALSE), value = TRUE)[1]) else b$at
+      f <- qr_file(if (is.null(b$at)) paste0("practice-", ch$id) else paste0("try-", sub("\\.html$", "", basename(s$page))), paste0(SITE, s$page, "#", at), paste("Practice questions, chapter", ch$num))
       dir.create("print/activity/qr", showWarnings = FALSE); file.copy(f, "print/activity/qr", overwrite = TRUE)
       w <- which(r$ask == "<<web-r>>")
       qr <- typ(sprintf("], [#qr-note(%s, %s)])", q(paste0("qr/", basename(f))), q("Run it online")))

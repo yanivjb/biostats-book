@@ -21,7 +21,7 @@
 
 
 ```{=typst}
-#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
 ```
 
 
@@ -62,7 +62,7 @@ This is the entire population. We have a parameter known without sampling error,
 
 
 ```{=typst}
-#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
 ```
 
 
@@ -207,7 +207,7 @@ This greater confidence comes at a cost. A 99% confidence interval is wider and 
 
 
 ```{=typst}
-#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
 ```
 
 
@@ -246,7 +246,7 @@ Remember we should do two-tailed tests!
 
 
 ```{=typst}
-#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
 ```
 
 
@@ -282,7 +282,10 @@ The null hypothesis ($H_0$) is the hypothesis of 'no effect.' It posits that the
 Bias occurs when there is a systematic difference between your treatment groups that is not the treatment itself. If the nonpreferred females were also different in another key aspect (like health or size), we wouldn't be able to tell if the results were due to 'preference' or that other factor. Random assignment helps to prevent this.
 
 
-**Q1**&nbsp;B &ensp; **Q2**&nbsp;A &ensp; **Q3**&nbsp;B &ensp; **4a**&nbsp;False &ensp; **4b**&nbsp;False &ensp; **4c**&nbsp;True &ensp; **4d**&nbsp;False &ensp; **5a**&nbsp;False &ensp; **5b**&nbsp;True &ensp; **5c**&nbsp;False &ensp; **5d**&nbsp;True &ensp; **Q6**&nbsp;639 &ensp; **7A**&nbsp;body\_mass\_g &ensp; **7B**&nbsp;sex &ensp; **7C**&nbsp;diff&nbsp;in&nbsp;means &ensp; **7D**&nbsp;male &ensp; **7E**&nbsp;female &ensp; **Q8**&nbsp;455 &ensp; **Q9**&nbsp;B &ensp; **Q10**&nbsp;C &ensp; **Q11**&nbsp;B &ensp; **Q12**&nbsp;A &ensp; **Q13**&nbsp;B &ensp; **Q14**&nbsp;B &ensp; **Q15**&nbsp;D
+**Practice questions**
+
+
+**Q1**&nbsp;B &ensp; **Q2**&nbsp;A &ensp; **Q3**&nbsp;B &ensp; **Q4a**&nbsp;False &ensp; **Q4b**&nbsp;False &ensp; **Q4c**&nbsp;True &ensp; **Q4d**&nbsp;False &ensp; **Q5a**&nbsp;False &ensp; **Q5b**&nbsp;True &ensp; **Q5c**&nbsp;False &ensp; **Q5d**&nbsp;True &ensp; **Q6**&nbsp;639 &ensp; **Q7A**&nbsp;body\_mass\_g &ensp; **Q7B**&nbsp;sex &ensp; **Q7C**&nbsp;diff&nbsp;in&nbsp;means &ensp; **Q7D**&nbsp;male &ensp; **Q7E**&nbsp;female &ensp; **Q8**&nbsp;455 &ensp; **Q9**&nbsp;B &ensp; **Q10**&nbsp;C &ensp; **Q11**&nbsp;B &ensp; **Q12**&nbsp;A &ensp; **Q13**&nbsp;B &ensp; **Q14**&nbsp;B &ensp; **Q15**&nbsp;D
 
 
 **Q1** *Explanation*
@@ -425,7 +428,7 @@ Explanation: This is a classic example of structured or "blocked" data. Fish wit
 
 
 ```{=typst}
-#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
 ```
 
 
@@ -508,7 +511,7 @@ This is the distinguishing prediction, not just a justification after the fact. 
 
 
 ```{=typst}
-#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
 ```
 
 
@@ -561,6 +564,9 @@ $$e_3 = y_3 -  \hat{y} = 0.250 - 0.088532 = 0.161$$
 **C3**&nbsp;0.157
 
 
+**Practice questions**
+
+
 **Q1**&nbsp;C &ensp; **Q2**&nbsp;A &ensp; **Q3**&nbsp;B &ensp; **Q4**&nbsp;A &ensp; **Q5**&nbsp;C &ensp; **Q6**&nbsp;C &ensp; **Q7**&nbsp;E &ensp; **Q8**&nbsp;0.2555858 &ensp; **Q9**&nbsp;0.0641019 &ensp; **Q10**&nbsp;14.58863 &ensp; **Q11**&nbsp;17.80913 &ensp; **Q12**&nbsp;2.19 &ensp; **Q13**&nbsp;no&nbsp;number&nbsp;is&nbsp;right&nbsp;(see&nbsp;below) &ensp; **Q14**&nbsp;0.6 &ensp; **Q15**&nbsp;C &ensp; **Q16**&nbsp;1748
 
 
@@ -597,7 +603,7 @@ $$e_3 = y_3 -  \hat{y} = 0.250 - 0.088532 = 0.161$$
 
 
 ```{=typst}
-#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
 ```
 
 
@@ -605,20 +611,20 @@ $$e_3 = y_3 -  \hat{y} = 0.250 - 0.088532 = 0.161$$
 **The Normal is Common: How Large Must a Sample Be for the Central Limit Theorem to Work?**
 
 
-**C2**&nbsp;C &ensp; **C3**&nbsp;D &ensp; **C4**&nbsp;D
+**Q1**&nbsp;C &ensp; **Q2**&nbsp;D &ensp; **Q3**&nbsp;D
 
 
-**C2** *Explanation*
+**Q1** *Explanation*
 
 At n=25, the QQ plot is reasonably straight, showing the CLT has taken effect.
 
 
-**C3** *Explanation*
+**Q2** *Explanation*
 
 The sampling distribution only starts to look continuous and normal-like when the sample size is large enough. At n=25, the QQ plot straightens out nicely.
 
 
-**C4** *Explanation*
+**Q3** *Explanation*
 
 The original data is very skewed, so a large sample size is needed for the CLT to work. At n=25, the sampling distribution is still visibly skewed, but by n=100, it becomes much more symmetric and bell-shaped. 
 
@@ -626,48 +632,51 @@ The original data is very skewed, so a large sample size is needed for the CLT t
 **Normal Properties: Now let's play with this webapp to get more intuition for the normal distribution!**
 
 
-**C5**&nbsp;0.09
+**C1**&nbsp;0.09
 
 
-**C5** *Explanation*
+**C1** *Explanation*
 
 You can solve this in one step with the web app! Click your mouse at x = 1 and drag it to x = 1.5 to find the area between them.
 
 
-****&nbsp;2.9;&nbsp;D;&nbsp;0.0104;&nbsp;False;&nbsp;0.0019;&nbsp;C;&nbsp;C
+**Practice questions**
 
 
-*Explanation*
+**Q1**&nbsp;2.9 &ensp; **Q2**&nbsp;D &ensp; **Q3**&nbsp;0.0104 &ensp; **Q4**&nbsp;False &ensp; **Q5**&nbsp;0.0019 &ensp; **Q6**&nbsp;C &ensp; **Q7**&nbsp;C
+
+
+**Q1** *Explanation*
 
 We calculate the Z-score: $Z = (5 - 3.339) / 0.573 = 1.661 / 0.573 \approx 2.9$. This is roughly 3 standard deviations.
 
 
-*Explanation*
+**Q2** *Explanation*
 
 The Z-transform is the procedure of taking a value, subtracting the mean, and dividing by the standard deviation to find out how many standard deviations away it is.
 
 
-*Explanation*
+**Q3** *Explanation*
 
 We use the `dnorm()` function for probability **d**ensity: `dnorm(x = 5, mean = 3.339, sd = 0.573)`, which equals 0.0104.
 
 
-*Explanation*
+**Q4** *Explanation*
 
 False. Probability **density** is not a direct probability or proportion. For a continuous variable, the probability of any *exact* value is zero. The density is the height of the curve, and the *area* under the curve gives the probability.
 
 
-*Explanation*
+**Q5** *Explanation*
 
 We use the `pnorm()` function for cumulative **p**robability. To find the area in the upper tail (greater than), we set `lower.tail = FALSE`: `pnorm(q = 5, mean = 3.339, sd = 0.573, lower.tail = FALSE)`, which equals 0.0019.
 
 
-*Explanation*
+**Q6** *Explanation*
 
 We find the area below 4 kg and subtract the area below 3 kg: `pnorm(4, 3.339, 0.573) - pnorm(3, 3.339, 0.573) = 0.876 - 0.277 = 0.599`, or about 60%.
 
 
-*Explanation*
+**Q7** *Explanation*
 
 The standard deviation of the sampling distribution is the standard error, calculated as $\sigma / \sqrt{n}$. So, $0.573 / \sqrt{5} = 0.256$.
 
@@ -698,7 +707,7 @@ The standard deviation of the sampling distribution is the standard error, calcu
 
 
 ```{=typst}
-#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
 ```
 
 
@@ -722,15 +731,18 @@ Width = upper bound − lower bound, same calculation as the n = 270 example abo
 
 **Q2** *Explanation*
 
-Notice that a four-and-a-half-times increase in sample size only shrunk the CI width by a bit more than two times. This is what we expect -- CI width doesn't shrink in direct proportion to sample size, it shrinks with $\sqrt{n}$ (note $\sqrt{4.5} = 2.1$). This reflects our rule of thumb that $n \propto \sigma^2/\text{effect}^2$ (see the section on [Power and Precision in Chapter 12](#sec-power-precision)). This is why it's so much work and money to precisely estimate small effects.
+Notice that a four-and-a-half-times increase in sample size only shrunk the CI width by a bit more than two times. This is what we expect -- CI width doesn't shrink in direct proportion to sample size, it shrinks with $\sqrt{n}$ (note $\sqrt{4.5} = 2.1$). This reflects our rule of thumb that $n \propto \sigma^2/\text{effect}^2$ (see the section on [Power and Precision in Chapter 12](https://yanivjb.github.io/biostats-book/book_sections/study_design/power_and_precision.html#sec-power-precision)). This is why it's so much work and money to precisely estimate small effects.
 
 For many questions, small effects don't matter much in practice, so this cost isn't worth paying. But for some topics, even a small effect can have huge implications -- worth knowing which kind of question you're actually asking before you commit to a sample size.
 
 
-****&nbsp;C;&nbsp;B;&nbsp;A;&nbsp;C;&nbsp;B;&nbsp;2.85;&nbsp;E;&nbsp;2.3;&nbsp;A;&nbsp;A;&nbsp;C;&nbsp;B
+**Practice questions**
 
 
-*Code if you're stuck*
+**Q1**&nbsp;C &ensp; **Q2**&nbsp;B &ensp; **Q3**&nbsp;A &ensp; **Q4**&nbsp;C &ensp; **Q5**&nbsp;B &ensp; **Q6**&nbsp;2.85 &ensp; **Q7**&nbsp;E &ensp; **Q8**&nbsp;2.3 &ensp; **Q9**&nbsp;A &ensp; **Q10**&nbsp;A &ensp; **Q11**&nbsp;C &ensp; **Q12**&nbsp;B
+
+
+**Q5** *Code if you're stuck*
 
 
 
@@ -743,12 +755,12 @@ ggplot(hyenas, aes(sample = diffs))+
 
 
 
-*Explanation*
+**Q6** *Explanation*
 
 This is the t-value! 
 
 
-*Help*
+**Q8** *Help*
 
 
 We use the `qt()`function to find the critical t-value. There are two key arguments 
@@ -802,7 +814,7 @@ qt(p = 0.025, df = 8, lower.tail = FALSE)
 
 
 ```{=typst}
-#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
 ```
 
 
@@ -810,32 +822,35 @@ qt(p = 0.025, df = 8, lower.tail = FALSE)
 **Visualizing two groups: Histogram Practice**
 
 
-**C1**&nbsp;C;&nbsp;False;&nbsp;0.33
+**Q1**&nbsp;C &ensp; **Q2**&nbsp;False &ensp; **Q3**&nbsp;0.33
 
 
 **Visualizing two groups: Density plot practice**
 
 
-**C2**&nbsp;A;&nbsp;C;&nbsp;B
+**Q4**&nbsp;A &ensp; **Q5**&nbsp;C &ensp; **Q6**&nbsp;B
 
 
 **Two-sample t-test: Testing the null of equal means**
 
 
-**C3**&nbsp;B
+**C1**&nbsp;B
 
 
-****&nbsp;A;&nbsp;B;&nbsp;A;&nbsp;61556;&nbsp;C;&nbsp;E;&nbsp;A,&nbsp;G,&nbsp;H &ensp; **Q10**&nbsp;B;&nbsp;C;&nbsp;C;&nbsp;A
+**Practice questions**
 
 
-*My justification.*
+**Q1**&nbsp;A &ensp; **Q2**&nbsp;B &ensp; **Q3**&nbsp;A &ensp; **Q4**&nbsp;61556 &ensp; **Q5**&nbsp;C &ensp; **Q6**&nbsp;E &ensp; **Q9**&nbsp;A,&nbsp;G,&nbsp;H &ensp; **Q10A**&nbsp;B &ensp; **Q10B**&nbsp;C &ensp; **Q11**&nbsp;C &ensp; **Q12**&nbsp;A
+
+
+**Q3** *My justification.*
 
 
 The variance is not equal -- the variance in the "preferred" group is 1.20 times greater than the nonpreferred group. But remember that we don't worry about differences in variance until the difference is more than 4X. 
 
 
 
-*Pooled variance equation*
+**Q4** *Pooled variance equation*
 
 $$s^2_p = \frac{\text{df}_1 \times s^2_1 + \text{df}_2 \times s^2_2}{\text{df}_1+\text{df}_2} \text{, and df}_i = n_i-1$$
 
@@ -875,7 +890,7 @@ frogs |>
 
 
 
-*Worked answer*
+**Q9** *Worked answer*
 
 
 
@@ -889,7 +904,7 @@ t.test(hatched_eggs ~ treatment,
 
 
 
-**Q10** *Explanation*
+**Q10B** *Explanation*
 
 
 When the absolute value of t is less than 1.96 we will fail to reject the null hypothesis at $\alpha = 0.05$, regardless of the degrees of freedom.
@@ -900,7 +915,7 @@ If we have more than five degrees of freedom, we will reject the null when the a
 
 
 
-*This may be controversial. Click for my thinking*
+**Q12** *This may be controversial. Click for my thinking*
 
 
 In practice, it is very unlikely that two population means are exactly equal. Even if the true difference is small, it is rarely zero. Statistical tests help us decide whether we have enough evidence to detect that difference. Not whether it exists at all.
@@ -935,7 +950,7 @@ In practice, it is very unlikely that two population means are exactly equal. Ev
 
 
 ```{=typst}
-#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
 ```
 
 
@@ -1026,7 +1041,7 @@ $$D = 1.12$$
 
 
 ```{=typst}
-#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
 ```
 
 
@@ -1043,16 +1058,19 @@ $$D = 1.12$$
 **C2**&nbsp;5.032;&nbsp;C;&nbsp;C
 
 
-****&nbsp;6;&nbsp;0.265 &ensp; **Q2**&nbsp;B &ensp; **Q3**&nbsp;B &ensp; **Q4**&nbsp;A &ensp; **Q5**&nbsp;B;&nbsp;C;&nbsp;A &ensp; **Q6**&nbsp;E;&nbsp;D;&nbsp;B;&nbsp;C &ensp; **Q8**&nbsp;D;&nbsp;A;&nbsp;B;&nbsp;C &ensp; **Q9**&nbsp;A &ensp; **Q10**&nbsp;F
+**Practice questions**
 
 
-*Explanation*
+**Q1a**&nbsp;6 &ensp; **Q1b**&nbsp;0.265 &ensp; **Q2**&nbsp;B &ensp; **Q3**&nbsp;B &ensp; **Q4**&nbsp;A &ensp; **Q5a**&nbsp;B &ensp; **Q5b**&nbsp;C &ensp; **Q5c**&nbsp;A &ensp; **Q6**&nbsp;E &ensp; **Q7a**&nbsp;D &ensp; **Q7b**&nbsp;B &ensp; **Q7c**&nbsp;C &ensp; **Q8a**&nbsp;D &ensp; **Q8b**&nbsp;A &ensp; **Q8c**&nbsp;B &ensp; **Q8d**&nbsp;C &ensp; **Q9**&nbsp;A &ensp; **Q10**&nbsp;F
+
+
+**Q1a** *Explanation*
 
 For 4 groups, the number of unique pairs is:
 $$\frac{k(k - 1)}{2} = \frac{4(3)}{2} = 6$$
 
 
-*Explanation*
+**Q1b** *Explanation*
 
 The probability of not incorrectly rejecting a true null is 0.95. To not falsely reject any true nulls we need six such successes. 
 $$0.95^6 \approx 0.735$$ 
@@ -1062,7 +1080,7 @@ $$1 - 0.735 = 0.265 $$
 
 
 
-**Q6** *Click here to see the plots if you couldn't fix the error*
+**Q7a** *Plots if you couldn't fix the error*
 
 
 
@@ -1204,7 +1222,7 @@ Let’s hone in on the comparisons with `p.adj` $< 0.05$ (i.e., where we reject 
 
 
 ```{=typst}
-#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
 ```
 
 
@@ -1255,7 +1273,6 @@ This question is asking about the correlation -- $r = \frac{cov_{xy}}{s_xs_y}$.
 **Q9** *Answer*
 
 
-::: warning
 Do not predict out of range!
 
 
@@ -1350,7 +1367,7 @@ pf(7.1,1,47,lower.tail = FALSE)
 
 
 ```{=typst}
-#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
 ```
 
 
@@ -1384,12 +1401,12 @@ pf(7.1,1,47,lower.tail = FALSE)
 
 
 ```{=typst}
-#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em); #show raw.where(block: true): set block(breakable: true)
 ```
 
 
 
-**Interactions in linear models: **Finding $\hat{Y_i}$****
+**Interactions in linear models: Finding $\hat{Y_i}$**
 
 
 **Q1**&nbsp;0.128 &ensp; **Q2**&nbsp;-0.071 &ensp; **Q3**&nbsp;0.58
@@ -1399,12 +1416,12 @@ pf(7.1,1,47,lower.tail = FALSE)
 
 
 
-\begin{aligned}
+$$\begin{aligned}
 \hat{Y}
 &= .1872 - (.0021\times 100) - (.2684 \times .5) + (.0057 \times 100 \times .5) \\
 &= 0.1872 - 0.2100 - 0.1342 + 0.2850 \\
 &= 0.1280
-\end{aligned}
+\end{aligned}$$
 
 
 
@@ -1413,12 +1430,12 @@ pf(7.1,1,47,lower.tail = FALSE)
 
 
 
-\begin{aligned}
+$$\begin{aligned}
 \hat{Y}
 &= .1872 - (.0021\times 30) - (.2684 \times 2.0) + (.0057 \times 30 \times 2.0) \\
 &= 0.1872 - 0.0630 - 0.5368 + 0.3420 \\
 &= -0.0706
-\end{aligned}
+\end{aligned}$$
 
 
 
@@ -1427,17 +1444,20 @@ pf(7.1,1,47,lower.tail = FALSE)
 
 
 
-\begin{aligned}
+$$\begin{aligned}
 \hat{Y}
 &= .1872 - (.0021\times 100) - (.2684 \times 2.0) + (.0057 \times 100 \times 2.0) \\
 &= 0.1872 - 0.2100 - 0.5368 + 1.1400 \\
 &= 0.5804
-\end{aligned}
+\end{aligned}$$
 
 
 
 
-**Q1**&nbsp;C &ensp; **Q2**&nbsp;4750 &ensp; **Q3**&nbsp;5418 &ensp; **Q4**&nbsp;4680 &ensp; **Q5**&nbsp;5485 &ensp; **Q6**&nbsp;C &ensp; **Q7**&nbsp;A &ensp; **Q8**&nbsp;D &ensp; **Q9**&nbsp;A;&nbsp;B &ensp; **Q10**&nbsp;A,&nbsp;B,&nbsp;C &ensp; **Q11**&nbsp;C &ensp; **Q12**&nbsp;B &ensp; **Q13**&nbsp;B &ensp; **Q14**&nbsp;A,&nbsp;C &ensp; **Q15**&nbsp;F
+**Practice questions**
+
+
+**Q1**&nbsp;C &ensp; **Q2**&nbsp;4750 &ensp; **Q3**&nbsp;5418 &ensp; **Q4**&nbsp;4680 &ensp; **Q5**&nbsp;5485 &ensp; **Q6**&nbsp;C &ensp; **Q7**&nbsp;A &ensp; **Q8**&nbsp;D &ensp; **Q9A**&nbsp;A &ensp; **Q9B**&nbsp;B &ensp; **Q10**&nbsp;A,&nbsp;B,&nbsp;C &ensp; **Q11**&nbsp;C &ensp; **Q12**&nbsp;B &ensp; **Q13**&nbsp;B &ensp; **Q14**&nbsp;A,&nbsp;C &ensp; **Q15**&nbsp;F
 
 
 **Q10** *Answer*

@@ -3,8 +3,8 @@
 ```{r}
 #| include: false
 PRINT_ROOT <- normalizePath("../..")
-source(file.path(PRINT_ROOT, "print/_figures.R"))
-ggplot2::theme_set(theme_book()); .use_book_plots()
+source(file.path(PRINT_ROOT, "print/_figures.R")); source(file.path(PRINT_ROOT, "print/_tables.R"))
+options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = FALSE); autoplot <- function(object, ...) if (inherits(object, "lm")) .diagnostics(object, nrow = 2, number = 3) else ggplot2::autoplot(object, ...); ggplot2::theme_set(theme_book()); .use_book_plots(); .register_tables()
 ```
 
 ```{=typst}
@@ -57,7 +57,6 @@ To see if you can transfer these ideas beyond the *Clarkia* example, let's use *
 #| echo: false
 #| message: false
 #| warning: false
-#| column: page-right
 iris_model <- lm(Petal.Length ~ Sepal.Length + Species, data = iris)
 iris_model 
 ```
@@ -176,7 +175,6 @@ B.  geom_lm_smooth()
 Here is the usual `summary()` output:
 
 ```{r}
-#| column: page-right
 summary(iris_model)
 ```
 
@@ -238,6 +236,7 @@ D.  Can I ignore the model assumptions?
 ### Post-hoc tests and adjusted means
 
 ```{r}
+#| message: true
 species_means <- emmeans::emmeans(iris_model, ~ Species)
 species_means
 ```

@@ -3,8 +3,8 @@
 ```{r}
 #| include: false
 PRINT_ROOT <- normalizePath("../..")
-source(file.path(PRINT_ROOT, "print/_figures.R"))
-ggplot2::theme_set(theme_book()); .use_book_plots()
+source(file.path(PRINT_ROOT, "print/_figures.R")); source(file.path(PRINT_ROOT, "print/_tables.R"))
+options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = FALSE); autoplot <- function(object, ...) if (inherits(object, "lm")) .diagnostics(object, nrow = 2, number = 3) else ggplot2::autoplot(object, ...); ggplot2::theme_set(theme_book()); .use_book_plots(); .register_tables()
 ```
 
 ```{=typst}
@@ -64,6 +64,14 @@ rils <- readr::read_csv(ril_link) |>
 ```{r}
 #| include: false
 source("../../_plot_style.R")
+library(webexercises)
+library(dplyr)
+library(ggplot2)
+library(broom)
+library(car)
+library(emmeans)
+library(knitr)
+data(penguins, package = "datasets")
 ```
 
 ## Practice questions {.unnumbered}
@@ -92,7 +100,6 @@ penguin_model <- lm(body_mass ~ sex + species + sex:species, data = penguins)
 ```
 
 ```{r}
-#| column: page-right
 penguin_additive_model    <- lm(body_mass ~ sex + species, data = penguins)
 penguin_interaction_model <- lm(body_mass ~ sex + species + sex:species, data = penguins)
 ```
@@ -132,7 +139,6 @@ D.  The proportion of males and females differs among species.
 
 ```{r}
 #| echo: false
-#| column: page-right
 coef(penguin_additive_model) |> 
   round() |> 
   t() |> 
@@ -160,7 +166,6 @@ coef(penguin_additive_model) |>
 
 ```{r}
 #| echo: false
-#| column: page-right
 coef(penguin_interaction_model) |> 
   round() |> 
   t() |> 
@@ -280,6 +285,7 @@ Consider the following output from [`emmeans()`](https://rvlenth.github.io/emmea
 
 
 ```{r}
+#| message: true
 #| echo: false
 emmeans(penguin_interaction_model, pairwise ~ sex)$contrasts
 ```
@@ -287,6 +293,7 @@ emmeans(penguin_interaction_model, pairwise ~ sex)$contrasts
 
 
 ```{r}
+#| message: true
 #| echo: false
 emmeans(penguin_interaction_model, pairwise ~ species)$contrasts
 ```

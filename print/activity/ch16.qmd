@@ -3,8 +3,8 @@
 ```{r}
 #| include: false
 PRINT_ROOT <- normalizePath("../..")
-source(file.path(PRINT_ROOT, "print/_figures.R"))
-ggplot2::theme_set(theme_book()); .use_book_plots()
+source(file.path(PRINT_ROOT, "print/_figures.R")); source(file.path(PRINT_ROOT, "print/_tables.R"))
+options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = FALSE); autoplot <- function(object, ...) if (inherits(object, "lm")) .diagnostics(object, nrow = 2, number = 3) else ggplot2::autoplot(object, ...); ggplot2::theme_set(theme_book()); .use_book_plots(); .register_tables()
 ```
 
 ```{=typst}
@@ -50,7 +50,7 @@ source("../../_plot_style.R")
 ## Visualizing two groups: Histogram Practice {.unnumbered}
 
 
-**C1)** **Before starting these questions, change the number or width of bins to find a reasonable "smoothing"**. 
+**Before starting these questions, change the number or width of bins to find a reasonable "smoothing"**. 
 
 **Q1.** Which of the following is **FALSE**?
 
@@ -65,7 +65,10 @@ D.  In both groups, the data are right skewed - with most genotypes receiving fe
 
 
 
-**Q3.** Visually approximate the binwidth for the data shown in [the figure online](https://yanivjb.github.io/biostats-book/book_sections/two_ts/2groupviz.html#fig-q).  `#blank`{=typst}
+**Q3.** Visually approximate the binwidth for the data shown in @fig-q.  `#blank`{=typst}
+
+![Use this snippet of the histogram to answer question three (left).](figs/fig-q-1.svg){#fig-q width=3.0in}
+
 
 
 ```{r}
@@ -85,7 +88,10 @@ source("../../_plot_style.R")
 ## Visualizing two groups: Density plot practice {.unnumbered}
 
 
-**C2)** **Use your R efforts and [the figure online](https://yanivjb.github.io/biostats-book/book_sections/two_ts/2groupviz.html#fig-q2) below to answer the following questions:**   
+**Use your R efforts and @fig-q2 below to answer the following questions:**   
+
+![Use these density plots to answer questions four through six, below.](figs/fig-q2-1.svg){#fig-q2 width=3.0in}
+
  
 **Q4.** `geom_density(adjust =0.3, alpha= 1)` makes
 
@@ -124,7 +130,7 @@ source("../../_common.R")
 
 ## Two-sample t-test: Testing the null of equal means {.unnumbered}
 
-**C3)** **Review:** Why do we multiply our p-value by two?
+**C1)** **Review:** Why do we multiply our p-value by two?
 
 A.  Because p-values from t-tests are biased to be too low
 B.  To capture both ways in which the data could deviate from the null
@@ -152,7 +158,7 @@ source("../../_plot_style.R")
 
 **SETUP:** *There are plenty of reasons to choose your partner carefully. In much of the biological world a key reason is "evolutionary fitness" - presumably organisms evolve to choose mates that will help them make more (or healthier) children. This could, for example, explain Kermit’s resistance in one of the more complex love stories of our time, as frogs and pigs are unlikely to make healthy children.*  
 
-*To evaluate this idea @swierk2019, identified a male's top choice out of two female wood frogs and then had them mate with the preferred or unpreferred female, and counted the number of hatched eggs.*
+*To evaluate this idea Swierk and Langkilde (2019), identified a male's top choice out of two female wood frogs and then had them mate with the preferred or unpreferred female, and counted the number of hatched eggs.*
 
 The R code below loads the data. It is meant to be loaded onto this console below too, but if something goes wrong, just paste this into your R console outside of this book
 
@@ -167,7 +173,6 @@ frogs <- read_csv(frog_link) |>
 
 ```{r}
 #| echo: false
-#| column: page-right
 datatable(frogs, options = list(pageLength = 4))
 ```
 
@@ -208,9 +213,9 @@ C.  Way more hatched eggs in the nonpreferred treatment
 
 
 ```{r}
-#| fig-width: 3.8
-#| fig-height: 2.1
-#| out-width: "3.8in"
+#| fig-width: 5.35
+#| fig-height: 2.2
+#| out-width: "5.35in"
 #| dev: svglite
 #| echo: false
 #| message: false
@@ -242,8 +247,8 @@ A + B  +
 **Q2.** Consider @fig-hists, above. Which plot is more useful to evaluate the normality assumption of the two sample t-test?
 
 
-A.  A) Both treatments combined.
-B.  B) Separate data by treatment.
+A.  Both treatments combined.
+B.  Separate data by treatment.
 C.  It depends, you should integrate information from both.
 D.  Neither plot is appropriate
 
@@ -343,8 +348,8 @@ E.  Even if statistically significant, this effect size would be practically neg
 **Q9.** Which values are NOT IN the 95% confidence interval of the difference (i.e. nonpreferred - preferred) select all that apply:
 
 
-A.  \-92
-B.  \-42
+A.  -92
+B.  -42
 C.  2
 D.  52
 E.  102

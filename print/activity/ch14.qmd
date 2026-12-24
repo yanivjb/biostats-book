@@ -3,8 +3,8 @@
 ```{r}
 #| include: false
 PRINT_ROOT <- normalizePath("../..")
-source(file.path(PRINT_ROOT, "print/_figures.R"))
-ggplot2::theme_set(theme_book()); .use_book_plots()
+source(file.path(PRINT_ROOT, "print/_figures.R")); source(file.path(PRINT_ROOT, "print/_tables.R"))
+options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = FALSE); autoplot <- function(object, ...) if (inherits(object, "lm")) .diagnostics(object, nrow = 2, number = 3) else ggplot2::autoplot(object, ...); ggplot2::theme_set(theme_book()); .use_book_plots(); .register_tables()
 ```
 
 ```{=typst}
@@ -65,10 +65,10 @@ gc_rils <- ril_data |>
 
 ## The Normal is Common: How Large Must a Sample Be for the Central Limit Theorem to Work? {.unnumbered}
 
-**C1)** For each of the populations below, use the app to find the smallest sample size (`n`) where the sampling distribution of the mean becomes approximately normal (i.e., the QQ plot is a straight line).
+For each of the populations below, use the app to find the smallest sample size (`n`) where the sampling distribution of the mean becomes approximately normal (i.e., the QQ plot is a straight line).
 
 
-**C2)** **Q1.** What is the minimum sample size for the **petal area** data?
+**Q1.** What is the minimum sample size for the **petal area** data?
 
 
 A.  2
@@ -80,7 +80,7 @@ D.  100
 
 
 
-**C3)** **Q2.**  What is the minimum sample size that allows us to reasonably approximate the **proportion hybrid** data with a normal distribution?
+**Q2.**  What is the minimum sample size that allows us to reasonably approximate the **proportion hybrid** data with a normal distribution?
 
 
 A.  2
@@ -92,7 +92,7 @@ D.  25
 
 
 
-**C4)** **Q3.** What is the minimum sample size for the highly skewed **pollinator visits** data?
+**Q3.** What is the minimum sample size for the highly skewed **pollinator visits** data?
 
 
 A.  2
@@ -129,7 +129,7 @@ gc_rils <- ril_data |>
 ## Normal Properties: Now let's play with this webapp to get more intuition for the normal distribution! {.unnumbered}
 
 
-**C5)** **Practice** What is the probability that a random draw from a normal distribution is between one and one and a half standard deviations greater than the mean? `#blank`{=typst}
+**C1)** **Practice** What is the probability that a random draw from a normal distribution is between one and one and a half standard deviations greater than the mean? `#blank`{=typst}
 
 
 

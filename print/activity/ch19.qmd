@@ -3,8 +3,8 @@
 ```{r}
 #| include: false
 PRINT_ROOT <- normalizePath("../..")
-source(file.path(PRINT_ROOT, "print/_figures.R"))
-ggplot2::theme_set(theme_book()); .use_book_plots()
+source(file.path(PRINT_ROOT, "print/_figures.R")); source(file.path(PRINT_ROOT, "print/_tables.R"))
+options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = FALSE); autoplot <- function(object, ...) if (inherits(object, "lm")) .diagnostics(object, nrow = 2, number = 3) else ggplot2::autoplot(object, ...); ggplot2::theme_set(theme_book()); .use_book_plots(); .register_tables()
 ```
 
 ```{=typst}
@@ -36,6 +36,16 @@ ggplot2::theme_set(theme_book()); .use_book_plots()
 ```{r}
 #| include: false
 source("../../_plot_style.R")
+library(webexercises)
+library(tidyr)
+library(dplyr)
+library(knitr)
+library(infer)
+library(ggplot2)
+ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+rils <- readr::read_csv(ril_link) |>
+  dplyr::filter(!is.na(prop_hybrid), !is.na(mean_visits))|>
+  dplyr::select( ril,   location, prop_hybrid, visits = mean_visits, petal_color)
 ```
 
 ## Practice questions {.unnumbered}
@@ -174,9 +184,9 @@ D.  Tricked you, we do care.
 
 
 ```{r}
-#| fig-width: 3.8
-#| fig-height: 2.1
-#| out-width: "3.8in"
+#| fig-width: 5.35
+#| fig-height: 3.8
+#| out-width: "5.35in"
 #| dev: svglite
 #| echo: false
 #| label: fig-diagnos
@@ -221,9 +231,9 @@ D.  Refit the model after removing the influential point or points, then compare
 
 
 ```{r}
-#| fig-width: 3.8
+#| fig-width: 5.35
 #| fig-height: 2.1
-#| out-width: "3.8in"
+#| out-width: "5.35in"
 #| dev: svglite
 #| echo: false
 #| label: fig-decomp

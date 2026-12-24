@@ -3,8 +3,8 @@
 ```{r}
 #| include: false
 PRINT_ROOT <- normalizePath("../..")
-source(file.path(PRINT_ROOT, "print/_figures.R"))
-ggplot2::theme_set(theme_book()); .use_book_plots()
+source(file.path(PRINT_ROOT, "print/_figures.R")); source(file.path(PRINT_ROOT, "print/_tables.R"))
+options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = FALSE); autoplot <- function(object, ...) if (inherits(object, "lm")) .diagnostics(object, nrow = 2, number = 3) else ggplot2::autoplot(object, ...); ggplot2::theme_set(theme_book()); .use_book_plots(); .register_tables()
 ```
 
 ```{=typst}
@@ -64,7 +64,8 @@ clarkia_hz <- read_csv(hz_link)|>
 ## ANOVA is a  linear model: Practice {.unnumbered}
 
 
-**C1)** #### Have a try! 
+
+**C1)**
 
 - **Squirrel Mountain (SM)** `#blank`{=typst}
 - **Site 6 (S6)** `#blank`{=typst}
@@ -101,9 +102,8 @@ clarkia_hz <- read_csv(hz_link)|>
 ## ANOVA is a  linear model: Changing reference levels {.unnumbered}
 
 
-**C2)** #### Have a try! 
 
-**Practice** From the output above, we see the mean biomass in the control is (write -99 for NA): `#blank`{=typst}
+**C2)** **Practice** From the output above, we see the mean biomass in the control is (write -99 for NA): `#blank`{=typst}
 
 
 **Practice.** In the new model, the value 0.494 represents:
@@ -159,6 +159,7 @@ https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/crabs.cs
 ```
 
 ```r
+# your R code
 ```
 
 ```{=typst}
@@ -209,6 +210,7 @@ E.  male major removed x male minor removed
 
 
 ```r
+# your R code
 ```
 
 
@@ -234,7 +236,6 @@ C.  A big concern, we must transform or try Welch's ANOVA
 
 ```{r}
 #| echo: false
-#| column: page-right
 #| label: fig-partition
 #| fig-cap: "Three panels (a–c) show body temperature measurements for individual crabs across four treatment groups. Points represent individual observations, horizontal colored segments indicate group means, and vertical black lines show deviations between observations and means or between means and the overall mean."
 #| fig-alt: "Three plots display body temperature values for four groups of crabs (distinguished by color). In each plot, individual data points are shown with a short horizontal line marking each group’s mean, and a single horizontal black line indicating the overall mean. **Panel a:** Vertical black lines connect each individual observation to its group mean. **Panel b:** Vertical black lines connect each individual observation directly to the overall mean. **Panel c:** vertical black lines connect each group mean to the overall mean."
@@ -364,35 +365,35 @@ F.  Plot 3 and Plot 4
  
 **Q8.a)** Estimates of model coefficients ONLY?
 
-A.  \*lm(y ~ x) |> anova()* OR *aov(y ~ x) |> summary()*
-B.  \*aov(y ~ x) |> TukeyHSD()*
-C.  \*lm(y ~ x)|> summary()* 
-D.  \*lm(y ~ x)*
+A.  `lm(y ~ x) |> anova()` or `aov(y ~ x) |> summary()`
+B.  `aov(y ~ x) |> TukeyHSD()`
+C.  `lm(y ~ x) |> summary()`
+D.  `lm(y ~ x)`
 
 
 **Q8.b)** An ANOVA table
 
-A.  \*lm(y ~ x) |> anova()* OR *aov(y ~ x) |> summary()*
-B.  aov(y ~ x) |> TukeyHSD()
-C.  lm(y ~ x)|> summary()
-D.  \*lm(y ~ x)*
+A.  `lm(y ~ x) |> anova()` or `aov(y ~ x) |> summary()`
+B.  `aov(y ~ x) |> TukeyHSD()`
+C.  `lm(y ~ x) |> summary()`
+D.  `lm(y ~ x)`
 
 
 
 **Q8.c)** Results of a post-hoc test (Note there are other post-hoc options too)
 
-A.  \*lm(y ~ x) |> anova()* OR *aov(y ~ x) |> summary()*
-B.  aov(y ~ x) |> TukeyHSD()
-C.  lm(y ~ x)|> summary() 
-D.  \*lm(y ~ x)*
+A.  `lm(y ~ x) |> anova()` or `aov(y ~ x) |> summary()`
+B.  `aov(y ~ x) |> TukeyHSD()`
+C.  `lm(y ~ x) |> summary()`
+D.  `lm(y ~ x)`
 
 
 **Q8.d)** Model coefficients and standard errors,  plus numerous potentially misleading p-values and t-values that should largely be ignored
 
-A.  \*lm(y ~ x) |> anova()* OR *aov(y ~ x) |> summary()*
-B.  aov(y ~ x) |> TukeyHSD()
-C.  lm(y ~ x)|> summary() 
-D.  \*lm(y ~ x)*
+A.  `lm(y ~ x) |> anova()` or `aov(y ~ x) |> summary()`
+B.  `aov(y ~ x) |> TukeyHSD()`
+C.  `lm(y ~ x) |> summary()`
+D.  `lm(y ~ x)`
 
 
 

@@ -1,6 +1,7 @@
 # Print edition
 
-Tested with Quarto 1.9.18 and 1.11.9. R packages beyond the book's own: qrcode, magick, yaml, fs.
+Covers Chapters 8 to 21 (Sections II and III). Tested with Quarto 1.9.18 and 1.11.9. R packages beyond the book's own:
+qrcode, magick, yaml, fs, svglite.
 
 `_quarto.yml` is now a few lines that select the web book by default. The web settings are
 unchanged, in `_quarto-web.yml`. `quarto render` builds the web book as before.
@@ -42,11 +43,19 @@ a page. The print build prints `NUMBER CHECK:` if a web number and a print numbe
 - A sound clip (chapter 12) gets a QR code.
 - QR codes: one per chapter (in the title: code, data and every link in the chapter), plus animations, web
   apps and videos. `skip-video:` in figures.yml leaves a video out.
-- `print/figures.yml`: figures to drop or resize; which frame of a GIF to print.
+- `print/figures.yml`: figures to drop or resize (practice-question figures too, for the activity book); which frame of a GIF to print.
 - `print/code-and-tables.yml`: for each code chunk, whether print shows the code, an excerpt, or only the result,
   with the reason and the learning goal it serves. Also table captions, column names and decimals.
   A chunk not listed prints its code if the chapter shows it openly on the web. The build prints `CODE CHECK:`
   for a chunk with no decision yet, or an entry that no longer matches any chunk.
+- Folded code ("Code" buttons on the web) prints only if its entry in `code-and-tables.yml` says `folded: true`.
+  The other keys an entry can have are explained at the top of that file.
+- Tables: `print/_tables.R` prints `kable()`, `gt()` and `datatable()` as plain book tables, in both books.
+- Diagnostic plots: `.diagnostics(model)` and `.leverage_plot(model)` in `print/_figures.R` stand in for `autoplot(model)` and `plot(model)`.
+- `wording:` in figures.yml: phrases that only make sense on the web page ("see margin") and what print says instead.
+  The chapters keep their own words.
+- `web-only:` in figures.yml: things that need a screen (a rollover plot, an app). Print shows a QR code, or a still picture
+  drawn by `print/web-pictures.R`.
 - A chunk result with one row prints as a line (`p_value = 0.302`) instead of a table.
 - Big figures float to the top or bottom of a page.
 

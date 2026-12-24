@@ -3,8 +3,8 @@
 ```{r}
 #| include: false
 PRINT_ROOT <- normalizePath("../..")
-source(file.path(PRINT_ROOT, "print/_figures.R"))
-ggplot2::theme_set(theme_book()); .use_book_plots()
+source(file.path(PRINT_ROOT, "print/_figures.R")); source(file.path(PRINT_ROOT, "print/_tables.R"))
+options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = FALSE); autoplot <- function(object, ...) if (inherits(object, "lm")) .diagnostics(object, nrow = 2, number = 3) else ggplot2::autoplot(object, ...); ggplot2::theme_set(theme_book()); .use_book_plots(); .register_tables()
 ```
 
 ```{=typst}
@@ -82,7 +82,10 @@ ril_data <- readr::read_csv(ril_link) |>
 
 ## Linear regression: Residuals {.unnumbered}
 
-**C2)** **CONCEPT CHECK** Looking at [the figure online](https://yanivjb.github.io/biostats-book/book_sections/linear_models/regression.html#fig-regression_1), visually estimate $e_3$ (the residual of point three in turquoise) `#blank`{=typst}  
+**C2)** **CONCEPT CHECK** Looking at @fig-regression_1, visually estimate $e_3$ (the residual of point three in turquoise) `#blank`{=typst}  
+
+![A scatterplot showing the relationship between petal area and proportion hybrid seeds. The highlighted point in turquoise marks plant 3, used as an example in the residual calculation. This point’s vertical distance from the regression line represents its residual.](figs/fig-regression_1-1.svg){#fig-regression_1 width=4.4in}
+
 
 
 

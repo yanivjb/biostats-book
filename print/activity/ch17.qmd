@@ -3,8 +3,8 @@
 ```{r}
 #| include: false
 PRINT_ROOT <- normalizePath("../..")
-source(file.path(PRINT_ROOT, "print/_figures.R"))
-ggplot2::theme_set(theme_book()); .use_book_plots()
+source(file.path(PRINT_ROOT, "print/_figures.R")); source(file.path(PRINT_ROOT, "print/_tables.R"))
+options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = FALSE); autoplot <- function(object, ...) if (inherits(object, "lm")) .diagnostics(object, nrow = 2, number = 3) else ggplot2::autoplot(object, ...); ggplot2::theme_set(theme_book()); .use_book_plots(); .register_tables()
 ```
 
 ```{=typst}
@@ -180,9 +180,9 @@ glimpse(clarkia_s22_hz)
 
 
 ```{r}
-#| fig-width: 3.8
+#| fig-width: 5.35
 #| fig-height: 2.1
-#| out-width: "3.8in"
+#| out-width: "5.35in"
 #| dev: svglite
 #| echo: false
 #| label: fig-devs2 

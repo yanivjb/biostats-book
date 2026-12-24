@@ -3,8 +3,8 @@
 ```{r}
 #| include: false
 PRINT_ROOT <- normalizePath("../..")
-source(file.path(PRINT_ROOT, "print/_figures.R"))
-ggplot2::theme_set(theme_book()); .use_book_plots()
+source(file.path(PRINT_ROOT, "print/_figures.R")); source(file.path(PRINT_ROOT, "print/_tables.R"))
+options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = FALSE); autoplot <- function(object, ...) if (inherits(object, "lm")) .diagnostics(object, nrow = 2, number = 3) else ggplot2::autoplot(object, ...); ggplot2::theme_set(theme_book()); .use_book_plots(); .register_tables()
 ```
 
 ```{=typst}
@@ -86,7 +86,7 @@ library(tidyr)
 ## t: Experiments: R packages and websites for power planning {.unnumbered}
 
 
-**C2)** **Now try this yourself.** Use the web-R environment below (which has `presize` loaded) to compare the precision of our underpowered study of 60 pairs, using the same Cohen's *d* as above.
+**Now try this yourself.** Use the web-R environment below (which has `presize` loaded) to compare the precision of our underpowered study of 60 pairs, using the same Cohen's *d* as above.
 
 
 ```{=typst}
@@ -104,12 +104,12 @@ prec_mean(mean        = ,
 ```
 
 ```{=typst}
-], [#qr-note("qr/practice-t.png", "Run it online")])
+], [#qr-note("qr/try-t_experiments.png", "Run it online")])
 ```
 
 
 
-**C3)** With 270 pairs, the width of the 95% CI is 0.32 − 0.08 = 0.24. Now find the width of the 95% CI from our *original* design (n = 60).
+With 270 pairs, the width of the 95% CI is 0.32 − 0.08 = 0.24. Now find the width of the 95% CI from our *original* design (n = 60).
 
 **Q1)** What is the width of the 95% CI at n = 60? `#blank`{=typst}
 
@@ -183,9 +183,9 @@ D.  The difference between the parameter and its null value, standardized by the
 ### Part 2: Example
 
 ```{r}
-#| fig-width: 3.8
-#| fig-height: 2.1
-#| out-width: "3.8in"
+#| fig-width: 3.4
+#| fig-height: 4
+#| out-width: "3.4in"
 #| dev: svglite
 #| echo: false
 #| message: false
@@ -264,7 +264,6 @@ include_url("https://www.youtube.com/embed/FQaSRKP8Dho?si=iUzw0axcFnCypJkQ")
 
 ```{r}
 #| echo: false
-#| column: margin
 #| message: false
 #| warning: false
 library(stringr);  library(dplyr); library(readr); library(ggplot2)
