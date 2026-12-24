@@ -1,11 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 19. Regression</title>
-<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>19. Regression</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small chapter">
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
-<header><h1>Chapter 19. Regression: code and data</h1>
-<p class="get"><b>regression.R:</b> <a href="regression.R" download>Download</a> &middot; <a href="../book_sections/regression.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/reg1</p></header>
+<header><h1>19. Regression</h1>
+<p class="get"><a href="../book_sections/regression.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/reg1</p>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
-<h2>Load packages and data</h2>
+<figure class="lead">
+<img src="https://imgs.xkcd.com/comics/linear_regression.png" alt="Two-panel xkcd comic. The top panel shows a scatterplot of black points with a very shallow upward red regression line and the label R squared equals 0.06. The points are widely scattered, so the trend is weak. The bottom panel shows the same scatterplot, but red lines connect selected points into a made-up constellation labeled REXTHOR, THE DOG-BEARER. Caption below the panel: &quot;I don't trust linear regressions when it's harder to guess the direction of the correlation from the scatterplot than to find new constellations on it.&quot;" onerror="this.onerror=null;this.src='../figs/linear_models/linear_regression/rexthor.png'">
+<figcaption><a href="https://xkcd.com/1725/">This cartoon is adapted from xkcd</a>. The original rollover text says: ” The 95% confidence interval suggests Rexthor’s dog could also be a cat, or possibly a teapot.”. See <a href="https://www.explainxkcd.com/wiki/index.php/1725:_Linear_Regression">this link</a> for a more detailed explanation.</figcaption>
+</figure>
+<section id="data">
+<h2>Data and code</h2>
+<div class="set" data-file="clarkia_rils"><b>Clarkia RILs</b></div>
+<div class="set" data-file="foot"><b>Height and foot length</b></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 library(infer)
 library(broom)
@@ -24,15 +32,17 @@ set.seed(11)
 outlier_point &lt;- slice_sample(tibble(x = c(rnorm(11)), y = c(rnorm(10),-3)),prop = 1)
 highleverage_point &lt;-slice_sample( tibble(x = c(rnorm(10),4), y = rnorm(11)),prop = 1)
 influential_point &lt;- tibble(x = c(rnorm(10),4), y = c(rnorm(10),-3))</code></pre></div>
-<h2>Why not an ANOVA?</h2>
+<p class="get"><b>The chapter&rsquo;s R code:</b> <a href="regression.R" download>Download regression.R</a></p>
+<details class="all-code"><summary>Look at the code</summary>
+<h3>Why not an ANOVA?</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>qual_model &lt;- lm(prop_hybrid ~ petal_area_quartile, data = gc_rils)
 coef(qual_model)
 anova(qual_model)</code></pre></div>
-<h2>The answer: A linear regression!</h2>
+<h3>The answer: A linear regression!</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>linear_model &lt;- lm(prop_hybrid ~ petal_area_mm, data = gc_rils)
 coef(linear_model)
 anova(linear_model)</code></pre></div>
-<h2>Example: Petal area predicts  proportion hybrid seeds</h2>
+<h3>Example: Petal area predicts  proportion hybrid seeds</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(gc_rils, aes(x = petal_area_mm, y = prop_hybrid))+
   geom_point(alpha = .5)+
   geom_smooth(method = "lm", se = FALSE)</code></pre></div>
@@ -40,48 +50,48 @@ anova(linear_model)</code></pre></div>
   summarise(covariance  = cov(petal_area_mm,  prop_hybrid),
             correlation = cor(petal_area_mm,  prop_hybrid),
             slope       = covariance / var(petal_area_mm))</code></pre></div>
-<h2>The correlation as the standardized regression coefficient</h2>
+<h3>The correlation as the standardized regression coefficient</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt; 
   mutate(Z_petal  = (petal_area_mm - mean(petal_area_mm))/ sd(petal_area_mm),
          Z_hybrid = (prop_hybrid - mean(prop_hybrid))/ sd(prop_hybrid))|&gt;
   summarise(standardized_covariance  = cov(Z_petal,  Z_hybrid),
             standardized_correlation = cor(Z_petal,  Z_hybrid),
             standardized_slope       = standardized_covariance / var(Z_petal))</code></pre></div>
-<h2>Linear regression in R</h2>
+<h3>Linear regression in R</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm, data = gc_rils)</code></pre></div>
-<h2>Residuals</h2>
+<h3>Residuals</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 
 lm(prop_hybrid ~ petal_area_mm, data = gc_rils) |&gt;
   augment()</code></pre></div>
-<h2>Evaluating if data meet assumptions.</h2>
+<h3>Evaluating if data meet assumptions.</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 hybrid_lm &lt;- lm(prop_hybrid ~ petal_area_mm, data = gc_rils)
 augmented_hybrid_lm &lt;- augment(hybrid_lm)</code></pre></div>
-<h2>Evaluating linearity with the residual vs fitted plot</h2>
+<h3>Evaluating linearity with the residual vs fitted plot</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Code for residuals vs fitted plot
 ggplot(augmented_hybrid_lm,  aes(x = .fitted, y = .resid)) +
   geom_point()+
   geom_smooth(se = FALSE) </code></pre></div>
-<h2>Evaluating homoscedasticity with the Scale-Location plot</h2>
+<h3>Evaluating homoscedasticity with the Scale-Location plot</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Code for Scale-Location plot
 ggplot(augmented_hybrid_lm,  aes(x = .fitted, y = sqrt(abs(.std.resid)))) +
   geom_point()+
   geom_smooth(se = FALSE) </code></pre></div>
-<h2>Evaluating normality of residuals with a QQ plot</h2>
+<h3>Evaluating normality of residuals with a QQ plot</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Code for Normal QQ plot
 augmented_hybrid_lm |&gt;
   ggplot( aes(sample = .resid)) +
   geom_qq()+
   geom_qq_line() </code></pre></div>
-<h2>Easily making all of these plots at once</h2>
+<h3>Easily making all of these plots at once</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(ggfortify)
 autoplot(hybrid_lm,nrow = 1) # or plot(hybrid_lm)</code></pre></div>
-<h2>Uncertainty of parameter estimates</h2>
+<h3>Uncertainty of parameter estimates</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(gc_rils , aes(x = petal_area_mm, y = prop_hybrid))+
   geom_point() +
   geom_smooth(method = "lm")</code></pre></div>
-<h2>Uncertainty in the slope</h2>
+<h3>Uncertainty in the slope</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>augmented_hybrid_lm |&gt;
     summarise(slope    = (hybrid_lm |&gt; coef())[[2]],
               n        = n(),
@@ -90,7 +100,7 @@ autoplot(hybrid_lm,nrow = 1) # or plot(hybrid_lm)</code></pre></div>
               SE_b     = (1/sqrt(n-2))*(sd(.resid)/sd(petal_area_mm)) ,
               lower_95 = slope - crit_t * SE_b,
               upper_95 = slope + crit_t * SE_b)</code></pre></div>
-<h2>Uncertainty in the intercept</h2>
+<h3>Uncertainty in the intercept</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>augmented_hybrid_lm |&gt;
     summarise(intercept= (hybrid_lm |&gt; coef())[[1]],
               n        = n(),
@@ -103,12 +113,12 @@ autoplot(hybrid_lm,nrow = 1) # or plot(hybrid_lm)</code></pre></div>
               lower_95 = intercept - crit_t * SE_a,
               upper_95 = intercept + crit_t * SE_a)|&gt;
   dplyr::select(-s_e, -s_x, -x_bar)</code></pre></div>
-<h2>Having R calculate our uncertainty</h2>
+<h3>Having R calculate our uncertainty</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>tidy(hybrid_lm, conf.int = TRUE, conf.level = 0.95)|&gt;
   dplyr::select(-p.value)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>confint(hybrid_lm)
 summary(hybrid_lm)</code></pre></div>
-<h2>Bootstrap-based uncertainty</h2>
+<h3>Bootstrap-based uncertainty</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
 boot_regression &lt;- gc_rils |&gt;
   specify(prop_hybrid ~ petal_area_mm) |&gt;
@@ -119,7 +129,7 @@ boot_regression &lt;- gc_rils |&gt;
   summarise(se = sd(estimate), 
             lower_95_CI = quantile(estimate, prob = 0.025),
             upper_95_CI = quantile(estimate, prob = 0.975)) </code></pre></div>
-<h2>Does the slope differ from zero?</h2>
+<h3>Does the slope differ from zero?</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>hybrid_lm &lt;- lm(prop_hybrid ~ petal_area_mm, data = gc_rils)
 slope     &lt;- coef(hybrid_lm)["petal_area_mm"]
 
@@ -131,9 +141,9 @@ hybrid_lm                                                     |&gt;
             abs_t        = abs(slope / se),
             df           = n() - 2,
             p            = 2 * pt(abs_t, df = df, lower.tail = FALSE))</code></pre></div>
-<h2>Interpreting R's output</h2>
+<h3>Interpreting R's output</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>tidy(hybrid_lm)</code></pre></div>
-<h2>Does the model explain more variation than we would expect under the null?</h2>
+<h3>Does the model explain more variation than we would expect under the null?</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>hybrid_anova &lt;- hybrid_lm                                     |&gt;
     augment()                                                 |&gt;
     summarise(ss_model = sum( (mean(prop_hybrid)-.fitted)^2),
@@ -151,11 +161,11 @@ hybrid_lm                                                     |&gt;
   dplyr::select(ss_model, ss_error)     |&gt;
   mutate(ss_total = ss_model + ss_error,
          R2 = ss_model / ss_total)</code></pre></div>
-<h2>R's anova() table</h2>
+<h3>R's anova() table</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>anova(hybrid_lm)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>anova(hybrid_lm) |&gt;
   tidy()</code></pre></div>
-<h2>Permutation based NHST</h2>
+<h3>Permutation based NHST</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
 perm_dist &lt;- gc_rils|&gt;
     specify(prop_hybrid ~ petal_area_mm) |&gt; 
@@ -166,13 +176,13 @@ perm_dist &lt;- gc_rils|&gt;
 perm_dist |&gt;
     mutate(as_or_more = abs(stat) &gt;= abs(slope))|&gt;
     summarise(p_value = mean(as_or_more))</code></pre></div>
-<h2>Identifying extreme points with augment()</h2>
+<h3>Identifying extreme points with augment()</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>extreme_example &lt;- lm(y ~ x, data = influential_point)
 augment(extreme_example)</code></pre></div>
-<h2>Identifying extreme points with plot() or autoplot()</h2>
+<h3>Identifying extreme points with plot() or autoplot()</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>extreme_example &lt;- lm(y ~ x, data = influential_point)
 plot(extreme_example, which = 5)</code></pre></div>
-<h2>An extreme example</h2>
+<h3>An extreme example</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Loading the data and libraries
 library(readr)
 library(ggplot2)
@@ -202,21 +212,21 @@ lm( height ~ foot , data = shoe_data)  |&gt;
 lm( height ~ foot , data = slice(shoe_data , -28))  |&gt; 
   coef() |&gt; 
   round(digits = 3)</code></pre></div>
-<h2>Step 1: Plot the data</h2>
+<h3>Step 1: Plot the data</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(gc_rils, aes(x = petal_area_mm, y = prop_hybrid)) +
   geom_point() +
   geom_smooth(method = "lm", se = TRUE)</code></pre></div>
-<h2>Step 2: Build a model</h2>
+<h3>Step 2: Build a model</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>hybrid_lm &lt;- lm(prop_hybrid ~ petal_area_mm, data = gc_rils)</code></pre></div>
-<h2>Step 3: Extract estimates and uncertainty</h2>
+<h3>Step 3: Extract estimates and uncertainty</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>summary(hybrid_lm)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>tidy(hybrid_lm, conf.int = TRUE)</code></pre></div>
-<h2>Step 4: Generate diagnostic plots</h2>
+<h3>Step 4: Generate diagnostic plots</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>plot(hybrid_lm)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>par(mfrow = c(2, 2))
 plot(hybrid_lm)      # make base r plots 2x2
 par(mfrow = c(1, 1)) # reset layout</code></pre></div>
-<h2>Bootstrap based Uncertainty</h2>
+<h3>Bootstrap based Uncertainty</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>boot_dist &lt;- gc_rils |&gt;
   specify(prop_hybrid ~ petal_area_mm) |&gt; 
   generate(reps = 10000, type = "bootstrap") |&gt;
@@ -224,7 +234,7 @@ par(mfrow = c(1, 1)) # reset layout</code></pre></div>
 
 boot_dist |&gt;
   get_confidence_interval(level = 0.95, type = "percentile")</code></pre></div>
-<h2>Permutation based NHST</h2>
+<h3>Permutation based NHST</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
 perm_dist &lt;- gc_rils |&gt;
   specify(prop_hybrid ~ petal_area_mm) |&gt;
@@ -237,7 +247,43 @@ obs_slope &lt;- coef(hybrid_lm)["petal_area_mm"]
 perm_dist |&gt;
   mutate(as_or_more_extreme = abs(stat) &gt;= abs(obs_slope)  )|&gt;
   summarise(p_value = mean(as_or_more_extreme))</code></pre></div>
-<h2>Links in this chapter</h2>
+</details>
+</section>
+<section id="try">
+<h2>Try it</h2>
+<div class="open" id="reg2"><h3>An extreme example</h3>
+<p><a class="button" href="../book_sections/regression/regression_caveats.html#fig-shoe-outlier">Try the live plot</a></p></div>
+<div class="open" id="reg3"><h3>Attenuation: The effect of measurement error:</h3>
+<p>Gray points show the original data. Black points show the measured data after adding error to <em>x</em>. The dashed gray line is the true relationship; the red line is the regression line fit to the measured data. As measurement error in <em>x</em> increases, the fitted slope is pulled toward zero.</p>
+<p><a class="button" href="../book_sections/regression/regression_caveats.html#x-error-demo">Try the live plot</a></p></div>
+<div class="open" id="reg4"><h3>Attenuation: The effect of measurement error:</h3>
+<p>Gray points show the original data. Black points show the measured data after adding error to <em>y</em>. The dashed gray line is the true relationship; the red line is the regression line fit to the measured data. Measurement error in <em>y</em> makes the relationship noisier, but the fitted slope is not systematically pulled toward zero.</p>
+<p><a class="button" href="../book_sections/regression/regression_caveats.html#yerr2-demo">Try the live plot</a></p></div>
+</section>
+<section id="resources">
+<h2>Resources</h2>
+<p><strong>Videos:</strong></p>
+<ul>
+<li><p><a href="https://www.youtube.com/watch?v=hdSHXdprzBg">Use Regression Formulas - What does R SY / SX mean?</a>, <a href="https://www.youtube.com/watch?v=IMjrEeeDB-Y">What does r squared tell us? What does it all mean</a>, <a href="https://www.youtube.com/watch?v=ef94Hjfu110">Interpret Slope and intercept</a>, and <a href="https://www.youtube.com/watch?v=427RxJ0lgwE">Leverage Influence</a>. From <a href="https://www.youtube.com/@MrNystrom">MrNystrom</a> – the same guy who brought you “sampling distributions.”</p></li>
+<li><p><a href="https://www.youtube.com/watch?v=WWqE7YHR4Jc">Simple Linear Regression</a>, a video introduction to fitting and interpreting a regression line from Crash Course Statistics.</p></li>
+</ul>
+<p><strong>Interactive resources:</strong></p>
+<ul>
+<li><a href="https://phet.colorado.edu/sims/html/least-squares-regression/latest/least-squares-regression_all.html">Least-Squares Regression</a>, from PhET Interactive Simulations. Drag points around and watch how the fitted line, residuals, and least-squares criterion change.</li>
+</ul>
+<p><strong>Readings:</strong></p>
+<ul>
+<li><p><a href="https://openintro-ims.netlify.app/inf-model-slr">Inference for linear regression with a single predictor</a>, from OpenIntro Introduction to Modern Statistics (<span class="citation" data-cites="cetinkayarundel2024">Çetinkaya-Rundel &amp; Hardin (2024)</span>). This is a useful follow-up for reviewing confidence intervals, hypothesis tests, and assumptions for simple linear regression.</p></li>
+<li><p><a href="https://moderndive.com/5-regression.html">Basic Regression</a>, from <em>ModernDive</em> (<span class="citation" data-cites="ismay2019">Ismay et al. (2025)</span>). This chapter gives a tidyverse-friendly introduction to regression using <code>ggplot2</code>, <code>lm()</code>, and model interpretation.</p></li>
+<li><p><a href="https://datasciencebook.ca/regression2.html#overview-7">Regression II: Linear Regression</a>, from <em>Data Science: A First Introduction</em>. This chapter frames regression as a prediction tool and discusses model fit, outliers, and interpretation.</p></li>
+<li><p><a href="https://psyteachr.github.io/handyworkbook/simple-linear-regression.html">Simple Linear Regression</a>, from <em>A Handy Workbook for Research Methods &amp; Statistics</em>. This is a hands-on R-based walk-through of fitting and interpreting simple linear models.</p></li>
+<li><p><a href="https://www.kellerbiostat.com/introregression/mlr">Multiple Linear Regression Model</a>, from Keller Biostat. This resource looks ahead to regression models with more than one explanatory variable.</p></li>
+</ul>
+<p><strong>Cautionary tales:</strong></p>
+<ul>
+<li><a href="https://languagelog.ldc.upenn.edu/nll/?p=20433">Statistical cognition in the media</a>, from Language Log. A useful example of why statistical claims in public writing need careful interpretation.</li>
+</ul>
+<details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://allisonhorst.com/linear-regression-dragons">Allison Horst</a></li>
 <li><a href="https://broom.tidymodels.org/">broom</a></li>
@@ -256,7 +302,22 @@ perm_dist |&gt;
 <li><a href="https://observablehq.com/@tophtucker/recreating-ostlings-regression-visualizations">blog post</a></li>
 <li><a href="https://psyteachr.github.io/handyworkbook/spearman-correlation.html">Spearman's rho</a></li>
 </ul>
+</details>
+</section>
+<section id="questions">
+<h2>Practice questions</h2>
+<p><a class="button" href="../book_sections/regression/regression_summary.html#regression_summary_practice-questions">Answer them in the book</a></p>
+</section>
 </main>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) });
+// An R box loads when it is opened. A QR code for a box opens it.
+document.querySelectorAll('.rbox').forEach(d => d.addEventListener('toggle', () => { const f = d.querySelector('iframe'); if (!d.open || f.src) return;
+  f.onload = () => { try { const p = f.contentDocument, s = p.createElement('style'); s.textContent = '.book-bar, #title-block-header .subtitle { display: none !important } #quarto-content { padding-top: 0 !important }'; p.head.append(s);
+    const m = p.querySelector('main'), fit = () => { f.style.height = Math.max(400, Math.ceil(m.getBoundingClientRect().bottom + f.contentWindow.scrollY) + 40) + 'px' }; new ResizeObserver(fit).observe(m); fit() } catch {} };
+  f.src = f.dataset.src }));
+const go = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d) { if (d.matches('details')) d.open = true; d.scrollIntoView() } };
+addEventListener('hashchange', go); addEventListener('load', go);
+</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

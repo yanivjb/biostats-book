@@ -1,11 +1,18 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 13. Linear Models</title>
-<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>13. Linear Models</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small chapter">
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
-<header><h1>Chapter 13. Linear Models: code and data</h1>
-<p class="get"><b>linear_models.R:</b> <a href="linear_models.R" download>Download</a> &middot; <a href="../book_sections/linear_models.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/lin1</p></header>
+<header><h1>13. Linear Models</h1>
+<p class="get"><a href="../book_sections/linear_models.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/lin1</p>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#watch">Animations and videos</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
-<h2>Load packages and data</h2>
+<figure class="lead">
+<img src="../figs/summarizing_data/linear_models/t_rex_evolution.png" alt="A cartoon graph showing the number of T. rex limbs over time. 150 million years ago, T. rex had 4 limbs. By the time of extinction (~65 million years ago), it had &quot;barely more than 2&quot; limbs. A dashed line extrapolates this trend to today, humorously predicting a limbless, snake-like T. rex. Caption reads: &quot;If T. rex hadn't gone extinct (Linear Extrapolation).&quot;" width="1576" height="1484">
+<figcaption>If you keep extrapolating from data T. rex will evolve into an absurd modern-day, snake-like dinosaur. <a href="https://xkcd.com/3042/">This cartoon is adapted from xkcd</a>. The original rollover text says: “Unfortunately, body size and bite force continue to increase”. See <a href="https://www.explainxkcd.com/wiki/index.php/3042:_T._Rex_Evolution">this link</a> for a more detailed explanation.</figcaption>
+</figure>
+<section id="data">
+<h2>Data and code</h2>
+<div class="set" data-file="clarkia_rils"><b>Clarkia RILs</b></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 library(broom)
 
@@ -19,22 +26,24 @@ gc_rils &lt;- ril_data |&gt;
   filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))|&gt;
   select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm,visited )|&gt;
   mutate(log10_petal_area_mm = log10(petal_area_mm))</code></pre></div>
-<h2>The lm() function in R</h2>
+<p class="get"><b>The chapter&rsquo;s R code:</b> <a href="linear_models.R" download>Download linear_models.R</a></p>
+<details class="all-code"><summary>Look at the code</summary>
+<h3>The lm() function in R</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ 1, data = gc_rils)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
   summarise(mean_p_hyb = mean(prop_hybrid, na.rm=TRUE))</code></pre></div>
-<h2>Use augment() to show residuals (and more!)</h2>
+<h3>Use augment() to show residuals (and more!)</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 lm(prop_hybrid ~ 1, data = gc_rils)     |&gt;
   augment()                             |&gt;
   select(prop_hybrid, .fitted, .resid)</code></pre></div>
-<h2>Calculating SS_residual from augment() output</h2>
+<h3>Calculating SS_residual from augment() output</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 lm(prop_hybrid ~ 1, data = gc_rils)        |&gt;
  augment()                |&gt;
  mutate(sq_resid=.resid^2)|&gt;
  summarise(SS=sum(sq_resid))</code></pre></div>
-<h2>The standard deviation again?</h2>
+<h3>The standard deviation again?</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ 1, data = gc_rils)        |&gt;
  augment()                |&gt;
  mutate(sq_resid=.resid^2)|&gt;
@@ -43,14 +52,14 @@ lm(prop_hybrid ~ 1, data = gc_rils)        |&gt;
            sd_resid = sqrt(SS_resid / (n - 1)))</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ 1, data = gc_rils) |&gt;
   sigma()</code></pre></div>
-<h2>Building a model with lm()</h2>
+<h3>Building a model with lm()</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_color, data = gc_rils)</code></pre></div>
-<h2>Predicted values are simply conditional means!</h2>
+<h3>Predicted values are simply conditional means!</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils                                             |&gt;
   filter(!is.na(petal_color) , !is.na(prop_hybrid)) |&gt;
   group_by(petal_color)                             |&gt;
   summarise(mean_prop_hybrid = mean(prop_hybrid))</code></pre></div>
-<h2>Residual Sum of Squares &amp; Residual Standard Deviation</h2>
+<h3>Residual Sum of Squares &amp; Residual Standard Deviation</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 library(dplyr)
 lm(prop_hybrid ~ petal_color, data = gc_rils)         |&gt;
@@ -64,13 +73,13 @@ lm(prop_hybrid ~ petal_color, data = gc_rils)         |&gt;
             sd_resid = sqrt(SS_resid / (n - 2)))</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_color, data = gc_rils)         |&gt;
   sigma()</code></pre></div>
-<h2>Using the lm() function</h2>
+<h3>Using the lm() function</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm, data = gc_rils)</code></pre></div>
-<h2>Residuals with lm()|&gt;augment() pipeline</h2>
+<h3>Residuals with lm()|&gt;augment() pipeline</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 lm(prop_hybrid ~ petal_area_mm, data = gc_rils)         |&gt;
   augment()        </code></pre></div>
-<h2>Residual Sum of Squares &amp; Residual Standard Deviation</h2>
+<h3>Residual Sum of Squares &amp; Residual Standard Deviation</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm, data = gc_rils)       |&gt;
   augment()                                           |&gt;
   mutate(sq_resid=.resid^2)|&gt;
@@ -79,9 +88,9 @@ lm(prop_hybrid ~ petal_area_mm, data = gc_rils)         |&gt;
             sd_resid = sqrt(SS_resid / (n - 2)))</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm, data = gc_rils)         |&gt;
   sigma()</code></pre></div>
-<h2>General Linear models in R</h2>
+<h3>General Linear models in R</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm + petal_color, data = gc_rils)</code></pre></div>
-<h2>A worked example and challenge questions</h2>
+<h3>A worked example and challenge questions</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># prediction for i = 1
 # prediction = intercept + slope * petal area + effect of white * white (1) or pink(0)
 y_1_pred &lt;- -0.0914 + 0.00576 * 44 - 0.2392 * 1       
@@ -92,14 +101,14 @@ y_1_pred
 # Residual equals observation minus prediction 
 # So the residual for individual 1 is (the observed value is 0, from the table above)
 0 - y_1_pred </code></pre></div>
-<h2>residual for i = 3</h2>
+<h3>residual for i = 3</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Prediction for i = 3
 # b0   + b1 * petal area + b2 * white
 -0.0914 + 5.76e-3 * 51.7 #   no b2 because it is pink  
 
 # Residual for ind i = 3
 0.25 - (-0.0914 + 5.76e-3 * 51.7)</code></pre></div>
-<h2>Residual Sum of Squares &amp; Residual Standard Deviation</h2>
+<h3>Residual Sum of Squares &amp; Residual Standard Deviation</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm + petal_color, data = gc_rils)  |&gt;
   augment()                                                    |&gt;
   mutate(sq_resid=.resid^2)                                    |&gt;
@@ -108,13 +117,60 @@ y_1_pred
             sd_resid = sqrt(SS_resid / (n - 3))) # three parameters to estimate</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm + petal_color, data = gc_rils)         |&gt;
   sigma()</code></pre></div>
-<h2>Links in this chapter</h2>
+</details>
+</section>
+<section id="watch">
+<h2>Animations and videos</h2>
+<figure id="lin3">
+<img src="../figs/summarizing_data/linear_models/mean_combined.gif" alt="The animation shows three panels. In the left panel, observed data points are connected to a horizontal line representing the proposed mean, colored by the difference in the  sum of squared residuals from the minimum. The center panel shows a square whose area reflects the total sum of squared residuals. The right panel plots the sum of squared residuals against proposed mean values, with a moving point indicating the current proposed mean. The animation illustrates that the mean is the value that minimizes the sum of squared residuals." loading="lazy" width="1280" height="480">
+<figcaption><strong>The mean minimizes the sum of squared residuals:</strong> The <em>left panel</em> shows the observed data points connected to proposed means (shown as a horizontal line), with colors indicating how much the sum of squared residuals differs from the minimum sum of squared residuals. The <em>center panel</em> visualizes the total squared error geometrically. The <em>right panel</em> shows the sum of squared residuals as a function of proposed mean values, with the current proposed mean highlighted with a point. The proposed value that minimizes the sum of squared residuals equals the arithmetic mean.</figcaption>
+</figure>
+<figure id="lin5">
+<img src="../figs/summarizing_data/linear_models/slope_combined.gif" alt="Three-panel animation showing how slope affects residual error. In the left panel, data points are plotted with a regression line of varying slope. Vertical lines indicate residuals, colored by total squared error. The center panel displays a square whose area represents the sum of squared residuals for the current slope. The right panel plots slope versus sum of squared residuals, with a moving point showing the current slope. The animation reveals that one particular slope minimizes the sum of squared residuals." loading="lazy" width="1280" height="480">
+<figcaption><strong>The slope minimizes the sum of squared residuals:</strong> The <em>left panel</em> shows observed data points along with a proposed regression line. Vertical lines connect each point to its predicted value, illustrating residuals. The color of the line corresponds to the total residual sum of squares. The <em>center panel</em> visualizes the total squared error as a square whose area reflects the sum of squared residuals. The <em>right panel</em> plots the sum of squared residuals as a function of the proposed slope, with a moving point highlighting the current slope value. The slope that minimizes the sum of squared residuals defines the best-fitting line.</figcaption>
+</figure>
+</section>
+<section id="try">
+<h2>Try it</h2>
+<div class="open" id="lin2"><h3>Visualizing and Calculating Residuals</h3>
+<p><a class="button" href="../book_sections/linear_models/resids.html#fig-plotly">Try the live plot</a></p></div>
+<div class="open" id="lin4"><h3>Residuals</h3>
+<p><a class="button" href="../book_sections/linear_models/lm_cat_pred.html#fig-plotly_color">Try the live plot</a></p></div>
+<details class="rbox" id="lin6"><summary>Run it: A worked example and challenge questions</summary>
+<iframe data-src="../run/two-predictors.html" title="A worked example and challenge questions"></iframe></details>
+</section>
+<section id="resources">
+<h2>Resources</h2>
+<p><strong>Videos:</strong></p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=-qlb_nZvN_U">RESIDUALS! What are they? how to find them, how to use them</a>. From <a href="https://www.youtube.com/@MrNystrom">MrNystrom</a> – the same guy who brought you “sampling distributions.”</li>
+</ul>
+<p><strong>Web resources:</strong></p>
+<ul>
+<li><a href="https://bookdown.org/pingapang9/linear_models_bookdown/simple.html">Linear modelling: introduction</a>. From <a href="https://bookdown.org/pingapang9/linear_models_bookdown/">Analysing Data using Linear Models</a> by Stéphanie M. van den Berg.</li>
+</ul>
+<details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://broom.tidymodels.org/">broom</a></li>
 <li><a href="https://data-se.netlify.app/2020/11/18/the-mean-minimizes-the-sum-of-squares/">link that shows this more generally</a></li>
 <li><a href="https://broom.tidymodels.org">broom</a></li>
 </ul>
+</details>
+</section>
+<section id="questions">
+<h2>Practice questions</h2>
+<p><a class="button" href="../book_sections/linear_models/lm_summary.html#lm_summary_practice-questions">Answer them in the book</a></p>
+</section>
 </main>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) });
+// An R box loads when it is opened. A QR code for a box opens it.
+document.querySelectorAll('.rbox').forEach(d => d.addEventListener('toggle', () => { const f = d.querySelector('iframe'); if (!d.open || f.src) return;
+  f.onload = () => { try { const p = f.contentDocument, s = p.createElement('style'); s.textContent = '.book-bar, #title-block-header .subtitle { display: none !important } #quarto-content { padding-top: 0 !important }'; p.head.append(s);
+    const m = p.querySelector('main'), fit = () => { f.style.height = Math.max(400, Math.ceil(m.getBoundingClientRect().bottom + f.contentWindow.scrollY) + 40) + 'px' }; new ResizeObserver(fit).observe(m); fit() } catch {} };
+  f.src = f.dataset.src }));
+const go = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d) { if (d.matches('details')) d.open = true; d.scrollIntoView() } };
+addEventListener('hashchange', go); addEventListener('load', go);
+</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

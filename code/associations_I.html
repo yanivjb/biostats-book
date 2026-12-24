@@ -1,11 +1,18 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 6. Associations: Part I</title>
-<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>6. Associations: Part I</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small chapter">
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
-<header><h1>Chapter 6. Associations: Part I: code and data</h1>
-<p class="get"><b>associations_I.R:</b> <a href="associations_I.R" download>Download</a> &middot; <a href="../book_sections/associations_I.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/asc1</p></header>
+<header><h1>6. Associations: Part I</h1>
+<p class="get"><a href="../book_sections/associations_I.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/asc1</p>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#watch">Animations and videos</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
-<h2>Load packages and data</h2>
+<figure class="lead">
+<img src="https://imgs.xkcd.com/comics/correlation.png" alt="Correlation doesn't imply causation, but it does waggle its eyebrows suggestively and gesture furtively while mouthing look over there." onerror="this.onerror=null;this.src='../figs/summarizing_data/associations/xkcd_correlation.png'">
+<figcaption><a href="https://xkcd.com/552/">A cartoon on correlation from xkcd</a>. The original rollover text says: “Correlation doesn’t imply causation, but it does waggle its eyebrows suggestively and gesture furtively while mouthing <em>look over there</em>”. See <a href="https://www.explainxkcd.com/wiki/index.php/552:_Correlation">this link</a> for a more detailed explanation.</figcaption>
+</figure>
+<section id="data">
+<h2>Data and code</h2>
+<div class="set" data-file="clarkia_rils"><b>Clarkia RILs</b></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
@@ -19,17 +26,19 @@ pink_gc_rils &lt;- ril_data |&gt;
   dplyr::filter(location == "GC",  petal_color == "pink", !is.na(petal_area_mm), !is.na(mean_visits))|&gt;
   mutate(visited = ifelse(mean_visits &gt; 0,"some_visits","no_visits")) |&gt;
   select( petal_area_mm,  visited)</code></pre></div>
-<h2>Associations: Part I</h2>
+<p class="get"><b>The chapter&rsquo;s R code:</b> <a href="associations_I.R" download>Download associations_I.R</a></p>
+<details class="all-code"><summary>Look at the code</summary>
+<h3>Associations: Part I</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(GGally)
 ggpairs(gc_rils)</code></pre></div>
-<h2>Unconditional proportions</h2>
+<h3>Unconditional proportions</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
   summarise(n_pink       = sum(petal_color == "pink"),
             n_visits     = sum(visited == "some_visits"),
             n            = n(),
             prop_pink    = mean(petal_color == "pink"),
             prop_visited = mean(visited == "some_visits")) </code></pre></div>
-<h2>Conditional proportions</h2>
+<h3>Conditional proportions</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(janitor)
 gc_rils |&gt;
   tabyl(petal_color, visited) </code></pre></div>
@@ -37,7 +46,7 @@ gc_rils |&gt;
   tabyl(petal_color, visited)                               |&gt; 
   mutate(n_tot =  no_visits + some_visits)                  |&gt;
   mutate(prop_visited =  some_visits / n_tot)      </code></pre></div>
-<h2>One categorical variable</h2>
+<h3>One categorical variable</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># PLOT A 
 ggplot(gc_rils,aes(x = 1, fill = visited))+
   geom_bar()
@@ -50,7 +59,7 @@ ggplot(gc_rils,aes(x = 1, fill = visited))+
 # PLOT C 
 ggplot(gc_rils,aes(x = visited, fill = visited))+
   geom_bar()</code></pre></div>
-<h2>Two categorical variables</h2>
+<h3>Two categorical variables</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># PLOT A 
 ggplot(gc_rils,aes(x = petal_color, fill = visited))+
   geom_bar()
@@ -63,14 +72,14 @@ ggplot(gc_rils,aes(x = petal_color, fill = visited))+
 # PLOT C 
 ggplot(gc_rils,aes(x = petal_color, fill = visited))+
   geom_bar(position = "dodge")</code></pre></div>
-<h2>Summarizing associations:</h2>
+<h3>Summarizing associations:</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
   summarise(mean_prop_hybrid = mean(prop_hybrid, na.rm =TRUE))</code></pre></div>
-<h2>Difference in conditional means</h2>
+<h3>Difference in conditional means</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils                                                        |&gt;
   group_by(visited)                                            |&gt;
   summarise(mean_prop_hybrid = mean(prop_hybrid, na.rm =T))</code></pre></div>
-<h2>Ratio of conditional means</h2>
+<h3>Ratio of conditional means</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyr)
 gc_rils                                                          |&gt;
     group_by(visited)                                            |&gt;
@@ -83,7 +92,7 @@ gc_rils                                                          |&gt;
 0.375 - 0.076 </code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Ratio of conditional means 
 0.375 / 0.076</code></pre></div>
-<h2>Summarizing associations: Cohen's D</h2>
+<h3>Summarizing associations: Cohen's D</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>each_var &lt;- gc_rils                                              |&gt;
   filter(!is.na(prop_hybrid))                                    |&gt;
   group_by(visited)                                              |&gt;
@@ -99,7 +108,7 @@ each_var |&gt;
             Cohens_D   = abs(difference)  / pooled_sd )</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(effectsize)
 cohens_d(prop_hybrid ~ visited, data = gc_rils)</code></pre></div>
-<h2>Visualizing two distributions</h2>
+<h3>Visualizing two distributions</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Plot A
 ggplot(gc_rils, aes(x = prop_hybrid))+
   geom_histogram(binwidth = 1/8,color = "white")+
@@ -108,7 +117,7 @@ ggplot(gc_rils, aes(x = prop_hybrid))+
 # Plot B
 ggplot(gc_rils, aes(x = prop_hybrid, fill = visited))+
   geom_density(alpha = .3)</code></pre></div>
-<h2>Visualizing two sets of points</h2>
+<h3>Visualizing two sets of points</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>#plot a) 
 ggplot(gc_rils, aes(x = visited, y = prop_hybrid))+
   geom_point()
@@ -122,7 +131,7 @@ ggplot(gc_rils, aes(x = visited, y = prop_hybrid))+
     geom_jitter(height = 0, width = .2, alpha = .5)+
     stat_summary(fun = "mean",color = "red", alpha = .5)+
     stat_summary(aes(group =  1), fun= "mean", geom = "line", linetype = 2)</code></pre></div>
-<h2>Two categorical variables</h2>
+<h3>Two categorical variables</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyr) # for "uncount"
 library(dplyr)
 library(janitor)
@@ -150,7 +159,7 @@ titanic_first_class_adults                     |&gt;
   mutate(n_tot =  No + Yes)                    |&gt;
   mutate(prop_survived =  Yes / n_tot)         |&gt;
   select(Sex, prop_survived)</code></pre></div>
-<h2>Dealing with Count Data</h2>
+<h3>Dealing with Count Data</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>titanic_first_class_adults_counts  &lt;- Titanic["1st",,,]  |&gt;
     data.frame()                                 |&gt; 
     filter(Age == "Adult")                       |&gt; 
@@ -173,7 +182,7 @@ titanic_first_class_adults_counts                        |&gt;
   mutate(n_tot =  No + Yes)                    |&gt;
   mutate(prop_survived =  Yes / n_tot)         |&gt;
   select(Sex, prop_survived)</code></pre></div>
-<h2>A binary and continuous variable</h2>
+<h3>A binary and continuous variable</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(readr)
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data &lt;- readr::read_csv(ril_link) 
@@ -198,7 +207,33 @@ pink_gc_rils |&gt;
     summarise(mean_petal_area = mean(petal_area_mm))</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(effectsize)
 cohens_d(petal_area_mm ~ visited, data = pink_gc_rils,reference = "no_visits" )</code></pre></div>
-<h2>Links in this chapter</h2>
+</details>
+</section>
+<section id="watch">
+<h2>Animations and videos</h2>
+<figure id="asc2">
+<video controls preload="metadata" src="../figs/summarizing_data/associations/Carpenter%20bee%20makeouts%20with%20some%20Elegant%20Clarkia%20(Clarkia%20unguiculata).mp4"></video>
+<figcaption>Generalist bees visiting another <em>Clarkia</em> species. From The <a href="https://www.instagram.com/thesunmonsters/">sunmonsters</a> Instagram. See their post <a href="https://www.instagram.com/thesunmonsters/reel/CtI6IJxLORC/">here</a>.</figcaption>
+</figure>
+<figure id="asc4">
+<video controls preload="metadata" src="../figs/summarizing_data/associations/AmeetRKini%20-%201186491285919731713.mp4"></video>
+<figcaption>This man is not starting and stopping the train. (<a href="https://x.com/universoviral/status/1155765554583613441">tweet</a>)</figcaption>
+</figure>
+</section>
+<section id="try">
+<h2>Try it</h2>
+<div class="open" id="asc3"><h3>Slide Show</h3>
+<p><a class="button" href="https://ybrandvain.github.io/flipbooks/cat_cont_flipbook.html">Open it</a></p></div>
+</section>
+<section id="resources">
+<h2>Resources</h2>
+<p><strong>Videos:</strong></p>
+<ul>
+<li><p><a href="https://www.youtube.com/watch?v=OyddY7DlV58">Probability Part 1: Rules and Patterns: Crash Course Statistics #13</a>: Covers the multiplication rule and conditional probability – the same ideas behind conditional proportions in this chapter.</p></li>
+<li><p><a href="https://www.youtube.com/watch?v=Cm0vFoGVMB8">Degrees of Freedom and Effect Sizes: Crash Course Statistics #28</a>: Covers effect size more broadly, building on what you learned here about Cohen’s D.</p></li>
+<li><p><a href="https://www.youtube.com/watch?v=rKkI45rPYiQ">StatQuest: Cohen’s D</a>: A clear, focused walkthrough of Cohen’s D specifically.</p></li>
+</ul>
+<details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Causality">Wikipedia</a></li>
 <li><a href="https://x.com/universoviral/status/1155765554583613441">tweet</a></li>
@@ -211,7 +246,22 @@ cohens_d(petal_area_mm ~ visited, data = pink_gc_rils,reference = "no_visits" )<
 <li><a href="https://rfortherestofus.com/2024/07/dplyr-functions-animated">R for the rest of us</a></li>
 <li><a href="https://easystats.github.io/effectsize/">effectsize</a></li>
 </ul>
+</details>
+</section>
+<section id="questions">
+<h2>Practice questions</h2>
+<p><a class="button" href="../book_sections/associations/summarizing_associations_I.html#summarizing_associations_practice-questions_I">Answer them in the book</a></p>
+</section>
 </main>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) });
+// An R box loads when it is opened. A QR code for a box opens it.
+document.querySelectorAll('.rbox').forEach(d => d.addEventListener('toggle', () => { const f = d.querySelector('iframe'); if (!d.open || f.src) return;
+  f.onload = () => { try { const p = f.contentDocument, s = p.createElement('style'); s.textContent = '.book-bar, #title-block-header .subtitle { display: none !important } #quarto-content { padding-top: 0 !important }'; p.head.append(s);
+    const m = p.querySelector('main'), fit = () => { f.style.height = Math.max(400, Math.ceil(m.getBoundingClientRect().bottom + f.contentWindow.scrollY) + 40) + 'px' }; new ResizeObserver(fit).observe(m); fit() } catch {} };
+  f.src = f.dataset.src }));
+const go = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d) { if (d.matches('details')) d.open = true; d.scrollIntoView() } };
+addEventListener('hashchange', go); addEventListener('load', go);
+</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

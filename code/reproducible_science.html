@@ -1,16 +1,26 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 3. Reproducible Science</title>
-<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>3. Reproducible Science</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small chapter">
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
-<header><h1>Chapter 3. Reproducible Science: code and data</h1>
-<p class="get"><b>reproducible_science.R:</b> <a href="reproducible_science.R" download>Download</a> &middot; <a href="../book_sections/reproducible_science.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/rep1</p></header>
+<header><h1>3. Reproducible Science</h1>
+<p class="get"><a href="../book_sections/reproducible_science.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/rep1</p>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#watch">Animations and videos</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
-<h2>Load packages and data</h2>
+<figure class="lead">
+<img src="pictures/phd-scratch.png" alt="A four-panel comic. In panel one, a bearded professor in a green sweater vest reassures an unseen student: &quot;Don't worry, you don't have to start your code from scratch.&quot; In panel two, he adds that the student can reuse software the previous person on the project wrote several years ago, while a skeptical-looking student with messy hair and round glasses listens, holding a stack of papers. In panel three, the two trade rapid-fire questions and answers: &quot;Are there instructions for how to use it?&quot; &quot;I doubt it.&quot; &quot;Is the code commented?&quot; &quot;Not likely.&quot; &quot;Where are the files?&quot; &quot;Who knows.&quot; In panel four, the student asks, &quot;This is going to be painful, isn't it?&quot; and the professor replies, &quot;Just a scratch.&quot;" width="959" height="416" onerror="this.onerror=null;this.src='../figs/intro_to_r/reproducible_science/repro.png'">
+<figcaption><a href="https://phdcomics.com/comics/archive.php?comicid=1689">PHD Comics: ‘Scratch’</a>, by Jorge Cham (2014).</figcaption>
+</figure>
+<section id="data">
+<h2>Data and code</h2>
+<div class="set" data-file="clarkia_rils"><b>Clarkia RILs</b></div>
+<div class="set" data-file="diabetes"><b>Diabetes</b></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 
 path     &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data &lt;- read_csv(path)</code></pre></div>
-<h2>load .csv</h2>
+<p class="get"><b>The chapter&rsquo;s R code:</b> <a href="reproducible_science.R" download>Download reproducible_science.R</a></p>
+<details class="all-code"><summary>Look at the code</summary>
+<h3>load .csv</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Reading in .csv data from a web link
 
 # Load packages
@@ -19,7 +29,7 @@ library(readr)
 
 path     &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data &lt;- read_csv(path)</code></pre></div>
-<h2>Load .xlsx</h2>
+<h3>Load .xlsx</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Reading in .xlsx data from a web link
 
 # Load packages
@@ -30,10 +40,10 @@ path     &lt;- "https://github.com/yanivjb/biostats-book-data/raw/refs/heads/mai
 
 
 ril_data &lt;- read_excel(path)</code></pre></div>
-<h2>Loading data from your computer</h2>
+<h3>Loading data from your computer</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>read_csv("data/clarkia_rils.csv")</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>read_csv("/Users/ybrandvain/Desktop/clarkia_reinforcement/data/clarkia_rils.csv")</code></pre></div>
-<h2>Best practices for managing data in R</h2>
+<h3>Best practices for managing data in R</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># loading packages
 library(dplyr)
 library(conflicted)
@@ -43,7 +53,7 @@ library(readr)
 # loading data
 path     &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data &lt;- read_csv(path)</code></pre></div>
-<h2>Expand to see how clean_names() changes column names</h2>
+<h3>Expand to see how clean_names() changes column names</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(janitor)
 library(dplyr)
 
@@ -60,7 +70,7 @@ library(readr)
 path     &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data &lt;- read_csv(path) |&gt;        #pipe data
   rename(petal_area = petal_area_mm) #rename(new_name = old_name)</code></pre></div>
-<h2>Selecting columns</h2>
+<h3>Selecting columns</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(dplyr)
 library(readr)
 
@@ -68,7 +78,7 @@ library(readr)
 path     &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data &lt;- read_csv(path) |&gt;        #pipe data
  select(location, prop_hybrid, mean_visits, petal_color) </code></pre></div>
-<h2>Reproducible Code: Example</h2>
+<h3>Reproducible Code: Example</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Yaniv Brandvain
 # Loading clarkia data, cleaning names and making a plot
 # Feb 18th 2026
@@ -116,7 +126,42 @@ visit_plots &lt;- ril_data |&gt;
 
 # save the plot
 ggsave("visits_by_petal_perimeter_and_color.png", visit_plots)</code></pre></div>
-<h2>Links in this chapter</h2>
+</details>
+</section>
+<section id="watch">
+<h2>Animations and videos</h2>
+<figure id="rep2">
+<img src="https://raw.githubusercontent.com/apreshill/teachthat/master/pivot/pivot_longer_smaller.gif" alt="pivot_longer can convert wide-formatted data to long format." loading="lazy">
+<figcaption>A demonstration of converting from wide to long format with pivot_longer(). From the <a href="https://simonschoelzel.rbind.io/">Simon Schölzel’s</a> slide show <a href="https://simonschoe.github.io/introduction-to-the-tidyverse/">Machine learning in R: Introduction to the tidyverse</a>.</figcaption>
+</figure>
+</section>
+<section id="resources">
+<h2>Resources</h2>
+<p><strong>R Recipes:</strong></p>
+<ul>
+<li><a href="https://posit.cloud/learn/recipes/basics/ImportA1">Read a .csv</a>: Learn how to read a csv into R as a tibble.<br />
+</li>
+<li><a href="https://posit.cloud/learn/recipes/basics/ImportF">Read an Excel file</a>: Learn how to read an excel file into R as a tibble.<br />
+</li>
+<li><a href="https://posit.cloud/learn/recipes/basics/BasicB3A">Obey R’s naming rules</a>: You want to give a valid name to an object in R.<br />
+</li>
+<li><a href="https://posit.cloud/learn/recipes/transform/TransformC">Rename columns in a table</a>: You want to rename one or more columns in a data frame.</li>
+</ul>
+<p><strong>Other web resources:</strong></p>
+<ul>
+<li><p><em><a href="https://www.tandfonline.com/doi/citedby/10.1080/00031305.2017.1375989?scroll=top&amp;needAccess=true">Data Organization in Spreadsheets</a></em> <span class="citation" data-cites="broman2018">(Broman &amp; Woo, 2018)</span>.</p></li>
+<li><p><em><a href="https://vita.had.co.nz/papers/tidy-data.pdf">Tidy Data</a>:</em> <span class="citation" data-cites="TidyData">(Wickham, 2014)</span>.</p></li>
+<li><p><em><a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003285">Ten Simple Rules for Reproducible Computational Research</a>:</em> <span class="citation" data-cites="sandve2013">(Sandve, 2013)</span>.</p></li>
+<li><p><a href="https://www.nytimes.com/2014/08/18/technology/for-big-data-scientists-hurdle-to-insights-is-janitor-work.html">NYT article: For big data scientists hurdle to insights is janitor work.</a></p></li>
+<li><p><a href="https://datamgmtinedresearch.com/style">Style guide</a>: Chapter 9 of <em>Data management in large-scale education research</em> by <span class="citation" data-cites="lewis2024">Lewis (2024)</span>. Includes sections on <a href="https://datamgmtinedresearch.com/style#style-practices">general good practices</a>, <a href="https://datamgmtinedresearch.com/style#style-file">file naming</a>, and <a href="https://datamgmtinedresearch.com/style#style-varname">variable naming</a>.</p></li>
+<li><p><a href="https://datamgmtinedresearch.com/store">Data Storage and security</a>: Chapter 13 of <em>Data management in large-scale education research</em> by <span class="citation" data-cites="lewis2024">Lewis (2024)</span>.</p></li>
+</ul>
+<p><strong>Videos:</strong></p>
+<ul>
+<li><p><a href="https://www.youtube.com/embed/G9LDtFMsUmY">Data integrity</a>: (By <a href="https://laskowskilab.faculty.ucdavis.edu/people/kate-laskowski/">Kate Laskowski</a> who was the victim of data fabrication by her collaborator (and my former roommate) Jonathan Pruitt).</p></li>
+<li><p><a href="https://www.youtube.com/embed/qivE6exNsZI?end=340">Tidying data with <code>pivot_longer</code></a> (From Stat454)</p></li>
+</ul>
+<details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://www.journals.uchicago.edu/journals/an/about">The American Naturalist</a></li>
 <li><a href="https://www.youtube.com/watch?v=dLECCmKnrys">Gary Gulman's description of the history behind this challenge.</a></li>
@@ -139,7 +184,22 @@ ggsave("visits_by_petal_perimeter_and_color.png", visit_plots)</code></pre></div
 <li><a href="https://dcl-wrangle.stanford.edu/pivot-basic.html">this webpage</a></li>
 <li><a href="https://comments.amnat.org/2021/12/guidelines-for-archiving-code-with-data.html">The American Naturalist's  policy</a></li>
 </ul>
+</details>
+</section>
+<section id="questions">
+<h2>Practice questions</h2>
+<p><a class="button" href="../book_sections/reproducible_science/reproducible_summary.html#reproducible_summaryPractice_questions">Answer them in the book</a></p>
+</section>
 </main>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) });
+// An R box loads when it is opened. A QR code for a box opens it.
+document.querySelectorAll('.rbox').forEach(d => d.addEventListener('toggle', () => { const f = d.querySelector('iframe'); if (!d.open || f.src) return;
+  f.onload = () => { try { const p = f.contentDocument, s = p.createElement('style'); s.textContent = '.book-bar, #title-block-header .subtitle { display: none !important } #quarto-content { padding-top: 0 !important }'; p.head.append(s);
+    const m = p.querySelector('main'), fit = () => { f.style.height = Math.max(400, Math.ceil(m.getBoundingClientRect().bottom + f.contentWindow.scrollY) + 40) + 'px' }; new ResizeObserver(fit).observe(m); fit() } catch {} };
+  f.src = f.dataset.src }));
+const go = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d) { if (d.matches('details')) d.open = true; d.scrollIntoView() } };
+addEventListener('hashchange', go); addEventListener('load', go);
+</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

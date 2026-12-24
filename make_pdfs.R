@@ -40,6 +40,7 @@ make_pdfs <- function(book) {
   version <- function(q) tryCatch(numeric_version(system2(q, "--version", stdout = TRUE)[1]), error = function(e) numeric_version("0"))
   found <- lapply(places, version); best <- 1; for (i in seq_along(found)) if (found[[i]] > found[[best]]) best <- i
   if (found[[best]] < "1.9") stop("These books need Quarto 1.9 or newer, and this computer has ", found[[best]], ". Get it from https://quarto.org/docs/get-started/", call. = FALSE)
+  Sys.setenv(QUARTO_BIN_PATH = dirname(places[best]))                          # the online pages use its Markdown reader
   quarto <- function(...) if (system2(places[best], c("render", ...)) != 0) stop("Quarto stopped: the last lines above say why.", call. = FALSE)
   rscript <- function(file) if (system2(file.path(R.home("bin"), "Rscript"), file) != 0) stop(file, " stopped: the last lines above say why.", call. = FALSE)
 

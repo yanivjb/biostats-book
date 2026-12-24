@@ -48,8 +48,8 @@ a page. The print build prints `NUMBER CHECK:` if a web number and a print numbe
 - Interactive (webR) chunks print only if `code-and-tables.yml` lists them. Chapter 8 prints the results of its three
   steps, with a QR code to the live version.
 - A sound clip (chapter 12) gets a QR code.
-- QR codes: one per chapter (in the title: code, data and every link in the chapter), plus animations, web
-  apps and videos. `skip-video:` in figures.yml leaves a video out.
+- QR codes: one per chapter (in the title: it opens the chapter's online page), plus animations, web
+  apps and videos, each of which opens its own part of that page. `skip-video:` in figures.yml leaves a video out.
 - `print/figures.yml`: figures to drop or resize (practice-question figures too, for the activity book); which frame of a GIF to print.
 - `print/code-and-tables.yml`: for each code chunk, whether print shows the code, an excerpt, or only the result,
   with the reason and the learning goal it serves. Also table captions, column names and decimals.
@@ -76,7 +76,9 @@ out of date: to change where one leads, change its target and rebuild.
   build prints `QR CHECK:`.
 - `q/`, `code/` and `run/` are published with the web book (`resources:` in `_quarto-web.yml`). Commit them after a build:
   - `q/`: the forwarding pages, made by `print/postrender.R`
-  - `code/`: each chapter's code and data, as a page and as one R file, made by `print/prerender.R` from the chapter's own code
+  - `code/`: each chapter's online page and its code as one R file, made by `print/chapter_pages.R` from the chapter itself: a picture
+    or video, the data and code, animations and videos, things to try, resources, and a link to the practice questions.
+    `print/chapter-pages.yml` picks the picture or video at the top; nothing else is chosen by hand
   - `run/`: one small page for each live R box that has a code
 
 After changing a live R box, or `print/run-boxes.yml`:

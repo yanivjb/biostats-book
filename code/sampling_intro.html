@@ -1,11 +1,20 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 8. Intro to Sampling</title>
-<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>8. Intro to Sampling</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small chapter">
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
-<header><h1>Chapter 8. Intro to Sampling: code and data</h1>
-<p class="get"><b>sampling_intro.R:</b> <a href="sampling_intro.R" download>Download</a> &middot; <a href="../book_sections/sampling_intro.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/sam1</p></header>
+<header><h1>8. Intro to Sampling</h1>
+<p class="get"><a href="../book_sections/sampling_intro.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/sam1</p>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#watch">Animations and videos</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
-<h2>Load packages and data</h2>
+<figure class="lead">
+<img src="https://imgs.xkcd.com/comics/survivorship_bias_2x.png" alt="A stick figure holding an arm out towards an unseen crowd, is standing on a podium with five large bags around him, each having a dollar sign on it. Text bubble1: &quot;Never stop buying lottery tickets, no matter what anyone tells you.&quot; Text bubble2: &quot;I failed again and again, but I never gave up. I took extra jobs and poured the money into tickets.&quot;,  Text bubble3: &quot;And here I am, proof that if you put in the time, it pays off!&quot; Caption below the panel: &quot;Every inspirational speech by someone successful should have to start with a disclaimer about survivorship bias.&quot;">
+<figcaption><a href="https://xkcd.com/1827/">This cartoon is adapted from xkcd</a>. The original rollover text says: ” They say you can’t argue with results, but what kind of defeatist attitude is that? If you stick with it, you can argue with ANYTHING.”. See <a href="https://www.explainxkcd.com/wiki/index.php/1827:_Survivorship_Bias">this link</a> for a more detailed explanation.</figcaption>
+</figure>
+<section id="data">
+<h2>Data and code</h2>
+<div class="set" data-file="clarkia_rils"><b>Clarkia RILs</b></div>
+<div class="set" data-file="clarkia_hz_phenotypes"><b>Clarkia hybrid zone phenotypes</b></div>
+<div class="set" data-file="gene_lengths"><b>Human gene lengths</b></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 
 hz_pheno_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_hz_phenotypes.csv"
@@ -13,14 +22,44 @@ saw_hz_pop &lt;- read_csv(hz_pheno_link)|&gt;
   filter(site == "SAW") |&gt;
   select(id,subspecies, node, protandry = avg_protandry, herkogamy = avg_herkogamy, petal_area = avg_petal_area)|&gt;
   mutate(petal_area = round(petal_area, digits = 2))</code></pre></div>
-<h2>Random sampling example</h2>
+<p class="get"><b>The chapter&rsquo;s R code:</b> <a href="sampling_intro.R" download>Download sampling_intro.R</a></p>
+<details class="all-code"><summary>Look at the code</summary>
+<h3>Random sampling example</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># set sample size to ten
 sample_size &lt;- 10
 
 # make a sample 
 saw_hz_sample &lt;- saw_hz_pop|&gt; 
  slice_sample(n=sample_size)</code></pre></div>
-<h2>Links in this chapter</h2>
+</details>
+</section>
+<section id="watch">
+<h2>Animations and videos</h2>
+<figure id="sam3">
+<img src="../figs/stats_foundations/sampling/petal_area_sampling_dist_cartoon.gif" alt="An animation with two plots that build up over time. The left plot repeatedly shows histograms of new 10-observation samples, each with a blue dashed line for its mean. The right plot accumulates the blue mean from each sample as a single dot. As the animation progresses through 500 samples, the dots on the right form a histogram-like distribution around a fixed, vertical red line, which is present in both plots." loading="lazy" width="1280" height="528">
+<figcaption>An animation illustrating the creation of a sampling distribution. <strong>The left panel</strong> shows a histogram of each new random sample of 10 Clarkia flowers sampled from our SR population. The sample’s mean (the estimate) is shown as a dashed blue line. The true population parameter is in red. <strong>The right panel</strong> builds the sampling distribution by cumulatively building up a histogram, noting a new blue point representing the mean from each new sample. By the end we have 500 samples - a good approximation of the sampling distribution. Note that we did not show every sample, as that would be too slow and boring.</figcaption>
+</figure>
+<figure id="sam4">
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/uPX0NBrJfRI" title="The sampling distribution " loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<figcaption>Watch the first 5 minutes of this description of the sampling distribution. Burn this into your brain. The later bit is good, but depends on concepts we have not covered yet. Also feel free to watch <a href="https://www.youtube.com/watch?v=wyx6JDQCslE">this additional video for more context</a>.</figcaption>
+</figure>
+</section>
+<section id="try">
+<h2>Try it</h2>
+<details class="rbox" id="sam2"><summary>Run it: Sampling error is unavoidable</summary>
+<iframe data-src="../run/sampling-error.html" title="Sampling error is unavoidable"></iframe></details>
+</section>
+<section id="resources">
+<h2>Resources</h2>
+<p><strong>Readings:</strong></p>
+<ul>
+<li><p><a href="https://tinystats.github.io/teacups-giraffes-and-statistics/06_standardError.html">Module: Standard Error</a> from <a href="https://tinystats.github.io/teacups-giraffes-and-statistics">Teacups Giraffes and Statistics</a>, by <a href="https://med.emory.edu/directory/profile/?u=HWALUM">Hasse Walum</a> and <a href="https://desiree.rbind.io/">Desirée De Leon</a>.</p></li>
+<li><p><a href="https://www.americanscientist.org/article/the-most-dangerous-equation">The Most Dangerous Equation</a> <span class="citation" data-cites="wainer2007">(Wainer, 2007)</span>.</p></li>
+<li><p><a href="https://moderndive.com/v2/sampling.html">Chapter 7 Sampling</a> from <span class="citation" data-cites="ismay2019">(Ismay et al., 2025)</span>.</p></li>
+<li><p><a href="https://bookdown.org/ybrandvain/Applied_Biostats_2024/CallinBS06.html">Pages 104-112 and 126-133</a> about sampling bias from <span class="citation" data-cites="bergstrom2020">Bergstrom &amp; West (2020)</span>.</p></li>
+<li><p><a href="https://drive.google.com/uc?export=download&amp;id=1MBTwopPWgNzEHFmJC1aUKuqak8pAni4X">Interleaf 2: Pseudo-replication</a> from <span class="citation" data-cites="whitlock2020">Whitlock &amp; Schluter (2020)</span>.</p></li>
+</ul>
+<details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://www.youtube.com/watch?v=wyx6JDQCslE">this additional video for more context</a></li>
 <li><a href="https://www.americanscientist.org/article/the-most-dangerous-equation">The Most Dangerous Equation</a></li>
@@ -31,7 +70,22 @@ saw_hz_sample &lt;- saw_hz_pop|&gt;
 <li><a href="https://siantalab.com/people/">Shelley Sianta</a></li>
 <li><a href="https://carleylab.uchicago.edu/">Lauren Carley</a></li>
 </ul>
+</details>
+</section>
+<section id="questions">
+<h2>Practice questions</h2>
+<p><a class="button" href="../book_sections/sampling/sampling_summary.html#sampling_summary_practice-questions">Answer them in the book</a></p>
+</section>
 </main>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) });
+// An R box loads when it is opened. A QR code for a box opens it.
+document.querySelectorAll('.rbox').forEach(d => d.addEventListener('toggle', () => { const f = d.querySelector('iframe'); if (!d.open || f.src) return;
+  f.onload = () => { try { const p = f.contentDocument, s = p.createElement('style'); s.textContent = '.book-bar, #title-block-header .subtitle { display: none !important } #quarto-content { padding-top: 0 !important }'; p.head.append(s);
+    const m = p.querySelector('main'), fit = () => { f.style.height = Math.max(400, Math.ceil(m.getBoundingClientRect().bottom + f.contentWindow.scrollY) + 40) + 'px' }; new ResizeObserver(fit).observe(m); fit() } catch {} };
+  f.src = f.dataset.src }));
+const go = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d) { if (d.matches('details')) d.open = true; d.scrollIntoView() } };
+addEventListener('hashchange', go); addEventListener('load', go);
+</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

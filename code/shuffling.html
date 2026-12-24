@@ -1,11 +1,18 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 11. Shuffling</title>
-<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>11. Shuffling</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small chapter">
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
-<header><h1>Chapter 11. Shuffling: code and data</h1>
-<p class="get"><b>shuffling.R:</b> <a href="shuffling.R" download>Download</a> &middot; <a href="../book_sections/shuffling.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/shu1</p></header>
+<header><h1>11. Shuffling</h1>
+<p class="get"><a href="../book_sections/shuffling.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/shu1</p>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
-<h2>Load packages and data</h2>
+<figure class="lead">
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/KQ6zr6kCPj8" title="LMFAO - Party Rock Anthem ft. Lauren Bennett, GoonRock" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<figcaption><a href="https://www.youtube.com/watch?v=KQ6zr6kCPj8">LMFAO - Party Rock Anthem ft. Lauren Bennett, GoonRock</a></figcaption>
+</figure>
+<section id="data">
+<h2>Data and code</h2>
+<div class="set" data-file="frogs"><b>Mate choice in wood frogs</b></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 library(knitr)
 library(infer)
@@ -17,17 +24,19 @@ frogs &lt;- read_csv(frog_link)|&gt;
   mutate_at(.vars = c("hatched.eggs", "total.eggs", 
                       "num.metamorphosed" , "field.survival.num"), 
             as.numeric)</code></pre></div>
-<h2>Estimate Parameters</h2>
+<p class="get"><b>The chapter&rsquo;s R code:</b> <a href="shuffling.R" download>Download shuffling.R</a></p>
+<details class="all-code"><summary>Look at the code</summary>
+<h3>Estimate Parameters</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>frog_summary &lt;- frogs       |&gt;
     group_by(treatment)     |&gt;
     summarise( mean_hatched = mean(hatched.eggs),
         sd_hatched = sd(hatched.eggs))</code></pre></div>
-<h2>Calculating a test statistic</h2>
+<h3>Calculating a test statistic</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
 frogs |&gt;
     specify(hatched.eggs ~ treatment) |&gt;
     calculate(stat = "diff in means", order = c("preferred","nonpreferred"))</code></pre></div>
-<h2>Bootstrap to estimate the difference in means</h2>
+<h3>Bootstrap to estimate the difference in means</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
 ci_preferred &lt;- frogs |&gt;
     filter(treatment == "preferred")|&gt;
@@ -52,7 +61,7 @@ ci_diff &lt;- frogs |&gt;
 kable(bind_rows(ci_preferred,ci_nonpreferred,ci_diff)|&gt;
         mutate_all(round)|&gt;
         mutate(type = c("preferred","nonpreferred","difference in means")))</code></pre></div>
-<h2>Permuting once</h2>
+<h3>Permuting once</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>set.seed(1) # so you get the same shuffle as me
 one_perm &lt;- frogs |&gt;
   specify(hatched.eggs ~ treatment)   |&gt;
@@ -60,20 +69,20 @@ one_perm &lt;- frogs |&gt;
   generate(reps = 1, type = "permute")</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>one_perm |&gt; 
   calculate(stat = "diff in means", order = c("preferred","nonpreferred"))</code></pre></div>
-<h2>The permuted (null) distribution</h2>
+<h3>The permuted (null) distribution</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>set.seed(1) # so you get the same shuffles as me
 many_perms &lt;- frogs |&gt;
   specify(hatched.eggs ~ treatment)   |&gt;
   hypothesize(null = "independence")  |&gt;
   generate(reps = 5000, type = "permute")|&gt;
   calculate(stat = "diff in means", order = c("preferred","nonpreferred"))</code></pre></div>
-<h2>The p-value</h2>
+<h3>The p-value</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>get_p_value(x = many_perms, obs_stat = -68.82, direction = "two-sided")</code></pre></div>
-<h2>The problem of nonindependence</h2>
+<h3>The problem of nonindependence</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(janitor)
 frogs |&gt;
   tabyl(year, treatment)</code></pre></div>
-<h2>Permuting with structure</h2>
+<h3>Permuting with structure</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(dplyr)
 library(tidyr)
 # This code creates the structured null distribution.
@@ -101,7 +110,7 @@ structured_perm &lt;- replicate(1000, simplify = FALSE, {
     pivot_wider(names_from = permuted_treatment,values_from = mean_hatched) |&gt;
     mutate(diff_in_means = preferred - nonpreferred)}) |&gt; # Calculate the difference in means for this single replicate.
   bind_rows() # stacks all replicates into a single, clean data frame.</code></pre></div>
-<h2>Finding the p-value</h2>
+<h3>Finding the p-value</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>permuted_mean      &lt;- summarise(structured_perm, mean(diff_in_means))|&gt;pull()
 observed_mean      &lt;- -68.8
 distance_from_null &lt;- abs(observed_mean  - permuted_mean)
@@ -114,14 +123,42 @@ structured_perm |&gt;
             prop_right_tail = mean(as.numeric(right_tail)),
             p_value = prop_left_tail + prop_right_tail ) |&gt;
   select(p_value)</code></pre></div>
-<h2>Links in this chapter</h2>
+</details>
+</section>
+<section id="resources">
+<h2>Resources</h2>
+<p><strong>Readings:</strong></p>
+<ul>
+<li><p><a href="https://peerj.com/articles/9089/">Resampling-based methods for biologists</a> - <span class="citation" data-cites="fieberg2020">J. R. Fieberg et al. (2020)</span>.</p></li>
+<li><p><a href="https://moderndive.com/v2/hypothesis-testing.html">Chapter 9: Hypothesis Testing</a> from <span class="citation" data-cites="ismay2019">(Ismay et al., 2025)</span>.</p></li>
+<li><p><a href="https://www.jwilber.me/permutationtest/">The Permutation Test: A Visual Explanation of Statistical Testing</a>.</p></li>
+<li><p><a href="https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.13741">Permutation tests for hypothesis testing with animal social network data: Problems and potential solutions</a> <span class="citation" data-cites="farine2022">Farine &amp; Carter (2022)</span>.</p></li>
+<li><p><a href="https://link.springer.com/article/10.1007/s00265-022-03254-x">Common permutation methods in animal social network analysis do not control for non-independence</a> <span class="citation" data-cites="hart2022">Hart et al. (2022)</span>.</p></li>
+<li><p><a href="https://academic.oup.com/jxb/article/75/17/5377/7703222">The benefits of permutation-based genome-wide association studies</a> <span class="citation" data-cites="maura2024">John et al. (2024)</span>.</p></li>
+</ul>
+<details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Monte_Carlo_method">Monte Carlo</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Monte_Carlo_Casino">jk</a></li>
 <li><a href="https://www.insider.com/miss-piggy-and-kermit-relationship-timeline-2018-12">more complex love stories of our time</a></li>
 <li><a href="https://raw.githubusercontent.com/ybrandvain/biostat/master/data/Swierk_Langkilde_BEHECO_1.csv">... eggs. The raw data are available here</a></li>
 </ul>
+</details>
+</section>
+<section id="questions">
+<h2>Practice questions</h2>
+<p><a class="button" href="../book_sections/shuffling/shuffling_summary.html#shuffling_summary_practice-questions">Answer them in the book</a></p>
+</section>
 </main>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) });
+// An R box loads when it is opened. A QR code for a box opens it.
+document.querySelectorAll('.rbox').forEach(d => d.addEventListener('toggle', () => { const f = d.querySelector('iframe'); if (!d.open || f.src) return;
+  f.onload = () => { try { const p = f.contentDocument, s = p.createElement('style'); s.textContent = '.book-bar, #title-block-header .subtitle { display: none !important } #quarto-content { padding-top: 0 !important }'; p.head.append(s);
+    const m = p.querySelector('main'), fit = () => { f.style.height = Math.max(400, Math.ceil(m.getBoundingClientRect().bottom + f.contentWindow.scrollY) + 40) + 'px' }; new ResizeObserver(fit).observe(m); fit() } catch {} };
+  f.src = f.dataset.src }));
+const go = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d) { if (d.matches('details')) d.open = true; d.scrollIntoView() } };
+addEventListener('hashchange', go); addEventListener('load', go);
+</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

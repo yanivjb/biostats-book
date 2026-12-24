@@ -1,11 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 18. &gt;2 Groups</title>
-<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>18. &gt;2 Groups</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small chapter">
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
-<header><h1>Chapter 18. &gt;2 Groups: code and data</h1>
-<p class="get"><b>anova.R:</b> <a href="anova.R" download>Download</a> &middot; <a href="../book_sections/anova.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/aov1</p></header>
+<header><h1>18. &gt;2 Groups</h1>
+<p class="get"><a href="../book_sections/anova.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/aov1</p>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
-<h2>Load packages and data</h2>
+<figure class="lead">
+<img src="../figs/linear_models/F/anova_joke.jpg" alt="A four-panel comic shows a brain talking to a person in bed at night. In panel one, the brain asks, &quot;What is ANOVA?&quot; In panel two, the person replies, &quot;Analysis of Variance.&quot; In panel three, the brain nervously asks, &quot;Then why do we compare means?&quot; In panel four, the person lies awake in the dark, wide-eyed, clearly disturbed by the question." width="480" height="360">
+<figcaption>Enjoy this “insomnia meme” about the ANOVA. From <a href="https://www.youtube.com/watch?v=9W4gOJZfKhA">this video</a></figcaption>
+</figure>
+<section id="data">
+<h2>Data and code</h2>
+<div class="set" data-file="clarkia_hybrid_zones"><b>Clarkia hybrid zones, with admixture</b></div>
+<div class="set" data-file="crabs"><b>Fiddler crabs and heat</b></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 library(janitor)
 library(broom)
@@ -23,7 +31,9 @@ plant_growth &lt;- PlantGrowth |&gt; mutate(group = case_when(group == "ctrl"~"c
                                         group == "trt1"~"cold",
                                         group == "trt2"~"warm"))|&gt;
     rename(biomass = weight)</code></pre></div>
-<h2>Multiple tests make a liar of your p-value</h2>
+<p class="get"><b>The chapter&rsquo;s R code:</b> <a href="anova.R" download>Download anova.R</a></p>
+<details class="all-code"><summary>Look at the code</summary>
+<h3>Multiple tests make a liar of your p-value</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>comparisons &lt;- tibble(n_groups= 2:15)|&gt;
     mutate(n_comparisons = choose(n_groups,2),
            experiment_alpha = 1-.95^n_comparisons)
@@ -35,12 +45,12 @@ ggplot(comparisons, aes(x = n_groups,  y =experiment_alpha))+
          y = "P(≥ 1 false positive)", 
          title ="The multiple testing problem")+
     scale_x_continuous(breaks = seq(2,14,2))</code></pre></div>
-<h2>Setting up our linear model</h2>
+<h3>Setting up our linear model</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>hybrid_anova &lt;- lm(admix_proportion ~ site, data = clarkia_hz)</code></pre></div>
-<h2>Residuals</h2>
+<h3>Residuals</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 augment(hybrid_anova)</code></pre></div>
-<h2>Changing reference levels</h2>
+<h3>Changing reference levels</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(biomass ~ group, data = plant_growth)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Replace data with the name of the data object
 # Replace x with the name of the explanatory variable
@@ -48,7 +58,7 @@ augment(hybrid_anova)</code></pre></div>
 
 data &lt;- data |&gt;
   mutate(x = fct_relevel(x, "&lt;REF LEVEL&gt;"))</code></pre></div>
-<h2>Run the linear model</h2>
+<h3>Run the linear model</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># load packages: 
 library(dplyr)
 library(forcats)
@@ -59,14 +69,14 @@ plant_growth &lt;- plant_growth |&gt;
   
 # Run the linear model  
 lm(biomass ~ group, data = plant_growth)</code></pre></div>
-<h2>ANOVA assumes equal variance among groups</h2>
+<h3>ANOVA assumes equal variance among groups</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>clarkia_hz|&gt;
     group_by(site)|&gt;
     summarise(var_admix =
       var(admix_proportion))</code></pre></div>
-<h2>Welch's ANOVA when variance differs</h2>
+<h3>Welch's ANOVA when variance differs</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>oneway.test(admix_proportion ~ site, data = clarkia_hz)</code></pre></div>
-<h2>ANOVA Example</h2>
+<h3>ANOVA Example</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ss_site_model &lt;- clarkia_hz |&gt;
   mutate(grand_mean = mean(admix_proportion))|&gt;
   group_by(site)|&gt;
@@ -83,29 +93,29 @@ lm(biomass ~ group, data = plant_growth)</code></pre></div>
          ms_error =  ss_error / (n - n_groups),
          F_value   =  ms_model / ms_error,
          p_value  = pf(F_value , n_groups - 1, n - n_groups, lower.tail = FALSE))</code></pre></div>
-<h2>aov() |&gt; summary()</h2>
+<h3>aov() |&gt; summary()</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>aov(admix_proportion ~ site, data = clarkia_hz)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>aov(admix_proportion ~ site, data = clarkia_hz)|&gt;
   summary()</code></pre></div>
-<h2>lm() |&gt; anova()</h2>
+<h3>lm() |&gt; anova()</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(admix_proportion ~ site, data = clarkia_hz)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
   anova()</code></pre></div>
-<h2>P-values from the lm()  |&gt; summary() pipeline.</h2>
+<h3>P-values from the lm()  |&gt; summary() pipeline.</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
     summary()</code></pre></div>
-<h2>From aov().</h2>
+<h3>From aov().</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>aov(admix_proportion ~ site, data = clarkia_hz)|&gt; 
   TukeyHSD()</code></pre></div>
-<h2>From lm()</h2>
+<h3>From lm()</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(multcomp)
 lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
     glht(linfct = mcp(site = "Tukey"))|&gt;
     summary()</code></pre></div>
-<h2>From Welch's ANOVA</h2>
+<h3>From Welch's ANOVA</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(rstatix)
 games_howell_test(admix_proportion ~ site, data = clarkia_hz)</code></pre></div>
-<h2>Significance groups</h2>
+<h3>Significance groups</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(ggforce)
 hz_summary &lt;-clarkia_hz |&gt;
   group_by(site)|&gt;
@@ -121,12 +131,12 @@ clarkia_hz |&gt;
   geom_text(data = hz_summary, aes(y = .05, label = sig_group),
             size = 6, position = position_nudge(x = .3))+
   theme(legend.position = "none")</code></pre></div>
-<h2>R automation</h2>
+<h3>R automation</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(multcomp)
 lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
     glht(linfct = mcp(site = "Tukey"))|&gt;
     cld()</code></pre></div>
-<h2>ANOVA calculations by hand</h2>
+<h3>ANOVA calculations by hand</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>SS_iris &lt;- iris |&gt;
   mutate(grand_mean = mean(Sepal.Width))|&gt;
   group_by(Species)|&gt;
@@ -146,14 +156,14 @@ lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
          r2        = SS_model / SS_total,
          p_value   = pf(F_stat , df1 = df_model, df2 = df_error, 
                         lower.tail = FALSE)) </code></pre></div>
-<h2>Or R can do this for you</h2>
+<h3>Or R can do this for you</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(Sepal.Width ~ Species, data = iris) |&gt; 
   anova()</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 lm(Sepal.Width ~ Species, data = iris) |&gt; 
   anova()|&gt;
   tidy()</code></pre></div>
-<h2>Posthoc tests and significance groups</h2>
+<h3>Posthoc tests and significance groups</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(multcomp)
 lm(Sepal.Width ~ Species, data = iris)|&gt;
    glht(linfct = mcp(Species = "Tukey"))|&gt; 
@@ -161,7 +171,27 @@ lm(Sepal.Width ~ Species, data = iris)|&gt;
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(Sepal.Width ~ Species, data = iris)|&gt;
    glht(linfct = mcp(Species = "Tukey"))|&gt; 
    cld()</code></pre></div>
-<h2>Links in this chapter</h2>
+</details>
+</section>
+<section id="try">
+<h2>Try it</h2>
+<details class="rbox" id="aov2"><summary>Run it: Practice</summary>
+<iframe data-src="../run/group-means.html" title="Practice"></iframe></details>
+<details class="rbox" id="aov3"><summary>Run it: Changing reference levels</summary>
+<iframe data-src="../run/reference-level.html" title="Changing reference levels"></iframe></details>
+</section>
+<section id="resources">
+<h2>Resources</h2>
+<p><strong>Videos:</strong></p>
+<p><a href="https://www.youtube.com/watch?v=W36DMVJ4Ibo">ANOVA Introduction</a>, by <a href="https://mine-cr.com/">Mine Çetinkaya-Rundel</a>.</p>
+<p><a href="https://www.youtube.com/watch?v=oOuu8IBd-yo">ANOVA: Crash Course Statistics #33</a>.</p>
+<p><a href="https://www.youtube.com/watch?v=0Vj2V2qRU10">ANOVA A visual introduction</a> by <a href="https://www.bcfoltz.com/">Brandon Foltz</a></p>
+<p><strong>Readings</strong></p>
+<ul>
+<li><p>Chapters <a href="https://courses.washington.edu/psy524a/_book/anova-part-1---the-ratio-of-variances.html">16</a>, <a href="https://courses.washington.edu/psy524a/_book/anova-part-2-partitioning-sums-of-squares.html">17</a> and <a href="https://courses.washington.edu/psy524a/_book/apriori-and-post-hoc-comparisons.html">18</a> of “Introduction to Statistics and Data Analysis” by Geoffrey M. Boynton.</p></li>
+<li><p><a href="https://learningstatisticswithr.com/book/anova.html">Comparing several means (one-way ANOVA)</a> from Learning statistics with R: A tutorial for psychology students and other beginners. (Version 0.6.1) Danielle Navarro.</p></li>
+</ul>
+<details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Multiple_comparisons_problem">Wikipedia</a></li>
 <li><a href="https://broom.tidymodels.org/index.html">broom</a></li>
@@ -175,7 +205,22 @@ lm(Sepal.Width ~ Species, data = iris)|&gt;
 <li><a href="https://rpkgs.datanovia.com/rstatix/">rstatix</a></li>
 <li><a href="https://search.r-project.org/CRAN/refmans/multcomp/html/cld.html">cld()</a></li>
 </ul>
+</details>
+</section>
+<section id="questions">
+<h2>Practice questions</h2>
+<p><a class="button" href="../book_sections/anova/anova_summary.html#anova_summary_practice-questions">Answer them in the book</a></p>
+</section>
 </main>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) });
+// An R box loads when it is opened. A QR code for a box opens it.
+document.querySelectorAll('.rbox').forEach(d => d.addEventListener('toggle', () => { const f = d.querySelector('iframe'); if (!d.open || f.src) return;
+  f.onload = () => { try { const p = f.contentDocument, s = p.createElement('style'); s.textContent = '.book-bar, #title-block-header .subtitle { display: none !important } #quarto-content { padding-top: 0 !important }'; p.head.append(s);
+    const m = p.querySelector('main'), fit = () => { f.style.height = Math.max(400, Math.ceil(m.getBoundingClientRect().bottom + f.contentWindow.scrollY) + 40) + 'px' }; new ResizeObserver(fit).observe(m); fit() } catch {} };
+  f.src = f.dataset.src }));
+const go = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d) { if (d.matches('details')) d.open = true; d.scrollIntoView() } };
+addEventListener('hashchange', go); addEventListener('load', go);
+</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

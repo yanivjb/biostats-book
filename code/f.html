@@ -1,11 +1,18 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 17. F this!</title>
-<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>17. F this!</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small chapter">
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
-<header><h1>Chapter 17. F this!: code and data</h1>
-<p class="get"><b>f.R:</b> <a href="f.R" download>Download</a> &middot; <a href="../book_sections/f.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/f1</p></header>
+<header><h1>17. F this!</h1>
+<p class="get"><a href="../book_sections/f.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/f1</p>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
-<h2>Load packages and data</h2>
+<figure class="lead">
+<img src="https://media.giphy.com/media/3orif8Epddpd8KSELe/giphy.gif" alt="Animated GIF of a bespectacled character in a wizard costume declaring, &quot;I'm a mathe-magician!&quot; while a groaning sound effect appears as subtitles.">
+<figcaption>The F distribution is magic.</figcaption>
+</figure>
+<section id="data">
+<h2>Data and code</h2>
+<div class="set" data-file="clarkia_hybrid_zones"><b>Clarkia hybrid zones, with admixture</b></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 library(knitr)
 library(janitor)
@@ -23,10 +30,12 @@ clarkia_hz &lt;- read_csv(hz_link)|&gt;
   mutate(tmp = as.numeric(factor(petal_color)) + admix_proportion,
          id = factor(id),
          id = fct_reorder(id, tmp))</code></pre></div>
-<h2>Building a linear model</h2>
+<p class="get"><b>The chapter&rsquo;s R code:</b> <a href="f.R" download>Download f.R</a></p>
+<details class="all-code"><summary>Look at the code</summary>
+<h3>Building a linear model</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Data already filtered to be from squirrel mountain
 sm_lm &lt;- lm(admix_proportion ~ petal_color, data = clarkia_hz)</code></pre></div>
-<h2>SS  Calculations</h2>
+<h3>SS  Calculations</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 sm_lm_augment &lt;- augment(sm_lm) |&gt;
   select(admix_proportion, petal_color, .fitted, .resid)|&gt;
@@ -38,18 +47,18 @@ sm_lm_augment &lt;- augment(sm_lm) |&gt;
             SS_total = sum((admix_proportion- grand_mean)^2), 
             n = n(),
             n_groups = n_distinct(petal_color))</code></pre></div>
-<h2>The aov() |&gt; summary() pipeline</h2>
+<h3>The aov() |&gt; summary() pipeline</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>admix_anova &lt;- aov(admix_proportion ~ petal_color, data= clarkia_hz )</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>summary(admix_anova)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 tidy(admix_anova)
 glance(admix_anova)</code></pre></div>
-<h2>The lm() |&gt; anova() pipeline.</h2>
+<h3>The lm() |&gt; anova() pipeline.</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(admix_proportion ~ petal_color, data= clarkia_hz ) |&gt;
   anova()</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(admix_proportion ~ petal_color, data= clarkia_hz ) |&gt;
   glance()</code></pre></div>
-<h2>Comparing F and t</h2>
+<h3>Comparing F and t</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>t.test(admix_proportion ~ petal_color, data = clarkia_hz, var.equal=TRUE)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(admix_proportion ~ petal_color, data = clarkia_hz) |&gt;
   anova()</code></pre></div>
@@ -61,7 +70,7 @@ clarkia_hz |&gt;
     ungroup()|&gt;
     mutate(deviation = admix_proportion - mean_admix) |&gt;
     summarise(pooled_var = sum(deviation^2) / (n() - 2))</code></pre></div>
-<h2>R^2 is the square of r</h2>
+<h3>R^2 is the square of r</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 aov(admix_proportion ~ petal_color, data = clarkia_hz) |&gt;
     glance()|&gt; 
@@ -71,14 +80,38 @@ aov(admix_proportion ~ petal_color, data = clarkia_hz) |&gt;
   mutate(petal_color_num = ifelse(petal_color == "white", 0, 1))|&gt;
   summarise(r = cor(petal_color_num , admix_proportion),
             r.squared = r^2)</code></pre></div>
-<h2>Links in this chapter</h2>
+</details>
+</section>
+<section id="resources">
+<h2>Resources</h2>
+<p><strong>Book chapters:</strong></p>
+<p><a href="https://bookdown.org/steve_midway/DAR/understanding-anova-in-r.html">Chapter 7: Understanding the ANOVA in R</a> from “<a href="https://bookdown.org/steve_midway/DAR/">Data Analysis in R</a>”</p>
+<p><strong>Videos:</strong></p>
+<p><a href="https://www.khanacademy.org/math/statistics-probability/analysis-of-variance-anova-library/analysis-of-variance-anova/v/anova-1-calculating-sst-total-sum-of-squares">Khan Academy ANOVA</a></p>
+<p><a href="https://www.youtube.com/watch?v=qh66ScABeM0">Partitioning Variance For ANOVA and linear modelling</a></p>
+<details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Introgression">Introgression</a></li>
 <li><a href="https://broom.tidymodels.org/">broom</a></li>
 <li><a href="https://dplyr.tidyverse.org/">dplyr</a></li>
 <li><a href="https://online.stat.psu.edu/stat415/lesson/13/13.2">ANOVA table</a></li>
 </ul>
+</details>
+</section>
+<section id="questions">
+<h2>Practice questions</h2>
+<p><a class="button" href="../book_sections/f/f_summary.html#f_summary_practice-questions">Answer them in the book</a></p>
+</section>
 </main>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) });
+// An R box loads when it is opened. A QR code for a box opens it.
+document.querySelectorAll('.rbox').forEach(d => d.addEventListener('toggle', () => { const f = d.querySelector('iframe'); if (!d.open || f.src) return;
+  f.onload = () => { try { const p = f.contentDocument, s = p.createElement('style'); s.textContent = '.book-bar, #title-block-header .subtitle { display: none !important } #quarto-content { padding-top: 0 !important }'; p.head.append(s);
+    const m = p.querySelector('main'), fit = () => { f.style.height = Math.max(400, Math.ceil(m.getBoundingClientRect().bottom + f.contentWindow.scrollY) + 40) + 'px' }; new ResizeObserver(fit).observe(m); fit() } catch {} };
+  f.src = f.dataset.src }));
+const go = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d) { if (d.matches('details')) d.open = true; d.scrollIntoView() } };
+addEventListener('hashchange', go); addEventListener('load', go);
+</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

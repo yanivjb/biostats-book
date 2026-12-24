@@ -1,11 +1,20 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 21. Interactions</title>
-<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>21. Interactions</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small chapter">
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
-<header><h1>Chapter 21. Interactions: code and data</h1>
-<p class="get"><b>interactions.R:</b> <a href="interactions.R" download>Download</a> &middot; <a href="../book_sections/interactions.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/int1</p></header>
+<header><h1>21. Interactions</h1>
+<p class="get"><a href="../book_sections/interactions.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/int1</p>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
-<h2>Load packages and data</h2>
+<figure id="int4" class="lead">
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/9EwUl6gyVGQ" title="I’m just a slope. youtube link here" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<figcaption>I’m just a slope. <a href="https://www.youtube.com/watch?v=9EwUl6gyVGQ">youtube link here</a></figcaption>
+</figure>
+<section id="data">
+<h2>Data and code</h2>
+<div class="set" data-file="clarkia_rils"><b>Clarkia RILs</b></div>
+<div class="set" data-file="clarkia_hybrid_zones"><b>Clarkia hybrid zones, with admixture</b></div>
+<div class="set" data-file="species_productivity"><b>Pond productivity and species</b></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
@@ -14,24 +23,26 @@ rils &lt;- readr::read_csv(ril_link) |&gt;
   na.omit()
 link &lt;- "https://raw.githubusercontent.com/yanivjb/biostats-book-data/refs/heads/main/speciesXproductivity"
 bmass &lt;- read_csv(link)</code></pre></div>
-<h2>Review: Linear models without interactions</h2>
+<p class="get"><b>The chapter&rsquo;s R code:</b> <a href="interactions.R" download>Download interactions.R</a></p>
+<details class="all-code"><summary>Look at the code</summary>
+<h3>Review: Linear models without interactions</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_color + petal_area_mm, data = rils)</code></pre></div>
-<h2>Specifying interactions in lm()</h2>
+<h3>Specifying interactions in lm()</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(y ~ x1 + x2 + x1:x2, data = dat1)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(y ~ x1 * x2, data = dat1)</code></pre></div>
-<h2>Linear models with an interaction</h2>
+<h3>Linear models with an interaction</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_color + petal_area_mm + petal_color:petal_area_mm, data = rils)</code></pre></div>
-<h2>Visualizing a linear model with an interaction</h2>
+<h3>Visualizing a linear model with an interaction</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(rils, aes(x = petal_area_mm, 
                  y = prop_hybrid, 
                  color = petal_color))+
     geom_point()+
     geom_smooth(method = "lm")</code></pre></div>
-<h2>Interactions between categorical explanatory variables</h2>
+<h3>Interactions between categorical explanatory variables</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ location * petal_color, data = rils)</code></pre></div>
-<h2>Interactions between continuous  explanatory vars.</h2>
+<h3>Interactions between continuous  explanatory vars.</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm * asd_mm, data = rils)</code></pre></div>
-<h2>Visualizing interacting continuous variables</h2>
+<h3>Visualizing interacting continuous variables</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>rils &lt;- rils |&gt;
   mutate(asd_quantile = cut(asd_mm,
                             breaks = quantile(asd_mm, na.rm = TRUE),
@@ -46,18 +57,18 @@ rils|&gt;
     facet_wrap(~asd_quantile, nrow = 1, labeller = "label_both") +
     geom_smooth(method = "lm", color = "black")+    
     theme(legend.position = "none")</code></pre></div>
-<h2>Significant Interactions</h2>
+<h3>Significant Interactions</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>model &lt;- lm(prop_hybrid ~ petal_area_mm + petal_color + petal_area_mm:petal_color , data = rils)</code></pre></div>
-<h2>Testing the nulls</h2>
+<h3>Testing the nulls</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(car)
 Anova(model, type = "II")</code></pre></div>
-<h2>Evaluating Assumptions</h2>
+<h3>Evaluating Assumptions</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(rils, aes(x = petal_color, y = petal_area_mm))+ 
   geom_jitter(width = .1, height = 0)</code></pre></div>
-<h2>Assumptions about the shape of the residuals:</h2>
+<h3>Assumptions about the shape of the residuals:</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(ggfortify)
 autoplot(model, nrow=1)</code></pre></div>
-<h2>Biological meaning from models</h2>
+<h3>Biological meaning from models</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>model_interaction &lt;- lm(prop_hybrid ~ petal_color * petal_area_mm,data = rils)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Color: pink; petal area:  45 mm^2 
 -.2356 + 45 * .007477                         
@@ -76,14 +87,14 @@ autoplot(model, nrow=1)</code></pre></div>
 0.007045 + 85 * 0.003563                        
 # Color: white; petal area: 85 mm^2 
 0.007045 - 0.180748  + 85 * 0.003563 </code></pre></div>
-<h2>How much does the interaction explain?</h2>
+<h3>How much does the interaction explain?</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(honestlm)
 lm(prop_hybrid ~ petal_color + petal_area_mm,  data = rils)|&gt;
     partial_r2()</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(honestlm)
 lm(prop_hybrid ~ petal_color * petal_area_mm,  data = rils)|&gt;
     partial_r2()</code></pre></div>
-<h2>Describing uncertainty</h2>
+<h3>Describing uncertainty</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(modelbased)
 estimate_means(
     lm(prop_hybrid ~ petal_color * petal_area_mm, data = rils),
@@ -95,16 +106,16 @@ estimate_slopes(
     lm(prop_hybrid ~ petal_color * petal_area_mm, data= rils),
     slope = "petal_area_mm",    
     by = list(petal_color = c("pink", "white")))</code></pre></div>
-<h2>Build models to capture the essence of the problem</h2>
+<h3>Build models to capture the essence of the problem</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm + petal_color + petal_area_mm:petal_color + location,
    data = rils)</code></pre></div>
-<h2>Biological set up:</h2>
+<h3>Biological set up:</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(n.species ~ Biomass + taxon, bmass) </code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(car)
 lm(n.species ~ Biomass + taxon, bmass) |&gt; Anova()</code></pre></div>
-<h2>Polynomial regression example</h2>
+<h3>Polynomial regression example</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code> lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass)</code></pre></div>
-<h2>Adding Quadratic Terms to Our Plot</h2>
+<h3>Adding Quadratic Terms to Our Plot</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>bmass |&gt;
   ggplot(aes(x = Biomass, y = n.species, color = taxon)) +  
   labs(x = expression("Productivity (g " * cm^{-2} * "/15 days)"),   
@@ -114,7 +125,7 @@ lm(n.species ~ Biomass + taxon, bmass) |&gt; Anova()</code></pre></div>
   geom_lm_smooth(formula = y ~ x + I(x^2)) +
   facet_wrap(~taxon, scales = "free_y")+
   theme(legend.position = "none")</code></pre></div>
-<h2>Expand to learn about fitting quadratic models with geom_smooth()</h2>
+<h3>Expand to learn about fitting quadratic models with geom_smooth()</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>bmass |&gt;
     ggplot(aes(x = Biomass, y = n.species, color = taxon)) +
     geom_point() +
@@ -124,10 +135,27 @@ lm(n.species ~ Biomass + taxon, bmass) |&gt; Anova()</code></pre></div>
     labs(title = "Linear + squared term")+
     facet_wrap(~taxon, ncol = 2, scales = "free_y")+
     theme(legend.position = "none")</code></pre></div>
-<h2>Does the relationship curve?</h2>
+<h3>Does the relationship curve?</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code> lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass) |&gt; Anova()</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(n.species ~ taxon + poly(Biomass ,2, raw = TRUE), bmass) |&gt; Anova()</code></pre></div>
-<h2>Links in this chapter</h2>
+</details>
+</section>
+<section id="try">
+<h2>Try it</h2>
+<div class="open" id="int2"><h3>Interactions between categorical explanatory variables</h3>
+<p><a class="button" href="../book_sections/interactions/linear_models_w_interactions.html#interactions-between-categorical-explanatory-variables">Try the web app</a></p></div>
+<details class="rbox" id="int3"><summary>Run it: Finding <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><msub><mi>Y</mi><mi>i</mi></msub><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{Y_i}</annotation></semantics></math></summary>
+<iframe data-src="../run/interaction-predictions.html" title="Finding $\hat{Y_i}$"></iframe></details>
+</section>
+<section id="resources">
+<h2>Resources</h2>
+<ul>
+<li><p><a href="https://www.carlislerainey.com/powerrules/articles/interactions.html">Interactions in factorial designs</a>, by <a href="https://www.carlislerainey.com/">Carlisle Rainey</a> describes why interactions are hard to estimate and why studies often have less power for interactions than for main effects, and has an accompanying R package.</p></li>
+<li><p><a href="https://statmodeling.stat.columbia.edu/2023/11/09/you-need-16-times-the-sample-size-to-estimate-an-interaction-than-to-estimate-a-main-effect-explained/">You need 16 times the sample size to estimate an interaction than to estimate a main effect, explained</a>, by <a href="https://en.wikipedia.org/wiki/Andrew_Gelman">Andrew Gelman</a>.</p></li>
+<li><p><a href="https://online.stat.psu.edu/stat462/node/165/">Interaction Effects</a>: A brief introduction from Penn State’s Stat462 site. I like these guys.</p></li>
+<li><p><a href="https://www.youtube.com/watch?v=tC6DW6OPUzM">Interaction variables</a>. A youtube video from <a href="https://www.usafa.edu/facultyprofile/?smid=10980">Nathan Wozny</a></p></li>
+</ul>
+<details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Bateson%E2%80%93Dobzhansky%E2%80%93Muller_model">Dobzhansky Muller Model</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Bateson%E2%80%93Dobzhansky%E2%80%93Muller_model#/media/File:Bateson-Dobzhansky-Muller_model._.jpg">Wikipedia commons</a></li>
@@ -140,7 +168,22 @@ lm(n.species ~ Biomass + taxon, bmass) |&gt; Anova()</code></pre></div>
 <li><a href="https://statmodeling.stat.columbia.edu/2018/03/15/need16/">You need 16 times the sample size to estimate an interaction than to estimate a main effect</a></li>
 <li><a href="https://www.nature.com/articles/416427a">Chase and Leibold (2002)</a></li>
 </ul>
+</details>
+</section>
+<section id="questions">
+<h2>Practice questions</h2>
+<p><a class="button" href="../book_sections/interactions/interaction_summary.html#interaction_summary_practice-questions">Answer them in the book</a></p>
+</section>
 </main>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) });
+// An R box loads when it is opened. A QR code for a box opens it.
+document.querySelectorAll('.rbox').forEach(d => d.addEventListener('toggle', () => { const f = d.querySelector('iframe'); if (!d.open || f.src) return;
+  f.onload = () => { try { const p = f.contentDocument, s = p.createElement('style'); s.textContent = '.book-bar, #title-block-header .subtitle { display: none !important } #quarto-content { padding-top: 0 !important }'; p.head.append(s);
+    const m = p.querySelector('main'), fit = () => { f.style.height = Math.max(400, Math.ceil(m.getBoundingClientRect().bottom + f.contentWindow.scrollY) + 40) + 'px' }; new ResizeObserver(fit).observe(m); fit() } catch {} };
+  f.src = f.dataset.src }));
+const go = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d) { if (d.matches('details')) d.open = true; d.scrollIntoView() } };
+addEventListener('hashchange', go); addEventListener('load', go);
+</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

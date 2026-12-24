@@ -1,11 +1,18 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 10. Null Hypothesis Significance Testing</title>
-<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>10. Null Hypothesis Significance Testing</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small chapter">
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
-<header><h1>Chapter 10. Null Hypothesis Significance Testing: code and data</h1>
-<p class="get"><b>nhst.R:</b> <a href="nhst.R" download>Download</a> &middot; <a href="../book_sections/nhst.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/nhs1</p></header>
+<header><h1>10. Null Hypothesis Significance Testing</h1>
+<p class="get"><a href="../book_sections/nhst.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/nhs1</p>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#watch">Animations and videos</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
-<h2>Load packages and data</h2>
+<figure class="lead">
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/ax0tDcFkPic" title="Enjoy this humorous, frustrating, and correct presentation on the meaning and interpretation of p-values." loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<figcaption>Enjoy this humorous, frustrating, and correct presentation on the meaning and interpretation of p-values.</figcaption>
+</figure>
+<section id="data">
+<h2>Data and code</h2>
+<div class="set" data-file="clarkia_rils"><b>Clarkia RILs</b></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
@@ -14,7 +21,43 @@ ril_data &lt;- readr::read_csv(ril_link) |&gt;
                                           .default = growth_rate),  
                 growth_rate = as.numeric(growth_rate),
                 visited = mean_visits &gt; 0)</code></pre></div>
-<h2>Links in this chapter</h2>
+<p class="get"><b>The chapter&rsquo;s R code:</b> <a href="nhst.R" download>Download nhst.R</a></p>
+</section>
+<section id="watch">
+<h2>Animations and videos</h2>
+<figure id="nhs2">
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/eesUdFlYMh8" title="The Prosecutor's Fallacy  " loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<figcaption>The prosecutor’s fallacy as explained by <a href="https://www.youtube.com/watch?v=eesUdFlYMh8">Calling Bullshit</a>. 11 min and 58 seconds.</figcaption>
+</figure>
+</section>
+<section id="resources">
+<h2>Resources</h2>
+<p><strong>Readings:</strong></p>
+<ul>
+<li><p><a href="https://marcoshuerta.com/posts/full-moon-myth/">The Full Moon Myth Takes the Field: Google’s ad on the full moon effect in baseball is a case study in small number statistics</a>. <a href="https://marcoshuerta.com/about/">Marcos Huerta</a> analyzes Gemini’s claim that baseball games get wild under the full moon.</p></li>
+<li><p><a href="https://www.nature.com/articles/s41433-021-01863-w">The clinician’s guide to p values, confidence intervals, and magnitude of effects</a> <span class="citation" data-cites="phillips2022">Phillips et al. (2022)</span>.</p></li>
+<li><p>Numerous readings from the <a href="https://scientistseessquirrel.wordpress.com">Scientist Sees Squirrel blog</a> by <a href="https://sheard.ext.unb.ca/">Stephen B. Heard</a> including: <a href="https://scientistseessquirrel.wordpress.com/2015/02/09/in-defence-of-the-p-value/">In defence of the P-value</a>, <a href="https://scientistseessquirrel.wordpress.com/2015/11/16/is-nearly-significant-ridiculous/">Is “nearly significant” ridiculous?</a>, and <a href="https://scientistseessquirrel.wordpress.com/2017/04/03/two-tired-misconceptions-about-null-hypotheses/">Two tired misconceptions about null hypotheses</a>.</p></li>
+<li><p><a href="https://ecoevoevoeco.blogspot.com/2026/03/the-null-hypothesis-is-always-wrong.html">The Null Hypothesis Is Always Wrong</a>. An interesting blog post from the <a href="https://ecoevoevoeco.blogspot.com/">Eco Evo Evo Eco blog</a>.</p></li>
+<li><p><a href="https://www.tandfonline.com/doi/pdf/10.1080/01621459.2017.1311263?casa_token=60fh_ztCytkAAAAA:Swz3jXQlf9LWUw-HAHXhHh2r5_OgxJS3-L5g1Waq1GugNX_txrsQJTGsVdjHQodQIsUsVF5ot3kmKQ">Some Natural Solutions to the p-Value Communication Problem—and Why They Won’t Work</a> <span class="citation" data-cites="gelman2017">(Gelman &amp; Carlin, 2017)</span>.</p></li>
+<li><p><a href="https://www.tandfonline.com/doi/pdf/10.1080/00031305.2016.1154108?needAccess=true">Statement on P-values from the American Statistical Association</a> <span class="citation" data-cites="wasserstein2016">(Wasserstein &amp; Lazar, 2016)</span>.</p></li>
+<li><p><a href="https://rss.onlinelibrary.wiley.com/doi/epdf/10.1111/1740-9713.01505">The p-value statement, five years on</a><span class="citation" data-cites="pvalue5years">(Matthews, 2021)</span></p></li>
+<li><p><a href="https://www.nature.com/articles/d41586-019-00857-9?fbclid=IwAR3K6PysQ9FY4togs39BSciW3YsK-Pf6EE0Il9R8zxkW4GvrGBHFuz8yF5c">Scientists rise up against statistical significance</a> by <span class="citation" data-cites="amrhein2019">Amrhein et al. (2019)</span>.</p></li>
+</ul>
+<p><strong>Webapps:</strong></p>
+<ul>
+<li><a href="https://istats.shinyapps.io/power/">Errors and Power in Significance Testing webapp</a>.</li>
+</ul>
+<p><strong>Videos:</strong></p>
+<ul>
+<li><p><a href="https://www.youtube.com/watch?v=spwEHuHOMuk&amp;t=1s">Null and alternative hypotheses</a>, <a href="https://www.youtube.com/watch?v=S4wmS0a0Ams">Basic logic of hypothesis testing</a>, and <a href="https://www.youtube.com/watch?v=-MKT3yLDkqk">What is a p value? What does it tell us?</a>. From <a href="https://www.youtube.com/@MrNystrom">MrNystrom</a> – the same guy who brought you “sampling distributions.”</p></li>
+<li><p><a href="https://www.youtube.com/watch?v=eesUdFlYMh8">P-values and The prosecutor’s fallacy</a> from calling bullshit.</p></li>
+<li><p><a href="https://www.youtube.com/watch?v=2QsTJclNqVs">Probability, Part 7: What is Null Hypothesis Significance Testing?</a> from Simplistics (QuantPsych). An opinionated but entertaining presentation of p-values &amp; NHST.</p></li>
+</ul>
+<p><strong>Podcasts:</strong></p>
+<ul>
+<li><a href="https://podcasts.apple.com/us/podcast/what-is-the-value-of-a-p-value-with-charlie/id1485892859?i=1000559517137">What is the value of a p-value with Charlie Poole and Chuck Scales.</a>. From the casual inference podcast.</li>
+</ul>
+<details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://cknudson.com/">Christina Knudson</a></li>
 <li><a href="https://phdcomics.com/comics.php?f=905">PhD Comic on the \"Analysis of Value\"</a></li>
@@ -26,7 +69,22 @@ ril_data &lt;- readr::read_csv(ril_link) |&gt;
 <li><a href="https://www.youtube.com/watch?v=eesUdFlYMh8">Calling Bullshit</a></li>
 <li><a href="https://www.tandfonline.com/doi/pdf/10.1080/01621459.2017.1311263?casa_token=60fh_ztCytkAAAAA:Swz3jXQlf9LWUw-HAHXhHh2r5_OgxJS3-L5g1Waq1GugNX_txrsQJTGsVdjHQodQIsUsVF5ot3kmKQ">Some Natural Solutions to the p-Value Communication Problem—and Why They Won’t Work</a></li>
 </ul>
+</details>
+</section>
+<section id="questions">
+<h2>Practice questions</h2>
+<p><a class="button" href="../book_sections/nhst/nhst_summary.html#nhst_summary_practice-questions">Answer them in the book</a></p>
+</section>
 </main>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) });
+// An R box loads when it is opened. A QR code for a box opens it.
+document.querySelectorAll('.rbox').forEach(d => d.addEventListener('toggle', () => { const f = d.querySelector('iframe'); if (!d.open || f.src) return;
+  f.onload = () => { try { const p = f.contentDocument, s = p.createElement('style'); s.textContent = '.book-bar, #title-block-header .subtitle { display: none !important } #quarto-content { padding-top: 0 !important }'; p.head.append(s);
+    const m = p.querySelector('main'), fit = () => { f.style.height = Math.max(400, Math.ceil(m.getBoundingClientRect().bottom + f.contentWindow.scrollY) + 40) + 'px' }; new ResizeObserver(fit).observe(m); fit() } catch {} };
+  f.src = f.dataset.src }));
+const go = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d) { if (d.matches('details')) d.open = true; d.scrollIntoView() } };
+addEventListener('hashchange', go); addEventListener('load', go);
+</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

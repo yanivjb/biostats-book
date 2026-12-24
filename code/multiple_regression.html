@@ -1,11 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 20. Multiple Predictors</title>
-<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>20. Multiple Predictors</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small chapter">
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
-<header><h1>Chapter 20. Multiple Predictors: code and data</h1>
-<p class="get"><b>multiple_regression.R:</b> <a href="multiple_regression.R" download>Download</a> &middot; <a href="../book_sections/multiple_regression.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/mul1</p></header>
+<header><h1>20. Multiple Predictors</h1>
+<p class="get"><a href="../book_sections/multiple_regression.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/mul1</p>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
-<h2>Load packages and data</h2>
+<figure class="lead">
+<img src="https://imgs.xkcd.com/comics/good_science.png" alt="[Miss Lenhart is standing in front of a whiteboard with some scribbles on it. She is looking away from it.] Miss Lenhart: I'm supposed to give you the tools to do good science. [Miss Lenhart is now seen standing in front of Jill and Kidball, who are seated at classroom desks. She is shrugging and has her arms up and looking away from board.] Miss Lenhart: But what are those tools? Miss Lenhart: Methodology is hard and there are so many ways to get incorrect results. Miss Lenhart: What is the magic ingredient that makes for good science? [Miss Lenhart headshot.] Miss Lenhart: To figure it out, I ran a regression with all the factors people say are important: [A list, presented in a sub-panel that Miss Lenhart is pointing to:] Outcome variable: • correct scientific results Predictors: • collaboration • skepticism of others' claims • questioning your own beliefs • trying to falsify hypotheses • checking citations • statistical rigor • blinded analysis • financial disclosure • open data [presumably the list goes on, as it runs off the visible part of the panel] [Another Miss Lenhart headshot.] Miss Lenhart: The regression says two ingredients are the most crucial: 1) genuine curiosity about the answer to a question, and 2) ammonium hydroxide [Miss Lenhart is standing and Jill is seated at desk] Jill: Wait, why did ammonia score so high? How did it even get on the list? Miss Lenhart: ...and now you're doing good science!">
+<figcaption>An <a href="https://xkcd.com/3101/">xkcd comic</a>. “If you think curiosity without rigor is bad, you should see rigor without curiosity.” Learn more at <a href="https://www.explainxkcd.com/wiki/index.php/3101:_Good_Science">explain xkcd</a>.</figcaption>
+</figure>
+<section id="data">
+<h2>Data and code</h2>
+<div class="set" data-file="clarkia_rils"><b>Clarkia RILs</b></div>
+<div class="set" data-file="clarkia_hybrid_zones"><b>Clarkia hybrid zones, with admixture</b></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 library(broom)
 
@@ -13,40 +21,42 @@ ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads
 rils &lt;- readr::read_csv(ril_link) |&gt;
   dplyr::select( ril, prop_hybrid, petal_area_mm, asd_mm, location, petal_color)|&gt;
   na.omit()</code></pre></div>
-<h2>Proportion hybrid seed increases with ASD</h2>
+<p class="get"><b>The chapter&rsquo;s R code:</b> <a href="multiple_regression.R" download>Download multiple_regression.R</a></p>
+<details class="all-code"><summary>Look at the code</summary>
+<h3>Proportion hybrid seed increases with ASD</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ asd_mm, 
    data = rils) </code></pre></div>
-<h2>White-flowered RILs have smaller ASD than pink-flowered RILs</h2>
+<h3>White-flowered RILs have smaller ASD than pink-flowered RILs</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(asd_mm ~ petal_color, 
    data = rils) </code></pre></div>
-<h2>ASD increases with petal area</h2>
+<h3>ASD increases with petal area</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(asd_mm ~ petal_area_mm, 
    data = rils) </code></pre></div>
-<h2>Adjusting for petal color</h2>
+<h3>Adjusting for petal color</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_color + asd_mm, data = rils) </code></pre></div>
-<h2>Adjusting for petal area</h2>
+<h3>Adjusting for petal area</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm + asd_mm, data = rils) </code></pre></div>
-<h2>Three predictors</h2>
+<h3>Three predictors</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm + asd_mm + petal_color, data = rils) </code></pre></div>
-<h2>Four predictors</h2>
+<h3>Four predictors</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ location + petal_area_mm + petal_color + asd_mm, data = rils) </code></pre></div>
-<h2>Always Be Visualizing!</h2>
+<h3>Always Be Visualizing!</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(remotes)         
 install_github("yanivjb/honestlm")  # To get my package</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(honestlm)                   # To load my package</code></pre></div>
-<h2>A continuous and categorical explanatory variable</h2>
+<h3>A continuous and categorical explanatory variable</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(honestlm)
 ggplot(rils, aes(x = asd_mm, y = prop_hybrid, color = petal_color)) +
   geom_point() +
   geom_lm_smooth()</code></pre></div>
-<h2>Two categorical explanatory variables</h2>
+<h3>Two categorical explanatory variables</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(honestlm)
 rils |&gt;
   ggplot(aes(x = petal_color, y = prop_hybrid, color = petal_color)) +
   geom_jitter() +
   facet_wrap(~location, nrow = 1) +
   stat_lm_means(color = "black") </code></pre></div>
-<h2>Two continuous explanatory variables</h2>
+<h3>Two continuous explanatory variables</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(honestlm)
 av_data &lt;- av_transform(rils,
         y = prop_hybrid,
@@ -57,14 +67,14 @@ ggplot(av_data,aes(x = .adjusted_asd_mm, y = .adjusted_prop_hybrid))+
   geom_point() +
   geom_smooth(method = "lm")+  
   av_labs(av_data)</code></pre></div>
-<h2>Multiple regression assumes no multicollinearity</h2>
+<h3>Multiple regression assumes no multicollinearity</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(car)
 lm(prop_hybrid ~ petal_area_mm + petal_color + asd_mm , data = rils) |&gt;
     vif()</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(car)
 lm(prop_hybrid ~ petal_area_mm + petal_color + asd_mm + location, data = rils) |&gt;
     vif()</code></pre></div>
-<h2>Evaluating other assumptions</h2>
+<h3>Evaluating other assumptions</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code> rils |&gt; 
      group_by(ril) |&gt; 
      tally()|&gt;
@@ -73,12 +83,12 @@ lm(prop_hybrid ~ petal_area_mm + petal_color + asd_mm + location, data = rils) |
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(ggfortify)
 lm(prop_hybrid ~ petal_area_mm + petal_color + location + asd_mm, data = rils)|&gt;
   autoplot(nrow=1)</code></pre></div>
-<h2>Model coefficients</h2>
+<h3>Model coefficients</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm + petal_color+ asd_mm, data = rils) |&gt; 
   coef()</code></pre></div>
-<h2>Standardizing continuous explanatory variables</h2>
+<h3>Standardizing continuous explanatory variables</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(scale(prop_hybrid) ~ scale(petal_area_mm) + scale(asd_mm) + petal_color, data = rils)</code></pre></div>
-<h2>Partial R^2 as a measure of effect size.</h2>
+<h3>Partial R^2 as a measure of effect size.</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>full_model &lt;- lm( prop_hybrid ~ petal_area_mm + asd_mm + petal_color +location, data = rils)
 
 drop1(full_model)</code></pre></div>
@@ -86,10 +96,10 @@ drop1(full_model)</code></pre></div>
   dplyr::select(RSS )|&gt;
   as_tibble(rownames = "term")|&gt;
   mutate(partial_r2 = 1 - min(RSS) / RSS)</code></pre></div>
-<h2>partial_r2()  in  honestlm</h2>
+<h3>partial_r2()  in  honestlm</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(honestlm)
 partial_r2(full_model)</code></pre></div>
-<h2>Calculating SS_term</h2>
+<h3>Calculating SS_term</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 
 full_model     &lt;- lm(prop_hybrid ~  asd_mm + petal_color + petal_area_mm + location, data = rils )
@@ -119,22 +129,22 @@ f_val         &lt;- ms_asd / ms_error
 p_val         &lt;- pf(f_val, df_asd, df_error,lower.tail = FALSE)
 
 tibble(ss_asd, df_asd, ms_asd, ss_error, df_error, ms_error, f_val, p_val)</code></pre></div>
-<h2>The Anova() function can use Type II Sums of Squares</h2>
+<h3>The Anova() function can use Type II Sums of Squares</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(car)
 lm(prop_hybrid ~  asd_mm + petal_color + petal_area_mm + location, data = rils ) |&gt;
   Anova(type = "II")</code></pre></div>
-<h2>Watch out for Type I Sums of Squares</h2>
+<h3>Watch out for Type I Sums of Squares</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~  asd_mm + petal_color + petal_area_mm + location, data = rils ) |&gt;
     anova()</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~   petal_color + petal_area_mm + location + asd_mm, data = rils ) |&gt;
     anova()</code></pre></div>
-<h2>Post-hoc tests</h2>
+<h3>Post-hoc tests</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(emmeans)
 location_means &lt;- emmeans(full_model, ~ location)
 
 emmeans(full_model, ~ location) |&gt;
   contrast(method = "pairwise", adjust = "tukey")</code></pre></div>
-<h2>Uncertainty</h2>
+<h3>Uncertainty</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 library(dplyr)
 
@@ -148,7 +158,7 @@ full_model &lt;- lm(prop_hybrid ~  asd_mm + petal_color + petal_area_mm + locati
 broom::tidy(full_model, conf.int = TRUE)|&gt; 
   dplyr::select(-p.value)|&gt;
   rename(t.value = statistic)</code></pre></div>
-<h2>Uncertainty in model-adjusted means</h2>
+<h3>Uncertainty in model-adjusted means</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(emmeans)
 emmeans(full_model, ~ location)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>emmeans(full_model, ~ petal_color)</code></pre></div>
@@ -158,22 +168,22 @@ emmeans(full_model, ~ location)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(modelbased)
 col_est &lt;- estimate_means(full_model, by="petal_color")
 col_est</code></pre></div>
-<h2>Visualizing uncertainty in estimates</h2>
+<h3>Visualizing uncertainty in estimates</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(modelbased)</code></pre></div>
-<h2>Visualizing uncertainty in a continuous explanatory variable</h2>
+<h3>Visualizing uncertainty in a continuous explanatory variable</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>estimate_means(full_model, by = "petal_area_mm") |&gt;
   plot()</code></pre></div>
-<h2>Visualizing uncertainty by levels of a categorical explanatory variable</h2>
+<h3>Visualizing uncertainty by levels of a categorical explanatory variable</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>estimate_means(full_model, by = "location") |&gt;
   plot()</code></pre></div>
-<h2>Visualizing uncertainty by two categorical explanatory variables</h2>
+<h3>Visualizing uncertainty by two categorical explanatory variables</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>estimate_means(full_model, by = c("location", "petal_color")) |&gt;
   plot()</code></pre></div>
-<h2>Visualizing uncertainty by many explanatory variables</h2>
+<h3>Visualizing uncertainty by many explanatory variables</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>estimate_means(full_model,
   by = c("petal_area_mm", "petal_color", "location")) |&gt;
   plot()</code></pre></div>
-<h2>Getting started with multiple regression</h2>
+<h3>Getting started with multiple regression</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(car)
 library(ggplot2)
 library(dplyr)
@@ -184,24 +194,51 @@ library(parameters)
 library(broom)
 penguins &lt;- penguins |&gt;
   filter(!is.na(sex),!is.na(body_mass),!is.na(flipper_len))</code></pre></div>
-<h2>Model building</h2>
+<h3>Model building</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>full_model &lt;- lm(flipper_len ~ body_mass  + species +  sex, data = penguins)
 coef(full_model)</code></pre></div>
-<h2>Evaluating assumptions</h2>
+<h3>Evaluating assumptions</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>vif(full_model)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>plot(full_model)</code></pre></div>
-<h2>Parsing effect sizes</h2>
+<h3>Parsing effect sizes</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>partial_r2(full_model)</code></pre></div>
-<h2>Evaluating significance</h2>
+<h3>Evaluating significance</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>Anova(full_model, type = "II")</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>emmeans(full_model, ~ species) |&gt;
   contrast(method = "pairwise", adjust = "tukey")</code></pre></div>
-<h2>Summarizing uncertainty</h2>
+<h3>Summarizing uncertainty</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>model_parameters(full_model)</code></pre></div>
-<h2>Ignore these p-values</h2>
+<h3>Ignore these p-values</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>estimate_means(full_model, by="sex")</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>estimate_means(full_model, by="species")</code></pre></div>
-<h2>Links in this chapter</h2>
+</details>
+</section>
+<section id="try">
+<h2>Try it</h2>
+<div class="open" id="mul2"><h3>Four predictors</h3>
+<p><a class="button" href="../book_sections/multiple_regression/hybrid-seed-predictor.html">Try the web app</a></p></div>
+<div class="open" id="mul3"><h3>Two categorical explanatory variables</h3>
+<p><a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSfeupDq8o1zdIwKXhWPbc2E3p4v8f9ngjIlWF8K-63pxugB6g/viewform">Answer online</a></p></div>
+<details class="rbox" id="mul4"><summary>Run it: Visualization</summary>
+<iframe data-src="../run/penguin-plots.html" title="Visualization"></iframe></details>
+</section>
+<section id="resources">
+<h2>Resources</h2>
+<p><strong>Blog posts:</strong></p>
+<ul>
+<li><p><a href="https://elevanth.org/blog/2021/06/15/regression-fire-and-dangerous-things-1-3/">Regression fire and dangerous things</a>. A blog post by <a href="https://www.eva.mpg.de/ecology/staff/richard-mcelreath/">Richard McElreath</a> that explains the problem with the “causal salad” of multiple regression.</p></li>
+<li><p><a href="https://www.pewresearch.org/decoded/2018/07/18/how-to-break-regression/">How to break regression</a>. A nice explanation with r based simulation code about how what you put in your model matters.</p></li>
+<li><p><a href="https://rpsychologist.com/descriptive-adjustment/">Why Adjusted Regression Coefficients Are Less Descriptive Than They Look</a>. A nice blogpost with interactive apps which highlight how coefficients from a multiple regression depend on other variables in the model.</p></li>
+</ul>
+<p><strong>Videos</strong></p>
+<ul>
+<li>Statistics 101: <a href="https://www.youtube.com/playlist?list=PLIeGtxpvyG-IqjoU8IiF0Yu1WtxNq_4z-">Multiple regression playlist</a>, <a href="https://www.youtube.com/playlist?list=PLIeGtxpvyG-LnuBJ7TayqusxOERwpTvAv">ANCOVA playlist</a>.</li>
+</ul>
+<p><strong>Book Chapters</strong></p>
+<ul>
+<li><a href="https://moderndive.com/v2/multiple-regression.html">ModernDive: Multiple Regression</a>: Another tidyverse focused overview of multiple regression</li>
+</ul>
+<details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://pubmed.ncbi.nlm.nih.gov/15926689/">Moeller and Geber 2005</a></li>
 <li><a href="https://yanivjb.github.io/honestlm/index.html">honestlm</a></li>
@@ -226,7 +263,22 @@ coef(full_model)</code></pre></div>
 <li><a href="https://easystats.github.io/parameters/">parameters</a></li>
 <li><a href="https://easystats.github.io/easystats/">easystats</a></li>
 </ul>
+</details>
+</section>
+<section id="questions">
+<h2>Practice questions</h2>
+<p><a class="button" href="../book_sections/multiple_regression/multiple_regression_summary.html#multiple_regression_summary_practice-questions">Answer them in the book</a></p>
+</section>
 </main>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) });
+// An R box loads when it is opened. A QR code for a box opens it.
+document.querySelectorAll('.rbox').forEach(d => d.addEventListener('toggle', () => { const f = d.querySelector('iframe'); if (!d.open || f.src) return;
+  f.onload = () => { try { const p = f.contentDocument, s = p.createElement('style'); s.textContent = '.book-bar, #title-block-header .subtitle { display: none !important } #quarto-content { padding-top: 0 !important }'; p.head.append(s);
+    const m = p.querySelector('main'), fit = () => { f.style.height = Math.max(400, Math.ceil(m.getBoundingClientRect().bottom + f.contentWindow.scrollY) + 40) + 'px' }; new ResizeObserver(fit).observe(m); fit() } catch {} };
+  f.src = f.dataset.src }));
+const go = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d) { if (d.matches('details')) d.open = true; d.scrollIntoView() } };
+addEventListener('hashchange', go); addEventListener('load', go);
+</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

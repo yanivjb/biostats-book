@@ -1,11 +1,20 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 15. The t Distribution</title>
-<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>15. The t Distribution</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small chapter">
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
-<header><h1>Chapter 15. The t Distribution: code and data</h1>
-<p class="get"><b>t.R:</b> <a href="t.R" download>Download</a> &middot; <a href="../book_sections/t.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/t1</p></header>
+<header><h1>15. The t Distribution</h1>
+<p class="get"><a href="../book_sections/t.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/t1</p>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#watch">Animations and videos</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
-<h2>Load packages and data</h2>
+<figure class="lead">
+<img src="https://imgs.xkcd.com/comics/t_distribution.png" alt="[A physical bell-curve-shaped object labeled &quot;Student's t distribution&quot; is resting on a table. Cueball is working with it and a piece of paper.] Cueball: Hmm. [Cueball looks at the piece of paper.] Cueball: ...nope.  [Cueball picks up the object and begins to walk off the panel with it.] [Cueball comes back onto the panel, now carrying an object shaped like a much more complex curve, with many symmetric spikes and dips, labeled &quot;Teacher's t distribution&quot;.]" onerror="this.onerror=null;this.src='../figs/linear_models/t/teacherst.png'">
+<figcaption><a href="https://xkcd.com/1347/">T distribution adapted from xkcd</a>. The rollover text says “If data fails the teachers T-test you can force it to take it again until it passes.” See the related <a href="https://www.explainxkcd.com/wiki/index.php/1347:_t_Distribution">explainxkcd</a> for more info!</figcaption>
+</figure>
+<section id="data">
+<h2>Data and code</h2>
+<div class="set" data-file="clarkia_rils"><b>Clarkia RILs</b></div>
+<div class="set" data-file="range_shifts"><b>Range shifts with climate change</b></div>
+<div class="set" data-file="hyena_giggles"><b>Hyena giggles</b></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 library(infer)
 library(broom)
@@ -30,7 +39,9 @@ wide_LB_SR &lt;- lb_sr_data |&gt;
                        diffs &lt; 0 ~ "LB",
                        .default   = "tie")
   )</code></pre></div>
-<h2>Data summaries for t</h2>
+<p class="get"><b>The chapter&rsquo;s R code:</b> <a href="t.R" download>Download t.R</a></p>
+<details class="all-code"><summary>Look at the code</summary>
+<h3>Data summaries for t</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># set null to zero
 mu_0 &lt;-0 
 
@@ -39,32 +50,32 @@ range_shift_summary &lt;- range_shift |&gt;
   summarise(mean     = mean(elevationalRangeShift),
             sd       = sd(elevationalRangeShift),
             cohens_d = (mean - mu_0) / sd)  </code></pre></div>
-<h2>Evaluating Assumptions for our Data</h2>
+<h3>Evaluating Assumptions for our Data</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Code for qq plot 
 
 range_shift|&gt;
   ggplot(aes(sample = elevationalRangeShift))+
   geom_qq()+
   geom_qq_line()</code></pre></div>
-<h2>The Standard Error</h2>
+<h3>The Standard Error</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># summarize data
 range_shift_summary &lt;- range_shift |&gt;
   summarise(mean     = mean(elevationalRangeShift),
             sd       = sd(elevationalRangeShift),
             n        = n(),
             se = sd / sqrt(n))  </code></pre></div>
-<h2>Degrees of Freedom</h2>
+<h3>Degrees of Freedom</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># summarize data
 range_shift_summary &lt;- range_shift_summary  |&gt;
   mutate(df = n -1)</code></pre></div>
-<h2>Worked example</h2>
+<h3>Worked example</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>alpha &lt;- 0.05
 range_shift_summary &lt;- range_shift_summary  |&gt;
   mutate(df = n-1,
          crit_val = qt(p = alpha/2, df = df, lower.tail = FALSE),
          lower_CI = mean - se * crit_val,
          upper_CI = mean + se * crit_val)</code></pre></div>
-<h2>Comparison to the bootstrap CI</h2>
+<h3>Comparison to the bootstrap CI</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
 a &lt;- 0.05
 range_shift_boot_summary &lt;-  range_shift                  |&gt;
@@ -74,14 +85,14 @@ range_shift_boot_summary &lt;-  range_shift                  |&gt;
   summarise(se  = sd(est_shift),
         lower_CI = quantile(est_shift, probs = a/2),
         upper_CI = quantile(est_shift, probs = 1-a/2))</code></pre></div>
-<h2>Visualizing Confidence Intervals</h2>
+<h3>Visualizing Confidence Intervals</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(ggplot2)
 library(Hmisc)
 ggplot(range_shift, aes(x = 0, y =elevationalRangeShift))+
     geom_jitter()+
     stat_summary(fun.data = "mean_cl_normal", geom = "errorbar", width = .2)+
     scale_x_continuous(limits = c(-1,1))</code></pre></div>
-<h2>Calculate the t-value</h2>
+<h3>Calculate the t-value</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>mu_0  &lt;- 0 # set the null
 
 range_shift_summary &lt;- range_shift |&gt;
@@ -91,38 +102,38 @@ range_shift_summary &lt;- range_shift |&gt;
             se       = sd / sqrt(n),
             df       = n - 1,
             t        = (mean - mu_0) / se) </code></pre></div>
-<h2>Find the p-value</h2>
+<h3>Find the p-value</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Our p-value
 2 * pt(7.14, df= 30, lower.tail = FALSE) </code></pre></div>
-<h2>t.test()</h2>
+<h3>t.test()</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code> # **Note:** Because `x` must be a vector, I pull the column out of its tibble.
 t.test(x = pull(range_shift,elevationalRangeShift) , mu = 0)</code></pre></div>
-<h2>Tidying up R model outputs</h2>
+<h3>Tidying up R model outputs</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 t.test(x = pull(range_shift,elevationalRangeShift) , mu = 0) |&gt;
   tidy() </code></pre></div>
-<h2>The general linear model framework in R</h2>
+<h3>The general linear model framework in R</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(elevationalRangeShift ~ 1, data = range_shift)</code></pre></div>
-<h2>summary() provides p-values and test statistics</h2>
+<h3>summary() provides p-values and test statistics</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(elevationalRangeShift ~ 1, data = range_shift) |&gt;
   summary()</code></pre></div>
-<h2>tidy() cleans up the output</h2>
+<h3>tidy() cleans up the output</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 lm(elevationalRangeShift ~ 1, data = range_shift) |&gt;
   tidy()</code></pre></div>
-<h2>augment() shows residuals (and more)</h2>
+<h3>augment() shows residuals (and more)</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 lm(elevationalRangeShift ~ 1, data = range_shift) |&gt;
   augment()|&gt;
   select(1:3)|&gt;
   slice_head(n = 5)</code></pre></div>
-<h2>Evaluating assumptions</h2>
+<h3>Evaluating assumptions</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(wide_LB_SR, aes(sample = diffs))+
   geom_qq()+
   geom_qq_line()+
   labs(title = "QQ-plot", subtitle = "Difference in hybridization",
        x = "Theoretical quantile", y= "Observed (SR - LB)")</code></pre></div>
-<h2>Summarizing data</h2>
+<h3>Summarizing data</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>diffs_summaries &lt;- wide_LB_SR  |&gt;
   summarise(n = n(),
             mean_diff = mean(diffs), 
@@ -131,13 +142,13 @@ lm(elevationalRangeShift ~ 1, data = range_shift) |&gt;
             
             se_diffs  = sd_diffs / sqrt(n),
             t         = (mean_diff - 0) /  se_diffs)</code></pre></div>
-<h2>One sample t-test version</h2>
+<h3>One sample t-test version</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>t.test(x = pull(wide_LB_SR, diffs))</code></pre></div>
-<h2>Paired t-test version</h2>
+<h3>Paired t-test version</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>t.test(x      = pull(wide_LB_SR, SR), 
        y      = pull(wide_LB_SR, LB), 
        paired = TRUE)</code></pre></div>
-<h2>R packages and websites for power planning</h2>
+<h3>R packages and websites for power planning</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(pwr)
 pwr.t.test(d = 0.2,
            n = 60,
@@ -151,7 +162,7 @@ prec_mean(
   n = 270,
   conf.level = 0.95
 )</code></pre></div>
-<h2>OPTIONAL: Simulation for power and precision</h2>
+<h3>OPTIONAL: Simulation for power and precision</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(dplyr)
 library(broom)
 
@@ -188,7 +199,30 @@ pairedPower &lt;- function(n_pairs, diff, sd, n_reps = 1000){
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>power_sim |&gt;
   mutate(significant = p.value &lt; 0.05)|&gt;
   summarise(power = mean(significant))</code></pre></div>
-<h2>Links in this chapter</h2>
+</details>
+</section>
+<section id="watch">
+<h2>Animations and videos</h2>
+<figure id="t2">
+<img src="../figs/linear_models/t/tvz.gif" alt="A gif comparing the Z distribution and t distributions across different degrees of freedom. The x-axis is labeled 'Value,' and the y-axis is labeled 'Probability density.' A red curve, representing the Z distribution, is centered at 0, with a peak at approximately 0.4. The plot shows a symmetric bell shape typical of the normal distribution, and the letter 'Z' is displayed near the center of the curve. The black line (indicating the t distribution) gets closer to the red line (the Z-distribution) as the degrees of freedom increase." loading="lazy" width="1200" height="640">
+<figcaption>Comparing the t (black) and standard normal (Z, red) distributions across different degrees of freedom.</figcaption>
+</figure>
+</section>
+<section id="try">
+<h2>Try it</h2>
+<div class="open" id="t3"><h3>Evaluating Assumptions for our Data</h3>
+<p><strong>Normal distribution lineup.</strong> One is the actual data. I made the other eight with <code>rnorm()</code>.</p>
+<p><a class="button" href="../book_sections/t/t_assumptions.html#evaluating-assumptions-for-our-data">See the answer</a></p></div>
+<details class="rbox" id="t4"><summary>Run it: The <code>presize</code> package to plan for precision</summary>
+<iframe data-src="../run/precision.html" title="The presize package to plan for precision"></iframe></details>
+</section>
+<section id="resources">
+<h2>Resources</h2>
+<p><strong>Videos</strong></p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=5ABpqVSx33I">Z-statistics vs. T-statistics | Inferential statistics | Probability and Statistics | Khan Academy</a></li>
+</ul>
+<details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://whitlockschluter3e.zoology.ubc.ca/Data/chapter11/chap11q01RangeShiftsWithClimateChange.csv">... The data The data are available here</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Binomial_test">binomial test</a></li>
@@ -200,7 +234,22 @@ pairedPower &lt;- function(n_pairs, diff, sd, n_reps = 1000){
 <li><a href="https://www.stat.ubc.ca/~rollin/stats/ssize/n1.html">Inference for a Mean: Comparing a Mean to a Known Value</a></li>
 <li><a href="https://shiny.ctu.unibe.ch/presize/">... is also available as a webapp here</a></li>
 </ul>
+</details>
+</section>
+<section id="questions">
+<h2>Practice questions</h2>
+<p><a class="button" href="../book_sections/t/t_summary.html#t_summary_practice-questions">Answer them in the book</a></p>
+</section>
 </main>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) });
+// An R box loads when it is opened. A QR code for a box opens it.
+document.querySelectorAll('.rbox').forEach(d => d.addEventListener('toggle', () => { const f = d.querySelector('iframe'); if (!d.open || f.src) return;
+  f.onload = () => { try { const p = f.contentDocument, s = p.createElement('style'); s.textContent = '.book-bar, #title-block-header .subtitle { display: none !important } #quarto-content { padding-top: 0 !important }'; p.head.append(s);
+    const m = p.querySelector('main'), fit = () => { f.style.height = Math.max(400, Math.ceil(m.getBoundingClientRect().bottom + f.contentWindow.scrollY) + 40) + 'px' }; new ResizeObserver(fit).observe(m); fit() } catch {} };
+  f.src = f.dataset.src }));
+const go = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d) { if (d.matches('details')) d.open = true; d.scrollIntoView() } };
+addEventListener('hashchange', go); addEventListener('load', go);
+</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

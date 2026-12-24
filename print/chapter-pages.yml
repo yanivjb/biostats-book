@@ -1,0 +1,28 @@
+# The picture or video at the top of each chapter's online page (the page its front QR code opens).
+# The caption and the description for screen readers come from the chapter, unless `caption:` is here.
+#   picture:   as the chapter has it, in include_graphics()
+#   original:  show this instead: the comic as it was drawn, where the chapter has it restacked to fit the margin.
+#              It is on another website, or in code/pictures/. If it doesn't load, the chapter's own copy shows.
+#   video:     the code from a YouTube address
+# Everything else on the page is built from the chapter: see print/chapter_pages.R.
+getting_started:      {picture: intro_to_r/getting_started/Rgif.gif}
+intro_to_ggplot:      {picture: intro_to_r/intro_to_ggplot/ggplo2_logo.png}
+reproducible_science: {picture: intro_to_r/reproducible_science/repro.png, original: pictures/phd-scratch.png}
+data_in_R:            {picture: intro_to_r/data_in_R/pretty_stressed_clarkia.png}
+univariate_summaries: {picture: 'https://imgs.xkcd.com/comics/box_plot_2x.png'}
+associations_I:       {picture: summarizing_data/associations/xkcd_correlation.png, original: 'https://imgs.xkcd.com/comics/correlation.png'}
+associations_II:      {picture: 'https://imgs.xkcd.com/comics/cohort_and_age_effects_2x.png'}
+sampling_intro:       {picture: 'https://imgs.xkcd.com/comics/survivorship_bias_2x.png'}
+uncertainty:          {picture: stats_foundations/uncertainty/CIs.png}
+nhst:                 {video: ax0tDcFkPic}
+shuffling:            {video: KQ6zr6kCPj8, caption: '[LMFAO - Party Rock Anthem ft. Lauren Bennett, GoonRock](https://www.youtube.com/watch?v=KQ6zr6kCPj8)'}
+study_design:         {picture: 'https://imgs.xkcd.com/comics/the_difference.png'}
+linear_models:        {picture: summarizing_data/linear_models/t_rex_evolution.png}
+normal:               {picture: 'https://imgs.xkcd.com/comics/normal_distribution_2x.png'}
+t:                    {picture: linear_models/t/teacherst.png, original: 'https://imgs.xkcd.com/comics/t_distribution.png'}
+two_ts:               {picture: linear_models/two_ts/two-sample-t.png}
+f:                    {picture: 'https://media.giphy.com/media/3orif8Epddpd8KSELe/giphy.gif'}
+anova:                {picture: linear_models/F/anova_joke.jpg}
+regression:           {picture: linear_models/linear_regression/rexthor.png, original: 'https://imgs.xkcd.com/comics/linear_regression.png'}
+multiple_regression:  {picture: 'https://imgs.xkcd.com/comics/good_science.png'}
+interactions:         {video: 9EwUl6gyVGQ}

@@ -1,11 +1,18 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 14. Normal Distribution</title>
-<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>14. Normal Distribution</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small chapter">
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
-<header><h1>Chapter 14. Normal Distribution: code and data</h1>
-<p class="get"><b>normal.R:</b> <a href="normal.R" download>Download</a> &middot; <a href="../book_sections/normal.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/nor1</p></header>
+<header><h1>14. Normal Distribution</h1>
+<p class="get"><a href="../book_sections/normal.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/nor1</p>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
-<h2>Load packages and data</h2>
+<figure class="lead">
+<img src="https://imgs.xkcd.com/comics/normal_distribution_2x.png" alt="The comic displays a normal distribution (bell curve). An asymmetric section of the curve is shaded, and a vertical line labeled &quot;MIDPOINT&quot; incorrectly indicates that this shaded area represents 52.7% of the total. A caption bubble points to this shaded area, stating, &quot;REMEMBER, 50% OF THE DISTRIBUTION FALLS BETWEEN THESE TWO LINES!&quot;">
+<figcaption><a href="https://xkcd.com/2118/">How to annoy a statistician from xkcd</a>. The rollover text says “It’s the NORMAL distribution, not the TANGENT distribution.” See the related <a href="https://www.explainxkcd.com/wiki/index.php/2118:_Normal_Distribution">explainxkcd</a> for more info!</figcaption>
+</figure>
+<section id="data">
+<h2>Data and code</h2>
+<div class="set" data-file="clarkia_rils"><b>Clarkia RILs</b></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
@@ -18,18 +25,20 @@ gc_rils &lt;- ril_data |&gt;
   filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))
 gc_rils &lt;- gc_rils|&gt; 
   mutate(log10_petal_area_mm = log10(petal_area_mm))</code></pre></div>
-<h2>A normal-ish distribution</h2>
+<p class="get"><b>The chapter&rsquo;s R code:</b> <a href="normal.R" download>Download normal.R</a></p>
+<details class="all-code"><summary>Look at the code</summary>
+<h3>A normal-ish distribution</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_petal_summaries &lt;- gc_rils  |&gt; 
   summarise(mean = mean(log10_petal_area_mm, na.rm = TRUE),
             sd   = sd(log10_petal_area_mm, na.rm = TRUE))</code></pre></div>
-<h2>Probability density functions</h2>
+<h3>Probability density functions</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>value   &lt;- 1.873892
 my_mean &lt;- 1.7815
 my_sd   &lt;- 0.0998
 dnorm(x     =  value, 
       mean  =  my_mean, 
       sd    =  my_sd)</code></pre></div>
-<h2>"Quantile-Quantile" plots  and the eye test</h2>
+<h3>"Quantile-Quantile" plots  and the eye test</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
   ggplot(aes(sample = petal_area_mm))+
   geom_qq()+
@@ -37,17 +46,17 @@ dnorm(x     =  value,
   labs(x = "Theoretical quantiles",
        y = "Observed petal area",
        title = "Normal QQ plot of petal area among parviflora RILs")</code></pre></div>
-<h2>Transformation example: The log transformation</h2>
+<h3>Transformation example: The log transformation</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Transform
 gc_rils &lt;-gc_rils |&gt;
     mutate(log10_petal_area = log10(petal_area_mm))</code></pre></div>
-<h2>Simple Simulation with rnorm()</h2>
+<h3>Simple Simulation with rnorm()</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>normal_sim &lt;- tibble(x = rnorm(mean = 1.78, sd = 0.1, n = 1000) )
 
 normal_sim |&gt;
   mutate(within_sd = x &gt; 1.68 &amp; x &lt; 1.88) |&gt;
   summarise( prop_within_sd = mean(within_sd))</code></pre></div>
-<h2>Multiple samples from a normal</h2>
+<h3>Multiple samples from a normal</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>mu               &lt;- 0 
 sigma            &lt;- 1
 sample_size      &lt;- 9 
@@ -63,19 +72,62 @@ sample_means &lt;- normal_sampling_sim |&gt;
   summarise(mean_x = mean(x))</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>sample_means |&gt; 
   summarise(se = sd(mean_x))</code></pre></div>
-<h2>Multiple samples from a normal within a range</h2>
+<h3>Multiple samples from a normal within a range</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>se    &lt;- sigma / sqrt(sample_size)
 
 sample_means |&gt; 
   mutate(within_one_se     = mean_x &gt; mu - se &amp;    mean_x &lt; mu + se) |&gt;
   summarise(prop_within_se = mean(within_one_se))</code></pre></div>
-<h2>Links in this chapter</h2>
+</details>
+</section>
+<section id="try">
+<h2>Try it</h2>
+<div class="open" id="nor2"><h3>Sampling from a normal distribution</h3>
+<p><a class="button" href="../book_sections/normal/flowerpicking.html">Try the web app</a></p></div>
+<div class="open" id="nor3"><h3>Exploring Probabilities with the Standard Normal Distribution</h3>
+<p><a class="button" href="../book_sections/normal/pnorm.html">Try the web app</a></p></div>
+<details class="rbox" id="nor4"><summary>Run it: Intro to <code>pnorm()</code></summary>
+<iframe data-src="../run/pnorm.html" title="Intro to pnorm()"></iframe></details>
+<div class="open" id="nor5"><h3>What normal distributions look like</h3>
+<p><a class="button" href="../book_sections/normal/is_it_normal.html#what-normal-distributions-look-like">Try the web app</a></p></div>
+<div class="open" id="nor6"><h3>How Large Must a Sample Be for the Central Limit Theorem to Work?</h3>
+<p><a class="button" href="../book_sections/normal/clt.html#how-large-must-a-sample-be-for-the-central-limit-theorem-to-work">Try the web app</a></p></div>
+</section>
+<section id="resources">
+<h2>Resources</h2>
+<p><strong>Interactive visualizations:</strong></p>
+<ul>
+<li><a href="https://mfviz.com/central-limit/">A visual explanations of the Central Limit Theorem</a> from <a href="https://mfviz.com/">Michael Freeman</a>.</li>
+</ul>
+<p><strong>Videos:</strong></p>
+<ul>
+<li><p><a href="https://www.youtube.com/watch?v=zr-97MVZYb0">What is the CENTRAL LIMIT THEOREM? and why is it so hard to understand??</a>. From <a href="https://www.youtube.com/@MrNystrom">MrNystrom</a> – the same guy who brought you “sampling distributions.”</p></li>
+<li><p><a href="https://www.youtube.com/watch?v=rBjft49MAO8&amp;t=1s">The Normal Distribution: Crash Course Statistics #19</a>: A clear description of the normal distribution, how it arises, its properties, and the central limit theorem. This is a nice summary of the key concepts in this chapter.</p></li>
+<li><p><a href="https://www.youtube.com/watch?v=zeJD6dqJ5lo">But what is the Central Limit Theorem?</a> from 3Blue1Brown’s youtube page: An approachable introduction to more technical aspects of the normal distribution and the central limit theorem. This is the first video in his <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDOMxJDswBaLu8xBMKxSTvg8">youtube playlist on the central limit theorem</a>.</p></li>
+<li><p><a href="https://www.youtube.com/watch?v=JNm3M9cqWyc">Khan Academy Central Limit Theorem</a>.</p></li>
+</ul>
+<details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Complementary_event#Complement_rule">complement rule</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Q%E2%80%93Q_plot">QQ (aka "quantile-quantile") plot</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Galton_board">Galton board</a></li>
 </ul>
+</details>
+</section>
+<section id="questions">
+<h2>Practice questions</h2>
+<p><a class="button" href="../book_sections/normal/normal_summary.html#normal_summary_practice-questions">Answer them in the book</a></p>
+</section>
 </main>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) });
+// An R box loads when it is opened. A QR code for a box opens it.
+document.querySelectorAll('.rbox').forEach(d => d.addEventListener('toggle', () => { const f = d.querySelector('iframe'); if (!d.open || f.src) return;
+  f.onload = () => { try { const p = f.contentDocument, s = p.createElement('style'); s.textContent = '.book-bar, #title-block-header .subtitle { display: none !important } #quarto-content { padding-top: 0 !important }'; p.head.append(s);
+    const m = p.querySelector('main'), fit = () => { f.style.height = Math.max(400, Math.ceil(m.getBoundingClientRect().bottom + f.contentWindow.scrollY) + 40) + 'px' }; new ResizeObserver(fit).observe(m); fit() } catch {} };
+  f.src = f.dataset.src }));
+const go = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d) { if (d.matches('details')) d.open = true; d.scrollIntoView() } };
+addEventListener('hashchange', go); addEventListener('load', go);
+</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

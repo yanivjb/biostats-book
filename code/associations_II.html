@@ -1,11 +1,18 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 7. Associations: Part II</title>
-<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>7. Associations: Part II</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small chapter">
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
-<header><h1>Chapter 7. Associations: Part II: code and data</h1>
-<p class="get"><b>associations_II.R:</b> <a href="associations_II.R" download>Download</a> &middot; <a href="../book_sections/associations_II.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/asc5</p></header>
+<header><h1>7. Associations: Part II</h1>
+<p class="get"><a href="../book_sections/associations_II.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/asc5</p>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#watch">Animations and videos</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
-<h2>Load packages and data</h2>
+<figure class="lead">
+<img src="https://imgs.xkcd.com/comics/cohort_and_age_effects_2x.png" alt="An xkcd cartoon shows a person looking at a chart titled &quot;Tonight: Are Millennials Killing the Joint Replacement Industry?&quot; The chart labeled “Operation rate per 100,000” compares knee and hip replacement rates: Baby Boomers have very high rates (720 knee, 390 hip), while Millennials have extremely low rates (1 knee, 3 hip). A caption at the bottom reads, &quot;Stats dept peeve: People mixing up cohort effects and age effects,&quot; highlighting that the difference is likely due to Millennials being younger rather than a generational preference against joint replacement.">
+<figcaption><a href="https://xkcd.com/2080/">A cartoon on correlation from xkcd</a>. The original rollover text says: “<em>Younger people get very few joint replacements, yet they’re also getting more than older people did at the same age. This means you can choose between ‘Why are millennials getting so (many/few) joint replacements?’ depending on which trend fits your current argument better</em>.” See <a href="https://www.explainxkcd.com/wiki/index.php/2080:_Cohort_and_Age_Effects">this link</a> for a more detailed explanation.</figcaption>
+</figure>
+<section id="data">
+<h2>Data and code</h2>
+<div class="set" data-file="clarkia_rils"><b>Clarkia RILs</b></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
@@ -28,9 +35,11 @@ pink_sr_rils &lt;- ril_data |&gt;
     dplyr::filter(location == "SR",  petal_color == "pink", 
                   !is.na(petal_area_mm), !is.na(mean_visits)) |&gt;
     rename(visits = mean_visits)</code></pre></div>
-<h2>Associations: Part II</h2>
+<p class="get"><b>The chapter&rsquo;s R code:</b> <a href="associations_II.R" download>Download associations_II.R</a></p>
+<details class="all-code"><summary>Look at the code</summary>
+<h3>Associations: Part II</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code></code></pre></div>
-<h2>Unconditional &amp; joint proportions</h2>
+<h3>Unconditional &amp; joint proportions</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
   summarise(n_pink             = sum(petal_color == "pink"),
             n_visited          = sum(visited == "some_visits"),
@@ -47,13 +56,13 @@ pink_sr_rils &lt;- ril_data |&gt;
             prop_white          = n_white / n_total,
             prop_visited        = n_visited / n_total,
             p_white_AND_visited = n_white_AND_visited / n_total) </code></pre></div>
-<h2>Conditional proportions</h2>
+<h3>Conditional proportions</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
   summarise(n_pink        = sum(petal_color == "pink"),
             n_white       = sum(petal_color == "white"),
             p_visit_pink  = sum(petal_color == "pink"  &amp; visited == "some_visits") / n_pink ,
             p_visit_white = sum(petal_color == "white" &amp; visited == "some_visits") / n_white) </code></pre></div>
-<h2>Covariance</h2>
+<h3>Covariance</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
   summarise(p_pink_and_visited   = mean(petal_color == "pink" &amp; visited  == "some_visits"),
             p_pink               = mean(petal_color == "pink"),
@@ -61,7 +70,7 @@ pink_sr_rils &lt;- ril_data |&gt;
             cov_pink_and_visited = p_pink_and_visited - p_pink  * p_visited)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
   summarise(cov_pink_visited = cov(petal_color == "pink", visited  == "some_visits"))</code></pre></div>
-<h2>From covariance to correlation</h2>
+<h3>From covariance to correlation</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
   summarise(var_pink = mean(petal_color == "pink") * (1 - mean(petal_color == "pink")),
             var_visited = mean(visited == "some_visits") * (1 -  mean(visited == "some_visits")),
@@ -69,14 +78,14 @@ pink_sr_rils &lt;- ril_data |&gt;
             cor_pink_visited =  cov_pink_visited / (sqrt(var_pink) * sqrt(var_visited ))) </code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
   summarise(cor_pink_visited = cor(petal_color == "pink", visited  == "some_visits"))</code></pre></div>
-<h2>The covariance as a deviation from expectations</h2>
+<h3>The covariance as a deviation from expectations</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
   filter(!is.na(log10_petal_area_mm), !is.na(prop_hybrid))|&gt;
   summarise(mean_product        = mean(log10_petal_area_mm * prop_hybrid),
             product_of_mean     = mean(log10_petal_area_mm) * mean(prop_hybrid),
             approx_covariance   = mean_product - product_of_mean,
             sample_covariance   = approx_covariance * n() / (n()-1) )</code></pre></div>
-<h2>The covariance as the mean of cross products</h2>
+<h3>The covariance as the mean of cross products</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils                                                        |&gt;
   filter(!is.na(log10_petal_area_mm),   !is.na(prop_hybrid))   |&gt;
   rename(x      = log10_petal_area_mm,  y = prop_hybrid )      |&gt; # easier to read, not essential
@@ -84,17 +93,17 @@ pink_sr_rils &lt;- ril_data |&gt;
   mutate(dev_x  = x - mean(x),          dev_y  = y - mean(y))  |&gt;
   summarise(sum_X_prod = sum(dev_x * dev_y),
             covar   = sum_X_prod / (n()-1))</code></pre></div>
-<h2>The cov() function</h2>
+<h3>The cov() function</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
   summarise(covariance = cov(log10_petal_area_mm, prop_hybrid, use = "pairwise.complete.obs"))</code></pre></div>
-<h2>The correlation</h2>
+<h3>The correlation</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
   dplyr::filter(!is.na(log10_petal_area_mm))  |&gt;
   dplyr::filter(!is.na(prop_hybrid))          |&gt;
   summarise(r = cov(log10_petal_area_mm, prop_hybrid) /
                    ## -- Divide by product of standard deviations -- ##
                    (sd(log10_petal_area_mm) * sd(prop_hybrid)))</code></pre></div>
-<h2>Two categorical variables</h2>
+<h3>Two categorical variables</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyr) # for "uncount"
 library(dplyr)
 library(janitor)
@@ -110,7 +119,7 @@ titanic_first_class_adults &lt;- Titanic["1st",,,]  |&gt;
   mutate(   female     = Sex == "Female", lived = Survived == "Yes") |&gt;
   summarise(sample_cov = cov(female, lived),
             sample_cor = cor(female, lived))</code></pre></div>
-<h2>Two continuous variables</h2>
+<h3>Two continuous variables</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(readr)
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data &lt;- readr::read_csv(ril_link) 
@@ -133,7 +142,48 @@ pink_sr_rils |&gt;
 pink_sr_rils |&gt; 
     summarise(cov_petal_area_visited = cov(petal_area_mm, visits),
               cor_petal_area_visited = cor(petal_area_mm, visits))</code></pre></div>
-<h2>Links in this chapter</h2>
+</details>
+</section>
+<section id="watch">
+<h2>Animations and videos</h2>
+<figure id="asc6">
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/2iiw4Z95pgE" title="Making predictions is hard" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+</figure>
+<figure id="asc7">
+<img src="../figs/summarizing_data/associations/crossprods.gif" alt="Animated figure illustrating the computation of covariance between log-transformed petal area and proportion hybrid. The left panel highlights how each observation contributes a cross product represented as a rectangle, based on deviation from the mean. The center panel accumulates cross products, and the right panel tracks the cumulative sum and the evolving covariance estimate across all observations." loading="lazy" width="1280" height="544">
+<figcaption>An animation to help understand the covariance. <em>Left:</em> We plot each point as the difference between x and y and their means. The area of that rectangle is the cross product. <em>Middle:</em> Shows how these cross products accumulate. <em>Right:</em> The cumulative sum of cross products and the running covariance estimate. The lower plot (covariance) is simply the top plot divided by (n-1).</figcaption>
+</figure>
+</section>
+<section id="resources">
+<h2>Resources</h2>
+<p><strong>Other web resources:</strong></p>
+<ul>
+<li><p><a href="https://tinystats.github.io/teacups-giraffes-and-statistics/05_correlation.html">Covariance and correlation from teacups giraffes</a>: This is awesome. I love this book I wish they wrote more of it.</p></li>
+<li><p><a href="https://elevanth.org/blog/2021/06/15/regression-fire-and-dangerous-things-1-3/">Regression, Fire, and Dangerous Things (1/3)</a>: A fantastic essay about challenges in going from correlation to causation.<br />
+</p></li>
+<li><p><a href="https://www.tylervigen.com/spurious-correlations">Spurious correlations</a>: A humorous collection of weird correlations from the world.<br />
+</p></li>
+<li><p><a href="https://www.guessthecorrelation.com/">Guess the correlation</a>: A fun video game in which you see a plot and must guess the correlation. This is great for building an intuition about the strength of a correlation.</p></li>
+</ul>
+<p><strong>Videos:</strong></p>
+<ul>
+<li><p><a href="https://www.youtube.com/watch?v=fbY45mz42so">What is regression video 3? A DEEP LOOK INTO The Pearson product-moment correlation coefficient</a>. This video is from APStats teacher, <a href="https://www.youtube.com/@MrNystrom">MrNystrom</a>. He is a remarkable explainer of stats.</p></li>
+<li><p><a href="https://www.youtube.com/watch?v=GtV-VYdNt_g&amp;pp=0gcJCfcAhR29_xXO">Correlation Doesn’t Equal Causation: Crash Course Statistics #8</a>.</p></li>
+<li><p><a href="https://callingbullshit.org/index.html">Calling Bullshit</a> has a fantastic set of videos on correlation and causation.</p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=YAAHJm1pi1E">Correlation and Causation</a>: “Correlations are often used to make claims about causation. Be careful about the direction in which causality goes. For example: do food stamps cause poverty?”<br />
+</li>
+<li><a href="https://www.youtube.com/watch?v=BKQqKKjAwqM">What are Correlations?</a> :“Jevin provides an informal introduction to linear correlations.”<br />
+</li>
+<li><a href="https://www.youtube.com/watch?v=WNsLcg2GQMY">Spurious Correlations?</a>: “We look at <a href="https://www.tylervigen.com/spurious-correlations">Tyler Vigen’s silly examples of quantities appear to be correlated over time</a>, and note that scientific studies may accidentally pick up on similarly meaningless relationships.”<br />
+</li>
+<li><a href="https://www.youtube.com/watch?v=SijyVCYWzjQ">Correlation Exercise</a>: “When is correlation all you need, and causation is beside the point? Can you figure out which way causality goes for each of several correlations?”</li>
+<li><a href="https://callingbullshit.org/videos.html">Common Causes</a>: “We explain how common causes can generate correlations between otherwise unrelated variables, and look at the correlational evidence that storks bring babies. We look at the need to think about multiple contributing causes. The fallacy of post hoc propter ergo hoc: the mistaken belief that if two events happen sequentially, the first must have caused the second.”<br />
+</li>
+<li><a href="https://www.youtube.com/watch?v=-p7_HFJLA_k">Manipulative Experiments</a>: “We look at how manipulative experiments can be used to work out the direction of causation in correlated variables, and sum up the questions one should ask when presented with a correlation.”</li>
+</ul></li>
+</ul>
+<details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Countergradient_variation">Countergradient variation</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Arrested_Development">Arrested Development</a></li>
@@ -144,7 +194,22 @@ pink_sr_rils |&gt;
 <li><a href="https://ybrandvain.github.io/flipbooks/cov_flipbook.html">flipbook</a></li>
 <li><a href="https://ggplot2.tidyverse.org/">ggplot2</a></li>
 </ul>
+</details>
+</section>
+<section id="questions">
+<h2>Practice questions</h2>
+<p><a class="button" href="../book_sections/associations/summarizing_associations_II.html#summarizing_associations_practice-questions_II">Answer them in the book</a></p>
+</section>
 </main>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) });
+// An R box loads when it is opened. A QR code for a box opens it.
+document.querySelectorAll('.rbox').forEach(d => d.addEventListener('toggle', () => { const f = d.querySelector('iframe'); if (!d.open || f.src) return;
+  f.onload = () => { try { const p = f.contentDocument, s = p.createElement('style'); s.textContent = '.book-bar, #title-block-header .subtitle { display: none !important } #quarto-content { padding-top: 0 !important }'; p.head.append(s);
+    const m = p.querySelector('main'), fit = () => { f.style.height = Math.max(400, Math.ceil(m.getBoundingClientRect().bottom + f.contentWindow.scrollY) + 40) + 'px' }; new ResizeObserver(fit).observe(m); fit() } catch {} };
+  f.src = f.dataset.src }));
+const go = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d) { if (d.matches('details')) d.open = true; d.scrollIntoView() } };
+addEventListener('hashchange', go); addEventListener('load', go);
+</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

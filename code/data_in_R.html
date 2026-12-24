@@ -1,22 +1,31 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 4. Data in R</title>
-<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>4. Data in R</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small chapter">
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
-<header><h1>Chapter 4. Data in R: code and data</h1>
-<p class="get"><b>data_in_R.R:</b> <a href="data_in_R.R" download>Download</a> &middot; <a href="../book_sections/data_in_R.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/dat1</p></header>
+<header><h1>4. Data in R</h1>
+<p class="get"><a href="../book_sections/data_in_R.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/dat1</p>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
-<h2>Load packages and data</h2>
+<figure class="lead">
+<img src="../figs/intro_to_r/data_in_R/pretty_stressed_clarkia.png" alt="A close-up photograph of a vibrant pink Clarkia xantiana flower with delicate, deeply lobed petals. The petals have a soft gradient, fading from a rich pink at the center to a lighter shade towards the edges. The reproductive structures—dark purple stamens with pollen-covered anthers and a protruding stigma—are prominently visible. The background is softly blurred, showing additional flowers and green stems in what appears to be a greenhouse or controlled growth environment." width="1372" height="1244">
+<figcaption>A beautiful <em>Clarkia xantiana</em> flower.</figcaption>
+</figure>
+<section id="data">
+<h2>Data and code</h2>
+<div class="set" data-file="clarkia_rils"><b>Clarkia RILs</b></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data &lt;- readr::read_csv(ril_link)</code></pre></div>
-<h2>Tibbles</h2>
+<p class="get"><b>The chapter&rsquo;s R code:</b> <a href="data_in_R.R" download>Download data_in_R.R</a></p>
+<details class="all-code"><summary>Look at the code</summary>
+<h3>Tibbles</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(readr)
 library(dplyr)
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data &lt;- readr::read_csv(ril_link)
 ril_data </code></pre></div>
-<h2>Prepping data</h2>
+<h3>Prepping data</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(dplyr)
 library(readr)
 library(tidyr)
@@ -25,20 +34,20 @@ conflicts_prefer(dplyr::select)
 
 path &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data &lt;- read_csv(path)</code></pre></div>
-<h2>A glimpse() at our data.</h2>
+<h3>A glimpse() at our data.</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>glimpse(ril_data)</code></pre></div>
-<h2>select()ing columns of interest</h2>
+<h3>select()ing columns of interest</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data |&gt; 
   select(location,   prop_hybrid,  mean_visits, petal_color, 
          petal_area_mm,  asd_mm, growth_rate)</code></pre></div>
-<h2>rename()ing columns of interest</h2>
+<h3>rename()ing columns of interest</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data |&gt; 
   select(location,  prop_hybrid,  mean_visits, petal_color, 
          petal_area_mm, asd_mm, growth_rate) |&gt;
   rename(petal_area = petal_area_mm, 
          asd        = asd_mm,
          visits = mean_visits)</code></pre></div>
-<h2>Warning: R doesn't remember changes until you assign them.</h2>
+<h3>Warning: R doesn't remember changes until you assign them.</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data &lt;- ril_data |&gt; 
   select(location,  prop_hybrid,  mean_visits, petal_color, 
          petal_area_mm, asd_mm, growth_rate) |&gt;
@@ -46,7 +55,7 @@ ril_data &lt;- read_csv(path)</code></pre></div>
          asd        = asd_mm,
          visits     = mean_visits)
   </code></pre></div>
-<h2>Warning: Consider order</h2>
+<h3>Warning: Consider order</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># A)
 ril_data |&gt; 
   select(location,  prop_hybrid,  
@@ -73,11 +82,11 @@ ril_data |&gt;
   select(location,  prop_hybrid,  
          visits, petal_color, petal_area, 
          asd, growth_rate) </code></pre></div>
-<h2>Why clean a column?</h2>
+<h3>Why clean a column?</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(ggplot2)
 ggplot(ril_data, aes(x = growth_rate,  y = petal_area))+
   geom_point()</code></pre></div>
-<h2>Using dplyr's mutate() to change columns</h2>
+<h3>Using dplyr's mutate() to change columns</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data &lt;- ril_data      |&gt;
   mutate(growth_rate = as.numeric(growth_rate))</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(ggplot2)
@@ -85,7 +94,7 @@ library(dplyr)
 
 ggplot(ril_data, aes(x = growth_rate, y = petal_area))+
   geom_point()</code></pre></div>
-<h2>Using dplyr's mutate() to add columns</h2>
+<h3>Using dplyr's mutate() to add columns</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data &lt;- ril_data             |&gt;
   mutate(visited      = visits &gt; 0,
          has_hyb      = prop_hybrid &gt; 0,
@@ -94,17 +103,17 @@ ggplot(ril_data, aes(x = growth_rate, y = petal_area))+
 ril_data |&gt;
   rename(prop_hyb = prop_hybrid)|&gt;
   select(-location) # select everything but location</code></pre></div>
-<h2>Remove rows with filter()</h2>
+<h3>Remove rows with filter()</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data_no_missing_visits &lt;- ril_data |&gt; 
   dplyr::filter(!is.na(visits))</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data_no_missing_visits |&gt;
     ggplot(aes(x = petal_color, fill = visited))+
     geom_bar()+
     facet_wrap(~location, nrow = 1)</code></pre></div>
-<h2>Pay attention to two choices I made above.</h2>
+<h3>Pay attention to two choices I made above.</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(conflicted)
 conflicts_prefer(dplyr::filter)</code></pre></div>
-<h2>Reproducible script</h2>
+<h3>Reproducible script</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Yaniv Brandvain
 # Feb 21 2026
 # Goal to load, and clean Clarkia data for analysis
@@ -151,7 +160,33 @@ final_plot &lt;- ggplot(ril_data, aes(x = has_hyb, fill = visited))+
   theme(legend.position = "bottom",           # tricks to make better plots 
         axis.title.x    = element_blank(),    # we didn't learn these tricks yet
         legend.title    = element_blank())    # we will learn this later in the book</code></pre></div>
-<h2>Links in this chapter</h2>
+</details>
+</section>
+<section id="try">
+<h2>Try it</h2>
+<details class="rbox" id="dat2"><summary>Run it: Warning: Consider order</summary>
+<iframe data-src="../run/order-of-steps.html" title="Warning: Consider order"></iframe></details>
+</section>
+<section id="resources">
+<h2>Resources</h2>
+<p><strong>R Recipes:</strong></p>
+<ul>
+<li><a href="https://posit.cloud/learn/recipes/transform/TransformA">Selecting columns</a>.<br />
+</li>
+<li><a href="https://posit.cloud/learn/recipes/transform/TransformF">Add a new column (or modify an existing one)</a>.</li>
+</ul>
+<p><strong>Other web resources:</strong></p>
+<ul>
+<li><a href="https://r4ds.had.co.nz/tidy-data.html">Chapter 10: Tidy data</a> from R for data science (<span class="citation" data-cites="grolemund2018">Grolemund &amp; Wickham (2018)</span>).<br />
+</li>
+<li><a href="https://rfortherestofus.com/2024/07/dplyr-functions-animated">Animated dplyr functions</a> from R or the rest of us.</li>
+</ul>
+<p><strong>Videos:</strong></p>
+<ul>
+<li><p><a href="https://www.youtube.com/watch?v=Gms3zSPqCk8&amp;t=4s">Basic Data Manipulation</a> (From Stat454).</p></li>
+<li><p><a href="https://www.youtube.com/watch?v=38BA_v7BwKk">Calculations on tibble</a> (From Stat454).</p></li>
+</ul>
+<details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://tidyr.tidyverse.org/">tidyr package</a></li>
 <li><a href="https://r4ds.had.co.nz/tibbles.html">Chapter 10 of @grolemund2018</a></li>
@@ -162,7 +197,22 @@ final_plot &lt;- ggplot(ril_data, aes(x = has_hyb, fill = visited))+
 <li><a href="https://dplyr.tidyverse.org/index.html">dplyr</a></li>
 <li><a href="https://conflicted.r-lib.org/">conflicted</a></li>
 </ul>
+</details>
+</section>
+<section id="questions">
+<h2>Practice questions</h2>
+<p><a class="button" href="../book_sections/data_in_R/data_in_R_summary.html#data_in_R_summaryPractice_questions">Answer them in the book</a></p>
+</section>
 </main>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) });
+// An R box loads when it is opened. A QR code for a box opens it.
+document.querySelectorAll('.rbox').forEach(d => d.addEventListener('toggle', () => { const f = d.querySelector('iframe'); if (!d.open || f.src) return;
+  f.onload = () => { try { const p = f.contentDocument, s = p.createElement('style'); s.textContent = '.book-bar, #title-block-header .subtitle { display: none !important } #quarto-content { padding-top: 0 !important }'; p.head.append(s);
+    const m = p.querySelector('main'), fit = () => { f.style.height = Math.max(400, Math.ceil(m.getBoundingClientRect().bottom + f.contentWindow.scrollY) + 40) + 'px' }; new ResizeObserver(fit).observe(m); fit() } catch {} };
+  f.src = f.dataset.src }));
+const go = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d) { if (d.matches('details')) d.open = true; d.scrollIntoView() } };
+addEventListener('hashchange', go); addEventListener('load', go);
+</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

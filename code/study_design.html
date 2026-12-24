@@ -1,18 +1,61 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 12. Study Design</title>
-<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>12. Study Design</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small chapter">
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
-<header><h1>Chapter 12. Study Design: code and data</h1>
-<p class="get"><b>study_design.R:</b> <a href="study_design.R" download>Download</a> &middot; <a href="../book_sections/study_design.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/des1</p></header>
+<header><h1>12. Study Design</h1>
+<p class="get"><a href="../book_sections/study_design.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/des1</p>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#watch">Listen</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
-<h2>Load packages and data</h2>
+<figure class="lead">
+<img src="https://imgs.xkcd.com/comics/the_difference.png" alt="Cueball pulls a lever. Lightning hits Cueball. ZAP. Cueball still stands, obviously battered. An arrow labelled &quot;normal person&quot; points to a panel of Cueball thinking. Cueball (thinking): &quot;I guess I shouldn't do that.&quot; An arrow labelled &quot;scientist&quot; points to a panel of Cueball about to pull the level again. Cueball (thinking): I wonder if that happens every time.">
+<figcaption>An <a href="https://xkcd.com/242/">xkcd comic</a>. Rollover text: <em>How could you choose avoiding a little pain over understanding a magic lightning machine?.</em> See the related <a href="https://www.explainxkcd.com/wiki/index.php/242:_The_Difference">explain xkcd</a> for more info. CC BY-NC 2.5, Comic by Randall Munroe, xkcd.com.</figcaption>
+</figure>
+<section id="data">
+<h2>Data and code</h2>
+<div class="set" data-file="clarkia_rils"><b>Clarkia RILs</b></div>
+<div class="set" data-file="clarkia_hybrid_zones"><b>Clarkia hybrid zones, with admixture</b></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 rils &lt;- readr::read_csv(ril_link) |&gt;
   dplyr::select(ril, prop_hybrid, petal_area_mm, asd_mm, location, petal_color) |&gt;
   na.omit()</code></pre></div>
-<h2>Links in this chapter</h2>
+<p class="get"><b>The chapter&rsquo;s R code:</b> <a href="study_design.R" download>Download study_design.R</a></p>
+</section>
+<section id="watch">
+<h2>Listen</h2>
+<figure id="des2">
+<audio controls preload="metadata" src="../figs/stats_foundations/study_design/placebo.mp3"></audio>
+</figure>
+</section>
+<section id="resources">
+<h2>Resources</h2>
+<p><strong>Readings:</strong></p>
+<ul>
+<li><a href="https://www.zoology.ubc.ca/~bio501/R/readings/hurlbert%201984%20ecol%20monogr%20-%20pseudoreplication.pdf">Pseudoreplication and the Design of Ecological Field Experiments</a> – Hurlbert (1984). The classic paper that gave pseudoreplication its name.</li>
+</ul>
+<p><strong>Book chapter:</strong></p>
+<ul>
+<li><a href="https://bookdown.org/pdr_higgins/rmrwr/sample-size-calculations-with-pwr.html">Chapter 23: Sample Size Calculations with <code>{pwr}</code></a> – from <em>Reproducible Medical Research with R</em> (Higgins). A hands-on walkthrough of the <code>pwr</code> package with a full table mapping test type to function (t-tests, ANOVA, correlation, chi-squared, and more), plus worked clinical examples.</li>
+</ul>
+<p><strong>Web app:</strong></p>
+<ul>
+<li><a href="https://www.stat.ubc.ca/~rollin/stats/ssize/n2.html">Power and Sample Size Calculator</a> – UBC. A quick, no-install way to get a sample size or power estimate without writing any R.</li>
+</ul>
+<p><a href="https://tpavlic.github.io/asu-simulating-stochastic-systems/power_analysis/power_explorer.html"><strong>Power Explorer:</strong> Statistical power as a thing you can watch: simulate a test under the truth you fear missing, count the rejections, and check the count against the exact answer</a>.</p>
+<p><strong>Podcast:</strong></p>
+<ul>
+<li><a href="https://radiolab.org/podcast/91539-placebo">Placebo</a> – Radiolab (2009). The full-length episode behind the short clip already excerpted in Experimental Design – an hour on the neuroscience of belief, from the symbolic power of a doctor’s coat to a visit with a faith healer.</li>
+</ul>
+<p><strong>Videos:</strong></p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=GtV-VYdNt_g">Correlation Doesn’t Equal Causation: Crash Course Statistics #8</a></li>
+<li><a href="https://www.youtube.com/watch?v=kkBDa-ICvyY">Controlled Experiments: Crash Course Statistics #9</a></li>
+<li><a href="https://callingbullshit.org/index.html">Calling Bullshit video</a> <a href="https://www.youtube.com/watch?v=5iVN13tbVNc">3.5 Common Causes</a> – How common causes can generate correlations between otherwise unrelated variables, including the correlational “evidence” that storks bring babies. Covers multiple contributing causes and the <em>post hoc ergo propter hoc</em> fallacy: mistaking sequence for causation.</li>
+<li><a href="https://callingbullshit.org/index.html">Calling Bullshit video</a> <a href="https://www.youtube.com/watch?v=-p7_HFJLA_k">3.6 Manipulative Experiments</a> – How manipulative experiments can work out the direction of causation between correlated variables, and a summary of the questions worth asking when presented with a correlation.</li>
+<li><a href="https://callingbullshit.org/index.html">Calling Bullshit video</a> <a href="https://www.youtube.com/watch?v=rga2-d1oi30">5.5 Criminal Machine Learning</a> – A case study on a paper that claimed machine learning could identify criminals from a photograph. That’s bullshit, and this video explains why.</li>
+</ul>
+<details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Holliday_junction">wikipedia</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Reinforcement_(speciation">Reinforcement</a></li>
@@ -30,7 +73,22 @@ rils &lt;- readr::read_csv(ril_link) |&gt;
 <li><a href="https://en.wikipedia.org/wiki/Richard_Feynman">Richard Feynman</a></li>
 <li><a href="https://calteches.library.caltech.edu/51/2/CargoCult.htm">Caltech commencement address</a></li>
 </ul>
+</details>
+</section>
+<section id="questions">
+<h2>Practice questions</h2>
+<p><a class="button" href="../book_sections/study_design/study_design_summary.html#study_design_summary_practice-questions">Answer them in the book</a></p>
+</section>
 </main>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) });
+// An R box loads when it is opened. A QR code for a box opens it.
+document.querySelectorAll('.rbox').forEach(d => d.addEventListener('toggle', () => { const f = d.querySelector('iframe'); if (!d.open || f.src) return;
+  f.onload = () => { try { const p = f.contentDocument, s = p.createElement('style'); s.textContent = '.book-bar, #title-block-header .subtitle { display: none !important } #quarto-content { padding-top: 0 !important }'; p.head.append(s);
+    const m = p.querySelector('main'), fit = () => { f.style.height = Math.max(400, Math.ceil(m.getBoundingClientRect().bottom + f.contentWindow.scrollY) + 40) + 'px' }; new ResizeObserver(fit).observe(m); fit() } catch {} };
+  f.src = f.dataset.src }));
+const go = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d) { if (d.matches('details')) d.open = true; d.scrollIntoView() } };
+addEventListener('hashchange', go); addEventListener('load', go);
+</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

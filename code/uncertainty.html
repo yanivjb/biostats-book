@@ -1,11 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 9. Uncertainty</title>
-<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>9. Uncertainty</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small chapter">
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
-<header><h1>Chapter 9. Uncertainty: code and data</h1>
-<p class="get"><b>uncertainty.R:</b> <a href="uncertainty.R" download>Download</a> &middot; <a href="../book_sections/uncertainty.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/unc1</p></header>
+<header><h1>9. Uncertainty</h1>
+<p class="get"><a href="../book_sections/uncertainty.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/unc1</p>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#watch">Animations and videos</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
-<h2>Load packages and data</h2>
+<figure class="lead">
+<img src="../figs/stats_foundations/uncertainty/CIs.png" alt="A two-panel comic by @epilielle explaining the correct interpretation of confidence intervals. Panel 1: Says &quot;People think confidence intervals are like archery,&quot; and  shows a variable &quot;true value&quot; (an arrow) being shot at a fixed &quot;confidence interval&quot; (a target). Panel 2 says: &quot;But really confidence intervals are more like ring toss,&quot; and shows a variable &quot;confidence interval&quot; (a ring) being tossed at a fixed &quot;true value&quot; (a post), illustrating that the parameter is fixed while the interval is what varies and might capture it." width="1884" height="742">
+<figcaption>Understanding confidence intervals is tricky. This cartoon by <a href="https://medium.com/@EpiEllie">Ellie Murray</a> is the best explanation I have found to date. I copy and paste directly from her <a href="https://medium.com/@EpiEllie/having-confidence-in-confidence-intervals-8f881712d837">medium post</a> “<em>I’ve often heard students mis-use the target analogy to describe their confidence interval as if it were the fixed target, and the ”true” value was the arrow that may or may not land on the target 95% of the time…. But, a confidence interval isn’t fixed — the ”true” value is the part they should view as fixed. To avoid this misunderstanding, I like to explain confidence intervals with ring toss. The ”truth” is in a fixed place, and it’s the confidence interval ring that may or may not land where you want it to… A side benefit: this analogy can help students see why a 99% confidence interval would be wider than a 95% interval — the bigger the ring, the easier the game of ring toss!</em>”. While we’re at it, I should mention that Ellie Murray co-hosts a fantastic podcast called <a href="https://casualinfer.libsyn.com/">“Casual inference”</a>.</figcaption>
+</figure>
+<section id="data">
+<h2>Data and code</h2>
+<div class="set" data-file="clarkia_rils"><b>Clarkia RILs</b></div>
+<div class="set" data-file="gc_hyb_prop_boot"><b>Bootstrap distribution, proportion hybrid at GC</b></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 library(infer)
 
@@ -19,18 +27,20 @@ gc_rils &lt;- ril_data |&gt;
   filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))|&gt;
   select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm )|&gt;
   mutate(id = factor(1:n()))</code></pre></div>
-<h2>Bootstrap</h2>
+<p class="get"><b>The chapter&rsquo;s R code:</b> <a href="uncertainty.R" download>Download uncertainty.R</a></p>
+<details class="all-code"><summary>Look at the code</summary>
+<h3>Bootstrap</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils                          |&gt; 
     filter(!is.na(prop_hybrid))  |&gt;
     summarise(mean(prop_hybrid),
               sample_size = n())</code></pre></div>
-<h2>Introducing the bootstrap</h2>
+<h3>Introducing the bootstrap</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>set.seed(10) # so you get the same "random" sample as me
 boot_rep1 &lt;- slice_sample(gc_rils, prop = 1, replace = TRUE)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>boot_rep1 |&gt;
     summarise(mean(prop_hybrid),
               sample_size = n())</code></pre></div>
-<h2>Building a bootstrap distribution</h2>
+<h3>Building a bootstrap distribution</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>boot_dist &lt;- lapply(1:5000,function(i){
     gc_rils |&gt;
         select(prop_hybrid)|&gt;
@@ -45,22 +55,22 @@ boot_rep1 &lt;- slice_sample(gc_rils, prop = 1, replace = TRUE)</code></pre></di
   theme(axis.title.y = element_blank(),
         axis.text.y = element_blank())+
   geom_vline(xintercept = 0.151, color = "red", lty = 2)</code></pre></div>
-<h2>Quantifying uncertainty: The bootstrap standard error</h2>
+<h3>Quantifying uncertainty: The bootstrap standard error</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>boot_dist |&gt;
   summarise(se = sd(est_prop_hybrid))</code></pre></div>
-<h2>Calculating Bootstrap Confidence Intervals</h2>
+<h3>Calculating Bootstrap Confidence Intervals</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>alpha &lt;- .05
 boot_dist |&gt;
   summarise(lower_cl = quantile(est_prop_hybrid, probs = alpha/2),
             upper_cl = quantile(est_prop_hybrid, probs = 1-alpha/2))</code></pre></div>
-<h2>Visualizing confidence intervals</h2>
+<h3>Visualizing confidence intervals</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data, aes(x = location, y =prop_hybrid, color = location))+
   geom_jitter(height = 0, width = .2, alpha = .6)+
   # THIS IS WHERE WE ADD BOOTSTRAP CONFIDENCE INTERVALS
   stat_summary(fun.data = "mean_cl_boot", colour = "black")+
   # YAY WE JUST ADDED BOOTSTRAP CONFIDENCE INTERVALS
   theme(legend.position = "none")</code></pre></div>
-<h2>Bootstrapping the mean with infer</h2>
+<h3>Bootstrapping the mean with infer</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
 boot_phyb &lt;-  gc_rils |&gt;
   specify(response = prop_hybrid)    |&gt;     # Specify variable of interest
@@ -79,7 +89,7 @@ boot_dist_phyb &lt;-  gc_rils %&gt;%
   calculate(stat = "mean")</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>summarise(boot_dist_phyb , se = sd(stat))</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>get_ci(boot_dist_phyb, level = .95, type = "percentile")</code></pre></div>
-<h2>Difference in means</h2>
+<h3>Difference in means</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils                   |&gt; 
  group_by(petal_color)    |&gt;
  summarise(prop_hybrid =
@@ -94,7 +104,7 @@ boot_diffs &lt;- gc_rils                   |&gt;
   summarise(se = sd(stat))</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>boot_diffs |&gt;
   get_ci(level = 0.95, type = "percentile")</code></pre></div>
-<h2>Correlation</h2>
+<h3>Correlation</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Estimate the correlation
 gc_rils |&gt;
   dplyr::filter(!is.na(petal_area_mm)) |&gt;
@@ -107,7 +117,7 @@ gc_rils |&gt;
 
 summarise(boot_cors , se = sd(stat))                # find SE
 get_ci(boot_cors,level = 0.95, type = "percentile") # 95% CI</code></pre></div>
-<h2>Overview</h2>
+<h3>Overview</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(readr)
 library(dplyr)
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
@@ -117,12 +127,12 @@ gc_rils &lt;- ril_data |&gt;
   filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))|&gt;
   select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm )|&gt;
   mutate(id = factor(1:n()))</code></pre></div>
-<h2>Set up</h2>
+<h3>Set up</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(dplyr)
 library(infer)
 alpha   &lt;- .05
 n_boots &lt;- 5000</code></pre></div>
-<h2>For mean prop_hybrid</h2>
+<h3>For mean prop_hybrid</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(dplyr)
 library(infer)
 gc_rils |&gt;
@@ -132,7 +142,7 @@ gc_rils |&gt;
     summarise(se = sd(stat),
             lower_ci = quantile(stat, probs = alpha /2),
             upper_ci = quantile(stat, probs = 1 - alpha /2))</code></pre></div>
-<h2>For differences in mean prop_hybrid by petal color</h2>
+<h3>For differences in mean prop_hybrid by petal color</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils                                                          |&gt;
   filter(!is.na(petal_color))                                    |&gt;
   specify(prop_hybrid ~ petal_color)                             |&gt;                      
@@ -141,7 +151,7 @@ gc_rils |&gt;
   summarise(se = sd(stat),
             lower_ci = quantile(stat, probs = alpha /2),
             upper_ci = quantile(stat, probs = 1 - alpha /2))</code></pre></div>
-<h2>For slopes</h2>
+<h3>For slopes</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils                                           |&gt;
   filter(!is.na(petal_area_mm))                   |&gt;
   specify(prop_hybrid ~ petal_area_mm)            |&gt;  # The linear model we're looking into
@@ -150,7 +160,36 @@ gc_rils |&gt;
   summarise(se = sd(stat),
             lower_ci = quantile(stat, probs = alpha /2),
             upper_ci = quantile(stat, probs = 1 - alpha /2))</code></pre></div>
-<h2>Links in this chapter</h2>
+</details>
+</section>
+<section id="watch">
+<h2>Animations and videos</h2>
+<figure id="unc2">
+<img src="../figs/stats_foundations/uncertainty/boot_dist_cartoon.gif" alt="An animated two-panel plot that demonstrates the bootstrap process. The left panel rapidly cycles through histograms of different bootstrap samples, with a blue dashed line updating in each frame to show that sample's mean. Simultaneously, the right panel shows a histogram being built. In each frame, the mean from the left panel is added as a blue dot to the right panel's histogram. As the animation progresses, the histogram on the right grows from a single point into a full, bell-shaped distribution, illustrating how the bootstrap distribution is formed from many resamples." loading="lazy" width="1280" height="528">
+<figcaption>An animation illustrating the bootstrap procedure for estimating uncertainty. <strong>The left panel</strong> loops through individual bootstrap samples. The histogram shows the data for the current sample, with colors indicating which ‘mom’ was selected, the height of which shows how many times the mom was sampled. The blue dashed line marks this bootstrap sample’s mean. <strong>The right panel</strong> shows the mean from the left panel added as a single blue dot to the distribution on the right. This panel is cumulative, showing the distribution of all bootstrap sample means calculated so far. <strong>In both panels</strong> the red dashed line represents the mean of the original sample, providing a constant point of reference.</figcaption>
+</figure>
+</section>
+<section id="try">
+<h2>Try it</h2>
+<div class="open" id="unc3"><h3>Understanding Confidence Intervals</h3>
+<p>Webapp from Whitlock and Schluter (2020) showing the distribution of confidence intervals. Find it on <a href="https://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm">their website</a>.</p>
+<p><a class="button" href="https://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm">Try the web app</a></p></div>
+</section>
+<section id="resources">
+<h2>Resources</h2>
+<p><strong>Readings:</strong></p>
+<p><a href="https://www.the100.ci/2024/12/05/why-you-are-not-allowed-to-say-that-your-95-confidence-interval-contains-the-true-parameter-with-a-probability-of-95/">Why you are not allowed to say that your 95% confidence interval contains the true parameter with a probability of 95%</a>. by <a href="https://juliarohrer.com/">Julia M. Rohrer</a>, from her blog - <a href="https://www.the100.ci/">The 100% Confidence Interval</a>.</p>
+<ul>
+<li><p><a href="https://peerj.com/articles/9089/">Resampling-based methods for biologists</a> - <span class="citation" data-cites="fieberg2020">J. R. Fieberg et al. (2020)</span>.</p></li>
+<li><p><a href="https://moderndive.com/v2/confidence-intervals.html">Chapter 8: Estimation, Confidence Intervals, and Bootstrapping</a> from <span class="citation" data-cites="ismay2019">(Ismay et al., 2025)</span>.</p></li>
+<li><p><a href="https://statistics4ecologists-v3.netlify.app/02-bootstrapping">Chapter 2: Bootstrapping</a> from <span class="citation" data-cites="fieberg2024">J. Fieberg (2024)</span>.</p></li>
+<li><p><a href="https://clauswilke.com/dataviz/visualizing-uncertainty.html">Chapter 16: Visualizing uncertainty</a> from <span class="citation" data-cites="wilke2019">(Wilke, 2019)</span></p></li>
+</ul>
+<p><strong>Webapps:</strong></p>
+<ul>
+<li>This <a href="https://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm">webapp</a> from <span class="citation" data-cites="whitlock2020">Whitlock &amp; Schluter (2020)</span> is great for thinking about confidence intervals. It’s math-based, not bootstrap-based, but the concepts and ideas are the same.</li>
+</ul>
+<details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://fwcb.cfans.umn.edu/people/john-fieberg">John Fieberg</a></li>
 <li><a href="https://peerj.com/articles/9089/">Resampling-based methods for biologists</a></li>
@@ -159,7 +198,22 @@ gc_rils |&gt;
 <li><a href="https://thecrashcourse.com/topic/statistics/">Crash course statistics</a></li>
 <li><a href="https://cran.r-project.org/web/packages/Hmisc/index.html">Hmisc package</a></li>
 </ul>
+</details>
+</section>
+<section id="questions">
+<h2>Practice questions</h2>
+<p><a class="button" href="../book_sections/uncertainty/uncertainty_summary.html#uncertainty_summary_practice-questions">Answer them in the book</a></p>
+</section>
 </main>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) });
+// An R box loads when it is opened. A QR code for a box opens it.
+document.querySelectorAll('.rbox').forEach(d => d.addEventListener('toggle', () => { const f = d.querySelector('iframe'); if (!d.open || f.src) return;
+  f.onload = () => { try { const p = f.contentDocument, s = p.createElement('style'); s.textContent = '.book-bar, #title-block-header .subtitle { display: none !important } #quarto-content { padding-top: 0 !important }'; p.head.append(s);
+    const m = p.querySelector('main'), fit = () => { f.style.height = Math.max(400, Math.ceil(m.getBoundingClientRect().bottom + f.contentWindow.scrollY) + 40) + 'px' }; new ResizeObserver(fit).observe(m); fit() } catch {} };
+  f.src = f.dataset.src }));
+const go = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d) { if (d.matches('details')) d.open = true; d.scrollIntoView() } };
+addEventListener('hashchange', go); addEventListener('load', go);
+</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

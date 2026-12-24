@@ -1,4 +1,4 @@
-/* The look of the small pages (data sets, chapter code, live R boxes): the book's fonts, colours and code boxes, from
+/* The look of the small pages (data sets, chapter pages, live R boxes): the book's fonts, colours and code boxes, from
    assets/reading.css and assets/theme_corrected.scss. Copied to datasets/ by scripts/build_datasets.R. */
 @import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap");
 :root {
@@ -38,3 +38,32 @@ body.small *, body.small *::before { box-sizing: border-box; }
   background: no-repeat center / 1.05rem url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="rgb(94,94,94)" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>'); }
 .small .code button.done { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="rgb(58,95,11)" viewBox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg>'); }
 @media (max-width: 700px) { .small h1 { font-size: 1.8rem; } }
+
+/* chapter pages */
+.chapter .jump { display: flex; flex-wrap: wrap; gap: .1rem 1.3rem; padding: .45rem 0; border: solid var(--book-line); border-width: 1px 0; font-family: var(--book-ui); }
+.chapter .jump a { padding: .4rem 0; }
+.chapter :is(section, figure, .open, .rbox) { scroll-margin-top: 1rem; }
+.chapter section { margin-top: 2.6rem; }
+.chapter h2 { margin-top: 0; padding-bottom: .3rem; border-bottom: 1px solid var(--book-line); font-size: 1.6rem; }
+.chapter :is(h3, h4) { margin: 1.5rem 0 .5rem; font: 600 1.15rem/1.3 var(--book-text); }
+.chapter h4 { font-size: 1.05rem; }
+.chapter figure { margin: 0 0 2rem; }
+.chapter .lead { margin: 1.5rem 0 0; }
+.chapter figure :is(img, video) { display: block; max-width: 100%; height: auto; }
+.chapter .lead img { max-height: 26rem; width: auto; }
+.chapter figure video { max-height: 32rem; width: auto; }
+.chapter figure img { max-height: 30rem; width: auto; }
+.chapter figcaption { max-width: 44rem; margin-top: .5rem; font: .95rem/1.5 var(--book-ui); color: var(--book-soft); }
+.chapter .video { max-width: 44rem; aspect-ratio: 16 / 9; background: #f1f1ec; }
+.chapter .video iframe { width: 100%; height: 100%; border: 0; }
+.chapter audio { width: 100%; max-width: 28rem; }
+.chapter .set > b { font: 600 1.05rem/1.4 var(--book-text); }
+.chapter :is(ul, ol) { max-width: 44rem; padding-left: 1.3rem; }
+.chapter li > p { margin: 0 0 .5em; }
+.chapter summary { cursor: pointer; padding: .5rem 0; font-family: var(--book-ui); color: var(--book-link); }
+.chapter .rbox { border: 1px solid var(--book-line); border-radius: 6px; margin-bottom: 1rem; }
+.chapter .rbox summary { padding: .8rem 1rem; font-weight: 600; font-size: 1.05rem; }
+.chapter .rbox iframe { display: block; width: 100%; height: 70vh; border: 0; border-top: 1px solid var(--book-line); }
+.chapter .button { display: inline-block; padding: .55rem 1.1rem; border-radius: 6px; background: var(--book-green); color: #fff; font-family: var(--book-ui); text-decoration: none; }
+.chapter .button:hover { background: #2c4808; color: #fff; }
+.chapter .open { margin-bottom: 1.6rem; }

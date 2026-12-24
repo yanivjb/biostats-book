@@ -1,52 +1,62 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 1. Getting Started with R</title>
-<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>1. Getting Started with R</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small chapter">
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
-<header><h1>Chapter 1. Getting Started with R: code and data</h1>
-<p class="get"><b>getting_started.R:</b> <a href="getting_started.R" download>Download</a> &middot; <a href="../book_sections/getting_started.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/get1</p></header>
+<header><h1>1. Getting Started with R</h1>
+<p class="get"><a href="../book_sections/getting_started.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/get1</p>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#watch">Animations and videos</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
-<h2>Asking logical questions</h2>
+<figure class="lead">
+<img src="../figs/intro_to_r/getting_started/Rgif.gif" alt="Animated gif of the R logo with magenta and red hearts moving upward in a loop to the left of the &quot;R.&quot;" width="480" height="480">
+<figcaption>Some pretty R from <a href="https://allisonhorst.com/r-slack-emoji">Allison Horst</a>.</figcaption>
+</figure>
+<section id="data">
+<h2>Data and code</h2>
+<div class="set" data-file="compensation"><b>Compensation</b></div>
+<p class="get"><b>The chapter&rsquo;s R code:</b> <a href="getting_started.R" download>Download getting_started.R</a></p>
+<details class="all-code"><summary>Look at the code</summary>
+<h3>Asking logical questions</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>2 * 3 == 6  # Right way
 2 * 3 = 6   # Wrong way  </code></pre></div>
-<h2>Pipe together functions with |&gt;</h2>
+<h3>Pipe together functions with |&gt;</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>log(1000, base = 10)   |&gt;  
     sqrt()             |&gt;  
     round(digits = 2)</code></pre></div>
-<h2>Making vectors in R</h2>
+<h3>Making vectors in R</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Making  vectors with c()
 c(8, 1, 2)
 # Making  vectors with :
 1:3 
 # Making  vectors with seq
 seq(from=-1, to=11, by=3)</code></pre></div>
-<h2>Using vectors</h2>
+<h3>Using vectors</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>range(x = c(1, 2, 3, 2))</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>mean(x = c(1, 2, 3, 2)) # Taking the mean number of flowers per plant.</code></pre></div>
-<h2>Mathematical operations</h2>
+<h3>Mathematical operations</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Multiplying a vector of flower numbers 
 # by a constant petal number 
 4 * c(1, 2, 3, 2)  </code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Element-wise  vector  multiplication
 c(3, 0.5, 1, 1) * c(1, 2, 3, 2)   </code></pre></div>
-<h2>Other types of vectors</h2>
+<h3>Other types of vectors</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>class(c(1, "two"))</code></pre></div>
-<h2>Variable assignment</h2>
+<h3>Variable assignment</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>x &lt;- 1 # Assign 1 to x
 2 *  x # Multiply x by 2</code></pre></div>
-<h2>Variable Assignment</h2>
+<h3>Variable Assignment</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>petals_per_flower &lt;- 4 
 num_flowers       &lt;- c(1,   2, 3, 2)
 seeds_per_flower  &lt;- c(3, 0.5, 1, 1)</code></pre></div>
-<h2>Math on assigned variables</h2>
+<h3>Math on assigned variables</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>num_flowers        * seeds_per_flower          # total seeds (for each plant)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>total_seeds &lt;- num_flowers        * seeds_per_flower  </code></pre></div>
-<h2>Applying functions</h2>
+<h3>Applying functions</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>sum(num_flowers    * seeds_per_flower)         # total seeds (overall)</code></pre></div>
-<h2>Loading  packages</h2>
+<h3>Loading  packages</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>praise()</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(praise)
 praise()</code></pre></div>
-<h2>Structuring an R Script</h2>
+<h3>Structuring an R Script</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Yaniv Brandvain
 # Feb 8 2026 (last updated March 1 2026)
 # The goal of the script is to record, and show-off our intro to R learning
@@ -72,9 +82,49 @@ length(primes) == 10  # Is this of length 10
 
 # Let's give ourselves a hand
 praise(template = "This script is ${adjective}!") </code></pre></div>
-<h2>Finishing a scripting session</h2>
+<h3>Finishing a scripting session</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>praise()</code></pre></div>
-<h2>Links in this chapter</h2>
+</details>
+</section>
+<section id="watch">
+<h2>Animations and videos</h2>
+<figure id="get2">
+<div class="video"><iframe src="https://player.vimeo.com/video/745985537" title="Important hints for R coding" loading="lazy" allowfullscreen></iframe></div>
+<figcaption>Video of Yaniv’s hints for successful R coding.</figcaption>
+</figure>
+</section>
+<section id="try">
+<h2>Try it</h2>
+<details class="rbox" id="get3"><summary>Run it: Your turn!</summary>
+<iframe data-src="../run/first-math.html" title="Your turn!"></iframe></details>
+<details class="rbox" id="get4"><summary>Run it: Challenges in variable assignment</summary>
+<iframe data-src="../run/assignment.html" title="Challenges in variable assignment"></iframe></details>
+</section>
+<section id="resources">
+<h2>Resources</h2>
+<p>These optional resources reinforce or go beyond what we have learned.</p>
+<p><strong>R Recipes:</strong></p>
+<ul>
+<li><a href="https://posit.cloud/learn/recipes/basics/BasicB1">Doing math in R</a>.<br />
+</li>
+<li><a href="https://posit.cloud/learn/recipes/basics/BasicB4">Using R functions</a>.</li>
+</ul>
+<p><strong>Videos:</strong></p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=91LmBj29-Sc">Coding your Data Analysis for Success</a> (From Stat454).</li>
+<li><a href="https://vimeo.com/745909809">Why use R?</a> (Yaniv Talking).<br />
+</li>
+<li><a href="https://vimeo.com/746738789">Accessing R and RStudio</a> (Yaniv Talking).<br />
+</li>
+<li><a href="https://vimeo.com/746907243">RStudio orientation</a> (Yaniv Talking).<br />
+</li>
+<li><a href="https://vimeo.com/999280671">R functions</a> (Yaniv Talking).<br />
+</li>
+<li><a href="https://vimeo.com/746968343">R packages</a> (Yaniv Talking).<br />
+</li>
+<li><a href="https://vimeo.com/747009618">Data types</a> (Yaniv Talking). Uses <a href="https://raw.githubusercontent.com/ybrandvain/datasets/master/compensation.csv">compensation data</a> as an example.</li>
+</ul>
+<details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://posit.cloud/learn/recipes/basics/BasicB1">recipe for using R as a calculator</a></li>
 <li><a href="https://r4ds.hadley.nz/">R for data Science</a></li>
@@ -91,7 +141,22 @@ praise(template = "This script is ${adjective}!") </code></pre></div>
 <li><a href="https://conflicted.r-lib.org/">conflicted</a></li>
 <li><a href="https://cran.r-project.org/web/packages/praise/refman/praise.html#praise">praise()</a></li>
 </ul>
+</details>
+</section>
+<section id="questions">
+<h2>Practice questions</h2>
+<p><a class="button" href="../book_sections/getting_started/getting_started_summary.html#getting_started_summaryPractice_questions">Answer them in the book</a></p>
+</section>
 </main>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) });
+// An R box loads when it is opened. A QR code for a box opens it.
+document.querySelectorAll('.rbox').forEach(d => d.addEventListener('toggle', () => { const f = d.querySelector('iframe'); if (!d.open || f.src) return;
+  f.onload = () => { try { const p = f.contentDocument, s = p.createElement('style'); s.textContent = '.book-bar, #title-block-header .subtitle { display: none !important } #quarto-content { padding-top: 0 !important }'; p.head.append(s);
+    const m = p.querySelector('main'), fit = () => { f.style.height = Math.max(400, Math.ceil(m.getBoundingClientRect().bottom + f.contentWindow.scrollY) + 40) + 'px' }; new ResizeObserver(fit).observe(m); fit() } catch {} };
+  f.src = f.dataset.src }));
+const go = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d) { if (d.matches('details')) d.open = true; d.scrollIntoView() } };
+addEventListener('hashchange', go); addEventListener('load', go);
+</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

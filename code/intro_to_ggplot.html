@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 2. Introduction to ggplot</title>
-<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>2. Introduction to ggplot</title>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small chapter">
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
-<header><h1>Chapter 2. Introduction to ggplot: code and data</h1>
-<p class="get"><b>intro_to_ggplot.R:</b> <a href="intro_to_ggplot.R" download>Download</a> &middot; <a href="../book_sections/intro_to_ggplot.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/ggp1</p></header>
+<header><h1>2. Introduction to ggplot</h1>
+<p class="get"><a href="../book_sections/intro_to_ggplot.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/ggp1</p>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#watch">Animations and videos</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
-<h2>Load packages and data</h2>
+<figure class="lead">
+<img src="../figs/intro_to_r/intro_to_ggplot/ggplo2_logo.png" alt="" width="240" height="277">
+</figure>
+<section id="data">
+<h2>Data and code</h2>
+<div class="set" data-file="clarkia_rils"><b>Clarkia RILs</b></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
@@ -21,10 +27,12 @@ ril_data_binary &lt;- ril_data |&gt;
 aggregated_pollinator_obs &lt;- ril_data_binary |&gt;
     group_by(location, petal_color, visited)|&gt;
     tally()</code></pre></div>
-<h2>The idea of ggplot</h2>
+<p class="get"><b>The chapter&rsquo;s R code:</b> <a href="intro_to_ggplot.R" download>Download intro_to_ggplot.R</a></p>
+<details class="all-code"><summary>Look at the code</summary>
+<h3>The idea of ggplot</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>install.packages("ggplot2") # Do this the 1st time!</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(ggplot2)</code></pre></div>
-<h2>Unscroll for code to access the ril_data dataset for this section</h2>
+<h3>Unscroll for code to access the ril_data dataset for this section</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Be sure the readr, dplyr, and ggplot2 packages are installed
 library(readr)
 library(dplyr)
@@ -34,18 +42,18 @@ ril_data &lt;- readr::read_csv(ril_link)|&gt;
   dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
                 petal_color, petal_area_mm,  asd_mm)|&gt;
   dplyr::mutate(visited = mean_visits &gt; 0)</code></pre></div>
-<h2>Set up</h2>
+<h3>Set up</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(data = ril_data, aes(x = mean_visits))</code></pre></div>
-<h2>Adding a geom</h2>
+<h3>Adding a geom</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data,aes(x = mean_visits))+
   geom_histogram()</code></pre></div>
-<h2>Elaborations</h2>
+<h3>Elaborations</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data, aes(x = mean_visits))+
   geom_histogram(binwidth = .2, color = "white", fill = "pink")</code></pre></div>
-<h2>Density plot</h2>
+<h3>Density plot</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data, aes(x = mean_visits))+
   geom_density(color = "white", fill = "pink")</code></pre></div>
-<h2>Unscroll for code to access the ril_data dataset for this section</h2>
+<h3>Unscroll for code to access the ril_data dataset for this section</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Be sure the readr, dplyr, and ggplot2 packages are installed
 library(readr)
 library(dplyr)
@@ -55,7 +63,7 @@ ril_data &lt;- readr::read_csv(ril_link)|&gt;
   dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
                 petal_color, petal_area_mm,  asd_mm)|&gt;
   dplyr::mutate(visited = mean_visits &gt; 0)</code></pre></div>
-<h2>Saving Your ggplot.</h2>
+<h3>Saving Your ggplot.</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data, aes(x = mean_visits))+
   geom_histogram(binwidth = .2, color = "white", fill = "pink")
 
@@ -64,7 +72,7 @@ ggsave("ril_visit_hist.pdf", width = 6, height = 4)</code></pre></div>
   geom_histogram(binwidth = .2, color = "white", fill = "pink")
 
 ggsave("ril_visit_hist.pdf", plot = my_plot,  width = 6, height = 4)</code></pre></div>
-<h2>Unscroll for code to access the ril_data and gc_sr_rils datasets for this section</h2>
+<h3>Unscroll for code to access the ril_data and gc_sr_rils datasets for this section</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Be sure the readt, dplyr, and ggplot2 packages are installed
 library(readr)
 library(dplyr)
@@ -77,7 +85,7 @@ ril_data &lt;- readr::read_csv(ril_link)|&gt;
 
 gc_sr_rils &lt;- ril_data |&gt; 
   dplyr::filter(location == "GC" | location == "SR")</code></pre></div>
-<h2>Visualizing associations between a continuous response and a categorical explanatory variable.</h2>
+<h3>Visualizing associations between a continuous response and a categorical explanatory variable.</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_sr_rils &lt;- ril_data |&gt; 
   dplyr::filter(
       location == "GC" | 
@@ -85,22 +93,22 @@ gc_sr_rils &lt;- ril_data |&gt;
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Example: Pipe data into ggplot
 gc_sr_rils |&gt;                           
   ggplot(aes(x = location, y = mean_visits))</code></pre></div>
-<h2>point()</h2>
+<h3>point()</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_sr_rils |&gt;
   ggplot(aes(x = location, y = mean_visits)) +
   geom_point(size =2, alpha = 0.5) +
   stat_summary(size = 1.2, color = "red")</code></pre></div>
-<h2>jitter()</h2>
+<h3>jitter()</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_sr_rils|&gt;
   ggplot(aes(x = location, y = mean_visits))+
   geom_jitter(height = 0, width = .3, size = 3, alpha = .5)+
   stat_summary(size = 1.2,color = "red")</code></pre></div>
-<h2>boxplot() + jitter()</h2>
+<h3>boxplot() + jitter()</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_sr_rils |&gt;
   ggplot(aes(x = location, y = mean_visits))+
   geom_boxplot(outlier.shape = NA) + 
   geom_jitter(height = 0, width = .3, size = 3, alpha = .5)</code></pre></div>
-<h2>Unscroll for code to access the ril_data &amp; ril_data_binary datasets for this section</h2>
+<h3>Unscroll for code to access the ril_data &amp; ril_data_binary datasets for this section</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Be sure the readr, dplyr, and ggplot2 packages are installed
 library(readr)
 library(dplyr)
@@ -114,19 +122,19 @@ ril_data &lt;- readr::read_csv(ril_link)|&gt;
 ril_data_binary &lt;- ril_data |&gt; 
     filter(!is.na(petal_color), !is.na(mean_visits))|&gt;
     mutate(visited = mean_visits &gt;0)</code></pre></div>
-<h2>Stacked barplot</h2>
+<h3>Stacked barplot</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data_binary |&gt;
   ggplot(aes(x = petal_color, fill = visited))+
   geom_bar()</code></pre></div>
-<h2>Grouped barplot</h2>
+<h3>Grouped barplot</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data_binary |&gt;
   ggplot(aes(x = petal_color, fill = visited))+
   geom_bar(position = "dodge")</code></pre></div>
-<h2>Aggregated data</h2>
+<h3>Aggregated data</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(data = aggregated_pollinator_obs, 
        aes(x = petal_color, y = n, fill = visited))+
   geom_col()</code></pre></div>
-<h2>Unscroll for code to access the ril_data dataset for this section</h2>
+<h3>Unscroll for code to access the ril_data dataset for this section</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Be sure the readr, dplyr, and ggplot2 packages are installed
 library(readr)
 library(dplyr)
@@ -136,24 +144,24 @@ ril_data &lt;- readr::read_csv(ril_link)|&gt;
   dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
                 petal_color, petal_area_mm,  asd_mm)|&gt;
   dplyr::mutate(visited = mean_visits &gt; 0)</code></pre></div>
-<h2>point()</h2>
+<h3>point()</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data, aes(x = mean_visits, y  = prop_hybrid))+
   geom_point(size = 3, alpha = .4)</code></pre></div>
-<h2>transform</h2>
+<h3>transform</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data, aes(x = mean_visits, y  = prop_hybrid))+
   geom_point(size = 3, alpha = .4)+
   scale_x_continuous(trans = "log1p")</code></pre></div>
-<h2>linear trend</h2>
+<h3>linear trend</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data, aes(x = mean_visits, y  = prop_hybrid))+
   geom_point(size = 3, alpha = .4)+
   geom_smooth(method = "lm")+
   scale_x_continuous(trans = "log1p")</code></pre></div>
-<h2>smoothed average</h2>
+<h3>smoothed average</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data, aes(x = mean_visits, y  = prop_hybrid))+
   geom_point(size = 3, alpha = .4)+
   geom_smooth(method = "loess", se = FALSE)+
   scale_x_continuous(trans = "log1p")</code></pre></div>
-<h2>Unscroll for code to access the ril_data dataset for this section</h2>
+<h3>Unscroll for code to access the ril_data dataset for this section</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Be sure the readr, dplyr, and ggplot2 packages are installed
 library(readr)
 library(dplyr)
@@ -163,7 +171,7 @@ ril_data &lt;- readr::read_csv(ril_link)|&gt;
   dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
                 petal_color, petal_area_mm,  asd_mm)|&gt;
   dplyr::mutate(visited = mean_visits &gt; 0)</code></pre></div>
-<h2>Two explanatory variables</h2>
+<h3>Two explanatory variables</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data |&gt;
   filter(!is.na(petal_color))|&gt;
   ggplot(aes(x = petal_area_mm, 
@@ -171,7 +179,7 @@ ril_data &lt;- readr::read_csv(ril_link)|&gt;
              color  = petal_color))+
   geom_point(size = 3, alpha = .4)+
   geom_smooth(method = "lm", se = FALSE)</code></pre></div>
-<h2>Three explanatory variables</h2>
+<h3>Three explanatory variables</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data |&gt;
   filter(!is.na(petal_color))|&gt;
   ggplot(aes(x = petal_area_mm, 
@@ -179,7 +187,7 @@ ril_data &lt;- readr::read_csv(ril_link)|&gt;
              color  = petal_color))+
   geom_point(aes(size = asd_mm), alpha = .4)+
   geom_smooth(method = "lm",show.legend = FALSE, se = FALSE)</code></pre></div>
-<h2>One explanatory "facet"</h2>
+<h3>One explanatory "facet"</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data |&gt;
   filter(!is.na(petal_color))|&gt;
   ggplot(aes(x = petal_area_mm, 
@@ -189,7 +197,7 @@ ril_data &lt;- readr::read_csv(ril_link)|&gt;
   facet_wrap(~ location, nrow = 1, labeller = "label_both")+
   geom_smooth(method = "lm", se = FALSE)+
   theme(legend.position = "bottom")</code></pre></div>
-<h2>Two explanatory "facets"</h2>
+<h3>Two explanatory "facets"</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ril_data |&gt;
   filter(!is.na(petal_color))|&gt;
   ggplot(aes(x = petal_area_mm, 
@@ -197,7 +205,50 @@ ril_data &lt;- readr::read_csv(ril_link)|&gt;
   geom_point(size = 3, alpha = .4)+
   facet_grid(petal_color ~ location, labeller = "label_both")+
   geom_smooth(method = "lm", se = FALSE)</code></pre></div>
-<h2>Links in this chapter</h2>
+</details>
+</section>
+<section id="watch">
+<h2>Animations and videos</h2>
+<figure id="ggp2">
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/cqcQT44mJTM" title="The idea of ggplot   " loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<figcaption>Watch <a href="https://www.youtube.com/watch?v=cqcQT44mJTM">this video</a> about getting started with ggplot2 (It is 7 min and 17 sec long), from STAT 545.</figcaption>
+</figure>
+<figure id="ggp4">
+<video controls preload="metadata" src="../figs/intro_to_r/intro_to_ggplot/webbshasta%20-%201263894431268106241.mp4"></video>
+<figcaption><a href="https://x.com/webbshasta/status/1263894431268106241">Tweet</a> from <a href="https://www.shastawebb.com/">Shasta E. Webb</a> (@webbshasta) about how she makes a plot. “My approach to figure-making in #ggplot ALWAYS begins with sketching out what I want the final product to look like. It feels a bit analog but helps me determine which #geom or #theme I need, what arrangement will look best, &amp; what illustrations/images will spice it up. #rstats”</figcaption>
+</figure>
+</section>
+<section id="try">
+<h2>Try it</h2>
+<div class="open" id="ggp3"><h3>Bonus content: Interactive plots with ggplotly</h3>
+<p><a class="button" href="../book_sections/intro_to_ggplot/ggplot_summary.html#ggplot_summaryGgploty">Try the live plot</a></p></div>
+</section>
+<section id="resources">
+<h2>Resources</h2>
+<p><strong>R Recipes:</strong></p>
+<ul>
+<li><a href="https://posit.cloud/learn/recipes/visualize/VisualizeA1A">Visualize Two Vectors Using a Scatterplot</a>: Learn how to create a scatterplot to visualize the relationship between two continuous variables.<br />
+</li>
+<li><a href="https://posit.cloud/learn/recipes/visualize/VisualizeA4">Visualize Counts with a Bar Chart</a>: Discover how to use bar charts to represent the counts of categorical data.<br />
+</li>
+<li><a href="https://posit.cloud/learn/recipes/visualize/VisualizeA4a">Visualize Grouped Counts with a Stacked Bar Chart</a>: Understand how to create stacked bar charts to display counts of one categorical variable grouped by another.<br />
+</li>
+<li><a href="https://posit.cloud/learn/recipes/visualize/VisualizeA5">Visualize a Distribution with a Histogram</a>: Learn to plot histograms to visualize the distribution of a continuous variable.<br />
+</li>
+<li><a href="https://posit.cloud/learn/recipes/visualize/VisualizeA6">Visualize a Distribution with a Density Plot</a>: Explore how to use density plots as an alternative to histograms for visualizing data distributions.<br />
+</li>
+<li><a href="https://posit.cloud/learn/recipes/visualize/VisualizeA7">Visualize a Boxplot</a>: Find out how to create boxplots to summarize the distribution of a continuous variable and identify potential outliers.</li>
+</ul>
+<p><strong>Other web resources:</strong></p>
+<ul>
+<li><p><a href="https://r4ds.had.co.nz/data-visualisation.html">Chapter 3: Data visualization</a>: From R for data science (<span class="citation" data-cites="grolemund2018">Grolemund &amp; Wickham (2018)</span>).</p></li>
+<li><p><a href="https://plotly-r.com/improving-ggplotly">Interactive web-based data visualization with R, plotly, and shiny</a></p></li>
+</ul>
+<p><strong>Videos:</strong></p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=cqcQT44mJTM&amp;list=PLC0dGnLDoE7F7TenUb_nn45W1203IhqyX&amp;index=2">ggplot2 Part 1: Introduction to Plotting (STAT 545 Episode 5-A)</a>: From Stat454.</li>
+</ul>
+<details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Anscombe%27s_quartet">Anscombe's quartet</a></li>
 <li><a href="https://x.com/webbshasta/status/1263894431268106241">Tweet</a></li>
@@ -207,7 +258,22 @@ ril_data &lt;- readr::read_csv(ril_link)|&gt;
 <li><a href="https://en.wikipedia.org/wiki/Edward_Tufte">Edward Tufte</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Small_multiple">small multiples</a></li>
 </ul>
+</details>
+</section>
+<section id="questions">
+<h2>Practice questions</h2>
+<p><a class="button" href="../book_sections/intro_to_ggplot/ggplot_summary.html#ggplot_summaryPractice_questions">Answer them in the book</a></p>
+</section>
 </main>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) });
+// An R box loads when it is opened. A QR code for a box opens it.
+document.querySelectorAll('.rbox').forEach(d => d.addEventListener('toggle', () => { const f = d.querySelector('iframe'); if (!d.open || f.src) return;
+  f.onload = () => { try { const p = f.contentDocument, s = p.createElement('style'); s.textContent = '.book-bar, #title-block-header .subtitle { display: none !important } #quarto-content { padding-top: 0 !important }'; p.head.append(s);
+    const m = p.querySelector('main'), fit = () => { f.style.height = Math.max(400, Math.ceil(m.getBoundingClientRect().bottom + f.contentWindow.scrollY) + 40) + 'px' }; new ResizeObserver(fit).observe(m); fit() } catch {} };
+  f.src = f.dataset.src }));
+const go = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d) { if (d.matches('details')) d.open = true; d.scrollIntoView() } };
+addEventListener('hashchange', go); addEventListener('load', go);
+</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>
