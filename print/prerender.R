@@ -118,7 +118,7 @@ code_page <- function(name, title, files) {
   keep <- !duplicated(url) & !grepl("drive\\.google|chatgpt|gemini\\.google|/reference/|stat\\.ethz|infer\\.(netlify|tidymodels)", url)
   links <- if (any(keep)) c("<h2>Links in this chapter</h2>", "<ul>", sprintf("<li><a href=\"%s\">%s</a></li>", esc(url[keep]), esc(txt[keep])), "</ul>")
   heads <- vapply(ch, function(k) gsub("`", "", k$head), ""); part <- cumsum(c(TRUE, heads[-1] != heads[-length(heads)]))          # one heading for chunks that follow each other
-  block <- function(code) sprintf("<div class=\"code\"><button type=\"button\">Copy</button><pre><code>%s</code></pre></div>", esc(gsub("^\n+|\n+$", "", code)))
+  block <- function(code) sprintf("<div class=\"code\"><button type=\"button\" aria-label=\"Copy the code\"></button><pre><code>%s</code></pre></div>", esc(gsub("^\n+|\n+$", "", code)))
   body <- vapply(split(ch, part), function(g) paste0(sprintf("<h2>%s</h2>\n", esc(gsub("`", "", g[[1]]$head))), paste(vapply(g, function(k) block(k$code), ""), collapse = "\n")), "")
   address <- qr_address(paste0("code-", name)); dir.create("code", showWarnings = FALSE)
   html <- gsub("{title}", esc(title), gsub("{name}", name, gsub("{address}", sub("^https://", "", address), readLines("print/code-page.html", encoding = "UTF-8"), fixed = TRUE), fixed = TRUE), fixed = TRUE)

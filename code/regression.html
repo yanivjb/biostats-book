@@ -1,13 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 19. Regression</title>
-<style>:root{--wine:#5E1026;--line:#7A2036;--paper:#F6F0E2;--pink:#8E1457}*{box-sizing:border-box}body{font:17px/1.5 "Source Sans 3",system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.1rem 16px 3rem;color:#2b2326;background:#fff}
-header{border-bottom:2px solid var(--line);padding-bottom:.9rem}header p{margin:.15rem 0;color:#6d5f63;font-size:.95rem}h1{font:600 1.55rem/1.2 "Source Serif 4",Georgia,serif;color:var(--wine);margin:.1rem 0 .3rem}h2{font:600 1.05rem/1.3 "Source Serif 4",Georgia,serif;color:var(--wine);margin:1.7rem 0 .5rem}
-.get{display:inline-block;margin:.7rem .6rem 0 0;padding:.5rem .9rem;border-radius:4px;background:var(--pink);color:#fff;text-decoration:none;font-weight:600;border:0;font-size:1rem;font-family:inherit}.get.two{background:#fff;color:var(--pink);box-shadow:inset 0 0 0 1.5px var(--pink)}
-.code{position:relative;margin:.5rem 0}pre{background:var(--paper);border-left:3px solid var(--line);margin:0;padding:.75rem .9rem;overflow-x:auto;font:.84rem/1.5 Inconsolata,ui-monospace,Menlo,monospace}.code button{position:absolute;top:.35rem;right:.35rem;border:1px solid #cdbfa8;background:#fffdf8;border-radius:4px;font:.78rem system-ui;padding:.2rem .5rem;color:var(--wine);cursor:pointer}a{color:var(--pink)}li{margin:.25rem 0}</style></head><body>
-<header><p>Applied Biostatistics</p><h1>Chapter 19. Regression: code and data</h1><p>On a computer, type yanivjb.github.io/biostats-book/q/reg1</p>
-<a class="get" href="regression.R" download>Download regression.R</a><a class="get two" href="../book_sections/regression.html">Read the chapter</a></header>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
+<header><h1>Chapter 19. Regression: code and data</h1>
+<p class="get"><b>regression.R:</b> <a href="regression.R" download>Download</a> &middot; <a href="../book_sections/regression.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/reg1</p></header>
+<main>
 <h2>Load packages and data</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(tidyverse)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 library(infer)
 library(broom)
 
@@ -26,64 +25,64 @@ outlier_point &lt;- slice_sample(tibble(x = c(rnorm(11)), y = c(rnorm(10),-3)),p
 highleverage_point &lt;-slice_sample( tibble(x = c(rnorm(10),4), y = rnorm(11)),prop = 1)
 influential_point &lt;- tibble(x = c(rnorm(10),4), y = c(rnorm(10),-3))</code></pre></div>
 <h2>Why not an ANOVA?</h2>
-<div class="code"><button type="button">Copy</button><pre><code>qual_model &lt;- lm(prop_hybrid ~ petal_area_quartile, data = gc_rils)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>qual_model &lt;- lm(prop_hybrid ~ petal_area_quartile, data = gc_rils)
 coef(qual_model)
 anova(qual_model)</code></pre></div>
 <h2>The answer: A linear regression!</h2>
-<div class="code"><button type="button">Copy</button><pre><code>linear_model &lt;- lm(prop_hybrid ~ petal_area_mm, data = gc_rils)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>linear_model &lt;- lm(prop_hybrid ~ petal_area_mm, data = gc_rils)
 coef(linear_model)
 anova(linear_model)</code></pre></div>
 <h2>Example: Petal area predicts  proportion hybrid seeds</h2>
-<div class="code"><button type="button">Copy</button><pre><code>ggplot(gc_rils, aes(x = petal_area_mm, y = prop_hybrid))+
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(gc_rils, aes(x = petal_area_mm, y = prop_hybrid))+
   geom_point(alpha = .5)+
   geom_smooth(method = "lm", se = FALSE)</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>gc_rils |&gt; 
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt; 
   summarise(covariance  = cov(petal_area_mm,  prop_hybrid),
             correlation = cor(petal_area_mm,  prop_hybrid),
             slope       = covariance / var(petal_area_mm))</code></pre></div>
 <h2>The correlation as the standardized regression coefficient</h2>
-<div class="code"><button type="button">Copy</button><pre><code>gc_rils |&gt; 
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt; 
   mutate(Z_petal  = (petal_area_mm - mean(petal_area_mm))/ sd(petal_area_mm),
          Z_hybrid = (prop_hybrid - mean(prop_hybrid))/ sd(prop_hybrid))|&gt;
   summarise(standardized_covariance  = cov(Z_petal,  Z_hybrid),
             standardized_correlation = cor(Z_petal,  Z_hybrid),
             standardized_slope       = standardized_covariance / var(Z_petal))</code></pre></div>
 <h2>Linear regression in R</h2>
-<div class="code"><button type="button">Copy</button><pre><code>lm(prop_hybrid ~ petal_area_mm, data = gc_rils)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm, data = gc_rils)</code></pre></div>
 <h2>Residuals</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(broom)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 
 lm(prop_hybrid ~ petal_area_mm, data = gc_rils) |&gt;
   augment()</code></pre></div>
 <h2>Evaluating if data meet assumptions.</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(broom)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 hybrid_lm &lt;- lm(prop_hybrid ~ petal_area_mm, data = gc_rils)
 augmented_hybrid_lm &lt;- augment(hybrid_lm)</code></pre></div>
 <h2>Evaluating linearity with the residual vs fitted plot</h2>
-<div class="code"><button type="button">Copy</button><pre><code># Code for residuals vs fitted plot
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Code for residuals vs fitted plot
 ggplot(augmented_hybrid_lm,  aes(x = .fitted, y = .resid)) +
   geom_point()+
   geom_smooth(se = FALSE) </code></pre></div>
 <h2>Evaluating homoscedasticity with the Scale-Location plot</h2>
-<div class="code"><button type="button">Copy</button><pre><code># Code for Scale-Location plot
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Code for Scale-Location plot
 ggplot(augmented_hybrid_lm,  aes(x = .fitted, y = sqrt(abs(.std.resid)))) +
   geom_point()+
   geom_smooth(se = FALSE) </code></pre></div>
 <h2>Evaluating normality of residuals with a QQ plot</h2>
-<div class="code"><button type="button">Copy</button><pre><code># Code for Normal QQ plot
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Code for Normal QQ plot
 augmented_hybrid_lm |&gt;
   ggplot( aes(sample = .resid)) +
   geom_qq()+
   geom_qq_line() </code></pre></div>
 <h2>Easily making all of these plots at once</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(ggfortify)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(ggfortify)
 autoplot(hybrid_lm,nrow = 1) # or plot(hybrid_lm)</code></pre></div>
 <h2>Uncertainty of parameter estimates</h2>
-<div class="code"><button type="button">Copy</button><pre><code>ggplot(gc_rils , aes(x = petal_area_mm, y = prop_hybrid))+
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(gc_rils , aes(x = petal_area_mm, y = prop_hybrid))+
   geom_point() +
   geom_smooth(method = "lm")</code></pre></div>
 <h2>Uncertainty in the slope</h2>
-<div class="code"><button type="button">Copy</button><pre><code>augmented_hybrid_lm |&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>augmented_hybrid_lm |&gt;
     summarise(slope    = (hybrid_lm |&gt; coef())[[2]],
               n        = n(),
               df_error = n - 2,
@@ -92,7 +91,7 @@ autoplot(hybrid_lm,nrow = 1) # or plot(hybrid_lm)</code></pre></div>
               lower_95 = slope - crit_t * SE_b,
               upper_95 = slope + crit_t * SE_b)</code></pre></div>
 <h2>Uncertainty in the intercept</h2>
-<div class="code"><button type="button">Copy</button><pre><code>augmented_hybrid_lm |&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>augmented_hybrid_lm |&gt;
     summarise(intercept= (hybrid_lm |&gt; coef())[[1]],
               n        = n(),
               df_error = n - 2,
@@ -105,23 +104,23 @@ autoplot(hybrid_lm,nrow = 1) # or plot(hybrid_lm)</code></pre></div>
               upper_95 = intercept + crit_t * SE_a)|&gt;
   dplyr::select(-s_e, -s_x, -x_bar)</code></pre></div>
 <h2>Having R calculate our uncertainty</h2>
-<div class="code"><button type="button">Copy</button><pre><code>tidy(hybrid_lm, conf.int = TRUE, conf.level = 0.95)|&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>tidy(hybrid_lm, conf.int = TRUE, conf.level = 0.95)|&gt;
   dplyr::select(-p.value)</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>confint(hybrid_lm)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>confint(hybrid_lm)
 summary(hybrid_lm)</code></pre></div>
 <h2>Bootstrap-based uncertainty</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(infer)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
 boot_regression &lt;- gc_rils |&gt;
   specify(prop_hybrid ~ petal_area_mm) |&gt;
   generate(reps = 10000, type = "bootstrap") |&gt;
   fit()</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>boot_regression |&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>boot_regression |&gt;
   group_by(term)|&gt;
   summarise(se = sd(estimate), 
             lower_95_CI = quantile(estimate, prob = 0.025),
             upper_95_CI = quantile(estimate, prob = 0.975)) </code></pre></div>
 <h2>Does the slope differ from zero?</h2>
-<div class="code"><button type="button">Copy</button><pre><code>hybrid_lm &lt;- lm(prop_hybrid ~ petal_area_mm, data = gc_rils)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>hybrid_lm &lt;- lm(prop_hybrid ~ petal_area_mm, data = gc_rils)
 slope     &lt;- coef(hybrid_lm)["petal_area_mm"]
 
 hybrid_lm                                                     |&gt;
@@ -133,9 +132,9 @@ hybrid_lm                                                     |&gt;
             df           = n() - 2,
             p            = 2 * pt(abs_t, df = df, lower.tail = FALSE))</code></pre></div>
 <h2>Interpreting R's output</h2>
-<div class="code"><button type="button">Copy</button><pre><code>tidy(hybrid_lm)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>tidy(hybrid_lm)</code></pre></div>
 <h2>Does the model explain more variation than we would expect under the null?</h2>
-<div class="code"><button type="button">Copy</button><pre><code>hybrid_anova &lt;- hybrid_lm                                     |&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>hybrid_anova &lt;- hybrid_lm                                     |&gt;
     augment()                                                 |&gt;
     summarise(ss_model = sum( (mean(prop_hybrid)-.fitted)^2),
               ss_error = sum( .resid^2),
@@ -148,16 +147,16 @@ hybrid_lm                                                     |&gt;
                      df1 = df_model, 
                      df2 = df_error, 
                      lower.tail=FALSE))</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>hybrid_anova                            |&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>hybrid_anova                            |&gt;
   dplyr::select(ss_model, ss_error)     |&gt;
   mutate(ss_total = ss_model + ss_error,
          R2 = ss_model / ss_total)</code></pre></div>
 <h2>R's anova() table</h2>
-<div class="code"><button type="button">Copy</button><pre><code>anova(hybrid_lm)</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>anova(hybrid_lm) |&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>anova(hybrid_lm)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>anova(hybrid_lm) |&gt;
   tidy()</code></pre></div>
 <h2>Permutation based NHST</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(infer)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
 perm_dist &lt;- gc_rils|&gt;
     specify(prop_hybrid ~ petal_area_mm) |&gt; 
     hypothesize(null = "independence") |&gt;
@@ -168,13 +167,13 @@ perm_dist |&gt;
     mutate(as_or_more = abs(stat) &gt;= abs(slope))|&gt;
     summarise(p_value = mean(as_or_more))</code></pre></div>
 <h2>Identifying extreme points with augment()</h2>
-<div class="code"><button type="button">Copy</button><pre><code>extreme_example &lt;- lm(y ~ x, data = influential_point)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>extreme_example &lt;- lm(y ~ x, data = influential_point)
 augment(extreme_example)</code></pre></div>
 <h2>Identifying extreme points with plot() or autoplot()</h2>
-<div class="code"><button type="button">Copy</button><pre><code>extreme_example &lt;- lm(y ~ x, data = influential_point)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>extreme_example &lt;- lm(y ~ x, data = influential_point)
 plot(extreme_example, which = 5)</code></pre></div>
 <h2>An extreme example</h2>
-<div class="code"><button type="button">Copy</button><pre><code># Loading the data and libraries
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Loading the data and libraries
 library(readr)
 library(ggplot2)
 library(broom)
@@ -195,8 +194,8 @@ shoe_plot &lt;- augmented_shoe |&gt;
   geom_smooth(method = "lm")
 
 ggplotly(shoe_plot)</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>plot(shoe_lm , which = 5)</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code># Full data set
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>plot(shoe_lm , which = 5)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Full data set
 lm( height ~ foot , data = shoe_data)  |&gt; 
   coef() |&gt; 
   round(digits = 3)
@@ -204,21 +203,21 @@ lm( height ~ foot , data = slice(shoe_data , -28))  |&gt;
   coef() |&gt; 
   round(digits = 3)</code></pre></div>
 <h2>Step 1: Plot the data</h2>
-<div class="code"><button type="button">Copy</button><pre><code>ggplot(gc_rils, aes(x = petal_area_mm, y = prop_hybrid)) +
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(gc_rils, aes(x = petal_area_mm, y = prop_hybrid)) +
   geom_point() +
   geom_smooth(method = "lm", se = TRUE)</code></pre></div>
 <h2>Step 2: Build a model</h2>
-<div class="code"><button type="button">Copy</button><pre><code>hybrid_lm &lt;- lm(prop_hybrid ~ petal_area_mm, data = gc_rils)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>hybrid_lm &lt;- lm(prop_hybrid ~ petal_area_mm, data = gc_rils)</code></pre></div>
 <h2>Step 3: Extract estimates and uncertainty</h2>
-<div class="code"><button type="button">Copy</button><pre><code>summary(hybrid_lm)</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>tidy(hybrid_lm, conf.int = TRUE)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>summary(hybrid_lm)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>tidy(hybrid_lm, conf.int = TRUE)</code></pre></div>
 <h2>Step 4: Generate diagnostic plots</h2>
-<div class="code"><button type="button">Copy</button><pre><code>plot(hybrid_lm)</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>par(mfrow = c(2, 2))
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>plot(hybrid_lm)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>par(mfrow = c(2, 2))
 plot(hybrid_lm)      # make base r plots 2x2
 par(mfrow = c(1, 1)) # reset layout</code></pre></div>
 <h2>Bootstrap based Uncertainty</h2>
-<div class="code"><button type="button">Copy</button><pre><code>boot_dist &lt;- gc_rils |&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>boot_dist &lt;- gc_rils |&gt;
   specify(prop_hybrid ~ petal_area_mm) |&gt; 
   generate(reps = 10000, type = "bootstrap") |&gt;
   calculate(stat = "slope")
@@ -226,7 +225,7 @@ par(mfrow = c(1, 1)) # reset layout</code></pre></div>
 boot_dist |&gt;
   get_confidence_interval(level = 0.95, type = "percentile")</code></pre></div>
 <h2>Permutation based NHST</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(infer)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
 perm_dist &lt;- gc_rils |&gt;
   specify(prop_hybrid ~ petal_area_mm) |&gt;
   hypothesize(null = "independence") |&gt;
@@ -257,6 +256,7 @@ perm_dist |&gt;
 <li><a href="https://observablehq.com/@tophtucker/recreating-ostlings-regression-visualizations">blog post</a></li>
 <li><a href="https://psyteachr.github.io/handyworkbook/spearman-correlation.html">Spearman's rho</a></li>
 </ul>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500) })</script>
+</main>
+<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

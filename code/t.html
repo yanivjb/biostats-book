@@ -1,13 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 15. The t Distribution</title>
-<style>:root{--wine:#5E1026;--line:#7A2036;--paper:#F6F0E2;--pink:#8E1457}*{box-sizing:border-box}body{font:17px/1.5 "Source Sans 3",system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.1rem 16px 3rem;color:#2b2326;background:#fff}
-header{border-bottom:2px solid var(--line);padding-bottom:.9rem}header p{margin:.15rem 0;color:#6d5f63;font-size:.95rem}h1{font:600 1.55rem/1.2 "Source Serif 4",Georgia,serif;color:var(--wine);margin:.1rem 0 .3rem}h2{font:600 1.05rem/1.3 "Source Serif 4",Georgia,serif;color:var(--wine);margin:1.7rem 0 .5rem}
-.get{display:inline-block;margin:.7rem .6rem 0 0;padding:.5rem .9rem;border-radius:4px;background:var(--pink);color:#fff;text-decoration:none;font-weight:600;border:0;font-size:1rem;font-family:inherit}.get.two{background:#fff;color:var(--pink);box-shadow:inset 0 0 0 1.5px var(--pink)}
-.code{position:relative;margin:.5rem 0}pre{background:var(--paper);border-left:3px solid var(--line);margin:0;padding:.75rem .9rem;overflow-x:auto;font:.84rem/1.5 Inconsolata,ui-monospace,Menlo,monospace}.code button{position:absolute;top:.35rem;right:.35rem;border:1px solid #cdbfa8;background:#fffdf8;border-radius:4px;font:.78rem system-ui;padding:.2rem .5rem;color:var(--wine);cursor:pointer}a{color:var(--pink)}li{margin:.25rem 0}</style></head><body>
-<header><p>Applied Biostatistics</p><h1>Chapter 15. The t Distribution: code and data</h1><p>On a computer, type yanivjb.github.io/biostats-book/q/t1</p>
-<a class="get" href="t.R" download>Download t.R</a><a class="get two" href="../book_sections/t.html">Read the chapter</a></header>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
+<header><h1>Chapter 15. The t Distribution: code and data</h1>
+<p class="get"><b>t.R:</b> <a href="t.R" download>Download</a> &middot; <a href="../book_sections/t.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/t1</p></header>
+<main>
 <h2>Load packages and data</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(tidyverse)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 library(infer)
 library(broom)
 
@@ -32,7 +31,7 @@ wide_LB_SR &lt;- lb_sr_data |&gt;
                        .default   = "tie")
   )</code></pre></div>
 <h2>Data summaries for t</h2>
-<div class="code"><button type="button">Copy</button><pre><code># set null to zero
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># set null to zero
 mu_0 &lt;-0 
 
 # summarize data
@@ -41,32 +40,32 @@ range_shift_summary &lt;- range_shift |&gt;
             sd       = sd(elevationalRangeShift),
             cohens_d = (mean - mu_0) / sd)  </code></pre></div>
 <h2>Evaluating Assumptions for our Data</h2>
-<div class="code"><button type="button">Copy</button><pre><code># Code for qq plot 
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Code for qq plot 
 
 range_shift|&gt;
   ggplot(aes(sample = elevationalRangeShift))+
   geom_qq()+
   geom_qq_line()</code></pre></div>
 <h2>The Standard Error</h2>
-<div class="code"><button type="button">Copy</button><pre><code># summarize data
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># summarize data
 range_shift_summary &lt;- range_shift |&gt;
   summarise(mean     = mean(elevationalRangeShift),
             sd       = sd(elevationalRangeShift),
             n        = n(),
             se = sd / sqrt(n))  </code></pre></div>
 <h2>Degrees of Freedom</h2>
-<div class="code"><button type="button">Copy</button><pre><code># summarize data
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># summarize data
 range_shift_summary &lt;- range_shift_summary  |&gt;
   mutate(df = n -1)</code></pre></div>
 <h2>Worked example</h2>
-<div class="code"><button type="button">Copy</button><pre><code>alpha &lt;- 0.05
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>alpha &lt;- 0.05
 range_shift_summary &lt;- range_shift_summary  |&gt;
   mutate(df = n-1,
          crit_val = qt(p = alpha/2, df = df, lower.tail = FALSE),
          lower_CI = mean - se * crit_val,
          upper_CI = mean + se * crit_val)</code></pre></div>
 <h2>Comparison to the bootstrap CI</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(infer)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
 a &lt;- 0.05
 range_shift_boot_summary &lt;-  range_shift                  |&gt;
   specify(response = elevationalRangeShift)          |&gt;  
@@ -76,14 +75,14 @@ range_shift_boot_summary &lt;-  range_shift                  |&gt;
         lower_CI = quantile(est_shift, probs = a/2),
         upper_CI = quantile(est_shift, probs = 1-a/2))</code></pre></div>
 <h2>Visualizing Confidence Intervals</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(ggplot2)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(ggplot2)
 library(Hmisc)
 ggplot(range_shift, aes(x = 0, y =elevationalRangeShift))+
     geom_jitter()+
     stat_summary(fun.data = "mean_cl_normal", geom = "errorbar", width = .2)+
     scale_x_continuous(limits = c(-1,1))</code></pre></div>
 <h2>Calculate the t-value</h2>
-<div class="code"><button type="button">Copy</button><pre><code>mu_0  &lt;- 0 # set the null
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>mu_0  &lt;- 0 # set the null
 
 range_shift_summary &lt;- range_shift |&gt;
   summarise(mean     = mean(elevationalRangeShift),
@@ -93,38 +92,38 @@ range_shift_summary &lt;- range_shift |&gt;
             df       = n - 1,
             t        = (mean - mu_0) / se) </code></pre></div>
 <h2>Find the p-value</h2>
-<div class="code"><button type="button">Copy</button><pre><code># Our p-value
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Our p-value
 2 * pt(7.14, df= 30, lower.tail = FALSE) </code></pre></div>
 <h2>t.test()</h2>
-<div class="code"><button type="button">Copy</button><pre><code> # **Note:** Because `x` must be a vector, I pull the column out of its tibble.
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code> # **Note:** Because `x` must be a vector, I pull the column out of its tibble.
 t.test(x = pull(range_shift,elevationalRangeShift) , mu = 0)</code></pre></div>
 <h2>Tidying up R model outputs</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(broom)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 t.test(x = pull(range_shift,elevationalRangeShift) , mu = 0) |&gt;
   tidy() </code></pre></div>
 <h2>The general linear model framework in R</h2>
-<div class="code"><button type="button">Copy</button><pre><code>lm(elevationalRangeShift ~ 1, data = range_shift)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(elevationalRangeShift ~ 1, data = range_shift)</code></pre></div>
 <h2>summary() provides p-values and test statistics</h2>
-<div class="code"><button type="button">Copy</button><pre><code>lm(elevationalRangeShift ~ 1, data = range_shift) |&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(elevationalRangeShift ~ 1, data = range_shift) |&gt;
   summary()</code></pre></div>
 <h2>tidy() cleans up the output</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(broom)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 lm(elevationalRangeShift ~ 1, data = range_shift) |&gt;
   tidy()</code></pre></div>
 <h2>augment() shows residuals (and more)</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(broom)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 lm(elevationalRangeShift ~ 1, data = range_shift) |&gt;
   augment()|&gt;
   select(1:3)|&gt;
   slice_head(n = 5)</code></pre></div>
 <h2>Evaluating assumptions</h2>
-<div class="code"><button type="button">Copy</button><pre><code>ggplot(wide_LB_SR, aes(sample = diffs))+
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(wide_LB_SR, aes(sample = diffs))+
   geom_qq()+
   geom_qq_line()+
   labs(title = "QQ-plot", subtitle = "Difference in hybridization",
        x = "Theoretical quantile", y= "Observed (SR - LB)")</code></pre></div>
 <h2>Summarizing data</h2>
-<div class="code"><button type="button">Copy</button><pre><code>diffs_summaries &lt;- wide_LB_SR  |&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>diffs_summaries &lt;- wide_LB_SR  |&gt;
   summarise(n = n(),
             mean_diff = mean(diffs), 
             sd_diffs  = sd(diffs),
@@ -133,19 +132,19 @@ lm(elevationalRangeShift ~ 1, data = range_shift) |&gt;
             se_diffs  = sd_diffs / sqrt(n),
             t         = (mean_diff - 0) /  se_diffs)</code></pre></div>
 <h2>One sample t-test version</h2>
-<div class="code"><button type="button">Copy</button><pre><code>t.test(x = pull(wide_LB_SR, diffs))</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>t.test(x = pull(wide_LB_SR, diffs))</code></pre></div>
 <h2>Paired t-test version</h2>
-<div class="code"><button type="button">Copy</button><pre><code>t.test(x      = pull(wide_LB_SR, SR), 
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>t.test(x      = pull(wide_LB_SR, SR), 
        y      = pull(wide_LB_SR, LB), 
        paired = TRUE)</code></pre></div>
 <h2>R packages and websites for power planning</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(pwr)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(pwr)
 pwr.t.test(d = 0.2,
            n = 60,
            sig.level = 0.05,
            type = "paired",
            alternative = "two.sided")</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>library(presize)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(presize)
 prec_mean(
   mean = 0.2,
   sd = 1,
@@ -153,7 +152,7 @@ prec_mean(
   conf.level = 0.95
 )</code></pre></div>
 <h2>OPTIONAL: Simulation for power and precision</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(dplyr)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(dplyr)
 library(broom)
 
 
@@ -185,8 +184,8 @@ pairedPower &lt;- function(n_pairs, diff, sd, n_reps = 1000){
            cohens_d_param = diff / sd)
   return(many_sims)
 }</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>power_sim &lt;- pairedPower(n_pairs = 270, diff = 0.2, sd = 1)</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>power_sim |&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>power_sim &lt;- pairedPower(n_pairs = 270, diff = 0.2, sd = 1)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>power_sim |&gt;
   mutate(significant = p.value &lt; 0.05)|&gt;
   summarise(power = mean(significant))</code></pre></div>
 <h2>Links in this chapter</h2>
@@ -201,6 +200,7 @@ pairedPower &lt;- function(n_pairs, diff, sd, n_reps = 1000){
 <li><a href="https://www.stat.ubc.ca/~rollin/stats/ssize/n1.html">Inference for a Mean: Comparing a Mean to a Known Value</a></li>
 <li><a href="https://shiny.ctu.unibe.ch/presize/">... is also available as a webapp here</a></li>
 </ul>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500) })</script>
+</main>
+<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

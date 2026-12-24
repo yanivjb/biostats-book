@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: {title}</title>
-<style>:root{--wine:#5E1026;--line:#7A2036;--paper:#F6F0E2;--pink:#8E1457}*{box-sizing:border-box}body{font:17px/1.5 "Source Sans 3",system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.1rem 16px 3rem;color:#2b2326;background:#fff}
-header{border-bottom:2px solid var(--line);padding-bottom:.9rem}header p{margin:.15rem 0;color:#6d5f63;font-size:.95rem}h1{font:600 1.55rem/1.2 "Source Serif 4",Georgia,serif;color:var(--wine);margin:.1rem 0 .3rem}h2{font:600 1.05rem/1.3 "Source Serif 4",Georgia,serif;color:var(--wine);margin:1.7rem 0 .5rem}
-.get{display:inline-block;margin:.7rem .6rem 0 0;padding:.5rem .9rem;border-radius:4px;background:var(--pink);color:#fff;text-decoration:none;font-weight:600;border:0;font-size:1rem;font-family:inherit}.get.two{background:#fff;color:var(--pink);box-shadow:inset 0 0 0 1.5px var(--pink)}
-.code{position:relative;margin:.5rem 0}pre{background:var(--paper);border-left:3px solid var(--line);margin:0;padding:.75rem .9rem;overflow-x:auto;font:.84rem/1.5 Inconsolata,ui-monospace,Menlo,monospace}.code button{position:absolute;top:.35rem;right:.35rem;border:1px solid #cdbfa8;background:#fffdf8;border-radius:4px;font:.78rem system-ui;padding:.2rem .5rem;color:var(--wine);cursor:pointer}a{color:var(--pink)}li{margin:.25rem 0}</style></head><body>
-<header><p>Applied Biostatistics</p><h1>Chapter {title}: code and data</h1><p>On a computer, type {address}</p>
-<a class="get" href="{name}.R" download>Download {name}.R</a><a class="get two" href="../book_sections/{name}.html">Read the chapter</a></header>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
+<header><h1>Chapter {title}: code and data</h1>
+<p class="get"><b>{name}.R:</b> <a href="{name}.R" download>Download</a> &middot; <a href="../book_sections/{name}.html">Read the chapter</a> &middot; On a computer, type {address}</p></header>
+<main>
 {body}
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500) })</script>
+</main>
+<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

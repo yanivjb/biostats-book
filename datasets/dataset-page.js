@@ -31,7 +31,8 @@ const chart = () => { const box = $('chart'), k = C[c], v = D.cells[c].filter(x 
     facts.push('From ' + nice(lo) + ' to ' + nice(hi) + ', with a median of ' + nice(mid) + '.');
     if (hi > lo) { const bins = whole && hi - lo < 24 ? hi - lo + 1 : 20, w = whole && hi - lo < 24 ? 1 : (hi - lo) / bins, count = Array(bins).fill(0), at = z => Math.min(bins - 1, Math.floor((z - lo) / w + 1e-9)); x.forEach(z => count[at(z)]++);
       const top = Math.max(...count), bars = el('div', null, 'bars'); count.forEach((m, i) => { const a = lo + i * w, what = w == 1 && whole ? nice(a) : nice(a) + ' to ' + nice(a + w), b = bar(what, z => !blank(z) && at(+z) == i); b.style.setProperty('--h', (m ? Math.max(3, 100 * m / top) : 0) + '%'); b.title = what + ': ' + m + (m == 1 ? ' row' : ' rows'); b.setAttribute('aria-label', b.title); bars.append(b); });
-      const ends = el('div', null, 'ends'); ends.append(el('span', nice(lo)), el('span', nice(hi))); box.append(bars, ends); }
+const up = el('div', null, 'up'), ends = el('div', null, 'ends'), plot = el('div', null, 'plot'); up.append(el('span', top), el('span', 0)); ends.append(el('span', nice(lo)), el('span', nice(hi)));
+      up.title = 'Number of rows'; plot.append(up, bars, ends, el('div', k.name, 'along')); box.append(plot); }
   } else if (v.length) {
     const count = new Map(); v.forEach(z => count.set(z, (count.get(z) || 0) + 1)); const by = [...count].sort((a, b) => b[1] - a[1]);
     facts.push(by.length == v.length ? 'Every value is different.' : by.length + ' different value' + (by.length == 1 ? '.' : 's.'));
@@ -42,13 +43,14 @@ const chart = () => { const box = $('chart'), k = C[c], v = D.cells[c].filter(x 
   if (box.querySelector('button')) box.append(el('p', 'Click a bar to see just those rows.', 'hint'));
   $('facts').textContent = facts.join(' '); };
 const go = j => { c = j; $('name').textContent = C[c].name; $('note').textContent = C[c].note; $('which').value = c; $('back').disabled = c == 0; $('next').disabled = c == C.length - 1; chart(); head();
-  mark.textContent = `td:nth-child(${c + 2}){background:#fbe0ee}thead th:nth-child(${c + 2}){background:#f0b9d5}`;
+  mark.textContent = `td:nth-child(${c + 2}){background:#fff2fb}thead th:nth-child(${c + 2}){background:#ffe6f7}`;
   const s = $('sheet'), th = document.querySelectorAll('thead th')[c + 1]; s.scrollLeft = Math.max(0, th.offsetLeft - s.clientWidth / 2 + th.offsetWidth / 2); };
 C.forEach((k, j) => { const o = el('option', (j + 1) + ' of ' + C.length + ': ' + k.name); o.value = j; $('which').append(o); });
 $('which').onchange = e => go(+e.target.value); $('back').onclick = () => go(c - 1); $('next').onclick = () => go(c + 1);
 $('find').oninput = () => { shown = 60; draw(); }; $('more').onclick = () => { shown += 200; draw(); };
 $('clear').onclick = () => { pick = null; $('find').value = ''; chart(); draw(); };
-document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => { const was = b.textContent; navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = was, 1500); }, () => window.prompt('Copy this link:', b.dataset.copy)); });
+document.querySelectorAll('[data-copy]').forEach(b => b.onclick = e => { e.preventDefault(); const link = b.tagName == 'A', said = ok => { b.classList.toggle('done', ok); if (link) b.textContent = ok ? 'Copied' : 'Copy the link'; };
+  navigator.clipboard.writeText(b.dataset.copy).then(() => { said(true); setTimeout(() => said(false), 1500); }, () => window.prompt('Copy this:', b.dataset.copy)); });
 draw(); go(0);
 }
 // A file on another site: fetch it so it saves instead of opening as text. If that site does not allow it, follow the link.

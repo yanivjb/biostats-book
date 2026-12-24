@@ -1,13 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 18. &gt;2 Groups</title>
-<style>:root{--wine:#5E1026;--line:#7A2036;--paper:#F6F0E2;--pink:#8E1457}*{box-sizing:border-box}body{font:17px/1.5 "Source Sans 3",system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.1rem 16px 3rem;color:#2b2326;background:#fff}
-header{border-bottom:2px solid var(--line);padding-bottom:.9rem}header p{margin:.15rem 0;color:#6d5f63;font-size:.95rem}h1{font:600 1.55rem/1.2 "Source Serif 4",Georgia,serif;color:var(--wine);margin:.1rem 0 .3rem}h2{font:600 1.05rem/1.3 "Source Serif 4",Georgia,serif;color:var(--wine);margin:1.7rem 0 .5rem}
-.get{display:inline-block;margin:.7rem .6rem 0 0;padding:.5rem .9rem;border-radius:4px;background:var(--pink);color:#fff;text-decoration:none;font-weight:600;border:0;font-size:1rem;font-family:inherit}.get.two{background:#fff;color:var(--pink);box-shadow:inset 0 0 0 1.5px var(--pink)}
-.code{position:relative;margin:.5rem 0}pre{background:var(--paper);border-left:3px solid var(--line);margin:0;padding:.75rem .9rem;overflow-x:auto;font:.84rem/1.5 Inconsolata,ui-monospace,Menlo,monospace}.code button{position:absolute;top:.35rem;right:.35rem;border:1px solid #cdbfa8;background:#fffdf8;border-radius:4px;font:.78rem system-ui;padding:.2rem .5rem;color:var(--wine);cursor:pointer}a{color:var(--pink)}li{margin:.25rem 0}</style></head><body>
-<header><p>Applied Biostatistics</p><h1>Chapter 18. &gt;2 Groups: code and data</h1><p>On a computer, type yanivjb.github.io/biostats-book/q/aov1</p>
-<a class="get" href="anova.R" download>Download anova.R</a><a class="get two" href="../book_sections/anova.html">Read the chapter</a></header>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
+<header><h1>Chapter 18. &gt;2 Groups: code and data</h1>
+<p class="get"><b>anova.R:</b> <a href="anova.R" download>Download</a> &middot; <a href="../book_sections/anova.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/aov1</p></header>
+<main>
 <h2>Load packages and data</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(tidyverse)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 library(infer)
 library(janitor)
 library(broom)
@@ -26,7 +25,7 @@ plant_growth &lt;- PlantGrowth |&gt; mutate(group = case_when(group == "ctrl"~"c
                                         group == "trt2"~"warm"))|&gt;
     rename(biomass = weight)</code></pre></div>
 <h2>Multiple tests make a liar of your p-value</h2>
-<div class="code"><button type="button">Copy</button><pre><code>comparisons &lt;- tibble(n_groups= 2:15)|&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>comparisons &lt;- tibble(n_groups= 2:15)|&gt;
     mutate(n_comparisons = choose(n_groups,2),
            experiment_alpha = 1-.95^n_comparisons)
 
@@ -38,20 +37,20 @@ ggplot(comparisons, aes(x = n_groups,  y =experiment_alpha))+
          title ="The multiple testing problem")+
     scale_x_continuous(breaks = seq(2,14,2))</code></pre></div>
 <h2>Setting up our linear model</h2>
-<div class="code"><button type="button">Copy</button><pre><code>hybrid_anova &lt;- lm(admix_proportion ~ site, data = clarkia_hz)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>hybrid_anova &lt;- lm(admix_proportion ~ site, data = clarkia_hz)</code></pre></div>
 <h2>Residuals</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(broom)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 augment(hybrid_anova)</code></pre></div>
 <h2>Changing reference levels</h2>
-<div class="code"><button type="button">Copy</button><pre><code>lm(biomass ~ group, data = plant_growth)</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code># Replace data with the name of the data object
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(biomass ~ group, data = plant_growth)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Replace data with the name of the data object
 # Replace x with the name of the explanatory variable
 # Replace "&lt;REF LEVEL&gt;" with the name of the reference level
 
 data &lt;- data |&gt;
   mutate(x = fct_relevel(x, "&lt;REF LEVEL&gt;"))</code></pre></div>
 <h2>Run the linear model</h2>
-<div class="code"><button type="button">Copy</button><pre><code># load packages: 
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># load packages: 
 library(dplyr)
 library(forcats)
 
@@ -62,14 +61,14 @@ plant_growth &lt;- plant_growth |&gt;
 # Run the linear model  
 lm(biomass ~ group, data = plant_growth)</code></pre></div>
 <h2>ANOVA assumes equal variance among groups</h2>
-<div class="code"><button type="button">Copy</button><pre><code>clarkia_hz|&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>clarkia_hz|&gt;
     group_by(site)|&gt;
     summarise(var_admix =
       var(admix_proportion))</code></pre></div>
 <h2>Welch's ANOVA when variance differs</h2>
-<div class="code"><button type="button">Copy</button><pre><code>oneway.test(admix_proportion ~ site, data = clarkia_hz)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>oneway.test(admix_proportion ~ site, data = clarkia_hz)</code></pre></div>
 <h2>ANOVA Example</h2>
-<div class="code"><button type="button">Copy</button><pre><code>ss_site_model &lt;- clarkia_hz |&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ss_site_model &lt;- clarkia_hz |&gt;
   mutate(grand_mean = mean(admix_proportion))|&gt;
   group_by(site)|&gt;
   mutate(y_hat = mean(admix_proportion))|&gt;
@@ -80,35 +79,35 @@ lm(biomass ~ group, data = plant_growth)</code></pre></div>
              r2       = ss_model /  ss_total,
              n        = n(),
              n_groups = n_distinct(site))</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>anova_results &lt;- ss_site_model |&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>anova_results &lt;- ss_site_model |&gt;
   mutate(ms_model =  ss_model / (n_groups - 1),
          ms_error =  ss_error / (n - n_groups),
          F_value   =  ms_model / ms_error,
          p_value  = pf(F_value , n_groups - 1, n - n_groups, lower.tail = FALSE))</code></pre></div>
 <h2>aov() |&gt; summary()</h2>
-<div class="code"><button type="button">Copy</button><pre><code>aov(admix_proportion ~ site, data = clarkia_hz)</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>aov(admix_proportion ~ site, data = clarkia_hz)|&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>aov(admix_proportion ~ site, data = clarkia_hz)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>aov(admix_proportion ~ site, data = clarkia_hz)|&gt;
   summary()</code></pre></div>
 <h2>lm() |&gt; anova()</h2>
-<div class="code"><button type="button">Copy</button><pre><code>lm(admix_proportion ~ site, data = clarkia_hz)</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(admix_proportion ~ site, data = clarkia_hz)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
   anova()</code></pre></div>
 <h2>P-values from the lm()  |&gt; summary() pipeline.</h2>
-<div class="code"><button type="button">Copy</button><pre><code>lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
     summary()</code></pre></div>
 <h2>From aov().</h2>
-<div class="code"><button type="button">Copy</button><pre><code>aov(admix_proportion ~ site, data = clarkia_hz)|&gt; 
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>aov(admix_proportion ~ site, data = clarkia_hz)|&gt; 
   TukeyHSD()</code></pre></div>
 <h2>From lm()</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(multcomp)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(multcomp)
 lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
     glht(linfct = mcp(site = "Tukey"))|&gt;
     summary()</code></pre></div>
 <h2>From Welch's ANOVA</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(rstatix)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(rstatix)
 games_howell_test(admix_proportion ~ site, data = clarkia_hz)</code></pre></div>
 <h2>Significance groups</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(ggforce)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(ggforce)
 hz_summary &lt;-clarkia_hz |&gt;
   group_by(site)|&gt;
   summarise(mean_admix_proportion = mean(admix_proportion ),
@@ -124,12 +123,12 @@ clarkia_hz |&gt;
             size = 6, position = position_nudge(x = .3))+
   theme(legend.position = "none")</code></pre></div>
 <h2>R automation</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(multcomp)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(multcomp)
 lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
     glht(linfct = mcp(site = "Tukey"))|&gt;
     cld()</code></pre></div>
 <h2>ANOVA calculations by hand</h2>
-<div class="code"><button type="button">Copy</button><pre><code>SS_iris &lt;- iris |&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>SS_iris &lt;- iris |&gt;
   mutate(grand_mean = mean(Sepal.Width))|&gt;
   group_by(Species)|&gt;
   mutate(group_mean = mean(Sepal.Width))|&gt;
@@ -139,7 +138,7 @@ lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
             SS_total = sum((Sepal.Width - grand_mean)^2),
             n_total  = n(),
             n_groups = n_distinct(Species))</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>anova_results &lt;- SS_iris |&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>anova_results &lt;- SS_iris |&gt;
   mutate(df_model = n_groups - 1,
          df_error  = n_total  - n_groups,
          MS_model  = SS_model / df_model,
@@ -149,18 +148,18 @@ lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
          p_value   = pf(F_stat , df1 = df_model, df2 = df_error, 
                         lower.tail = FALSE)) </code></pre></div>
 <h2>Or R can do this for you</h2>
-<div class="code"><button type="button">Copy</button><pre><code>lm(Sepal.Width ~ Species, data = iris) |&gt; 
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(Sepal.Width ~ Species, data = iris) |&gt; 
   anova()</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>library(broom)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 lm(Sepal.Width ~ Species, data = iris) |&gt; 
   anova()|&gt;
   tidy()</code></pre></div>
 <h2>Posthoc tests and significance groups</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(multcomp)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(multcomp)
 lm(Sepal.Width ~ Species, data = iris)|&gt;
    glht(linfct = mcp(Species = "Tukey"))|&gt; 
    summary()</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>lm(Sepal.Width ~ Species, data = iris)|&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(Sepal.Width ~ Species, data = iris)|&gt;
    glht(linfct = mcp(Species = "Tukey"))|&gt; 
    cld()</code></pre></div>
 <h2>Links in this chapter</h2>
@@ -177,6 +176,7 @@ lm(Sepal.Width ~ Species, data = iris)|&gt;
 <li><a href="https://rpkgs.datanovia.com/rstatix/">rstatix</a></li>
 <li><a href="https://search.r-project.org/CRAN/refmans/multcomp/html/cld.html">cld()</a></li>
 </ul>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500) })</script>
+</main>
+<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

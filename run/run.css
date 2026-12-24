@@ -1,15 +1,19 @@
-body{font-family:"Source Sans 3",system-ui,sans-serif;color:#2b2326}
+/* The live R box pages. Fonts and colours are in scripts/small-pages.css. */
+body{font-family:var(--book-ui);color:#212529;font-size:1.1rem}
+.book-bar{width:100vw;margin:0 calc(50% - 50vw) 1.6rem;padding:0 calc(50vw - 50%)}.book-bar a[href]{max-width:none;padding-inline:0}body{overflow-x:clip}
 #quarto-content{padding-top:0!important}
-main.content{margin-top:.6rem}
-#title-block-header{border-bottom:2px solid #7A2036;margin-bottom:1rem;padding-bottom:.4rem}
-h1.title{font:600 1.55rem/1.2 "Source Serif 4",Georgia,serif;color:#5E1026;margin:.2rem 0 .1rem}
-.subtitle{color:#6d5f63;font-size:.95rem;margin:0}
-h2,h3,h4{font-family:"Source Serif 4",Georgia,serif;color:#5E1026;border:0}
-a{color:#8E1457}
-.qwebr-button-run{background:#8E1457!important;color:#fff!important;border-radius:4px;font-weight:600}
-.qwebr-button-run:disabled{background:#cdbfa8!important;color:#2b2326!important}
+main.content{margin-top:0!important;padding-top:0!important}
+main.content :is(p,li){font-family:var(--book-text);line-height:1.6}
+#title-block-header{margin-bottom:1rem}
+h1.title{font:600 2.1rem/1.22 var(--book-text);letter-spacing:-.01em;margin:0 0 .3rem}
+#title-block-header .subtitle{font-family:var(--book-ui);color:var(--book-soft);font-size:.95rem;margin:0}
+h2,h3,h4{font-family:var(--book-text);font-weight:600;border:0}
+h1 code,h2 code,h3 code,h4 code{color:inherit!important;background:none!important;padding:0;font-size:.92em}
+main.content a{color:var(--book-link);text-decoration-thickness:1px;text-underline-offset:.18em}
+main.content a:hover{color:var(--book-link-hover)}
+div.sourceCode,pre.sourceCode{background:#fff2fb;border-radius:6px}
 .iPadShowKeyboard{display:none!important}
-.back{margin-top:1.8rem;padding-top:.7rem;border-top:1px solid #dccfb9;font-size:.95rem;color:#6d5f63}
+.back{margin-top:2rem}.back p{font-family:var(--book-ui)!important;font-size:.95rem;color:var(--book-soft)}
 .qwebr-output-graph-area canvas,.qwebr-output-graph-area img{max-width:100%!important;height:auto!important}
 .qwebr-output-graph-area,.qwebr-output-code-area{max-width:100%;overflow-x:auto}
 table{max-width:100%}

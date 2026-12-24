@@ -84,6 +84,9 @@ To add a data set, or to say what a column holds, edit `scripts/datasets.yml`, t
 
     Rscript scripts/build_datasets.R
 
+The data set, chapter code and R box pages share one stylesheet, `scripts/small-pages.css`, with the fonts and colours of
+`assets/reading.css`. Change it there, then run the same command.
+
 ## Sentences that mention a dropped figure
 "(@fig-x)" and "(see @fig-x)" are removed with their brackets. A mention inside a sentence
 ("As @fig-x shows") becomes a link, "the figure online", and the build prints a line starting

@@ -1,0 +1,40 @@
+/* The look of the small pages (data sets, chapter code, live R boxes): the book's fonts, colours and code boxes, from
+   assets/reading.css and assets/theme_corrected.scss. Copied to datasets/ by scripts/build_datasets.R. */
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap");
+:root {
+  --book-text: "Source Serif 4", Georgia, serif;
+  --book-ui: "Source Sans 3", system-ui, sans-serif;
+  --book-code: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --book-link: #157172; --book-link-hover: #a3154e; --book-green: #3a5f0b; --book-soft: #57606a; --book-line: #dcdfd5;
+}
+
+/* the green of the book's side menu, with its stamp */
+.book-bar { background: var(--book-green); }
+.book-bar a[href] { display: flex; align-items: center; gap: .8rem; max-width: 58rem; margin: 0 auto; padding: .5rem 16px; font: 400 1.2rem/1.2 var(--book-ui) !important; color: #ffe6f7 !important; text-decoration: none; }
+.book-bar a[href]:hover { color: #fff !important; text-decoration: underline; }
+.book-bar img { width: 42px; height: auto; display: block; }
+
+/* text */
+body.small { margin: 0; font: 400 1.05rem/1.6 var(--book-text); color: #212529; background: #fff; }
+body.small *, body.small *::before { box-sizing: border-box; }
+.small :is(header, main) { max-width: 58rem; margin: 0 auto; padding: 0 16px; }
+.small header { padding-top: 1.6rem; }
+.small main { padding-bottom: 3rem; }
+.small p { margin: 0 0 1em; max-width: 44rem; }
+.small :is(h1, h2) { font-family: var(--book-text); font-weight: 600; line-height: 1.22; margin: 0 0 .6rem; }
+.small h1 { font-size: 2.1rem; letter-spacing: -.01em; }
+.small h2 { font-size: 1.4rem; margin-top: 2.1rem; }
+.small a { color: var(--book-link); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.small a:hover { color: var(--book-link-hover); text-decoration-thickness: 2px; }
+.small :is(p, li) code { font: .84em var(--book-code); color: #7d12ba; background: #f7f7f7; border-radius: 3px; padding: .12em .28em; overflow-wrap: anywhere; }
+.small .quiet, .small .get { font-family: var(--book-ui); font-size: .95rem; color: var(--book-soft); }
+.small .get a { display: inline-block; padding: .3rem 0; }
+.small :focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; border-radius: 2px; }
+
+/* code, with the book's copy button */
+.small .code { position: relative; margin: 0 0 1.1rem; }
+.small pre { margin: 0; padding: .7rem 2.8rem .7rem .7rem; background: #fff2fb; color: #3a3a3a; border-radius: 6px; font: .82rem/1.5 var(--book-code); overflow-x: auto; }
+.small .code button { position: absolute; top: .3rem; right: .3rem; width: 2rem; height: 2rem; padding: 0; border: 0; cursor: pointer; font-size: 0; color: transparent;
+  background: no-repeat center / 1.05rem url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="rgb(94,94,94)" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>'); }
+.small .code button.done { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="rgb(58,95,11)" viewBox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg>'); }
+@media (max-width: 700px) { .small h1 { font-size: 1.8rem; } }

@@ -1,13 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 11. Shuffling</title>
-<style>:root{--wine:#5E1026;--line:#7A2036;--paper:#F6F0E2;--pink:#8E1457}*{box-sizing:border-box}body{font:17px/1.5 "Source Sans 3",system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.1rem 16px 3rem;color:#2b2326;background:#fff}
-header{border-bottom:2px solid var(--line);padding-bottom:.9rem}header p{margin:.15rem 0;color:#6d5f63;font-size:.95rem}h1{font:600 1.55rem/1.2 "Source Serif 4",Georgia,serif;color:var(--wine);margin:.1rem 0 .3rem}h2{font:600 1.05rem/1.3 "Source Serif 4",Georgia,serif;color:var(--wine);margin:1.7rem 0 .5rem}
-.get{display:inline-block;margin:.7rem .6rem 0 0;padding:.5rem .9rem;border-radius:4px;background:var(--pink);color:#fff;text-decoration:none;font-weight:600;border:0;font-size:1rem;font-family:inherit}.get.two{background:#fff;color:var(--pink);box-shadow:inset 0 0 0 1.5px var(--pink)}
-.code{position:relative;margin:.5rem 0}pre{background:var(--paper);border-left:3px solid var(--line);margin:0;padding:.75rem .9rem;overflow-x:auto;font:.84rem/1.5 Inconsolata,ui-monospace,Menlo,monospace}.code button{position:absolute;top:.35rem;right:.35rem;border:1px solid #cdbfa8;background:#fffdf8;border-radius:4px;font:.78rem system-ui;padding:.2rem .5rem;color:var(--wine);cursor:pointer}a{color:var(--pink)}li{margin:.25rem 0}</style></head><body>
-<header><p>Applied Biostatistics</p><h1>Chapter 11. Shuffling: code and data</h1><p>On a computer, type yanivjb.github.io/biostats-book/q/shu1</p>
-<a class="get" href="shuffling.R" download>Download shuffling.R</a><a class="get two" href="../book_sections/shuffling.html">Read the chapter</a></header>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
+<header><h1>Chapter 11. Shuffling: code and data</h1>
+<p class="get"><b>shuffling.R:</b> <a href="shuffling.R" download>Download</a> &middot; <a href="../book_sections/shuffling.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/shu1</p></header>
+<main>
 <h2>Load packages and data</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(tidyverse)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 library(infer)
 library(knitr)
 
@@ -19,17 +18,17 @@ frogs &lt;- read_csv(frog_link)|&gt;
                       "num.metamorphosed" , "field.survival.num"), 
             as.numeric)</code></pre></div>
 <h2>Estimate Parameters</h2>
-<div class="code"><button type="button">Copy</button><pre><code>frog_summary &lt;- frogs       |&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>frog_summary &lt;- frogs       |&gt;
     group_by(treatment)     |&gt;
     summarise( mean_hatched = mean(hatched.eggs),
         sd_hatched = sd(hatched.eggs))</code></pre></div>
 <h2>Calculating a test statistic</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(infer)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
 frogs |&gt;
     specify(hatched.eggs ~ treatment) |&gt;
     calculate(stat = "diff in means", order = c("preferred","nonpreferred"))</code></pre></div>
 <h2>Bootstrap to estimate the difference in means</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(infer)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
 ci_preferred &lt;- frogs |&gt;
     filter(treatment == "preferred")|&gt;
     specify(response = hatched.eggs) |&gt;
@@ -54,28 +53,28 @@ kable(bind_rows(ci_preferred,ci_nonpreferred,ci_diff)|&gt;
         mutate_all(round)|&gt;
         mutate(type = c("preferred","nonpreferred","difference in means")))</code></pre></div>
 <h2>Permuting once</h2>
-<div class="code"><button type="button">Copy</button><pre><code>set.seed(1) # so you get the same shuffle as me
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>set.seed(1) # so you get the same shuffle as me
 one_perm &lt;- frogs |&gt;
   specify(hatched.eggs ~ treatment)   |&gt;
   hypothesize(null = "independence")  |&gt;
   generate(reps = 1, type = "permute")</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>one_perm |&gt; 
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>one_perm |&gt; 
   calculate(stat = "diff in means", order = c("preferred","nonpreferred"))</code></pre></div>
 <h2>The permuted (null) distribution</h2>
-<div class="code"><button type="button">Copy</button><pre><code>set.seed(1) # so you get the same shuffles as me
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>set.seed(1) # so you get the same shuffles as me
 many_perms &lt;- frogs |&gt;
   specify(hatched.eggs ~ treatment)   |&gt;
   hypothesize(null = "independence")  |&gt;
   generate(reps = 5000, type = "permute")|&gt;
   calculate(stat = "diff in means", order = c("preferred","nonpreferred"))</code></pre></div>
 <h2>The p-value</h2>
-<div class="code"><button type="button">Copy</button><pre><code>get_p_value(x = many_perms, obs_stat = -68.82, direction = "two-sided")</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>get_p_value(x = many_perms, obs_stat = -68.82, direction = "two-sided")</code></pre></div>
 <h2>The problem of nonindependence</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(janitor)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(janitor)
 frogs |&gt;
   tabyl(year, treatment)</code></pre></div>
 <h2>Permuting with structure</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(dplyr)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(dplyr)
 library(tidyr)
 # This code creates the structured null distribution.
 # It's an advanced example; the goal is to understand the logical steps,
@@ -103,7 +102,7 @@ structured_perm &lt;- replicate(1000, simplify = FALSE, {
     mutate(diff_in_means = preferred - nonpreferred)}) |&gt; # Calculate the difference in means for this single replicate.
   bind_rows() # stacks all replicates into a single, clean data frame.</code></pre></div>
 <h2>Finding the p-value</h2>
-<div class="code"><button type="button">Copy</button><pre><code>permuted_mean      &lt;- summarise(structured_perm, mean(diff_in_means))|&gt;pull()
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>permuted_mean      &lt;- summarise(structured_perm, mean(diff_in_means))|&gt;pull()
 observed_mean      &lt;- -68.8
 distance_from_null &lt;- abs(observed_mean  - permuted_mean)
 right_bound        &lt;- permuted_mean + distance_from_null
@@ -122,6 +121,7 @@ structured_perm |&gt;
 <li><a href="https://www.insider.com/miss-piggy-and-kermit-relationship-timeline-2018-12">more complex love stories of our time</a></li>
 <li><a href="https://raw.githubusercontent.com/ybrandvain/biostat/master/data/Swierk_Langkilde_BEHECO_1.csv">... eggs. The raw data are available here</a></li>
 </ul>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500) })</script>
+</main>
+<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>

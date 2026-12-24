@@ -11,6 +11,9 @@ format:
   html:
     theme: default
     css: [webex.css, run.css]
+    include-in-header:
+      - text: '<link rel="stylesheet" href="../datasets/small-pages.css">'
+    include-before-body: book-bar.html
     include-after-body: [webex.js, data-links.html]
     toc: false
     anchor-sections: false

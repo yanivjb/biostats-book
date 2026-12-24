@@ -1,13 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code and data: 21. Interactions</title>
-<style>:root{--wine:#5E1026;--line:#7A2036;--paper:#F6F0E2;--pink:#8E1457}*{box-sizing:border-box}body{font:17px/1.5 "Source Sans 3",system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.1rem 16px 3rem;color:#2b2326;background:#fff}
-header{border-bottom:2px solid var(--line);padding-bottom:.9rem}header p{margin:.15rem 0;color:#6d5f63;font-size:.95rem}h1{font:600 1.55rem/1.2 "Source Serif 4",Georgia,serif;color:var(--wine);margin:.1rem 0 .3rem}h2{font:600 1.05rem/1.3 "Source Serif 4",Georgia,serif;color:var(--wine);margin:1.7rem 0 .5rem}
-.get{display:inline-block;margin:.7rem .6rem 0 0;padding:.5rem .9rem;border-radius:4px;background:var(--pink);color:#fff;text-decoration:none;font-weight:600;border:0;font-size:1rem;font-family:inherit}.get.two{background:#fff;color:var(--pink);box-shadow:inset 0 0 0 1.5px var(--pink)}
-.code{position:relative;margin:.5rem 0}pre{background:var(--paper);border-left:3px solid var(--line);margin:0;padding:.75rem .9rem;overflow-x:auto;font:.84rem/1.5 Inconsolata,ui-monospace,Menlo,monospace}.code button{position:absolute;top:.35rem;right:.35rem;border:1px solid #cdbfa8;background:#fffdf8;border-radius:4px;font:.78rem system-ui;padding:.2rem .5rem;color:var(--wine);cursor:pointer}a{color:var(--pink)}li{margin:.25rem 0}</style></head><body>
-<header><p>Applied Biostatistics</p><h1>Chapter 21. Interactions: code and data</h1><p>On a computer, type yanivjb.github.io/biostats-book/q/int1</p>
-<a class="get" href="interactions.R" download>Download interactions.R</a><a class="get two" href="../book_sections/interactions.html">Read the chapter</a></header>
+<link rel="stylesheet" href="../datasets/small-pages.css"></head><body class="small">
+<nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
+<header><h1>Chapter 21. Interactions: code and data</h1>
+<p class="get"><b>interactions.R:</b> <a href="interactions.R" download>Download</a> &middot; <a href="../book_sections/interactions.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/int1</p></header>
+<main>
 <h2>Load packages and data</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(tidyverse)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 library(infer)
 
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
@@ -17,24 +16,24 @@ rils &lt;- readr::read_csv(ril_link) |&gt;
 link &lt;- "https://raw.githubusercontent.com/yanivjb/biostats-book-data/refs/heads/main/speciesXproductivity"
 bmass &lt;- read_csv(link)</code></pre></div>
 <h2>Review: Linear models without interactions</h2>
-<div class="code"><button type="button">Copy</button><pre><code>lm(prop_hybrid ~ petal_color + petal_area_mm, data = rils)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_color + petal_area_mm, data = rils)</code></pre></div>
 <h2>Specifying interactions in lm()</h2>
-<div class="code"><button type="button">Copy</button><pre><code>lm(y ~ x1 + x2 + x1:x2, data = dat1)</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>lm(y ~ x1 * x2, data = dat1)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(y ~ x1 + x2 + x1:x2, data = dat1)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(y ~ x1 * x2, data = dat1)</code></pre></div>
 <h2>Linear models with an interaction</h2>
-<div class="code"><button type="button">Copy</button><pre><code>lm(prop_hybrid ~ petal_color + petal_area_mm + petal_color:petal_area_mm, data = rils)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_color + petal_area_mm + petal_color:petal_area_mm, data = rils)</code></pre></div>
 <h2>Visualizing a linear model with an interaction</h2>
-<div class="code"><button type="button">Copy</button><pre><code>ggplot(rils, aes(x = petal_area_mm, 
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(rils, aes(x = petal_area_mm, 
                  y = prop_hybrid, 
                  color = petal_color))+
     geom_point()+
     geom_smooth(method = "lm")</code></pre></div>
 <h2>Interactions between categorical explanatory variables</h2>
-<div class="code"><button type="button">Copy</button><pre><code>lm(prop_hybrid ~ location * petal_color, data = rils)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ location * petal_color, data = rils)</code></pre></div>
 <h2>Interactions between continuous  explanatory vars.</h2>
-<div class="code"><button type="button">Copy</button><pre><code>lm(prop_hybrid ~ petal_area_mm * asd_mm, data = rils)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm * asd_mm, data = rils)</code></pre></div>
 <h2>Visualizing interacting continuous variables</h2>
-<div class="code"><button type="button">Copy</button><pre><code>rils &lt;- rils |&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>rils &lt;- rils |&gt;
   mutate(asd_quantile = cut(asd_mm,
                             breaks = quantile(asd_mm, na.rm = TRUE),
                             include.lowest = TRUE,
@@ -49,19 +48,19 @@ rils|&gt;
     geom_smooth(method = "lm", color = "black")+    
     theme(legend.position = "none")</code></pre></div>
 <h2>Significant Interactions</h2>
-<div class="code"><button type="button">Copy</button><pre><code>model &lt;- lm(prop_hybrid ~ petal_area_mm + petal_color + petal_area_mm:petal_color , data = rils)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>model &lt;- lm(prop_hybrid ~ petal_area_mm + petal_color + petal_area_mm:petal_color , data = rils)</code></pre></div>
 <h2>Testing the nulls</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(car)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(car)
 Anova(model, type = "II")</code></pre></div>
 <h2>Evaluating Assumptions</h2>
-<div class="code"><button type="button">Copy</button><pre><code>ggplot(rils, aes(x = petal_color, y = petal_area_mm))+ 
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(rils, aes(x = petal_color, y = petal_area_mm))+ 
   geom_jitter(width = .1, height = 0)</code></pre></div>
 <h2>Assumptions about the shape of the residuals:</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(ggfortify)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(ggfortify)
 autoplot(model, nrow=1)</code></pre></div>
 <h2>Biological meaning from models</h2>
-<div class="code"><button type="button">Copy</button><pre><code>model_interaction &lt;- lm(prop_hybrid ~ petal_color * petal_area_mm,data = rils)</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code># Color: pink; petal area:  45 mm^2 
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>model_interaction &lt;- lm(prop_hybrid ~ petal_color * petal_area_mm,data = rils)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Color: pink; petal area:  45 mm^2 
 -.2356 + 45 * .007477                         
 # Color: white; petal area: 45 mm^2 
 -.2356 + 0.237309  + 45 * (.007477-0.006729)  
@@ -69,8 +68,8 @@ autoplot(model, nrow=1)</code></pre></div>
 -.2356 + 85 * .007477       
 # Color: white; petal area: 85 mm^2 
 -.2356 + 0.237309  + 85 * (.007477-0.006729)</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>model_additive &lt;- lm(prop_hybrid ~ petal_color + petal_area_mm,  data = rils)</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code># Color: pink; petal area:  45 mm^2 
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>model_additive &lt;- lm(prop_hybrid ~ petal_color + petal_area_mm,  data = rils)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Color: pink; petal area:  45 mm^2 
 0.007045 + 45 * 0.003563                          
 # Color: white; petal area: 45 mm^2 
 0.007045 - 0.180748  + 45 * 0.003563  
@@ -79,35 +78,35 @@ autoplot(model, nrow=1)</code></pre></div>
 # Color: white; petal area: 85 mm^2 
 0.007045 - 0.180748  + 85 * 0.003563 </code></pre></div>
 <h2>How much does the interaction explain?</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(honestlm)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(honestlm)
 lm(prop_hybrid ~ petal_color + petal_area_mm,  data = rils)|&gt;
     partial_r2()</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>library(honestlm)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(honestlm)
 lm(prop_hybrid ~ petal_color * petal_area_mm,  data = rils)|&gt;
     partial_r2()</code></pre></div>
 <h2>Describing uncertainty</h2>
-<div class="code"><button type="button">Copy</button><pre><code>library(modelbased)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(modelbased)
 estimate_means(
     lm(prop_hybrid ~ petal_color * petal_area_mm, data = rils),
     by = list(
         petal_color = c("pink", "white"),
         petal_area_mm = c(45, 85)))</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>library(modelbased)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(modelbased)
 estimate_slopes(
     lm(prop_hybrid ~ petal_color * petal_area_mm, data= rils),
     slope = "petal_area_mm",    
     by = list(petal_color = c("pink", "white")))</code></pre></div>
 <h2>Build models to capture the essence of the problem</h2>
-<div class="code"><button type="button">Copy</button><pre><code>lm(prop_hybrid ~ petal_area_mm + petal_color + petal_area_mm:petal_color + location,
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm + petal_color + petal_area_mm:petal_color + location,
    data = rils)</code></pre></div>
 <h2>Biological set up:</h2>
-<div class="code"><button type="button">Copy</button><pre><code>lm(n.species ~ Biomass + taxon, bmass) </code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>library(car)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(n.species ~ Biomass + taxon, bmass) </code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(car)
 lm(n.species ~ Biomass + taxon, bmass) |&gt; Anova()</code></pre></div>
 <h2>Polynomial regression example</h2>
-<div class="code"><button type="button">Copy</button><pre><code> lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code> lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass)</code></pre></div>
 <h2>Adding Quadratic Terms to Our Plot</h2>
-<div class="code"><button type="button">Copy</button><pre><code>bmass |&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>bmass |&gt;
   ggplot(aes(x = Biomass, y = n.species, color = taxon)) +  
   labs(x = expression("Productivity (g " * cm^{-2} * "/15 days)"),   
        y = "Number of species",
@@ -117,7 +116,7 @@ lm(n.species ~ Biomass + taxon, bmass) |&gt; Anova()</code></pre></div>
   facet_wrap(~taxon, scales = "free_y")+
   theme(legend.position = "none")</code></pre></div>
 <h2>Expand to learn about fitting quadratic models with geom_smooth()</h2>
-<div class="code"><button type="button">Copy</button><pre><code>bmass |&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>bmass |&gt;
     ggplot(aes(x = Biomass, y = n.species, color = taxon)) +
     geom_point() +
     labs(x = expression("Productivity (g " * cm^{-2} * "/15 days)"),
@@ -127,8 +126,8 @@ lm(n.species ~ Biomass + taxon, bmass) |&gt; Anova()</code></pre></div>
     facet_wrap(~taxon, ncol = 2, scales = "free_y")+
     theme(legend.position = "none")</code></pre></div>
 <h2>Does the relationship curve?</h2>
-<div class="code"><button type="button">Copy</button><pre><code> lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass) |&gt; Anova()</code></pre></div>
-<div class="code"><button type="button">Copy</button><pre><code>lm(n.species ~ taxon + poly(Biomass ,2, raw = TRUE), bmass) |&gt; Anova()</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code> lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass) |&gt; Anova()</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(n.species ~ taxon + poly(Biomass ,2, raw = TRUE), bmass) |&gt; Anova()</code></pre></div>
 <h2>Links in this chapter</h2>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Bateson%E2%80%93Dobzhansky%E2%80%93Muller_model">Dobzhansky Muller Model</a></li>
@@ -142,6 +141,7 @@ lm(n.species ~ Biomass + taxon, bmass) |&gt; Anova()</code></pre></div>
 <li><a href="https://statmodeling.stat.columbia.edu/2018/03/15/need16/">You need 16 times the sample size to estimate an interaction than to estimate a main effect</a></li>
 <li><a href="https://www.nature.com/articles/416427a">Chase and Leibold (2002)</a></li>
 </ul>
-<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500) })</script>
+</main>
+<script>document.querySelectorAll('.code button').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.nextSibling.innerText); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500) })</script>
 <script src="../datasets/data-links.js"></script>
 </body></html>
