@@ -99,10 +99,10 @@ Let's work through this as applied to our case:
 
 
 - $x_{1i}$ as petal area of RIL $i$.  
-- $b_1$ is the slope  — the expected change in the proportion of hybrid seeds, for every unit increase in petal area (as in the previous chapter). Note that this assumes that pink and white flowers have the same slope. We revisit this later.   </br></br>
+- $b_1$ is the slope  — the expected change in the proportion of hybrid seeds, for every unit increase in petal area (as in the previous section). Note that this assumes that pink and white flowers have the same slope. We revisit this later.   </br></br>
 
-- $x_2$ as the indicator variable for petal color, which equals 0 for pink petaled-flowers and 1 for white-petaled flowers (i.e. pink is the "reference level").    
-- $b_2$ is the difference in the intercepts for white- and pink- petaled flowers i.e. the difference in the expected  proportion of hybrid seeds for pink and white petaled-flowers with the same petal area.  
+- $x_2$ as the indicator variable for petal color, which equals 0 for pink-petaled flowers and 1 for white-petaled flowers (i.e. pink is the "reference level").    
+- $b_2$ is the difference in the intercepts for white- and pink- petaled flowers i.e. the difference in the expected  proportion of hybrid seeds for pink- and white-petaled flowers with the same petal area.  
 
 With this biological grounding we can re-cast our equation as 
 
@@ -165,7 +165,7 @@ augmented_data |>
            label = c("pink\npetals", "white\npetals"),size = 4,
            fill = c("pink","white"))+
   coord_cartesian(xlim  =c(25, 125))+
-  labs(x = "Petal area (mm^2)", y = "Proportion of hybrid seed")  +
+  labs(x = "Petal area (mm²)", y = "Proportion of hybrid seed")  +
   theme(legend.position = "none")
 ```
 
@@ -186,13 +186,13 @@ gc_rils |> mutate(i=1:n()) |> slice(1:4)|>mutate(prop_hybrid = round(prop_hybrid
 
 ### A worked example and challenge questions
 
-The table below shows values of the explanatory and response variables for the first four samples in the `gc_rils` dataset. Individuals $i = 1$ and $i = 3$ are shown in black and red x's in @fig-plotly_ancova, and I provide R code for calculating the prediction and residual for individual $i=1$ below. 
+The table above shows values of the explanatory and response variables for the first four samples in the `gc_rils` dataset. Individuals $i = 1$ and $i = 3$ are shown in black and red x's in @fig-plotly_ancova, and I provide R code for calculating the prediction and residual for individual $i=1$ below. 
 
 ```{webr-r}
 #| context: setup
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 gc_rils <- readr::read_csv(ril_link) |>
-  filter(location == "GC")|>
+  filter(location == "GC", !is.na(prop_hybrid), !is.na(mean_visits))|>
   dplyr::select(prop_hybrid, petal_area_mm, petal_color,mean_visits, asd_mm)|>
   mutate(log10_petal_area_mm = log10(petal_area_mm))
 ```

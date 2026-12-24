@@ -152,7 +152,7 @@ We have done all our calculations on the linear scale, not the `log(x+0.2)` tran
 Recall that bootstrapping approximates the sampling distribution by resampling the data with replacement. See the [section on uncertainty](#uncertainty) for review.
 :::
 
-Because our data did not perfectly conform to the assumptions of our statistical procedure, we cannot be sure that the results from our analysis are valid. To evaluate the robustness of my conclusions, I bootstrap the data to obtain a 95% confidence interval without making assumptions about equal variance or normality. The 95% bootstrap CI ranges from 0.54 to 1.53. This interval is roughly the 95% confidence interval from 0.50 to 1.546 found by the two-sample t-test. This demonstrates that our statistical conclusions are robust to the violations of the assumptions of normality and equal variance in the data. 
+Because our data did not perfectly conform to the assumptions of our statistical procedure, we cannot be sure that the results from our analysis are valid. To evaluate the robustness of my conclusions, I bootstrap the data to obtain a 95% confidence interval without making assumptions about equal variance or normality. The 95% bootstrap CI ranges from 0.54 to 1.53. This interval is roughly the 95% confidence interval from 0.51 to 1.55 found by the two-sample t-test. This demonstrates that our statistical conclusions are robust to the violations of the assumptions of normality and equal variance in the data. 
 
 In a later section you will see that this is basically what we would get from a version of the t-test that does not assume equal variance. This is all to say that we need not be too worried about the violation of assumptions in this case. 
 

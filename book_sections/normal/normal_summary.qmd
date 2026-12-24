@@ -45,7 +45,7 @@ The Normal Distribution is a symmetric, bell-shaped curve defined by its mean ($
 :::tutor
 
 
-Please interact with this custom chatbot ([**ChatGPT link here**](https://chatgpt.com/g/g-68a93cfbc0008191aba4bff044454bb2-normal-tutor), [**Gemini link here**](https://gemini.google.com/gem/1mgVJBoXgVbliiBdswqotr0SFDnovKyTC?usp=sharing)). I have made to help you with this chapter. I suggest interacting with at least ten back-and-forths to ramp up  and then stopping when you feel like you got what you needed from it. 
+Please interact with this custom chatbot ([**ChatGPT link here**](https://chatgpt.com/g/g-68a93cfbc0008191aba4bff044454bb2-normal-tutor), [**Gemini link here**](https://gemini.google.com/gem/1mgVJBoXgVbliiBdswqotr0SFDnovKyTC?usp=sharing)). I have made it to help you with this chapter. I suggest interacting with at least ten back-and-forths to ramp up  and then stopping when you feel like you got what you needed from it. 
 
 :::
 
@@ -131,7 +131,7 @@ We find the area below 4 kg and subtract the area below 3 kg: `pnorm(4, 3.339, 0
 ---
 
 **Q7.** Imagine we took five babies born in a given hospital and calculated their mean weight. The standard deviation of this sampling distribution would equal:
-`r mcq(c("0.11", "0.15", answer = "0.25"))`
+`r mcq(c("0.11", "0.15", answer = "0.26"))`
 
 `r hide("Explanation")`
 The standard deviation of the sampling distribution is the standard error, calculated as $\sigma / \sqrt{n}$. So, $0.573 / \sqrt{5} = 0.256$.
@@ -233,7 +233,7 @@ The standard deviation of the sampling distribution is the standard error, calcu
 
 **Interactive visualizations:**          
 
-- [A viusal explanations of the Central Limit Theorem](https://mfviz.com/central-limit/) from [Michael Freeman](https://mfviz.com/).   
+- [A visual explanations of the Central Limit Theorem](https://mfviz.com/central-limit/) from [Michael Freeman](https://mfviz.com/).   
 
 **Videos:**         
 

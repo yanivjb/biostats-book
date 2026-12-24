@@ -85,9 +85,9 @@ Treating these separate models as our final analysis is awkward and potentially 
 
 3. *Lots of separate tests create a multiple-comparisons problem.* If we keep asking many related questions one at a time, some small p-values will appear by chance. Thus, we are risking a false positive at a level greater than our advertised  $\alpha$.</br>  
 
-Multiple regression -- the focus of this section -- addresses these shortcomings by simultaneously considering multiple explanatory variables in one model.
+Multiple regression -- the focus of this chapter -- addresses these shortcomings by simultaneously considering multiple explanatory variables in one model.
 
-### Focal traits for this section
+### Focal traits for this chapter
 
 ```{r}
 #| column: margin
@@ -95,7 +95,7 @@ Multiple regression -- the focus of this section -- addresses these shortcomings
 #| message: false
 #| warning: false
 #| label: fig-asd
-#| fig-cap: "An image of a Clarkia flower to illustrate what \"anther stigma distance\" means. This is an image of a Clarkia xantiana subspecies xantiana flower, as the large anther stigma distance of this species makes this trait easier to see. Figure adapted from and [Moeller and Geber 2005](https://pubmed.ncbi.nlm.nih.gov/15926689/)." 
+#| fig-cap: "An image of a Clarkia flower to illustrate what \"anther stigma distance\" means. This is an image of a Clarkia xantiana subspecies xantiana flower, as the large anther stigma distance of this species makes this trait easier to see. Figure adapted from [Moeller and Geber 2005](https://pubmed.ncbi.nlm.nih.gov/15926689/)." 
 library(knitr)
 include_graphics("../figs/linear_models/multiple_regression/asd.png")
 ```
@@ -111,7 +111,7 @@ In our example, we wanted to know which floral traits were associated with setti
 But, because biology does not change one variable at a time, any individual pairwise association between one floral trait and hybrid seed set might not mean that this trait itself is directly associated with hybrid seed set. Instead, that trait might be associated with another floral trait, and that other trait might be the one more closely related to hybrid seed set. This holds even in our RIL study. Despite our best efforts to shuffle these traits while constructing our RILs, **anther-stigma distance is associated with petal area and petal color (@fig-pairwise, panels D-F).**
 
 
-So, for example, the association between proportion hybrid seed set and petal color (@fig-pairwise, panel A) could arise simply as a consequence of the fact that plants with greater anther-stigma distance are more likely to be pink, and greater anther-stigma distance is associated with lower hybrid seed set, even if petal color itself was unrelated to hybrid seed set. Multiple regression helps separate this knotty tangle of overlapping associations.
+So, for example, the association between proportion hybrid seed set and petal color (@fig-pairwise, panel A) could arise simply as a consequence of the fact that plants with greater anther-stigma distance are more likely to be pink, and greater anther-stigma distance is associated with higher hybrid seed set, even if petal color itself was unrelated to hybrid seed set. Multiple regression helps separate this knotty tangle of overlapping associations.
 
 With multiple regression, we ask, "Which trait(s) remain associated with proportion hybrid seed set after accounting for the relationships among them?" Or, put another way, "Is petal color associated with hybrid seed set among plants that are similar in petal area and anther-stigma distance, and after accounting for location?"
 

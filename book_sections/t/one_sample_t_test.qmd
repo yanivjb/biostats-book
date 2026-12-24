@@ -51,14 +51,14 @@ range_shift <- read_csv(range_shift_file) |>
 
 ## The one sample t-test     
 
-This feels weird. I would be shocked if you ever use the one-sample t-test in your research. That said, I feel good about teaching it in this course because understanding how the one sample t-test works will provide you the foundation needed to understand the more complex analyses that you will likely perform (or read about). So lets do it!
+This feels weird. I would be shocked if you ever use the one-sample t-test in your research. That said, I feel good about teaching it in this book because understanding how the one sample t-test works will provide you the foundation needed to understand the more complex analyses that you will likely perform (or read about). So let's do it!
 
 To conduct a one sample t-test we:    
 
 1. State the null and alternative hypotheses. This means you must say what $\mu_0$ should be under the null.    
 2. Calculate the t-value as the difference between the estimated mean $\bar{x}$ and its hypothesized value under the null $\mu_0$ divided by the sample standard error, $s_\bar{x}$. That is, $t = \frac{\bar{x}-\mu_0}{s_\bar{x}}$.   
 3. Find the p-value as the probability, under the null t-distribution, of observing a value at least as extreme as the one from our data (i.e. the proportion of the t-distribution as or more extreme than our t).    
-    - You can do this with `pt()`: P-value = `pval <- 2*pt(q = abs(t_value), df=these_df, lower.tail=FALSE)`.    
+    - You can do this with `pt()`: `pval <- 2*pt(q = abs(t_value), df=these_df, lower.tail=FALSE)`.    
     - We multiply  by two because this is a two-tailed test.  
 4. Reject the null if our p-value is less than $\alpha$. Otherwise, fail to reject the null hypothesis. 
    - Note that when our t-value is greater than the critical t-value, the p-value is less than $\alpha$ and we reject the null.  
@@ -191,6 +191,6 @@ Our p-value is minuscule. We reject the null hypothesis. Only one in sixteen mil
 
 Let's work on writing these results. A write up should include the biological motivation, study design, sample summaries, effect sizes, test statistics, p-values, and what we do to the null. Here is a short version:
 
-*On average, species have shifted their range to higher elevations, with a mean shift of 39.3 meters, a standard error of 5.51 meters, and a 95% confidence interval between 28.1 and 50.6 meters. Although there is some variability among species (sd = 30.7), this variability is overshadowed by the overall trend toward higher elevations (Cohen's d = 1.28 -- A very large effect size). Such a large shift is highly unlikely under the null hypothesis (t = 7.14, df = 30, p = $6.08 \times 10^{-8}$). This result is not driven by the UK samples, which make up half of the dataset - we observe a similar result (mean = 48.6 meters, 95% confidence interval between 27.5 and 69.7 meters) after excluding them.*
+*On average, species have shifted their range to higher elevations, with a mean shift of 39.3 meters per decade, a standard error of 5.51 meters, and a 95% confidence interval between 28.1 and 50.6 meters. Although there is some variability among species (sd = 30.7), this variability is overshadowed by the overall trend toward higher elevations (Cohen's d = 1.28 -- A very large effect size). Such a large shift is highly unlikely under the null hypothesis (t = 7.14, df = 30, p = $6.08 \times 10^{-8}$). This result is not driven by the UK samples, which make up half of the dataset - we observe a similar result (mean = 48.6 meters, 95% confidence interval between 27.5 and 69.7 meters) after excluding them.*
 
 

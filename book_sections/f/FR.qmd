@@ -36,7 +36,7 @@ clarkia_hz <- read_csv(hz_link)|>
 **Motivating Scenario:**  Now that you know what goes into calculating the sums of squares, degrees of freedom, mean squares, and F, you could do it yourself. Or you could save time and effort by asking  R to do this for you. Here, we run an ANOVA in R and learn how to read the results it gives back.
 
 
-**Learning Goals: By the end of this subchapter, you should be able to:**     
+**Learning Goals: By the end of this section, you should be able to:**     
 
 - Run a one-way ANOVA in R using both [`aov()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/aov.html) `|>` [`summary()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html) and [`lm()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html) `|>` [`anova()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/anova.html) pipelines.  
 

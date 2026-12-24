@@ -284,7 +284,7 @@ emmeans::contrast(species_means, method = "pairwise", adjust = "tukey")
 - [`honestlm::partial_r2(model)`](https://yanivjb.github.io/honestlm/reference/partial_r2.html) calculates partial $R^2$ and Cohen's $f^2$.
 - [`honestlm::av_transform()`](https://yanivjb.github.io/honestlm/reference/av_transform.html) helps make added variable plots.
 - [`modelbased::estimate_means(model, by = "group")`](https://easystats.github.io/modelbased/reference/estimate_means.html) estimates model-adjusted means.
-- [`modelbased::estimate_slopes(model, trend = "x")`](https://easystats.github.io/modelbased/reference/estimate_slopes.html) estimates model-based slopes.
+- [`modelbased::estimate_slopes(model, slope = "x")`](https://easystats.github.io/modelbased/reference/estimate_slopes.html) estimates model-based slopes.
 - [`parameters::standardize_parameters(model)`](https://easystats.github.io/parameters/reference/standardize_parameters.html) reports standardized coefficients.
 
 

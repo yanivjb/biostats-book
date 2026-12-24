@@ -84,13 +84,13 @@ Thus, a fundamental assumption of linear models is that predictions are formed b
 
 Linear models assume that observations are independent. Or more precisely, that they are independent conditional on the explanatory variables. A simple way to say this is that we assume the residuals are independent.
 
-In the next chapter ([Chapter 12](#linear_models)), we will see that  a **residual** is the difference between an observation and the model prediction. So the residual value for individual $i$, $e_i$, is the difference between the value of their response variable, $Y_i$, and the value the model predicts given individual $i$'s values of explanatory variables, $X_i$. 
+In the next chapter ([Chapter 13](#linear_models)), we will see that  a **residual** is the difference between an observation and the model prediction. So the residual value for individual $i$, $e_i$, is the difference between the value of their response variable, $Y_i$, and the value the model predicts given individual $i$'s values of explanatory variables, $X_i$. 
 
 $$e_i = Y_i -\hat{Y_i}$$
 
 ### Linear models assume normality
 
-Not only do linear models assume independence of residuals, but they also assume that  residuals follow a normal distribution. A normal distribution is a symmetric, bell-shaped curve that occurs frequently in nature and has many convenient mathematical properties. We will introduce the normal distribution in [Chapter 13](#normal).  
+Not only do linear models assume independence of residuals, but they also assume that  residuals follow a normal distribution. A normal distribution is a symmetric, bell-shaped curve that occurs frequently in nature and has many convenient mathematical properties. We will introduce the normal distribution in [Chapter 14](#normal).  
 
 ### Linear models assume constant variance
 
@@ -99,7 +99,7 @@ Linear models assume that the variance of residuals is independent of the predic
 :::aside
 Fancy words for these ideas are: <br> <br>
 
-**Homoscedasticity:** Variabilty of residuals is constant -- i.e. standard deviation in residuals, $\sigma_e$ does not vary by the predicted value, $\hat{Y}$.
+**Homoscedasticity:** Variability of residuals is constant -- i.e. standard deviation in residuals, $\sigma_e$ does not vary by the predicted value, $\hat{Y}$.
 
 **Heteroscedasticity:** Variance of residuals is not constant; it depends on predictors.
 
@@ -107,7 +107,7 @@ Fancy words for these ideas are: <br> <br>
 
 ### Linear models assume independence of explanatory variables
 
-For models with multiple explanatory variables, it is assumed that predictors are not strongly correlated with one another
+For models with multiple explanatory variables, it is assumed that predictors are not strongly correlated with one another.
 
 :::aside
 **Multicollinearity** is the fancy word for high correlations between predictor variables.

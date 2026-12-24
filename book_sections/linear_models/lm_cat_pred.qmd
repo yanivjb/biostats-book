@@ -51,7 +51,7 @@ gc_rils <- ril_data |>
 
 **Motivating Scenario:**   You understand the concepts of a linear model (in general) and a conditional mean. So, we now turn to modeling a numeric response variable as a function of a categorical variable.
 
-**Learning Goals: By the end of this subchapter, you should be able to:**
+**Learning Goals: By the end of this section, you should be able to:**
 
 1. **Understand a conditional  mean as a linear model.**   
 
@@ -225,7 +225,7 @@ Note that this data point had a large residual when we modeled proportion of hyb
 
 ## Residual Sum of Squares & Residual Standard Deviation
 
-As in the previous chapter, we summarize the fit of our model to data with the sum of squared residuals, and the residual standard deviation. Again we can calculate these both with [`broom`](https://broom.tidymodels.org)'s [`augment()`](https://broom.tidymodels.org/reference/augment.lm.html) function.
+As in the previous section, we summarize the fit of our model to data with the sum of squared residuals, and the residual standard deviation. Again we can calculate these both with [`broom`](https://broom.tidymodels.org)'s [`augment()`](https://broom.tidymodels.org/reference/augment.lm.html) function.
 
 As a refresher, let's look into [`augment()`](https://broom.tidymodels.org/reference/augment.lm.html)'s output:
 

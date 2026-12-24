@@ -60,7 +60,7 @@ full_model <- lm(prop_hybrid ~  asd_mm + petal_color + petal_area_mm + location,
 # Because tidy provides a column called `p.value` which can mislead us, 
 # I make sure we don't  see it with select(-p.value). 
 
-# I also rename the column `statistic` to t_value, so its meaning is more obvious 
+# I also rename the column `statistic` to t.value, so its meaning is more obvious 
 
 broom::tidy(full_model, conf.int = TRUE)|> 
   dplyr::select(-p.value)|>
@@ -72,6 +72,7 @@ broom::tidy(full_model, conf.int = TRUE)|>
 #| echo: false
 broom::tidy(full_model, conf.int = TRUE)|> 
   dplyr::select(-p.value)|>
+  rename(t.value = statistic)|>
   kable(digits = 3)
 ```
 
@@ -102,7 +103,7 @@ rils |>
 
 
 :::fyi
-You can similarly use the [`modelbased`](https://easystats.github.io/modelbased/) package introduced below. For example to report uncertainty by petal_color with  the [`estimate_means()`](https://easystats.github.io/modelbased/reference/estimate_means.html) function from model based, type: 
+You can similarly use the [`modelbased`](https://easystats.github.io/modelbased/) package introduced below. For example to report uncertainty by petal_color with  the [`estimate_means()`](https://easystats.github.io/modelbased/reference/estimate_means.html) function from `modelbased`, type: 
 
 ```{r}
 library(modelbased)

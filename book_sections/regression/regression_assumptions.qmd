@@ -261,7 +261,7 @@ ggplot(augmented_hybrid_lm,  aes(x = .fitted, y = sqrt(abs(.std.resid)))) +
 #| warning: false
 #| echo: false
 #| column: margin
-#| fig-cap: "A Q-Q plot from the model. If residuals were normally distributed data points would roughly land along the one-to-one line."
+#| fig-cap: "A Q-Q plot from the model. If residuals were normally distributed data points would roughly land along the line."
 #| fig-alt: "Q-Q plot comparing model residuals to theoretical normal quantiles. The points deviate from the diagonal reference line, especially in the upper right tail, where several points rise far above the line. The lower and middle residuals also show curvature rather than following a straight line. This indicates that the residuals are not approximately normally distributed." 
 #| label: fig-qq-y
 #| fig-width: 3
@@ -275,7 +275,7 @@ augmented_hybrid_lm |>
 ```
 
 
-As seen in our [introduction to the normal distribution](#quantile-quantile-plots-and-the-eye-test), the assumption of normality is better assessed visually, by, for example, a Q-Q plot, rather than by a formal statistical test. When evaluating the normality of residuals in a linear model, we again use a QQ plot, now plotting residuals from our model rather than raw data. As a reminder, if residuals were normally distributed, the QQ plot would be nearly a straight line. The  curving away from the expected one-to-one line in  @fig-qq-y shows that the residuals are not normally distributed. This deviation from the  assumption of normality is real, but we know that linear models are often robust to such violations. What to do now? 
+As seen in our [introduction to the normal distribution](#quantile-quantile-plots-and-the-eye-test), the assumption of normality is better assessed visually, by, for example, a Q-Q plot, rather than by a formal statistical test. When evaluating the normality of residuals in a linear model, we again use a QQ plot, now plotting residuals from our model rather than raw data. As a reminder, if residuals were normally distributed, the QQ plot would be nearly a straight line. The  curving away from the expected line in  @fig-qq-y shows that the residuals are not normally distributed. This deviation from the  assumption of normality is real, but we know that linear models are often robust to such violations. What to do now? 
 
 ```{r}
 #| message: false
@@ -317,7 +317,7 @@ There are numerous ways to analyze data that do not meet assumptions of your mod
 
 
 
-2. *Bringing the data closer to the model* by transformation. For example, if $Y$ grows exponentially with $X$ a log transform of $Y$ may make the relationship more linear. When transforming your data, make sure that the transformation both follows the rules of data transformation (e.g. maintaining a monotonic one-to-one correspondence with the raw data), and that the transformed scale is biologically and mathematically interpretable, See the [previous section on transformation](#normal_transform) for more information.</br></br>   
+2. *Bringing the data closer to the model* by transformation. For example, if $Y$ grows exponentially with $X$ a log transform of $Y$ may make the relationship more linear. When transforming your data, make sure that the transformation both follows the rules of data transformation (e.g. maintaining a monotonic one-to-one correspondence with the raw data), and that the transformed scale is biologically and mathematically interpretable. See the [previous section on transformation](#normal_transform) for more information.</br></br>   
 
 3. *Using nonparametric and/or resampling based approaches* to analyze the data. For example, we could [bootstrap to estimate uncertainty](#uncertainty) and [permute to test the null hypothesis](#shuffling). Alternatively you could use "rank-based" nonparametric tests like Spearman's $\rho$ or Kendall's $\tau$ to test the null. However such approaches require thought and caution as "non-parametric" does not mean assumption free.  </br></br>  
 
