@@ -20,7 +20,6 @@ body.quarto-dark {
 }
 
 /* ---- 2. Text ---- */
-main.content:not(.page-full) { max-width: 46rem; }   /* same line length on pages without margin notes */
 #quarto-document-content :is(p, li, dd, dt) { font-family: var(--book-text); line-height: 1.6; }
 #quarto-document-content p { margin-block: 0 1.05em; }
 #quarto-document-content li { margin-bottom: .3em; }
@@ -88,7 +87,7 @@ main.content:not(.page-full) { max-width: 46rem; }   /* same line length on page
 #quarto-document-content div.sourceCode, #quarto-document-content pre.sourceCode { border-radius: 6px; }
 #quarto-document-content :is(p, li, td, th) code { font-size: .84em; overflow-wrap: anywhere; }
 #quarto-document-content details > summary { font-family: var(--book-ui); font-size: .92em; color: var(--book-soft); line-height: 1.4; }
-#quarto-document-content .column-margin pre { font-size: .74rem; }
+#quarto-document-content .column-margin pre { font-size: .64rem; }
 
 /* ---- Practice questions ---- */
 #quarto-document-content .exercises { font-family: var(--book-text); line-height: 1.6; }
@@ -136,17 +135,18 @@ body .blockquote, #quarto-document-content blockquote { color: inherit !importan
 .quarto-title-breadcrumbs .breadcrumb-item:last-child a { color: var(--book-soft) !important; text-decoration: none; }
 
 #quarto-sidebar { font-family: var(--book-ui); }
-#quarto-sidebar .sidebar-item-text, #quarto-sidebar .menu-text { font-family: var(--book-ui); font-size: .94rem; line-height: 1.3; }
-#quarto-sidebar .sidebar-item-container { padding: .12rem .1rem; }
+#quarto-sidebar .sidebar-item-text, #quarto-sidebar .menu-text { font-family: var(--book-ui); font-size: .9rem; line-height: 1.25; }
+#quarto-sidebar .sidebar-item { margin-top: 0; }
+#quarto-sidebar .sidebar-item-container { padding: .16rem .1rem; }
 #quarto-sidebar .sidebar-item-text code { color: inherit; background: none; padding: 0; font-size: .92em; }
-#quarto-sidebar .sidebar-item-container:has(> .sidebar-link.active) { background: rgba(255, 255, 255, .17); border-radius: 5px; margin-inline: -.45rem; padding-inline: .55rem; }
+#quarto-sidebar .sidebar-item-container:has(> .sidebar-link.active) { background: rgba(255, 255, 255, .17); border-radius: 5px; margin-left: -.45rem; padding-left: .55rem; }
 #quarto-sidebar .sidebar-item-container .sidebar-link.active { color: #fff !important; font-weight: 600; }
 #quarto-sidebar a:hover { color: #fff !important; }
 /* the item after each divider names a section of the book */
 #quarto-sidebar .sidebar-item:has(> .sidebar-item-container > a[href$="/filler.html"]) + .sidebar-item > .sidebar-item-container .menu-text {
-  font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #dbe8c6;
+  font-weight: 600; color: #dbe8c6;
 }
-#quarto-sidebar .sidebar-logo { max-height: 6.5rem; width: auto; }
+#quarto-sidebar ul.sidebar-section { padding-left: 1rem; }      /* sections sit under their chapter */
 
 #quarto-margin-sidebar #toc-title { font-family: var(--book-ui); font-size: .95rem; font-weight: 600; }
 #quarto-margin-sidebar nav[role="doc-toc"] a { font-family: var(--book-ui); font-size: .95rem; line-height: 1.35; padding-block: .25rem; text-decoration: none; }

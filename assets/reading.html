@@ -9,9 +9,19 @@ document.addEventListener("DOMContentLoaded", () => {
   box.className = "phone-toc"; box.innerHTML = "<summary>On this page</summary>"; box.append(copy); title.after(box);
 });
 
-// Show the current chapter in the side menu once the page has settled.
+// Code in the margin: close up the gaps that line up the pipes, so lines don't break in the middle of a gap.
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".column-margin pre code .sc").forEach(s => {
+    const gap = s.previousSibling;
+    if (s.textContent === "|>" && gap && gap.nodeType === 3) gap.textContent = gap.textContent.replace(/ {2,}$/, " ");
+  });
+});
+
+// Side menu: start at the top, and move down only when the current page would be out of sight.
 window.addEventListener("load", () => {
   const menu = document.querySelector("#quarto-sidebar"), here = menu && menu.querySelector("a.active");
-  if (here) menu.scrollTop = here.offsetTop - menu.clientHeight / 3;
+  if (!here) return;
+  const y = here.getBoundingClientRect().top - menu.getBoundingClientRect().top + menu.scrollTop;
+  menu.scrollTop = y > menu.clientHeight - 80 ? y - menu.clientHeight / 3 : 0;
 });
 </script>
