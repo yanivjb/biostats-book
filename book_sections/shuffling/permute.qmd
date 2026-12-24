@@ -1,4 +1,4 @@
-## • 11. Permute {.unnumbered #permute}
+## 11.2 Permute {.unnumbered #permute}
 
 
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
@@ -13,6 +13,11 @@
 3.  **Calculate and interpret** a p-value in the context of the data and the null hypothesis.
 4.  **Write** a concise, formal summary of the results of a permutation test.
 :::
+
+```{r}
+#| include: false
+source("../../_plot_style.R")
+```
 
 ```{r}
 #| echo: false
@@ -97,13 +102,9 @@ one_perm|>ungroup()|>rename(perm_treatment= treatment)|> select(-replicate)|>
     full_join(frogs|>select(hatched.eggs ,  treatment))|>
   ggplot(aes(x = perm_treatment, y= hatched.eggs))+
   geom_violin(show.legend = FALSE)+
-  geom_jitter(aes(color = treatment), size = 3, alpha = .6,  width= .2) +  
+  geom_jitter(aes(color = treatment), size = 2.2, alpha = .6,  width= .2) +  
   stat_summary(fun.data = mean_cl_boot, geom = "pointrange", color = "black", show.legend = FALSE,linewidth = 1.2)+
-  labs(color = "Actual\ntreatment", x = "Permuted \"Treatment\"" , y="# Eggs hatched")+
-  theme(axis.text = element_text(size = 16),
-        axis.title = element_text(size = 16),
-        legend.text = element_text(size = 16),
-        legend.title = element_text(size = 16))
+  labs(color = "Actual\ntreatment", x = "Permuted \"Treatment\"" , y="# Eggs hatched")
 
 ```
 
@@ -158,29 +159,37 @@ Now we can find the p-value with infer's [`get_p_value()`](https://infer.tidymod
 
 
 ```{r}
+#| eval: false
 #| code-fold: true
+#| code-summary: "Code to visualize the permuted distribution and our test stat."
+many_perms |>
+  mutate(as_or_more_extreme = abs(stat) >= 68.8)|>
+  ggplot(aes(x = stat, fill = as_or_more_extreme))+
+  geom_histogram()+
+  geom_vline(xintercept = c(68.8,-68.8), color = "red", lty = 2)
+```
+
+```{r}
+#| echo: false
 #| column: margin
 #| message: false
 #| warning: false
 #| label: fig-permdist
 #| fig-alt: "A histogram titled \"Permuted distribution\" shows a bell-shaped distribution for the \"Difference in means,\" centered at zero. Two dashed red vertical lines mark the observed test statistic (-68.8) and its positive counterpart (+68.8). The bars in the tails beyond these lines are colored dark red, while the bars between the lines are gray, visually representing the p-value."
 #| fig-cap: "The null distribution generated from 5,000 permutations of the frog data. This histogram shows the difference in means we would expect to see if there were no true effect of mate preference. Our observed difference of -68.8 (marked by the dashed line) falls well within the typical range of results expected under the null hypothesis. The p-value is the proportion of permuted results (the red tails) that are as or more extreme than our observed statistic."
-#| code-summary: "Code to visualize the permuted distribution and our test stat."
+#| fig-width: 3
+#| fig-height: 3
 many_perms |>
   mutate(as_or_more_extreme = abs(stat) >= 68.8)|>
   ggplot(aes(x = stat, fill = as_or_more_extreme))+
   geom_histogram()+
   scale_fill_manual(values = c("darkgrey","firebrick"))+
-  geom_vline(xintercept = c(68.8,-68.8), color = "red",lty = 2, linewidth = 1)+
+  geom_vline(xintercept = c(68.8,-68.8), color = "red",lty = 2, linewidth = 0.9)+
   labs(x = "Difference in means", fill = "As or more extreme", title = "Permuted distribution")+
-  theme(axis.text.x = element_text(size = 30),
-        axis.title.x = element_text(size = 30),
-        axis.text.y = element_blank(),
-        axis.title.y = element_blank(), 
-        legend.title =  element_text(size = 30),
-        legend.text =  element_text(size = 30), 
-        title = element_text(size = 30),
-        legend.position = "bottom")
+  theme(axis.text.y = element_blank(),
+        axis.title.y = element_blank(),
+        legend.position = "bottom",
+        legend.title.position = "top")
 ```
 
 

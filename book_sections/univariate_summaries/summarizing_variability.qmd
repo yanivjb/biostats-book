@@ -1,4 +1,4 @@
-## • 5. Summarizing variability {.unnumbered #summarizing_variability}
+## 5.4 Summarizing variability {.unnumbered #summarizing_variability}
 
 
 ```{r}
@@ -15,6 +15,7 @@ library(kableExtra)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
   dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
@@ -101,6 +102,8 @@ As such, the interquartile range (IQR), the difference between the 75th and 25th
 ```{r}
 #| column: margin
 #| eval: false
+#| fig-width: 3
+#| fig-height: 2.6
 gc_rils |>
   ggplot(aes(x = 1,
       y = petal_area_mm))+
@@ -113,25 +116,23 @@ gc_rils |>
 #| message: false
 #| warning: false
 #| label: fig-boxplot
-#| fig-height: 8
+#| fig-height: 4
 #| fig-cap: "***Anatomy of a boxplot***. This boxplot displays the distribution of petal area in the *Clarkia* RIL dataset. The box spans from the first quartile (25th percentile) to the third quartile (75th percentile), highlighting the interquartile range (IQR). The line inside the box marks the median (50th percentile). The \"whiskers\" extend to the smallest and largest non-outlier values, and individual outliers are shown as separate points."
 #| fig-alt: "A vertical boxplot showing petal area in millimeters. The plot includes a labeled box stretching from the first quartile (~50 mm) to the third quartile (~70 mm), with a bold horizontal line at the median (~60 mm). Lines (\"whiskers\") extend from the top and bottom of the box to the maximum and minimum non-outlier values. A dot above the top whisker marks an outlier. Labels identify each component of the plot: minimum, first quartile, median, third quartile, maximum, and outlier."
+#| fig-width: 3
 gc_rils |> 
   ggplot(aes(x = 1, y = petal_area_mm))+
-  geom_boxplot(outlier.size = 4,size = 1.5)+
+  geom_boxplot(outlier.size = 1.8,linewidth = 0.6)+
   geom_text(data = gc_rils |>
                reframe(petal_area_mm = quantile(petal_area_mm,
                                                 probs = c(0, 0.25, 0.5, 0.75, 0.99, 1),
                                                 na.rm = TRUE)) |>
                mutate(summary = c("Minimum (not outlier)", "First quartile", "Median", "Third quartile", "Maximum (not outlier)", "Outlier")), 
-            aes(x = 1.75, label = summary), hjust = 0, size = 9) +
-  coord_cartesian(xlim = c(0.41, 3.6)) +
-  theme_tufte() +
+            aes(x = 1.75, label = summary), hjust = 0, size = 3.4) +
+  coord_cartesian(xlim = c(0.41, 4)) +
   theme(axis.title.x = element_blank(), 
         axis.text.x = element_blank(), 
-        axis.ticks.x = element_blank(),
-        axis.title.y = element_text(size = 30),
-        axis.text.y = element_text(size = 30))
+        axis.ticks.x = element_blank())
 ```
 
 @fig-boxplot shows that the third quartile for petal area is a bit above seventy, and the first quartile is a bit above fifty, so the interquartile range is approximately twenty. Or with the [`IQR()`](https://www.math.ucla.edu/~anderson/rw1001/library/base/html/IQR.html) function: 

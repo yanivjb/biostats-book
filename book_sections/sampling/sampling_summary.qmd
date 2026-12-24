@@ -1,4 +1,4 @@
-## • 8. Sampling summary {.unnumbered #sampling_summary}
+## 8.6 Sampling summary {.unnumbered #sampling_summary}
 
 
 ---
@@ -21,12 +21,14 @@ library(webexercises)
 library(dplyr)
 library(palmerpenguins)
 library(knitr)
+source("../../_plot_style.R")
 include_graphics("https://imgs.xkcd.com/comics/survivorship_bias_2x.png")
 ```
 
 --- 
 
 Links to:   [Summary](#sampling_summary_chapter-summary). [Chatbot tutor](#sampling_summary_chatbot_tutor). [Games](#chapter-8-games).  [Questions](#sampling_summary_practice-questions). [Glossary](#sampling_summary_glossary-of-terms). [R functions](#sampling_summary_key-r-functions). [More resources](#sampling_summary_additional-resources).
+
 ---
 
 ## Chapter summary {#sampling_summary_chapter-summary}
@@ -90,9 +92,7 @@ library(readr)
 gene_lengths <- read_csv("https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/geneLengths.csv")
 ggplot(gene_lengths, aes(x = gene.length/1000))+
   geom_histogram(bins = 50, color = "white")+
-  labs(x = "gene length (kb)", title = "Length of all human genes")+
-  theme(axis.text = element_text(size = 18),
-        axis.title = element_text(size = 20))
+  labs(x = "Gene length (kb)", y = "Genes", title = "Length of all human genes")
 ```
 
 :::exercises
@@ -148,12 +148,10 @@ library(readr)
 samp_dist_a <-  read_csv("https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/samp_dist_a.csv")
 ggplot(samp_dist_a , aes(x = gene.length/1000))+
   geom_histogram(bins = 50, color = "white")+
-  labs(x = "gene length (kb)", title = "Distribution of estimated mean human gene length", subtitle = "From 1000 replicates of fifty genes.")+
-  theme(axis.text = element_text(size = 18),
-        axis.title = element_text(size = 20))+
+  labs(x = "Gene length (kb)", y = "Samples", title = "Distribution of estimated mean human gene length", subtitle = "From 1000 replicates of fifty genes.")+
   geom_vline(xintercept =  mean(unlist(gene_lengths))/1000 , color= "red",lty= 2)+
   scale_x_continuous(limits = c(0,10))+
-  annotate(x =1.5, y = 180, geom = "label",color ="red", label= "population\nmean", size = 5,lty= 2)
+  annotate(x =1.5, y = 160, geom = "label",color ="red", label= "population\nmean", size = 4,lty= 2)
 ```
 
 :::exercises
@@ -194,14 +192,11 @@ samp_dist_e |>
   ggplot(aes(x =  gene.length / 1000, fill = factor(n)))+
   facet_wrap(~n, ncol=1,scales = "free_y",labeller = "label_both")+
   geom_histogram(bins= 100, color = "white",show.legend = FALSE)+
-  theme(strip.text =  element_text(size = 20),
-        axis.text.x = element_text(size = 18),
-        axis.title.x = element_text(size = 20),
-        axis.title.y = element_blank(),
+  theme(axis.title.y = element_blank(),
         axis.text.y = element_blank())+
   scale_x_continuous(breaks = seq(0,10,2), limits = c(0,12))+
   geom_vline(xintercept =  mean(unlist(gene_lengths))/1000 , color= "red",lty= 2)+
-  labs(x = "gene length (kb)", 
+  labs(x = "Gene length (kb)", 
        title = "Distribution of estimated\nmean human gene length", 
        subtitle = "From 1000 replicates of n genes")
 ```

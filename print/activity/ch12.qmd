@@ -1,0 +1,168 @@
+# Study Design {#act-study_design}
+
+```{r}
+#| include: false
+PRINT_ROOT <- normalizePath("../..")
+source(file.path(PRINT_ROOT, "print/_figures.R"))
+ggplot2::theme_set(theme_book()); .use_book_plots()
+```
+
+```{=typst}
+#puzzle-title("Crossword", "The experiment that almost worked")
+#align(center, crossword(("######P######", "#####BLOCKING", "P#####A#O####", "R#####C#N#M##", "E#####E#F#A##", "C###P#B#O#T#S", "I###O#O#U#C#A", "S###W###N#H#M", "I###E#V#D#I#P", "OBSERVATIONAL", "N#####L#N#G#E", "#BLINDING####", "######D######", "RANDOMIZATION", "######T######", "######Y######",), ("13-0": 11, "1-5": 2, "3-10": 5, "0-6": 1, "11-1": 10, "8-6": 8, "2-0": 4, "9-0": 9, "1-8": 3, "5-12": 7, "5-4": 6), size: 0.256in, solved: false))
+#v(0.4em)
+#columns(2, gutter: 1.6em)[
+#clues("Across", ((2, "Group similar experimental units before allocating treatments within those groups."), (9, "A study that records exposures as they occur, instead of assigning them."), (10, "Keep observers or participants unaware of assignments to reduce expectation effects."), (11, "Assign treatments by chance to help balance confounders across groups."),))
+#clues("Down", ((1, "A control procedure can isolate expectations from the biological action of treatment."), (3, "Random assignment helps prevent this problem by discouraging systematic differences among treatment groups before treatment."), (4, "Often improved with careful blocks or more informative measurement, without proving causality."), (5, "Pair similar observational units to reduce unwanted differences between comparison groups."), (6, "The probability of detecting a specified real effect with a given test."), (7, "Randomly choosing these units tackles representativeness, not treatment comparability."), (8, "The general question of whether the design supports the claim you want to make."),))
+]
+```
+
+```{=typst}
+#pagebreak(weak: true)
+#puzzle-title("Word search", "The greenhouse has a floor plan")
+#text(style: "italic")[#"Plan before counting."]
+#v(0.4em)
+#align(center)[#wordsearch("CUOFNOCNNONOLBIGTRODCKRSWOPLAIASDERTPECHNILBHSOA", 8, ((0,9,8,16,17,18,27,35,44,37,38,39,47,46,45,), (36,28,29,22,), (13,12,11,20,21,), (30,31,23,14,15,7,), (6,5,4,3,2,1,10,19,), (26,25,24,33,34,), (43,42,41,40,32,),), size: 0.44in, solved: false)]
+#v(0.4em)
+#align(center)[#"7 words, including the spangram"]
+#v(1fr)
+#puzzle-title("Connections", "Who is running this experiment?")
+#connections(("CONTROL GROUP", "UNMEASURED EXPOSURE", "TREATMENT LOTTERY", "STRATIFIED COMPARISON", "REVERSE CAUSATION", "WRONG MEASURE", "BALANCE WITHIN POND", "SELECTION BIAS", "MATCHED PAIRS", "UNREALISTIC DOSE", "PRE-OUTCOME ASSIGNMENT", "UNREPRESENTATIVE POPULATION", "PROXY THAT MISSES TRAIT", "SITE BLOCK", "EXPERIMENTAL UNITS", "CONFOUNDER",))
+#v(1fr)
+#pagebreak(weak: true)
+```
+
+
+```{r}
+#| include: false
+library(webexercises)
+library(dplyr)
+library(knitr)
+library(ggplot2)
+library(pwr)
+```
+
+## Practice questions {.unnumbered}
+
+
+
+
+**Q1)** Random assignment describes the key feature of experimental design in which the experimenter
+
+A.  Randomly assigns individuals in a study to a treatment
+B.  Randomly assigns individuals to a study.
+C.  Gives participants random homework assignments to ensure they can appropriately complete the experiment
+
+
+
+
+
+**Q2)** IMO "effect size" is a bad name. Take for example, our RIL study, which estimated the "effect size" of petal area on proportion hybrid seed as $r = .227$. Why is calling this an effect size misleading?
+
+A.  Because effect sizes below a certain threshold don't count as real effects.
+B.  Because we have not shown any effect, let alone quantified its "size"
+C.  Because effect sizes are measured as Cohen's D.
+D.  Because 0.227 is not a measure of size.
+
+
+
+
+**Q3)** What distinguishes a scientific model from a statistical model?
+
+A.  A scientific model is meant to describe how (we think) the world actually works; a statistical model is a mathematical description of patterns in data.
+B.  A statistical model is more accurate than a scientific model.
+C.  There's no real difference -- the terms are interchangeable.
+
+
+
+
+**Q4)** Two techniques in study design -- blocking and matching -- have a similar purpose.  In "blocking," we randomly assign treatments in our experiment within "blocks" (e.g. fields, schools, etc) so that the all treatments are well-represented in all blocks. In a "matching" experimental design we create pairs that are as similar as possible to each other, and then randomly apply the treatment to one member of the pair. Compared to other experimental approaches, what underlying problem are both of these techniques trying to solve?
+
+A.  Both aim to remove confounds.
+B.  Both improve how well results generalize to new populations.
+C.  Both remove the need for random assignment.
+D.  Both aim to increase power and precision by decreasing variability unrelated to the treatment.
+
+
+
+
+
+**Q5)** TRUE or FALSE: Random assignment controls for covariates by modeling the effect of each one. `#tf`{=typst}
+
+
+
+
+**Q6)** Say we ran an experiment with appropriate controls and failed to reject the null hypothesis. Does this prove there's no true causal relationship? For each reason below, is it a valid explanation for why a true effect could still fail to reach significance?
+
+- The experiment's conditions were unnatural enough that they blocked the causal pathway from operating at all (e.g., testing a pollinator-attraction hypothesis with no pollinators present). `#tf`{=typst}
+- The treatment's intensity or dose differed enough from what's experienced in nature that it didn't trigger the same effect. `#tf`{=typst}
+- The study might simply have been underpowered -- too small a sample to reliably detect a real but modest effect. `#tf`{=typst}
+- Failing to reject the null proves the null hypothesis is true. `#tf`{=typst}
+
+
+
+
+**For the remaining questions, consider this setup:** Glyphosate is the active ingredient in Roundup, a very common herbicide. In 2015, the International Agency for Research on Cancer classified it as "probably carcinogenic to humans." By contrast,  the U.S. EPA has maintained that it's unlikely to cause cancer when used as directed. Since 2018, Bayer (which acquired Monsanto, Roundup's manufacturer) has faced > 100k lawsuits from people who developed non-Hodgkin lymphoma after using the product, including [school groundskeeper Dewayne Johnson](https://www.npr.org/2018/10/23/659848853/california-judge-cuts-award-to-78-5-million-in-monsanto-weedkiller-case), whose 2018 trial was the first to reach a jury, and [Edwin Hardeman](https://www.npr.org/2019/03/27/707439575/jury-awards-80-million-in-damages-in-roundup-weed-killer-cancer-trial), who sprayed Roundup on his own (56-acre) property for 20 years. The company formerly known as Monsanto (Bayer) has [paid > $10  billion](https://www.npr.org/2020/06/24/882949098/bayer-to-pay-more-than-10-billion-to-resolve-roundup-cancer-lawsuits) in settlements and verdicts to date (Sept 2026), while still denying that glyphosate causes cancer. 
+
+
+
+**Q7)** Agricultural workers exposed to glyphosate were often applied with several other pesticides, so it can be hard to isolate glyphosate's effect from the others. Why is this a threat to *internal validity*
+
+A.  Because farmers are a small, unrepresentative slice of the population.
+B.  Because it's unclear if glyphosate itself, the other pesticides applied alongside it, or some combination is/are responsible for the elevated cancer rate.
+C.  Because self-reported pesticide use is not a reliable measurement.
+D.  Because the sample size of farmers studied was too small to trust.
+
+
+
+
+
+**Q8)** The strongest  evidence connecting glyphosate to human cancer risk comes from studies of licensed agricultural applicators -- people with heavy, often decades-long occupational exposure. But the lawsuits about glyphosate include plaintiffs like Hardeman, whose exposure was residential. Why does this gap raise a question of *external validity*?
+
+A.  Because home gardeners weren't randomly assigned to use Roundup.
+B.  Because occupational and residential users measure their exposure differently.
+C.  Because it's unclear whether a result from decades of heavy occupational exposure generalizes to occasional home use.
+D.  Because agricultural applicators are a larger sample than home gardeners.
+
+
+
+
+
+**Q9)** Some of the animal evidence connecting glyphosate to cancer came from rodent studies using doses far above typical human exposure -- a standard practice called testing at the "maximum tolerated dose." Why does this raise a question of *ecological validity*?
+
+A.  Because rodents and humans metabolize chemicals too differently for animal studies to ever be useful.
+B.  Because a real effect at an extreme, rarely-encountered dose doesn't necessarily tell you what happens at the doses people actually encounter in ordinary life.
+C.  Because the rodents in these studies weren't randomly assigned to dose groups.
+D.  Because tumor rates in animals can't be measured reliably.
+
+
+
+
+
+
+
+**Q10)** As of 2026, roughly 170,000 Roundup-related lawsuits have been filed. For each statement, is it a legitimate reason this count is an untrustworthy estimate of how many people glyphosate exposure has actually harmed?
+
+- It could plausibly *overstate* true harm. Filing a lawsuit doesn't require proving glyphosate caused that specific person's cancer, so some claims may be frivolous. `#tf`{=typst}
+- It could plausibly *understate* true harm. Highly exposed populations with high occupational exposure -- especially undocumented agricultural workers -- are unlikely to pursue legal claims, for reasons unrelated to whether they were actually harmed. `#tf`{=typst}
+- 170,000 is simply too large a number to be accurate. `#tf`{=typst}
+- Bayer has settled most claims, so the true number of harmed people must be lower. `#tf`{=typst}
+
+
+
+
+**Q11)**  In 2023, Bayer began phasing glyphosate out of its U.S. residential lawn-and-garden products, while continuing to sell it for agricultural use. If glyphosate exposure really does drive non-Hodgkin lymphoma risk at levels common in residential application, what would you predict?
+
+A.  Non-Hodgkin lymphoma rates would drop substantially  among residential users, but not change much  among agricultural workers over the same period.
+B.  Non-Hodgkin lymphoma rates should drop equally in both groups.
+C.  Non-Hodgkin lymphoma rates should rise among agricultural workers, since they now use more glyphosate to compensate.
+D.  No prediction is safe.
+
+
+
+
+
+
+
+
+

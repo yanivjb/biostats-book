@@ -1,4 +1,4 @@
-## • 5. Changing shape {.unnumbered #changing_shape}
+## 5.2 Changing shape {.unnumbered #changing_shape}
 
 ```{r}
 #| message: false
@@ -13,6 +13,7 @@ library(webexercises)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ```
 
 ```{r}
@@ -71,25 +72,20 @@ gc_rils <- ril_data |>
 #| message: false
 #| warning: false
 #| label: fig-diamVarea
-#| fig-height: 10
+#| fig-height: 5
 #| column: margin
 #| fig-cap: "Different biological traits follow different natural distributions. Panel A shows the distribution of stem diameter (mm) in a recombinant inbred line (Clarkia RIL) dataset, which is approximately symmetric and normally distributed. In contrast, panel B displays the distribution of petal area (mm²), which exhibits a right-skewed, exponential-like distribution."
+#| fig-width: 3
 library(patchwork)
 
 
 a <- ggplot(ril_data|> filter(location == "GC"), aes(x = stem_dia_mm))+
   geom_histogram(bins = 10, color = "white")+
-  labs(title = "A) Stem diameter")+
-  theme(axis.title = element_text(size = 30),
-        axis.text = element_text(size = 30),
-        title = element_text(size = 30))
+  labs(title = "A) Stem diameter")
 
 b <- ggplot(ril_data|> filter(location == "GC"), aes(x = petal_area_mm))+
   geom_histogram(bins = 10, color = "white")+
-  labs(title = "B) Petal area")+
-  theme(axis.title = element_text(size = 30),
-        axis.text = element_text(size = 30),
-        title = element_text(size = 30))
+  labs(title = "B) Petal area")
 
 a/b
     
@@ -133,27 +129,22 @@ In addition to letting biology guide your decisions, there are some actual rules
 #| message: false
 #| warning: false
 #| echo: false
-#| fig-height: 10
+#| fig-height: 5
 #| label: fig-log10
 #| column: margin
 #| fig-cap: "Applying a log10 transformation can change the shape of a dataset. Panel A shows the distribution of Clarkia petal area (mm²) on a linear scale, where the data are right-skewed. Panel B shows the same data after a log10 transformation, which reduces skewness and results in a more symmetric distribution."
 #| fig-alt: "A two-panel histogram comparing the distribution of Clarkia petal area before and after a log10 transformation. Panel A, labeled \"Linear scale,\" shows a right-skewed histogram of petal area (mm²), with most values concentrated on the lower end and a long tail extending toward larger values. Panel B, labeled \"Log10 scale,\" shows the same data transformed using the log10 function, resulting in a more symmetric, bell-shaped distribution."
+#| fig-width: 3
 library(patchwork)
 gc_rils  <- gc_rils |>
   mutate(log10_petal_area = log10(petal_area_mm))
 
 a <- ggplot(gc_rils , aes(x = petal_area_mm))+
   geom_histogram(bins = 7, color = "white")+
-  labs(title = "A) Linear scale")+
-  theme(axis.title = element_text(size = 30),
-        axis.text = element_text(size = 30),
-        title = element_text(size = 30))
+  labs(title = "A) Linear scale")
 b <- ggplot(gc_rils , aes(x = log10_petal_area))+
   geom_histogram(bins = 7, color = "white")+
-  labs(title = "B) Log10 scale")+
-  theme(axis.title = element_text(size = 30),
-        axis.text = element_text(size = 30),
-        title = element_text(size = 30))
+  labs(title = "B) Log10 scale")
 a/b
 ```
 

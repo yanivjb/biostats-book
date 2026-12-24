@@ -1,4 +1,4 @@
-## • 14. Normal Introduction {.unnumbered #normal_intro}
+## 14.1 Normal Introduction {.unnumbered #normal_intro}
 
 ```{r}
 #| echo: false
@@ -13,6 +13,7 @@ library(webexercises)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
@@ -81,9 +82,7 @@ ggplot(gc_rils, aes(x = log10_petal_area_mm))+
                            sd = gc_rils_sd_log10_petal_area) },
       color = "red", linewidth = 1, xlim = c(1.45,2.1))+
   labs(x = expression(paste("log"[10], " petal area (mm)")),
-       y = "count")+
-  theme(axis.title = element_text(size = 16),
-        axis.text = element_text(size = 16))
+       y = "count")
 ```
 
 
@@ -140,9 +139,7 @@ ggplot(gc_rils, aes(x = log10_petal_area_mm))+
                              sd = gc_rils_sd_log10_petal_area) },
         color = "red", linewidth = 1, xlim = c(1.45,2.1))+
     labs(x = expression(paste("log"[10], " petal area (mm)")),
-         y = "probability density")+
-  theme(axis.title = element_text(size = 16),
-      axis.text = element_text(size = 16))
+         y = "probability density")
 
 ```
 

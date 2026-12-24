@@ -1,4 +1,4 @@
-## • 19. Regression: Uncertainty   {.unnumbered #regression_uncertainty}
+## 19.4 Regression: Uncertainty   {.unnumbered #regression_uncertainty}
 
 
 
@@ -14,6 +14,7 @@ library(DT)
 library(infer)
 library(webexercises)
 library(tidyr)
+source("../../_plot_style.R")
 ```
 
 
@@ -95,15 +96,11 @@ ggplot(gc_rils , aes(x = petal_area_mm, y = prop_hybrid))+
 #| fig-cap: "A plot showing petal area and proportion hybrid of 103 RILs planted in GC. The blue line is the line of best fit. The shaded band around it is the 95% confidence interval for the mean of Y, prop_hybrid seeds, conditional on X, petal area."
 #| fig-alt: "Scatterplot of proportion hybrid seed against petal area in millimeters for 103 Clarkia RILs planted at GC. Petal area ranges from about 35 to 100 mm², and proportion hybrid ranges from 0 to 1. Many points lie at zero across much of the petal-area range, while other points are spread between about 0.1 and 1.0. A fitted blue regression line slopes upward slightly, suggesting that RILs with larger petals tend to have somewhat higher hybrid seed proportions. The gray confidence band widens toward both ends of the petal-area range, especially at high petal area, showing greater uncertainty where there are fewer observations."
 ggplot(gc_rils , aes(x = petal_area_mm, y = prop_hybrid))+
-  geom_jitter(width = 0, height = 0.015, size = 4, alpha = 0.6) +
+  geom_jitter(width = 0, height = 0.015, size = 2.5, alpha = 0.6) +
   geom_smooth(method = "lm") +
   labs(
     x = "Petal area (mm²)",
     y = "Proportion hybrid seed"
-  ) +
-  theme(
-    axis.text = element_text(size = 18), 
-    axis.title = element_text(size = 18)
   )
 ```
 
@@ -334,8 +331,8 @@ These bootstrap-based estimates are quite close to our t-based summaries (Interc
 ```{r}
 #| echo: false
 #| column: page-right
-#| fig-height: 5
-#| fig-width: 12
+#| fig-height: 3.6
+#| fig-width: 8
 #| label: fig-boot
 #| fig-cap: "Bootstrapped uncertainty in a linear regression. Panel A shows the observed relationship between petal area and proportion hybrid seed, with the fitted regression line in red and 1,000 bootstrapped regression lines in gray. Panel B shows the bootstrap distribution of the estimated intercepts and slopes from many resampled datasets. The red point marks the slope and intercept from the original dataset."
 #| fig-alt: "Two-panel figure showing bootstrap uncertainty for a regression of prop_hybrid on petal_area_mm. Panel A is a scatterplot with petal area in millimeters on the x-axis and proportion hybrid seed on the y-axis. Points are widely scattered, with many observations at zero hybrid seed and some observations between about 0.25 and 1.00. A red fitted regression line slopes upward, indicating that plants with larger petals tend to have higher predicted hybrid seed proportion. Many faint gray bootstrap regression lines are drawn behind it, forming a cloud of possible fitted lines around the original fit. Panel B plots the bootstrap estimates of intercepts on the x-axis and slopes on the y-axis. The points form a narrow downward-sloping band: bootstrap samples with higher intercepts tend to have lower slopes, and samples with lower intercepts tend to have higher slopes. Marginal histograms show the bootstrap distributions of intercepts and slopes. A red point marks the intercept and slope estimated from the original data."
@@ -345,19 +342,15 @@ a <- ggplot(gc_rils, aes(x = petal_area_mm, y = prop_hybrid)) +
   geom_abline(data = boot_regression|> pivot_wider(id_cols = replicate,names_from = term, values_from = estimate)|>ungroup()|>slice_sample(n=1000), 
               alpha = .025 , 
               aes(slope = petal_area_mm, intercept = intercept))+
-  geom_point(alpha = .7, size =3)+
-  labs(title ="The bootstrap dist of regression lines\n\n\n")+
-  geom_abline(slope = coef(hybrid_lm)[[2]], intercept = coef(hybrid_lm)[[1]],color = "red",linewidth = 1.2)+
-  theme(axis.title = element_text(size = 18), axis.text = element_text(size = 15),
-        title = element_text(size = 15))
+  geom_point(alpha = .7, size =2.2)+
+  labs(title ="The bootstrap dist of regression lines\n\n")+
+  geom_abline(slope = coef(hybrid_lm)[[2]], intercept = coef(hybrid_lm)[[1]],color = "red",linewidth = 1.2)
 
 hybrid_boot_plot <- ggplot(boot_regression|> pivot_wider(id_cols = replicate,names_from = term, values_from = estimate)|>ungroup(),  
                           aes(x = intercept, y = petal_area_mm)) +
   geom_point(alpha = .4)+
-  geom_point(y = coef(hybrid_lm)[[2]], x =  coef(hybrid_lm)[[1]],color = "red",size = 3)+
-  theme(axis.title = element_text(size = 18), axis.text = element_text(size = 15),
-        title = element_text(size = 15))+
-  labs(y = "slope", title = "\nThe bootstrap dist. of slopes & intercepts")
+  geom_point(y = coef(hybrid_lm)[[2]], x =  coef(hybrid_lm)[[1]],color = "red",size = 2.2)+
+  labs(y = "slope", title = "The bootstrap dist.\nof slopes & intercepts")
 
 # Add histograms to the margins
 b <- ggMarginal(hybrid_boot_plot , type = "histogram", color = "white")
@@ -390,7 +383,7 @@ If we want a range where we expect a new observation of $Y$ to fall, conditional
 augment(hybrid_lm,   interval = "prediction") |>
   arrange(petal_area_mm)|>
   ggplot(aes(x = petal_area_mm, y = prop_hybrid)) +
-  geom_point(size = 4) +
+  geom_point() +
   geom_ribbon(
     aes(ymin = .lower, ymax = .upper),
     alpha = 0.25,
@@ -400,10 +393,6 @@ augment(hybrid_lm,   interval = "prediction") |>
   labs(
     x = "Petal area (mm²)",
     y = "Proportion hybrid seed"
-  ) +
-  theme(
-    axis.text = element_text(size = 18), 
-    axis.title = element_text(size = 18)
   )
 ```
 

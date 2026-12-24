@@ -1,4 +1,4 @@
-## • 21. Interactions in linear models {.unnumbered #linear_models_w_interactions}
+## 21.1 Interactions in linear models {.unnumbered #linear_models_w_interactions}
 
 
 ---
@@ -57,6 +57,7 @@ library(tidyr)
 library(janitor)
 library(forcats)
 source("../../_common.R") 
+source("../../_plot_style.R")
 fmt <- function(x) format(round(x, 3), nsmall = 3)
 
 pm <- function(x) {
@@ -166,6 +167,8 @@ enframe(a) |> kable()
 #| label: fig-interactionmodel
 #| fig-cap: "Predicted proportion of hybrid seed across petal area for pink- and white-petaled flowers under a linear model with an interaction."
 #| fig-alt: "Two fitted lines show predicted proportion of hybrid seed from petal area zero to 150 square millimeters. The pink-flower line rises steeply, while the white-flower line is nearly flat. The lines cross, so which petal color has the higher predicted hybrid-seed proportion depends on petal area."
+#| fig-width: 3
+#| fig-height: 2.6
 
 line_data <- tibble(
     petal_color = c("pink", "white"),
@@ -190,7 +193,7 @@ ggplot(line_data) +
             yend = yend,
             color = petal_color
         ),
-        linewidth = 3.5,
+        linewidth = 0.9,
     ) +
 
     labs(
@@ -198,11 +201,7 @@ ggplot(line_data) +
         y = "(predicted)\nProp. hybrid seed",
         color = "Petal color"
     ) +
-  theme(axis.title = element_text(size = 32),
-        axis.text = element_text(size = 27),
-        legend.text = element_text(size = 27),
-        legend.title = element_text(size = 32),
-        legend.position = "bottom")
+  theme(legend.position = "bottom")
 ```
 
 To help understand what this model implies, I drew it out in @fig-interactionmodel, and show the math for pink and white flowers separately, below. Note that the interaction term acts to make the slope -- which is quite steep for pink flowers --  nearly zero in white flowers (0.0075 - 0.0067 = 0.0008).
@@ -259,13 +258,14 @@ The same idea applies to interactions between two categorical explanatory variab
 #| code-fold: true
 #| column: page-right
 #| label: fig-2catinteract
-#| fig-height: 2
+#| fig-height: 2.7
 #| fig-cap: "Proportion of hybrid seed for pink- and white-petaled RILs across planting locations. Points show individual RILs, error bars summarize each group, and dashed lines connect the group means within each location. Data are facetted by location."
 #| fig-alt: "Four faceted plots show proportion of hybrid seed for pink- and white-petaled RILs at different planting locations. Individual points are jittered within each petal-color group, with black error bars and a dashed line connecting the group means. Pink-petaled RILs have substantially higher mean hybrid seed proportion than white-petaled RILs at most locations, but the two means are much closer at Upper Sawmill."
+#| fig-width: 8
 ggplot(rils, aes(x = petal_color, 
                  y = prop_hybrid, 
                  color = petal_color))+
-  geom_jitter(height = 0, width = .2, size = 3, alpha = .5) +
+  geom_jitter(height = 0, width = .2, alpha = .5) +
   stat_summary(geom = "errorbar", width = .2, color = "black")+
   facet_wrap(~location, nrow = 1) +
   stat_summary(aes(group=1),
@@ -625,10 +625,11 @@ I usually turn one of the continuous predictors into an ordinal variable, and th
 
 ```{r}
 #| column: page-right
-#| fig-height: 2
+#| fig-height: 2.7
 #| label: fig-quantint
 #| fig-cap: "Relationship between petal area and the proportion of hybrid seed across four anther–stigma distance groups. Points show individual RILs, and black lines show separate linear fits within each ASD quartile group."
 #| fig-alt: "Four panels show proportion of hybrid seed against petal area for RILs grouped from the lowest to highest anther–stigma distance. The fitted lines are nearly flat in the first two panels and increasingly positive in the third and fourth panels."
+#| fig-width: 8
 
 rils <- rils |>
   mutate(asd_quantile = cut(asd_mm,
@@ -643,10 +644,7 @@ rils|>
     geom_point( alpha = .5) +
     facet_wrap(~asd_quantile, nrow = 1, labeller = "label_both") +
     geom_smooth(method = "lm", color = "black")+    
-    theme(legend.position = "none", 
-          strip.text = element_text(size = 10),
-          axis.text = element_text(size = 10),
-          axis.title = element_text(size = 10))
+    theme(legend.position = "none")
 ```
 
 ---

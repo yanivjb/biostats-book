@@ -1,4 +1,4 @@
-### • 6. Associations I: Script {.unnumbered #associationsI_script}
+### Associations I: Script {.unnumbered #associationsI_script}
 
 
 
@@ -7,6 +7,7 @@
 #| warning: false
 #| echo: false
 library(knitr)
+source("../../_plot_style.R")
 ```
 
 ---
@@ -45,18 +46,15 @@ glimpse(titanic_first_class_adults)
 ```{r}
 #| echo: false
 #| column: margin
-#| fig-height: 6.5
+#| fig-height: 2.8
 #| label: figo-ne
 #| fig-cap: "Survival counts for adult first-class passengers on the Titanic by sex. Stacked bars show the number of adult first-class passengers who did or did not survive, separated by sex."
 #| fig-alt: "Stacked bar chart showing counts of adult first-class Titanic passengers by sex and survival status. For males, the majority did not survive, with a smaller portion surviving. For females, most survived, with very few deaths. The y-axis shows counts, the x-axis shows sex, and colors distinguish survival status (teal = survived, coral = did not survive)."
+#| fig-width: 3
 titanic_first_class_adults |>
   ggplot(aes(x = Sex, fill = Survived))+
   geom_bar()+
-  theme(axis.text = element_text(size = 30),
-        axis.title = element_text(size = 25),
-        legend.position = "bottom", 
-        legend.text  = element_text(size = 25), 
-        legend.title = element_text(size = 25))
+  theme(legend.position = "bottom")
 
 
 ```
@@ -188,10 +186,8 @@ pink_gc_rils |>
 pink_gc_rils |>
   ggplot(aes(x = visited, y = petal_area_mm))+
   geom_jitter(width = 0.2, height = 0)+
-  stat_summary(aes(group = 1), geom = "line", lty = 2,linewidth = 2)+
-  stat_summary(geom = "point", color = "red",size = 5)+
-  theme(axis.text = element_text(size = 20),
-        axis.title = element_text(size = 15))
+  stat_summary(aes(group = 1), geom = "line", lty = 2,linewidth = 1.2)+
+  stat_summary(geom = "point", color = "red",size = 3)
 ```
 
 

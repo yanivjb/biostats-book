@@ -1,4 +1,4 @@
-## • 9. Bootstrap  {.unnumbered #bootstrap}
+## 9.1 Bootstrap  {.unnumbered #bootstrap}
 
 
 
@@ -18,6 +18,7 @@ library(webexercises)
 library(ggplot2)
 library(tidyr)
 library(tufte)
+source("../../_plot_style.R")
 ```
 
 
@@ -93,21 +94,25 @@ gc_rils                          |>
 
 
 ```{r}
+#| eval: false
 #| code-fold: true
+#| code-summary: "Code for making the histogram below"
+ggplot(gc_rils, aes(x = prop_hybrid, fill = id))+
+  geom_histogram(breaks = seq(0,1,length.out=10), color = "white", show.legend = FALSE)
+```
+
+```{r}
+#| echo: false
 #| message: false
 #| warning: false
 #| label: fig-hist
 #| fig-cap: "A histogram showing the distribution of the proportion of hybrid offspring for each parviflora mother at site GC. Each individual mom is represented once and is shown by color.  This allows us to track which individuals are selected when we create a bootstrap sample in the next step."
 #| fig-alt: "A histogram of proportion hybrid for each mom in the raw data. The x-axis shows Proportion hybrid from 0.0 to 1.0. The chart is heavily skewed to the right, with a very tall bar at the far left (near 0.0) and subsequent bars that rapidly decrease in height as they move to the right. This shows most observations are clustered at a low proportion. Each individual mom is represented by a color."
-#| code-summary: "Code for making the histogram below"
 ggplot(gc_rils, aes(x = prop_hybrid,fill = id))+
   geom_histogram(breaks = seq(0,1,length.out=10), 
                  color = "white",show.legend = FALSE)+
   labs(title = "Histogram of proportion hybrid for each mom in the raw data",x = "Proportion hybrid")+
-  theme(axis.title.x = element_text(size = 14),
-        axis.text.x = element_text(size = 14),
-        title =  element_text(size = 14),
-        axis.title.y = element_blank(),
+  theme(axis.title.y = element_blank(),
         axis.text.y = element_blank())
 ```
 
@@ -167,33 +172,36 @@ By repeating this process thousands of times, we can see the full range of estim
 
 
 ```{r}
+#| eval: false
 #| code-fold: true
+#| code-summary: "Code for making the histogram below"
+ggplot(boot_rep1, aes(x = as.numeric(id), fill = id))+
+  geom_bar(show.legend = FALSE)
+
+ggplot(boot_rep1, aes(x = prop_hybrid, fill = id))+
+  geom_histogram(breaks = seq(0,1,length.out=10), color = "white", show.legend = FALSE)
+```
+
+```{r}
+#| echo: false
 #| message: false
 #| warning: false
 #| column: page-right
-#| fig-width: 12
+#| fig-width: 8
 #| label: fig-boot1
 #| fig-cap: "A visualization of a single bootstrap replicate derived from the original sample. **(A)** The result of sampling with replacement --  The y-axis represents the number of times each original mother (identified by mom id and a unique color) was selected for the bootstrap sample. Many mothers from the original data were not selected, while others were selected two or more times. **(B)**  A histogram of the proportion hybrid variable for this new bootstrap sample. The colors correspond to the individuals in Panel A, illustrating the composition of the new sample. If a single color is taller, it's because that specific mother was selected multiple times. This visualizes how some mothers (colors) contribute multiple times to the overall bootstrap sample, which is the key feature of sampling with replacement. "
 #| fig-alt: "A two-panel plot, labeled A and B, that visualizes one bootstrap sample. Panel A is a bar chart showing how many times each individual was sampled. The  number of occurrences (y-axis), ranges from 0 to 4, indicating that some individuals were not chosen while others were chosen multiple times. Panel B is a histogram of proportion hybrid in the first bootstrap. Within each histogram bar, the colors show the individual mothers that fall into that bin's range."
-#| code-summary: "Code for making the histogram below"
+#| fig-height: 3.4
 library(patchwork)
 plot_count <- ggplot(boot_rep1, aes(x = as.numeric(id), fill = id))+
   geom_bar(show.legend = FALSE)+
-  labs(title = "Representation of moms in bootstrap",x = "mom id", y = "# of occurrences")+
-  theme(axis.title.x = element_text(size = 14),
-        axis.text.x = element_text(size = 14),
-        title =  element_text(size = 14),
-        axis.title.y = element_text(size = 14),
-        axis.text.y = element_text(size = 14))
+  labs(title = "Representation of moms in bootstrap",x = "mom id", y = "# of occurrences")
 
 plot_hist <- ggplot(boot_rep1 , aes(x = prop_hybrid,fill = id))+
   geom_histogram(breaks = seq(0,1,length.out=10), 
                  color = "white",show.legend = FALSE)+
-  labs(title = "Histogram of proportion hybrid in the first bootstrap",x = "Proportion hybrid (by mom)")+
-  theme(axis.title.x = element_text(size = 14),
-        axis.text.x = element_text(size = 14),
-        title =  element_text(size = 14),
-        axis.title.y = element_blank(),
+  labs(title = "Histogram of proportion hybrid\nin the first bootstrap",x = "Proportion hybrid (by mom)")+
+  theme(axis.title.y = element_blank(),
         axis.text.y = element_blank())
 
 plot_count + plot_hist  + plot_annotation(tag_levels = 'A')
@@ -251,11 +259,19 @@ boot_dist <- read_csv("https://raw.githubusercontent.com/ybrandvain/datasets/ref
 **Now that we have the bootstrap distribution we can visualize it!** @fig-boot_dist shows the bootstrap distribution as a histogram. We can see that estimates are centered around our sample mean of 0.15, but that by chance, some bootstrap replicates are as low as 0.08 or as high as 0.24. This spread is the uncertainty we were looking for, made visible. Now we can move from visualizing it to summarizing it with a single number: the standard error.
 
 ```{r}
+#| eval: false
 #| code-fold: true
+#| code-summary: "Code for making a histogram of the bootstrap distribution"
+ggplot(boot_dist, aes(x = est_prop_hybrid))+
+  geom_histogram(bins = 50, color = "white")+
+  geom_vline(xintercept = 0.151, color = "red", lty = 2)
+```
+
+```{r}
+#| echo: false
 #| message: false
 #| warning: false
 #| label: fig-boot_dist
-#| code-summary: "Code for making a histogram of the bootstrap distribution"
 #| fig-cap: "The bootstrap distribution for the mean proportion of hybrids. This histogram was generated by repeatedly resampling from the original data, calculating the mean of each new bootstrap sample, and plotting those means. The resulting distribution is approximately normal and is centered on the mean from the original sample (indicated by the red dashed line at 0.151). The spread of this distribution is a measure of the uncertainty in that original estimate."
 #| fig-alt: "A histogram of the bootstrap distribution of proportion hybrids at GC. The data forms a roughly symmetrical, bell-shaped curve centered at approximately 0.15 on the x-axis. A vertical red dashed line is drawn through the peak of the distribution, marking the point estimate from the original sample."
 boot_dist |>
@@ -263,10 +279,7 @@ boot_dist |>
   geom_histogram(bins = 50, color= "white")+
   labs(title = "The bootstrap distribution of proportion hybrids at GC",
        x = "Mean proportion hybrid (sample estimate)")+
-  theme(axis.title.x = element_text(size = 14),
-        axis.text.x = element_text(size = 14),
-        title =  element_text(size = 14),
-        axis.title.y = element_blank(),
+  theme(axis.title.y = element_blank(),
         axis.text.y = element_blank())+
   geom_vline(xintercept = 0.151, color = "red", lty = 2)
 ```

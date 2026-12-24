@@ -1,4 +1,4 @@
-## • 21. Quantifying Interactions {.unnumbered #interaction_effect_sizes}
+## 21.3 Quantifying Interactions {.unnumbered #interaction_effect_sizes}
 
 
 ```{r}
@@ -31,6 +31,7 @@ library(tidyr)
 library(janitor)
 library(forcats)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ```
 
 
@@ -63,9 +64,9 @@ a <- lm(prop_hybrid ~ petal_color + petal_area_mm + petal_color:petal_area_mm, d
 ```{r}
 #| echo: false
 #| label: fig-interactioncombo
-#| fig-height: 4
+#| fig-height: 3.1
 #| column: page-right
-#| fig-width: 12
+#| fig-width: 8
 #| fig-cap: "Observed and model-predicted relationships between petal area and the proportion of hybrid seed for pink- and white-petaled RILs. Panel A shows the data and the fitted model. Panel B extends the fitted lines to a petal area of zero to show what the model parameters are describing and how they can mislead us."
 #| fig-alt: "Two side-by-side plots compare observed and extrapolated interaction-model predictions. Panel A shows individual RILs and separate fitted lines for pink- and white-petaled flowers across the observed range of petal area; the pink line rises strongly while the white line is nearly flat. Panel B shows only the fitted lines extended to petal area zero, where the white line begins above the pink line before the lines cross outside or near the edge of the biologically relevant range."
 library(patchwork)
@@ -244,9 +245,9 @@ prediction_data |>
 ```{r}
 #| echo: false
 #| label: fig-interactioncombono
-#| fig-height: 4
+#| fig-height: 3.1
 #| column: page-right
-#| fig-width: 12
+#| fig-width: 8
 #| fig-cap: "Predicted relationships between petal area and the proportion of hybrid seed under models with and without an interaction. Panel A shows the interaction model. Panel B shows  the additive model."
 #| fig-alt: "Two side-by-side plots compare fitted relationships between petal area and proportion of hybrid seed for pink- and white-petaled RILs. In panel A, the interaction model shows a steep positive slope for pink-petaled RILs and a nearly flat slope for white-petaled RILs, so the distance between the lines increases with petal area. In panel B, the additive model shows parallel lines with the same positive slope, so the difference between petal colors remains constant across petal area."
 library(patchwork)

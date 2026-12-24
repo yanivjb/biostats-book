@@ -1,4 +1,4 @@
-## • 13. Categorical predictor {.unnumbered}
+## 13.3 Categorical predictor {.unnumbered}
 
 
 
@@ -16,6 +16,7 @@ library(kableExtra)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
   dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
@@ -154,7 +155,27 @@ As in the case for the mean, we calculate residuals as the difference between ea
 
 
 ```{r}
+#| eval: false
 #| code-fold: true
+library(plotly)
+prop_hybrid_plot_color <- gc_rils                    |>
+  filter(!is.na(prop_hybrid), !is.na(petal_color))   |>
+  mutate(i = 1:n())                                  |>
+  group_by(petal_color)                              |> 
+  mutate(y_i     = round(prop_hybrid, digits = 3),
+         y_hat_i = round(mean(prop_hybrid), digits = 3),
+         e_i     = round(y_i - y_hat_i, digits = 3)) |>
+  ungroup()                                          |>
+  ggplot(aes(x = i, y = y_i, y_hat_i = y_hat_i, e_i = e_i))+
+  geom_point(alpha = .6)+
+  geom_hline(aes(yintercept = y_hat_i), linetype = "dashed")+
+  facet_wrap(~petal_color)
+
+ggplotly(prop_hybrid_plot_color)
+```
+
+```{r}
+#| echo: false
 #| message: false
 #| warning: false
 #| fig-height: 3.5
@@ -173,20 +194,19 @@ prop_hybrid_plot_color <-  gc_rils                    |>
          y_hat_i = round(y_hat_i, digits = 3),
          e_i     = round(y_i - y_hat_i, digits = 3))  |>
   mutate(color2 = ifelse(i == 3, "3" , petal_color))|>
-  ggplot(aes(x = i, y = y_i, y_hat_i = y_hat_i, e_i = e_i, color = color2))+
-  geom_point(size = 4, alpha = .6)+
+  ggplot(aes(x = i, y = y_i, y_hat_i = y_hat_i, e_i = e_i, fill = color2))+
+  geom_point(shape = 21, size = 2.5, alpha = .8)+
   geom_hline(data = gc_rils    |> 
                filter(!is.na(prop_hybrid),!is.na(petal_color)) |> 
                group_by(petal_color)|> 
                summarise(prop_hybrid = mean(prop_hybrid)),
-             aes(yintercept = prop_hybrid), linetype = "dashed", size = 2)+
+             aes(yintercept = prop_hybrid), linetype = "dashed", linewidth = 1.2)+
   facet_wrap(~petal_color)+
   labs(y = "Proportion hybrid", title ="This plot is interactive!! Hover over a point to see its residual")+
-  theme_dark()+
-  scale_color_manual(values= c("darkgreen","pink","white"))+
+  scale_fill_manual(values= c("darkgreen","pink","white"))+
   theme(legend.position = "none")
 
-ggplotly(prop_hybrid_plot_color)
+ggplotly(prop_hybrid_plot_color) |> layout(margin = list(l = 80))
 ```
 
 

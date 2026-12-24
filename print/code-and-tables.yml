@@ -1,0 +1,364 @@
+# What to print for each code chunk, and why. The web book ignores this file.
+#
+#   in:       chapter file
+#   find:     some code from the chunk (spacing doesn't matter)
+#   print:    code     the code and its result
+#             result   the result only (table, number or figure)
+#             excerpt  the lines from `from` to `to`, then the result
+#             nothing
+#   why:      the reason, tied to the section's learning goals
+#   caption:  for a table (these are drafts: edit freely)
+#   columns:  new column names, in the order to print them
+#   digits:   decimal places
+#   rows:     all, or first and last (a long table shows its first three and last two rows)
+#   run:      code to run in print instead of the chunk's own (for the interactive steps)
+#   size:     width x height in inches, for a plot with no figure label
+#   qr:       a QR code beside the text: name, to (page on the website), label
+#
+# A chunk not listed here prints its code if the chapter shows it openly on the web.
+
+# ---- 9.1 Bootstrap ----
+- in: bootstrap
+  find: 'gc_rils |> filter(!is.na(prop_hybrid)) |> summarise(mean(prop_hybrid)'
+  title: Mean of the original sample
+  print: code
+  goal: How the bootstrap distribution approximates the sampling distribution
+  why: The same calculation runs on the real sample here and on a bootstrap sample a page later. Seeing them match is what makes the comparison clear.
+- in: bootstrap
+  find: 'fill = id'
+  title: Histogram of the raw data
+  print: result
+  goal: none
+  why: Plot code. The figure is what the reader needs.
+- in: bootstrap
+  find: 'boot_rep1 <- slice_sample('
+  title: One bootstrap sample
+  print: code
+  goal: Generate a single bootstrap sample with slice_sample(); sampling with replacement
+  why: The goal names this function, and "replace = TRUE" is the idea of the whole chapter in one argument.
+- in: bootstrap
+  find: 'boot_rep1 |> summarise('
+  title: Mean of the bootstrap sample
+  print: code
+  goal: Generate a single bootstrap sample
+  why: Pairs with the first chunk. Same calculation, resampled data.
+- in: bootstrap
+  find: 'boot_dist <- lapply('
+  title: 5,000 bootstrap samples by hand
+  print: code
+  goal: Understand how lapply() can generate the bootstrap distribution
+  why: The goal names lapply(). The text already tells students not to sweat the details.
+- in: bootstrap
+  find: 'boot_dist |> ggplot(aes(x = est_prop_hybrid))'
+  title: Histogram of the bootstrap distribution
+  print: excerpt
+  from: 'boot_dist |>'
+  to: 'geom_histogram'
+  goal: Visualize the bootstrap distribution as a histogram
+  why: This is a stated goal, but its code is folded on the web, so print showed no way to do it. Three lines do the job; the other eight set labels, font sizes and the red line.
+- in: bootstrap
+  find: 'summarise(se = sd(est_prop_hybrid))'
+  title: Bootstrap standard error
+  print: code
+  goal: Use the bootstrap distribution to quantify uncertainty, for example as the standard error
+  why: One short line shows that the standard error is just the standard deviation of the bootstrap distribution.
+
+# ---- 9.2 Confidence intervals ----
+- in: ci
+  find: 'summarise(lower_cl = quantile(est_prop_hybrid'
+  title: Confidence interval from quantiles
+  print: code
+  goal: Calculate a bootstrap confidence interval from the bootstrap distribution
+  why: The code is the calculation. alpha/2 and 1 - alpha/2 match the symbols in the paragraph above it.
+- in: ci
+  find: 'mutate(extreme ='
+  title: Histogram with the confidence interval marked
+  print: result
+  goal: none
+  why: About thirty lines of plot styling. The figure carries the idea.
+- in: ci
+  find: 'ggplot(ril_data, aes(x = location'
+  title: Adding confidence intervals to a plot
+  print: code
+  goal: Visualize uncertainty by adding confidence intervals to your plots
+  why: The goal itself. One line does the work, and the comments point to it.
+
+# ---- 9.3 Bootstrapping with infer ----
+- in: boot_infer
+  find: 'boot_phyb <- gc_rils |> specify('
+  title: specify() and generate()
+  print: code
+  goal: Use the specify, generate, calculate pipeline
+  why: The first two steps of the pipeline the section teaches.
+- in: boot_infer
+  find: 'boot_phyb|> ungroup()'
+  title: What generate() makes
+  print: result
+  goal: Use the specify, generate, calculate pipeline
+  why: Students need to see that generate() stacks many resampled datasets into one long table. The code only trims it for display.
+  caption: 'The first and last rows of `boot_phyb`. The whole table has 505,000 rows: 5,000 bootstrap samples of 101 plants each. The `replicate` column says which bootstrap sample a row belongs to.'
+- in: boot_infer
+  find: 'summarise(standard_error = sd(est_prop_hybrid )'
+  title: Summarizing the replicates by hand
+  print: code
+  goal: Use sd() and get_ci() to find a standard error and confidence interval
+  why: The text does this by hand on purpose, "to remove the mystery of a magic function". Without the code that sentence means nothing.
+- in: boot_infer
+  find: 'boot_dist_phyb <- gc_rils'
+  title: The whole infer pipeline
+  print: code
+  goal: Use the specify, generate, calculate pipeline
+  why: The one pattern to take away from this section.
+- in: boot_infer
+  find: 'summarise(boot_dist_phyb , se = sd(stat))'
+  title: Standard error
+  print: code
+  goal: Use sd() and get_ci()
+  why: Names the function in the goal. One line.
+- in: boot_infer
+  find: 'get_ci(boot_dist_phyb'
+  title: Confidence interval
+  print: code
+  goal: Use sd() and get_ci()
+  why: Names the function in the goal. One line.
+- in: boot_infer
+  find: 'group_by(petal_color)'
+  title: Mean by petal color
+  print: result
+  goal: none
+  why: group_by() and summarise() belong to an earlier chapter. Here only the numbers matter, so a captioned table does more than the code.
+  caption: 'Mean proportion of hybrid seed at site GC, by petal color. The NA row is the 10 plants whose petal color was not recorded.'
+  columns: {petal_color: Petal color, prop_hybrid: Mean proportion hybrid}
+- in: boot_infer
+  find: 'boot_diffs <- gc_rils'
+  title: Bootstrapping a difference in means
+  print: code
+  goal: Apply the procedure to a mean, a difference in means, a correlation
+  why: Shows what changes for a new statistic (specify and calculate) and what stays the same.
+- in: boot_infer
+  find: 'boot_diffs |> summarise(se = sd(stat))'
+  title: Standard error of the difference
+  print: code
+  goal: Apply the procedure to several statistics
+  why: The repetition is the lesson. The last two steps never change.
+- in: boot_infer
+  find: 'boot_diffs |> get_ci('
+  title: Confidence interval of the difference
+  print: code
+  goal: Apply the procedure to several statistics
+  why: As above.
+- in: boot_infer
+  find: 'summarise(correlation = cor('
+  title: Estimating the correlation
+  print: nothing
+  goal: none
+  why: cor() is from an earlier chapter, and its answer (0.338) is already in the sentence above. It delayed the code that matters.
+- in: boot_infer
+  find: 'boot_cors <- gc_rils'
+  title: Bootstrapping a correlation
+  print: code
+  goal: Apply the procedure to several statistics
+  why: The third use of the pattern, now for two numeric variables.
+
+# ---- 9.4 Gotchas ----
+- in: boot_gotchas
+  find: 'reps = 100,'
+  title: Five bootstraps with 100 replicates
+  print: result
+  goal: Consider the stability of bootstrap estimates and the number of replicates
+  why: The goal is to see the intervals jump around. The code is a loop students are not asked to write.
+  caption: '95% confidence intervals from five bootstraps of 100 replicates each. The limits jump around.'
+  columns: {'#': Bootstrap, lower_ci: Lower limit, upper_ci: Upper limit}
+  digits: 3
+- in: boot_gotchas
+  find: 'reps = 5000,'
+  title: Five bootstraps with 5,000 replicates
+  print: result
+  goal: Consider the stability of bootstrap estimates and the number of replicates
+  why: As above, and set beside the first table so the two can be compared, as on the web.
+  caption: '95% confidence intervals from five bootstraps of 5,000 replicates each. The limits barely move.'
+  columns: {'#': Bootstrap, lower_ci: Lower limit, upper_ci: Upper limit}
+  digits: 3
+
+# ---- 10.3 Statistical significance ----
+- in: statistical_significance
+  html-table: 'Fail to Reject H'
+  title: False positives and false negatives
+  print: result
+  goal: Recognize that the result of a null hypothesis significance test is not the truth
+  why: Not code. It needed a caption.
+  caption: 'The four possible outcomes of a null hypothesis significance test. Green cells are correct decisions; red cells are errors.'
+
+# ---- 11.1 The frogs ----
+- in: the_frogs
+  find: 'frog_summary <- frogs'
+  title: Mean and standard deviation by treatment
+  print: result
+  goal: none
+  why: Summarizing by group belongs to an earlier chapter. The printed code also saved a table without showing it, so the table below seemed to come from nowhere.
+  caption: 'Number of eggs hatched when males mated with their preferred or nonpreferred female.'
+  columns: {treatment: Female, mean_hatched: Mean, sd_hatched: Standard deviation}
+  digits: 2
+- in: the_frogs
+  find: 'frogs |> specify(hatched.eggs ~ treatment) |> calculate('
+  title: Test statistic with infer
+  print: code
+  goal: Remember how we use infer to calculate a test statistic
+  why: The goal itself, in three lines the next section builds on.
+- in: the_frogs
+  find: 'ci_preferred <- frogs'
+  title: Bootstrapping both means and their difference
+  print: excerpt
+  from: 'ci_diff <- frogs'
+  to: 'get_ci()'
+  goal: Remember how we use infer to bootstrap and quantify uncertainty
+  why: Folded on the web, but it is a stated goal. The chunk runs one pipeline three times; the last run, for the difference, is enough of a reminder.
+  caption: 'Bootstrapped 95% confidence intervals for the mean number of eggs hatched with each kind of female, and for the difference in means (preferred minus nonpreferred).'
+  columns: {type: '', lower_ci: Lower limit, upper_ci: Upper limit}
+- in: the_frogs
+  find: 'kable(frog_summary'
+  same-as: 'frog_summary <- frogs'
+
+# ---- 11.2 Permute ----
+- in: permute
+  find: 'one_perm <- frogs |> specify('
+  title: One permutation
+  print: code
+  goal: Implement a permutation test with infer; explain why shuffling simulates the null
+  why: The key change from bootstrapping, type = "permute", is visible in the code.
+- in: permute
+  find: 'one_perm |> calculate('
+  title: Test statistic for one permutation
+  print: code
+  goal: Implement a permutation test with infer
+  why: Step 5 of the test, in two lines.
+- in: permute
+  find: 'many_perms <- frogs'
+  title: 5,000 permutations
+  print: code
+  goal: Implement a permutation test with infer
+  why: The complete recipe. Students will copy this one.
+- in: permute
+  find: 'get_p_value(x = many_perms'
+  title: The p-value
+  print: code
+  goal: Calculate and interpret a p-value
+  why: The three arguments explained in the text are right there in the call.
+
+# ---- 11.3 Structured permutation ----
+- in: permute_nonindependent
+  find: 'tabyl(year, treatment)'
+  title: Couples by year and treatment
+  print: result
+  goal: Explain why a standard permutation assumes independence
+  why: The counts show the imbalance. tabyl() is a one-off helper from another package.
+  caption: 'Number of couples in each year, by the kind of female.'
+  columns: {year: Year, nonpreferred: Nonpreferred, preferred: Preferred}
+- in: permute_nonindependent
+  find: 'structured_perm <- replicate('
+  title: Shuffling within years
+  print: excerpt
+  from: 'frogs |>'
+  to: 'mutate(permuted_treatment = sample(treatment))'
+  goal: Describe how a permutation can be modified to accommodate non-independence
+  why: The section says "no need to know how to do this now", yet this was the longest code in these chapters. The two lines that shuffle within years show the idea; the rest is on the code page.
+- in: permute_nonindependent
+  find: 'summarise(prop_left_tail'
+  title: p-value from the structured permutation
+  print: result
+  goal: none
+  why: Eleven lines of bookkeeping for something the paragraph above explains in words.
+  columns: {p_value: p-value}
+
+# ---- 8.1 Sampling ----
+- in: sampling
+  find: 'saw_hz_pop <- read_csv(hz_pheno_link)'
+  title: Loading the hybrid zone data
+  print: nothing
+  goal: none
+  why: Folded on the web, and loading data belongs to an earlier chapter. It is on the code page.
+- in: sampling
+  find: 'saw_hz_sample <- saw_hz_pop|> slice_sample(n=sample_size)'
+  title: Taking a random sample
+  print: code
+  goal: Describe random sampling
+  why: The text says random sampling in R "is very easy" and introduces slice_sample(). Two lines prove it.
+- in: sampling
+  find: 'datatable(saw_hz_sample'
+  title: The sample
+  print: result
+  rows: all
+  goal: Distinguish a population parameter and a sample estimate
+  why: '"The output is the individuals we sampled!" Ten rows are few enough to print them all, and they give the next figure something to be an estimate of.'
+  caption: 'The sample: ten plants chosen at random from the SAW hybrid zone. Subspecies is P for *parviflora* and X for *xantiana*.'
+  columns: {id: Plant, subspecies: Subspecies, node: Node, protandry: Protandry, herkogamy: Herkogamy, petal_area: Petal area}
+  digits: 2
+- in: sampling
+  find: 'estimates <- saw_hz_sample |> mutate(prop_xan = subspecies != "P")|> select(-(1:2))|> summarise_all(mean, na.rm=TRUE) parameters <- saw_hz_pop |> mutate(prop_xan = subspecies != "P")|> select(-(1:2))|> summarise_all(mean, na.rm=TRUE) long_estimate'
+  title: Parameters and estimates, plotted
+  print: result
+  goal: Distinguish a population parameter and a sample estimate
+  why: Hidden on the web. The figure is the point.
+- in: sampling
+  find: 'long_estimate <- estimates'
+  title: The same plot again, folded and not run
+  print: nothing
+  goal: none
+  why: A repeat of the code for the figure above it.
+
+# ---- 8.2 Sampling error ----
+- in: sampling_error
+  find: 'makePlot1 <- function('
+  title: Setup for the interactive steps
+  print: nothing
+  goal: none
+  why: Hidden on the web too. The QR code beside the introduction opens the live version, where students can change the sample size.
+  qr: {name: run-sampling-error, to: 'book_sections/sampling/sampling_error.html#sampling_error_unavoidable', label: Run it yourself}
+- in: sampling_error
+  find: 'kable(saw_hz_sample)'
+  title: 'Step 1: a sample of ten'
+  print: code
+  rows: first and last
+  goal: Define sampling error and explain why it is unavoidable
+  why: The step students run themselves. The printed sample is the one R drew for this page.
+  caption: 'One random sample of ten plants (first three and last two rows).'
+  columns: {id: Plant, subspecies: Subspecies, node: Node, protandry: Protandry, herkogamy: Herkogamy, petal_area: Petal area}
+  digits: 2
+- in: sampling_error
+  find: 'makeTable1(saw_hz_sample, parameters)'
+  title: 'Step 2: the estimates'
+  print: result
+  run: 'makePlot1(saw_hz_sample, saw_hz_pop, parameters) + .trait_panels("name") + labs(x = "Value in the sample", y = "Plants")'
+  size: 5.35 x 1.5
+  goal: Define sampling error
+  why: The code only calls two hidden helper functions, so there is nothing to learn from it. Its table comes back in the next step with one more column, so it prints there.
+- in: sampling_error
+  find: 'makeTable2(saw_hz_sample, parameters)'
+  title: 'Step 3: estimates and parameters'
+  print: result
+  run: |
+    makePlot2(saw_hz_sample, saw_hz_pop, parameters) + .trait_panels("name") + labs(x = "Value in the sample", y = "Plants")
+    makeTable2(saw_hz_sample, parameters)
+  size: 5.35 x 1.5
+  goal: Define sampling error and explain why it is unavoidable
+  why: This is the picture of sampling error. The code is again two hidden helpers.
+  caption: 'Each trait''s estimate from the sample, its true value in the population, and the difference as a share of the true value.'
+  columns: {name: Trait, estimate: Estimate, param: Parameter, diffs: Relative difference}
+  digits: 2
+
+# ---- 8.4 Non-independence ----
+- in: nonindependence
+  find: 'geom_jitter(aes(fill = petal_color), shape = 21, size = 2.4'
+  title: Pink flowers at one site, white at another
+  print: result
+  goal: Identify common sources of non-independence
+  why: Folded on the web, and it is all data preparation and plot styling. The figure carries the point.
+
+# ---- 12.5 Observational studies ----
+- in: observational_studies
+  find: '`pink Admix prop +/- 2 SE (n)` = pink'
+  title: Admixture by site and petal color
+  print: result
+  goal: Make meaningful comparisons in an observational study
+  why: Stratifying means reading across a row, so the table is what matters. Its code is hidden on the web.
+  columns: {Location: Field site, 'pink Admix prop +/- 2 SE (n)': Pink, 'white Admix prop +/- 2 SE (n)': White}

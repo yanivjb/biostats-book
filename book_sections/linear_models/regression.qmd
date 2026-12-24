@@ -1,4 +1,4 @@
-## • 13. Linear regression {.unnumbered #linear_regress}
+## 13.4 Linear regression {.unnumbered #linear_regress}
 
 ---
 format: html
@@ -22,6 +22,7 @@ library(kableExtra)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
   dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
@@ -211,18 +212,28 @@ More broadly, we cannot trust model predictions beyond the range of data we coll
 As seen previously, predictions of a linear model do not perfectly match the data. Again, the difference between observed, $y_i$, and expected, $\hat{y}_i$, values is the residual $e_i$. Try to estimate the residual of data point three (green point) in @fig-regression_1. 
 
 ```{r}
+#| eval: false
+#| code-fold: true
+ggplot(gc_rils|> mutate(i = 1:n()), 
+       aes(x = petal_area_mm, y = prop_hybrid))+
+    geom_smooth(method = "lm", se = FALSE)+
+    geom_point(aes(color = (i==3)))
+```
+
+```{r}
+#| echo: false
 #| label: fig-regression_1
 #| fig-height: 3.5
 #| message: false
 #| warning: false
-#| code-fold: true
 #| fig-cap: "A scatterplot showing the relationship between petal area and proportion hybrid seeds. The highlighted point in turquoise marks plant 3, used as an example in the residual calculation. This point’s vertical distance from the regression line represents its residual"
 #| fig-alt: "Scatterplot of proportion of hybrid seed (y-axis) against petal area in mm² (x-axis) for Clarkia plants. Black dots represent individual plants, and a blue line indicates the fitted linear regression. The green dot represents individual three, that you will investigate in more detail below."
 ggplot(gc_rils|> mutate(i = 1:n()), 
        aes(x = petal_area_mm, y = prop_hybrid))+
     geom_smooth(method = "lm", se = FALSE)+
         geom_point(aes(color = (i==3), size = (i == 3)))+
-        scale_size_manual(values = c(3,6))
+        scale_size_manual(values = c(2,5))+
+        scale_color_manual(values = c("black","turquoise3"))
 ```
 
 

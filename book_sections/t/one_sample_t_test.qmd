@@ -1,4 +1,4 @@
-## • 15. One sample t-test  {.unnumbered #one_sample_t_test}
+## 15.5 One sample t-test  {.unnumbered #one_sample_t_test}
 
 
 ```{r}
@@ -14,6 +14,7 @@ library(webexercises)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 
 ```
 
@@ -143,23 +144,21 @@ range_shift_summary <- range_shift |>
 #| code-fold: true
 #| column: margin
 #| code-summary: "Plotting $t_{30}$ and our t-value."
-#| fig-height: 4
+#| fig-height: 2.8
 #| label: fig-t30sig
 #| fig-cap: "The probability density function for a t-distribution with 30 degrees of freedom. The t-score is on the x-axis, and the probability density is on the y-axis. Dashed red lines show the value in our data."
 #| fig-alt: "The t-distribution with 30 degrees of freedom. The x-axis ranges from -8 to 8, with major ticks at -8, -4, 0, 4, and 8. The y-axis shows probability density. The curve is bell-shaped, centered at 0, and colored with a white fill and a black outline. Two dashed  vertical red lines go through the t value of 7.14 that we found in our data."
+#| fig-width: 3
 t_30 <- tibble(t = seq(-9,9,.005))|>
   mutate(prob_density = dt(x = t, df = 30))
 
 
 ggplot(t_30, aes(x = t, y = prob_density)) +
   geom_area(fill = "white", color = "black")+
-  labs(title = "Comparing our t to the t-distribution", 
+  labs(title = "Comparing our t\nto the t-distribution", 
        y = "Probability density")+
   scale_x_continuous(breaks = seq(-8,8,4))+
-  geom_vline(xintercept = c(-7.14,7.14), color = "red", linewidth = 1.2,linetype= 2)+
-  theme(axis.title = element_text(size = 21),
-        axis.text = element_text(size = 21), 
-        title = element_text(size = 19))
+  geom_vline(xintercept = c(-7.14,7.14), color = "red", linewidth = 0.9,linetype= 2)
 ```
 
 

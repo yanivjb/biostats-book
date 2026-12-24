@@ -1,5 +1,10 @@
-## • 19. Regression Summary {.unnumbered #regression_summary}
+## 19.8 Regression Summary {.unnumbered #regression_summary}
 
+
+```{r}
+#| include: false
+source("../../_plot_style.R")
+```
 
 ```{r}
 #| echo: false
@@ -92,7 +97,6 @@ data1 <- rils|>filter(petal_color == "pink",location == "GC")
 ggplot(data1, aes(x = visits, y = prop_hybrid))+
   geom_jitter(height = .015, width  = .015,size = 2.5,alpha = .4)+
   geom_smooth(method = "lm")+
-  theme_light()+
   labs(title = "Data 1")
 ```
 
@@ -210,8 +214,9 @@ Do not predict out of range!
 #| warning: false
 #| fig-cap: "Diagnostic plots for the linear model of proportion hybrid seed as a function of pollinator visits."
 #| fig-alt: "A four-panel diagnostic plot for a linear regression model. The panels show residuals versus fitted values, a normal Q-Q plot of standardized residuals, a scale-location plot, and residuals versus leverage."
+#| fig-height: 5
 library(ggfortify)
-autoplot(data_1_lm, label.size = 5, alpha = .6, label.repel = TRUE)
+autoplot(data_1_lm, label.size = 3.5, alpha = .6, label.repel = TRUE)
 ```
 
 
@@ -232,8 +237,8 @@ autoplot(data_1_lm, label.size = 5, alpha = .6, label.repel = TRUE)
 
 ```{r}
 #| column: page-right
-#| fig-width: 12
-#| fig-height: 3.5
+#| fig-width: 8
+#| fig-height: 2.4
 #| echo: false
 #| label: fig-decomp
 #| fig-cap: "Partitioning variation in a linear regression. Reflect on the meaning of these panels for the questions, below!"
@@ -244,10 +249,7 @@ a <- ggplot(mutate(data1, mean_hyb = mean(prop_hybrid)) ,
   geom_point(alpha = .8, size = 2) +
   geom_hline(aes(yintercept = mean_hyb)) +
   geom_segment(aes(xend = visits, yend = mean_hyb), color = "black", alpha = .5) +
-  labs( y = "Prop hybrid", x = "visits")+
-  theme(axis.text = element_text(size = 18),
-        axis.title = element_text(size = 25),
-        plot.title = element_text(size = 28))
+  labs( y = "Prop hybrid", x = "visits")
 
 b <- ggplot(mutate(augment(data_1_lm), mean_hyb = mean(prop_hybrid)), 
             aes(x = visits, y = prop_hybrid)) +
@@ -255,23 +257,16 @@ b <- ggplot(mutate(augment(data_1_lm), mean_hyb = mean(prop_hybrid)),
   geom_hline(aes(yintercept = mean_hyb)) +
   geom_segment(aes(xend = visits, y = .fitted, yend = mean_hyb), color = "black", alpha = .5) +
   geom_line(aes(y = .fitted),  color = "blue") + 
-  labs( y = "Prop hybrid", x = "visits")+
-  theme(axis.text = element_text(size = 18),
-        axis.title = element_text(size = 25),
-        plot.title = element_text(size = 28))
+  labs( y = "Prop hybrid", x = "visits")
 
 c <- ggplot(augment(data_1_lm), 
             aes(x = visits, y = prop_hybrid)) +
   geom_point(alpha = .8, size = 2) +
   geom_segment(aes(xend = visits, yend = .fitted), color = "black", alpha = .5) +
   geom_line(aes(y = .fitted), color = "blue") + 
-  labs(y = "Prop hybrid", x = "visits")+
-  theme(axis.text = element_text(size = 18),
-        axis.title = element_text(size = 25),
-        plot.title = element_text(size = 28))
+  labs(y = "Prop hybrid", x = "visits")
 
-a+c+b + plot_annotation(tag_levels = "A",) +plot_layout(axis_titles = "collect", axes = "collect_y") &
-  theme(plot.tag = element_text(size =25))
+a+c+b + plot_annotation(tag_levels = "A",) +plot_layout(axis_titles = "collect", axes = "collect_y")
 ```
 
 ::: exercises 

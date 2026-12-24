@@ -1,0 +1,607 @@
+-- Print edition (main book). Runs only with --profile print.
+-- 1. Turns the web "sticky note" boxes into coloured boxes in the PDF.
+-- 2. Removes web-only material: practice questions (they move to the activity
+--    book), chatbot tutors, "alternative formats" lines, games embeds.
+-- 3. Removes emoji (print fonts lack them) and references to figures that are
+--    dropped from print (listed in print/figures.yml).
+-- 4. Turns asides into footnotes, and sets QR codes beside the text they go with.
+--    Nothing is printed in the margin.
+
+-- web boxes -> print components (defined in print/typst/typst-show.typ)
+local NOTES = {note = "#note[", fyi = "#note[", protip = "#note[", learnmore = "#note[", warning = "#note(warning: true)["}
+local DEFS = {glossary = true, functions = true, packages = true}
+local DROP_DIVS = {tutor = true}
+
+local dropped, skip_video = {}, {}
+local function load_drops()
+  local f = io.open("print/figures.yml", "r")
+  if not f then return end
+  local section
+  for line in f:lines() do
+    section = line:match("^([%w%-]+):") or section
+    local lab = line:match("^%s*%-%s*([%w%-_]+)")
+    if lab and section == "drop" then dropped[lab] = true end
+    if lab and section == "skip-video" then skip_video[lab] = true end
+  end
+  f:close()
+end
+load_drops()
+
+-- section/figure id -> web page, for links to chapters that are not in print
+local SITE, pages, here = "https://yanivjb.github.io/biostats-book/", {}, {}
+do
+  local f = io.open("print/ids.tsv", "r")
+  if f then for line in f:lines() do local id, pg = line:match("^(%S+)\t(%S+)"); if id then pages[id] = pg end end; f:close() end
+end
+local function exists(path) local f = io.open(path, "r"); if f then f:close(); return true end end
+
+local function T(x) return pandoc.RawBlock("typst", x) end
+-- notes: lists don't break in awkward places
+local function note(div, open)
+  local short = #pandoc.utils.stringify(div) < 1300                         -- short notes stay on one page
+  local out = pandoc.List({T(short and open:gsub("^#note%(?(.-)%)?%[$", function(a) return "#note(" .. (a ~= "" and a .. ", " or "") .. "whole: true)[" end) or open)})
+  for _, b in ipairs(div.content) do
+    if b.t == "OrderedList" then                                           -- a page break falls between items, not inside one
+      for _, item in ipairs(b.content) do table.insert(item, 1, T("#keep[")); table.insert(item, T("]")) end
+      out:insert(b)
+    elseif b.t == "BulletList" and #pandoc.utils.stringify(b) < 900 then out:extend({T("#keep["), b, T("]")})
+    else out:insert(b) end
+  end
+  out:insert(T("]"))
+  return out
+end
+-- scenario and learning goals: the opening label ("Motivating Scenario:", "Learning Goals:") goes in a left column
+local function goals(div)
+  local rows = {}
+  local c, i = div.content, 2                                               -- "1." / bullets / "2.": the bullets belong to item 1
+  while i <= #c do
+    if c[i].t == "BulletList" and c[i - 1].t == "OrderedList" then
+      local l = c[i - 1].content; l[#l]:insert(c[i]); c:remove(i)
+      if c[i] and c[i].t == "OrderedList" then for _, item in ipairs(c[i].content) do l:insert(item) end; c:remove(i) end
+    else i = i + 1 end
+  end
+  for _, b in ipairs(div.content) do
+    local first = (b.t == "Para" or b.t == "Plain") and b.content[1]
+    if first and first.t == "Strong" then
+      local label, rest = pandoc.utils.stringify(first):match("^(Motivating Scenarios?):%s*(.*)$")
+      if not label then label, rest = pandoc.utils.stringify(first):match("^(Learning Goals?):%s*(.*)$") end
+      if label then
+        b.content:remove(1)
+        while b.content[1] and (b.content[1].t == "Space" or b.content[1].t == "SoftBreak" or b.content[1].t == "LineBreak") do b.content:remove(1) end
+        if rest ~= "" then b.content:insert(1, pandoc.Str(rest)); b.content:insert(2, pandoc.Space()) end
+        rows[#rows + 1] = {label = label, blocks = pandoc.List()}
+      end
+    elseif b.t == "BulletList" or b.t == "OrderedList" then                -- lists of whole bold sentences: plain type
+      local long = false
+      b:walk({Strong = function(x) if #pandoc.utils.stringify(x) > 40 then long = true end end})
+      if long then b = b:walk({Strong = function(x) return x.content end}) end
+    end
+    if #rows == 0 then rows[1] = {label = "", blocks = pandoc.List()} end
+    rows[#rows].blocks:insert(b)
+  end
+  local out = pandoc.List()
+  for i, r in ipairs(rows) do out:insert(T((i == 1 and "#goals([" or "], [") .. r.label .. "], [")); out:extend(r.blocks) end
+  out:insert(T("])"))
+  return out
+end
+-- glossary, packages, functions: "**Term**: meaning" -> two columns
+local function defs(div)
+  local out, entries = pandoc.List(), pandoc.List()                        -- a glossary written as paragraphs works like a list
+  for _, b in ipairs(div.content) do
+    if b.t == "Para" and b.content[1] and b.content[1].t == "Strong" then
+      local last = entries[#entries]
+      if last and last.t == "BulletList" then last.content:insert(pandoc.Blocks({b})) else entries:insert(pandoc.BulletList({pandoc.Blocks({b})})) end
+    else entries:insert(b) end
+  end
+  for _, b in ipairs(entries) do
+    if b.t ~= "BulletList" then out:insert(b)
+    else for _, item in ipairs(b.content) do
+      local inl, term, k = item[1].content, pandoc.List(), nil
+      if inl[1] and inl[1].t == "Code" then inl[1] = pandoc.Strong({inl[1]}) end
+      if inl[1] and inl[1].t == "Strong" then
+        local inner = pandoc.utils.stringify(inl[1])
+        if inner:match(":$") then
+          local c = inl[1].content; local last = c[#c]
+          if last.t == "Str" then last.text = last.text:gsub(":$", "") end
+          term:extend(c); k = 1
+        else for j = 2, math.min(7, #inl) do
+          if inl[j].t == "Str" and inl[j].text:match(":$") then
+            term:extend(inl[1].content); for m = 2, j - 1 do term:insert(inl[m]) end
+            local t = inl[j].text:gsub(":$", ""); if t ~= "" then term:insert(pandoc.Str(t)) end
+            k = j; break
+          end
+        end end
+        if not k then term:extend(inl[1].content); k = 1 end                -- "**Independent sample** A sample where ..."
+      end
+      if k then
+        for _ = 1, k do inl:remove(1) end
+        while inl[1] and inl[1].t == "Space" do inl:remove(1) end
+        out:extend({T("#def(["), pandoc.Plain(term), T("], [")}); out:extend(item); out:insert(T("])"))
+      else out:extend({T("#def([], [")}); out:extend(item); out:insert(T("])")) end
+    end end
+  end
+  return out
+end
+
+local function pointer(text)
+  return pandoc.RawBlock("typst", "#pointer[" .. text .. "]")
+end
+
+local main = {}
+function main.HorizontalRule() return {} end   -- web section dividers are too heavy in print
+function main.Div(div)
+  local cls = div.classes
+  local txt = pandoc.utils.stringify(div)
+  if txt:match("^%s*Alternative formats") then return {} end
+  if cls:includes("exercises") or cls:includes("webex-check") then
+    return pointer("Practice questions for this section are in the Activity Book.")
+  end
+  if cls:includes("cell-output-stdout") then return {} end  -- raw console output
+  for c, _ in pairs(DROP_DIVS) do if cls:includes(c) then return {} end end
+  if cls:includes("aside") then
+    return div.content
+  end
+  if cls:includes("motivation") then return goals(div) end
+  for c, open in pairs(NOTES) do if cls:includes(c) then return note(div, open) end end
+  for c, _ in pairs(DEFS) do if cls:includes(c) then return defs(div) end end
+  if cls:includes("result") then
+    div.content:insert(1, pandoc.RawBlock("typst", "#result[")); div.content:insert(pandoc.RawBlock("typst", "]"))
+    return div.content
+  end
+  if cls:includes("print-table") then
+    local cap, tab = nil, pandoc.List()
+    for _, b in ipairs(div.content) do if b.t == "Div" and b.classes:includes("table-caption") then cap = b else tab:insert(b) end end
+    local out = pandoc.List({pandoc.RawBlock("typst", "#captioned(stacked: " .. tostring(cls:includes("stacked")) .. ", [")})
+    out:insert(pandoc.Plain(pandoc.utils.blocks_to_inlines(cap.content))); out:insert(pandoc.RawBlock("typst", "], ["))
+    out:extend(tab); out:insert(pandoc.RawBlock("typst", "])"))
+    return out
+  end
+  if cls:includes("excerpt-note") then
+    return {pandoc.RawBlock("typst", "#excerpt-note["), pandoc.Plain(pandoc.utils.blocks_to_inlines(div.content)), pandoc.RawBlock("typst", "]")}
+  end
+  if cls:includes("grid") then
+    local out, n = pandoc.List(), 0
+    for _, c in ipairs(div.content) do if c.t == "Div" then
+      n = n + 1; out:insert(pandoc.RawBlock("typst", n == 1 and "([" or "), ([")); out:insert(c.content:remove(1))      -- first paragraph, then the rest,
+      out:insert(pandoc.RawBlock("typst", "], [")); out:extend(c.content); out:insert(pandoc.RawBlock("typst", "]"))        -- so columns line up
+    end end
+    out:insert(1, pandoc.RawBlock("typst", "#two-up(" .. n .. ", ")); out:insert(pandoc.RawBlock("typst", "))"))
+    return out
+  end
+end
+
+-- a video embedded with raw HTML: QR code beside the paragraph that follows it
+function main.RawBlock(el)
+  local id = el.format == "html" and el.text:match("youtube%.com/embed/([%w_%-]+)")
+  local qr = id and "print/qr/video-" .. id:lower() .. ".png"
+  if qr and exists(qr) then
+    return pandoc.Div({pandoc.Para({pandoc.Image({}, qr)}), pandoc.Para({pandoc.Str("Watch the video")})}, pandoc.Attr("", {"qr-note", "qr-next"}))
+  end
+end
+
+function main.Link(el)
+  local id = el.target:match("^#(.+)$")
+  if id and not here[id] and pages[id] then el.target = SITE .. pages[id] .. "#" .. id; return el end
+  if id and not here[id] then return el.content end
+end
+
+local function strip_emoji(s)
+  -- remove pictographs / dingbats / variation selectors
+  s = s:gsub("[\240][\159][\128-\191][\128-\191]", "")
+  s = s:gsub("\226[\152-\158][\128-\191]", "")
+  s = s:gsub("\239\184\143", "")
+  return s
+end
+function main.Str(el)
+  local t = strip_emoji(el.text)
+  if t ~= el.text then return pandoc.Str(t) end
+end
+
+-- References to figures that are not printed.
+--   "(@fig-x)" or "(see @fig-x)": the whole parenthesis goes.
+--   Anywhere else ("As @fig-x shows"): removing it would break the sentence, so it becomes a
+--   link to the figure on the website, and the build log asks for the sentence to be checked.
+local function is_dropped(el) return el.t == "Cite" and el.citations[1] and dropped[el.citations[1].id] end
+function main.Inlines(inl)
+  local out, i = pandoc.List(), 1
+  while i <= #inl do
+    local el = inl[i]
+    if not is_dropped(el) then out:insert(el)
+    else
+      local id, open, lead = el.citations[1].id, nil, ""
+      for j = #out, math.max(1, #out - 4), -1 do          -- look back for the opening bracket
+        lead = pandoc.utils.stringify(out[j]) .. lead
+        if out[j].t == "Str" and out[j].text:match("^%(") then open = j; break end
+        if out[j].t == "Str" and out[j].text:match("%)") then break end
+      end
+      local word = open and lead:lower():gsub("[%(%s%.,]", "")
+      local nxt = inl[i + 1]
+      if (word == "" or word == "see" or word == "seealso" or word == "eg" or word == "asin") and nxt and nxt.t == "Str" and nxt.text:match("^%)") then
+        while #out >= open do out:remove(#out) end
+        if #out > 0 and out[#out].t == "Space" then out:remove(#out) end
+        nxt.text = nxt.text:gsub("^%)", "")
+        local last = out[#out]
+        if last and pandoc.utils.stringify(last):match("[!?.]$") then nxt.text = nxt.text:gsub("^%.", "") end
+      else
+        io.stderr:write("PRINT CHECK: a sentence depends on ", id, ", which is not in print: \"",
+          pandoc.utils.stringify(inl):sub(1, 160), "\"\n")
+        out:insert(pandoc.Link({pandoc.Str("the"), pandoc.Space(), pandoc.Str("figure"), pandoc.Space(), pandoc.Str("online")}, SITE .. (pages[id] or "") .. "#" .. id))
+      end
+    end
+    i = i + 1
+  end
+  return out
+end
+
+-- drop whole sections that are web-only: chatbot tutor, games, practice questions
+local SECTION_DROP = {"chatbot", "[_%-]games$", "practice%-questions", "additional%-resources", "^another%-xkcd"}
+local function numbered(h, extra)
+  local inner = pandoc.write(pandoc.Pandoc({pandoc.Plain(h.content)}), "typst"):gsub("%s+$", "")
+  return pandoc.RawBlock("typst", (extra or "") .. "#heading(level: " .. h.level .. ")[" .. inner .. "] <" .. h.identifier .. ">")
+end
+local place_qr
+local function typ(x) return pandoc.RawBlock("typst", x) end
+local function qr_info(div)
+  local src
+  div:walk({Image = function(i) src = i.src:match("print/qr/[^/]+$") end})
+  return string.format('"%s", "%s"', src, pandoc.utils.stringify(div))
+end
+-- Put each QR code beside the paragraph it goes with (an animation's goes beside the caption),
+-- and small figures beside their captions.
+place_qr = function(blocks)
+  local flat = pandoc.List()
+  for _, b in ipairs(blocks) do                       -- lift QR notes out of their code cell
+    local note
+    if b.t == "Div" and not b.classes:includes("qr-note") then
+      b.content = b.content:filter(function(x)
+        if x.t == "Div" and x.classes:includes("qr-note") then note = x; return false end
+        return true
+      end)
+      if note and #b.content > 0 then note.classes:insert("qr-caption") end
+    end
+    if not (note and #b.content == 0) then flat:insert(b) end
+    if note then flat:insert(note) end
+  end
+  -- a small figure goes right after the paragraph that first mentions it
+  local i = 1
+  while i <= #flat do
+    local b = flat[i]
+    if b.t == "Div" and b.classes:includes("small-fig") then
+      local id, to = nil, i
+      for _, c in ipairs(b.classes) do id = c:match("^label%-(.+)$") or id end
+      for j = i + 1, math.min(i + 4, #flat) do
+        if flat[j].t == "Header" then break end
+        local cited = false
+        flat[j]:walk({Cite = function(c) if c.citations[1].id == id then cited = true end end})
+        if cited and flat[j].t == "Para" then to = j; break end
+      end
+      if to == i and flat[i - 1] and flat[i - 1].t == "Header" and flat[i + 1] and flat[i + 1].t == "Para" then to = i + 1 end
+      local before, after = flat[i - 1], flat[i + 1]     -- don't split "we must:" from its list
+      if to == i and before and before.t == "Para" and pandoc.utils.stringify(before):match(":%s*$")
+         and after and (after.t == "OrderedList" or after.t == "BulletList") then to = i - 1 end
+      local fig = pandoc.Div({typ("#side-caption["), b, typ("]")})
+      flat:remove(i); flat:insert(to, fig)
+      if to <= i then i = i + 1 end
+    else i = i + 1 end
+  end
+  local out, next_qr = pandoc.List(), nil
+  for _, b in ipairs(flat) do
+    if b.t == "Div" and b.classes:includes("qr-note") then
+      local prev = out[#out]
+      if b.classes:includes("qr-caption") then
+        out:remove(#out); out:extend({typ("#caption-qr(" .. qr_info(b) .. ")["), prev, typ("]")})
+      elseif prev and prev.t == "Para" and not b.classes:includes("qr-next") then
+        out:remove(#out); out:extend({typ("#beside-qr(" .. qr_info(b) .. ")["), prev, typ("]")})
+      else next_qr = b end
+    elseif next_qr and (b.t == "Para" or b.t == "Plain") then
+      out:extend({typ("#beside-qr(" .. qr_info(next_qr) .. ")["), b, typ("]")}); next_qr = nil
+    else out:insert(b) end
+  end
+  return out
+end
+
+-- Page breaks: drop empty cells (they let a heading drift away from its text) and keep a
+-- sentence on the same page as the result, list or table it introduces.
+local function has(b, kind)
+  local found = false
+  b:walk({[kind] = function() found = true end})
+  return found
+end
+local function short_list(b)
+  return (b.t == "BulletList" or b.t == "OrderedList") and #b.content <= 5 and #pandoc.utils.stringify(b) < 260
+end
+-- "*Step 8: ...*" at the start of a paragraph becomes its own line
+local function split_steps(blocks)
+  local out = pandoc.List()
+  for _, b in ipairs(blocks) do
+    local e = b.t == "Para" and b.content[1]
+    if e and e.t == "Emph" and pandoc.utils.stringify(e):match("^Step %d") and #b.content > 1 then
+      local rest = b.content; rest:remove(1)
+      if rest[1].t == "Str" and rest[1].text:match("^[.:]$") then e.content:insert(rest:remove(1)) end
+      while rest[1] and (rest[1].t == "Space" or rest[1].t == "SoftBreak") do rest:remove(1) end
+      out:insert(pandoc.Para({e})); if #rest > 0 then out:insert(pandoc.Para(rest)) end
+    else out:insert(b) end
+  end
+  return out
+end
+local function keep_together(blocks)
+  blocks = split_steps(blocks)
+  local full = blocks:filter(function(b)
+    if b.t ~= "Div" or b.identifier ~= "" or not b.classes:includes("cell") then return true end
+    local keep = false
+    b:walk({Image = function() keep = true end, Table = function() keep = true end, Para = function() keep = true end,
+            Plain = function() keep = true end, RawBlock = function() keep = true end, Div = function(d) if d.identifier ~= "" then keep = true end end,
+            CodeBlock = function() keep = true end})
+    return keep
+  end)
+  local function is_code(x) return x.t == "CodeBlock" or (x.t == "Div" and has(x, "CodeBlock")) end
+  for _, b in ipairs(full) do
+    if b.t == "Div" and b.classes:includes("cell") then
+      local c, new, i = b.content, pandoc.List(), 1
+      while i <= #c do                                     -- code and its one-line result share a panel
+        local n = c[i + 1]
+        if n and n.t == "Div" and n.content[1] and n.content[1].t == "RawBlock" and n.content[1].text == "#result[" and is_code(c[i]) then
+          new:extend({typ("#run(["), c[i], typ("], ["), n.content[2], typ("])")}); i = i + 2
+        elseif is_code(c[i]) and c[i + 1] and c[i + 1].t == "RawBlock" and c[i + 1].text == "#result[" and c[i + 3] then
+          new:extend({typ("#run(["), c[i], typ("], ["), c[i + 2], typ("])")}); i = i + 4
+        else new:insert(c[i]); i = i + 1 end
+      end
+      if #new > 1 and is_code(new[1]) then new:insert(2, typ("]")); new:insert(1, typ("#stay-code[")) end      -- code stays with its table
+      b.content = new
+    end
+  end
+  local out = pandoc.List()
+  for i, b in ipairs(full) do
+    local nxt, intro = full[i + 1], false
+    local step = b.t == "Para" and b.content[1] and b.content[1].t == "Emph" and pandoc.utils.stringify(b):match("^Step %d") and #pandoc.utils.stringify(b) < 160   -- "Step 5: ..."
+    local bare = b.t == "Div" and nxt and nxt.t == "Div" and b.classes:includes("cell") and has(b, "CodeBlock") and not has(b, "Table")
+      and has(nxt, "Table") and not has(nxt, "CodeBlock")                                                                  -- code, then its table
+    if (step and nxt) or bare then intro = true
+    elseif b.t == "Para" and nxt and #pandoc.utils.stringify(b) < (pandoc.utils.stringify(b):match(":%s*$") and 330 or 200) and not has(b, "Note") then
+      local result = false
+      if nxt.t == "Div" then nxt:walk({RawBlock = function(r) if (r.text:match("^#result") or r.text:match("^#captioned") or r.text:match("^#run")) then result = true end end, Table = function() result = true end, CodeBlock = function() result = true end}) end
+      intro = result or nxt.t == "Table" or (#pandoc.utils.stringify(b) < 120 and (nxt.t == "BulletList" or nxt.t == "OrderedList")) or (pandoc.utils.stringify(b):match(":%s*$") and (nxt.t == "BulletList" or nxt.t == "OrderedList"))
+    end
+    local head = b.t == "Para" and b.content[1] and b.content[1].t == "Strong" and #pandoc.utils.stringify(b) < 70
+    if head then for k = 2, #b.content do if b.content[k].t ~= "Space" and b.content[k].t ~= "SoftBreak" then head = false end end end
+    local all_emph = b.t == "Para" and #b.content == 1 and b.content[1].t == "Emph"
+    local in_display = out[#out] and out[#out].t == "RawBlock" and out[#out].text:match("^#display%-line")
+    if head and in_display then out:insert(b)
+    elseif all_emph and step then out:extend({typ("#step["), pandoc.Plain(b.content[1].content), typ("]")})
+    elseif all_emph and #pandoc.utils.stringify(b) > 160 then out:extend({typ("#extract["), pandoc.Para(b.content[1].content), typ("]")})   -- a sample write-up
+    elseif head then out:extend({typ("#subhead["), pandoc.Plain(b.content[1].content), typ("]")})               -- a line that is all bold is a small heading
+    elseif bare then out:extend({typ("#stay-code["), b, typ("]")})
+    elseif intro then out:extend({typ("#stay(indented: " .. tostring(full[i - 1] ~= nil and full[i - 1].t == "Para" and b.t == "Para" and not pandoc.utils.stringify(full[i - 1]):match("^Step %d")) .. ")["), b, typ("]")})
+    elseif short_list(b) then out:extend({typ("#keep["), b, typ("]")})
+    elseif b.t == "BulletList" or b.t == "OrderedList" then
+      out:extend({typ("#spaced(long: " .. tostring(#pandoc.utils.stringify(b) / #b.content > 170) .. ")["), b, typ("]")})
+    else out:insert(b) end
+  end
+  return out
+end
+
+function main.Pandoc(doc)
+  local blocks, skipping, level, shift, chapter, section = pandoc.List(), false, 0, 0, "", 0
+  for _, b in ipairs(doc.blocks) do
+    local raw = nil
+    if b.t == "Header" then
+      -- Structure: "9. Uncertainty" is the chapter; "9.1 Bootstrap" (or the older
+      -- "• 9. Bootstrap") and friends are its numbered sections; headings inside either one move down a level.
+      local txt = pandoc.utils.stringify(b.content)
+      if b.level == 1 then
+        local num = txt:match("^(%d+)%.")
+        local typed = txt:match("^(%d+%.%d+) ")
+        if typed or txt:match("^•") then
+          b.level, shift, section = 2, 1, section + 1
+          if typed then
+            b.content:remove(1); b.content:remove(1)
+            if typed ~= chapter .. "." .. section then
+              io.stderr:write("NUMBER CHECK: the web calls this " .. txt .. ", print makes it " .. chapter .. "." .. section .. "\n")
+            end
+          else while #b.content > 0 and not (b.content[1].t == "Str" and b.content[1].text:match("^%d+%.$")) do b.content:remove(1) end
+          if #b.content > 1 then b.content:remove(1); b.content:remove(1) end end   -- drop "• 9. "
+          raw = numbered(b)
+        elseif num then
+          shift, chapter, section = 1, num, 0
+          b.content:remove(1); if b.content[1] and b.content[1].t == "Space" then b.content:remove(1) end
+          raw = numbered(b, "#metadata(none) <chapter-end>\n#counter(footnote).update(0)\n#title-qr.update(none)\n#counter(heading).update(" .. (tonumber(num) - 1) .. ")\n")
+        end
+      else
+        b.level = b.level + shift
+        if not b.classes:includes("unnumbered") then b.classes:insert("unnumbered") end
+      end
+      if skipping and b.level <= level then skipping = false end
+      if b.identifier == "preface" then skipping, level = true, b.level end   -- pilot: web preface left out
+      if not skipping then
+        for _, p in ipairs(SECTION_DROP) do
+          if b.identifier:lower():match(p) then
+            skipping, level = true, b.level
+            if p == "practice%-questions" then
+              blocks:insert(pandoc.RawBlock("typst", "#pointer[See the Activity Book for this chapter's practice questions and puzzles.]"))
+            end
+            break
+          end
+        end
+      end
+    end
+    if raw and b.t == "Header" and b.level == 1 and exists("print/qr/code-" .. b.identifier .. ".png") then
+      raw.text = raw.text:gsub("#title%-qr%.update%(none%)", '#title-qr.update((pic: image("print/qr/code-' .. b.identifier .. '.png", width: 0.74in), label: "Code and data"))')
+    end
+    if not skipping then blocks:insert(raw or b) end
+  end
+  for i, b in ipairs(blocks) do
+    if b.t == "Plain" then blocks[i] = pandoc.Para(b.content) end            -- text wrapped in <article> is a paragraph too
+    if b.t == "Div" and b.classes:includes("in-place") then blocks[i] = pandoc.Div({typ("#in-place["), b, typ("]")}) end
+  end
+  blocks = place_qr(blocks)
+  blocks = keep_together(blocks)
+  blocks:insert(pandoc.RawBlock("typst", "#metadata(none) <chapter-end>\n#title-qr.update(none)"))   -- before the references
+  -- links to sections that were left out of print go to the website
+  blocks = pandoc.Blocks(blocks); local kept = {}
+  local function seen(text) for id in text:gmatch("<([%w][%w_%.:%-]*)>") do kept[id] = true end end
+  blocks:walk({Header = function(h) kept[h.identifier] = true end, Div = function(d) if d.identifier ~= "" then kept[d.identifier] = true end end,
+    Span = function(d) if d.identifier ~= "" then kept[d.identifier] = true end end,
+    Image = function(d) if d.identifier ~= "" then kept[d.identifier] = true end end, RawBlock = function(r) seen(r.text) end})
+  doc.blocks = blocks:walk({Link = function(l)
+    local id = l.target:match("^#(.+)$")
+    if id and not kept[id] then
+      if pages[id] then l.target = SITE .. pages[id] .. "#" .. id; return l end
+      return l.content
+    end
+  end})
+  return doc
+end
+
+-- Tables written in HTML in a chapter arrive as loose tags; read them back in as one table
+-- Asides become footnotes on the text they follow (an aside holding a picture stays in the text)
+local function last_text(b)
+  if b.t == "Para" or b.t == "Plain" then return b end
+  if (b.t == "BulletList" or b.t == "OrderedList") and #b.content > 0 then
+    local item = b.content[#b.content]
+    return #item > 0 and last_text(item[#item]) or nil
+  end
+end
+local function add_note(text, notes)
+  local c = text.content
+  while #c > 0 and (c[#c].t == "Space" or c[#c].t == "SoftBreak") do c:remove(#c) end
+  for _, n in ipairs(notes) do c:insert(pandoc.Note(n)) end
+end
+local function is_text_aside(b)
+  if b.t ~= "Div" or not b.classes:includes("aside") then return false end
+  local pic = false
+  b:walk({Image = function() pic = true end, Table = function() pic = true end})
+  return not pic
+end
+local function run_on(blocks)
+  local all = pandoc.List()
+  local function add(inl) if #inl > 0 then if #all > 0 then all:insert(pandoc.Space()) end; all:extend(inl) end end
+  local flat = false
+  for _, b in ipairs(blocks) do if b.t == "BulletList" or b.t == "BlockQuote" then flat = true end end
+  if not flat then return blocks end
+  for _, b in ipairs(blocks) do
+    if b.t == "BulletList" then for _, item in ipairs(b.content) do add(pandoc.utils.blocks_to_inlines(item, {pandoc.Space()})) end
+    elseif b.t == "BlockQuote" then
+      local q = pandoc.utils.blocks_to_inlines(b.content, {pandoc.Space()}):filter(function(x) return x.t ~= "LineBreak" and x.t ~= "RawInline" end)
+      if #all > 0 then all:insert(pandoc.LineBreak()) end; all:extend(q)
+    elseif b.t == "Para" or b.t == "Plain" then add(b.content) end
+  end
+  return {pandoc.Para(all:filter(function(x) return x.t ~= "RawInline" end))}
+end
+local function asides_to_footnotes(blocks)
+  local out, waiting = pandoc.List(), {}
+  for _, b in ipairs(blocks) do
+    if is_text_aside(b) then b.content = run_on(b.content) end
+    if is_text_aside(b) and not pandoc.utils.stringify(b):match("%w") then     -- nothing in it
+    elseif is_text_aside(b) then
+      local target
+      for i = #out, 1, -1 do
+        if out[i].t == "Header" then break end
+        target = last_text(out[i]); if target then break end
+      end
+      if target then add_note(target, {b.content}) else waiting[#waiting + 1] = b.content end
+    else
+      out:insert(b)
+      if #waiting > 0 and last_text(b) then add_note(last_text(b), waiting); waiting = {} end
+    end
+  end
+  return out
+end
+
+local html_captions = {}
+do
+  local f = io.open("print/html-captions.tsv", "r")
+  if f then for line in f:lines() do local a, b = line:match("^(.-)\t(.+)$"); if a then html_captions[a] = b end end; f:close() end
+end
+local tables = {}
+-- side-by-side columns on the web stay side by side; tables inside them carry the caption on top
+function tables.Div(d)
+  if d.classes:includes("grid") then
+    return d:walk({Div = function(x) if x.classes:includes("print-table") then x.classes:insert("stacked"); return x end end})
+  end
+end
+function tables.Blocks(blocks)
+  -- an embedded video that is skipped in print goes together with its caption
+  local i = 1
+  while i <= #blocks do
+    local b = blocks[i]
+    local id = b.t == "RawBlock" and b.text:match("youtube%.com/embed/([%w_%-]+)")
+    if id and skip_video[id] then
+      local first, last = i, i
+      while first > 1 and blocks[first].t == "RawBlock" and not blocks[first].text:match("<figure") do first = first - 1 end
+      while last < #blocks and not (blocks[last].t == "RawBlock" and blocks[last].text:match("</figure>")) and last < i + 8 do last = last + 1 end
+      if blocks[first].t ~= "RawBlock" then first = i end
+      for _ = first, last do blocks:remove(first) end
+    else i = i + 1 end
+  end
+  blocks = asides_to_footnotes(blocks)
+  local out, html = pandoc.List(), nil
+  for _, b in ipairs(blocks) do
+    if not html and b.t == "RawBlock" and b.format == "html" and b.text:match("^%s*<table") then html = "" end
+    if html then
+      html = html .. (b.t == "RawBlock" and b.text or pandoc.write(pandoc.Pandoc({b}), "html"))
+      if b.t == "RawBlock" and b.text:match("</table>") then
+        html = html:gsub("#d3f8d3", "#e4ecd8"):gsub("#f8d3d3", "#f6dfe3")          -- print palette
+        local blocks_in, cap = pandoc.read(html, "html").blocks, nil
+        for find, text in pairs(html_captions) do if html:find(find, 1, true) then cap = text end end
+        if cap then
+          blocks_in:insert(pandoc.Div(pandoc.read(cap, "markdown").blocks, pandoc.Attr("", {"table-caption"})))
+          out:insert(pandoc.Div(blocks_in, pandoc.Attr("", {"print-table", "stacked"})))
+        else out:extend(blocks_in) end
+        html = nil
+      end
+    else out:insert(b) end
+  end
+  return out
+end
+-- a paragraph the web sets in very large type stays a display line in print
+local display = {}
+function display.BlockQuote(q)
+  local c = q.content; local by = c[#c]
+  if #c > 1 and by.t == "Para" and #pandoc.utils.stringify(by) < 140 and pandoc.utils.stringify(by):sub(1, 1) ~= '"' and pandoc.utils.stringify(by):sub(1, 3) ~= "\226\128\156" then
+    by.content = by.content:filter(function(x) return x.t ~= "LineBreak" and x.t ~= "RawInline" end)
+    c[#c] = pandoc.RawBlock("typst", "#quote-by[")
+    c:insert(pandoc.Plain(by.content)); c:insert(pandoc.RawBlock("typst", "]"))
+    return q
+  end
+end
+-- a small fraction inside a sentence is set on the line, a/b, so it can't run into the lines around it
+function display.Math(m)
+  if m.mathtype ~= "InlineMath" then return end
+  local t = m.text:gsub("\\frac(%b{})(%b{})", function(a, b)
+    a, b = a:sub(2, -2), b:sub(2, -2)
+    if (a .. b):match("[%+%-=]") then return nil end
+    return a .. "/" .. b
+  end)
+  if t ~= m.text then m.text = t; return m end
+end
+function display.Header(h) if pandoc.utils.stringify(h):match("^Links to:") then return {} end end     -- web menu, read as a heading
+function display.Para(p)
+  if pandoc.utils.stringify(p):match("^Links to:%s*Summary") then return {} end                       -- web menu
+  local big = false
+  for _, x in ipairs(p.content) do
+    if x.t == "Span" and tonumber((x.attributes.style or ""):match("font%-size:%s*(%d+)px") or 0) >= 30 then big = true end
+  end
+  if big then return {pandoc.RawBlock("typst", "#display-line["), p, pandoc.RawBlock("typst", "]")} end
+end
+-- even spacing in lists: short items are set tight
+local function tighten(l)
+  local n = 0
+  for _, item in ipairs(l.content) do n = n + #pandoc.utils.stringify(item) end
+  if n / #l.content > 170 then                                              -- long items: space between them
+    for _, item in ipairs(l.content) do for i, b in ipairs(item) do if b.t == "Plain" then item[i] = pandoc.Para(b.content) end end end
+    return l
+  end
+  for _, item in ipairs(l.content) do for i, b in ipairs(item) do if b.t == "Para" then item[i] = pandoc.Plain(b.content) end end end
+  return l
+end
+tables.BulletList, tables.OrderedList = tighten, tighten
+function tables.Span(el)
+  if (el.attributes.style or ""):match("font%-size") then return el.content end
+end
+
+local collect = {
+  Header = function(el) here[el.identifier] = true end,
+  Div = function(el) if el.identifier ~= "" then here[el.identifier] = true end end,
+  Image = function(el) if el.identifier ~= "" then here[el.identifier] = true end end,
+}
+return {display, tables, collect, main}

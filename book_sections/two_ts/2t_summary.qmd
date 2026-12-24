@@ -1,4 +1,4 @@
-## • 16. Two t Summary {.unnumbered #2t_summary}
+## 16.7 Two t Summary {.unnumbered #2t_summary}
 
 
 ---
@@ -20,6 +20,7 @@ library(infer)
 library(ggplot2)
 library(DT)
 
+source("../../_plot_style.R")
 ```
 
 
@@ -140,13 +141,13 @@ library(patchwork)
 A <- ggplot(frogs|>mutate(t = "both treatments"), aes( x = hatched_eggs)) +
     geom_histogram(bins = 16, color = "white")  +
     facet_wrap(~t)+
-    theme( strip.text = element_text(size = 18))
+    scale_x_continuous(breaks = c(0,500))
 
 B <- ggplot(frogs, aes( x = hatched_eggs, fill = treatment)) +
     geom_histogram(bins = 16, color = "white")  +
     facet_wrap(~treatment)+
-  theme(legend.position = "none",
-        strip.text = element_text(size = 18))
+    scale_x_continuous(breaks = c(0,500))+
+  theme(legend.position = "none")
 
 A + B  + 
   plot_layout(widths = c(1,2))+

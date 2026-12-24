@@ -1,4 +1,4 @@
-## • 14. Is It Normal?  {.unnumbered #is_it_normal}
+## 14.4 Is It Normal?  {.unnumbered #is_it_normal}
 
 
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
@@ -43,7 +43,7 @@ library(readr)
 library(stringr)
 library(shinylive)
 library(tidyr)
-#source("../../_common.R") 
+source("../../_plot_style.R")
 
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
@@ -252,64 +252,45 @@ These examples are a bit extreme. Over the course of the book, we'll get practic
 
 ```{r}
 #| echo: false
-a <- ggplot(iris, aes(x = Petal.Length)) + geom_histogram(bins = 20)+labs(title = "\nA) All Iris petal lengths")+
-  theme(axis.title = element_text(size = 18),
-        axis.text = element_text(size = 14))
-b <- ggplot(iris, aes(x = Petal.Length)) + geom_density(fill = "grey")+labs(title = "\nB) All Iris petal lengths")+
-  theme(axis.title = element_text(size = 18),
-        axis.text = element_text(size = 14))
+a <- ggplot(iris, aes(x = Petal.Length)) + geom_histogram(bins = 20)+labs(title = "\nA) All Iris petal lengths")
+b <- ggplot(iris, aes(x = Petal.Length)) + geom_density(fill = "grey")+labs(title = "\nB) All Iris petal lengths")
 c <- ggplot(iris, aes(sample = Petal.Length)) + geom_qq() + geom_qq_line()+labs(title = "\nC) All Iris petal lengths")+   
   labs(x = "Theoretical quantiles",
-       y = "Observed petal length")+
-  theme(axis.title = element_text(size = 18),
-        axis.text = element_text(size = 14))
-d <- ggplot(iris, aes(x = Petal.Length)) + stat_ecdf()+labs(title = "\nD) All Iris petal lengths")+
-  theme(axis.title = element_text(size = 18),
-        axis.text = element_text(size = 14))
+       y = "Observed petal length")
+d <- ggplot(iris, aes(x = Petal.Length)) + stat_ecdf()+labs(title = "\nD) All Iris petal lengths")
 
 ```
 
 
 
 
-```{r} 
+```{r}
 #| label: fig-msleepqq
 #| fig-cap: "**A-D.** The distribution of petal lengths for the combined iris dataset. The histogram and density plot clearly show a bimodal distribution with two distinct groups, which causes the points on the QQ plot to form an S-curve rather than a straight line. **E-H.** The distribution of mammal body weights. All four plots reveal a strong right-skew, characteristic of an exponential-like distribution. This is seen in the L-shaped histogram, the long right tail of the density plot, and the pronounced upward curve of the points in the QQ plot." 
 #| fig-alt: "A multi-panel figure showing two datasets visualized in four different ways. The columns are labeled Histogram, Density Plot, QQ Plot, and CDF. The top row shows \"All iris petal lengths,\" which has a bimodal (two-humped) distribution. The bottom row shows \"Mammal body weights,\" which has a highly right-skewed distribution, with most data clustered near zero and a long tail extending to the right."
-#| fig-height: 6
-#| fig-width: 12
+#| fig-height: 5.6
+#| fig-width: 10
 #| echo: false
 #| message: false 
 #| warning: false
 #| column: page-right
 library(patchwork)
-a1 <- ggplot(msleep, aes(x = bodywt)) + geom_histogram(bins = 20)+labs(title = "\n E) Mammal body weights")+
-  theme(axis.title = element_text(size = 18),
-        axis.text = element_text(size = 14))
-b1 <- ggplot(msleep, aes(x = bodywt))+ geom_density(fill = "grey")+labs(title = "\n F) Mammal body weights")+
-  theme(axis.title = element_text(size = 18),
-        axis.text = element_text(size = 14))
+a1 <- ggplot(msleep, aes(x = bodywt)) + geom_histogram(bins = 20)+labs(title = "\n E) Mammal body weights")
+b1 <- ggplot(msleep, aes(x = bodywt))+ geom_density(fill = "grey")+labs(title = "\n F) Mammal body weights")
 c1 <- ggplot(msleep, aes(sample = bodywt))+ geom_qq() + geom_qq_line()+labs(title = "\n G) Mammal body weights")+   
   labs(x = "Theoretical quantiles",
-       y = "Observed body weight")+
-  theme(axis.title = element_text(size = 18),
-        axis.text = element_text(size = 14))
-d1 <- ggplot(msleep, aes(x = bodywt)) + stat_ecdf()+labs(title = "\nH) Mammal body weights")+
-  theme(axis.title = element_text(size = 18),
-        axis.text = element_text(size = 14))
+       y = "Observed body weight")
+d1 <- ggplot(msleep, aes(x = bodywt)) + stat_ecdf()+labs(title = "\nH) Mammal body weights")
 
-col1_label <- ggplot() + labs(title = "Histogram") + theme_void() + 
-    theme(plot.title = element_text(hjust = 0.5, size = 22, face = "bold"))
+col1_label <- ggplot() + labs(title = "Histogram") + theme_void()+ theme(plot.title = element_text(face = "bold", size = 14))
 
-col2_label <- ggplot() + labs(title = "Density Plot") + theme_void() + 
-    theme(plot.title = element_text(hjust = 0.5, size = 22, face = "bold"))
+col2_label <- ggplot() + labs(title = "Density Plot") + theme_void()+ theme(plot.title = element_text(face = "bold", size = 14))
 
-col3_label <- ggplot() + labs(title = "QQ Plot") + theme_void() + 
-    theme(plot.title = element_text(hjust = 0.5, size = 22, face = "bold"))
+col3_label <- ggplot() + labs(title = "QQ Plot") + theme_void()+ theme(plot.title = element_text(face = "bold", size = 14))
 
-col4_label <- ggplot() + labs(title = "CDF") + theme_void() + 
-    theme(plot.title = element_text(hjust = 0.5, size = 22, face = "bold"))
+col4_label <- ggplot() + labs(title = "CDF") + theme_void()+ theme(plot.title = element_text(face = "bold", size = 14))
 
 
-col1_label+ col2_label +col3_label+col4_label+ a+b+c+d +a1+b1+c1+d1 +plot_layout(ncol=4,nrow=3,heights = c(1, 10, 10) )
+col1_label+ col2_label +col3_label+col4_label+ a+b+c+d +a1+b1+c1+d1 +plot_layout(ncol=4,nrow=3,heights = c(1, 10, 10) ) &
+  theme(axis.title = element_text(size = rel(.85)))
 ```

@@ -1,4 +1,4 @@
-### • 5. Summarizing Data: Code {.unnumbered #summarizing_data_script}
+### Summarizing Data: Code {.unnumbered #summarizing_data_script}
 
 
 ::: {style="font-size: 0.85em; color: #6b7280; margin-top: 0.8em; margin-bottom: 0em;"}
@@ -24,6 +24,7 @@ library(kableExtra)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 include_graphics("https://www.r-project.org/Rlogo.png")
 ```
 
@@ -75,7 +76,8 @@ ggplot(gc_visits, aes(x = visits))+
 ```{r}
 #| echo: false
 #| column: margin
-#| fig-height: 8
+#| fig-height: 4
+#| fig-width: 3
 ###--------------------------
 ### Load Packages
 library(dplyr)
@@ -100,15 +102,11 @@ gc_visits <- ril_data            |>
 ### Visualize before you summarize
 # Boxplot
 a<-ggplot(gc_visits, aes(x = location, y = visits))+
-  geom_boxplot()+
-  theme(axis.title = element_text(size=30),
-        axis.text = element_text(size=25))
+  geom_boxplot()
 
 # histogram
 b<-ggplot(gc_visits, aes(x = visits))+
-  geom_histogram(binwidth = 0.15, color = "white") +
-  theme(axis.title = element_text(size=30),
-        axis.text = element_text(size=25))
+  geom_histogram(binwidth = 0.15, color = "white")
 
 a / b + plot_annotation(tag_levels = 'A')
 ```

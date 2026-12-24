@@ -18,6 +18,7 @@ library(ggrepel)
 library(ggeffects)
 library(DT)
 library(gt)
+source("../_plot_style.R")
 ```
 
 ### Try this chapter’s games {#extra-26-games}
@@ -153,6 +154,9 @@ DT::datatable(lizard_runs, options = list(pageLength = 5, lengthMenu = c(5, 25, 
 ##### An ANOVA perspective
 
 ```{r}
+#| fig-height: 3.6
+#| fig-width: 10
+#| column: page-right
 ggplot(lizard_runs, aes(x = factor(lizard), y = speed, group = lizard)) +
   geom_point()+
   geom_line()
@@ -302,6 +306,8 @@ For mixed models (below), people often report two versions of $R^2$: a "marginal
 #| label: fig-shrinkage
 #| fig-cap: "**Thinking about random effects.** Each group (green curves) draws its own true mean from a single population distribution (blue) with overall mean $\\mu$ and standard deviation $\\sigma$. A random-effects model estimates $\\mu$ and $\\sigma$ rather than each group's mean separately. Because extreme group means are unlikely under this distribution, the model pulls (\"shrinks\") each group's estimate toward $\\mu$."
 #| fig-alt: "Diagram of a random-effects model. On top, a wide blue bell curve labeled 'population mean μ', with a dashed vertical line at its center and a dashed horizontal line marked σ showing its spread. Below, six narrower green bell curves of different widths sit at different positions along a horizontal axis. Some overlap near the center and two are far out on either side. An arrow runs from each green curve up to the blue curve's axis, and the arrows tilt slightly toward the center."
+#| fig-width: 3
+#| fig-height: 2.6
 library(ggplot2)
 library(dplyr)
 library(tidyr)
@@ -337,21 +343,21 @@ ggplot() +
               outline.type = "upper") +
   # baselines + tick marks
   annotate("segment", x = -3.2, xend = 3.2, y = c(0, top_y), yend = c(0, top_y)) +
-  geom_segment(data = crossing(ticks, base = c(0, top_y)),linewidth = 2,
+  geom_segment(data = crossing(ticks, base = c(0, top_y)),linewidth = 0.9,
                aes(x = x, xend = x, y = base - 0.04, yend = base + 0.04)) +
   # mu: dashed line + label
-  annotate("segment", x = mu, xend = mu, y = top_y,linewidth = 2,
+  annotate("segment", x = mu, xend = mu, y = top_y,linewidth = 0.9,
            yend = top_y + dnorm(0) * 2.2, linetype = "dashed", colour = "#2b6a99") +
   # sigma: dashed horizontal line at one SD + label
   annotate("segment", x = mu, xend = mu + sigma,
            y = top_y + dnorm(1) * 2.2, yend = top_y + dnorm(1) * 2.2,
            linetype = "dashed", colour = "#2b6a99") +
   annotate("point", x = c(mu, mu + 0.55), y = c(top_y + 1.12, top_y + 0.68),
-           shape = 21, size = 15, fill = c("#cfe6f5", "white"), colour = "#2b6a99") +
+           shape = 21, size = 1.8, fill = c("#cfe6f5", "white"), colour = "#2b6a99") +
   annotate("text", x = c(mu, mu + 0.55), y = c(top_y + 1.12, top_y + 0.68),
-           label = c("mu", "sigma"), parse = TRUE, size = 8.5) +
+           label = c("mu", "sigma"), parse = TRUE, size = 4) +
   annotate("text", x = mu - 0.3, y = top_y + 1.12, label = "population mean",
-           hjust = 1, size = 8.5, family = "serif") +
+           hjust = 1, size = 4, family = "serif") +
   # arrows: each group mean comes from the population distribution
   geom_segment(data = groups,
                aes(x = mean, xend = mean * 0.85, y = 0.95, yend = top_y - 0.1),
@@ -403,6 +409,9 @@ rand_predicted_means <- lizard_runs_rand |>
  
 ```{r}
 #| label: fig-lizardshrink
+#| fig-height: 3.6
+#| fig-width: 10
+#| column: page-right
 bind_rows(fixed_predicted_means, rand_predicted_means)       |>
   mutate(lizard = fct_reorder(lizard, .fitted, .fun = mean)) |>
   ggplot(aes(x = lizard, y = .fitted, color = effect)) +
@@ -489,7 +498,7 @@ anova(selenium_lm1)
 ```{r}
 #| message: false
 ggplot(selenium, aes(x = Log_Water_Se, y = Log_fish_Se, label = Lake)) +
-  geom_point(aes(color = Lake), alpha = .5, size = 3) +
+  geom_point(aes(color = Lake), alpha = .5) +
   geom_smooth(method = "lm")
 ```
 
@@ -499,7 +508,7 @@ That would be a big mistake – as each fish is not independent. There could be 
 #| message: false
 bind_cols( selenium , augment(selenium_lm1) |>  dplyr::select(.resid)) |>
   ggplot(aes(x = Lake, y = .resid, color = Lake)) +
-  geom_jitter(width = .2, size = 3, alpha =.6, show.legend = FALSE)+
+  geom_jitter(width = .2, alpha =.6, show.legend = FALSE)+
   geom_hline(yintercept = 0, color = "red")+
   stat_summary(data = . %>% group_by(Lake) %>% mutate(n = n()) %>% dplyr::filter(n>1), color = "black")
 ```
@@ -604,8 +613,8 @@ selenium_predictions
 #| code-fold: true
 #| code-summary: "Show plotting code"
 plot(selenium_predictions)+
-  geom_jitter(data = selenium, aes(x = Log_Water_Se , y= Log_fish_Se, color = Lake), alpha = .4, size = 3,height = 0, width  = .02)+
-  scale_color_manual(values = scales::hue_pal()(9))+
+  geom_jitter(data = selenium, aes(x = Log_Water_Se , y= Log_fish_Se, color = Lake), alpha = .6, size = 2.2,height = 0, width  = .02)+
+  scale_color_manual(values = scales::hue_pal(l = 50)(9))+
   labs(color = "Lake")
 ```
 
@@ -619,7 +628,7 @@ We can now see that by modeling Lake as a random effect, the residuals no longer
 #| code-summary: "Show plotting code"
 bind_cols( selenium , broom.mixed::augment(selenium_lme) |> dplyr::select(.resid)) |>
   ggplot(aes(x = Lake, y = .resid, color = Lake)) +
-  geom_jitter(width = .2, size = 3, alpha =.6, show.legend = FALSE)+
+  geom_jitter(width = .2, alpha =.6, show.legend = FALSE)+
   geom_hline(yintercept = 0, color = "red")+
   stat_summary(data = . %>% group_by(Lake) %>% mutate(n = n()) %>% dplyr::filter(n>1),color = "black")
 ```
@@ -653,13 +662,12 @@ First I looked at the data (a), and thought that taking the square root of age w
 
 ```{r}
 #| echo: false
-#| fig-width: 10
-#| fig-height: 3.5
-lob_a <- ggplot(Loblolly, aes(x = age, y = height, color = Seed)) +
+#| fig-height: 2.4
+lob_a <- ggplot(Loblolly, aes(x = age, y = height, color = Seed)) + scale_color_viridis_d(end = .75) +
   geom_line() + theme(legend.position = "none")
-lob_b <- ggplot(Loblolly, aes(x = sqrt(age), y = height, color = Seed)) +
+lob_b <- ggplot(Loblolly, aes(x = sqrt(age), y = height, color = Seed)) + scale_color_viridis_d(end = .75) +
   geom_line() + theme(legend.position = "none")
-lob_c <- ggplot(filter(Loblolly, age > 3), aes(x = sqrt(age), y = height, color = Seed)) +
+lob_c <- ggplot(filter(Loblolly, age > 3), aes(x = sqrt(age), y = height, color = Seed)) + scale_color_viridis_d(end = .75) +
   geom_line() + theme(legend.position = "none")
 plot_grid(lob_a, lob_b, lob_c, ncol = 3, labels = c("a", "b", "c"))
 ```

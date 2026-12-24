@@ -1,4 +1,4 @@
-## • 13. Two predictors {.unnumbered}
+## 13.5 Two predictors {.unnumbered}
 
 ---
 format: html
@@ -41,6 +41,7 @@ library(kableExtra)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
   dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
@@ -152,16 +153,17 @@ augmented_data <- lm(prop_hybrid ~ petal_color + petal_area_mm, data = gc_rils)|
   rename(i = .rownames) 
 
 augmented_data |>
-    ggplot(aes(x = petal_area_mm, y = prop_hybrid, color = petal_color))+
-    geom_point(size = 3, alpha = .7)+
-    geom_smooth(data = augmented_data, aes(y = .fitted),method = "lm")+
-  geom_text(data = slice(gc_rils,3), label = "x", color = "red",size = 12)+
-  geom_text(data = slice(gc_rils,1), label = "x", color = "black",size = 12)+
-  theme_dark()+
+    ggplot(aes(x = petal_area_mm, y = prop_hybrid, group = petal_color))+
+    geom_point(aes(fill = petal_color), shape = 21, size = 2.2, color = "grey30")+
+    geom_smooth(data = augmented_data, aes(y = .fitted), method = "lm", color = "grey30", linewidth = 2.2)+  # a dark edge,
+    geom_smooth(data = augmented_data, aes(y = .fitted, color = petal_color), method = "lm", linewidth = 1.2)+  # so the white line shows
+  geom_text(data = slice(gc_rils,3), label = "x", color = "red",size = 8)+
+  geom_text(data = slice(gc_rils,1), label = "x", color = "black",size = 8)+
   scale_color_manual(values = c("pink","white"))+
-  annotate(geom = "text", x = c(115,105), y = c(.5,.2), 
-           label = c("pink\npetals", "white\npetals"),size = 6,
-           color = c("pink","white"))+
+  scale_fill_manual(values = c("pink","white"))+
+  annotate(geom = "label", x = c(115,105), y = c(.5,.2), 
+           label = c("pink\npetals", "white\npetals"),size = 4,
+           fill = c("pink","white"))+
   coord_cartesian(xlim  =c(25, 125))+
   labs(x = "Petal area (mm^2)", y = "Proportion of hybrid seed")  +
   theme(legend.position = "none")

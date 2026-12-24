@@ -1,0 +1,488 @@
+# Answers {.unnumbered}
+
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 8. Intro to Sampling")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("##########D######", "###POPULATION####", "##########S######", "##########T######", "##S##N#P##R#ERROR", "#LARGE#A#BIAS####", "##M##S#R##B#T####", "REPEAT#A##UNITS#R", "##L####M##T#M###A", "PSEUDOREPLICATION", "#######T##O#T###D", "#NONINDEPENDENT#O", "#######R########M",), ("4-12": 6, "5-9": 8, "0-10": 1, "11-1": 13, "9-0": 12, "4-7": 5, "7-16": 11, "1-3": 2, "4-2": 3, "5-1": 7, "4-5": 4, "7-10": 10, "7-0": 9), size: 0.147in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("CENSUSNAMARFECCHEAMPLESUSRANYEVRSBNTDELEAIIOCOMS", 8, ((0,1,2,3,4,5,), (14,15,7,6,13,12,), (11,10,9,8,16,), (25,26,27,36,45,46,), (47,39,38,37,44,35,42,43,34,33,41,40,32,), (24,17,18,19,20,29,), (22,23,31,30,21,28,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"CENSUS, CHANCE, FRAME, RANDOM, SELECTIONBIAS, SAMPLE, SURVEY"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"Signs of sampling error, rather than systematic bias:"* #"DIFFERENT SAMPLE MEANS, RANDOM FLUCTUATION, REPEATED NEW SAMPLES, STANDARD ERROR"] #linebreak()
+#text(size: 8.5pt)[*#"Ways to sample the wrong population:"* #"SURVIVORS ONLY, ROAD-SIDE PLANTS, CONVENIENCE SAMPLE, DAYTIME FROGS ONLY"] #linebreak()
+#text(size: 8.5pt)[*#"The apparent sample size is misleading:"* #"SAME FROG TEN TIMES, SIBLINGS IN ONE NEST, FISH FROM ONE POND, LEAVES FROM ONE PLANT"] #linebreak()
+#text(size: 8.5pt)[*#"A census rather than a sample:"* #"ALL PONDS ENUMERATED, EVERY FLOWER COUNTED, COMPLETE POPULATION, NO INDIVIDUAL LEFT OUT"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+```
+
+
+
+**Q1**&nbsp;B &ensp; **Q2**&nbsp;A &ensp; **Q3**&nbsp;A,&nbsp;D &ensp; **Q4**&nbsp;B &ensp; **Q5**&nbsp;A &ensp; **Q7**&nbsp;D &ensp; **Q8**&nbsp;C &ensp; **Q9**&nbsp;C &ensp; **Q10**&nbsp;E;&nbsp;E &ensp; **Q11**&nbsp;C;&nbsp;A &ensp; **Q12**&nbsp;2622 &ensp; **Q13**&nbsp;2037 &ensp; **Q14**&nbsp;NA
+
+
+**Q14** *Answer*
+
+
+This is the entire population. We have a parameter known without sampling error, so there is not a standard error.
+
+
+
+```{=typst}
+]
+```
+
+
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 9. Uncertainty")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("#REPLICATE##", "R##E########", "E##R###C##P#", "PRECISION#O#", "S##E###N##P#", "#B#N#I#F##U#", "#O#T#N#I##L#", "#O#I#T#DATA#", "#T#L#E#E##T#", "#S#E#R#N##I#", "#T###V#C##O#", "#REPLACEMENT", "#A###L##E###", "#P#S####D###", "###I###BIAS#", "###Z####A###", "UNCERTAINTY#",), ("5-1": 7, "11-1": 10, "5-5": 8, "3-0": 6, "16-0": 14, "0-3": 2, "0-1": 1, "2-7": 4, "14-7": 13, "11-8": 11, "2-10": 5, "7-7": 9, "1-0": 3, "13-3": 12), size: 0.170in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("SNILPMASGEEDRRAPELPETSTORRICATEOORCISNBBPREIOIAS", 8, ((0,9,10,11,), (12,19,18,17,26,27,28,29,30,), (38,45,46,47,), (39,31,23,22,21,20,13,14,15,), (7,6,5,4,3,2,1,8,16,25,24,32,41,), (40,33,42,34,43,36,35,44,37,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"SEED, REPLICATE, BIAS, BOOTSTRAP, SAMPLINGERROR, PRECISION"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"Inside a bootstrap resample:"* #"WITH REPLACEMENT, SAME SAMPLE SIZE, SOME ROWS APPEAR TWICE, MANY REPEATS"] #linebreak()
+#text(size: 8.5pt)[*#"Summaries of uncertainty:"* #"BOOTSTRAP DISTRIBUTION, STANDARD ERROR, CONFIDENCE INTERVAL, SAMPLING DISTRIBUTION"] #linebreak()
+#text(size: 8.5pt)[*#"More confidence requires a tradeoff:"* #"99% CONFIDENCE, WIDER INTERVAL, MORE LONG-RUN COVERAGE, LESS PRECISION"] #linebreak()
+#text(size: 8.5pt)[*#"The bootstrap cannot repair these:"* #"BIASED SAMPLE, WRONG UNITS, MISRECORDED VALUES, MISSING SUBPOPULATION"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+```
+
+
+
+**Q1**&nbsp;C &ensp; **Q2**&nbsp;A &ensp; **Q3**&nbsp;A,&nbsp;D &ensp; **Q4**&nbsp;A &ensp; **Q5**&nbsp;B &ensp; **Q6**&nbsp;B &ensp; **Q7**&nbsp;70.897 &ensp; **Q8**&nbsp;A,&nbsp;C &ensp; **Q9**&nbsp;68.8 &ensp; **Q10**&nbsp;A
+
+
+**Q1** *Explanation of Q1*
+
+
+The **Sampling distribution** is the foundation idea for thinking about uncertainty. It's the distribution of sample estimates, and it's what allows us to think about the nature of sampling error.   
+
+
+
+*Why standard error is not quite right.*
+
+If you chose "Standard error": You're on the right track! The standard error is how we quantify or measure the uncertainty. However, the sampling distribution is the larger idea or conceptual framework that allows us to understand where that standard error comes from.   
+
+
+
+
+
+*Why Standard deviation is wrong.*
+
+If you chose "Standard deviation": This is a very common point of confusion, as the two terms are closely related! A standard deviation measures the spread or variability of individual data points within your single sample. The standard error measures the variability of a sample estimate (like the sample mean) across many different potential samples (which is what the sampling distribution shows). So, standard deviation describes your data's variability, while the standard error describes the uncertainty of your estimate due to sampling.  
+
+
+
+
+*Error function is wrong.*
+
+Come on. What are you even thinking.
+
+
+
+
+*Why bootstrap distribution is not quite right.*
+
+- If you chose "Bootstrap distribution": This was a tricky one! The bootstrap distribution is a fantastic tool we use to approximate the sampling distribution when we only have one sample. The sampling distribution is the true, underlying theoretical idea that we are trying to estimate with the bootstrap.  
+
+
+
+
+**Q3** *Explanation of Q3*
+
+
+Our uncertainty decreases with increasing sample size.  
+
+**If you chose "Standard deviation" or "Mean":** That's a great thought, because estimates of the mean and standard deviation are definitely less precise with smaller samples! However, their values don't systematically get bigger or smaller. A sample mean from a small sample is just as likely to be above the true population mean as it is below. Likewise, the standard deviation of your sample is your best guess for the spread of the whole population, and that guess doesn't have a tendency to get bigger, just less reliable.
+
+
+**Q4** *Explanation of Q4*
+
+
+**The true population parameter is also a single, fixed number.**  Once you have taken your sample and calculated the confidence interval, that interval is a fixed range of numbers (e.g., 0.108 to 0.199). At this point, your fixed interval either contains the fixed parameter or it does not. The "chance" part of the process is over.
+
+
+
+*Why 95% is not quite right*
+
+The 95% refers to the long-run success rate of the method you used. It means that if you were to repeat your entire sampling process 100 times, you would expect about 95 of the resulting confidence intervals to capture the true parameter. It does not apply to any single, already-calculated interval. 
+
+
+
+
+
+*The influence of sample size and variability*
+
+The sample size and variability influence the width of the confidence interval, not its interpretation!
+
+
+
+
+
+**Q5** *Explanation for Q5*
+
+In this case we are sampling from a population with a known actual parameter!  
+
+
+**Q8** *Explanation for Q8*
+
+
+
+*R code*
+
+
+
+```r
+wait_dist <-  faithful |>
+    specify(response = waiting)           |>
+    generate(reps = 5000, type = "bootstrap") |> 
+    calculate(stat = "mean")
+
+ggplot(wait_dist, aes(x = stat))+
+    geom_histogram(color = "white")
+```
+
+
+
+
+
+
+*Explanation of answer*
+
+Although the original data of waiting times was bimodal (from Q6), the bootstrap distribution of the mean becomes unimodal and roughly symmetric. (*Although there's room to quibble - the data aren't fully symmetric, so if you only picked unimodal, you're ok!*). 
+
+This happens because the process of averaging smooths out extremes. Each bootstrap sample contains a mix of high and low waiting times, so the means calculated from them tend to cluster together in the middle. This creates the single, symmetric peak you see here.  We will rely on this idea when we explore the normal distribution and the central limit theorem later in the book.
+
+
+
+**Q9** *Explanation for Q9*
+
+Notice this question asks for a **99% confidence interval**. We choose a higher confidence level like this when the consequences of being wrong (i.e., failing to capture the true population mean) are more severe.
+
+This greater confidence comes at a cost. A 99% confidence interval is wider and less precise than a 95% interval calculated from the same data.   
+
+
+
+```{=typst}
+]
+```
+
+
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 10. Null Hypothesis Significance Testing")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("#####BOOTSTRAP", "#########T####", "#########A#P##", "FALSEPOSITIVE#", "#L#######I#A##", "#P#######S#L##", "#H#######T#U##", "#ALTERNATIVE##", "####X####C##P#", "##N#T###B###O#", "##U#R###I###W#", "FALSENEGATIVE#", "##L#M###S###R#", "####E#########",), ("9-2": 9, "7-1": 6, "2-11": 3, "3-1": 5, "3-0": 4, "11-0": 11, "8-12": 8, "0-9": 2, "7-4": 7, "0-5": 1, "9-8": 10), size: 0.170in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("NULTTSETHEHLRECTYPRAVPEJETOALLRESHISAUATSIGNLIES", 8, ((0,1,2,11,), (18,19,12,13,), (21,20,27,28,37,46,47,), (39,38,45,44,), (35,34,42,43,36,29,), (30,31,23,22,14,15,), (7,6,5,4,3,10,9,8,16,17,26,25,33,24,32,41,40,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"NULL, RARE, PVALUES, TAIL, SIGNAL, REJECT, TESTTHEHYPOTHESIS"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"Pieces needed to obtain a p-value:"* #"NULL MODEL, TEST STATISTIC, TAIL PROBABILITY, AS EXTREME OR MORE"] #linebreak()
+#text(size: 8.5pt)[*#"Claims the p-value alone cannot make:"* #"CHANCE THE NULL IS TRUE, CAUSE HAS BEEN PROVED, EFFECT SIZE IS LARGE, REPLICATION IS GUARANTEED"] #linebreak()
+#text(size: 8.5pt)[*#"These generally improve statistical power:"* #"MORE INDEPENDENT UNITS, LESS MEASUREMENT NOISE, LARGER TRUE EFFECT, BETTER GROUP BALANCE"] #linebreak()
+#text(size: 8.5pt)[*#"Ways to quietly inflate discoveries:"* #"MANY UNADJUSTED TESTS, OPTIONAL STOPPING, SELECTIVE REPORTING, AFTER-THE-FACT HYPOTHESIS"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+```
+
+
+
+**Q1**&nbsp;B &ensp; **Q2**&nbsp;C &ensp; **Q3**&nbsp;A &ensp; **Q4**&nbsp;A &ensp; **Q5**&nbsp;D &ensp; **Q6**&nbsp;0.04 &ensp; **Q7**&nbsp;A &ensp; **Q8**&nbsp;E &ensp; **Q9**&nbsp;D
+
+
+**Q5** *Explanation of Q5*
+
+Remember we should do two-tailed tests! 
+
+
+```{=typst}
+]
+```
+
+
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 11. Shuffling")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("R##SHUFFLE####", "E##T##########", "S##REPLACEMENT", "T##U#########R", "R##C####PVALUE", "I##T######S##A", "C##U#LABELS##T", "T##R######O##M", "INDEPENDENCE#E", "O##D##U###I##N", "N#####L###A##T", "######L###T###", "##########I###", "##########O###", "PERMUTATION###",), ("14-0": 10, "0-3": 2, "0-0": 1, "6-5": 7, "2-13": 4, "8-6": 9, "2-3": 3, "4-8": 5, "8-0": 8, "4-10": 6), size: 0.170in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("RANDOMRERETUMREPEAISTAEPIGSLABELNLNTULERKEHNKALB", 8, ((0,1,2,3,4,5,), (6,7,15,14,21,20,), (27,28,29,30,31,), (23,22,13,12,11,10,9,), (8,16,17,26,19,18,25,34,), (43,36,37,46,), (47,39,38,45,44,35,42,41,33,24,32,40,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"RANDOM, REPEAT, LABEL, PERMUTE, REASSIGN, NULL, BREAKTHELINK"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"What stays fixed during a label permutation:"* #"RESPONSE VALUES, SAMPLE SIZE, LABEL COUNTS, OBSERVED INDIVIDUALS"] #linebreak()
+#text(size: 8.5pt)[*#"Consequences of a null-world shuffle:"* #"BROKEN ASSOCIATION, RANDOM RELABELING, PERMUTED DISTRIBUTION, NULL REFERENCE"] #linebreak()
+#text(size: 8.5pt)[*#"Contexts needing constrained shuffles:"* #"WITHIN POND, MATCHED PAIRS, SAME YEAR, EXPERIMENTAL BLOCK"] #linebreak()
+#text(size: 8.5pt)[*#"Bootstrap instead of permutation:"* #"WITH REPLACEMENT, DUPLICATED ROWS, ESTIMATED SE, PERCENTILE CI"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+```
+
+
+
+**The frogs: Concept check**
+
+
+**C1**&nbsp;A &ensp; **C2**&nbsp;A &ensp; **C3**&nbsp;C &ensp; **C4**&nbsp;A
+
+
+**C1** *Explanation*
+
+It's an **experimental study** because the researchers actively intervened and manipulated a variable. They **assigned** males to mate with either a preferred or a non-preferred female, rather than just observing which mates they chose on their own.
+
+
+**C2** *Explanation*
+
+The core biological idea is that mate choice should be adaptive. Therefore, the hypothesis is that a male's choice should lead to a better evolutionary outcome, in this case, higher reproductive success measured by the number of hatched eggs.
+
+- *Why not "That there will be a difference in the number of hatched eggs between the two groups"?* A biological hypothesis is based on a theory, and therefore predicts a specific direction, such as higher fitness from mate choice. The statement "that there will be a difference" is a non-directional statistical hypothesis; it lacks the underlying biological reasoning and direction.
+
+
+
+**C3** *Explanation*
+
+The null hypothesis ($H_0$) is the hypothesis of 'no effect.' It posits that there is no true difference in the average number of hatched eggs between the preferred and non-preferred groups in the population. Any difference we see in our sample is assumed to be due to random sampling variation.
+
+- *Why not "The observed difference in mean hatched eggs in our sample is zero."?* Because null hypotheses are about population parameters not observed sample estimates. 
+
+
+**C4** *Explanation*
+
+Bias occurs when there is a systematic difference between your treatment groups that is not the treatment itself. If the non-preferred females were also different in another key aspect (like health or size), we wouldn't be able to tell if the results were due to 'preference' or that other factor. Random assignment helps to prevent this.
+
+
+**Q1**&nbsp;B &ensp; **Q2**&nbsp;A &ensp; **Q3**&nbsp;B &ensp; **4a**&nbsp;False &ensp; **4b**&nbsp;False &ensp; **4c**&nbsp;True &ensp; **4d**&nbsp;False &ensp; **5a**&nbsp;False &ensp; **5b**&nbsp;True &ensp; **5c**&nbsp;False &ensp; **5d**&nbsp;True &ensp; **Q6**&nbsp;639 &ensp; **7A**&nbsp;body\_mass\_g &ensp; **7B**&nbsp;sex &ensp; **7C**&nbsp;diff&nbsp;in&nbsp;means &ensp; **7D**&nbsp;male &ensp; **7E**&nbsp;female &ensp; **Q8**&nbsp;455 &ensp; **Q9**&nbsp;B &ensp; **Q10**&nbsp;C &ensp; **Q11**&nbsp;B &ensp; **Q12**&nbsp;A &ensp; **Q13**&nbsp;B &ensp; **Q14**&nbsp;B &ensp; **Q15**&nbsp;D
+
+
+**Q1** *Explanation*
+
+**Permutation**. Because permutation only shuffles labels without changing the underlying numbers, the sum (and therefore the mean) of the entire dataset is constant across all replicates. Bootstrapping changes the data values in each replicate, so the overall mean will vary.
+
+
+**Q2** *Explanation*
+
+**Bootstrap**. Bootstrapping is used to estimate the uncertainty of a sample statistic, which is what a confidence interval represents. It answers the question, "How precise is my estimate?"
+
+
+**Q3** *Explanation*
+
+**Permutation**. Permutation testing directly simulates the null hypothesis by breaking the association between variables. This process is used to calculate a p-value to answer the question, "How likely is my result if the null hypothesis is true?"
+
+
+**Q4** *Overall Explanation*
+
+**Explanation:** Bootstrapping resamples the original data with replacement. This means the data values in each replicate are different, so the means for subgroups and the overall sample will vary. The entire purpose of bootstrapping is to simulate sampling error around the observed sample statistic to see how precise it is.
+
+
+**Q5** *Overall Explanation*
+
+**Explanation:** A permutation test only shuffles the labels (e.g., "male" or "female") without changing the underlying data values. Because the set of numbers is always the same, the overall mean is constant in every replicate. This shuffling process breaks the link between the labels and the data, creating a null distribution that is centered on the value expected under the null hypothesis.
+
+
+**Q7** *Q7 Hint*
+
+- Hint A: Should be your response variable.  <details style="display: inline-block; vertical-align: middle;"><summary>Answer</summary>In this case "body_mass_g"</details>
+- Hint B: Should be your explanatory variable.  <details style="display: inline-block; vertical-align: middle;"><summary>Answer</summary>In this case "sex"</details>
+- Hint C: Should be your stat.  <details style="display: inline-block; vertical-align: middle;"><summary>Answer</summary>In this case "diff in means"</details>
+- Hint D: The first group in the subtraction order (**group1** - group2)  <details style="display: inline-block; vertical-align: middle;"><summary>Answer</summary>In this case "male"</details>
+- Hint E: The second group in the subtraction order (group1 - **group2**).  <details style="display: inline-block; vertical-align: middle;"><summary>Answer</summary>In this case "female"</details>
+
+
+**Q8** *Q8 Hint*
+
+Start with your pipeline from Q7, then:    
+
+- Use `infer`'s [`generate()`](https://infer.netlify.app/reference/generate.html) function to generate `reps` bootstrap replicates.    
+
+   - *Remember* to say that  `type = "bootstrap"`.   
+   - *Remember* this goes before `calculate()`.      
+
+- Use `infer`'s [`get_ci()`](https://infer.tidymodels.org/reference/get_confidence_interval.html) function to get the confidence interval.    
+    - *Remember* this goes after `calculate()`.     
+
+
+
+*Just show the code already*
+
+
+```r
+adelie_torgersen                            |>     
+  specify( A ~ B)                           |> # Fill in with answers from above
+  generate(reps = 5000, type = "bootstrap") |> # Makes the bootstrap
+  calculate(stat = "C", order = c(D,E))     |> # Fill in with answers from above 
+  get_ci(level = 0.95, type = "percentile")    # Get CI (remember the question asks about the lower bound)
+```
+
+
+
+
+
+**Q11** *Q11 Hint*
+
+Start with your pipeline from Q8, then:      
+
+- Use `infer`'s [`hypothesize()`](https://infer.netlify.app/reference/hypothesize.html) to state the null.      
+   - *Remember* this goes after `specify()`.     
+   - In this case `null = "independence"`. 
+
+- Modify the line with `generate()`, so that now `type = "permute"`.    
+    - *Remember* this goes after `hypothesize()`.  
+
+- Replace `get_ci()` with [`get_p_value()`](https://infer.tidymodels.org/reference/get_p_value.html).   
+    - Remember `"obs_stat = 639"`. Actually this is lazy. the better thing to do is calculate this, `pull()`  it, and assign it to variable in R. This will make your answer more exact because the permutation will understand ties correctly. 
+    - `direction = "two-sided"` 
+
+
+
+*Just show the code already*
+
+
+```r
+adelie_torgersen                            |>     
+  specify( A ~ B)                           |> 
+  generate(reps = 5000, type = "permute")   |> 
+  calculate(stat = "C", order = c(D,E))     |> 
+  get_p_value(obs_stat = 639, direction = "two-sided")   # Get CI (remember the question asks about the lower bound)
+```
+
+
+
+
+
+*What the he🏒🏒? Why is the answer from R wrong? A-hole*
+
+If you did this right, you got a p-value of 0 with the warning: 
+
+<p style="color:red;">Warning: Please be cautious in reporting a p-value of 0. This result is an approximation based on the number of *reps* chosen in the *generate()* step. ℹ See *get_p_value()* (*?infer::get_p_value()*) for more information. </p>
+
+If you follow the link to [`get_p_value()`](https://infer.tidymodels.org/reference/get_p_value.html) it has a section, **Zero p-value**, which says:   
+
+
+Though a true p-value of 0 is impossible, get_p_value() may return 0 in some cases. This is due to the simulation-based nature of the {infer} package; the output of this function is an approximation based on the number of reps chosen in the generate() step. When the observed statistic is very unlikely given the null hypothesis, and only a small number of reps have been generated to form a null distribution, it is possible that the observed statistic will be more extreme than every test statistic generated to form the null distribution, resulting in an approximate p-value of 0. **In this case, the true p-value is a small value likely less than 3/reps (based on a poisson approximation).**
+
+
+
+**Q14** *Explanation*
+
+Explanation: This is a classic example of structured or "blocked" data. Fish within the same pond are more similar to each other than to fish in other ponds (a "pond effect"). To test the habitat effect without it being confounded by the pond effect, you must shuffle the habitat labels within each pond. This breaks the link between habitat and fish size while correctly preserving the underlying structure of the data.
+
+
+```{=typst}
+]
+```
+
+
+```{=typst}
+#block(breakable: false)[
+#chapter-answers("Chapter 12. Study Design")
+#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
+#crossword(("######P######", "#####BLOCKING", "P#####A#O####", "R#####C#N#M##", "E#####E#F#A##", "C###P#B#O#T#S", "I###O#O#U#C#A", "S###W###N#H#M", "I###E#V#D#I#P", "OBSERVATIONAL", "N#####L#N#G#E", "#BLINDING####", "######D######", "RANDOMIZATION", "######T######", "######Y######",), ("13-0": 11, "1-5": 2, "3-10": 5, "0-6": 1, "11-1": 10, "8-6": 8, "2-0": 4, "9-0": 9, "1-8": 3, "5-12": 7, "5-4": 6), size: 0.170in, solved: true)
+], [*Word search*#v(0.3em)
+#wordsearch("CUOFNOCNNONOLBIGTRODCKRSWOPLAIASDERTPECHNILBHSOA", 8, ((0,9,8,16,17,18,27,35,44,37,38,39,47,46,45,), (36,28,29,22,), (13,12,11,20,21,), (30,31,23,14,15,7,), (6,5,4,3,2,1,10,19,), (26,25,24,33,34,), (43,42,41,40,32,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"CONTROLTHECHAOS, PAIR, BLOCK, ASSIGN, CONFOUND, POWER, BLIND"]
+])
+#v(0.4em)
+*Connections* #linebreak()
+#text(size: 8.5pt)[*#"Pieces of a randomized intervention:"* #"TREATMENT LOTTERY, CONTROL GROUP, EXPERIMENTAL UNITS, PRE-OUTCOME ASSIGNMENT"] #linebreak()
+#text(size: 8.5pt)[*#"Threats to an observational causal claim:"* #"CONFOUNDER, SELECTION BIAS, REVERSE CAUSATION, UNMEASURED EXPOSURE"] #linebreak()
+#text(size: 8.5pt)[*#"Strategies to handle nuisance variation:"* #"SITE BLOCK, MATCHED PAIRS, BALANCE WITHIN POND, STRATIFIED COMPARISON"] #linebreak()
+#text(size: 8.5pt)[*#"Ways an experiment can miss its scientific target:"* #"WRONG MEASURE, UNREALISTIC DOSE, UNREPRESENTATIVE POPULATION, PROXY THAT MISSES TRAIT"] #linebreak()
+]
+#v(0.4em)
+```
+
+
+```{=typst}
+#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)
+```
+
+
+
+**Q1**&nbsp;A &ensp; **Q2**&nbsp;B &ensp; **Q3**&nbsp;A &ensp; **Q4**&nbsp;D &ensp; **Q5**&nbsp;False &ensp; **Q6**&nbsp;True;&nbsp;True;&nbsp;True;&nbsp;False &ensp; **Q7**&nbsp;B &ensp; **Q8**&nbsp;C &ensp; **Q9**&nbsp;B &ensp; **Q10**&nbsp;True;&nbsp;True;&nbsp;False;&nbsp;False &ensp; **Q11**&nbsp;A
+
+
+**Q1** *Btw*
+
+That second option describes **random selection** (or random sampling). Random selection is about randomly choosing who gets into the study, from the broader population you care about. 
+
+By contrast **random assignment** describes randomly assigning treatments to individuals in the study. 
+
+
+
+**Q2** *Explanation*
+
+Because we often apply the term "effect size" to observational studies, which do not show "effects," just "associations."
+
+
+**Q4** *Btw*
+
+If you answered "Both aim to remove confounds," you're close. Random assignment already protects experiments against systematic confounding by treatment. Blocking and matching go a step further, they try to balance known sources of variation across treatments.
+
+
+**Q5** *Explanation*
+
+Random assignment does not model covariates. It works through study design. Treatment is assigned independently of other variables, so potential confounders should be balanced across treatment groups on average. Modeling covariates is a separate statistical adjustment. This is a great benefit of random assignment -- we can deal with confounds without guessing what they may be.
+
+
+**Q6** *Explanation*
+
+"Absence of evidence is not evidence of absence." A null result can mean the effect isn't there -- or it can mean the effect is there, but the study wasn't built to catch it: wrong context, wrong dose, or not enough power. None of the first three possibilities require you to abandon the causal hypothesis; they just mean this particular experiment couldn't settle the question.
+
+
+**Q7** *Explanation*
+
+Co-exposure is a classic confound: workers weren't randomly assigned their glyphosate exposure, they were farmers doing normal farm work -- which came bundled with exposure to other chemicals too. A study can find a real, non-random association between glyphosate and cancer risk without being able to say glyphosate itself is the cause, because glyphosate use and other-pesticide use move together.
+
+
+**Q8** *Explanation*
+
+This is a real, live tension, not a hypothetical one: the core evidence base is heaviest for people like licensed applicators, but the plaintiff population is much broader. Whether findings from one population extend to the other is exactly what external validity asks -- and it's a genuine point of dispute in how this evidence has been applied in court and by regulators.
+
+
+**Q9** *Explanation*
+
+Testing at high doses isn't a design flaw on its own -- regulators require it specifically because it's often the only practical way to detect a rare effect in a study with a manageable number of animals. But it creates a real interpretive gap: a dose-response relationship near the maximum tolerated dose doesn't automatically tell you whether the same relationship holds at everyday exposure levels, which is exactly what regulatory agencies have had to argue about when interpreting this evidence.
+
+
+
+**Q11** *Explanation*
+
+This is the distinguishing prediction, not just a justification after the fact. Bayer's decision changed exposure for one group (residential users) but not the other (agricultural workers), for reasons unrelated to either group's cancer risk. If glyphosate itself is driving risk, that predicts a specific, checkable pattern: a bigger drop in residential rates than agricultural rates over the same period. If we *don't* see that pattern -- say, rates drop equally in both groups -- that's evidence against glyphosate being the responsible agent, since something else would have to explain an equal drop in a group whose exposure didn't change. Comparing the *size of the change* in an exposed group against an otherwise-similar unexposed group, over the same period, is a specific, well-known technique you'll meet by name later in your statistical education.
+
+
+```{=typst}
+]
+```
+
+

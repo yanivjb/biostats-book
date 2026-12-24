@@ -1,0 +1,61 @@
+# Print book (sandbox pilot): quarto render --profile print
+project:
+  output-dir: _print
+  pre-render: Rscript print/prerender.R
+  post-render: Rscript print/postrender.R
+book:
+  title: "Applied Biostatistics"
+  subtitle: "Print edition · pilot"
+  author: "Yaniv Brandvain"
+  date: today
+  chapters:
+    - index.qmd
+    - book_sections/sampling_intro.qmd
+    - book_sections/sampling/sampling.qmd
+    - book_sections/sampling/sampling_error.qmd
+    - book_sections/sampling/sampling_bias.qmd
+    - book_sections/sampling/nonindependence.qmd
+    - book_sections/sampling/better_sampling.qmd
+    - book_sections/sampling/sampling_summary.qmd
+    - book_sections/uncertainty.qmd
+    - book_sections/uncertainty/bootstrap.qmd
+    - book_sections/uncertainty/ci.qmd
+    - book_sections/uncertainty/boot_infer.qmd
+    - book_sections/uncertainty/boot_gotchas.qmd
+    - book_sections/uncertainty/uncertainty_summary.qmd
+    - book_sections/nhst.qmd
+    - book_sections/nhst/statistical_hypotheses.qmd
+    - book_sections/nhst/p_values.qmd
+    - book_sections/nhst/statistical_significance.qmd
+    - book_sections/nhst/nhst_gotchas.qmd
+    - book_sections/nhst/nhst_summary.qmd
+    - book_sections/shuffling.qmd
+    - book_sections/shuffling/the_frogs.qmd
+    - book_sections/shuffling/permute.qmd
+    - book_sections/shuffling/permute_nonindependent.qmd
+    - book_sections/shuffling/shuffling_summary.qmd
+    - book_sections/study_design.qmd
+    - book_sections/study_design/why_design_matters.qmd
+    - book_sections/study_design/measurement_samples_and_bias.qmd
+    - book_sections/study_design/experimental_bias_and_controls.qmd
+    - book_sections/study_design/power_and_precision.qmd
+    - book_sections/study_design/observational_studies.qmd
+    - book_sections/study_design/study_design_summary.qmd
+bibliography: ["assets/modeling.bib", "assets/packages.bib"]
+csl: assets/apa-single-spaced.csl
+citeproc: true
+reference-section-title: References
+execute:
+  freeze: auto
+filters:
+  - print/print-book.lua
+format:
+  typst:
+    template-partials: [print/typst/typst-show.typ]
+    keep-typ: true
+    font-paths: [print/fonts]
+    toc: false
+    number-sections: true
+    fig-format: svg
+    fig-width: 7
+    fig-height: 5

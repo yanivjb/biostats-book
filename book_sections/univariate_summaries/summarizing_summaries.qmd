@@ -1,4 +1,4 @@
-## • 5. Summarizing summary {.unnumbered}
+## 5.5 Summarizing summary {.unnumbered}
 
 
 ---
@@ -22,6 +22,11 @@ Links to: [Summary](#summarizing_summaries_chapter-summary). [Chatbot tutor](#su
 ## Chapter Summary  
 
 
+
+```{r}
+#| include: false
+source("../../_plot_style.R")
+```
 
 ```{r}
 #| echo: false
@@ -246,6 +251,7 @@ ggplot(tibble(LakeHuron), aes(x =LakeHuron))+
 library(ggplot2)
 library(dplyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 tibble( location = c("GC","LB","SR","US"),
         prop_hyb = c(0.15, 0.23,0.18,0.03))|>
   mutate(grand_mean = round(mean(prop_hyb), digits = 2),

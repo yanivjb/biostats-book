@@ -1,4 +1,4 @@
-## • 13. Residuals {.unnumbered #resids}
+## 13.2 Residuals {.unnumbered #resids}
 
 
 ```{r}
@@ -15,6 +15,7 @@ library(kableExtra)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
   dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
@@ -125,7 +126,24 @@ Take, for example, individual 14 ($i = 14$, green point in the plot below), wher
 
 
 ```{r}
+#| eval: false
 #| code-fold: true
+library(plotly)
+prop_hybrid_plot <- gc_rils                     |>
+  filter(!is.na(prop_hybrid))                   |>
+  mutate(i       = 1:n(),
+         y_i     = round(prop_hybrid, digits = 3),
+         y_hat_i = round(mean(prop_hybrid), digits = 3),
+         e_i     = round(y_i - y_hat_i, digits = 3)) |>
+  ggplot(aes(x = i, y = y_i, y_hat_i = y_hat_i, e_i = e_i))+
+  geom_point(alpha = .6)+
+  geom_hline(aes(yintercept = y_hat_i), linetype = "dashed", color = "red")
+
+ggplotly(prop_hybrid_plot)
+```
+
+```{r}
+#| echo: false
 #| message: false
 #| warning: false
 #| label: fig-plotly
@@ -141,11 +159,11 @@ prop_hybrid_plot <-  gc_rils                          |>
          y_hat_i = round(mean(prop_hybrid),digits = 3),
          y_i = round(prop_hybrid, digits = 3))     |>
   ggplot(aes(x = i, y = y_i, y_hat_i = y_hat_i, e_i = e_i, color = i%in%c(14,96)))+
-  annotate(geom = "segment", x = 14, xend=14,y = .151, yend =.625, size = 2,lty = 2, alpha = .4)+
-  geom_point(size = 4, alpha = .6)+
+  annotate(geom = "segment", x = 14, xend=14,y = .151, yend =.625, linewidth = 1.2,lty = 2, alpha = .4)+
+  geom_point(alpha = .6)+
   scale_color_manual(values = c("black","darkgreen"))+
   geom_hline(yintercept = summarise(gc_rils,mean(prop_hybrid)) |> pull(),
-             linetype = "dashed", color = "red", size = 2)+
+             linetype = "dashed", color = "red", linewidth = 1.2)+
   labs(y = "Proportion hybrid", title ="This plot is interactive!! Hover over a point to see its residual")+
   theme(legend.position = "none")
 

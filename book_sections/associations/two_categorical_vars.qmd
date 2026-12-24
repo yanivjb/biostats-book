@@ -1,4 +1,4 @@
-## • 6. Two categorical vars {.unnumbered #two_categorical_vars}
+## 6.1 Two categorical vars {.unnumbered #two_categorical_vars}
 
 
 
@@ -16,6 +16,7 @@ library(kableExtra)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
   rename(visits = mean_visits)|>
@@ -91,26 +92,21 @@ gc_rils <- readr::read_csv(ril_link) |>
 #| warning: false
 #| fig-cap: "The number of plants that did (light grey) or did not (black) receive a visit from a pollinator, shown as a stacked bar plot."
 #| fig-alt: "A stacked bar plot showing the number of plants that did (about one quarter) or did not (about three quarters) receive a visit from a pollinator."
-#| fig-height: 6
+#| fig-height: 3
+#| fig-width: 3
 
 ggplot(gc_rils,aes(x = 1, fill = visited))+
   geom_bar(color = "white")+
   scale_fill_manual(values = c("black","lightgrey") ) +
-  theme_light()+
   labs( title = "Unconditional data")+
-  theme(axis.text.y = element_text(size= 28),
-        axis.text.x = element_blank(),
-        axis.title.y = element_text(size= 28),
+  theme(axis.text.x = element_blank(),
         axis.title.x = element_blank(),
-        legend.text = element_text(size= 28),
-        legend.title = element_text(size= 28),
-        plot.title = element_text(size=34),
         legend.position ="none")+
   annotate(x = c(1), y =c(50), geom = "text",
            label= c("no visits") , 
-           size = 12, color ="white")+
+           size = 4, color ="white")+
   annotate(x = 1, y =10, geom = "text",color = "black",
-           label= "some visits", size = 12)
+           label= "some visits", size = 4)
 ```
 
 
@@ -124,20 +120,15 @@ ggplot(gc_rils,aes(x = 1, fill = visited))+
 #| warning: false
 #| fig-cap: "The percentage of plants that  did not (black) or did (light grey) receive a visit from a pollinator, shown as a grouped bar plot."
 #| fig-alt: "A grouped bar plot showing the percentage of plants that did not (about three quarters) or did (about one quarter) receive a visit from a pollinator."
-#| fig-height: 6
+#| fig-height: 3
+#| fig-width: 3
 library(scales)
 ggplot(gc_rils, aes(x = visited, fill = visited)) +
   geom_bar(aes(y = after_stat(prop), group = 1), 
              fill =  c("black","lightgrey"), color = "black") +
   scale_y_continuous(labels = percent_format(),
                      breaks = seq(0,1,.25), limits = c(0,1)) +
-  theme(axis.text.y = element_text(size= 28,angle = 90),
-        axis.text.x = element_text(size= 28),
-        axis.title.y = element_text(size= 28),
-        axis.title.x = element_text(size= 28),
-        legend.text = element_text(size= 28),
-        legend.title = element_text(size= 28),
-        plot.title = element_text(size=34),
+  theme(axis.text.y = element_text(angle = 90),
         legend.position ="none")
 ```
 
@@ -190,31 +181,26 @@ There are many ways to quantify associations between two categorical variables. 
 #| warning: false
 #| fig-cap: "**The association between petal color and pollinator visitation.** Petal color is on the x-axis and visit status is shown within bars. We see that pink-flowered plants are more likely to receive a visit from a pollinator."
 #| fig-alt: "A bar plot showing the relationship between petal color (pink or white) and pollinator visitation (visited or not visited). Petal color is on the x-axis and proportion of flowers that were visited or not on the y-axis. This plot shows that pink flowers are more likely to be visited."
-#| fig-height: 6
+#| fig-height: 3
+#| fig-width: 3
 library(patchwork)
 tmp <- gc_rils|> 
   dplyr::filter(!is.na(petal_color))
 ggplot(tmp,aes(fill = visited, x = petal_color))+
     geom_bar(position = "fill", 
-             color = c("pink","pink","white","white"), linewidth = 3)+
+             color = c("pink","pink","white","white"), linewidth = 0.9)+
   scale_fill_manual(values = c("black","grey") ) +
   scale_y_continuous(expand = c(0,0), 
                      limits =c(-.003,1.003),
                      breaks = c(0,1/4,1/2,3/4,1),
                      labels =c("0","1/4","1/2","3/4","1") ) + 
-  theme_light()+
   labs(y = "Proportion", title = "Conditional proportions",x= "Petal color")+
-  theme(axis.text = element_text(size= 28), 
-        axis.title = element_text(size= 28),
-        legend.text = element_text(size= 28),
-        legend.title = element_text(size= 28),
-        legend.position = "none",
-        plot.title = element_text(size= 34))+
+  theme(legend.position = "none")+
   annotate(x = c(1,2), y =c(.8,.5), geom = "text",
            label= "no visits" , color =  c("white"),
-           size = 12)+
+           size = 4)+
   annotate(x = 1, y =.29, geom = "text",
-           label= "visits", size = 12)
+           label= "visits", size = 4)
 
 ```
 
@@ -284,21 +270,16 @@ The code below shows three ways to visualize one categorical variable: counts, p
 ```{r}
 #| eval: false
 #| column: page-right
-#| fig-height: 3
-# I am adding this to each plot to clean up the x-axis labelling. Ignore if you like
-added_theme <- theme_light()+
-               theme(axis.text.x = element_blank(),  axis.title.x = element_blank(), 
-                     axis.ticks.x = element_blank(), legend.position = "bottom")
+#| fig-height: 4
+#| fig-width: 8
 # PLOT A 
 ggplot(gc_rils,aes(x = 1, fill = visited))+
-  geom_bar()+
-  added_theme 
+  geom_bar()
 
 # PLOT B 
 ggplot(gc_rils,aes(x = 1, fill = visited))+
   geom_bar(position = "fill")+
-  labs(y = "proportion")+
-  added_theme 
+  labs(y = "proportion")
 
 # PLOT C 
 ggplot(gc_rils,aes(x = visited, fill = visited))+
@@ -308,17 +289,15 @@ ggplot(gc_rils,aes(x = visited, fill = visited))+
 
 ```{r}
 #| echo: false
-#| fig-height: 3
+#| fig-height: 4
 #| column: page-right
 #| label: fig-onecat
 #| fig-cap: "Three ways to visualize visited status of plants."  
 #| fig-alt: "Three visualization of pollinator visitation. Black bars indicate plants with no pollinator visits; light gray bars indicate plants that received at least one visit. (A) Stacked bar chart showing most plants received no pollinator visits, while a smaller portion received at least one visit. (B) Proportion bar chart showing roughly three quarters of plants had no visits and one quarter had at least one visit. (C) Side-by-side bars comparing counts of plants with no visits versus some visits, showing many more plants without visits."
+#| fig-width: 8
 library(patchwork)
-added_theme <- theme_light()+
-               theme(axis.text.x = element_blank(),  axis.title.x = element_blank(), 
-                     axis.ticks.x = element_blank(), legend.position = "bottom",title = element_text(size =6),
-                     axis.title = element_text(size =8), axis.text = element_text(size =10),
-                     legend.title = element_text(size =12), legend.text = element_text(size =10))
+added_theme <- theme(axis.text.x = element_blank(),  axis.title.x = element_blank(), 
+                     axis.ticks.x = element_blank(), legend.position = "bottom")
 # PLOT A 
 a <- ggplot(gc_rils,aes(x = 1, fill = visited))+
   geom_bar()+
@@ -338,11 +317,9 @@ c <- ggplot(gc_rils,aes(x = visited, fill = visited))+
   geom_bar()+
   labs(title =  "# Plot C) Grouped\n\naes(x=visited, fill=visited) +\n geom_bar()")+
   scale_fill_manual(values = c("black","grey"))+ 
-  theme_light()+
-  theme(title = element_text(size =8),axis.text = element_text(size =10), axis.text.x = element_text(size =6),
-        legend.title = element_text(size =12), axis.title.x = element_blank(),legend.text = element_text(size =10))
+  theme(axis.title.x = element_blank())
 
-a+b+c+  plot_layout(guides = 'collect')& theme(legend.position = "bottom")
+a+b+c+  plot_layout(guides = 'collect')& theme(legend.position = "bottom", plot.title = element_text(size = rel(.8), face = "plain"))
 ```
 ---
 
@@ -353,11 +330,8 @@ As above, the code below produces three plots (@fig-twocats) to show the same da
 ```{r}
 #| eval: false
 #| column: page-right
-#| fig-height: 3
-# I am adding this to each plot to clean up the x-axis labelling. Ignore if you like
-added_theme <- theme_light()+
-               theme(axis.text.x = element_blank(),  axis.title.x = element_blank(), 
-                     axis.ticks.x = element_blank(), legend.position = "bottom")
+#| fig-height: 4
+#| fig-width: 8
 # PLOT A 
 ggplot(gc_rils,aes(x = petal_color, fill = visited))+
   geom_bar()
@@ -375,17 +349,15 @@ ggplot(gc_rils,aes(x = petal_color, fill = visited))+
 
 ```{r}
 #| echo: false
-#| fig-height: 3
+#| fig-height: 4
 #| label: fig-twocats
 #| column: page-right
 #| fig-cap: "Three ways to visualize pollinator visits (yes/no) by petal color."
 #| fig-alt: "(A) Stacked bar chart of pink and white flowers showing more visits among pink flowers and very few visits among white flowers. (B) Proportion bar chart showing about half of pink flowers were visited, while only a small fraction of white flowers were visited. (C) Side-by-side bars comparing visit counts by petal color, showing pink flowers received many more visits than white flowers." 
+#| fig-width: 8
 
 library(patchwork)
-added_theme <- theme_light()+
-               theme(legend.position = "bottom",title = element_text(size =6),
-                     axis.title = element_text(size =8), axis.text = element_text(size =10),
-                     legend.title = element_text(size =12), legend.text = element_text(size =10))
+added_theme <- theme(legend.position = "bottom")
 # PLOT A 
 a <- ggplot(gc_rils,aes(x = petal_color, fill = visited))+
   geom_bar()+
@@ -407,7 +379,7 @@ c <- ggplot(gc_rils,aes(x = petal_color, fill = visited))+
   scale_fill_manual(values = c("black","grey"))+ 
   added_theme
 
-a+b+c+  plot_layout(guides = 'collect')& theme(legend.position = "bottom")
+a+b+c+  plot_layout(guides = 'collect')& theme(legend.position = "bottom", plot.title = element_text(size = rel(.8), face = "plain"))
 ```
 
 

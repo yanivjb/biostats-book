@@ -15,6 +15,7 @@ library(webexercises)
 library(ggplot2)
 library(tidyr)
 source("../_common.R") 
+source("../_plot_style.R")
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
   dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
@@ -97,6 +98,8 @@ gc_rils <- ril_data |>
 #| column: margin
 #| fig-column: margin
 #| eval: false
+#| fig-width: 3
+#| fig-height: 2.6
 library(ggplot2)
 gc_rils |> 
   filter(!is.na(petal_color))|>
@@ -110,15 +113,15 @@ gc_rils |>
 #| echo: false
 #| label: fig-pinkwhite
 #| fig-cap: "A bar plot showing the number of pink and white flowered plants, experimentally planted at location GC."
+#| fig-width: 3
+#| fig-height: 2.6
 library(ggplot2)
 gc_rils |> 
   filter(!is.na(petal_color))|>
   ggplot(aes(x = petal_color))+
   geom_bar()+
   scale_y_continuous(limits = c(0,55), breaks = c(0,25,50))+
-  labs(x = "Pink = 0; White = 1")+
-  theme(axis.text = element_text(size = 30),
-        axis.title = element_text(size = 40))
+  labs(x = "Pink = 0; White = 1")
 ```
 
 

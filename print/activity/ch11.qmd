@@ -1,0 +1,329 @@
+# Shuffling {#act-shuffling}
+
+```{r}
+#| include: false
+PRINT_ROOT <- normalizePath("../..")
+source(file.path(PRINT_ROOT, "print/_figures.R"))
+ggplot2::theme_set(theme_book()); .use_book_plots()
+```
+
+```{=typst}
+#puzzle-title("Crossword", "The frogs change seats")
+#align(center, crossword(("R##SHUFFLE####", "E##T##########", "S##REPLACEMENT", "T##U#########R", "R##C####PVALUE", "I##T######S##A", "C##U#LABELS##T", "T##R######O##M", "INDEPENDENCE#E", "O##D##U###I##N", "N#####L###A##T", "######L###T###", "##########I###", "##########O###", "PERMUTATION###",), ("14-0": 10, "0-3": 2, "0-0": 1, "6-5": 7, "2-13": 4, "8-6": 9, "2-3": 3, "4-8": 5, "8-0": 8, "4-10": 6), size: 0.273in, solved: false))
+#v(0.4em)
+#columns(2, gutter: 1.6em)[
+#clues("Across", ((2, "Move treatment labels among observations to make a hypothetical null world."), (3, "Ordinary bootstrapping allows this; pure label permutation generally does not."), (5, "Estimated by the fraction of shuffled statistics at least as extreme as observed."), (7, "These change places during permutation while recorded outcomes remain intact."), (8, "You should not blindly shuffle observations that violate this assumption."), (10, "A null simulation that reassigns labels rather than duplicating observations."),))
+#clues("Down", ((1, "If fertilizer was assigned within each pond, keeping all label swaps inside ponds is a ____ on permissible shuffles."), (2, "Shuffling within ponds instead of across all ponds makes the procedure more ____."), (4, "In a permutation test of fertilizer effects, these labels move among eligible frogs while their measured outcomes stay fixed."), (6, "The observed treatment–growth link should disappear across these shuffled null worlds if labels are unrelated to outcomes."), (9, "The reference world a randomization procedure tries to mimic."),))
+]
+```
+
+```{=typst}
+#pagebreak(weak: true)
+#puzzle-title("Word search", "The labels mysteriously moved")
+#text(style: "italic")[#"Rearrange without changing the observations."]
+#v(0.4em)
+#align(center)[#wordsearch("RANDOMRERETUMREPEAISTAEPIGSLABELNLNTULERKEHNKALB", 8, ((0,1,2,3,4,5,), (6,7,15,14,21,20,), (27,28,29,30,31,), (23,22,13,12,11,10,9,), (8,16,17,26,19,18,25,34,), (43,36,37,46,), (47,39,38,45,44,35,42,41,33,24,32,40,),), size: 0.44in, solved: false)]
+#v(0.4em)
+#align(center)[#"7 words, including the spangram"]
+#v(1fr)
+#puzzle-title("Connections", "The frogs rearrange their labels")
+#connections(("RESPONSE VALUES", "ESTIMATED SE", "SAME YEAR", "WITH REPLACEMENT", "DUPLICATED ROWS", "NULL REFERENCE", "OBSERVED INDIVIDUALS", "MATCHED PAIRS", "EXPERIMENTAL BLOCK", "PERCENTILE CI", "BROKEN ASSOCIATION", "SAMPLE SIZE", "LABEL COUNTS", "WITHIN POND", "RANDOM RELABELING", "PERMUTED DISTRIBUTION",))
+#v(1fr)
+#pagebreak(weak: true)
+```
+
+
+```{r}
+#| include: false
+library(knitr)
+library(dplyr)
+library(readr)
+library(stringr)
+library(DT)
+library(webexercises)
+library(ggplot2)
+library(infer)
+library(tidyr)
+source("../../_plot_style.R")
+```
+
+## The frogs: Concept check {.unnumbered}
+
+
+
+
+**C1)** Is this an experimental or observational study?
+
+A.  Experimental
+B.  Observational
+
+
+
+
+
+**C2)** Which of the following describes the biological hypothesis?
+
+A.  That males who mate with their preferred female will have higher fitness (more hatched eggs).
+B.  That frogs and pigs cannot produce healthy offspring.
+C.  That mate preference does not affect the number of hatched eggs.
+D.  That there will be a difference in the number of hatched eggs between the two groups.
+
+
+
+
+
+**C3)** What is the statistical null hypothesis ($H_0$)?
+
+A.  The observed difference in mean hatched eggs in our sample is zero.
+B.  Males who mate with preferred females will have more hatched eggs.
+C.  The average number of hatched eggs between the two treatment groups does not differ.
+D.  The study design is biased.
+
+
+
+
+
+**C4)** Which of the following is a potential source of bias in this experiment?
+
+A.  If the 'non-preferred' females were systematically smaller or less healthy than the 'preferred' females.
+B.  The study was only conducted on wood frogs.
+C.  The frogs were collected from different ponds.
+D.  Some matings might not produce any eggs.
+
+
+
+
+
+```{r}
+#| include: false
+library(webexercises)
+library(dplyr)
+library(knitr)
+library(infer)
+library(ggplot2)
+library(palmerpenguins)
+source("../../_plot_style.R")
+```
+
+## Practice questions {.unnumbered}
+
+
+
+
+
+**Q1)** In which method is the **overall mean of the entire dataset identical** in every single replicate?
+
+A.  Bootstrap
+B.  Permutation
+C.  Both
+D.  Neither
+
+
+
+
+
+**Q2)** Which method generates a **confidence interval** by simulating sampling error around an observed statistic?
+
+A.  Bootstrap
+B.  Permutation
+C.  Both
+D.  Neither
+
+
+
+
+
+**Q3) **Which method is primarily used to generate a **p-value** by simulating a null hypothesis?
+
+A.  Bootstrap
+B.  Permutation
+C.  Both
+D.  Neither
+
+
+
+
+
+**Q4)** For a **bootstrap** focusing on differences in mean body mass between male and female penguins, are the following statements True or False?       
+
+- *4a:*   The male mean will be identical in every replicate. `#tf`{=typst}
+- *4b:*   The overall mean will be identical in every replicate. `#tf`{=typst}
+- *4c:* The bootstrap distribution of the sex difference in body mass will be centered around the original estimate. `#tf`{=typst}
+- *4d:* The bootstrap distribution of the sex difference in body mass will be centered around the value proposed by the null model (e.g. 0). `#tf`{=typst}
+
+
+
+
+**Q5)** For a **permutation** focusing on differences in mean body mass between male and female penguins, are the following statements True or False?       
+
+- *5a:*   The male mean will be identical in every replicate. `#tf`{=typst}
+- *5b:*   The overall mean will be identical in every replicate. `#tf`{=typst}
+- *5c:* The permuted distribution of the sex difference in body mass will be centered around the original estimate. `#tf`{=typst}
+- *5d:* The permuted distribution of the sex difference in body mass will be centered around the value proposed by the null model (e.g. 0). `#tf`{=typst}
+
+
+
+
+
+
+### The penguin data: 
+
+*Sexual dimorphism* - that is, differences in size, shape, behavior etc. between sexes is common in animals and can reveal a great deal about a species. The Adelie penguin has a whole bunch of "interesting" sexual behavior (e.g. [this note](https://en.wikipedia.org/wiki/Ad%C3%A9lie_penguin#Notes)), and it is worth exploring sex difference in their phenotypes. 
+
+The `penguins` dataset (loaded) below --  a fun dataset provided by the `palmerpenguins` package contains some basic data on Adelie penguins and other penguin species. The code below loads in the packages and data we need to explore these guys! 
+
+```{r}
+# Loading libraries
+library(palmerpenguins)
+library(dplyr)
+library(ggplot2)
+library(infer)
+```
+
+
+The code below builds on the quick [`glimpse()`](https://dplyr.tidyverse.org/reference/glimpse.html) of the data (above) by demonstrating how to [`filter()`](https://dplyr.tidyverse.org/reference/filter) the data and get numeric summaries by group. This refresher should help prepare you for the next tasks
+
+
+
+```{=typst}
+#grid(columns: (1fr, 0.9in), gutter: 0.8em, align: horizon, [
+```
+
+```r
+penguins             |>
+ filter(species=="Chinstrap", island=="Dream")|>
+ group_by(year)     |>
+ summarise(median_bill_depth=median(bill_depth_mm))
+
+```
+
+```{=typst}
+], [#qr-note("qr/practice-shuffling.png", "Run it online")])
+```
+
+
+
+**Modify the code above** to find the `mean` `body_mass_g` of `Adelie` penguins from `Torgersen` island for each `sex`. 
+
+**Q6)** The mean body mass of *male* Adelie penguins from Torgersen island  is `#blank`{=typst} g heavier than females.
+
+
+
+```{r}
+#| code-fold: true
+#| code-summary: "Filtering data or Q7 - Q9:"
+adelie_torgersen <- penguins             |>
+  filter(species=="Adelie", 
+         island=="Torgersen", 
+         !is.na(body_mass_g), 
+         !is.na(sex))
+```
+
+
+
+```r
+adelie_torgersen |># a pre-filtered dataset
+    specify( A ~ B) |>
+    calculate(stat = "C", order = c(D,E))
+```
+
+**Q7)** Once you fill in the blanks, the code below finds the same answer for the sex difference in body mass using `infer`'s syntax. The blanks should be:    
+
+- A: `#blank`{=typst}
+- B: `#blank`{=typst}
+- C: `#blank`{=typst}
+- D: `#blank`{=typst}
+- E: `#blank`{=typst}
+
+
+
+
+**Q8)** Modify the code above to find the lower bound of the bootstrap 95% CI of the sex difference in body mass in grams from 5000 bootstrap replicates `#blank`{=typst}
+
+
+
+
+**Q9)** What is the null hypothesis for this example?
+
+A.  Male Adelie penguins are heavier, on average, than female Adelie penguins.
+B.  There is no difference in the mean body mass between male and female Adelie penguins.
+C.  There is a difference in the mean body mass between male and female Adelie penguins.
+D.  The observed difference in our sample is zero.
+
+
+
+**Q10)** What is the alternative hypothesis for this example?
+
+A.  Male Adelie penguins are heavier, on average, than female Adelie penguins.
+B.  There is no difference in the mean body mass between male and female Adelie penguins.
+C.  There is a difference in the mean body mass between male and female Adelie penguins.
+D.  The observed difference in our sample is zero.
+
+
+
+**Q11)** Modify the code above to find the permutation-based p-value (from 5000 permutations). How would you report it?
+
+A.  0
+B.  < 3/5000
+C.  NA
+D.  0.02
+E.  Between 0.02 and 0.05
+F.  \>0.05
+G.  1/Inf
+
+
+
+
+
+**Q12)** What do we do to the null hypothesis?
+
+A.  Reject it
+B.  Fail to reject it
+C.  Accept it
+D.  Fail to accept it
+
+
+
+
+**Q13)** We can't **KNOW** if the null hypothesis is true or false, but which do you think is far more likely?
+
+A.  Null hypothesis is true
+B.  Null hypothesis is false
+C.  The null hypothesis is equally likely to be TRUE or FALSE
+
+
+
+
+**Q14)** An ecologist studies the effect of sunlight on fish growth. They measure the body length of fish from two habitat types ('sunny' and 'shady') in five different ponds. A standard permutation test would be invalid because fish from the same pond are not independent.
+
+How should they correctly shuffle the data to test for a difference between habitats?
+
+
+A.  Shuffle all habitat labels ('sunny', 'shady') across all fish from all ponds.
+B.  Shuffle the habitat labels only among the fish within each individual pond.
+C.  Shuffle the pond labels ('Pond 1', 'Pond 2', etc.) across all the fish.
+D.  The data cannot be permuted because it violates the assumption of independence.
+
+
+
+
+
+
+**Q15)** The logic of permutation testing is very flexible. For which of the following null hypotheses could you generate a null distribution by shuffling one variable relative to another?
+
+A.  The slope of a regression line between penguin bill depth and bill length is zero.
+B.  There is no association between penguin species and their preferred island.
+C.  The mean body mass of a single sample of penguins is 3500g.
+D.  Both A and B.
+E.  Both A and C.
+F.  Both B and C.
+G.  All of the above.
+H.  None of the above.
+
+
+
+
+```{=typst}
+#counter(heading).update(11)
+```
+

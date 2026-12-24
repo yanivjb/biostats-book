@@ -1,4 +1,4 @@
-## •  18. ANOVA Example  {.unnumbered  #anova_example}
+## 18.4 ANOVA Example  {.unnumbered  #anova_example}
 
 ```{r}
 #| echo: false
@@ -16,6 +16,7 @@ library(tidyr)
 library(broom)
 library(forcats)
 source("../../_common.R") 
+source("../../_plot_style.R")
 
 hz_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
 
@@ -61,8 +62,8 @@ Together these sum to:
 #| code-fold: true
 #| message: false
 #| warning: false
-#| fig-height: 4
-#| fig-width: 12
+#| fig-height: 3.3
+#| fig-width: 8
 #| column: page-right
 #| label: fig-devs 
 #| fig-cap: "Partitioning the contribution of location and error to admixture proportion of  plants collected from four locations. **(A)** Model deviation: Lines show the distance between each sample's predicted value (i.e. group means) and the grand mean (black line). **(B)** Error (residual) deviation: Lines show the distance between each observation and its predicted value (i.e. group means). **(C)** Total deviation: Lines show the distance between each observation and the grand mean."
@@ -100,7 +101,7 @@ mean_lines <- plot_dat |>
 # --- (C) Total deviation ---
 c <- ggplot(plot_dat,
             aes(x = as.numeric(id), y = admix_proportion, color = site)) +
-  geom_point(alpha = 0.7, size = 2) +
+  geom_point(alpha = 0.7) +
   geom_hline(aes(yintercept = mean_admix)) +
   labs(title = "  (C) Total deviation",
        color = "Site",
@@ -108,7 +109,6 @@ c <- ggplot(plot_dat,
   geom_segment(aes(xend = as.numeric(id), 
                    yend = mean_admix),
                color = "black", alpha = 0.5, linewidth = 0.5) +
-  theme_light(base_size = 13) +
   theme(axis.title.x = element_blank(),
         axis.text.x  = element_blank(),
         axis.ticks.x = element_blank())
@@ -116,7 +116,7 @@ c <- ggplot(plot_dat,
 # --- (A) Model deviation ---
 a <- ggplot(plot_dat,
             aes(x = as.numeric(id), y = admix_proportion, color = site)) +
-  geom_point(alpha = 0.7, size = 2) +
+  geom_point(alpha = 0.7) +
   geom_hline(aes(yintercept = mean_admix)) +
   # deviation lines
   geom_segment(aes(xend = as.numeric(id), y = .fitted, yend = mean_admix),
@@ -132,7 +132,6 @@ a <- ggplot(plot_dat,
   labs(title = "(A) Model deviation +",
        color = "Site",
        y = "Admixture proportion")  +
-  theme_light(base_size = 13) +
   theme(axis.title.x = element_blank(),
         axis.text.x  = element_blank(),
         axis.ticks.x = element_blank())
@@ -140,7 +139,7 @@ a <- ggplot(plot_dat,
 # --- (B) Error deviation ---
 b <- ggplot(plot_dat,
             aes(x = as.numeric(id), y = admix_proportion, color = site)) +
-  geom_point(alpha = 0.7, size = 2) +
+  geom_point(alpha = 0.7) +
   geom_hline(aes(yintercept = mean_admix)) +
   # deviation lines to fitted
   geom_segment(aes(xend = as.numeric(id), yend = .fitted),
@@ -156,7 +155,6 @@ b <- ggplot(plot_dat,
   labs(title = "(B) Error (residual) deviation =",
        color = "Site",
        y = "Admixture proportion")  +
-  theme_light(base_size = 13) +
   theme(axis.title.x = element_blank(),
         axis.text.x  = element_blank(),
         axis.ticks.x = element_blank())
@@ -168,9 +166,7 @@ b <- ggplot(plot_dat,
   plot_layout(guides = "collect",
               axis_titles = "collect",
               axes = "collect_y") &
-  theme(legend.position = "right",
-        legend.text = element_text(size = 20),
-        legend.title = element_text(size = 20),)
+  theme(legend.position = "bottom", plot.title = element_text(size = rel(.88)))
 
 ```
 

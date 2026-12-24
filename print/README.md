@@ -1,0 +1,61 @@
+# Print edition
+
+Tested with Quarto 1.9.18 and 1.11.9. R packages beyond the book's own: qrcode, magick, yaml, fs.
+
+`_quarto.yml` is now a few lines that select the web book by default. The web settings are
+unchanged, in `_quarto-web.yml`. `quarto render` builds the web book as before.
+
+    quarto render --profile print                                       # print book -> _print/
+    Rscript print/build_activity.R && quarto render print/activity      # activity book -> print/activity/_book/
+    Rscript print/postrender.R                                          # refresh the QR redirect pages
+
+After changing figures.yml, code-and-tables.yml, _print.R or anything in `print/figures/`, delete the saved results
+first, or some pages keep their old plots:
+
+    rm -rf _freeze .quarto && find book_sections -type d -name "*_files" -prune -exec rm -r {} +
+
+## Adding a chapter
+How we work, what we settled and the checks to run are in the Google Doc "Biostats book: print and web notes".
+
+1. List its files under `chapters:` in `_quarto-print.yml`.
+2. Add a line to `print/chapters.txt` (name, title, folder, separated by tabs).
+3. List any figures to leave out in `print/figures.yml`. A crowded or many-panel plot may need its own print version in `print/figures/`.
+4. If puzzles changed, run `python3 print/extract_games.py`.
+
+`scripts/number_subsections.R` numbers the web subsections (9.1, 9.2) to match print. Run it after adding or moving
+a page. The print build prints `NUMBER CHECK:` if a web number and a print number disagree.
+
+## Choices you can make
+- Nothing prints in the margin: asides become footnotes, margin plots print small with the caption beside them, and QR codes sit beside the text.
+- Design: `print/typst/book.typ` has the type, colours, page size, cover, contents and chapter openings, shared
+  by both books. `print/typst/typst-show.typ` has paragraphs, headings, code, tables, figures and notes. Fonts are
+  in `print/fonts` (all under the SIL Open Font License). `print/make_cover.R` draws the cover from the chapter 9 data. `print/make_stamp.py` cuts the
+  cover stamp out of `figs/fun_figs/stamp.png`.
+- Plots: `print/_figures.R` gives every ggplot the same type, colours and line weights, drawn at the size it prints.
+  A plot that needs its own print version gets `print/figures/<chunk label>.R`.
+- Pictures on other websites (chapter 8 has two) are downloaded into `print/pictures/` when you build. If one can't be
+  downloaded, a labeled box prints in its place and the build prints `PICTURE CHECK:`. `drop-pictures-from:` in
+  figures.yml leaves out every picture from a site (xkcd now).
+- `inline:` in figures.yml keeps a wide figure where the chapter puts it. `crop-top:` trims a title drawn into a picture.
+- Interactive (webR) chunks print only if `code-and-tables.yml` lists them. Chapter 8 prints the results of its three
+  steps, with a QR code to the live version.
+- A sound clip (chapter 12) gets a QR code.
+- QR codes: one per chapter (in the title: code, data and every link in the chapter), plus animations, web
+  apps and videos. `skip-video:` in figures.yml leaves a video out.
+- `print/figures.yml`: figures to drop or resize; which frame of a GIF to print.
+- `print/code-and-tables.yml`: for each code chunk, whether print shows the code, an excerpt, or only the result,
+  with the reason and the learning goal it serves. Also table captions, column names and decimals.
+  A chunk not listed prints its code if the chapter shows it openly on the web. The build prints `CODE CHECK:`
+  for a chunk with no decision yet, or an entry that no longer matches any chunk.
+- A chunk result with one row prints as a line (`p_value = 0.302`) instead of a table.
+- Big figures float to the top or bottom of a page.
+
+## QR codes
+Each code points to `go/<name>/` on the book's website, which redirects. Publish `print/site/go`
+and `print/site/code` with the web book. To change where a printed code leads, change its redirect page.
+
+## Sentences that mention a dropped figure
+"(@fig-x)" and "(see @fig-x)" are removed with their brackets. A mention inside a sentence
+("As @fig-x shows") becomes a link, "the figure online", and the build prints a line starting
+`PRINT CHECK:` so you can keep the figure or reword. "Below" or "the comic above" with no
+@fig reference can't be detected.

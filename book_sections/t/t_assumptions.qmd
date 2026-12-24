@@ -1,4 +1,4 @@
-## • 15. Assumptions of t {.unnumbered #t_assumptions}
+## 15.3 Assumptions of t {.unnumbered #t_assumptions}
 
 
 ```{r}
@@ -14,6 +14,7 @@ library(webexercises)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 
 library(tidyr)
 library(dplyr)
@@ -147,8 +148,7 @@ ggsave(plot = reveal_plot ,filename = "../../figs/linear_models/t/reveal.png",  
 #| warning: false
 #| label: fig-nonindep
 #| message: false
-#| fig-width: 13
-#| fig-height: 10
+#| fig-height: 4.6
 #| fig-cap: "A tile plot showing the number of observations for each combination of taxon and geographic location in the dataset. Each colored cell represents a unique study group. The concentration of data points in certain locations (e.g., the UK) and for certain taxa (e.g., plants) highlights the potential non-independence among observations."
 #| fig-alt: "A tile plot showing the structure of the dataset. The x-axis lists geographic locations like \"UK\" and \"Switzerland\", and the y-axis lists taxonomic groups like \"plants\" and \"birds\". The grid shows that most combinations are empty, but the \"UK\" column contains the most data points across many different taxa, and the \"plants\" row has data from the most locations."
 data_structure <- range_shift |>
@@ -165,12 +165,7 @@ ggplot(data_structure, aes(y = taxon, x = location, fill = factor(n))) +
         y = "Taxon",
         title = "Counts of data points per taxon and location"
     ) +
-    theme(axis.text.x = element_text(angle = 45, hjust = 1, size = 22,vjust = 1),
-          axis.text.y = element_text(size = 22),
-          axis.title =  element_text(size = 25),
-          legend.title =  element_text(size = 25),
-          legend.text = element_text(size = 22),
-          title =  element_text(size = 25))+
+    theme(axis.text.x = element_text(angle = 45, hjust = 1,vjust = 1))+
     labs(fill = "n")
 ```
 
@@ -182,6 +177,8 @@ ggplot(data_structure, aes(y = taxon, x = location, fill = factor(n))) +
 ```{r}
 #| column: margin
 #| eval: false
+#| fig-width: 3
+#| fig-height: 2.6
 
 # Code for qq plot 
 

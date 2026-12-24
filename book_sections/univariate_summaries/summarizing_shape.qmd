@@ -1,4 +1,4 @@
-## • 5. Summarizing shape {.unnumbered #summarizing_shape}
+## 5.1 Summarizing shape {.unnumbered #summarizing_shape}
 
 
 ```{r}
@@ -14,6 +14,7 @@ library(webexercises)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+source("../../_plot_style.R")
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
   dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
@@ -102,7 +103,7 @@ One key aspect of a dataset’s shape is skewness, i.e. if the data are symmetri
 
 - The distributions in @fig-shape A and B represent extreme cases of skewness, where most values are either very small (A) or very large (B). In contrast, @fig-shape C shows that on a $\text{log}_{10}$ scale, petal area is nearly symmetric, with an even distribution of large and small values and most observations concentrated in the middle.  <br>
 
-```{r, fig.height=2.75}
+```{r}
 #| label: fig-shape
 #| echo: false
 #| message: false
@@ -110,6 +111,8 @@ One key aspect of a dataset’s shape is skewness, i.e. if the data are symmetri
 #| column: page-right
 #| fig-cap: "*Examples of three distribution shapes:* **(A)** The proportion of hybrid offspring is right-skewed, **(B)** The number of offspring genotyped is left-skewed, and **(C)** log-transformed petal area is approximately symmetric."
 #| fig-alt: "Three histograms illustrating distribution shapes. A: prop_hybrid is strongly right-skewed, with most observations near zero and progressively fewer observations toward one. B: offspring_genotyped is strongly left-skewed, with nearly all observations at eight and a few lower values between three and seven. C: log10_petal_area_mm is approximately symmetric and bell-shaped, centered near 1.8."
+#| fig-width: 8
+#| fig-height: 3.7
 library(patchwork)
 
 a <- gc_rils |> 
@@ -117,18 +120,14 @@ a <- gc_rils |>
   geom_histogram(binwidth = 1/8, color = "white")+
   scale_x_continuous(breaks= seq(0,1,1/8),
                      labels = c("0","1/8","1/4","3/8","1/2","5/8","3/4","7/8","1")) +
-  theme(axis.title = element_text(size = 12),
-        axis.text.y = element_text(size = 10),
-        axis.text.x = element_text(size = 10,angle = 90))+
+  theme(axis.text.x = element_text(angle = 90))+
   labs(title = "A) Right skew")
 
 b <- gc_rils |> 
   ggplot(aes(x = offspring_genotyped))+
   geom_bar() +
   scale_x_continuous(breaks  =   3:8)+
-  theme(axis.title = element_text(size = 12),
-        axis.text.y = element_text(size = 10),
-        axis.text.x = element_text(size = 10,angle = 90))+
+  theme(axis.text.x = element_text(angle = 90))+
   labs(title = "B) Left skew")
 
 
@@ -138,9 +137,7 @@ c <- gc_rils|>
     ggplot(aes(x = log10_petal_area_mm ))+
     geom_histogram(bins = 7, color = "white")+
     scale_x_continuous(labels = round(seq(1.54,2.02, length.out=7),digits = 3), breaks = seq(1.54,2.02, length.out=7)) +
-  theme(axis.title = element_text(size = 12),
-        axis.text.y = element_text(size = 10),
-        axis.text.x = element_text(size = 10,angle = 90))+
+  theme(axis.text.x = element_text(angle = 90))+
   labs(title = "C) Symmetric")
 
 a+b +c
@@ -169,7 +166,7 @@ gc_rils|>
 One of the first things to notice when visualizing a dataset is the **number of modes**. Unimodal data cluster around a single peak, while multimodal data contains numerous peaks. The number of modes can point to interesting biology (e.g.  distinct subgroups).    
 
 
-```{r,fig.height=15}
+```{r}
 #| echo: false
 #| column: margin
 #| message: false
@@ -177,14 +174,13 @@ One of the first things to notice when visualizing a dataset is the **number of 
 #| label: fig-hzsite
 #| fig-cap: "The distribution of petal area across four *xantiana* / *parviflora* hybrid zones. Data are available [here](https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/cz_cluster_assignments_2024july17.csv)."
 #| fig-alt: "The image presents a faceted histogram showing the distribution of log10-transformed average petal area (sq. cm) across five populations of Clarkia xantiana (GC, S22, S6, SAW, SM), with each population represented in a separate panel labeled at the top. The y-axis indicates count (frequency of observations), while the x-axis represents log10-transformed petal area. The distribution varies across populations, with GC, S22, SAW and SM exhibiting a bimodal pattern, featuring peaks around -0.5 and 0.25. By contrast, S6 is left-skewed, with most values concentrated near 0 and a tail extending toward smaller values. This visualization highlights population-level variation in petal size distributions, suggesting potential genetic or environmental influences on floral trait differentiation."
+#| fig-width: 3
+#| fig-height: 6
 hz_data <- read_csv("https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/cz_cluster_assignments_2024july17.csv")|>
   mutate(log10_avg_petal_area_sq_cm = log10(mean_petal_area_sq_cm))
 ggplot(hz_data, aes(x = log10_avg_petal_area_sq_cm))+
     geom_histogram(bins = 14, color = "white")+
-    facet_wrap(~site, ncol = 1,scales = "free_y")+
-  theme(axis.title = element_text(size = 30),
-        axis.text = element_text(size = 30),
-        strip.text = element_text(size = 30))
+    facet_wrap(~site, ncol = 1,scales = "free_y")
 ```
    
 
@@ -218,18 +214,13 @@ We were particularly interested in examining the distribution of phenotypes in s
 
 a<-ggplot(hz_data, aes(x = log10_avg_petal_area_sq_cm))+
     geom_histogram(bins = 16, color = "white")+
-    theme(axis.title = element_text(size = 12),
-        axis.text = element_text(size = 10))
+    labs(x = "log10_avg_petal\n_area_sq_cm")
 
 b<-ggplot(hz_data, aes(x = avg_protandry))+
-    geom_histogram(bins = 14, color = "white")+
-    theme(axis.title = element_text(size = 12),
-        axis.text = element_text(size = 10))
+    geom_histogram(bins = 14, color = "white")
 
 c<-ggplot(hz_data, aes(x = avg_herkogamy))+
-    geom_histogram(bins = 14, color = "white")+
-    theme(axis.title = element_text(size = 12),
-        axis.text = element_text(size = 10))
+    geom_histogram(bins = 14, color = "white")
 a+b+c
 ```
 

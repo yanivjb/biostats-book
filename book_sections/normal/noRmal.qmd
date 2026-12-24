@@ -30,6 +30,7 @@ library(webexercises)
 library(ggplot2)
 library(tidyr)
 
+source("../../_plot_style.R")
 ```
 
 ---
@@ -134,12 +135,13 @@ sample_means <- normal_sampling_sim |>
 #| echo: false
 #| column: page-right
 #| out-width: "90%"
-#| fig-height: 4
+#| fig-height: 5
 #| label: fig-norm_sampling_dist
 #| message: false
 #| warning: false
 #| fig-cap: "Simulating many samples of size 9 from a population with μ=0 and σ=1. **A.** The first 12 random samples. Note the variability in the shapes of the histograms and the sample means (red dashed lines). **B.** The sampling distribution of the mean, constructed from 100,000 sample means. Note that the spread of data in each sample (A), exceeds the spread of sample means in B."
 #| fig-alt: "A two-panel plot demonstrating the concept of a sampling distribution. Panel A shows 12 small histograms, each representing a random sample of 9 observations from a normal population; red dashed lines indicate that the sample means vary. Panel B shows a single, large, bell-shaped histogram of 100,000 such sample means, which is much narrower than the histograms of the individual data points."
+#| fig-width: 8
 library(patchwork)
 a <- normal_sampling_sim |>
   filter(group<13)%>% 

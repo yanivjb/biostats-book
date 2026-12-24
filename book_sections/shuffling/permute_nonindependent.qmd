@@ -1,5 +1,10 @@
-## • 11. Structured Permutation {.unnumbered #permute_nonindependent}
+## 11.3 Structured Permutation {.unnumbered #permute_nonindependent}
 
+
+```{r}
+#| include: false
+source("../../_plot_style.R")
+```
 
 ```{r}
 #| echo: false
@@ -80,12 +85,13 @@ Indeed, the mean number of hatched eggs differs substantially across the two yea
 #| label: fig-dat
 #| fig-cap: "The number of hatched eggs by treatment, faceted by year. This visualization clearly reveals the confounding effect of year: egg counts are much higher overall in 2013 than in 2010. A standard permutation test would mix this strong year effect with the treatment effect, leading to an incorrect null distribution."
 #| fig-alt: "Two plots are shown side-by-side, faceted by year. The left plot is for 2010 and the right for 2013. Each plot has 'treatment' ('nonpreferred', 'preferred') on the x-axis and 'hatched eggs' on the y-axis. The data points in the 2013 plot are visibly higher on average than those in the 2010 plot."
+#| fig-height: 3.4
 frogs|>
     ggplot(aes(x = treatment, 
                y = hatched.eggs, 
                color = treatment,
                shape = treatment)) +
-    geom_jitter( size = 3, alpha = .5) +
+    geom_jitter(alpha = .5) +
     stat_summary(color = "black", show.legend = FALSE)+
     labs(x = "treatment", y = "hatched eggs")+
     facet_wrap(~year)
@@ -135,8 +141,24 @@ structured_perm <- replicate(1000, simplify = FALSE, {
 ```
 
 ```{r}
+#| eval: false
 #| code-fold: true
 #| code-summary: "Code to make the histogram below."
+permuted_mean      <- summarise(structured_perm, mean(diff_in_means))|>pull()
+observed_mean      <- -68.8
+distance_from_null <- abs(observed_mean  - permuted_mean)
+right_bound        <- permuted_mean + distance_from_null
+
+structured_perm |>
+  mutate(as_or_more_extreme = (diff_in_means < observed_mean) |(diff_in_means > right_bound))|>
+  ggplot(aes(x = diff_in_means, fill = as_or_more_extreme))+
+  geom_histogram()+
+  geom_vline(xintercept = c(observed_mean, right_bound), color = "red", lty = 2)+
+  geom_vline(xintercept = permuted_mean)
+```
+
+```{r}
+#| echo: false
 #| label: fig-permstructure
 #| message: false
 #| warning: false
@@ -155,13 +177,8 @@ structured_perm |>
   geom_vline(xintercept = c(observed_mean, right_bound), color = "red",lty = 2, linewidth = 1)+
   geom_vline(xintercept = summarise(structured_perm, mean(diff_in_means))|>pull())+
   labs(x = "Difference in means", fill = "As or more extreme", title = "Structured permutation distribution")+
-  theme(axis.text.x = element_text(size = 16),
-        axis.title.x = element_text(size = 16),
-        axis.text.y = element_blank(),
-        axis.title.y = element_blank(), 
-        legend.title =  element_text(size = 16),
-        legend.text =  element_text(size = 16), 
-        title = element_text(size = 16),
+  theme(axis.text.y = element_blank(),
+        axis.title.y = element_blank(),
         legend.position = "bottom")
 ```
 

@@ -1,4 +1,4 @@
-## • 19. Regression summaries {.unnumbered #regression_summaries_ch}
+## 19.1 Regression summaries {.unnumbered #regression_summaries_ch}
  
 ```{r}
 #| message: false
@@ -7,6 +7,7 @@
 library(dplyr)
 library(ggplot2)
 library(knitr)
+source("../../_plot_style.R")
 ```
 
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
@@ -102,10 +103,8 @@ Let's address linear regression with our familiar dataset concerning the associa
 #| fig-cap: "Proportion hybrid seed as a function of petal area for Clarkia parviflora RILs at the GC field site. Each point represents one RIL, and the blue line shows the best-fit linear regression."
 #| fig-alt: "Scatterplot showing proportion hybrid seed on the y-axis and petal area in mm² on the x-axis for Clarkia parviflora RILs. Many RILs have a proportion hybrid seed value of zero across the full range of petal areas. Among RILs with nonzero hybrid seed production, higher values appear more common at larger petal areas. The fitted regression line slopes upward, indicating a positive association between petal area and proportion hybrid seed."
 ggplot(gc_rils, aes(x = petal_area_mm, y = prop_hybrid))+
-  geom_point(size = 5, alpha = .5)+
-  geom_smooth(method = "lm", se = FALSE)+
-  theme(axis.title = element_text(size = 22),
-        axis.text = element_text(size = 22))
+  geom_point(alpha = .5)+
+  geom_smooth(method = "lm", se = FALSE)
 ```
 
 We can use R to quantify the associations between these variables as follows:

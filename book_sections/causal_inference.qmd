@@ -32,6 +32,7 @@ library(broom)
 library(tufte)
 library(car)
 source("../_common.R") 
+source("../_plot_style.R")
 html_tag_audio <- function(file, type = c("mp3")) {
   type <- match.arg(type)
   htmltools::tags$audio(
@@ -277,17 +278,15 @@ Wrong model 1: Omitting the confound
 #| column: margin
 #| label: fig-confound
 #| fig-cap: "Confounds are confounding: Length and eggs are associated only because environment affects both."  
+#| fig-width: 3
+#| fig-height: 2.6
 confound_plot <- ggplot(confounded_fish, aes(x = fish_length, y = fish_eggs)) +
   geom_smooth(method = "lm")+ 
   labs(title = "Confound", subtitle = "# eggs increases with length\nwithout a causal relationship.")
 
 
 confound_plot +
-    geom_point(size = 4)+
-  theme(axis.text = element_text(size = 22),
-        axis.title= element_text(size = 22),
-        plot.title = element_text(size = 30),
-        plot.subtitle = element_text(size = 22))
+    geom_point(size = 1.8)
 
 ```
 
@@ -351,9 +350,9 @@ These results come from one simulated dataset. Change the seed and the numbers w
 
 First let's look at all the relationships in our data. 
 
-```{r} 
-#| fig-width: 12
-#| fig-height: 4
+```{r}
+#| fig-width: 10
+#| fig-height: 3.4
 #| echo: false
 #| message: false
 #| warning: false
@@ -449,17 +448,15 @@ pipe_fish <- tibble(
 #| column: margin
 #| label: fig-pipe_scatter
 #| fig-cap: "In a pipe, environment is associated with egg number because it makes fish longer."
+#| fig-width: 3
+#| fig-height: 2.6
 pipe_plot <- ggplot(pipe_fish, aes(x = env_quality, y = fish_eggs)) +
   geom_smooth(method = "lm") +
   labs(title = "Pipe (mediator)",
        subtitle = "Eggs increase with environment,\nbut only because of fish length.")
 
 pipe_plot +
-    geom_point(size = 4)+
-  theme(axis.text = element_text(size = 22),
-        axis.title= element_text(size = 22),
-        plot.title = element_text(size = 30),
-        plot.subtitle = element_text(size = 22))
+    geom_point(size = 1.8)
 
 ```
 
@@ -528,10 +525,10 @@ In our simulated data, the estimated environment slope is `r round(coef(fish_lm_
 
 First let's look at all the relationships in our data 
 
-```{r} 
-#| fig-width: 12 
+```{r}
+#| fig-width: 10
 #| column: page-right
-#| fig-height: 3.5
+#| fig-height: 3.4
 #| echo: false 
 #| message: false
 #| warning: false
@@ -594,7 +591,9 @@ collider_fish <- tibble(
 Let's check out our data:
 
 
-```{r, fig.width=9, fig.height=3.5, echo=FALSE, message=FALSE, warning=FALSE}
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+#| fig-height: 3.2
+#| fig-width: 8
 collider_plotA <- ggplot(collider_fish, aes(x = fish_length, y = fish_eggs)) +
   geom_point()+
   geom_smooth(method = "lm")+ 

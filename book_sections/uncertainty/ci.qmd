@@ -1,9 +1,14 @@
-## • 9. Confidence Intervals  {.unnumbered #ci}
+## 9.2 Confidence Intervals  {.unnumbered #ci}
 
 
 
 
 
+
+```{r}
+#| include: false
+source("../../_plot_style.R")
+```
 
 ```{r}
 #| echo: false
@@ -136,16 +141,11 @@ boot_dist |>
        x = "Mean proportion hybrid (sample estimate)",
        fill = "2.5% tail",
        alpha = "2.5% tail")+
-  theme_light()+
   guides(alpha  = guide_legend(position = "inside"),
          fill  = guide_legend(position = "inside"))+
-  theme(axis.title.x = element_text(size = 14),
-        axis.text.x = element_text(size = 14),
-        title =  element_text(size = 14),
-        axis.title.y = element_blank(),
+  theme(axis.title.y = element_blank(),
         axis.text.y = element_blank(),
-        legend.position = c(.8,.8),
-        legend.box.background = element_rect(colour = "black"))+
+        legend.position = c(.8,.8))+
   geom_vline(data =  boot_dist|>
                reframe(ci = quantile(est_prop_hybrid,
                        probs = c(0.025, 0.975))),
@@ -154,7 +154,7 @@ boot_dist |>
              linewidth = 1, 
              lty = 2)+
   scale_fill_manual(values = c("cornflowerblue","firebrick"))+
-  scale_alpha_manual(values = c(.2,1))
+  scale_alpha_manual(values = c(.35,1))
 ```
 
 ---
@@ -202,6 +202,8 @@ ril_data <- readr::read_csv(ril_link)|>
 #| label: fig-correctCI
 #| fig-cap: "A visual comparison of two methods for calculating a 95% bootstrap confidence interval for the GC site. The black point and vertical error bar were generated automatically using ggplot2's stat_summary() function. The two horizontal red lines represent the bounds of the confidence interval calculated manually from our bootstrap distribution. The close alignment of the red lines with the ends of the black error bar confirms that both methods produce nearly identical results."
 #| fig-alt: "A plot showing a single data point for location 'GC'. A vertical black error bar indicates the confidence interval around a central point. Two horizontal red lines intersect the error bar, showing that their vertical positions match the top and bottom of the error bar, visually confirming that two different calculation methods yield the same result."
+#| fig-width: 3
+#| fig-height: 2.6
 
 
 
@@ -213,11 +215,9 @@ ggplot(ril_data |> filter(location == "GC"),
  # geom_jitter(height = 0, width = .2, size = 6, alpha = .6)+
   # THIS IS WHERE WE ADD BOOTSRAP CONFIDENCE INTERVALS
   stat_summary(fun.data = "mean_cl_boot", colour = "black",
-               linewidth =1.5, size = .5)+
+               linewidth =0.9, size = .5)+
   # YAY WE JUST ADDED BOOTSRAP CONFIDENCE INTERVALS
-  theme(legend.position = "none",
-        axis.text = element_text(size = 34),
-        axis.title = element_text(size = 30))+
+  theme(legend.position = "none")+
   # JUST
   geom_hline(yintercept = c(0.108,0.199), color = "red")+
   coord_cartesian(ylim = c(0,.4))
@@ -230,13 +230,11 @@ ggplot(ril_data |> filter(location == "GC"),
 #| fig-cap: "Raw data with means and bootstrap confidence intervals for the proportion of hybrid offspring at four different locations. For each location, the black point represents the mean, and the vertical black error bar represents the 95% bootstrap confidence interval."
 #| fig-alt:  "A plot comparing the distribution of 'prop_hybrid' across four locations: GC, LB, SR, and US. For each location, translucent colored dots show the individual data points. Overlaid on the raw data for each group is a black point showing the mean and a vertical black error bar showing the 95 percent confidence interval. The LB site has the highest mean and widest confidence interval."
 ggplot(ril_data, aes(x = location, y =prop_hybrid, color = location))+
-  geom_jitter(height = 0, width = .2, size = 3, alpha = .6)+
+  geom_jitter(height = 0, width = .2, alpha = .6)+
   # THIS IS WHERE WE ADD BOOTSRAP CONFIDENCE INTERVALS
   stat_summary(fun.data = "mean_cl_boot", colour = "black")+
   # YAY WE JUST ADDED BOOTSRAP CONFIDENCE INTERVALS
-  theme(legend.position = "none",
-        axis.text = element_text(size = 14),
-        axis.title = element_text(size = 16))
+  theme(legend.position = "none")
 ```
 
 ::: fyi

@@ -1,4 +1,4 @@
-## • 14. Make It Normal  {.unnumbered #normal_transform}
+## 14.6 Make It Normal  {.unnumbered #normal_transform}
 
 ---
 format: html
@@ -27,6 +27,7 @@ library(stringr)
 library(shinylive)
 library(tidyr)
 #source("../../_common.R") 
+source("../../_plot_style.R")
 
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
@@ -104,16 +105,34 @@ gc_rils <-gc_rils |>
     mutate(log10_petal_area = log10(petal_area_mm))
 ```
 
-```{r} 
-#| label: fig-petal_area
+```{r}
+#| eval: false
 #| code-fold: true
 #| code-summary: "Code to make the plots below"
+ggplot(gc_rils, aes(x = petal_area_mm)) +
+  geom_histogram(bins = 11, color = "white")
+
+ggplot(gc_rils, aes(sample = petal_area_mm))+
+  geom_qq()+
+  geom_qq_line()
+
+ggplot(gc_rils, aes(x = log10_petal_area)) +
+  geom_histogram(bins = 11, color = "white")
+
+ggplot(gc_rils, aes(sample = log10_petal_area))+
+  geom_qq()+
+  geom_qq_line()
+```
+
+```{r}
+#| echo: false
+#| label: fig-petal_area
 #| fig-cap:  "**A.** The histogram of the raw petal area data shows a slight right skew, and the theoretical normal curve (red line) is not a great fit. **B.** The corresponding QQ plot also shows  this deviation from normality, as the points form a distinct curve away from the straight line. **C.** After a log<sub>10</sub> transformation, the histogram of the data is much more symmetric and bell-shaped, better matching the overlaid normal curve. **D.** The QQ plot of the log<sub>10</sub>  transformed data looks better."
 #| fig-alt: "A four-panel plot comparing raw and log-transformed data. Panel A shows a slightly skewed histogram of petal area. Panel B is a QQ plot with points forming a curve. Panel C shows the log10-transformed petal area is closer to the normal curve. Panel D is a QQ plot with points falling closer to the straight line."
 #| warning: false
 #| message: false
-#| fig-width: 13
-#| fig-height: 10
+#| fig-width: 8
+#| fig-height: 6
 #| column: page-right
 library(patchwork)
 mean_val_raw <- mean(gc_rils$petal_area_mm, na.rm = TRUE)
@@ -125,10 +144,7 @@ raw_hist <- ggplot(gc_rils, aes(x = petal_area_mm)) +
         args = list(mean = mean_val_raw, sd = sd_val_raw),
         color = "red", linewidth = 1.2) +
     labs(title = "Hist. of Petal Area with Normal Curve", x = "Petal Area (mm)",y = "Density") +
-    scale_x_continuous(limits = c(10,130))+
-  theme(axis.text = element_text(size = 14),
-        axis.title = element_text(size = 18),
-        title = element_text(size = 18))
+    scale_x_continuous(limits = c(10,130))
 
 # log10 transform
 mean_val_log10 <-mean(gc_rils$log10_petal_area, na.rm = TRUE)
@@ -140,26 +156,17 @@ log10_hist <- ggplot(gc_rils, aes(x = log10_petal_area)) +
         args = list(mean = mean_val_log10, sd = sd_val_log10),
         color = "red", linewidth = 1.2) +
     labs(title = "Hist. of log10(Petal Area) w. Normal Curve", x = "log10(Petal Area) (mm)",y = "Density") +
-    scale_x_continuous(limits = c(1.4,2.2))+
-  theme(axis.text = element_text(size = 14),
-        axis.title = element_text(size = 18),
-        title = element_text(size = 18))
+    scale_x_continuous(limits = c(1.4,2.2))
 
 raw_qq <- ggplot(gc_rils, aes(sample = petal_area_mm))+
   geom_qq()+
   geom_qq_line()+
-  labs(title = "QQ plot of Petal Area", y = "Petal Area (mm)",x = "Theoretical quantile") +
-  theme(axis.text = element_text(size = 14),
-        axis.title = element_text(size = 18),
-        title = element_text(size = 18))
+  labs(title = "QQ plot of Petal Area", y = "Petal Area (mm)",x = "Theoretical quantile")
 
 log10_qq  <- ggplot(gc_rils, aes(sample = log10_petal_area))+
   geom_qq()+
   geom_qq_line()+
-  labs(title = "QQ plot of log10(Petal Area)", y = "log10(Petal Area) (mm)",x = "Theoretical quantile") +
-  theme(axis.text = element_text(size = 14),
-        axis.title = element_text(size = 18),
-        title = element_text(size = 18))
+  labs(title = "QQ plot of log10(Petal Area)", y = "log10(Petal Area) (mm)",x = "Theoretical quantile")
 raw_hist + raw_qq + log10_hist  + log10_qq+plot_annotation(tag_levels  = "A")
 ```
 
