@@ -1,4 +1,4 @@
-### 12.3 Experimental Design {.unnumbered #experimental_design}
+## 12.3 Experimental Design {.unnumbered #experimental_design}
 
 ```{r}
 #| echo: false
@@ -69,7 +69,7 @@ You know the magic trick that is an experiment and how a good experiment *could*
 
 ---
 
-### Correlation Does Not Necessarily Imply Causation  
+## Correlation Does Not Necessarily Imply Causation  
 
 We found that the larger the petals of a *parviflora* RIL, the greater their proportion of hybrid seeds. This result was highly significant  ($\approx 4.4 \times 10^{-6}$), and the effect size was meaningful ($r = .227$). Additionally, our study included many good practices. We randomly placed plants in the field, we planted them at numerous field sites to increase external validity, etc etc. 
 
@@ -117,7 +117,7 @@ include_graphics("../../figs/stats_foundations/study_design/explanations.jpeg")
 
 ---
 
-### Experiments Can Reveal Causation
+## Experiments Can Reveal Causation
 
 Our RIL study was highly controlled and well designed but not a completely randomized experiment. In contrast to our observational study (@sianta2026), using RILs randomly planted within and between field sites allowed us to conclude that the association between petal area and hybrid formation cannot be attributed to field site, location in the field, or by more hybridization causing larger petals. However, as stated above, we could not conclude that larger petals themselves caused more hybridization -- this would require randomly assigning petal area to different plants.
 
@@ -134,7 +134,7 @@ There is more to worry about when studying people or other organisms that can se
 ::: 
 
 
-### Potential biases in experiments
+## Potential biases in experiments
 
 Poorly executed experiments can introduce bias. This is bad because the whole point of an experiment is to remove confounds and bias. Here are some common ways in which experiments can introduce bias, and how to avoid these issues.
 
@@ -162,7 +162,7 @@ html_tag_audio("../../figs/stats_foundations/study_design/placebo.mp3", type = "
 
 :::
 
-### Designing to eliminate bias
+## Designing to eliminate bias
 
 To minimize bias and allow for causal interpretation of experimental results, strong experimental designs usually include:
 
@@ -171,13 +171,13 @@ To minimize bias and allow for causal interpretation of experimental results, st
 - **Blinding.** If possible, we should do all we can to ensure that neither the experimenter nor the subject knows which treatment they received. A double-blind (neither researcher nor subject knows the treatment) randomized control experiment is the gold standard for inferring causation.
 
 
-### Warning: Experimental Causation ≠ Real-World Causation 
+## Warning: Experimental Causation ≠ Real-World Causation 
 
 A cause in experiment  $\neq$ cause in the real world. So, while experiments are amazing, and are among our best ways to demonstrate causation, we have to be careful in interpreting results from a controlled experiment. A causal relationship in an experiment does not imply a causal relationship in the real world, even for a true positive with a well-executed experiment. Here are some things to consider:
 
 --- 
 
-#### Treatment severity 
+### Treatment severity 
 
 > Alle Dinge sind Gift, und nichts ist ohne Gift; allein die Dosis macht, dass ein Ding kein Gift ist.
 > 
@@ -195,25 +195,25 @@ Like  Red Dye No. 3, a treatment whose intensity falls outside the range organis
 
 ---
 
-#### Comparable effect sizes: 
+### Comparable effect sizes: 
 
 Say an experimental treatment had an effect – say in an experimental study we find that studying an extra hour for an exam increases test scores by 1.5%. This would show that studying can increase test scores, but would not explain a 15% difference in test scores for students who studied, on average, an hour longer than those in another group.
 
 ---
 
-#### Different contexts (the world is not a greenhouse)
+### Different contexts (the world is not a greenhouse)
 
 Most experiments happen in a controlled setting in a lab. Most published research studies WEIRD (Western, educated, industrialized, rich and democratic) populations etc. So, we might worry if an experimental study is used as causative evidence for a claim concerning a very different context. Similarly, an absence of a causal relationship in an experiment might be misleading if an interaction between the treatment and some other variable which was not studied was the true cause.
 
 ---
 
-#### Multiple causes
+### Multiple causes
 
 For some reason, many scientists seem to want one answer to a question or one cause for an effect. But the world is more complex than that. Finding experimental evidence supporting one plausible cause should not be taken as evidence against another!  
 
 
 
-### Take home 
+## Take home 
 
 Experiments can reveal causation -- but only if we actually do them well. Random assignment handles the confounds we never thought to measure. Controls and blinding rule out the ones baked into the manipulation itself. And even a well-executed experiment doesn't automatically tell you the effect size that matters in the real world, generalize beyond the population and context it was run in, or rule out other causes acting alongside the one we found -- ecological validity, comparable effect sizes, WEIRD contexts, and multiple causation are all needed to connect experimental results to the real world. 
 

@@ -1,4 +1,4 @@
-### 12.5 Observational studies {.unnumbered #observational_studies}
+## 12.5 Observational studies {.unnumbered #observational_studies}
 
 
 ```{r}
@@ -52,14 +52,14 @@ So, we want to learn things from patterns in nature, but nature contains covaria
 
 ---
 
-### Designing an observational study
+## Designing an observational study
 
 Because observational studies are simply "not experiments," there is a great diversity of the types of observational studies we can do. But all observational studies have one thing in common that is easy to overlook -- they are designed. An observational study is not just a thing we noticed, but a structured approach to learning from the world, following a systematic plan. So the design of observational studies needs to be considered as deeply as the design of experimental studies. 
 
 Luckily, we are already familiar with best practices in designing observational studies, because we basically are just importing ideas from experimental design! Here are some tips: 
 
 
-#### Choose comparison groups thoughtfully
+### Choose comparison groups thoughtfully
 
 Don't just look at two groups and compare means, think hard about potential confounds and make fair comparisons. That is, consider the placement of individuals into "control" and "treatment" groups as a design decision, rather than a fixed feature of the world.
 
@@ -67,7 +67,7 @@ Don't just look at two groups and compare means, think hard about potential conf
 ---
 
 
-##### Stratify 
+#### Stratify 
 
 For example, one useful strategy is to **stratify** observations. That is, we compare within a suspected confounder's levels -- much like we try to do with blocking in experimental design. So, for example, if we want to see whether pink petals and hybridity are associated, we learn more from comparing the admixture proportion of white- and pink-flowered *parviflora* at sites SM and SR, where both floral phenotypes exist, than from relying on comparisons that include S6, where there are no white flowers at all (because a lot of things could influence admixture proportion across field sites).
 
@@ -124,7 +124,7 @@ clarkia_hz |>
 
 ---
 
-##### Match
+#### Match
 
 In an observational study, we cannot randomly assign petal area to flowers, but (as noted above) we can choose the comparisons to make. One useful strategy is to match pairs of individuals who are the same in every possible way except the thing we want to know about. 
 
@@ -210,14 +210,14 @@ The code to pull off this matching was somewhat involved. But luckily LLMs like 
 
 ---
 
-##### Look for "natural experiments"  
+#### Look for "natural experiments"  
 
 Technologies are often rolled out at different times at different places. Laws can sometimes change at a very granular geographic scale (e.g. Moorhead, MN vs. Fargo, ND; Lakeland, MN vs. Hudson, WI; Duluth, MN vs. Superior, WI). Similarly, some decisions (e.g. school placement, etc) can be decided by a lottery. We can make the most of such "natural experiments" to ask questions when an artificial experiment is not possible. While our *Clarkia* studies have not benefited from a "natural experiment" they can be quite valuable when they present themselves. 
 
 
 ---
 
-##### Sample systematically, not conveniently
+#### Sample systematically, not conveniently
 
 
 ```{r}
@@ -242,7 +242,7 @@ Please revisit the section in [Chapter 8](#sampling) about [sampling bias](#samp
 If you can't tell, I love this stuff! I hope this wasn't too much. We will dig deeper into this material later in the book when we discuss formal causal inference methods in more detail.
 :::
 
-### Making inference from observational studies
+## Making inference from observational studies
 
 If an observational study finds that two variables are associated, we should ask:
 
@@ -255,13 +255,13 @@ If an observational study finds that two variables are associated, we should ask
 After reflecting on these questions, you are ready to take the next steps.
 
 
-#### Triangulate evidence to make strong claims
+### Triangulate evidence to make strong claims
 
 Contrary to what you see in movies, scientific discovery rarely comes from one heroic experiment or observation. Rather, we make scientific progress by synthesizing different forms of evidence. So, observational studies can complement experimental results, and generate novel predictions, so that we can triangulate towards the right answer.
 
 Below, I work through how we can triangulate lines of evidence to try to learn the direction of causation. Of course, we can combine evidence to differentiate between other types of competing causal models.  
 
-##### Triangulation: Does introgression cause pink flowers, or vice versa?
+#### Triangulation: Does introgression cause pink flowers, or vice versa?
 
 For example, our observational study of natural hybrid zones (@sianta2026) found that white-petaled *parviflora* plants had less *xantiana* ancestry than pink-petaled *parviflora* plants. We noted two potential explanations for this observation:
 
@@ -272,7 +272,7 @@ For example, our observational study of natural hybrid zones (@sianta2026) found
 How can we tell these apart? Our RIL result -- where pink RILs also had a higher proportion of hybrid seeds -- is at least *consistent with* pink causing introgression. We can also think through this and make a prediction that helps distinguish between the two explanations: if introgression causes pink, we should find that the locus underlying pink petals, in hybridizing *parviflora* populations, traces back to a *xantiana* ancestor. Testing this would take additional effort (mapping the pink locus and tracing its ancestry in these populations, etc.) but science requires work.
 
 
-#### Honesty is the best policy
+### Honesty is the best policy
 
 
 When interpreting your results, you should aim more towards being honest than making a strong case. This honesty should start with being honest with yourself, by deeply considering the questions above. Consider this classic advice: 
