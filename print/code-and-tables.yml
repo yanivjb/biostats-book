@@ -1047,6 +1047,11 @@
   goal: Use R's t.test() function to test for differences between two groups
   why: The formula version of t.test(), new in this chapter.
 - in: nhs2t
+  find: 'tibble(p_value = 0.00006)'
+  title: The permutation p-value
+  print: result
+  digits: 5
+- in: nhs2t
   find: '# PERMUTE'
   title: Permutation test
   print: code
@@ -1702,6 +1707,11 @@
   output: true
   goal: Partition the variance in a regression
   why: Matches the calculation by hand.
+- in: regression_NHST
+  find: 'tibble(p_value = 0.00033)'
+  title: The permutation p-value
+  print: result
+  digits: 5
 - in: regression_NHST
   find: 'perm_dist <- gc_rils|>'
   title: Permutation test

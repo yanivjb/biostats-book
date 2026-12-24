@@ -171,7 +171,7 @@ for (ch in chapters) {
   files <- c(sprintf("book_sections/%s.qmd", ch$id), list.files(file.path("book_sections", ch$dir), "\\.qmd$", full.names = TRUE))
   sets <- Filter(function(s) length(s$blocks), lapply(files, practice))
   out <- c(sprintf("# %s {#act-%s}", ch$title, ch$id), "",
-           "```{r}", "#| include: false", "PRINT_ROOT <- normalizePath(\"../..\")", "source(file.path(PRINT_ROOT, \"print/_figures.R\"))", "ggplot2::theme_set(theme_book()); .use_book_plots()", "```", "",
+           "```{r}", "#| include: false", "PRINT_ROOT <- normalizePath(\"../..\")", "source(file.path(PRINT_ROOT, \"print/_figures.R\")); source(file.path(PRINT_ROOT, \"print/_tables.R\"))", "options(activity.book = TRUE); ggplot2::theme_set(theme_book()); .use_book_plots(); .register_tables()", "```", "",
            typ(crossword(p$cw)), typ("#pagebreak(weak: true)", wordsearch(p$ws), "#v(1fr)", connections(p$co), "#v(1fr)", "#pagebreak(weak: true)"))
   key <- c(typ("#block(breakable: false)[", sprintf("#chapter-answers(%s)", q(sprintf("Chapter %d. %s", ch$num, ch$title))),
                "#grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)", crossword(p$cw, TRUE), "], [*Word search*#v(0.3em)", wordsearch(p$ws, TRUE), "])", "#v(0.4em)", "*Connections* #linebreak()", connections(p$co, TRUE), "]", "#v(0.4em)"), "", typ("#columns(2, gutter: 1.4em)[#set text(size: 8.4pt); #set par(spacing: 0.75em)"), "")

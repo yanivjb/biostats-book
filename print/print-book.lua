@@ -346,8 +346,10 @@ place_qr = function(blocks)
   local out, next_qr = pandoc.List(), nil
   local function ends_section(k)                       -- nothing but empty cells between here and the next heading
     for j = k + 1, #flat do
-      if flat[j].t == "Header" or (flat[j].t == "RawBlock" and flat[j].text:match("#heading%(")) then return true end
-      if not (flat[j].t == "Div" and #flat[j].content == 0) then return false end
+      if flat[j].t == "Header" or (flat[j].t == "RawBlock" and (flat[j].text:match("#heading%(") or flat[j].text:match("^#note") or flat[j].text:match("^#pointer"))) then return true end
+      local empty = flat[j].t == "Div" and pandoc.utils.stringify(flat[j]) == "" and not has_image(flat[j])
+      if empty then flat[j]:walk({CodeBlock = function() empty = false end, RawBlock = function() empty = false end, Table = function() empty = false end}) end
+      if not empty then return false end
     end
     return true
   end
@@ -592,6 +594,9 @@ local function is_text_aside(b)
   if b.t ~= "Div" or not b.classes:includes("aside") then return false end
   local pic = false
   b:walk({Image = function() pic = true end, Table = function() pic = true end, Str = function(s) if s.text:match("^{#eq%-") then pic = true end end})      -- a numbered equation stays in the text too
+  local sum = 0
+  local words = #pandoc.utils.stringify(b:walk({Math = function(m) if m.mathtype == "DisplayMath" then sum = sum + select(2, m.text:gsub("\\\\", "")) end; return {} end}))
+  if sum >= 4 and words < 40 then return false end                          -- a long calculation is too tall for a footnote
   return not pic
 end
 local function run_on(blocks)
