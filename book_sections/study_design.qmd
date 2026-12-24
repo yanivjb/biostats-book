@@ -58,7 +58,7 @@ That is, statisticians (or, at least, frequentist statisticians) believe that th
 
 So before entering the world of common statistical models (i.e. *"How do we analyze this data?"*), here I introduce a different kind of question. That is, we ask *"How do we design a study that is likely to answer the question we care about?"* Without this upfront thought we are often stuck trying to force the answers we can find into the questions we actually had.
 
-### The three goals of statistics 
+## The three goals of statistics 
 
 
 
@@ -72,7 +72,7 @@ The main goal of statistics is to uncover truths from data. This goal breaks int
 
 
 
-### Experiments: One weird trick to infer causation
+## Experiments: One weird trick to infer causation
 There are broadly two types of scientific studies: **experimental studies**, in which we change something and see what happens, and **observational studies**, in which we compare things as they already exist in the world.
 
 - **In a randomized control experiment**  *treatments are randomly assigned to individuals*.  Randomized control experiments are the gold standard for establishing causation. A well-executed randomized control experiment  lets us infer causation directly. Some caution is still warranted: a causal relationship in a controlled experiment under specified settings may not imply the same causal relationship in nature. E.g. exceptionally high doses of a pesticide may cause squirrels to die, but that doesn't mean the much smaller doses found around farm fields are responsible for squirrel death.
@@ -87,7 +87,7 @@ There are broadly two types of scientific studies: **experimental studies**, in 
 ---
 
 
-### Looking ahead
+## Looking ahead
 
 This chapter lays out best practices for designing studies that can actually answer the question that motivated them. We build on the ideas of sampling, sampling error, sampling bias, and uncertainty from [Chapter 8](#sampling) and [Chapter 9](#uncertainty), as well as our ideas about null hypothesis significance testing, and power from [Chapter 10](#nhst) and [Chapter 11](#shuffling), as we prepare for the world of linear models.
 
