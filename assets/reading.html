@@ -1,0 +1,17 @@
+<script>
+// Phones and small tablets hide Quarto's "On this page" list, so put a folded copy under the title.
+document.addEventListener("DOMContentLoaded", () => {
+  const list = document.querySelector("#TOC > ul"), title = document.querySelector("#title-block-header");
+  if (!list || !title || list.children.length < 2) return;
+  const box = document.createElement("details"), copy = list.cloneNode(true);
+  copy.querySelectorAll("ul").forEach(u => u.removeAttribute("class"));
+  copy.querySelectorAll("a").forEach(a => { ["id", "class", "data-scroll-target"].forEach(x => a.removeAttribute(x)); a.onclick = () => { box.open = false; }; });
+  box.className = "phone-toc"; box.innerHTML = "<summary>On this page</summary>"; box.append(copy); title.after(box);
+});
+
+// Show the current chapter in the side menu once the page has settled.
+window.addEventListener("load", () => {
+  const menu = document.querySelector("#quarto-sidebar"), here = menu && menu.querySelector("a.active");
+  if (here) menu.scrollTop = here.offsetTop - menu.clientHeight / 3;
+});
+</script>

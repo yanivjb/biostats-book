@@ -20,7 +20,9 @@ book:
   image: "figs/fun_figs/stamp.png"
   open-graph: true
   twitter-card: true
+  back-to-top-navigation: true
   sidebar:
+    style: docked
     search: true
     background: '#3A5F0B' #"#9f86c0"
     logo: "figs/fun_figs/stamp.png"
@@ -263,7 +265,7 @@ format:
       dark:
         - darkly
         - "assets/theme_corrected.scss"
-    css: ["assets/sticky-notes.css", "assets/table-styles.css", "assets/webex.css", "assets/navigation.css"]
+    css: ["assets/sticky-notes.css", "assets/table-styles.css", "assets/webex.css", "assets/navigation.css", "assets/reading.css"]
     # NEW: 'mainfont: Crimson Text' below only sets which font-family CSS
     # points to — it doesn't fetch the font file. There was no <link>/@import
     # loading Crimson Text anywhere in the repo, so it's likely been quietly
@@ -271,17 +273,25 @@ format:
     # This actually loads it.
     include-in-header:
       - text: |
+          <link id="quarto-text-highlighting-styles" class="quarto-color-scheme-extra" rel="disabled-stylesheet">
           <link rel="preconnect" href="https://fonts.googleapis.com">
           <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-          <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    include-after-body: assets/webex.js
+          <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    include-after-body: [assets/webex.js, assets/reading.html]
     code-copy: true
     highlight-style: default
     mainfont: 'Crimson Text'
     fontsize: '14pt'
-    linestretch: '1.5em'
+    linestretch: 1.6
     linkcolor: '#20a2a3' 
-    toc: false
+    toc: true
+    toc-depth: 3
+    toc-title: "On this page"
+    code-overflow: wrap
+    grid:
+      sidebar-width: 290px
+      body-width: 780px
+      margin-width: 270px
     link-external-newwindow: true
 editor: source
 filters:
