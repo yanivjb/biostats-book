@@ -168,9 +168,9 @@ D.  Neither
 
 ### The penguin data: 
 
-*Sexual dimorphism* - that is, differences in size, shape, behavior etc. between sexes is common in animals and can reveal a great deal about a species. The Adelie penguin has a whole bunch of "interesting" sexual behavior (e.g. [this note](https://en.wikipedia.org/wiki/Ad%C3%A9lie_penguin#Notes)), and it is worth exploring sex difference in their phenotypes. 
+*Sexual dimorphism* - that is, differences in size, shape, behavior etc. between sexes - is common in animals and can reveal a great deal about a species. The Adelie penguin has a whole bunch of "interesting" sexual behavior (e.g. [this note](https://en.wikipedia.org/wiki/Ad%C3%A9lie_penguin#Notes)), and it is worth exploring sex differences in their phenotypes. 
 
-The `penguins` dataset (loaded) below --  a fun dataset provided by the `palmerpenguins` package contains some basic data on Adelie penguins and other penguin species. The code below loads in the packages and data we need to explore these guys! 
+The `penguins` dataset (loaded below) --  a fun dataset provided by the `palmerpenguins` package -- contains some basic data on Adelie penguins and other penguin species. The code below loads in the packages and data we need to explore these guys! 
 
 ```{r}
 # Loading libraries
@@ -211,7 +211,7 @@ penguins             |>
 
 ```{r}
 #| code-fold: true
-#| code-summary: "Filtering data or Q7 - Q9:"
+#| code-summary: "Filtering data for Q7 - Q9:"
 adelie_torgersen <- penguins             |>
   filter(species=="Adelie", 
          island=="Torgersen", 

@@ -54,7 +54,7 @@ You are designing your study or critically evaluating someone else's research. Y
 
 We have seen that statistics has tools to deal with sampling error - random differences  between  the sample and the population, for example by quantifying uncertainty as the standard error. However, these tools assume that samples are independent.  
 
-- **A sample is independent** - i.e. if knowing something about one observation gives you zero information about any other. 
+- **A sample is independent** if knowing something about one observation gives you zero information about any other. 
 - **A sample is non-independent** if observations are related or clustered. 
 
 Most of the statistics we do in this course relies on the assumption of independence. When we violate it, we can become wildly overconfident in our results, because our sample size isn't what we think it is. 
@@ -145,7 +145,7 @@ ril_data |>
 
 
 :::note
-**Pseudoreplication or sampling bias?** It's not clear to me if the example above is a case of pseudoreplication or sampling bias, it's probably both. 
+**Pseudoreplication or sampling bias?** It's not clear to me if the example above is a case of pseudoreplication or sampling bias. It's probably both. 
 
 **This is clearly pseudoreplication**  because unearned confidence in our estimated hybrid seed proportion comes from the fact that our repeated measurements come from  one location for each flower color. Thus our estimate of hybrid seed proportion is shielded from the variation across locations. 
 
@@ -175,7 +175,7 @@ Returning to our survey of the natural hybrid zone at "GC" say that rather than 
 
 * **The consequence:** We would be more certain in our conclusions than we deserve.  <br>     
 
-* **Potential solutions:** Just sample the plant in the grid closest to the randomly chosen point.<br>      
+* **Potential solutions:** Just sample the plant in the quadrat closest to the randomly chosen point.<br>      
 
 
 :::warning

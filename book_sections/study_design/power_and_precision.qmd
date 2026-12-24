@@ -19,7 +19,7 @@ source("../../_plot_style.R")
 
 **Motivating Scenario:**
 
-You're designing a study and need to decide how big to make it.  Too few samples, and a real effect could hide in the noise, but too many samples represent an unnecessary  waste of time, money, and effort. Here we will think about design strategies to get the most information from your study, and how to decide how many samples you need
+You're designing a study and need to decide how big to make it.  Too few samples, and a real effect could hide in the noise, but too many samples represent an unnecessary  waste of time, money, and effort. Here we will think about design strategies to get the most information from your study, and how to decide how many samples you need.
 
 **Learning Goals: By the end of this chapter, you should be able to:**
 
@@ -373,7 +373,7 @@ Our *parviflora* RIL study includes pseudoreplication. We have multiple observat
 
 **Pseudoreplication** describes the case in which our replicates are not independent (see the earlier section on [non-independent sampling](#nonindependence)). Ignoring pseudoreplication makes our estimate look far more precise than it really is.  
 
-The careful reader might notice an apparent contradiction. I just said that blocking (e.g. grouping RILs by site) and matching were *good* things, and then said to avoid pseudoreplication. Well, blocking and matching can be a good thing or not - the difference is whether that grouping gets modeled or ignored. Applying the appropriate statistical tools to a design with blocking allows us to use the nested structure to pull out site-to-site variance, and sharpen our estimate. By contrast, pseudoreplication without modelling this structure hides the noise instead of removing it. So when there is potential non-independence, be sure the unit of analysis matches our actual unit of randomization
+The careful reader might notice an apparent contradiction. I just said that blocking (e.g. grouping RILs by site) and matching were *good* things, and then said to avoid pseudoreplication. Well, blocking and matching can be a good thing or not - the difference is whether that grouping gets modeled or ignored. Applying the appropriate statistical tools to a design with blocking allows us to use the nested structure to pull out site-to-site variance, and sharpen our estimate. By contrast, pseudoreplication without modelling this structure hides the noise instead of removing it. So when there is potential non-independence, be sure the unit of analysis matches our actual unit of randomization.
 
 ## Planning for power and precision
 
@@ -404,7 +404,7 @@ Because estimates are influenced by chance, our ability to correctly reject a fa
 
 1. The "**effect size**" -- that is the difference between the true parameter and the null, and    
  
-2. The precision of our estimate. This itself is influenced by the nature of the world (which we cannot control) by choices in experiment design (see above), including sample size (see below).
+2. The precision of our estimate. This itself is influenced by the nature of the world (which we cannot control) and by choices in experimental design (see above), including sample size (see below).
 
 
 ### Estimating an appropriate sample size
@@ -412,7 +412,7 @@ Because estimates are influenced by chance, our ability to correctly reject a fa
 **The power to reject the null:** We know that rejecting the null hypothesis is not the goal of statistics. Still, if we are spending time and effort on a study, it is worth considering if that study would be able to identify biologically meaningful differences between treatments if they exist. We use power analyses to find the sample size needed for a study to have a good chance of rejecting a false null hypothesis. A power analysis basically finds the sample size necessary so that the sampling distribution of your experiment has:
 
 - Some specified power to differentiate between the null model and the smallest effect size you'd like to be able to identify, and/or  
-- Some specified probability of being as precise, or more precise, than you want.
+- Some specified probability of being as precise as you want, or more.
 
 The traditional target power researchers shoot for is 80%, but in my opinion that's quite low -- aiming for 90% power seems more reasonable.
 

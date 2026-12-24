@@ -52,7 +52,7 @@ include_graphics("../../figs/stats_foundations/nhst/skinnerpvals.jpeg")
 Students often struggle to understand p-values, and for good reason. The NHST framework is built with backwards logic on a shaky foundation. We want to know the probability that our biological hypothesis is correct, but the p-value tells us nothing about it. Instead, a p-value tells us the probability of observing our data (or something more extreme) assuming the null hypothesis is true.  We then make an indirect inference: if our data are unusual under the null, we tentatively conclude the alternative is correct, even though we never actually tested the alternative model. This flawed premise, combined with scientific customs that can feel arbitrary, is the source of much confusion. 
 
 
-I believe that the common misinterpretations of p-values reflect people wishing that a p-value reported something useful or logical. But it is not. A p-value is none of the following things:     
+I believe that the common misinterpretations of p-values reflect people wishing that a p-value reported something useful or logical. But it does not. A p-value is none of the following things:     
 
 - **A P-VALUE IS NOT** "the probability that the null hypothesis is true" **NOR IS IT** "the probability that what we observed is due to chance." These are both incorrect because the p-value is simply the probability that we would observe our data, or something more extreme, assuming the null hypothesis is true. 
 
@@ -74,7 +74,7 @@ include_url("https://www.youtube.com/embed/eesUdFlYMh8")
 
 ---
 
-The video above makes a clear point: We calculate the probability that a random sample from the null distribution would produce our test statistic or something more extreme (i.e. $\text{p-value} = P(\text{Data or more extreme}|\text{H}_0)$). Unfortunately, what we really want to know -- probability of our null model given the data ($P(\text{H}_0|\text{Data or more extreme})$) -- is not provided by NHST. 
+The video above makes a clear point: We calculate the probability that a random sample from the null distribution would produce our test statistic or something more extreme (i.e. $\text{p-value} = P(\text{Data or more extreme}|\text{H}_0)$). Unfortunately, what we really want to know -- the probability of our null model given the data ($P(\text{H}_0|\text{Data or more extreme})$) -- is not provided by NHST. 
 
 Later in the term, we'll see that Bayes' theorem  sets up a different way to do stats, one that answers questions like "what's the probability of the null hypothesis given my data?" by flipping these conditional probabilities. However, for most of this class, we cover classic frequentist statistics, so we have to remember that we are not answering that question.
 
@@ -88,7 +88,7 @@ Later in the term, we'll see that Bayes' theorem  sets up a different way to do 
 > *Q: Why do so many people still use p = 0.05?*    
 > A: Because that’s what they were taught in college or grad school.  
 > 
-> `r tufte::quote_footer('--- George Cobb, on the American Statistics Association forum')`
+> `r tufte::quote_footer('--- George Cobb, on the American Statistical Association forum')`
 
 So, with all the issues with p-values and null hypothesis testing, why am I teaching it, and why do we still use it as a field?   I think there are two compelling reasons:  
 

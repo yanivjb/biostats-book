@@ -74,7 +74,7 @@ gc_rils <- ril_data |>
 
 ## Bootstrap gone wrong  
 
-**Bootstrapping is great!** By bootstrapping, we can estimate uncertainty without relying on formulas or assumptions about the distribution of the data. But, as with all stats tools, there are limits to the use of bootstrapping. So before moving onto the next section, I present these limits and how to deal with them.
+**Bootstrapping is great!** By bootstrapping, we can estimate uncertainty without relying on formulas or assumptions about the distribution of the data. But, as with all stats tools, there are limits to the use of bootstrapping. So before moving on to the next section, I present these limits and how to deal with them.
 
 ### Bootstrapping itself is a sample  
 
@@ -120,7 +120,7 @@ lapply(1:5,function(X){gc_rils|>
   
 ::: {.g-col-6}
 
-**5000 Bootstrap replicates**  By contrast estimates from 5000 bootstraps  seem stable enough for me (e.g. I would declare that the lower CI is 0.107 and all that close enough).
+**5000 Bootstrap replicates:**  By contrast estimates from 5000 bootstraps  seem stable enough for me (e.g. I would declare that the lower CI is 0.107 and call that close enough).
 
 
 ```{r}
@@ -231,5 +231,5 @@ More generally, resampling a poor sample will only give you a precise but wrong 
 
 ## There are other ways to estimate uncertainty  
 
-Perhaps it's my fault. I just love bootstrapping so much. But students sometimes finish this section thinking bootstrapping is the only way to estimate uncertainty. **This is not true.** While bootstrapping is very handy there are other -- and more common approaches -- to estimate uncertainty. These alternative approaches use common mathematical distributions to generate a sampling distribution and are therefore less computationally intense. We will encounter these later in the book. 
+Perhaps it's my fault. I just love bootstrapping so much. But students sometimes finish this section thinking bootstrapping is the only way to estimate uncertainty. **This is not true.** While bootstrapping is very handy there are other -- and more common -- approaches to estimate uncertainty. These alternative approaches use common mathematical distributions to generate a sampling distribution and are therefore less computationally intense. We will encounter these later in the book. 
 

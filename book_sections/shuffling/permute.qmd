@@ -111,7 +111,7 @@ one_perm|>ungroup()|>rename(perm_treatment= treatment)|> select(-replicate)|>
 
 *Step 5: Calculate the test statistic on this permuted dataset.*      
 
-In this permuted dataset we see an observed test statistic of:  
+In this permuted dataset we see a test statistic of:  
 
 ```{r}
 one_perm |> 

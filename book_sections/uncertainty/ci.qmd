@@ -99,7 +99,7 @@ include_url("https://www.youtube.com/embed/yDEvXB6ApWc")
 ## Calculating Bootstrap Confidence Intervals
 
 
-Calculating a bootstrap confidence interval from the bootstrap distribution is pretty straightforward. We first decide on our desired confidence level (0.95 is standard), and we will call one minus the confidence level $\alpha$ (so for a .95 confidence level, $\alpha = 0.05$). We then find the values on the border of the $\frac{\alpha}{2}$ and $1-\frac{\alpha}{2}$ by combining the **[`summarize()`](https://dplyr.tidyverse.org/reference/summarise.html)** and **[`quantile()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html)** functions:
+Calculating a bootstrap confidence interval from the bootstrap distribution is pretty straightforward. We first decide on our desired confidence level (0.95 is standard), and we will call one minus the confidence level $\alpha$ (so for a .95 confidence level, $\alpha = 0.05$). We then find the values on the border of the $\frac{\alpha}{2}$ and $1-\frac{\alpha}{2}$ quantiles by combining the **[`summarize()`](https://dplyr.tidyverse.org/reference/summarise.html)** and **[`quantile()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html)** functions:
 
 
 ```{r}
@@ -113,7 +113,7 @@ boot_dist |>
 This result shows that although our estimated hybridization rate is 15%, values between 10% and 20% are plausible.  @fig-bootci visually highlights the 95% bootstrap confidence interval from the bootstrap distribution. 
 
 :::aside
-**Say no to bright lines!** We found a 95% CI between 0.108 and 0.199. Does this mean that hybridization rate of 0.198 is plausible and 0.200 is implausible? Of  course not. Confidence intervals help guide our thinking -- but they should not be treated as rigid bounds. 
+**Say no to bright lines!** We found a 95% CI between 0.108 and 0.199. Does this mean that a hybridization rate of 0.198 is plausible and 0.200 is implausible? Of  course not. Confidence intervals help guide our thinking -- but they should not be treated as rigid bounds. 
 :::
 
 ```{r}
@@ -172,13 +172,13 @@ You do not need to know this yet, but know that these approaches usually yield v
 
 
 
-A good plot is clear and honest. So, be sure to include both raw data, an uncertainty in your parameter estimates in your plots. ggplot makes this easy with  [`stat_summary()`](https://ggplot2.tidyverse.org/reference/stat_summary.html) function. 
+A good plot is clear and honest. So, be sure to include both raw data and uncertainty in your parameter estimates in your plots. ggplot makes this easy with the [`stat_summary()`](https://ggplot2.tidyverse.org/reference/stat_summary.html) function. 
 
 :::aside
 **NOTE** [`stat_summary()`](https://ggplot2.tidyverse.org/reference/stat_summary.html) requires the [`Hmisc` package](https://cran.r-project.org/web/packages/Hmisc/index.html) so you will likely need to install and load it.
 :::
 
-We don't even need to bootstrap the data ourselves! **Supplying the argument `fun.data = "mean_cl_boot"` tells ggplot to perform the entire bootstrap procedure for us** (just as we did manually), calculate the mean and confidence interval, and add them to the plot!  @fig-correctCI shows that the bootstrap CI we calculated roughly matches the one that R calculated. Figure @fig-CIall displays the output of the code below which adds confidence intervals to all groups.
+We don't even need to bootstrap the data ourselves! **Supplying the argument `fun.data = "mean_cl_boot"` tells ggplot to perform the entire bootstrap procedure for us** (just as we did manually), calculate the mean and confidence interval, and add them to the plot!  @fig-correctCI shows that the bootstrap CI we calculated roughly matches the one that R calculated. @fig-CIall displays the output of the code below which adds confidence intervals to all groups.
 
 ```{r}
 #| code-fold: true
@@ -213,10 +213,10 @@ library(ggplot2)
 ggplot(ril_data |> filter(location == "GC"), 
        aes(x = location, y =prop_hybrid, color = location))+
  # geom_jitter(height = 0, width = .2, size = 6, alpha = .6)+
-  # THIS IS WHERE WE ADD BOOTSRAP CONFIDENCE INTERVALS
+  # THIS IS WHERE WE ADD BOOTSTRAP CONFIDENCE INTERVALS
   stat_summary(fun.data = "mean_cl_boot", colour = "black",
                linewidth =0.9, size = .5)+
-  # YAY WE JUST ADDED BOOTSRAP CONFIDENCE INTERVALS
+  # YAY WE JUST ADDED BOOTSTRAP CONFIDENCE INTERVALS
   theme(legend.position = "none")+
   # JUST
   geom_hline(yintercept = c(0.108,0.199), color = "red")+
@@ -231,9 +231,9 @@ ggplot(ril_data |> filter(location == "GC"),
 #| fig-alt:  "A plot comparing the distribution of 'prop_hybrid' across four locations: GC, LB, SR, and US. For each location, translucent colored dots show the individual data points. Overlaid on the raw data for each group is a black point showing the mean and a vertical black error bar showing the 95 percent confidence interval. The LB site has the highest mean and widest confidence interval."
 ggplot(ril_data, aes(x = location, y =prop_hybrid, color = location))+
   geom_jitter(height = 0, width = .2, alpha = .6)+
-  # THIS IS WHERE WE ADD BOOTSRAP CONFIDENCE INTERVALS
+  # THIS IS WHERE WE ADD BOOTSTRAP CONFIDENCE INTERVALS
   stat_summary(fun.data = "mean_cl_boot", colour = "black")+
-  # YAY WE JUST ADDED BOOTSRAP CONFIDENCE INTERVALS
+  # YAY WE JUST ADDED BOOTSTRAP CONFIDENCE INTERVALS
   theme(legend.position = "none")
 ```
 

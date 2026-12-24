@@ -256,7 +256,7 @@ kable(saw_hz_sample)
 
 ####  Step 2: Estimate  
 
-From our sample we make an estimate. **The code below shows a histogram of our sample and estimates means (<span style="color:blue">blue lines</span>)**   
+From our sample we make an estimate. **The code below shows a histogram of our sample and estimated means (<span style="color:blue">blue lines</span>).**   
 
 Run the code to see our estimates! 
 
@@ -312,7 +312,7 @@ include_graphics("../../figs/stats_foundations/sampling/petal_area_sampling_dist
 
 ---
 
-> "The sampling distribution is doing the same thing over and over and expecting the different results."  </br></br>
+> "The sampling distribution is doing the same thing over and over and expecting different results."  </br></br>
 >     
 >     
 > `r tufte::quote_footer('— Me')`
@@ -426,7 +426,7 @@ The very same sampling procedure from that same population (with a sample size o
 
 A sample of size thirty is much less likely to mislead—it will only result in a sample with zero or a majority of Chinstrap penguins about once in a thousand times.
 
-The numbers I provided above are correct and somewhat alarming. But it gets worse—since unremarkable numbers are hardly worth reporting (illustrated by the light grey coloring of unremarkable values in @fig-smallN), we’ll rarely see accurate headlines like this:
+The numbers I provided above are correct and somewhat alarming. But it gets worse—since unremarkable numbers are hardly worth reporting (illustrated by the dark green coloring of unremarkable values in @fig-smallN), we’ll rarely see accurate headlines like this:
 
 > "A survey of penguins shows an unremarkable proportion of three well-studied penguin species..." </br>
 >   

@@ -36,7 +36,7 @@ frogs <- read_csv("https://raw.githubusercontent.com/ybrandvain/biostat/master/d
 1.  **Explain** why a standard permutation assumes independence.   
 2.  **Describe** how a permutation  can be modified to accommodate this non-independence.
 
-**No need to know how to do this now.** Although, I have tried my best to make this easy to follow, the coding here is a bit tricky. Prioritize  concepts and explanation over the execution -- once you know the ideas and have this as a potential solution you can figure out implementation.  
+**No need to know how to do this now.** Although I have tried my best to make this easy to follow, the coding here is a bit tricky. Prioritize  concepts and explanation over the execution -- once you know the ideas and have this as a potential solution you can figure out implementation.  
 :::
 
 
@@ -162,7 +162,7 @@ structured_perm |>
 #| label: fig-permstructure
 #| message: false
 #| warning: false
-#| fig-cap: "The null distribution from a structured permutation, where treatment labels were shuffled only within each year. Notice that the distribution is not centered at zero. This shift occurs because we have preserved the unbalanced structure of the data (the year effect), which is now correctly reflected in our null distribution. The p-value is the proportion of results in the red tail that are as or more extreme than our observed statistic."
+#| fig-cap: "The null distribution from a structured permutation, where treatment labels were shuffled only within each year. Notice that the distribution is not centered at zero. This shift occurs because we have preserved the unbalanced structure of the data (the year effect), which is now correctly reflected in our null distribution. The p-value is the proportion of results in the red tails that are as or more extreme than our observed statistic."
 #| fig-alt: "A histogram titled \"Structured permutation distribution\" showing the \"Difference in means.\" The distribution is skewed to the left, with its center visibly less than zero. A dashed red vertical line near -70 marks the observed statistic, and the tail to the left of this line is colored dark red. The black vertical line shows the permuted distribution is now centered around -14, rather than zero, more accurately reflecting our null hypothesis."
 permuted_mean      <- summarise(structured_perm, mean(diff_in_means))|>pull()
 observed_mean      <- -68.8

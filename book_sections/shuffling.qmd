@@ -24,7 +24,7 @@ options(crayon.enabled = FALSE)
 
 
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid \#ddd; border-radius: 5px;"}
-**Motivating Scenarios:** You want to make the concepts of a null sampling distribution and a p-value more concrete, while also learning a very robust method for testing null hypotheses.
+**Motivating Scenario:** You want to make the concepts of a null sampling distribution and a p-value more concrete, while also learning a very robust method for testing null hypotheses.
 
 **Learning Goals: By the end of this chapter, you should be able to:**
 
@@ -79,7 +79,7 @@ There are a few steps to conducting a permutation test, and to conduct NHST, mor
 
 ## What's ahead
 
-To give you a quick break from *Clarkia*, and perhaps more importantly, to set up a groan-inducing pun we will move from plants to amphibians! But we are still concerned with mating and its implications. We will use this system to go through the steps above (and more) as follows: 
+To give you a quick break from *Clarkia*, and perhaps more importantly, to set up a groan-inducing pun, we will move from plants to amphibians! But we are still concerned with mating and its implications. We will use this system to go through the steps above (and more) as follows: 
 
   * [The next section](#the_frogs) introduces the biological system, scientific hypotheses and the dataset. In doing so, we also go over steps 1-3 above. This section will also review key concepts of bootstrapping and uncertainty! 
   * [In the section after that](#permute) we generate the null sampling distribution and calculate a p-value with the [`infer`](https://infer.netlify.app/) package thereby addressing steps 4-7 and interpret and write up the results (steps 8-9)!

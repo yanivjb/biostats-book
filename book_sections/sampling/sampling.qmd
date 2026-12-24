@@ -101,7 +101,7 @@ If you cannot sample randomly, be explicit about your method. For example, our t
 
 In the real world, taking a random sample from a population can be a challenge (see above). But in R this is very easy. I work through an example to better wrap our heads around sampling.
 
-**For this example, let us pretend that our hybrid zone data from SAW is a population (i.e. that we sampled every individual).** I note this is for demonstration purposes only -- if we had information for an entire population we would not sample. But this  should help us think about sampling! We use the [`slice_sample()`](https://dplyr.tidyverse.org/reference/slice.html) function, with the arguments being the tibble of interest, `n` the size of our sample. The output is the individuals we sampled! 
+**For this example, let us pretend that our hybrid zone data from SAW is a population (i.e. that we sampled every individual).** I note this is for demonstration purposes only -- if we had information for an entire population we would not sample. But this  should help us think about sampling! We use the [`slice_sample()`](https://dplyr.tidyverse.org/reference/slice.html) function, with the arguments being the tibble of interest, and `n`, the size of our sample. The output is the individuals we sampled! 
 
 
 
@@ -118,7 +118,7 @@ saw_hz_pop <- read_csv(hz_pheno_link)|>
 
 ```{r}
 #| column: margin
-#| # set sample size to ten
+# set sample size to ten
 sample_size <- 10
 
 # make a sample 
@@ -183,7 +183,7 @@ parameters <- saw_hz_pop |>
   summarise_all(mean, na.rm=TRUE)
 ```
 
-We can now compare our estimates from our sample of size ten to our "true" parameter (remember this is not our true parameter we are just pretending that our initial sample is the entire population so we can learn this stuff better).
+We can now compare our estimates from our sample of size ten to our "true" parameter (remember this is not our true parameter -- we are just pretending that our initial sample is the entire population so we can learn this stuff better).
 
 @fig-paramvEst clearly shows that our sample estimates differ from the true population parameters. This chance deviation is sampling error in action. While some estimates are close, others are not, highlighting the fundamental challenge for statisticians: how do we quantify our uncertainty about the true parameter when we only have one sample?
 

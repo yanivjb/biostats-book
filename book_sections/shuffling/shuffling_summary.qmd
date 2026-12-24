@@ -30,7 +30,7 @@ Links to: [Summary](#shuffling_summary_chapter-summary). [Chatbot tutor](#shuffl
 
 ## Chapter summary {#shuffling_summary_chapter-summary}  
 
-The null hypothesis is usually something like "the true population parameter of my response variable is the same for all values of my explanatory variable" (i.e. independence). Permutation approximates the null sampling distribution by (1) randomly swapping values of the explanatory variable in our data, and (2) calculating a test statistic summarizing the association in this randomly permuted dataset (3) repeating this many times to generate a null sampling distribution. We then find a p-value by finding the proportion of this null distribution that is as or more extreme than the observed test statistic. R's [`infer`](https://infer.netlify.app/) package has a bunch of handy tools to make permutation easier! 
+The null hypothesis is usually something like "the true population parameter of my response variable is the same for all values of my explanatory variable" (i.e. independence). Permutation approximates the null sampling distribution by (1) randomly swapping values of the explanatory variable in our data, (2) calculating a test statistic summarizing the association in this randomly permuted dataset, and (3) repeating this many times to generate a null sampling distribution. We then find a p-value by finding the proportion of this null distribution that is as or more extreme than the observed test statistic. R's [`infer`](https://infer.netlify.app/) package has a bunch of handy tools to make permutation easier! 
 
 
 :::aside
@@ -117,9 +117,9 @@ Try these questions! By using the R environment you can work without leaving thi
 
 ### The penguin data: 
 
-*Sexual dimorphism* - that is, differences in size, shape, behavior etc. between sexes is common in animals and can reveal a great deal about a species. The Adelie penguin has a whole bunch of "interesting" sexual behavior (e.g. [this note](https://en.wikipedia.org/wiki/Ad%C3%A9lie_penguin#Notes)), and it is worth exploring sex difference in their phenotypes. 
+*Sexual dimorphism* - that is, differences in size, shape, behavior etc. between sexes - is common in animals and can reveal a great deal about a species. The Adelie penguin has a whole bunch of "interesting" sexual behavior (e.g. [this note](https://en.wikipedia.org/wiki/Ad%C3%A9lie_penguin#Notes)), and it is worth exploring sex differences in their phenotypes. 
 
-The `penguins` dataset (loaded) below --  a fun dataset provided by the `palmerpenguins` package contains some basic data on Adelie penguins and other penguin species. The code below loads in the packages and data we need to explore these guys! 
+The `penguins` dataset (loaded below) --  a fun dataset provided by the `palmerpenguins` package -- contains some basic data on Adelie penguins and other penguin species. The code below loads in the packages and data we need to explore these guys! 
 
 ```{r}
 # Loading libraries
@@ -171,7 +171,7 @@ adelie_torgersen <- penguins             |>
 
 ```{r}
 #| code-fold: true
-#| code-summary: "Filtering data or Q7 - Q9:"
+#| code-summary: "Filtering data for Q7 - Q9:"
 adelie_torgersen <- penguins             |>
   filter(species=="Adelie", 
          island=="Torgersen", 
@@ -253,7 +253,7 @@ Start with your pipeline from Q8, then:
     - *Remember* this goes after `hypothesize()`.  
     
 - Replace `get_ci()` with [`get_p_value()`](https://infer.tidymodels.org/reference/get_p_value.html).   
-    - Remember `"obs_stat = 639"`. Actually this is lazy. the better thing to do is calculate this, `pull()`  it, and assign it to variable in R. This will make your answer more exact because the permutation will understand ties correctly. 
+    - Remember `"obs_stat = 639"`. Actually this is lazy. The better thing to do is calculate this, `pull()`  it, and assign it to a variable in R. This will make your answer more exact because the permutation will understand ties correctly. 
     - `direction = "two-sided"` 
 
 `r hide("Just show the code already")`
@@ -261,9 +261,10 @@ Start with your pipeline from Q8, then:
 #| eval: false
 adelie_torgersen                            |>     
   specify( A ~ B)                           |> 
+  hypothesize(null = "independence")        |> 
   generate(reps = 5000, type = "permute")   |> 
   calculate(stat = "C", order = c(D,E))     |> 
-  get_p_value(obs_stat = 639, direction = "two-sided")   # Get CI (remember the question asks about the lower bound)
+  get_p_value(obs_stat = 639, direction = "two-sided")
 ```
 `r unhide()`
 

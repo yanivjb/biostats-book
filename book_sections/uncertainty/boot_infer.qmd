@@ -145,7 +145,7 @@ get_ci(boot_dist_phyb, level = .95, type = "percentile")
 `r unhide()`
 
 :::fyi
-Because bootstrapping involves chance sampling bootstrap estimates of uncertainty will vary slightly each time. We say a bit more about this in the next subsection. 
+Because bootstrapping involves chance sampling, bootstrap estimates of uncertainty will vary slightly each time. We say a bit more about this in the next subsection. 
 :::
 
 ## Bootstrapping is not just for means!! 
@@ -212,7 +212,7 @@ boot_diffs <- gc_rils                   |>
   calculate(stat = "diff in means", order = c("pink", "white"))  # Summarizing the bootstrap replicate
 ```
 
-We can now visualize this bootstrap distribution of differences as a histogram to see the range of plausible values. Figure @fig-diffhybbypetal shows this distribution and its 95% confidence interval.
+We can now visualize this bootstrap distribution of differences as a histogram to see the range of plausible values. @fig-diffhybbypetal shows this distribution and its 95% confidence interval.
 
 ```{r}
 #| eval: false
@@ -331,4 +331,4 @@ So our estimated correlation lies between  `r ((boot_cors |>get_ci(level = 0.95,
 
 ### ... and more! 
 
-The [`infer`](https://infer.netlify.app/) package can [`calculate()`](https://infer.netlify.app/reference/calculate) the many stats including:  "mean", "median", "sum", "sd", "prop", "count", "diff in means", "diff in medians", "diff in props",  "ratio of props", "slope", "odds ratio", "ratio of means", and "correlation"! This means we can quantify uncertainty in a bunch of the estimates we have introduced previously. 
+The [`infer`](https://infer.netlify.app/) package can [`calculate()`](https://infer.netlify.app/reference/calculate) many stats including:  "mean", "median", "sum", "sd", "prop", "count", "diff in means", "diff in medians", "diff in props",  "ratio of props", "slope", "odds ratio", "ratio of means", and "correlation"! This means we can quantify uncertainty in a bunch of the estimates we have introduced previously. 
