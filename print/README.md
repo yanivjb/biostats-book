@@ -68,7 +68,7 @@ a page. The print build prints `NUMBER CHECK:` if a web number and a print numbe
 - Big figures float to the top or bottom of a page.
 
 ## QR codes
-Each code is drawn as a stamp (`print/_stamp_qr.R`) that says what it opens (Code, Run it, Watch, Listen, Try it, Practice, Answer)
+Each code is drawn as a stamp (`print/_stamp_qr.R`) that says what it opens (Digital resources, Run it, Watch, Listen, Try it, Practice, Answer)
 and shows its short name. It points to `q/<name>/` on the book's website, which forwards to the page. So a printed code never goes
 out of date: to change where one leads, change its target and rebuild.
 

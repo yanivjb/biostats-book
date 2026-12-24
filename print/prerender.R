@@ -17,7 +17,7 @@ ids <- ids[!duplicated(ids$id), ]
 write.table(ids, "print/ids.tsv", sep = "\t", quote = FALSE, row.names = FALSE, col.names = FALSE)
 
 source("print/chapter_pages.R")   # the page each chapter's front QR code opens
-for (ch in chapters) invisible(qr_file(code_qr(ch$name), paste0(site, "code/", ch$name, ".html"), paste("Online page for", ch$title)))
+for (ch in chapters) invisible(qr_file(code_qr(ch$name), paste0(site, "code/", ch$name, ".html"), paste("Digital resources for", ch$title)))
 # Videos embedded as raw HTML get a QR code too (print-book.lua puts it beside the text)
 for (ch in chapters) for (f in ch$files) {
   frames <- grep("<iframe", read(f), value = TRUE)
