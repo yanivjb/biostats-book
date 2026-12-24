@@ -8,7 +8,7 @@
 <main>
 <figure class="lead">
 <img src="https://imgs.xkcd.com/comics/linear_regression.png" alt="Two-panel xkcd comic. The top panel shows a scatterplot of black points with a very shallow upward red regression line and the label R squared equals 0.06. The points are widely scattered, so the trend is weak. The bottom panel shows the same scatterplot, but red lines connect selected points into a made-up constellation labeled REXTHOR, THE DOG-BEARER. Caption below the panel: &quot;I don't trust linear regressions when it's harder to guess the direction of the correlation from the scatterplot than to find new constellations on it.&quot;" onerror="this.onerror=null;this.src='../figs/linear_models/linear_regression/rexthor.png'">
-<figcaption><a href="https://xkcd.com/1725/">This cartoon is adapted from xkcd</a>. The original rollover text says: ” The 95% confidence interval suggests Rexthor’s dog could also be a cat, or possibly a teapot.”. See <a href="https://www.explainxkcd.com/wiki/index.php/1725:_Linear_Regression">this link</a> for a more detailed explanation.</figcaption>
+<figcaption><strong>When the points look like this, be careful with the line.</strong> <a href="https://xkcd.com/1725/">This cartoon is adapted from xkcd</a>. The original rollover text says: ” The 95% confidence interval suggests Rexthor’s dog could also be a cat, or possibly a teapot.”. See <a href="https://www.explainxkcd.com/wiki/index.php/1725:_Linear_Regression">this link</a> for a more detailed explanation.</figcaption>
 </figure>
 <section id="data">
 <h2>Data and code</h2>
@@ -264,7 +264,7 @@ perm_dist |&gt;
 <h2>Resources</h2>
 <p><strong>Videos:</strong></p>
 <ul>
-<li><p><a href="https://www.youtube.com/watch?v=hdSHXdprzBg">Use Regression Formulas - What does R SY / SX mean?</a>, <a href="https://www.youtube.com/watch?v=IMjrEeeDB-Y">What does r squared tell us? What does it all mean</a>, <a href="https://www.youtube.com/watch?v=ef94Hjfu110">Interpret Slope and intercept</a>, and <a href="https://www.youtube.com/watch?v=427RxJ0lgwE">Leverage Influence</a>. From <a href="https://www.youtube.com/@MrNystrom">MrNystrom</a> – the same guy who brought you “sampling distributions.”</p></li>
+<li><p><a href="https://www.youtube.com/watch?v=hdSHXdprzBg">Use Regression Formulas - What does R SY / SX mean?</a>, <a href="https://www.youtube.com/watch?v=IMjrEeeDB-Y">What does r squared tell us? What does it all mean</a>, <a href="https://www.youtube.com/watch?v=ef94Hjfu110">Interpret Slope and intercept</a>, and <a href="https://www.youtube.com/watch?v=427RxJ0lgwE">Leverage Influence</a>. From <a href="https://www.youtube.com/@MrNystrom">MrNystrom</a> – the same guy who brought you “sampling distributions.” They cover getting the slope from <em>r</em> and the two standard deviations, what r² means, how to put a slope and intercept into words, and how one point can pull a line.</p></li>
 <li><p><a href="https://www.youtube.com/watch?v=WWqE7YHR4Jc">Simple Linear Regression</a>, a video introduction to fitting and interpreting a regression line from Crash Course Statistics.</p></li>
 </ul>
 <p><strong>Interactive resources:</strong></p>
@@ -287,20 +287,20 @@ perm_dist |&gt;
 <ul>
 <li><a href="https://allisonhorst.com/linear-regression-dragons">Allison Horst</a></li>
 <li><a href="https://broom.tidymodels.org/">broom</a></li>
-<li><a href="https://library.virginia.edu/data/articles/diagnostic-plots">Here is a great resource</a></li>
-<li><a href="https://cran.r-project.org/web/packages/ggfortify/index.html">ggfortify</a></li>
-<li><a href="https://underunderstood.com/podcast/episode/orange-door-hinge-rhyme/">this fun episode of Under Understood</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Leverage_(statistics">Wikipedia</a></li>
-<li><a href="https://cran.r-project.org/web/packages/ggfortify/refman/ggfortify.html#autoplot.lm">autoplot()</a></li>
-<li><a href="https://dplyr.tidyverse.org/">dplyr</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Robust_regression">Wikipedia page</a></li>
+<li><a href="https://library.virginia.edu/data/articles/diagnostic-plots">Here is a great resource</a><br><span class="said">NOTE: Here is a great resource that works through these plots in more detail.</span></li>
+<li><a href="https://cran.r-project.org/web/packages/ggfortify/index.html">ggfortify</a><br><span class="said">Rather, you would use the autoplot() function in ggfortify or the plot() function in Base R (no packages needed) to make these plots for you, as in.</span></li>
+<li><a href="https://underunderstood.com/podcast/episode/orange-door-hinge-rhyme/">this fun episode of Under Understood</a><br><span class="said">Have a listen to this fun episode of Under Understood for more.</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Leverage_(statistics)">Wikipedia</a><br><span class="said">The calculation is complicated so check Wikipedia for more.</span></li>
+<li><a href="https://cran.r-project.org/web/packages/ggfortify/refman/ggfortify.html#autoplot.lm">autoplot()</a><br><span class="said">autoplot() We could peruse all of augment()'s output for each data point, or use our dplyr skills to find potentially concerning data points using thresholds in.</span></li>
+<li><a href="https://dplyr.tidyverse.org/">dplyr</a><br><span class="said">We could peruse all of augment()'s output for each data point, or use our dplyr skills to find potentially concerning data points using thresholds in.</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Robust_regression">Wikipedia page</a><br><span class="said">If you want a more formal approach, you can also try a robust regression method (Wikipedia page, review paper).</span></li>
 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7444710/">review paper</a></li>
-<li><a href="https://online.stat.psu.edu/stat462/sites/onlinecourses.science.psu.edu.stat462/files/data/height_foot/index.txt">... length in centimeters). The data available here</a></li>
-<li><a href="https://plotly.com/ggplot2/">ggplotly()</a></li>
+<li><a href="https://online.stat.psu.edu/stat462/sites/onlinecourses.science.psu.edu.stat462/files/data/height_foot/index.txt">The data (available here) comes from 33 male college students.</a></li>
+<li><a href="https://plotly.com/ggplot2/">ggplotly()</a><br><span class="said">Then I can make a plot and then make it interactive with the ggplotly() function in the plotly package.</span></li>
 <li><a href="https://github.com/plotly/plotly.R">plotly</a></li>
-<li><a href="https://x.com/robertostling/status/1494418783951372291">this fantastic tweet</a></li>
+<li><a href="https://x.com/robertostling/status/1494418783951372291">this fantastic tweet</a><br><span class="said">Luckily this fantastic tweet and blog post include visualizations that clarify attenuation.</span></li>
 <li><a href="https://observablehq.com/@tophtucker/recreating-ostlings-regression-visualizations">blog post</a></li>
-<li><a href="https://psyteachr.github.io/handyworkbook/spearman-correlation.html">Spearman's rho</a></li>
+<li><a href="https://psyteachr.github.io/handyworkbook/spearman-correlation.html">Spearman's rho</a><br><span class="said">Use a nonparametric test (e.g. Spearman's rho)</span></li>
 </ul>
 </details>
 </section>

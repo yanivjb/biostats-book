@@ -8,7 +8,7 @@
 <main>
 <figure class="lead">
 <img src="https://imgs.xkcd.com/comics/correlation.png" alt="Correlation doesn't imply causation, but it does waggle its eyebrows suggestively and gesture furtively while mouthing look over there." onerror="this.onerror=null;this.src='../figs/summarizing_data/associations/xkcd_correlation.png'">
-<figcaption><a href="https://xkcd.com/552/">A cartoon on correlation from xkcd</a>. The original rollover text says: “Correlation doesn’t imply causation, but it does waggle its eyebrows suggestively and gesture furtively while mouthing <em>look over there</em>”. See <a href="https://www.explainxkcd.com/wiki/index.php/552:_Correlation">this link</a> for a more detailed explanation.</figcaption>
+<figcaption><strong>Did the class cause the change? That is the question with every association.</strong> <a href="https://xkcd.com/552/">A cartoon on correlation from xkcd</a>. The original rollover text says: “Correlation doesn’t imply causation, but it does waggle its eyebrows suggestively and gesture furtively while mouthing <em>look over there</em>”. See <a href="https://www.explainxkcd.com/wiki/index.php/552:_Correlation">this link</a> for a more detailed explanation.</figcaption>
 </figure>
 <section id="data">
 <h2>Data and code</h2>
@@ -235,16 +235,16 @@ cohens_d(petal_area_mm ~ visited, data = pink_gc_rils,reference = "no_visits" )<
 </ul>
 <details><summary>Every link in the chapter</summary>
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/Causality">Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Causality">Wikipedia</a><br><span class="said">Causation means that changing one variable produces a change in the other (see Wikipedia for more discussion of "causation".)</span></li>
 <li><a href="https://x.com/universoviral/status/1155765554583613441">tweet</a></li>
-<li><a href="https://sfirke.github.io/janitor/index.html">janitor</a></li>
-<li><a href="https://dplyr.tidyverse.org/">dplyr</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Odds_ratio">odds ratios</a></li>
+<li><a href="https://sfirke.github.io/janitor/index.html">janitor</a><br><span class="said">Below, I introduce janitor's tabyl() function to aid in these calculations</span></li>
+<li><a href="https://dplyr.tidyverse.org/">dplyr</a><br><span class="said">Now that we have these counts, we can use dplyr's mutate() to find the exact proportions visually estimated from.</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Odds_ratio">odds ratios</a><br><span class="said">At this point many textbooks would introduce two other standard summaries -- odds ratios and relative risk (calculated above).</span></li>
 <li><a href="https://en.wikipedia.org/wiki/Relative_risk">relative risk</a></li>
-<li><a href="https://www.instagram.com/thesunmonsters/">sunmonsters</a></li>
-<li><a href="https://www.instagram.com/thesunmonsters/reel/CtI6IJxLORC/">... [sunmonsters] https://www.instagram.com/thesunmonsters/) Instagram. See their post here</a></li>
+<li><a href="https://www.instagram.com/thesunmonsters/">sunmonsters</a><br><span class="said">From The sunmonsters Instagram.</span></li>
+<li><a href="https://www.instagram.com/thesunmonsters/reel/CtI6IJxLORC/">See their post here.</a></li>
 <li><a href="https://rfortherestofus.com/2024/07/dplyr-functions-animated">R for the rest of us</a></li>
-<li><a href="https://easystats.github.io/effectsize/">effectsize</a></li>
+<li><a href="https://easystats.github.io/effectsize/">effectsize</a><br><span class="said">The cohens_d() function in the effectsize package calculates Cohen's D. After installing the package (install.packages("effectsize")) type</span></li>
 </ul>
 </details>
 </section>

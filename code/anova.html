@@ -183,27 +183,27 @@ lm(Sepal.Width ~ Species, data = iris)|&gt;
 <section id="resources">
 <h2>Resources</h2>
 <p><strong>Videos:</strong></p>
-<p><a href="https://www.youtube.com/watch?v=W36DMVJ4Ibo">ANOVA Introduction</a>, by <a href="https://mine-cr.com/">Mine Çetinkaya-Rundel</a>.</p>
-<p><a href="https://www.youtube.com/watch?v=oOuu8IBd-yo">ANOVA: Crash Course Statistics #33</a>.</p>
-<p><a href="https://www.youtube.com/watch?v=0Vj2V2qRU10">ANOVA A visual introduction</a> by <a href="https://www.bcfoltz.com/">Brandon Foltz</a></p>
+<p><a href="https://www.youtube.com/watch?v=W36DMVJ4Ibo">ANOVA Introduction</a>, by <a href="https://mine-cr.com/">Mine Çetinkaya-Rundel</a>. What ANOVA tests, from one of the authors of <em>Introduction to Modern Statistics</em>.</p>
+<p><a href="https://www.youtube.com/watch?v=oOuu8IBd-yo">ANOVA: Crash Course Statistics #33</a>. How ANOVA is like regression, and how it compares three or more groups at once.</p>
+<p><a href="https://www.youtube.com/watch?v=0Vj2V2qRU10">ANOVA A visual introduction</a> by <a href="https://www.bcfoltz.com/">Brandon Foltz</a>. The idea behind ANOVA, mostly in pictures.</p>
 <p><strong>Readings</strong></p>
 <ul>
-<li><p>Chapters <a href="https://courses.washington.edu/psy524a/_book/anova-part-1---the-ratio-of-variances.html">16</a>, <a href="https://courses.washington.edu/psy524a/_book/anova-part-2-partitioning-sums-of-squares.html">17</a> and <a href="https://courses.washington.edu/psy524a/_book/apriori-and-post-hoc-comparisons.html">18</a> of “Introduction to Statistics and Data Analysis” by Geoffrey M. Boynton.</p></li>
-<li><p><a href="https://learningstatisticswithr.com/book/anova.html">Comparing several means (one-way ANOVA)</a> from Learning statistics with R: A tutorial for psychology students and other beginners. (Version 0.6.1) Danielle Navarro.</p></li>
+<li><p>Chapters <a href="https://courses.washington.edu/psy524a/_book/anova-part-1---the-ratio-of-variances.html">16</a>, <a href="https://courses.washington.edu/psy524a/_book/anova-part-2-partitioning-sums-of-squares.html">17</a> and <a href="https://courses.washington.edu/psy524a/_book/apriori-and-post-hoc-comparisons.html">18</a> of “Introduction to Statistics and Data Analysis” by Geoffrey M. Boynton. In order: the F ratio, sums of squares, and comparing groups after (or before) you look.</p></li>
+<li><p><a href="https://learningstatisticswithr.com/book/anova.html">Comparing several means (one-way ANOVA)</a> from Learning statistics with R: A tutorial for psychology students and other beginners. (Version 0.6.1) Danielle Navarro. A long, friendly chapter built around a made-up clinical trial: does a drug change mood?</p></li>
 </ul>
 <details><summary>Every link in the chapter</summary>
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/Multiple_comparisons_problem">Wikipedia</a></li>
-<li><a href="https://broom.tidymodels.org/index.html">broom</a></li>
-<li><a href="https://forcats.tidyverse.org/">forcats package</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Kruskal%E2%80%93Wallis_test">Kruskal–Wallis test</a></li>
-<li><a href="https://statisticsbyjim.com/anova/welchs-anova-compared-to-classic-one-way-anova/">Welch's ANOVA</a></li>
-<li><a href="https://search.r-project.org/CRAN/refmans/multcomp/html/glht.html">glht()</a></li>
-<li><a href="https://search.r-project.org/CRAN/refmans/rstatix/html/games_howell_test.html">gameshowelltest()</a></li>
-<li><a href="https://web.pdx.edu/~newsomj/uvclass/ho_planned%20contrasts.pdf">this resource</a></li>
-<li><a href="https://multcomp.r-forge.r-project.org/">multcomp</a></li>
-<li><a href="https://rpkgs.datanovia.com/rstatix/">rstatix</a></li>
-<li><a href="https://search.r-project.org/CRAN/refmans/multcomp/html/cld.html">cld()</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Multiple_comparisons_problem">Wikipedia</a><br><span class="said">There are numerous ways to address the multiple testing problem (see below, and Wikipedia).</span></li>
+<li><a href="https://broom.tidymodels.org/index.html">broom</a><br><span class="said">Find residuals with broom's augment() function.</span></li>
+<li><a href="https://forcats.tidyverse.org/">forcats package</a><br><span class="said">The fct_relevel() function in the forcats package can help (see fyi below)!</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Kruskal%E2%80%93Wallis_test">Kruskal–Wallis test</a><br><span class="said">Rank-based tests: Alternatives like the Kruskal–Wallis test compare ranks (i.e. do values in some groups tend to be larger than in others?) rather than means and are less sensitive to assumption violations.</span></li>
+<li><a href="https://statisticsbyjim.com/anova/welchs-anova-compared-to-classic-one-way-anova/">Welch's ANOVA</a><br><span class="said">You can use Welch's ANOVA when variance differs substantially among groups.</span></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/multcomp/html/glht.html">glht()</a><br><span class="said">Conduct and interpret post hoc tests in R using functions such as TukeyHSD(), glht(), and games_howell_test().</span></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/rstatix/html/games_howell_test.html">games_howell_test()</a></li>
+<li><a href="https://web.pdx.edu/~newsomj/uvclass/ho_planned%20contrasts.pdf">this resource</a><br><span class="said">See this resource for more information.</span></li>
+<li><a href="https://multcomp.r-forge.r-project.org/">multcomp</a><br><span class="said">If we built our ANOVA as a linear model we can conduct a similar post-hoc test with the glht() function in the multcomp package.</span></li>
+<li><a href="https://rpkgs.datanovia.com/rstatix/">rstatix</a><br><span class="said">The Games-Howell test, available in the rstatix package (as games_howell_test()), is a post-hoc test that does not assume equal variance among groups.</span></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/multcomp/html/cld.html">cld()</a><br><span class="said">Luckily, you can pipe your glht() output into the cld() function which will assign categories to "significance groups</span></li>
 </ul>
 </details>
 </section>

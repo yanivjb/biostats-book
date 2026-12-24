@@ -8,7 +8,7 @@
 <main>
 <figure class="lead">
 <img src="https://imgs.xkcd.com/comics/the_difference.png" alt="Cueball pulls a lever. Lightning hits Cueball. ZAP. Cueball still stands, obviously battered. An arrow labelled &quot;normal person&quot; points to a panel of Cueball thinking. Cueball (thinking): &quot;I guess I shouldn't do that.&quot; An arrow labelled &quot;scientist&quot; points to a panel of Cueball about to pull the level again. Cueball (thinking): I wonder if that happens every time.">
-<figcaption>An <a href="https://xkcd.com/242/">xkcd comic</a>. Rollover text: <em>How could you choose avoiding a little pain over understanding a magic lightning machine?.</em> See the related <a href="https://www.explainxkcd.com/wiki/index.php/242:_The_Difference">explain xkcd</a> for more info. CC BY-NC 2.5, Comic by Randall Munroe, xkcd.com.</figcaption>
+<figcaption><strong>Why we replicate.</strong> An <a href="https://xkcd.com/242/">xkcd comic</a>. Rollover text: <em>How could you choose avoiding a little pain over understanding a magic lightning machine?.</em> See the related <a href="https://www.explainxkcd.com/wiki/index.php/242:_The_Difference">explain xkcd</a> for more info. CC BY-NC 2.5, Comic by Randall Munroe, xkcd.com.</figcaption>
 </figure>
 <section id="data">
 <h2>Data and code</h2>
@@ -49,8 +49,10 @@ rils &lt;- readr::read_csv(ril_link) |&gt;
 </ul>
 <p><strong>Videos:</strong></p>
 <ul>
-<li><a href="https://www.youtube.com/watch?v=GtV-VYdNt_g">Correlation Doesn’t Equal Causation: Crash Course Statistics #8</a></li>
-<li><a href="https://www.youtube.com/watch?v=kkBDa-ICvyY">Controlled Experiments: Crash Course Statistics #9</a></li>
+<li><a href="https://www.youtube.com/watch?v=GtV-VYdNt_g">Correlation Doesn’t Equal Causation: Crash Course Statistics #8</a> – What a correlation can and cannot tell you.<br />
+</li>
+<li><a href="https://www.youtube.com/watch?v=kkBDa-ICvyY">Controlled Experiments: Crash Course Statistics #9</a> – How to design an experiment that keeps bias out.<br />
+</li>
 <li><a href="https://callingbullshit.org/index.html">Calling Bullshit video</a> <a href="https://www.youtube.com/watch?v=5iVN13tbVNc">3.5 Common Causes</a> – How common causes can generate correlations between otherwise unrelated variables, including the correlational “evidence” that storks bring babies. Covers multiple contributing causes and the <em>post hoc ergo propter hoc</em> fallacy: mistaking sequence for causation.</li>
 <li><a href="https://callingbullshit.org/index.html">Calling Bullshit video</a> <a href="https://www.youtube.com/watch?v=-p7_HFJLA_k">3.6 Manipulative Experiments</a> – How manipulative experiments can work out the direction of causation between correlated variables, and a summary of the questions worth asking when presented with a correlation.</li>
 <li><a href="https://callingbullshit.org/index.html">Calling Bullshit video</a> <a href="https://www.youtube.com/watch?v=rga2-d1oi30">5.5 Criminal Machine Learning</a> – A case study on a paper that claimed machine learning could identify criminals from a photograph. That’s bullshit, and this video explains why.</li>
@@ -58,20 +60,20 @@ rils &lt;- readr::read_csv(ril_link) |&gt;
 <details><summary>Every link in the chapter</summary>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Holliday_junction">wikipedia</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Reinforcement_(speciation">Reinforcement</a></li>
-<li><a href="https://www.wnycstudios.org/podcasts/radiolab/segments/91540-pinpointing-the-placebo-effect">Radiolab</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Ecological_validity">ecological validity</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Dan_Patrick_(sportscaster">Dan Patrick</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Reinforcement_(speciation)">Reinforcement</a><br><span class="said">Reinforcement: An increase in reproductive isolation that has evolved by natural selection to prevent hybridization.</span></li>
+<li><a href="https://www.wnycstudios.org/podcasts/radiolab/segments/91540-pinpointing-the-placebo-effect">Radiolab</a><br><span class="said">Listen to the 7-minute clip from Radiolab for examples of the placebo effect and how it may work.</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Ecological_validity">ecological validity</a><br><span class="said">Thus we should strive for ecological validity -- that is, our experimental treatment should be comparable to what is experienced in "nature", so that our results can be generalized to the "real world.</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Dan_Patrick_(sportscaster)">Dan Patrick</a><br><span class="said">Adapted from Dan Patrick catchphrase.</span></li>
 <li><a href="https://www.espn.com/media/2000/q2/dan_000723contain.wav">catchphrase</a></li>
-<li><a href="https://online.stat.psu.edu/stat502/lesson/7/7.3">Randomized Complete Block Design</a></li>
-<li><a href="https://www.stat.ubc.ca/~rollin/stats/ssize/n2.html">this one from UBC</a></li>
+<li><a href="https://online.stat.psu.edu/stat502/lesson/7/7.3">Randomized Complete Block Design</a><br><span class="said">This approach, known as a Randomized Complete Block Design, is analyzed statistically by including site as a blocking factor in our model (often with multiple regression or mixed effect…</span></li>
+<li><a href="https://www.stat.ubc.ca/~rollin/stats/ssize/n2.html">this one from UBC</a><br><span class="said">There are both online tools (e.g., this one from UBC) and R packages (the pwr package is most popular) to find the sample size you need for a study.</span></li>
 <li><a href="https://cran.r-project.org/web/packages/pwr/index.html">pwr</a></li>
-<li><a href="https://dcr-unibe-ch.github.io/presize/">R package</a></li>
+<li><a href="https://dcr-unibe-ch.github.io/presize/">R package</a><br><span class="said">Similarly, the presize R package and webapp provide a way for you to base study sizes on how certain you want to be in your estimate rather than the power you have to reject the null.</span></li>
 <li><a href="https://shiny.ctu.unibe.ch/presize/">webapp</a></li>
-<li><a href="https://en.wikipedia.org/wiki/DeLorean_time_machine">DeLorean</a></li>
+<li><a href="https://en.wikipedia.org/wiki/DeLorean_time_machine">DeLorean</a><br><span class="said">I study evolution, and do not own a DeLorean, so I cannot travel in time or replicate experiments on alternative worlds.</span></li>
 <li><a href="https://en.wikipedia.org/wiki/Multiverse">alternative worlds</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Richard_Feynman">Richard Feynman</a></li>
-<li><a href="https://calteches.library.caltech.edu/51/2/CargoCult.htm">Caltech commencement address</a></li>
+<li><a href="https://calteches.library.caltech.edu/51/2/CargoCult.htm">Caltech commencement address</a><br><span class="said">Richard Feynman. Caltech commencement address. 1974.</span></li>
 </ul>
 </details>
 </section>

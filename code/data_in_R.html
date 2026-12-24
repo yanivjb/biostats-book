@@ -8,7 +8,7 @@
 <main>
 <figure class="lead">
 <img src="../figs/intro_to_r/data_in_R/pretty_stressed_clarkia.png" alt="A close-up photograph of a vibrant pink Clarkia xantiana flower with delicate, deeply lobed petals. The petals have a soft gradient, fading from a rich pink at the center to a lighter shade towards the edges. The reproductive structures—dark purple stamens with pollen-covered anthers and a protruding stigma—are prominently visible. The background is softly blurred, showing additional flowers and green stems in what appears to be a greenhouse or controlled growth environment." width="1372" height="1244">
-<figcaption>A beautiful <em>Clarkia xantiana</em> flower.</figcaption>
+<figcaption><strong>The plant behind the data.</strong> A beautiful <em>Clarkia xantiana</em> flower.</figcaption>
 </figure>
 <section id="data">
 <h2>Data and code</h2>
@@ -171,31 +171,31 @@ final_plot &lt;- ggplot(ril_data, aes(x = has_hyb, fill = visited))+
 <h2>Resources</h2>
 <p><strong>R Recipes:</strong></p>
 <ul>
-<li><a href="https://posit.cloud/learn/recipes/transform/TransformA">Selecting columns</a>.<br />
+<li><a href="https://posit.cloud/learn/recipes/transform/TransformA">Selecting columns</a>: How to keep the columns you want with <code>select()</code>.<br />
 </li>
-<li><a href="https://posit.cloud/learn/recipes/transform/TransformF">Add a new column (or modify an existing one)</a>.</li>
+<li><a href="https://posit.cloud/learn/recipes/transform/TransformF">Add a new column (or modify an existing one)</a>: How to use <code>mutate()</code>.</li>
 </ul>
 <p><strong>Other web resources:</strong></p>
 <ul>
-<li><a href="https://r4ds.had.co.nz/tidy-data.html">Chapter 10: Tidy data</a> from R for data science (<span class="citation" data-cites="grolemund2018">Grolemund &amp; Wickham (2018)</span>).<br />
+<li><a href="https://r4ds.had.co.nz/tidy-data.html">Chapter 10: Tidy data</a> from R for data science (<span class="citation" data-cites="grolemund2018">Grolemund &amp; Wickham (2018)</span>). What makes data tidy, and how to pivot data that are not.<br />
 </li>
-<li><a href="https://rfortherestofus.com/2024/07/dplyr-functions-animated">Animated dplyr functions</a> from R or the rest of us.</li>
+<li><a href="https://rfortherestofus.com/2024/07/dplyr-functions-animated">Animated dplyr functions</a> from R for the Rest of Us. Watch what <code>mutate()</code>, <code>arrange()</code> and other functions do to a data set. Uses the penguins.</li>
 </ul>
 <p><strong>Videos:</strong></p>
 <ul>
-<li><p><a href="https://www.youtube.com/watch?v=Gms3zSPqCk8&amp;t=4s">Basic Data Manipulation</a> (From Stat454).</p></li>
-<li><p><a href="https://www.youtube.com/watch?v=38BA_v7BwKk">Calculations on tibble</a> (From Stat454).</p></li>
+<li><p><a href="https://www.youtube.com/watch?v=Gms3zSPqCk8&amp;t=4s">Basic Data Manipulation</a> (From STAT 545). Picking rows and columns with dplyr.</p></li>
+<li><p><a href="https://www.youtube.com/watch?v=38BA_v7BwKk">Calculations on tibble</a> (From STAT 545). Making new columns and summaries with dplyr.</p></li>
 </ul>
 <details><summary>Every link in the chapter</summary>
 <ul>
-<li><a href="https://tidyr.tidyverse.org/">tidyr package</a></li>
-<li><a href="https://r4ds.had.co.nz/tibbles.html">Chapter 10 of @grolemund2018</a></li>
-<li><a href="https://dplyr.tidyverse.org/">dplyr</a></li>
-<li><a href="https://dplyr.tidyverse.org">dplyr</a></li>
-<li><a href="https://sfirke.github.io/janitor/index.html">janitor</a></li>
-<li><a href="https://sfirke.github.io/janitor/articles/janitor.html">cleannames()</a></li>
-<li><a href="https://dplyr.tidyverse.org/index.html">dplyr</a></li>
-<li><a href="https://conflicted.r-lib.org/">conflicted</a></li>
+<li><a href="https://tidyr.tidyverse.org/">tidyr package</a><br><span class="said">However, the tidyr package has many useful functions.</span></li>
+<li><a href="https://r4ds.had.co.nz/tibbles.html">Chapter 10 of Grolemund (2018)</a><br><span class="said">See Chapter 10 of Grolemund (2018) for more info.</span></li>
+<li><a href="https://dplyr.tidyverse.org/">dplyr</a><br><span class="said">Use dplyr's glimpse() function to get a sense of our data.</span></li>
+<li><a href="https://dplyr.tidyverse.org">dplyr</a><br><span class="said">Peeking at our data with dplyr's glimpse() function reveals the name of each column and the type of data in each.</span></li>
+<li><a href="https://sfirke.github.io/janitor/index.html">janitor</a><br><span class="said">janitor's clean_names() function standardizes and improves column names.</span></li>
+<li><a href="https://sfirke.github.io/janitor/articles/janitor.html">clean_names()</a></li>
+<li><a href="https://dplyr.tidyverse.org/index.html">dplyr</a><br><span class="said">Add or change a column with the mutate() function in the dplyr package.</span></li>
+<li><a href="https://conflicted.r-lib.org/">conflicted</a><br><span class="said">I therefore always specify which function I want by typing dplyr::filter() or by using conflicts_prefer() from the conflicted package</span></li>
 </ul>
 </details>
 </section>

@@ -8,7 +8,7 @@
 <main>
 <figure class="lead">
 <img src="https://imgs.xkcd.com/comics/cohort_and_age_effects_2x.png" alt="An xkcd cartoon shows a person looking at a chart titled &quot;Tonight: Are Millennials Killing the Joint Replacement Industry?&quot; The chart labeled “Operation rate per 100,000” compares knee and hip replacement rates: Baby Boomers have very high rates (720 knee, 390 hip), while Millennials have extremely low rates (1 knee, 3 hip). A caption at the bottom reads, &quot;Stats dept peeve: People mixing up cohort effects and age effects,&quot; highlighting that the difference is likely due to Millennials being younger rather than a generational preference against joint replacement.">
-<figcaption><a href="https://xkcd.com/2080/">A cartoon on correlation from xkcd</a>. The original rollover text says: “<em>Younger people get very few joint replacements, yet they’re also getting more than older people did at the same age. This means you can choose between ‘Why are millennials getting so (many/few) joint replacements?’ depending on which trend fits your current argument better</em>.” See <a href="https://www.explainxkcd.com/wiki/index.php/2080:_Cohort_and_Age_Effects">this link</a> for a more detailed explanation.</figcaption>
+<figcaption><strong>How to tell the wrong story about a real association.</strong> <a href="https://xkcd.com/2080/">A cartoon on correlation from xkcd</a>. The original rollover text says: “<em>Younger people get very few joint replacements, yet they’re also getting more than older people did at the same age. This means you can choose between ‘Why are millennials getting so (many/few) joint replacements?’ depending on which trend fits your current argument better</em>.” See <a href="https://www.explainxkcd.com/wiki/index.php/2080:_Cohort_and_Age_Effects">this link</a> for a more detailed explanation.</figcaption>
 </figure>
 <section id="data">
 <h2>Data and code</h2>
@@ -168,7 +168,7 @@ pink_sr_rils |&gt;
 <p><strong>Videos:</strong></p>
 <ul>
 <li><p><a href="https://www.youtube.com/watch?v=fbY45mz42so">What is regression video 3? A DEEP LOOK INTO The Pearson product-moment correlation coefficient</a>. This video is from APStats teacher, <a href="https://www.youtube.com/@MrNystrom">MrNystrom</a>. He is a remarkable explainer of stats.</p></li>
-<li><p><a href="https://www.youtube.com/watch?v=GtV-VYdNt_g&amp;pp=0gcJCfcAhR29_xXO">Correlation Doesn’t Equal Causation: Crash Course Statistics #8</a>.</p></li>
+<li><p><a href="https://www.youtube.com/watch?v=GtV-VYdNt_g&amp;pp=0gcJCfcAhR29_xXO">Correlation Doesn’t Equal Causation: Crash Course Statistics #8</a>: What a correlation can and cannot tell you.</p></li>
 <li><p><a href="https://callingbullshit.org/index.html">Calling Bullshit</a> has a fantastic set of videos on correlation and causation.</p>
 <ul>
 <li><a href="https://www.youtube.com/watch?v=YAAHJm1pi1E">Correlation and Causation</a>: “Correlations are often used to make claims about causation. Be careful about the direction in which causality goes. For example: do food stamps cause poverty?”<br />
@@ -185,14 +185,14 @@ pink_sr_rils |&gt;
 </ul>
 <details><summary>Every link in the chapter</summary>
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/Countergradient_variation">Countergradient variation</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Arrested_Development">Arrested Development</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Countergradient_variation">Countergradient variation</a><br><span class="said">A related, but different issue -- known as Countergradient variation is observed in ecological genetics.</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Arrested_Development">Arrested Development</a><br><span class="said">For example, hilarity may ensue when an exotic dancer in a firefighter or police costume is mistaken for a true firefighter or policeman (See the scene from Arrested Development below (youtube link)).</span></li>
 <li><a href="https://www.youtube.com/watch?v=2iiw4Z95pgE">youtube link</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Bessel%27s_correction">Bessel's correction</a></li>
-<li><a href="https://cooplab.github.io/popgen-notes/#hardyweinberg-proportions">Hardy-Weinberg Equilibrium principle</a></li>
-<li><a href="https://cooplab.github.io/popgen-notes/#correlations-between-loci-linkage-disequilibrium-and-recombination">Linkage disequilibrium</a></li>
-<li><a href="https://ybrandvain.github.io/flipbooks/cov_flipbook.html">flipbook</a></li>
-<li><a href="https://ggplot2.tidyverse.org/">ggplot2</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Bessel%27s_correction">Bessel's correction</a><br><span class="said">We used a denominator of n (which calculates the population covariance), while the sample covariance has a denominator of n-1 (this is known as Bessel's correction).</span></li>
+<li><a href="https://cooplab.github.io/popgen-notes/#hardyweinberg-proportions">Hardy-Weinberg Equilibrium principle</a><br><span class="said">The Hardy-Weinberg Equilibrium principle states that under numerous assumptions -- which essentially ensure that an individual's two alleles at a locus are chosen independently -- genotypes at a locus are simply two random samples of alleles from a population,</span></li>
+<li><a href="https://cooplab.github.io/popgen-notes/#correlations-between-loci-linkage-disequilibrium-and-recombination">Linkage disequilibrium</a><br><span class="said">Linkage disequilibrium quantifies the statistical association between alleles at different loci.</span></li>
+<li><a href="https://ybrandvain.github.io/flipbooks/cov_flipbook.html">flipbook</a><br><span class="said">You can compute this yourself with the R code below or look at this flipbook.</span></li>
+<li><a href="https://ggplot2.tidyverse.org/">ggplot2</a><br><span class="said">In ggplot2 we do so with geom_point().</span></li>
 </ul>
 </details>
 </section>

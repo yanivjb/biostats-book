@@ -232,7 +232,7 @@ coef(full_model)</code></pre></div>
 </ul>
 <p><strong>Videos</strong></p>
 <ul>
-<li>Statistics 101: <a href="https://www.youtube.com/playlist?list=PLIeGtxpvyG-IqjoU8IiF0Yu1WtxNq_4z-">Multiple regression playlist</a>, <a href="https://www.youtube.com/playlist?list=PLIeGtxpvyG-LnuBJ7TayqusxOERwpTvAv">ANCOVA playlist</a>.</li>
+<li>Statistics 101: <a href="https://www.youtube.com/playlist?list=PLIeGtxpvyG-IqjoU8IiF0Yu1WtxNq_4z-">Multiple regression playlist</a>, <a href="https://www.youtube.com/playlist?list=PLIeGtxpvyG-LnuBJ7TayqusxOERwpTvAv">ANCOVA playlist</a>. From Brandon Foltz, who takes it slowly with plenty of examples. ANCOVA is the model with one categorical and one numeric predictor.</li>
 </ul>
 <p><strong>Book Chapters</strong></p>
 <ul>
@@ -240,27 +240,27 @@ coef(full_model)</code></pre></div>
 </ul>
 <details><summary>Every link in the chapter</summary>
 <ul>
-<li><a href="https://pubmed.ncbi.nlm.nih.gov/15926689/">Moeller and Geber 2005</a></li>
-<li><a href="https://yanivjb.github.io/honestlm/index.html">honestlm</a></li>
-<li><a href="https://remotes.r-lib.org/">remotes</a></li>
-<li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfeupDq8o1zdIwKXhWPbc2E3p4v8f9ngjIlWF8K-63pxugB6g/viewform?usp=header">Google Forms</a></li>
-<li><a href="https://www.tylermw.com/posts/data_visualization/3d-ggplots-with-rayshader.html">try to make a 3D plot</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Partial_regression_plot">added variable plot</a></li>
-<li><a href="https://search.r-project.org/CRAN/refmans/car/html/vif.html">vif()</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Mixed_model">mixed effect models</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Logistic_regression">logistic regression</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/15926689/">Moeller and Geber 2005</a><br><span class="said">Figure adapted from Moeller and Geber 2005.</span></li>
+<li><a href="https://yanivjb.github.io/honestlm/index.html">honestlm</a><br><span class="said">So, I developed a package, honestlm to make this easier.</span></li>
+<li><a href="https://remotes.r-lib.org/">remotes</a><br><span class="said">Because my package is on GitHub and not CRAN, installing it requires the remotes package.</span></li>
+<li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfeupDq8o1zdIwKXhWPbc2E3p4v8f9ngjIlWF8K-63pxugB6g/viewform?usp=header">Google Forms</a><br><span class="said">After reflecting on these plots, complete this Google questionnaire below, or via Google Forms.</span></li>
+<li><a href="https://www.tylermw.com/posts/data_visualization/3d-ggplots-with-rayshader.html">try to make a 3D plot</a><br><span class="said">Or I decide to try to make a 3D plot, or a fitted response surface only to realize they rarely work well.</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Partial_regression_plot">added variable plot</a><br><span class="said">To get a better sense of the adjusted association of a focal explanatory variable of interest, I sometimes generate an added variable plot.</span></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/car/html/vif.html">vif()</a><br><span class="said">The vif() function in the car package calculates variance inflation factors for each variable in a model.</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Mixed_model">mixed effect models</a><br><span class="said">When we come to "mixed effect models" we will see the proper way to do this.</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Logistic_regression">logistic regression</a><br><span class="said">Later, you may learn about logistic regression, a generalized linear model built for binomial data.</span></li>
 <li><a href="https://en.wikipedia.org/wiki/Generalized_linear_model">generalized linear model</a></li>
-<li><a href="https://people.forestry.oregonstate.edu/meg-krawchuk/sites/meg-krawchuk/files/zuckerberg2008.pdf">See this short paper for more</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Standardized_coefficient">standardized regression coefficients</a></li>
-<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3328081/">Cohen's $f^2$</a></li>
-<li><a href="https://search.r-project.org/CRAN/refmans/car/html/Anova.html">car::Anova()</a></li>
-<li><a href="https://broom.tidymodels.org/">broom</a></li>
-<li><a href="https://cran.r-project.org/web/packages/multcomp/index.html">multcomp</a></li>
+<li><a href="https://people.forestry.oregonstate.edu/meg-krawchuk/sites/meg-krawchuk/files/zuckerberg2008.pdf">See this short paper for more</a><br><span class="said">My goal is therefore to help you begin with a reasonable analysis rather than become paralyzed while searching for a perfect one. See this short paper for more.</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Standardized_coefficient">standardized regression coefficients</a><br><span class="said">These "standardized regression coefficients" are useful because they can be directly compared between continuous explanatory variables.</span></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3328081/">Cohen's f^2</a><br><span class="said">This function also returns Cohen's f^2 a related measure of effect size.</span></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/car/html/Anova.html">car::Anova()</a><br><span class="said">Use car::Anova() to test model terms in a multiple regression.</span></li>
+<li><a href="https://broom.tidymodels.org/">broom</a><br><span class="said">The p-values from summary() (as well as broom's tidy() function) test the significance of model coefficients away from zero.</span></li>
+<li><a href="https://cran.r-project.org/web/packages/multcomp/index.html">multcomp</a><br><span class="said">In the ANOVA section, we used multcomp's glht() function for a post hoc test.</span></li>
 <li><a href="https://search.r-project.org/CRAN/refmans/multcomp/html/glht.html">glht()</a></li>
-<li><a href="https://rvlenth.github.io/emmeans/">emmeans</a></li>
-<li><a href="https://easystats.github.io/modelbased/">modelbased</a></li>
-<li><a href="https://cran.r-project.org/web/packages/car/index.html">car</a></li>
-<li><a href="https://easystats.github.io/parameters/">parameters</a></li>
+<li><a href="https://rvlenth.github.io/emmeans/">emmeans</a><br><span class="said">Here I chose to use the emmeans package, because we will also use it in the next section to quantify uncertainty.</span></li>
+<li><a href="https://easystats.github.io/modelbased/">modelbased</a><br><span class="said">You can similarly use the modelbased package introduced below.</span></li>
+<li><a href="https://cran.r-project.org/web/packages/car/index.html">car</a><br><span class="said">First we can evaluate the possibility of multicollinearity with the vif() function from the car package</span></li>
+<li><a href="https://easystats.github.io/parameters/">parameters</a><br><span class="said">Here, I will only use the modelbased and the related parameters (both in the easystats family of packages) packages to summarize uncertainty.</span></li>
 <li><a href="https://easystats.github.io/easystats/">easystats</a></li>
 </ul>
 </details>

@@ -8,7 +8,7 @@
 <main>
 <figure class="lead">
 <img src="https://imgs.xkcd.com/comics/t_distribution.png" alt="[A physical bell-curve-shaped object labeled &quot;Student's t distribution&quot; is resting on a table. Cueball is working with it and a piece of paper.] Cueball: Hmm. [Cueball looks at the piece of paper.] Cueball: ...nope.  [Cueball picks up the object and begins to walk off the panel with it.] [Cueball comes back onto the panel, now carrying an object shaped like a much more complex curve, with many symmetric spikes and dips, labeled &quot;Teacher's t distribution&quot;.]" onerror="this.onerror=null;this.src='../figs/linear_models/t/teacherst.png'">
-<figcaption><a href="https://xkcd.com/1347/">T distribution adapted from xkcd</a>. The rollover text says “If data fails the teachers T-test you can force it to take it again until it passes.” See the related <a href="https://www.explainxkcd.com/wiki/index.php/1347:_t_Distribution">explainxkcd</a> for more info!</figcaption>
+<figcaption><strong>When Student’s t does not work out, there is always Teacher’s t.</strong> <a href="https://xkcd.com/1347/">T distribution adapted from xkcd</a>. The rollover text says “If data fails the teachers T-test you can force it to take it again until it passes.” See the related <a href="https://www.explainxkcd.com/wiki/index.php/1347:_t_Distribution">explainxkcd</a> for more info!</figcaption>
 </figure>
 <section id="data">
 <h2>Data and code</h2>
@@ -220,19 +220,19 @@ pairedPower &lt;- function(n_pairs, diff, sd, n_reps = 1000){
 <h2>Resources</h2>
 <p><strong>Videos</strong></p>
 <ul>
-<li><a href="https://www.youtube.com/watch?v=5ABpqVSx33I">Z-statistics vs. T-statistics | Inferential statistics | Probability and Statistics | Khan Academy</a></li>
+<li><a href="https://www.youtube.com/watch?v=5ABpqVSx33I">Z-statistics vs. T-statistics | Inferential statistics | Probability and Statistics | Khan Academy</a>. When to use a Z and when to use a t.</li>
 </ul>
 <details><summary>Every link in the chapter</summary>
 <ul>
-<li><a href="https://whitlockschluter3e.zoology.ubc.ca/Data/chapter11/chap11q01RangeShiftsWithClimateChange.csv">... The data The data are available here</a></li>
+<li><a href="https://whitlockschluter3e.zoology.ubc.ca/Data/chapter11/chap11q01RangeShiftsWithClimateChange.csv">The data are available here and represent the rate of upward or downward movement of a species' range, measured in meters per decade.</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Binomial_test">binomial test</a></li>
-<li><a href="https://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm">confidence interval webapp</a></li>
-<li><a href="https://raw.githubusercontent.com/ybrandvain/3272-book-code/refs/heads/main/migration_plot.R">code here</a></li>
-<li><a href="https://broom.tidymodels.org/">broom</a></li>
-<li><a href="https://cran.r-project.org/web/packages/pwr/index.html">pwr</a></li>
-<li><a href="https://dcr-unibe-ch.github.io/presize/">presize</a></li>
+<li><a href="https://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm">confidence interval webapp</a><br><span class="said">Feel free to revisit the confidence interval webapp from before.</span></li>
+<li><a href="https://raw.githubusercontent.com/ybrandvain/3272-book-code/refs/heads/main/migration_plot.R">code here</a><br><span class="said">Data from Chen (2011). code here.</span></li>
+<li><a href="https://broom.tidymodels.org/">broom</a><br><span class="said">Use the broom package (tidy(), augment()) to generate clean, predictable output from model objects.</span></li>
+<li><a href="https://cran.r-project.org/web/packages/pwr/index.html">pwr</a><br><span class="said">pwr package for power analyses</span></li>
+<li><a href="https://dcr-unibe-ch.github.io/presize/">presize</a><br><span class="said">presize package to plan for precision</span></li>
 <li><a href="https://www.stat.ubc.ca/~rollin/stats/ssize/n1.html">Inference for a Mean: Comparing a Mean to a Known Value</a></li>
-<li><a href="https://shiny.ctu.unibe.ch/presize/">... is also available as a webapp here</a></li>
+<li><a href="https://shiny.ctu.unibe.ch/presize/">A webapp for precision: The same presize package we used above is also available as a webapp here.</a></li>
 </ul>
 </details>
 </section>

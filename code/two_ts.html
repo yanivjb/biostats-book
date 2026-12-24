@@ -8,7 +8,7 @@
 <main>
 <figure class="lead">
 <img src="../figs/linear_models/two_ts/two-sample-t.png" alt="Cartoon illustration of two smiling, blob-like bell curves labeled Sample 1 (purple) and Sample 2 (orange). They wave cheerfully beneath a colorful banner that reads 2-Sample T-Tests." width="1046" height="486">
-<figcaption>Artwork by <a href="https://allisonhorst.com/">@allison_horst</a></figcaption>
+<figcaption><strong>Two samples that would like to know if they have the same mean.</strong> Artwork by <a href="https://allisonhorst.com/">@allison_horst</a></figcaption>
 </figure>
 <section id="data">
 <h2>Data and code</h2>
@@ -178,27 +178,27 @@ prec_meandiff(delta = .2, sd1 = 1,  n1 = 270, r = 1)                            
 T-Tests: A Matched Pair Made in Heaven (Crash Course Statistics #27).</p>
 <ul>
 <li><p><a href="https://www.youtube.com/watch?v=AGh66ZPpOSQ">Crash Course Statistics #27 T test. A Matched Pair Made in Heaven</a>. An approachable walk through the logic of t-tests, including matched/paired designs.</p></li>
-<li><p><a href="https://www.khanacademy.org/math/ap-statistics/xfb5d8e68:inference-quantitative-means/two-sample-t-test-means/v/two-sample-t-test-for-difference-of-means">Khan Academy: Two sample t-test</a>.</p></li>
+<li><p><a href="https://www.khanacademy.org/math/ap-statistics/xfb5d8e68:inference-quantitative-means/two-sample-t-test-means/v/two-sample-t-test-for-difference-of-means">Khan Academy: Two sample t-test</a>. A worked example.</p></li>
 </ul>
 <p><strong>Other resources:</strong></p>
 <ul>
-<li><a href="https://www.datanovia.com/en/lessons/how-to-do-a-t-test-in-r-calculation-and-reporting/how-to-do-two-sample-t-test-in-r/">Datanovia: t-test</a></li>
+<li><a href="https://www.datanovia.com/en/lessons/how-to-do-a-t-test-in-r-calculation-and-reporting/how-to-do-two-sample-t-test-in-r/">Datanovia: t-test</a>. How to run, plot and report a two-sample t-test in R. The example compares the weights of 20 women and 20 men.</li>
 </ul>
 <details><summary>Every link in the chapter</summary>
 <ul>
-<li><a href="https://calphotos.berkeley.edu/cgi/img_query?enlarge=0000+0000+0620+1970">posted on CalPhotos</a></li>
-<li><a href="https://hbiostat.org/r/hmisc/">Hmisc</a></li>
-<li><a href="https://ggforce.data-imaginist.com/">ggforce</a></li>
-<li><a href="https://broom.tidymodels.org/">broom</a></li>
-<li><a href="https://easystats.github.io/effectsize/">effectsize</a></li>
+<li><a href="https://calphotos.berkeley.edu/cgi/img_query?enlarge=0000+0000+0620+1970">posted on CalPhotos</a><br><span class="said">Picture by Chris Winchell posted on CalPhotos.</span></li>
+<li><a href="https://hbiostat.org/r/hmisc/">Hmisc</a><br><span class="said">When we specify mean_cl_normal for the fun.data argument, ggplot uses a function from the Hmisc package, so you may need to install it by entering install.packages("Hmisc") and load it by entering library(Hmisc).</span></li>
+<li><a href="https://ggforce.data-imaginist.com/">ggforce</a><br><span class="said">Here, I introduce the sina plot from the ggforce package as an alternative to a traditional jitter.</span></li>
+<li><a href="https://broom.tidymodels.org/">broom</a><br><span class="said">Let's first build a model with the lm() function, and then use broom's augment() function to find predictions and residuals</span></li>
+<li><a href="https://easystats.github.io/effectsize/">effectsize</a><br><span class="said">The cohens_d() function in the effectsize package will calculate Cohen's D for you!</span></li>
 <li><a href="https://easystats.github.io/effectsize/articles/standardized_differences.html">... depending on modeling assumptions. Read more here</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Welch%27s_t-test">Welch's two-sample t-test</a></li>
-<li><a href="https://search.r-project.org/CRAN/refmans/pwr/html/pwr.t2n.test.html">pwr.t2n.test()</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Welch%27s_t-test">Welch's two-sample t-test</a><br><span class="said">The Welch's two-sample t-test does not assume equal variance, and in practice is universally better than the standard two-sample t-test (that's why R has it as a default).</span></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/pwr/html/pwr.t2n.test.html">pwr.t2n.test()</a><br><span class="said">The pwr.t2n.test() function in the pwr package can tell us the power of a two sample t-test directly.</span></li>
 <li><a href="https://cran.r-project.org/web/packages/pwr/index.html">pwr</a></li>
-<li><a href="https://search.r-project.org/CRAN/refmans/presize/html/prec_meandiff.html">precmeandiff()</a></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/presize/html/prec_meandiff.html">prec_meandiff()</a><br><span class="said">The prec_meandiff() function in the presize package finds the expected precision of your estimate.</span></li>
 <li><a href="https://dcr-unibe-ch.github.io/presize/">presize</a></li>
-<li><a href="https://www.stat.ubc.ca/~rollin/stats/ssize/n2.html">Inference for Means: Comparing Two Independent Samples</a></li>
-<li><a href="https://shiny.ctu.unibe.ch/presize/">presize webapp</a></li>
+<li><a href="https://www.stat.ubc.ca/~rollin/stats/ssize/n2.html">Inference for Means: Comparing Two Independent Samples</a><br><span class="said">A webapp for power: The same person that brought you "Inference for a Mean: Comparing a Mean to a Known Value", also made a power calculating webapp for a two sample t test: Inference for Means: Comparing Two Independent Samples.</span></li>
+<li><a href="https://shiny.ctu.unibe.ch/presize/">presize webapp</a><br><span class="said">A webapp for precision: You can use the presize webapp, as before.</span></li>
 </ul>
 </details>
 </section>

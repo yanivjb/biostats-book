@@ -84,6 +84,24 @@ data_chunk <- function(files, used) {
 }
 # its QR code is named after the id of the chapter's heading, which is how print-book.lua finds it
 code_qr <- function(name) paste0("code-", tolower(sub(".*\\{[^}]*#([^ }]+).*", "\\1", grep("^# ", read(sprintf("book_sections/%s.qmd", name)), value = TRUE)[1])))
+# the sentence of the chapter that a link is in, as plain text
+.address <- "\\(https?://(?:[^()\\s]|\\([^()\\s]*\\))+\\)"                                                 # an address can have brackets of its own: Reinforcement_(speciation)
+flat <- function(s) {
+  s <- gsub(paste0("!?\\[([^]]*)\\](?:", .address, "|\\([^)]*\\))"), "\\1", s, perl = TRUE)
+  s <- gsub("\\[@([A-Za-z])([A-Za-z]*)([0-9]{4})[a-z]?\\]", "(\\U\\1\\E\\2 \\3)", s, perl = TRUE); s <- gsub("(?<!\\\\)@([A-Za-z])([A-Za-z]*)([0-9]{4})[a-z]?", "\\U\\1\\E\\2 (\\3)", s, perl = TRUE)
+  s <- gsub("<[^>]+>|[*`$]|\\{[^}]*\\}|\\\\*@[A-Za-z0-9_:-]+|(?<![\\w(])_(?=\\w)|(?<=\\w)_(?![\\w(])", "", gsub("\\\\([\"'$])", "\\1", s), perl = TRUE)
+  gsub("\\s+", " ", gsub(" ?\\([ ,;\\\\]*\\)(?!\\w)(?<![\\w]\\(\\))", "", gsub("[][]", " ", s), perl = TRUE))
+}
+sentence <- function(z, x) {
+  i <- regexpr(z, x, fixed = TRUE); edge <- "(\\n\\s*(\\n|#[^\\n]*|```[^\\n]*|:::[^\\n]*|([-*>]|[0-9]+\\.) )|\\|(?!>))"
+  a <- sub(paste0("(?s)^.*", edge), "", substr(x, max(1, i - 900), i - 1), perl = TRUE); b <- sub(paste0("(?s)", edge, ".*$"), "", substr(x, i + nchar(z), i + nchar(z) + 900), perl = TRUE)
+  stop <- "(?<!\\bSt)(?<!\\bDr)(?<!\\bMr)(?<!\\be\\.g)(?<!\\bi\\.e)(?<!\\bvs)(?<!\\b[A-Z])[.?!][\")]* +(?=[A-Z\"(])"
+  a <- flat(a); cut <- gregexpr(stop, a, perl = TRUE)[[1]]; if (cut[1] > 0) { n <- length(cut); a <- substring(a, cut[n] + attr(cut, "match.length")[n]) }
+  b <- flat(b); cut <- regexpr(stop, b, perl = TRUE); if (cut > 0) b <- substr(b, 1, cut + attr(cut, "match.length") - 2)
+  w <- flat(sub("^\\[(.*)\\]\\(.*", "\\1", z)); s <- paste0(a, w, b); if (grepl("\\\\[a-z]", s)) return("")                      # an equation
+  if (nchar(s) > 280) s <- paste0(if (nchar(a) > 130) paste0("\u2026", sub("^\\S* ", "", substring(a, nchar(a) - 130))) else a, w, if (nchar(b) > 130) paste0(sub(" \\S*$", "", substr(b, 1, 130)), "\u2026") else b)
+  s <- gsub(" +([,.;:)])", "\\1", trimws(sub("[\"']$", "", trimws(gsub("^([-*>#:| ]+)|:$", "", trimws(s)))))); if (nchar(s) < nchar(w) + 12) "" else s
+}
 # The chapter's code: the data, then the code printed in the chapter, then its *_script section. Also written as one R script, code/<name>.R
 chapter_code <- function(name, title, files) {
   script <- grepl("_script\\.qmd$", files)
@@ -98,14 +116,16 @@ chapter_code <- function(name, title, files) {
   x <- paste(unlist(lapply(files[!script], read)), collapse = "\n")          # links in the text, once each
   for (d in .figs$drop) x <- gsub(paste0("(?s)```\\{r[^`]*?label:\\s*", d, "\\b.*?\n```"), "", x, perl = TRUE)      # not from dropped figures
   for (h in .figs$`drop-pictures-from`) x <- gsub(paste0("(?s)```\\{r[^`]*?", h, ".*?\n```"), "", x, perl = TRUE)
-  x <- gsub("#\\| *fig-cap: *[\"']?", "", x)
-  m <- unique(regmatches(x, gregexpr("(?<!!)\\[[^]\\[]+\\]\\(https?://[^)\\s]+\\)", x, perl = TRUE))[[1]])
-  url <- sub(".*\\]\\((.*)\\)$", "\\1", m); txt <- gsub("[`*_]", "", sub("^\\[(.*)\\]\\(.*", "\\1", m))
+  x <- gsub("#\\| *fig-cap: *[\"']?([^\n]*)", "\n\n\\1\n\n", x)
+  m <- unique(regmatches(x, gregexpr(paste0("(?<!!)\\[[^]\\[]+\\]", .address), x, perl = TRUE))[[1]])
+  url <- sub(".*\\]\\((.*)\\)$", "\\1", m); txt <- if (length(m)) trimws(flat(sub("^\\[(.*?)\\]\\(https?:.*", "\\1", m, perl = TRUE))) else character()
   bare <- grepl("^(here|link|link here|data)$", txt)                                   # "available here": add the words before it
   txt[bare] <- vapply(m[bare], function(z) { i <- regexpr(z, x, fixed = TRUE); w <- strsplit(gsub("[`*_\n(]|\\s+", " ", substr(x, max(1, i - 90), i - 1)), " +")[[1]]
     trimws(paste("...", paste(utils::tail(w, 6), collapse = " "), sub("^\\[(.*)\\]\\(.*", "\\1", z))) }, "")
+  said <- vapply(m, sentence, "", x = x); same <- bare & nzchar(said); txt[same] <- said[same]; said[same] <- ""
   keep <- !duplicated(url) & !grepl("drive\\.google|chatgpt|gemini\\.google|/reference/|stat\\.ethz|infer\\.(netlify|tidymodels)", url)
-  links <- if (any(keep)) c("<ul>", sprintf("<li><a href=\"%s\">%s</a></li>", esc(url[keep]), esc(txt[keep])), "</ul>")
+  said[keep][duplicated(said[keep])] <- ""                                              # links that share a sentence: once is enough
+  links <- if (any(keep)) c("<ul>", sprintf("<li><a href=\"%s\">%s</a>%s</li>", esc(url[keep]), esc(txt[keep]), ifelse(nzchar(said[keep]), sprintf("<br><span class=\"said\">%s</span>", esc(said[keep])), "")), "</ul>")
   heads <- vapply(ch, function(k) gsub("`", "", k$head), ""); part <- cumsum(c(TRUE, heads[-1] != heads[-length(heads)]))          # one heading for chunks that follow each other
   block <- function(code) sprintf("<div class=\"code\"><button type=\"button\" aria-label=\"Copy the code\"></button><pre><code>%s</code></pre></div>", esc(gsub("^\n+|\n+$", "", code)))
   body <- vapply(split(ch, part), function(g) paste0(sprintf("<h3>%s</h3>\n", esc(gsub("`", "", g[[1]]$head))), paste(vapply(g, function(k) block(k$code), ""), collapse = "\n")), "")
@@ -219,7 +239,7 @@ chapter_pages <- function() {
     t <- top[[ch$name]]; s <- if (!is.null(t)) shown(ch$all, if (is.null(t$video)) t$picture else t$video)
     if (!is.null(t) && is.null(s) && is.null(t$caption)) message("PAGE CHECK: ", ch$name, " has no ", c(t$picture, t$video)[1], " (print/chapter-pages.yml)")
     x <- paste(unlist(lapply(ch$all, read)), collapse = "\n")
-    c(ch, list(top = t, shown = s, cap = if (is.null(t)) "" else if (!is.null(t$caption)) t$caption else if (is.null(s)) "" else from_here(s$cap, s$file), items = Filter(function(i) i$chapter == ch$name, items),
+    c(ch, list(top = t, shown = s, cap = if (is.null(t)) "" else paste(c(if (!is.null(t$context)) paste0("**", t$context, "**"), if (!is.null(t$caption)) t$caption else if (!is.null(s)) from_here(s$cap, s$file)), collapse = " "), items = Filter(function(i) i$chapter == ch$name, items),
       sets = Filter(function(d) any(vapply(c(d$url, unlist(d$also)), grepl, TRUE, x = x, fixed = TRUE)), sets), resources = resources(ch$all), code = chapter_code(ch$name, ch$title, ch$files)))
   })
   # everything written in Markdown, turned into HTML together

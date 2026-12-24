@@ -4,25 +4,26 @@
 #   original:  show this instead: the comic as it was drawn, where the chapter has it restacked to fit the margin.
 #              It is on another website, or in code/pictures/. If it doesn't load, the chapter's own copy shows.
 #   video:     the code from a YouTube address
+#   context:   what it has to do with the chapter, in a few words (goes before the caption)
 # Everything else on the page is built from the chapter: see print/chapter_pages.R.
 getting_started:      {picture: intro_to_r/getting_started/Rgif.gif}
-intro_to_ggplot:      {picture: intro_to_r/intro_to_ggplot/ggplo2_logo.png}
-reproducible_science: {picture: intro_to_r/reproducible_science/repro.png, original: pictures/phd-scratch.png}
-data_in_R:            {picture: intro_to_r/data_in_R/pretty_stressed_clarkia.png}
-univariate_summaries: {picture: 'https://imgs.xkcd.com/comics/box_plot_2x.png'}
-associations_I:       {picture: summarizing_data/associations/xkcd_correlation.png, original: 'https://imgs.xkcd.com/comics/correlation.png'}
-associations_II:      {picture: 'https://imgs.xkcd.com/comics/cohort_and_age_effects_2x.png'}
-sampling_intro:       {picture: 'https://imgs.xkcd.com/comics/survivorship_bias_2x.png'}
+intro_to_ggplot:      {picture: intro_to_r/intro_to_ggplot/ggplo2_logo.png, context: 'The logo of ggplot2, the package we use to make plots.'}
+reproducible_science: {picture: intro_to_r/reproducible_science/repro.png, original: pictures/phd-scratch.png, context: 'Why we comment our code and label our files.'}
+data_in_R:            {picture: intro_to_r/data_in_R/pretty_stressed_clarkia.png, context: 'The plant behind the data.'}
+univariate_summaries: {picture: 'https://imgs.xkcd.com/comics/box_plot_2x.png', context: 'A box plot joke for the chapter where you meet box plots.'}
+associations_I:       {picture: summarizing_data/associations/xkcd_correlation.png, original: 'https://imgs.xkcd.com/comics/correlation.png', context: 'Did the class cause the change? That is the question with every association.'}
+associations_II:      {picture: 'https://imgs.xkcd.com/comics/cohort_and_age_effects_2x.png', context: 'How to tell the wrong story about a real association.'}
+sampling_intro:       {picture: 'https://imgs.xkcd.com/comics/survivorship_bias_2x.png', context: 'What happens when you only sample the winners.'}
 uncertainty:          {picture: stats_foundations/uncertainty/CIs.png}
 nhst:                 {video: ax0tDcFkPic}
-shuffling:            {video: KQ6zr6kCPj8, caption: '[LMFAO - Party Rock Anthem ft. Lauren Bennett, GoonRock](https://www.youtube.com/watch?v=KQ6zr6kCPj8)'}
-study_design:         {picture: 'https://imgs.xkcd.com/comics/the_difference.png'}
+shuffling:            {video: KQ6zr6kCPj8, caption: '[LMFAO - Party Rock Anthem ft. Lauren Bennett, GoonRock](https://www.youtube.com/watch?v=KQ6zr6kCPj8)', context: 'Every day I''m shuffling: the permutation theme song.'}
+study_design:         {picture: 'https://imgs.xkcd.com/comics/the_difference.png', context: 'Why we replicate.'}
 linear_models:        {picture: summarizing_data/linear_models/t_rex_evolution.png}
-normal:               {picture: 'https://imgs.xkcd.com/comics/normal_distribution_2x.png'}
-t:                    {picture: linear_models/t/teacherst.png, original: 'https://imgs.xkcd.com/comics/t_distribution.png'}
-two_ts:               {picture: linear_models/two_ts/two-sample-t.png}
+normal:               {picture: 'https://imgs.xkcd.com/comics/normal_distribution_2x.png', context: 'The middle half of the normal distribution, sliced the wrong way.'}
+t:                    {picture: linear_models/t/teacherst.png, original: 'https://imgs.xkcd.com/comics/t_distribution.png', context: 'When Student''s t does not work out, there is always Teacher''s t.'}
+two_ts:               {picture: linear_models/two_ts/two-sample-t.png, context: 'Two samples that would like to know if they have the same mean.'}
 f:                    {picture: 'https://media.giphy.com/media/3orif8Epddpd8KSELe/giphy.gif'}
 anova:                {picture: linear_models/F/anova_joke.jpg}
-regression:           {picture: linear_models/linear_regression/rexthor.png, original: 'https://imgs.xkcd.com/comics/linear_regression.png'}
+regression:           {picture: linear_models/linear_regression/rexthor.png, original: 'https://imgs.xkcd.com/comics/linear_regression.png', context: 'When the points look like this, be careful with the line.'}
 multiple_regression:  {picture: 'https://imgs.xkcd.com/comics/good_science.png'}
 interactions:         {video: 9EwUl6gyVGQ}

@@ -151,21 +151,21 @@ lm(n.species ~ Biomass + taxon, bmass) |&gt; Anova()</code></pre></div>
 <h2>Resources</h2>
 <ul>
 <li><p><a href="https://www.carlislerainey.com/powerrules/articles/interactions.html">Interactions in factorial designs</a>, by <a href="https://www.carlislerainey.com/">Carlisle Rainey</a> describes why interactions are hard to estimate and why studies often have less power for interactions than for main effects, and has an accompanying R package.</p></li>
-<li><p><a href="https://statmodeling.stat.columbia.edu/2023/11/09/you-need-16-times-the-sample-size-to-estimate-an-interaction-than-to-estimate-a-main-effect-explained/">You need 16 times the sample size to estimate an interaction than to estimate a main effect, explained</a>, by <a href="https://en.wikipedia.org/wiki/Andrew_Gelman">Andrew Gelman</a>.</p></li>
+<li><p><a href="https://statmodeling.stat.columbia.edu/2023/11/09/you-need-16-times-the-sample-size-to-estimate-an-interaction-than-to-estimate-a-main-effect-explained/">You need 16 times the sample size to estimate an interaction than to estimate a main effect, explained</a>, by <a href="https://en.wikipedia.org/wiki/Andrew_Gelman">Andrew Gelman</a>. Shows where the 16 comes from, and when it is a different number.</p></li>
 <li><p><a href="https://online.stat.psu.edu/stat462/node/165/">Interaction Effects</a>: A brief introduction from Penn State’s Stat462 site. I like these guys.</p></li>
-<li><p><a href="https://www.youtube.com/watch?v=tC6DW6OPUzM">Interaction variables</a>. A youtube video from <a href="https://www.usafa.edu/facultyprofile/?smid=10980">Nathan Wozny</a></p></li>
+<li><p><a href="https://www.youtube.com/watch?v=tC6DW6OPUzM">Interaction variables</a>. A youtube video from <a href="https://www.usafa.edu/facultyprofile/?smid=10980">Nathan Wozny</a>. An economist on interaction terms in regression.</p></li>
 </ul>
 <details><summary>Every link in the chapter</summary>
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/Bateson%E2%80%93Dobzhansky%E2%80%93Muller_model">Dobzhansky Muller Model</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Bateson%E2%80%93Dobzhansky%E2%80%93Muller_model#/media/File:Bateson-Dobzhansky-Muller_model._.jpg">Wikipedia commons</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Bateson%E2%80%93Dobzhansky%E2%80%93Muller_model">Dobzhansky Muller Model</a><br><span class="said">For example, the "Dobzhansky Muller Model" argues that hybrid unfitness is due not to a "bad allele" in either species, but to mismatched combinations (aka DMIs) of alleles that have diverged since the initial population split.</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Bateson%E2%80%93Dobzhansky%E2%80%93Muller_model#/media/File:Bateson-Dobzhansky-Muller_model._.jpg">Wikipedia commons</a><br><span class="said">Both the figure and caption are adapted from User:OrientationEB’s contribution to Wikipedia commons and are licensed under CC BY-SA 4.0 attribution.</span></li>
 <li><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
-<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2845349/">... more on statistical vs physiological epistasis here</a></li>
-<li><a href="https://yanivjb.github.io/honestlm/index.html">honestlm</a></li>
-<li><a href="https://search.r-project.org/CRAN/refmans/car/html/Anova.html">Anova()</a></li>
-<li><a href="https://rvlenth.github.io/emmeans/">emmeans</a></li>
-<li><a href="https://easystats.github.io/modelbased/">modelbased</a></li>
-<li><a href="https://statmodeling.stat.columbia.edu/2018/03/15/need16/">You need 16 times the sample size to estimate an interaction than to estimate a main effect</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2845349/">Read more on statistical vs physiological epistasis here.</a></li>
+<li><a href="https://yanivjb.github.io/honestlm/index.html">honestlm</a><br><span class="said">Although you could use geom_lm_smooth(interaction = TRUE) from my honestlm package, if you prefer.</span></li>
+<li><a href="https://search.r-project.org/CRAN/refmans/car/html/Anova.html">Anova()</a><br><span class="said">Instead, we use the Anova() function in the car package</span></li>
+<li><a href="https://rvlenth.github.io/emmeans/">emmeans</a><br><span class="said">Again we can accomplish this with the emmeans or modelbased packages.</span></li>
+<li><a href="https://easystats.github.io/modelbased/">modelbased</a><br><span class="said">Here I use the estimate_means() function in the modelbased package, because I find it easier to code.</span></li>
+<li><a href="https://statmodeling.stat.columbia.edu/2018/03/15/need16/">You need 16 times the sample size to estimate an interaction than to estimate a main effect</a><br><span class="said">With this idea, and a few more assumptions, Gelman estimated that You need 16 times the sample size to estimate an interaction than to estimate a main effect.</span></li>
 <li><a href="https://www.nature.com/articles/416427a">Chase and Leibold (2002)</a></li>
 </ul>
 </details>

@@ -60,6 +60,7 @@ body.small *, body.small *::before { box-sizing: border-box; }
 .chapter .set > b { font: 600 1.05rem/1.4 var(--book-text); }
 .chapter :is(ul, ol) { max-width: 44rem; padding-left: 1.3rem; }
 .chapter li > p { margin: 0 0 .5em; }
+.chapter .said { font: .95rem/1.5 var(--book-ui); color: var(--book-soft); }
 .chapter summary { cursor: pointer; padding: .5rem 0; font-family: var(--book-ui); color: var(--book-link); }
 .chapter .rbox { border: 1px solid var(--book-line); border-radius: 6px; margin-bottom: 1rem; }
 .chapter .rbox summary { padding: .8rem 1rem; font-weight: 600; font-size: 1.05rem; }

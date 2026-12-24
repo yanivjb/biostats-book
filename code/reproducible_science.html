@@ -8,7 +8,7 @@
 <main>
 <figure class="lead">
 <img src="pictures/phd-scratch.png" alt="A four-panel comic. In panel one, a bearded professor in a green sweater vest reassures an unseen student: &quot;Don't worry, you don't have to start your code from scratch.&quot; In panel two, he adds that the student can reuse software the previous person on the project wrote several years ago, while a skeptical-looking student with messy hair and round glasses listens, holding a stack of papers. In panel three, the two trade rapid-fire questions and answers: &quot;Are there instructions for how to use it?&quot; &quot;I doubt it.&quot; &quot;Is the code commented?&quot; &quot;Not likely.&quot; &quot;Where are the files?&quot; &quot;Who knows.&quot; In panel four, the student asks, &quot;This is going to be painful, isn't it?&quot; and the professor replies, &quot;Just a scratch.&quot;" width="959" height="416" onerror="this.onerror=null;this.src='../figs/intro_to_r/reproducible_science/repro.png'">
-<figcaption><a href="https://phdcomics.com/comics/archive.php?comicid=1689">PHD Comics: ‘Scratch’</a>, by Jorge Cham (2014).</figcaption>
+<figcaption><strong>Why we comment our code and label our files.</strong> <a href="https://phdcomics.com/comics/archive.php?comicid=1689">PHD Comics: ‘Scratch’</a>, by Jorge Cham (2014).</figcaption>
 </figure>
 <section id="data">
 <h2>Data and code</h2>
@@ -149,40 +149,40 @@ ggsave("visits_by_petal_perimeter_and_color.png", visit_plots)</code></pre></div
 </ul>
 <p><strong>Other web resources:</strong></p>
 <ul>
-<li><p><em><a href="https://www.tandfonline.com/doi/citedby/10.1080/00031305.2017.1375989?scroll=top&amp;needAccess=true">Data Organization in Spreadsheets</a></em> <span class="citation" data-cites="broman2018">(Broman &amp; Woo, 2018)</span>.</p></li>
-<li><p><em><a href="https://vita.had.co.nz/papers/tidy-data.pdf">Tidy Data</a>:</em> <span class="citation" data-cites="TidyData">(Wickham, 2014)</span>.</p></li>
-<li><p><em><a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003285">Ten Simple Rules for Reproducible Computational Research</a>:</em> <span class="citation" data-cites="sandve2013">(Sandve, 2013)</span>.</p></li>
-<li><p><a href="https://www.nytimes.com/2014/08/18/technology/for-big-data-scientists-hurdle-to-insights-is-janitor-work.html">NYT article: For big data scientists hurdle to insights is janitor work.</a></p></li>
+<li><p><em><a href="https://www.tandfonline.com/doi/citedby/10.1080/00031305.2017.1375989?scroll=top&amp;needAccess=true">Data Organization in Spreadsheets</a></em> <span class="citation" data-cites="broman2018">(Broman &amp; Woo, 2018)</span>. Practical rules for typing data into a spreadsheet: be consistent, put one thing in each cell, leave no cells empty, write dates as YYYY-MM-DD.</p></li>
+<li><p><em><a href="https://vita.had.co.nz/papers/tidy-data.pdf">Tidy Data</a>:</em> <span class="citation" data-cites="TidyData">(Wickham, 2014)</span>. Where the idea of tidy data comes from: each variable is a column, each observation is a row.</p></li>
+<li><p><em><a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003285">Ten Simple Rules for Reproducible Computational Research</a>:</em> <span class="citation" data-cites="sandve2013">(Sandve, 2013)</span>. The first rule: “For every result, keep track of how it was produced.”</p></li>
+<li><p><a href="https://www.nytimes.com/2014/08/18/technology/for-big-data-scientists-hurdle-to-insights-is-janitor-work.html">NYT article: For big data scientists hurdle to insights is janitor work.</a> On how much of the job is cleaning data.</p></li>
 <li><p><a href="https://datamgmtinedresearch.com/style">Style guide</a>: Chapter 9 of <em>Data management in large-scale education research</em> by <span class="citation" data-cites="lewis2024">Lewis (2024)</span>. Includes sections on <a href="https://datamgmtinedresearch.com/style#style-practices">general good practices</a>, <a href="https://datamgmtinedresearch.com/style#style-file">file naming</a>, and <a href="https://datamgmtinedresearch.com/style#style-varname">variable naming</a>.</p></li>
-<li><p><a href="https://datamgmtinedresearch.com/store">Data Storage and security</a>: Chapter 13 of <em>Data management in large-scale education research</em> by <span class="citation" data-cites="lewis2024">Lewis (2024)</span>.</p></li>
+<li><p><a href="https://datamgmtinedresearch.com/store">Data Storage and security</a>: Chapter 13 of <em>Data management in large-scale education research</em> by <span class="citation" data-cites="lewis2024">Lewis (2024)</span>. Where to keep your data files, how to back them up, and who should be able to open them.</p></li>
 </ul>
 <p><strong>Videos:</strong></p>
 <ul>
 <li><p><a href="https://www.youtube.com/embed/G9LDtFMsUmY">Data integrity</a>: (By <a href="https://laskowskilab.faculty.ucdavis.edu/people/kate-laskowski/">Kate Laskowski</a> who was the victim of data fabrication by her collaborator (and my former roommate) Jonathan Pruitt).</p></li>
-<li><p><a href="https://www.youtube.com/embed/qivE6exNsZI?end=340">Tidying data with <code>pivot_longer</code></a> (From Stat454)</p></li>
+<li><p><a href="https://www.youtube.com/embed/qivE6exNsZI?end=340">Tidying data with <code>pivot_longer</code></a> (From STAT 545). Turning a wide data set into a long one.</p></li>
 </ul>
 <details><summary>Every link in the chapter</summary>
 <ul>
-<li><a href="https://www.journals.uchicago.edu/journals/an/about">The American Naturalist</a></li>
+<li><a href="https://www.journals.uchicago.edu/journals/an/about">The American Naturalist</a><br><span class="said">Since January 2022, The American Naturalist has required authors to include all data and code underlying their conclusions.</span></li>
 <li><a href="https://www.youtube.com/watch?v=dLECCmKnrys">Gary Gulman's description of the history behind this challenge.</a></li>
-<li><a href="https://datadryad.org/stash">DRYAD</a></li>
+<li><a href="https://datadryad.org/stash">DRYAD</a><br><span class="said">Repositories like DRYAD, figshare or DRUM make this easy.</span></li>
 <li><a href="https://figshare.com/">figshare</a></li>
 <li><a href="https://conservancy.umn.edu/collections/6c548d8b-0f3a-4f6b-b16e-4154c88136c0">DRUM</a></li>
-<li><a href="https://readr.tidyverse.org/">readr</a></li>
+<li><a href="https://readr.tidyverse.org/">readr</a><br><span class="said">Below, I introduce how to read data into R with the read_csv() and read_excel() functions from the readr and readxl packages, respectively.</span></li>
 <li><a href="https://readxl.tidyverse.org/index.html">readxl</a></li>
-<li><a href="https://r4ds.had.co.nz/tibbles.html">Here's a quick introduction to tibbles</a></li>
-<li><a href="https://readxl.tidyverse.org/">readxl</a></li>
-<li><a href="https://tidyverse.org/blog/2017/12/workflow-vs-script/">Jenny Bryan to set your computer on fire</a></li>
-<li><a href="https://dplyr.tidyverse.org/index.html">dplyr</a></li>
-<li><a href="https://sfirke.github.io/janitor/index.html">janitor</a></li>
-<li><a href="https://sfirke.github.io/janitor/articles/janitor.html">cleannames()</a></li>
-<li><a href="https://dplyr.tidyverse.org">dplyr</a></li>
-<li><a href="https://tidyr.tidyverse.org/articles/tidy-data.html">tidy data</a></li>
-<li><a href="https://tidyr.tidyverse.org/">tidyr</a></li>
-<li><a href="https://simonschoelzel.rbind.io/">Simon Schölzel's</a></li>
+<li><a href="https://r4ds.had.co.nz/tibbles.html">Here's a quick introduction to tibbles</a><br><span class="said">This has numerous helpful features. Here's a quick introduction to tibbles if you want to know more and how they differ from traditional data frames.</span></li>
+<li><a href="https://readxl.tidyverse.org/">readxl</a><br><span class="said">Make sure the readxl package is installed.</span></li>
+<li><a href="https://tidyverse.org/blog/2017/12/workflow-vs-script/">Jenny Bryan to set your computer on fire</a><br><span class="said">I would also hate for Jenny Bryan to set your computer on fire.</span></li>
+<li><a href="https://dplyr.tidyverse.org/index.html">dplyr</a><br><span class="said">Use dplyr's glimpse() function to get a sense of your data sheet.</span></li>
+<li><a href="https://sfirke.github.io/janitor/index.html">janitor</a><br><span class="said">Clean all column names with janitor's clean_names() function.</span></li>
+<li><a href="https://sfirke.github.io/janitor/articles/janitor.html">clean_names()</a></li>
+<li><a href="https://dplyr.tidyverse.org">dplyr</a><br><span class="said">But we can manually reassign names with dplyr's rename() function.</span></li>
+<li><a href="https://tidyr.tidyverse.org/articles/tidy-data.html">tidy data</a><br><span class="said">We will soon see that it's easiest to analyze tidy data (i.e. rectangular data where each column is a variable, each row is an observation, and each cell is a singular value), but not all data are tidy.</span></li>
+<li><a href="https://tidyr.tidyverse.org/">tidyr</a><br><span class="said">You can use the pivot_longer() function in the tidyr package, to tidy such data.</span></li>
+<li><a href="https://simonschoelzel.rbind.io/">Simon Schölzel's</a><br><span class="said">From the Simon Schölzel's slide show Machine learning in R: Introduction to the tidyverse.</span></li>
 <li><a href="https://simonschoe.github.io/introduction-to-the-tidyverse/">Machine learning in R: Introduction to the tidyverse</a></li>
-<li><a href="https://dcl-wrangle.stanford.edu/pivot-basic.html">this webpage</a></li>
-<li><a href="https://comments.amnat.org/2021/12/guidelines-for-archiving-code-with-data.html">The American Naturalist's  policy</a></li>
+<li><a href="https://dcl-wrangle.stanford.edu/pivot-basic.html">this webpage</a><br><span class="said">See this webpage for more information.</span></li>
+<li><a href="https://comments.amnat.org/2021/12/guidelines-for-archiving-code-with-data.html">The American Naturalist's policy</a><br><span class="said">As a guide, I provide the principles from the scientific journal The American Naturalist's policy in the box below.</span></li>
 </ul>
 </details>
 </section>

@@ -350,19 +350,19 @@ In real workflows, it can be hard to predict which version of a function R will 
 
 **R Recipes:**    
 
-- [Selecting columns](https://posit.cloud/learn/recipes/transform/TransformA).   
-- [Add a new column (or modify an existing one)](https://posit.cloud/learn/recipes/transform/TransformF).   
+- [Selecting columns](https://posit.cloud/learn/recipes/transform/TransformA): How to keep the columns you want with `select()`.   
+- [Add a new column (or modify an existing one)](https://posit.cloud/learn/recipes/transform/TransformF): How to use `mutate()`.   
 
 **Other web resources:**    
 
-- [Chapter 10: Tidy data](https://r4ds.had.co.nz/tidy-data.html) from R for data science (@grolemund2018).    
-- [Animated dplyr functions](https://rfortherestofus.com/2024/07/dplyr-functions-animated) from R or the rest of us. 
+- [Chapter 10: Tidy data](https://r4ds.had.co.nz/tidy-data.html) from R for data science (@grolemund2018). What makes data tidy, and how to pivot data that are not.    
+- [Animated dplyr functions](https://rfortherestofus.com/2024/07/dplyr-functions-animated) from R for the Rest of Us. Watch what `mutate()`, `arrange()` and other functions do to a data set. Uses the penguins. 
 
 **Videos:**  
 
-- [Basic Data Manipulation](https://www.youtube.com/watch?v=Gms3zSPqCk8&t=4s) (From Stat454).    
+- [Basic Data Manipulation](https://www.youtube.com/watch?v=Gms3zSPqCk8&t=4s) (From STAT 545). Picking rows and columns with dplyr.    
 
-- [Calculations on tibble](https://www.youtube.com/watch?v=38BA_v7BwKk) (From Stat454).    
+- [Calculations on tibble](https://www.youtube.com/watch?v=38BA_v7BwKk) (From STAT 545). Making new columns and summaries with dplyr.    
 
 
 ::: 

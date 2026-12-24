@@ -8,7 +8,7 @@
 <main>
 <figure class="lead">
 <img src="https://imgs.xkcd.com/comics/survivorship_bias_2x.png" alt="A stick figure holding an arm out towards an unseen crowd, is standing on a podium with five large bags around him, each having a dollar sign on it. Text bubble1: &quot;Never stop buying lottery tickets, no matter what anyone tells you.&quot; Text bubble2: &quot;I failed again and again, but I never gave up. I took extra jobs and poured the money into tickets.&quot;,  Text bubble3: &quot;And here I am, proof that if you put in the time, it pays off!&quot; Caption below the panel: &quot;Every inspirational speech by someone successful should have to start with a disclaimer about survivorship bias.&quot;">
-<figcaption><a href="https://xkcd.com/1827/">This cartoon is adapted from xkcd</a>. The original rollover text says: ” They say you can’t argue with results, but what kind of defeatist attitude is that? If you stick with it, you can argue with ANYTHING.”. See <a href="https://www.explainxkcd.com/wiki/index.php/1827:_Survivorship_Bias">this link</a> for a more detailed explanation.</figcaption>
+<figcaption><strong>What happens when you only sample the winners.</strong> <a href="https://xkcd.com/1827/">This cartoon is adapted from xkcd</a>. The original rollover text says: ” They say you can’t argue with results, but what kind of defeatist attitude is that? If you stick with it, you can argue with ANYTHING.”. See <a href="https://www.explainxkcd.com/wiki/index.php/1827:_Survivorship_Bias">this link</a> for a more detailed explanation.</figcaption>
 </figure>
 <section id="data">
 <h2>Data and code</h2>
@@ -53,21 +53,21 @@ saw_hz_sample &lt;- saw_hz_pop|&gt;
 <h2>Resources</h2>
 <p><strong>Readings:</strong></p>
 <ul>
-<li><p><a href="https://tinystats.github.io/teacups-giraffes-and-statistics/06_standardError.html">Module: Standard Error</a> from <a href="https://tinystats.github.io/teacups-giraffes-and-statistics">Teacups Giraffes and Statistics</a>, by <a href="https://med.emory.edu/directory/profile/?u=HWALUM">Hasse Walum</a> and <a href="https://desiree.rbind.io/">Desirée De Leon</a>.</p></li>
-<li><p><a href="https://www.americanscientist.org/article/the-most-dangerous-equation">The Most Dangerous Equation</a> <span class="citation" data-cites="wainer2007">(Wainer, 2007)</span>.</p></li>
-<li><p><a href="https://moderndive.com/v2/sampling.html">Chapter 7 Sampling</a> from <span class="citation" data-cites="ismay2019">(Ismay et al., 2025)</span>.</p></li>
+<li><p><a href="https://tinystats.github.io/teacups-giraffes-and-statistics/06_standardError.html">Module: Standard Error</a> from <a href="https://tinystats.github.io/teacups-giraffes-and-statistics">Teacups Giraffes and Statistics</a>, by <a href="https://med.emory.edu/directory/profile/?u=HWALUM">Hasse Walum</a> and <a href="https://desiree.rbind.io/">Desirée De Leon</a>. Build a sampling distribution, then use the standard error to make a confidence interval.</p></li>
+<li><p><a href="https://www.americanscientist.org/article/the-most-dangerous-equation">The Most Dangerous Equation</a> <span class="citation" data-cites="wainer2007">(Wainer, 2007)</span>. What goes wrong when people forget that small samples vary more. Examples include kidney cancer rates and small schools.</p></li>
+<li><p><a href="https://moderndive.com/v2/sampling.html">Chapter 7 Sampling</a> from <span class="citation" data-cites="ismay2019">(Ismay et al., 2025)</span>. Learn about sampling by scooping red and white balls out of a bowl, first by hand and then in R.</p></li>
 <li><p><a href="https://bookdown.org/ybrandvain/Applied_Biostats_2024/CallinBS06.html">Pages 104-112 and 126-133</a> about sampling bias from <span class="citation" data-cites="bergstrom2020">Bergstrom &amp; West (2020)</span>.</p></li>
-<li><p><a href="https://drive.google.com/uc?export=download&amp;id=1MBTwopPWgNzEHFmJC1aUKuqak8pAni4X">Interleaf 2: Pseudo-replication</a> from <span class="citation" data-cites="whitlock2020">Whitlock &amp; Schluter (2020)</span>.</p></li>
+<li><p><a href="https://drive.google.com/uc?export=download&amp;id=1MBTwopPWgNzEHFmJC1aUKuqak8pAni4X">Interleaf 2: Pseudo-replication</a> from <span class="citation" data-cites="whitlock2020">Whitlock &amp; Schluter (2020)</span>. What goes wrong when you treat measurements that are not independent as if they were.</p></li>
 </ul>
 <details><summary>Every link in the chapter</summary>
 <ul>
-<li><a href="https://www.youtube.com/watch?v=wyx6JDQCslE">this additional video for more context</a></li>
-<li><a href="https://www.americanscientist.org/article/the-most-dangerous-equation">The Most Dangerous Equation</a></li>
-<li><a href="https://sketchplanations.com/sampling-bias">cartoon</a></li>
+<li><a href="https://www.youtube.com/watch?v=wyx6JDQCslE">this additional video for more context</a><br><span class="said">Also feel free to watch this additional video for more context.</span></li>
+<li><a href="https://www.americanscientist.org/article/the-most-dangerous-equation">The Most Dangerous Equation</a><br><span class="said">For a deeper dive into this issue, check out this optional reading: The Most Dangerous Equation (Wainer 2007).</span></li>
+<li><a href="https://sketchplanations.com/sampling-bias">cartoon</a><br><span class="said">A cartoon by Jono Hey from sketchplanations illustrating sampling bias (response bias).</span></li>
 <li><a href="https://sketchplanations.com/">sketchplanations</a></li>
-<li><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">Creative Commons Attribution-Share Alike 4.0 International</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Abraham_Wald">Abraham Wald</a></li>
-<li><a href="https://siantalab.com/people/">Shelley Sianta</a></li>
+<li><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">Creative Commons Attribution-Share Alike 4.0 International</a><br><span class="said">Picture is from wikipedia, uploaded by Martin Grandjean and shared under a Creative Commons Attribution-Share Alike 4.0 International license.</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Abraham_Wald">Abraham Wald</a><br><span class="said">The statistician Abraham Wald pointed out that it might be that planes shot in the engine and cockpit might be less likely to return than those shot in the tail - so it is the areas without bullet holes which require additional protection.</span></li>
+<li><a href="https://siantalab.com/people/">Shelley Sianta</a><br><span class="said">Former postdocs Shelley Sianta and Lauren Carley sampling Clarkia with a quadrat!</span></li>
 <li><a href="https://carleylab.uchicago.edu/">Lauren Carley</a></li>
 </ul>
 </details>

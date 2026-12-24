@@ -297,23 +297,23 @@ ggplot(silphium_data, aes(x = location, y = yield))+
 
 **Other web resources:**    
 
-- *[Data Organization in Spreadsheets](https://www.tandfonline.com/doi/citedby/10.1080/00031305.2017.1375989?scroll=top&needAccess=true)* [@broman2018].       
+- *[Data Organization in Spreadsheets](https://www.tandfonline.com/doi/citedby/10.1080/00031305.2017.1375989?scroll=top&needAccess=true)* [@broman2018]. Practical rules for typing data into a spreadsheet: be consistent, put one thing in each cell, leave no cells empty, write dates as YYYY-MM-DD.       
 
-- *[Tidy Data](https://vita.had.co.nz/papers/tidy-data.pdf):* [@TidyData].     
+- *[Tidy Data](https://vita.had.co.nz/papers/tidy-data.pdf):* [@TidyData]. Where the idea of tidy data comes from: each variable is a column, each observation is a row.     
 
--  *[Ten Simple Rules for Reproducible Computational Research](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003285):* [@sandve2013].       
+-  *[Ten Simple Rules for Reproducible Computational Research](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003285):* [@sandve2013]. The first rule: "For every result, keep track of how it was produced."       
 
-- [NYT article: For big data scientists hurdle to insights is janitor work.](https://www.nytimes.com/2014/08/18/technology/for-big-data-scientists-hurdle-to-insights-is-janitor-work.html)
+- [NYT article: For big data scientists hurdle to insights is janitor work.](https://www.nytimes.com/2014/08/18/technology/for-big-data-scientists-hurdle-to-insights-is-janitor-work.html) On how much of the job is cleaning data.   
    
 - [Style guide](https://datamgmtinedresearch.com/style): Chapter 9 of *Data management in large-scale education research* by @lewis2024.  Includes sections on [general good practices](https://datamgmtinedresearch.com/style#style-practices), [file naming](https://datamgmtinedresearch.com/style#style-file), and [variable naming](https://datamgmtinedresearch.com/style#style-varname). 
 
-- [Data Storage and security](https://datamgmtinedresearch.com/store): Chapter 13 of *Data management in large-scale education research* by @lewis2024.  
+- [Data Storage and security](https://datamgmtinedresearch.com/store): Chapter 13 of *Data management in large-scale education research* by @lewis2024. Where to keep your data files, how to back them up, and who should be able to open them.  
 
 **Videos:**  
 
 - [Data integrity](https://www.youtube.com/embed/G9LDtFMsUmY): (By [Kate Laskowski](https://laskowskilab.faculty.ucdavis.edu/people/kate-laskowski/) who was the victim of data fabrication by her collaborator (and my former roommate) Jonathan Pruitt).    
 
-- [Tidying data with `pivot_longer`](https://www.youtube.com/embed/qivE6exNsZI?end=340) (From Stat454)
+- [Tidying data with `pivot_longer`](https://www.youtube.com/embed/qivE6exNsZI?end=340) (From STAT 545). Turning a wide data set into a long one.   
 
 
 

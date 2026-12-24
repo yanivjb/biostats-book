@@ -363,17 +363,17 @@ There are no new packages, but we continue to use **[`infer`](https://infer.netl
 
 **Readings:**         
 
--  [Resampling-based methods for biologists](https://peerj.com/articles/9089/) -  @fieberg2020.
+-  [Resampling-based methods for biologists](https://peerj.com/articles/9089/) -  @fieberg2020. An introduction to bootstrapping and permutation for biologists, with examples in R.   
 
-- [Chapter 9: Hypothesis Testing](https://moderndive.com/v2/hypothesis-testing.html) from [@ismay2019]. 
+- [Chapter 9: Hypothesis Testing](https://moderndive.com/v2/hypothesis-testing.html) from [@ismay2019]. Are metal songs more popular than deep house songs on Spotify? They shuffle the genre labels to find out, in R. 
 
-- [The Permutation Test: A Visual Explanation of Statistical Testing](https://www.jwilber.me/permutationtest/).   
+- [The Permutation Test: A Visual Explanation of Statistical Testing](https://www.jwilber.me/permutationtest/). Does a new shampoo give alpacas better wool? Scroll down and watch the permutation happen.   
 
-- [Permutation tests for hypothesis testing with animal social network data: Problems and potential solutions](https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.13741) @farine2022.   
+- [Permutation tests for hypothesis testing with animal social network data: Problems and potential solutions](https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.13741) @farine2022. What to shuffle when your data come from a social network, where animals are not independent, and what goes wrong if you shuffle the wrong thing. They suggest doing it in two steps.   
 
-- [Common permutation methods in animal social network analysis do not control for non-independence](https://link.springer.com/article/10.1007/s00265-022-03254-x)  @hart2022. 
+- [Common permutation methods in animal social network analysis do not control for non-independence](https://link.springer.com/article/10.1007/s00265-022-03254-x)  @hart2022. They show that shuffling the names of the animals in a network does not take care of non-independence, and that you may be better off with a model. 
 
-- [The benefits of permutation-based genome-wide association studies](https://academic.oup.com/jxb/article/75/17/5377/7703222) @maura2024.
+- [The benefits of permutation-based genome-wide association studies](https://academic.oup.com/jxb/article/75/17/5377/7703222) @maura2024. A genome scan does a huge number of tests, so where do you put the cutoff? They shuffle to find it, and try it on more than 500 *Arabidopsis* traits.   
 
 :::
 
