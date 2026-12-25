@@ -8,13 +8,8 @@ options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = 
 ```
 
 ```{=typst}
-#puzzle-title("Crossword", "The penguin gallery opening")
-#align(center, crossword(("##########LM##", "###########A##", "###F#####H#P##", "DATA###G#I#P##", "###C###E#S#I##", "#OVERPLOTTING#", "###T###M#O#G#J", "#########G###I", "###SCATTERPLOT", "##A#O####A#E#T", "BOXPLOT##M#G#E", "##E#O######E#R", "DISTRIBUTION##", "###########D##",), ("8-3": 9, "2-9": 4, "10-0": 13, "2-3": 3, "9-2": 12, "6-13": 8, "8-11": 11, "5-1": 7, "0-11": 2, "12-0": 14, "8-4": 10, "3-0": 5, "3-7": 6, "0-10": 1), size: 0.293in, solved: false))
-#v(0.4em)
-#columns(2, gutter: 1.6em)[
-#clues("Across", ((1, "Use method = \"__\" in geom_smooth() to fit a straight regression line."), (5, "The observations supplied to ggplot()."), (7, "When a hundred penguins are in the dataset but only twenty dots appear visible."), (9, "One dot per penguin: the best starting picture for flipper length and body mass together."), (13, "A compact comparison of bill lengths across penguin species, showing center and spread."), (14, "The shape, center, and spread a one-variable graph tries to reveal."),))
-#clues("Down", ((2, "Link a variable such as species to a visual property such as color."), (3, "Keep the same axes but give each species its own little panel."), (4, "When you want to see whether one numeric trait has one peak or two."), (6, "The ggplot layer component that draws points, lines, or bars."), (8, "Give overlapping points tiny sideways nudges so none are hidden."), (10, "In a scatterplot of penguin mass against flipper length, species can be encoded by this aesthetic so overlapping groups are easier to distinguish."), (11, "The decoding key for why some plotted points are blue and others orange."), (12, "A plot without meaningful labels on these forces readers to guess what the numbers measure."),))
-]
+#puzzle-title("Crossword", "The gallery opening")
+#crossword-page(crossword(("########S####", "AESTHETIC####", "#G##I#R#R##J#", "#G##S#U#I##I#", "#SCATTERPLOT#", "##O#O###T##T#", "##LEGEND###E#", "##O#R##I#BAR#", "##R#AXES#A###", "####M##T#S###", "######FREE###", "##F#M##I#####", "#DATA##B#####", "##C#P##U#####", "OVERPLOTTING#", "##T#I##I###E#", "####N#BOXPLOT", "####G##N###M#",), ("0-8": 1, "1-0": 2, "1-1": 3, "1-4": 4, "1-6": 5, "2-11": 6, "4-1": 7, "4-2": 8, "6-2": 9, "6-7": 10, "7-9": 11, "8-4": 12, "10-6": 13, "11-2": 14, "11-4": 15, "12-1": 16, "14-0": 17, "14-11": 18, "16-6": 19), size: 0.288in, solved: false), ((2, "Something you can see, such as position or size, that stands for a variable."), (7, "One dot for each plant: the best first picture of two numeric variables."), (9, "The decoding key for why some plotted points are blue and others orange."), (11, "Its height can show how many plants are in a category."), (12, "A plot without meaningful labels on these forces readers to guess what the numbers measure."), (13, "scales = \"____\" lets each panel have its own range."), (16, "The observations supplied to ggplot()."), (17, "You measured a hundred plants, but you can see only twenty dots. What is the problem?"), (19, "A compact way to compare groups by their medians and quartiles."),), ((1, "Save your code in one of these and you can run it again next year."), (3, "Frogs leave hundreds of these in a pond."), (4, "When you want to see whether one numeric trait has one peak or two."), (5, "What R gives back if you ask 3 < 7."), (6, "Give overlapping points tiny sideways nudges so none are hidden."), (8, "Pink dots for one species, orange for another. What tells them apart?"), (10, "The shape, center, and spread a one-variable graph tries to reveal."), (11, "In 2^3, this is 2."), (14, "Give each species its own little panel."), (15, "Link a variable to something you can see, such as species to the size of a point."), (18, "The ggplot layer component that draws points, lines, or bars."),))
 ```
 
 ```{=typst}
@@ -27,7 +22,7 @@ options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = 
 #align(center)[#"7 words, including the spangram"]
 #v(1fr)
 #puzzle-title("Connections", "A picture is worth a thousand caveats")
-#connections(("SCATTERPLOT", "TRUNCATED AXIS", "UPWARD TREND", "HIDDEN SUBGROUPS", "DOWNWARD TREND", "HISTOGRAM", "COLOR BY GROUP", "FACETS", "LONG RIGHT TAIL", "DENSITY CURVE", "SIDE-BY-SIDE BOXES", "CLOUD OF POINTS", "DODGED BARS", "TWO PEAKS", "OVERPLOTTING", "HEAVY SMOOTHING",))
+#connections(("SCATTERPLOT", "VERY WIDE BINS", "CLOUD OF POINTS", "ONE COLOR, THREE SPECIES", "SMOOTHED LINE", "HISTOGRAM", "COLOR BY GROUP", "FACETS", "DENSITY CURVE", "LONG RIGHT TAIL", "SIDE-BY-SIDE BOXES", "UPWARD TREND", "DODGED BARS", "TWO PEAKS", "SOLID DOTS, HUGE SAMPLE", "MEANS WITHOUT DOTS",))
 #v(1fr)
 #pagebreak(weak: true)
 ```

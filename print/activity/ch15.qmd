@@ -9,12 +9,7 @@ options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = 
 
 ```{=typst}
 #puzzle-title("Crossword", "The tail gets heavier")
-#align(center, crossword(("T####P######C###D", "STANDARDERROR###I", "T####I######I###F", "A####R######T###F", "T####EFFECTSIZE#E", "I####D######C###R", "S#######ONESAMPLE", "T###########L###N", "I#####T#####V###C", "C#NORMAL####A###E", "######I##NULL###S", "######L#####U####", "DEGREESOFFREEDOM#",), ("0-0": 1, "12-0": 11, "0-5": 2, "6-8": 7, "8-6": 8, "0-12": 3, "4-5": 6, "0-16": 4, "1-0": 5, "10-9": 10, "9-2": 9), size: 0.315in, solved: false))
-#v(0.4em)
-#columns(2, gutter: 1.6em)[
-#clues("Across", ((5, "The estimated spread of the sampling distribution; it appears in a t-test denominator."), (6, "A magnitude can be scientifically interesting even when the p-value is unremarkable."), (7, "A t-test comparing a sample mean with one hypothesized population value."), (9, "The distribution that t approaches as degrees of freedom grow."), (10, "The one-sample t-test for within-frog differences compares their average with this hypothesized value (often zero)."), (11, "For a one-sample t-test with n independent observations, the relevant count is n minus one."),))
-#clues("Down", ((1, "A standardized difference between estimate and null value using estimated standard error."), (2, "Before-and-after measurements from the same frog should be analyzed this way."), (3, "The cutoff statistic for a chosen test level and degrees of freedom."), (4, "For matched pairs, compute these within pairs before a one-sample t-test."), (8, "Compared with the normal, the small-df t-distribution puts more probability here."),))
-]
+#crossword-page(crossword(("#U#P##D######", "#NULL#E#O####", "#I#A##G#N#T##", "STANDARDERROR", "######E#S#U##", "######EXACT##", "C#####S#M#HAT", "REPS##O#P###S", "I#A###FALSE#T", "TAILS#F#E#F#A", "I#R#H#R###FIT", "C#E#I#E###E#I", "A#DIFFERENCES", "L###T#D###T#T", "V#####O#S#S#I", "A##NORMAL#I#C", "L#######O#Z##", "U######UPPER#", "E#######E####",), ("0-1": 1, "0-3": 2, "0-6": 3, "1-1": 4, "1-8": 5, "2-10": 6, "3-0": 7, "5-6": 8, "6-0": 9, "6-10": 10, "6-12": 11, "7-0": 12, "7-2": 13, "8-6": 14, "8-10": 15, "9-0": 16, "9-4": 17, "10-10": 18, "12-2": 19, "14-8": 20, "15-3": 21, "17-7": 22), size: 0.288in, solved: false), ((4, "μ₀ comes from this hypothesis."), (7, "s / √n (two words)."), (8, "A permutation test that tries every shuffle is this."), (10, "The mark on ŷ. It means predicted."), (12, "Simulate with more of these, and your p-value will be steadier."), (14, "2 + 2 == 5 returns this."), (16, "The t distribution has fatter ones than the Z."), (18, "lm() will ____ a line to your data."), (19, "After minus before, for each frog."), (21, "With a huge n, the t looks just like this distribution."), (22, "A 95% interval has a lower limit and one of these."),), ((1, "What you give a treatment to: an experimental ____."), (2, "Make this before you collect data."), (3, "For a test with one group, this is n − 1 (three words)."), (5, "Compare x̄ to one number. What kind of t-test is this (two words)?"), (6, "95% of all 95% confidence intervals capture this."), (9, "If t is beyond this, reject. For a huge n, it is 1.96 (two words)."), (11, "What is (x̄ − μ₀) / (s / √n)?"), (13, "Before and after, on the same frogs. What kind of t-test is this?"), (15, "Cohen’s d is one of these. It tells you how big, not how sure (two words)."), (17, "Every value goes up by 5. That is one of these."), (20, "Rise over run."),))
 ```
 
 ```{=typst}
@@ -27,7 +22,7 @@ options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = 
 #align(center)[#"6 words, including the spangram"]
 #v(1fr)
 #puzzle-title("Connections", "One number against the world")
-#connections(("WITHIN-PAIR DIFFERENCES", "DISTANCE FROM NULL", "MEAN CHANGE", "SAMPLE SD", "UNKNOWN POPULATION SD", "ONE SAMPLE", "DEGREES OF FREEDOM", "ONE- OR TWO-SIDED", "HYPOTHESIZED MEAN", "ESTIMATED STANDARD ERROR", "MATCHED SIBLINGS", "T STATISTIC", "HEAVIER TAILS", "TAIL AREA", "BEFORE / AFTER", "SMALL DEGREES OF FREEDOM",))
+#connections(("STANDARD ERROR", "LONG TAILS", "N − 1", "PRECISE MEASURE", "MEAN FAR FROM THE NULL", "BEFORE AND AFTER", "SD IS ESTIMATED", "CRITICAL VALUE ABOVE 1.96", "SISTER TAXA, DIFFERENT MATING SYSTEM", "TWINS ON TWO DIETS", "NULL VALUE", "SAME GENOTYPE, TWO SITES", "LESS VARIATION", "SHAPE DEPENDS ON DF", "SAMPLE MEAN", "LARGER SAMPLE",))
 #v(1fr)
 #pagebreak(weak: true)
 ```

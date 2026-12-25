@@ -9,12 +9,7 @@ options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = 
 
 ```{=typst}
 #puzzle-title("Crossword", "The bell refuses to ring perfectly")
-#align(center, crossword(("#STANDARDIZE#######", "#A#################", "#M#H##QUANTILE#Z###", "#P#I##Q##O#####S###", "#L#S##P##R#####C#M#", "CENTRALLIMITTHEOREM", "#M#O##O##A#####R#A#", "#E#G##TAILS####E#N#", "#A#R###############", "#N#A###############", "#SYMMETRY##########",), ("2-9": 4, "2-15": 5, "10-1": 9, "7-6": 8, "2-6": 3, "0-1": 1, "5-0": 7, "2-3": 2, "4-17": 6), size: 0.320in, solved: false))
-#v(0.4em)
-#columns(2, gutter: 1.6em)[
-#clues("Across", ((1, "Subtract the mean and divide by SD to move to a common measurement scale."), (3, "A point below which a specified fraction of observations fall."), (7, "Why sample averages can become approximately bell-shaped even when individual values are not."), (8, "Where extreme observations fall in a bell-shaped curve."), (9, "The property that puts equal probability mass on either side of a normal mean."),))
-#clues("Down", ((1, "Across many independent samples, these averages—not the individual observations—can become approximately normal as sample size increases."), (2, "A familiar plot for checking whether the raw observations look bell-shaped."), (3, "If its points systematically curve away from a line, the normal assumption deserves scrutiny."), (4, "A symmetric, bell-shaped family determined by its mean and standard deviation."), (5, "For a value 2 SD above the mean, this standardized quantity equals positive two."), (6, "In a perfectly symmetric normal distribution, this equals the median."),))
-]
+#crossword-page(crossword(("############C", "####N##ZSCORE", "QQPLOT##T###N", "##N#R###A###T", "QNORM###N###R", "##R#A###D###A", "SAMPLEMEANS#L", "Y#####E#R###L", "M#####A#D#T#I", "M###DENSITY#M", "E#B#O###Z#P#I", "TAILS##DETECT", "R#M#E#S##E##T", "Y#O###Q##S##H", "##D##QUANTILE", "##A###A###N#O", "##LOWER###F#R", "######E###E#E", "####HISTOGRAM",), ("0-12": 1, "1-4": 2, "1-7": 3, "1-8": 4, "2-0": 5, "2-2": 6, "4-0": 7, "6-0": 8, "6-6": 9, "8-10": 10, "9-4": 11, "10-2": 12, "11-0": 13, "11-7": 14, "11-9": 15, "12-6": 16, "14-5": 17, "14-10": 18, "16-2": 19, "18-4": 20), size: 0.288in, solved: false), ((3, "You are 2 SDs above average. What is the 2?"), (5, "If your data are bell-shaped, the points fall on a line here."), (7, "Give this function 0.975 and it returns 1.96."), (8, "Weigh 30 frogs and take the average. Do it again and again. What did you collect (two words)?"), (11, "The height of a bell-shaped curve. dnorm() gives you this."), (13, "Where extreme observations fall in a bell-shaped curve."), (14, "Power is your chance to ____ a real effect."), (17, "Half of the values are below the 0.5 one of these."), (19, "The 2.5th percentile is the ____ end of a 95% interval."), (20, "Plot your data with this, and see if it looks like a bell."),), ((1, "It says that averages pile up in a bell shape when n is big (three words)."), (2, "The bell-shaped distribution."), (4, "Subtract x̄, then divide by s. What did you do to x?"), (6, "Give this R function 1.96 and it returns 0.975."), (8, "The left half of a bell curve mirrors the right half. What property is this?"), (9, "The Greek letter μ stands for this."), (10, "A false positive is a ____ I error."), (11, "How much of a drug each animal gets."), (12, "Describes a distribution with two peaks."), (15, "Compare your data to a null: a hypothesis ____."), (16, "The best line has the least sum of these."), (18, "The R package for bootstraps and shuffles."),))
 ```
 
 ```{=typst}
@@ -27,7 +22,7 @@ options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = 
 #align(center)[#"7 words, including the spangram"]
 #v(1fr)
 #puzzle-title("Connections", "The bell has a few secrets")
-#connections(("NO UNITS", "MEAN = MEDIAN", "STANDARD SCORE", "CENTRAL LIMIT THEOREM", "ONE PEAK", "AVERAGES OF N", "UPPER TAIL", "STANDARD ERROR", "DIVIDE BY SD", "DENSITY, NOT POINT PROBABILITY", "SYMMETRIC", "68–95–99.7 RULE", "AREA BETWEEN CUTPOINTS", "TOTAL AREA ONE", "SAMPLING DISTRIBUTION", "VALUE MINUS MEAN",))
+#connections(("NO UNITS", "MEAN = MEDIAN", "TWO SDs ABOVE THE MEAN", "MEANS OF 30 PLANTS", "ONE PEAK", "CENTRAL LIMIT THEOREM", "UPPER TAIL", "STANDARD ERROR", "DIVIDE BY SD", "pnorm(1.96)", "SYMMETRIC", "68–95–99.7 RULE", "AREA BETWEEN CUTPOINTS", "TOTAL AREA ONE", "SAMPLING DISTRIBUTION", "VALUE MINUS MEAN",))
 #v(1fr)
 #pagebreak(weak: true)
 ```

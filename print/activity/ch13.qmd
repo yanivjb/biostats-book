@@ -9,10 +9,7 @@ options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = 
 
 ```{=typst}
 #puzzle-title("Crossword", "Different outfits, same engine")
-#grid(columns: (auto, 1fr), gutter: 1.4em, crossword(("#INDICATOR#", "#########E#", "######G##S#", "##INTERCEPT", "######O##O#", "####M#U##N#", "#F##E#P##S#", "LINEARMODEL", "#T##N#E####", "#T#R##A####", "REFERENCE##", "#D#S##S####", "###I#######", "PREDICTOR##", "###U#######", "###A#######", "##SLOPE####",), ("9-3": 8, "6-1": 6, "3-2": 4, "16-2": 11, "13-0": 10, "0-9": 2, "10-0": 9, "0-1": 1, "7-0": 7, "5-4": 5, "2-6": 3), size: 0.320in, solved: false), [
-#clues("Across", ((1, "A zero-or-one variable representing group membership in a linear model."), (4, "The expected response when numeric predictors are zero and categorical predictors are at reference levels."), (7, "The broad family that includes a mean-only model, group comparisons, and straight-line regression."), (9, "The category used as the baseline when model coefficients are coded as differences."), (10, "An explanatory variable used by the model to account for variation in the response."), (11, "The expected response change for a one-unit increase in a numeric predictor, in a simple additive model."),))
-#clues("Down", ((2, "The outcome whose expected value the model tries to explain."), (3, "With a categorical predictor for soil type, a linear model can estimate one of these for each soil category."), (5, "What an intercept-only linear model estimates."), (6, "The model’s prediction for an observation, not the observation itself."), (8, "What remains after subtracting a fitted response from the observed response."),))
-])
+#crossword-page(crossword(("######G#I####", "##REFERENCE##", "##E#I#O#D####", "VISIT#U#I####", "##P#T#P#C####", "SLOPE#MEAN###", "##N#D#E#T####", "##S###A#O####", "##E#CONTROL#D", "######S###IQR", "########I#N#A", "####O#RANGE#W", "##TABLE#T#A#E", "####S#S#ERROR", "####E#I#R#M##", "###PREDICTOR#", "####V#U#E#D##", "###RESAMPLE##", "####D#L#T#L##",), ("0-6": 1, "0-8": 2, "1-2": 3, "1-4": 4, "3-0": 5, "5-0": 6, "5-6": 7, "8-4": 8, "8-10": 9, "8-12": 10, "9-10": 11, "10-8": 12, "11-4": 13, "11-6": 14, "12-2": 15, "13-8": 16, "15-3": 17, "17-3": 18), size: 0.288in, solved: false), ((3, "R compares all of the other groups to this one: the ____ level."), (5, "What a bee does to a flower."), (6, "The 2 in y = 10 + 2x."), (7, "What lm(y ~ 1) estimates."), (8, "The group that does not get the treatment."), (11, "75th percentile minus 25th percentile (abbreviation)."), (14, "A confidence interval is a ____ of plausible values."), (15, "Rows and columns make one of these."), (16, "Standard ____: how much an estimate varies from sample to sample."), (17, "Another word for x."), (18, "Draw from your own data, with replacement."),), ((1, "If x is categorical, every ŷ is one of these (two words)."), (2, "It is 1 for pink and 0 for white. What kind of variable is it?"), (3, "Another word for y."), (4, "Describes ŷ, the value on the line."), (9, "What lm stands for (two words)."), (10, "Where studies with large p-values end up: the file ____."), (12, "The 10 in y = 10 + 2x."), (13, "Describes the y you measured, not ŷ."), (14, "You expected 20 and you measured 24. What is the 4?"),))
 ```
 
 ```{=typst}
@@ -25,7 +22,7 @@ options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = 
 #align(center)[#"6 words, including the spangram"]
 #v(1fr)
 #puzzle-title("Connections", "Many ways to predict a penguin")
-#connections(("OBSERVED VALUE", "STRAIGHT-LINE FIT", "REFERENCE GROUP", "GRAND MEAN", "FITTED VALUE", "SLOPE", "MEAN DIFFERENCE", "FLAT FIT", "RESIDUAL", "ONE INTERCEPT", "GROUP INDICATOR", "Y INTERCEPT", "SAME PREDICTION", "PREDICTION ERROR", "PER-UNIT CHANGE", "TWO FITTED MEANS",))
+#connections(("y − ŷ", "PREDICTION AT X = 0", "TWO PREDICTED VALUES", "FLAT LINE", "RESIDUAL", "y ~ mass", "DIFFERENCE FROM THE REFERENCE", "GRAND MEAN", "UNMODELED VARIABLES", "y ~ 1", "y ~ sex", "TILTED LINE", "SAME PREDICTION FOR EVERYONE", "SHAPE OF DATA", "CHANGE PER GRAM", "0/1 INDICATOR",))
 #v(1fr)
 #pagebreak(weak: true)
 ```

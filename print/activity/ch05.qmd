@@ -9,10 +9,7 @@ options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = 
 
 ```{=typst}
 #puzzle-title("Crossword", "One enormous sunflower")
-#grid(columns: (auto, 1fr), gutter: 1.4em, crossword(("######MODE#", "R######U##M", "O##QUARTILE", "B######L##D", "U######I##I", "S#V####E##A", "TRANSFORM#N", "##R#####E##", "#HISTOGRAM#", "##A#####N##", "RANGE######", "##C########", "SKEWNESS###",), ("1-10": 4, "6-8": 8, "0-6": 1, "10-0": 10, "2-3": 5, "12-0": 11, "0-7": 2, "5-2": 6, "1-0": 3, "8-1": 9, "6-0": 7), size: 0.320in, solved: false), [
-#clues("Across", ((1, "For petal color, the most frequently observed category may be a useful summary."), (5, "Cut point marking one of four quarters of ordered data."), (7, "Taking logs changes scale and may make strongly skewed data easier to examine."), (9, "The plot that would reveal the long right tail."), (10, "The maximum minus the minimum, and highly sensitive to extremes."), (11, "The asymmetry a histogram may reveal when one tail is longer."),))
-#clues("Down", ((2, "That one unusually enormous plant, which deserves investigation rather than automatic deletion."), (3, "A label for a summary that is relatively unmoved by a few extreme observations."), (4, "A single extraordinary height should move this measure of center much less than the mean."), (6, "How spread is measured by squaring deviations and averaging them (with a sample correction for estimation)."), (8, "Adding all twelve heights and dividing by twelve gives this center."),))
-])
+#crossword-page(crossword(("####H########", "####I####S###", "####S####K###", "####T####E###", "####O##ROW###", "####G##A#N###", "##VARIANCE#B#", "####A##G#S#I#", "####MODE#SUM#", "#####U#####O#", "SCRIPT#####D#", "E##Q#L#MEDIAN", "QUARTILE###L#", "#####E#A##R##", "####TRANSFORM", "########H#B#E", "########A#U#S", "########P#S#S", "########ENTRY",), ("0-4": 1, "1-9": 2, "4-7": 3, "6-2": 4, "6-11": 5, "8-4": 6, "8-5": 7, "8-9": 8, "10-0": 9, "10-3": 10, "11-7": 11, "12-0": 12, "13-10": 13, "14-4": 14, "14-8": 15, "14-12": 16, "18-8": 17), size: 0.288in, solved: false), ((3, "In tidy data, each plant gets one of these."), (4, "Square the distance from each plant to the center, then (almost) average them."), (6, "The most common value. For petal color, it might be pink."), (8, "Add up all of the values in a vector with this function."), (9, "Save this, and you can run your whole analysis again."), (11, "One giant plant barely moves this measure of center."), (12, "25% of the values are below the first one of these."), (14, "Take the square root of every value, and you ____ the data."), (17, "Data ____: typing your numbers into a spreadsheet."),), ((1, "The plot that would reveal the long right tail."), (2, "The asymmetry you see when one tail is longer than the other."), (3, "The largest value minus the smallest."), (5, "Describes a distribution with two humps."), (7, "That one unusually enormous plant, which deserves investigation rather than automatic deletion."), (9, "This function makes 2, 4, 6, 8 if you ask it to count by 2."), (10, "The width of the middle half of the data (abbreviation)."), (11, "Adding all twelve heights and dividing by twelve gives this center."), (13, "Describes a summary that a few giant values barely move."), (15, "Circles for one species, triangles for another."), (16, "The opposite of tidy."),))
 ```
 
 ```{=typst}
@@ -25,7 +22,7 @@ options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = 
 #align(center)[#"7 words, including the spangram"]
 #v(1fr)
 #puzzle-title("Connections", "The uninvited giant")
-#connections(("RANGE", "MEAN ABOVE MEDIAN", "SKEWNESS", "RECIPROCAL", "SQUARE ROOT", "ASYMMETRIC DENSITY", "MEDIAN", "FIRST QUARTILE", "LOG", "VARIANCE", "THIRD QUARTILE", "SQUARING", "IQR", "MEAN", "LONG RIGHT TAIL", "STANDARD DEVIATION",))
+#connections(("RANGE", "MEAN ABOVE MEDIAN", "SKEWNESS", "RECIPROCAL", "SQUARE ROOT", "LOPSIDED BOX PLOT", "MEDIAN", "THIRD QUARTILE", "LOG", "VARIANCE", "MEDIAN ABSOLUTE DEVIATION", "SQUARING", "IQR", "MEAN", "LONG RIGHT TAIL", "STANDARD DEVIATION",))
 #v(1fr)
 #pagebreak(weak: true)
 ```

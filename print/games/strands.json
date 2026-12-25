@@ -1078,7 +1078,19 @@
      ],
      "spangram": false
     }
-   ]
+   ],
+   "wordHints": {
+    "SCALE": {
+     "question": "Start the y-axis at 95 instead of 0, and you have changed this. What does a small difference look like now?",
+     "options": [
+      "Tiny",
+      "The same",
+      "Big"
+     ],
+     "answer": 2,
+     "why": "Same numbers, new picture."
+    }
+   }
   },
   {
    "chapter": "I-R2",
@@ -1522,14 +1534,14 @@
     "REPLICATE",
     "PRECISION",
     "BIAS",
-    "SEED"
+    "SIZE"
    ],
    "rows": 6,
    "cols": 8,
-   "letters": "SNILPMASGEEDRRAPELPETSTORRICATEOORCISNBBPREIOIAS",
+   "letters": "SNILPMASGIZERRAPELPETSTORRICATEOORCISNBBPREIOIAS",
    "entries": [
     {
-     "word": "SEED",
+     "word": "SIZE",
      "path": [
       0,
       9,
@@ -1882,7 +1894,19 @@
      ],
      "spangram": true
     }
-   ]
+   ],
+   "wordHints": {
+    "RANDOM": {
+     "question": "A good shuffle is this: no order is more likely than another. What do many shuffles show?",
+     "options": [
+      "What luck can do",
+      "Which plants to drop",
+      "The true effect"
+     ],
+     "answer": 0,
+     "why": "You cannot guess what comes next."
+    }
+   }
   },
   {
    "chapter": 12,
@@ -2156,7 +2180,19 @@
      ],
      "spangram": false
     }
-   ]
+   ],
+   "wordHints": {
+    "ERROR": {
+     "question": "Every estimate has some of this, even if you pick frogs perfectly. What makes it smaller?",
+     "options": [
+      "Picking closer frogs",
+      "Picking more frogs",
+      "Asking for more confidence"
+     ],
+     "answer": 1,
+     "why": "It is the gap between your estimate and the truth."
+    }
+   }
   },
   {
    "chapter": "II-R2",
@@ -2288,7 +2324,29 @@
      ],
      "spangram": false
     }
-   ]
+   ],
+   "wordHints": {
+    "BOOTSTRAP": {
+     "question": "This method makes new samples from the one you have. What is it for?",
+     "options": [
+      "To see if two groups are different",
+      "To see how much an estimate varies",
+      "To get rid of a bad sample"
+     ],
+     "answer": 1,
+     "why": "It is named for pulling yourself up by your own boots."
+    },
+    "ERROR": {
+     "question": "Standard ____ is how much an estimate would vary if you did it all again. What does a small one mean?",
+     "options": [
+      "Estimates would be close together",
+      "The estimate has no bias",
+      "Plants are all about the same size"
+     ],
+     "answer": 0,
+     "why": "It goes down when n goes up."
+    }
+   }
   },
   {
    "chapter": "II-R3",
@@ -2555,7 +2613,29 @@
      ],
      "spangram": false
     }
-   ]
+   ],
+   "wordHints": {
+    "MEAN": {
+     "question": "The simplest linear model predicts this for every plant. How do you get it?",
+     "options": [
+      "Sort the values and take the middle one",
+      "Add up the values and divide by n",
+      "Take the most common value"
+     ],
+     "answer": 1,
+     "why": "If you know nothing else, it is a good guess."
+    },
+    "GROUPS": {
+     "question": "A linear model can compare two of these, coded 0 and 1. What does b tell you?",
+     "options": [
+      "How many plants are in each",
+      "The average of the first one",
+      "How far apart their averages are"
+     ],
+     "answer": 2,
+     "why": "Pink plants are one, and white plants are another."
+    }
+   }
   },
   {
    "chapter": 14,
@@ -2690,7 +2770,19 @@
      ],
      "spangram": false
     }
-   ]
+   ],
+   "wordHints": {
+    "TAILS": {
+     "question": "These are the thin ends of this chapter\u2019s famous curve. How much is past 2 SDs, in both of them?",
+     "options": [
+      "About 5%",
+      "About 32%",
+      "About 50%"
+     ],
+     "answer": 0,
+     "why": "About 95% is in the middle."
+    }
+   }
   },
   {
    "chapter": 15,
@@ -3732,7 +3824,19 @@
      ],
      "spangram": false
     }
-   ]
+   ],
+   "wordHints": {
+    "MEAN": {
+     "question": "The simplest linear model predicts this for every plant. How do you get it?",
+     "options": [
+      "Take the most common value",
+      "Add up the values and divide by n",
+      "Sort the values and take the middle one"
+     ],
+     "answer": 1,
+     "why": "If you know nothing else, it is a good guess."
+    }
+   }
   },
   {
    "chapter": "III-R2",
@@ -3871,7 +3975,39 @@
      ],
      "spangram": false
     }
-   ]
+   ],
+   "wordHints": {
+    "TAILS": {
+     "question": "At the two ends of a Q\u2013Q plot, you see these. What if they are heavy?",
+     "options": [
+      "There are fewer extreme values than normal",
+      "The model is perfect",
+      "There are more extreme values than normal"
+     ],
+     "answer": 2,
+     "why": "They are the thin ends of a distribution."
+    },
+    "SPREAD": {
+     "question": "Points should have the same amount of this, up and down, from left to right. What is that called?",
+     "options": [
+      "Homoscedasticity",
+      "Linearity",
+      "Independence"
+     ],
+     "answer": 0,
+     "why": "The standard deviation measures it."
+    },
+    "SCALE": {
+     "question": "A log ____ can fix leftovers that get bigger and bigger. What does it do to large values?",
+     "options": [
+      "Pushes them out",
+      "Pulls them in",
+      "Deletes them"
+     ],
+     "answer": 1,
+     "why": "On this one, 1, 10, and 100 are the same distance apart."
+    }
+   }
   },
   {
    "chapter": "III-R3",
@@ -4003,7 +4139,19 @@
      ],
      "spangram": false
     }
-   ]
+   ],
+   "wordHints": {
+    "SIGN": {
+     "question": "You add a variable, and this goes from plus to minus. What is that called?",
+     "options": [
+      "A false positive",
+      "Simpson\u2019s paradox",
+      "Overfitting"
+     ],
+     "answer": 1,
+     "why": "It tells you if a line goes up or down."
+    }
+   }
   },
   {
    "words": [
@@ -4112,49 +4260,54 @@
    "themeExplanation": "A systematic curve in residuals suggests the fitted mean has missed structure.",
    "wordHints": {
     "RESIDUAL": {
-     "question": "An observed height is 12 and its fitted height is 9. What is the observed-minus-fitted difference?",
+     "question": "The plant is 12 cm tall, but we predicted 9. How big is this leftover?",
      "options": [
-      "\u22123",
-      "3"
+      "\u22123 cm",
+      "21 cm",
+      "3 cm"
      ],
-     "answer": 1,
-     "why": "3"
+     "answer": 2,
+     "why": "Take what you measured and subtract what you predicted."
     },
     "LEVERAGE": {
-     "question": "Can an unusual predictor value matter even when its point lies close to the fitted line?",
+     "question": "A point with an unusual x has a lot of this. When does it move the line the most?",
      "options": [
-      "Yes; unusual predictor positions can strongly affect a fit.",
-      "No; only vertical distance from the line matters."
-     ],
-     "answer": 0,
-     "why": "Yes; unusual predictor positions can strongly affect a fit."
-    },
-    "OVERFIT": {
-     "question": "Training fit improves but held-out predictions worsen. What is a plausible explanation?",
-     "options": [
-      "The new terms necessarily represent real population structure.",
-      "The model is fitting training-specific noise."
+      "Always",
+      "When its y is unusual too",
+      "When its y is on the line"
      ],
      "answer": 1,
-     "why": "The model is fitting training-specific noise."
+     "why": "Think of sitting on the far end of a seesaw."
+    },
+    "OVERFIT": {
+     "question": "It is great on your data and bad on new data, because it did this. What went wrong?",
+     "options": [
+      "It learned the noise",
+      "The new data are wrong",
+      "It was too simple"
+     ],
+     "answer": 0,
+     "why": "It bent to go through every point."
     },
     "PENALTY": {
-     "question": "Why does AIC include a cost for additional parameters?",
+     "question": "AIC adds one of these for each parameter. Why?",
      "options": [
-      "Better training likelihood alone can reward unnecessary complexity.",
-      "Every additional parameter necessarily worsens training fit."
+      "Adding one always improves the fit",
+      "Small models are always the best",
+      "Parameters make R run too slowly"
      ],
      "answer": 0,
-     "why": "Better training likelihood alone can reward unnecessary complexity."
+     "why": "In soccer, you get one for a foul in the box."
     },
     "ERROR": {
-     "question": "A held-out outcome is 7 and the prediction is 10. What does the three-unit gap measure?",
+     "question": "You predicted 10 and got 7. This is how far off you were. When do you care about it most?",
      "options": [
-      "Prediction inaccuracy on that observation.",
-      "The population variance itself."
+      "On new data",
+      "On the data you used to fit",
+      "Only when it is zero"
      ],
      "answer": 0,
-     "why": "Prediction inaccuracy on that observation."
+     "why": "RMSE is the typical size of it."
     }
    }
   },
@@ -4279,67 +4432,74 @@
    "themeExplanation": "A common cause can associate X and Y even without a direct causal path between them.",
    "wordHints": {
     "CAUSE": {
-     "question": "Does a strong association establish that intervening on one variable would change the other?",
+     "question": "An arrow means this: change x and y changes. What does a strong correlation tell you?",
      "options": [
-      "No; alternative causal pathways may explain it.",
-      "Yes; sufficiently strong association settles the direction."
+      "There is some link, but not which",
+      "y must be what changes x",
+      "x must be what changes y"
      ],
      "answer": 0,
-     "why": "No; alternative causal pathways may explain it."
+     "why": "It is what makes something happen."
     },
     "GRAPH": {
-     "question": "What do the arrows in a DAG represent?",
+     "question": "This is the G in DAG. What can it not have?",
      "options": [
-      "Only the strengths of correlations.",
-      "Proposed causal directions."
+      "More than three variables",
+      "Two arrows into one variable",
+      "A loop"
      ],
-     "answer": 1,
-     "why": "Proposed causal directions."
+     "answer": 2,
+     "why": "It is a picture made of variables and arrows."
     },
     "FORK": {
-     "question": "One variable affects both exposure and outcome. What can it create?",
+     "question": "One variable points to both x and y: x \u2190 z \u2192 y. What should you do about z?",
      "options": [
-      "Proof that exposure must affect outcome.",
-      "A noncausal association between them."
+      "Leave it out",
+      "Use it in place of y",
+      "Adjust for it"
      ],
-     "answer": 1,
-     "why": "A noncausal association between them."
+     "answer": 2,
+     "why": "You could eat with one."
     },
     "PIPE": {
-     "question": "Exposure affects an intermediate variable that then affects the outcome. What happens if we adjust for that intermediate variable?",
+     "question": "x \u2192 m \u2192 y is called this. What happens if you adjust for m?",
      "options": [
-      "We can block part of the effect we wanted to estimate.",
-      "We necessarily recover the total effect."
+      "Nothing changes",
+      "You see all of what x does",
+      "You block some of what x does"
      ],
-     "answer": 0,
-     "why": "We can block part of the effect we wanted to estimate."
+     "answer": 2,
+     "why": "Water can flow through one."
     },
     "DIRECT": {
-     "question": "Which part of an effect bypasses a specified mediator?",
+     "question": "This effect goes from x to y and skips m. How do you estimate it?",
      "options": [
-      "The pathway not transmitted through that mediator.",
-      "The sum of all pathways through and around that mediator."
+      "Adjust for y",
+      "Leave m out",
+      "Adjust for m"
      ],
-     "answer": 0,
-     "why": "The pathway not transmitted through that mediator."
+     "answer": 2,
+     "why": "Like a flight with no stops."
     },
     "TOTAL": {
-     "question": "To include every pathway from an exposure to an outcome, should mediated paths count?",
+     "question": "This effect counts every way that x can change y, even through m. Should you adjust for m?",
      "options": [
-      "No; only paths bypassing the mediator count.",
-      "Yes, alongside paths that bypass the mediator."
+      "No. Leave m out.",
+      "Yes, always",
+      "Only if p is small"
      ],
-     "answer": 1,
-     "why": "Yes, alongside paths that bypass the mediator."
+     "answer": 0,
+     "why": "Add up all of the paths."
     },
     "BIAS": {
-     "question": "Can selecting on a common consequence create an association between its causes?",
+     "question": "Adjust for a collider and you add this. What does it look like?",
      "options": [
-      "No; adjusting for any extra variable always helps.",
-      "Yes, even when that association was absent before selection."
+      "A link that is not real",
+      "A sample that is too small",
+      "A wider interval"
      ],
-     "answer": 1,
-     "why": "Yes, even when that association was absent before selection."
+     "answer": 0,
+     "why": "Your estimate is off, and more data will not help."
     }
    }
   },
@@ -4464,67 +4624,74 @@
    "themeExplanation": "Bayes\u2019 rule combines a prior with the likelihood and normalizes the result.",
    "wordHints": {
     "PRIOR": {
-     "question": "What information enters Bayesian inference before the current data are incorporated?",
+     "question": "This is what a Bayesian believes before seeing the data. What do the data do to it?",
      "options": [
-      "An initial distribution over model or parameter possibilities.",
-      "The final distribution after using the current observations."
+      "Update it",
+      "Nothing",
+      "Throw it out"
      ],
      "answer": 0,
-     "why": "An initial distribution over model or parameter possibilities."
+     "why": "It comes first."
     },
     "GIVEN": {
-     "question": "In P(A | B), is B being treated as known?",
+     "question": "This is how you read the bar in P(A | B). Which one do you already know?",
      "options": [
-      "Yes; the probability is conditional on B.",
-      "No; it asks for the chance of either A or B."
+      "B",
+      "A",
+      "Neither one"
      ],
      "answer": 0,
-     "why": "Yes; the probability is conditional on B."
+     "why": "P(rain | clouds) is the chance of rain when you already see clouds."
     },
     "JOINT": {
-     "question": "Which probability describes A and B both occurring?",
+     "question": "P(A and B) is this kind of probability. How do you get it?",
      "options": [
-      "P(A) plus P(B), regardless of overlap.",
-      "P(A | B) multiplied by P(B)."
+      "P(A | B) \u00d7 P(B)",
+      "P(A | B) + P(B)",
+      "P(A) \u00f7 P(B)"
      ],
-     "answer": 1,
-     "why": "P(A | B) multiplied by P(B)."
+     "answer": 0,
+     "why": "Both things happen."
     },
     "EVENT": {
-     "question": "Can a probability refer to a collection of possible outcomes?",
+     "question": "\u201cAt least one seed sprouts\u201d is one of these. What can its probability be?",
      "options": [
-      "Yes, such as all outcomes with at least one success.",
-      "No; probabilities refer only to single numerical values."
+      "Anything from \u22121 to 1",
+      "Anything from 0 to 1",
+      "Only 0 or 1"
      ],
-     "answer": 0,
-     "why": "Yes, such as all outcomes with at least one success."
+     "answer": 1,
+     "why": "It is something that happens, or does not."
     },
     "PRODUCT": {
-     "question": "For independent observations, how are individual likelihood contributions combined?",
+     "question": "If plants are independent, the likelihood of all of them is this. How do you get it?",
      "options": [
-      "Average their probabilities or densities.",
-      "Multiply their probabilities or densities."
+      "Take the average",
+      "Multiply",
+      "Add"
      ],
      "answer": 1,
-     "why": "Multiply their probabilities or densities."
+     "why": "12 is this, for 3 and 4."
     },
     "MODEL": {
-     "question": "When calculating probabilities over possible outcomes, what is held specified?",
+     "question": "A likelihood asks how well one of these explains what you saw. What stays the same as you try different ones?",
      "options": [
-      "The data-generating assumptions and parameter values.",
-      "The exact outcome that must occur."
-     ],
-     "answer": 0,
-     "why": "The data-generating assumptions and parameter values."
-    },
-    "PEAK": {
-     "question": "Which candidate is the maximum likelihood estimate?",
-     "options": [
-      "One attaining the smallest likelihood for the observed data.",
-      "One attaining the largest likelihood for the observed data."
+      "The likelihood",
+      "What you saw",
+      "The parameters"
      ],
      "answer": 1,
-     "why": "One attaining the largest likelihood for the observed data."
+     "why": "It is a simple story about where your numbers came from."
+    },
+    "PEAK": {
+     "question": "The likelihood curve has one of these. What do we call the value under it?",
+     "options": [
+      "The maximum likelihood estimate",
+      "The null hypothesis",
+      "The standard error"
+     ],
+     "answer": 0,
+     "why": "It is the highest point, like the top of a mountain."
     }
    }
   },
@@ -4642,58 +4809,64 @@
    "themeExplanation": "A binomial model respects the restricted outcomes of binary data.",
    "wordHints": {
     "LOGIT": {
-     "question": "What scale is used for the linear predictor in ordinary logistic regression?",
+     "question": "This is the log of the odds. What values can it have?",
      "options": [
-      "The probability p without transformation.",
-      "The logarithm of p divided by 1\u2212p."
+      "Only 0 to 1",
+      "Any number",
+      "Only whole numbers"
      ],
      "answer": 1,
-     "why": "The logarithm of p divided by 1\u2212p."
+     "why": "A line can go anywhere, but p cannot. This fixes that."
     },
     "POISSON": {
-     "question": "In the basic count distribution used here, how are the mean and variance related?",
+     "question": "This distribution is for counts, such as bees per hour. What is its variance equal to?",
      "options": [
-      "The variance is necessarily zero.",
-      "They are equal."
+      "Its largest value",
+      "Its average",
+      "1"
      ],
      "answer": 1,
-     "why": "They are equal."
+     "why": "It is also French for fish."
     },
     "MEAN": {
-     "question": "Does a GLM link transform every observed response before fitting?",
+     "question": "A GLM does not transform each value. It transforms this. What is it for a bunch of 0s and 1s?",
      "options": [
-      "Yes; it always transforms each individual observed value.",
-      "No; it relates the expected response to the linear predictor."
+      "The proportion of 1s",
+      "The number of 0s",
+      "Always 0.5"
      ],
-     "answer": 1,
-     "why": "No; it relates the expected response to the linear predictor."
+     "answer": 0,
+     "why": "Add them up and divide by n."
     },
     "MODEL": {
-     "question": "Does choosing a GLM remove the need to assess dependence?",
+     "question": "This is the M in GLM. What does the G let you do?",
      "options": [
-      "No; dependence still needs a suitable design or analysis.",
-      "Yes; all non-normal families automatically allow dependence."
-     ],
-     "answer": 0,
-     "why": "No; dependence still needs a suitable design or analysis."
-    },
-    "FAMILY": {
-     "question": "What does specifying binomial rather than Poisson change?",
-     "options": [
-      "The assumed response distribution and its mean\u2013variance relationship.",
-      "Only the colors of plotted predictions."
-     ],
-     "answer": 0,
-     "why": "The assumed response distribution and its mean\u2013variance relationship."
-    },
-    "RESPONSE": {
-     "question": "Which prediction scale returns probabilities from logistic regression?",
-     "options": [
-      "The untransformed linear-predictor scale.",
-      "The original outcome-mean scale, after the inverse link."
+      "Skip the checks",
+      "Use data that are not normal",
+      "Use data that are not independent"
      ],
      "answer": 1,
-     "why": "The original outcome-mean scale, after the inverse link."
+     "why": "lm() fits one, too."
+    },
+    "FAMILY": {
+     "question": "In glm(), binomial is one choice for this. When do you pick it?",
+     "options": [
+      "When x is yes or no",
+      "When y is a length",
+      "When y is yes or no"
+     ],
+     "answer": 2,
+     "why": "Your parents, brothers, and sisters are one."
+    },
+    "RESPONSE": {
+     "question": "In predict(), type = \"____\" gives you probabilities. What do you get if you leave it out?",
+     "options": [
+      "Log odds",
+      "Residuals",
+      "Raw data"
+     ],
+     "answer": 0,
+     "why": "It is another name for y."
     }
    }
   },
@@ -4804,49 +4977,54 @@
    "themeExplanation": "Observations sharing a unit may be dependent; the model should respect that structure.",
    "wordHints": {
     "GROUP": {
-     "question": "Repeated observations share a field site. What should the analysis consider?",
+     "question": "Plants at one site are one of these. Why does that matter?",
      "options": [
-      "Every reading is automatically independent.",
-      "Dependence induced by the shared location."
+      "There are too many of them",
+      "They are all the same height",
+      "They are more alike"
      ],
-     "answer": 1,
-     "why": "Dependence induced by the shared location."
+     "answer": 2,
+     "why": "A random effect gives each one its own value."
     },
     "FIXED": {
-     "question": "How does a mixed model represent an overall population-level predictor association?",
+     "question": "This kind of effect is the same at every site. What is the other kind?",
      "options": [
-      "Only with one unrelated coefficient for each observation.",
-      "With a coefficient estimated from the data."
+      "Broken",
+      "Paired",
+      "Random"
      ],
-     "answer": 1,
-     "why": "With a coefficient estimated from the data."
+     "answer": 2,
+     "why": "It stays put."
     },
     "INTERCEPT": {
-     "question": "What varies when group lines are parallel but start at different heights?",
+     "question": "Each site gets its own one of these, but all sites get the same slope. What do the lines look like?",
      "options": [
-      "Their slopes.",
-      "Their fitted baselines."
+      "All drawn in the same place",
+      "Spread out like a fan",
+      "Parallel, at different heights"
      ],
-     "answer": 1,
-     "why": "Their fitted baselines."
+     "answer": 2,
+     "why": "It is the height of the line when x is 0."
     },
     "VARIANCE": {
-     "question": "What describes the spread of random group offsets around their overall center?",
+     "question": "We estimate this for the sites. What if it is close to 0?",
      "options": [
-      "The number of rows in the dataset alone.",
-      "A between-group variability parameter."
-     ],
-     "answer": 1,
-     "why": "A between-group variability parameter."
-    },
-    "MODEL": {
-     "question": "Does accounting for a shared site create more independently sampled sites?",
-     "options": [
-      "No; it represents the grouping already in the data.",
-      "Yes; every observation then becomes a new site."
+      "The sites are all about the same",
+      "There are not enough sites",
+      "The sites are all very different"
      ],
      "answer": 0,
-     "why": "No; it represents the grouping already in the data."
+     "why": "It is the SD, squared."
+    },
+    "MODEL": {
+     "question": "lmer() fits one of these. What does it have that lm() does not?",
+     "options": [
+      "Residuals",
+      "Random effects",
+      "A slope"
+     ],
+     "answer": 1,
+     "why": "This kind is called mixed."
     }
    }
   },
@@ -4964,58 +5142,64 @@
    "themeExplanation": "Labels, units, legends, and captions explain what the marks represent.",
    "wordHints": {
     "AXIS": {
-     "question": "Why should a graph show a readable scale along its reference direction?",
+     "question": "If you use bars, start this at zero. Why?",
      "options": [
-      "So every plotted association becomes causal.",
-      "So positions can be related to numerical values."
+      "R will not draw the bars otherwise",
+      "Zero is the mean of the data",
+      "People read the length of the bar"
      ],
-     "answer": 1,
-     "why": "So positions can be related to numerical values."
+     "answer": 2,
+     "why": "One is for x and one is for y."
     },
     "COLOR": {
-     "question": "Should readers have to distinguish red from green to recover the only group cue?",
+     "question": "About 1 in 12 men cannot tell red from green, so do not count on this alone. What else can you use?",
      "options": [
-      "No; add another cue or choose a more accessible palette.",
-      "Yes; hue alone is sufficient for every reader."
+      "Different shapes",
+      "More decimals",
+      "A darker background"
      ],
      "answer": 0,
-     "why": "No; add another cue or choose a more accessible palette."
+     "why": "Blue is one. So is orange."
     },
     "LABEL": {
-     "question": "A plot shows length but no measurement description. What is missing?",
+     "question": "Put one of these right next to each line. What can you drop?",
      "options": [
-      "Text identifying the quantity and its units.",
-      "A larger p-value."
+      "The legend",
+      "The units",
+      "The data"
      ],
      "answer": 0,
-     "why": "Text identifying the quantity and its units."
+     "why": "It is a word on the plot, so nobody has to look back and forth."
     },
     "AUDIENCE": {
-     "question": "Should a specialist conference plot and a public-facing figure always have identical detail?",
+     "question": "Think about them before you make a figure. Who needs the biggest text?",
      "options": [
-      "Yes; readership should never affect presentation.",
-      "No; adapt explanations and emphasis to the intended readers."
+      "People with a printed paper",
+      "People at a talk",
+      "People in your lab"
      ],
      "answer": 1,
-     "why": "No; adapt explanations and emphasis to the intended readers."
+     "why": "They are the people who will look at your figure."
     },
     "CLUTTER": {
-     "question": "A decorative background makes observations harder to see. What is the better choice?",
+     "question": "Extra grid lines, shadows, and 3-D bars are this. What does it do?",
      "options": [
-      "Remove decoration that competes with evidence.",
-      "Add more decoration to balance it."
+      "Makes a plot honest",
+      "Adds information",
+      "Hides the data"
      ],
-     "answer": 0,
-     "why": "Remove decoration that competes with evidence."
+     "answer": 2,
+     "why": "It is also what is on a messy desk."
     },
     "BINS": {
-     "question": "Can changing histogram interval width change the apparent shape?",
+     "question": "A histogram sorts values into these. What if you use only two?",
      "options": [
-      "No; every width shows exactly the same peaks.",
-      "Yes; inspect whether the important pattern is robust to that choice."
+      "You see too much detail",
+      "The mean changes",
+      "You cannot see the shape"
      ],
-     "answer": 1,
-     "why": "Yes; inspect whether the important pattern is robust to that choice."
+     "answer": 2,
+     "why": "Try a few widths before you pick one."
     }
    }
   },
@@ -5126,49 +5310,54 @@
    "themeExplanation": "labs() supplies text for plot headings, captions, and labeled aesthetics.",
    "wordHints": {
     "THEME": {
-     "question": "To change text size without changing observations, which part of ggplot should you modify?",
+     "question": "This part of ggplot sets the fonts and the background. What does it leave alone?",
      "options": [
-      "The non-data styling settings.",
-      "The values in the response column."
+      "The font size",
+      "The grid lines",
+      "The data"
      ],
-     "answer": 0,
-     "why": "The non-data styling settings."
+     "answer": 2,
+     "why": "A party can have one, too."
     },
     "PATCHWORK": {
-     "question": "You already have several ggplots and want one arranged figure. What type of tool helps?",
+     "question": "With this package, p1 + p2 puts two plots side by side. What does p1 / p2 do?",
      "options": [
-      "A new statistical test.",
-      "A plot-composition package."
+      "Gives you an error",
+      "Divides the data",
+      "Puts p1 on top of p2"
      ],
-     "answer": 1,
-     "why": "A plot-composition package."
+     "answer": 2,
+     "why": "Quilts are made this way."
     },
     "CAPTION": {
-     "question": "Where can a figure briefly acknowledge its data source?",
+     "question": "This is the small text under a plot. What is it good for?",
      "options": [
-      "In a supporting text line associated with the figure.",
-      "Only by changing the numeric axis values."
+      "Saying where the data came from",
+      "Showing each of the values",
+      "Saying what the y-axis means"
      ],
      "answer": 0,
-     "why": "In a supporting text line associated with the figure."
+     "why": "Photos in a newspaper have one."
     },
     "LEGEND": {
-     "question": "How can readers learn which group each plotted color represents?",
+     "question": "It tells you which color is which species. When can you drop it?",
      "options": [
-      "Provide a key connecting aesthetics to groups.",
-      "Assume color names identify the biological categories."
+      "When there are many species",
+      "When you print in black and white",
+      "When the names are on the plot"
      ],
-     "answer": 0,
-     "why": "Provide a key connecting aesthetics to groups."
+     "answer": 2,
+     "why": "It is also an old story, like King Arthur."
     },
     "TITLE": {
-     "question": "What should the main heading of a plot help communicate?",
+     "question": "This is the big text at the top. What should it say?",
      "options": [
-      "The subject or central message of the figure.",
-      "A list of every installed R package."
+      "The main point",
+      "The word \u201cFigure\u201d",
+      "The name of the R file"
      ],
      "answer": 0,
-     "why": "The subject or central message of the figure."
+     "why": "Books and movies have one, too."
     }
    }
   },
@@ -5286,58 +5475,64 @@
    "themeExplanation": "The statistic sums (observed \u2212 expected)\u00b2 / expected across categories or cells.",
    "wordHints": {
     "COUNTS": {
-     "question": "What numerical inputs does an ordinary chi-squared contingency test use?",
+     "question": "This chapter\u2019s test uses these, not percentages. Why?",
      "options": [
-      "Category frequencies.",
-      "Only percentages with no sample sizes."
+      "Percentages are too hard to compare",
+      "60% of 10 is weaker than 60% of 1,000",
+      "Percentages do not add up to a total"
      ],
-     "answer": 0,
-     "why": "Category frequencies."
+     "answer": 1,
+     "why": "They are how many plants there are of each kind."
     },
     "EXPECTED": {
-     "question": "How is a cell value predicted under independence?",
+     "question": "If color and visits were not linked, each box in the table would have about this many. How do you get it?",
      "options": [
-      "Row total times column total divided by the grand total.",
-      "The largest observed cell value."
+      "Row total \u00d7 column total \u00f7 grand total",
+      "The largest number in the table",
+      "Row total \u00f7 column total"
      ],
      "answer": 0,
-     "why": "Row total times column total divided by the grand total."
+     "why": "It is what you would predict, not what you saw."
     },
     "SQUARE": {
-     "question": "Why do positive and negative cell discrepancies not cancel in the statistic?",
+     "question": "Do this to each gap, so that pluses and minuses do not cancel. What do you get from \u22123?",
      "options": [
-      "All negative discrepancies are discarded.",
-      "Each discrepancy is multiplied by itself before scaling."
+      "9",
+      "6",
+      "\u22129"
      ],
-     "answer": 1,
-     "why": "Each discrepancy is multiplied by itself before scaling."
+     "answer": 0,
+     "why": "Multiply it by itself."
     },
     "CELLS": {
-     "question": "What occupies an intersection in a two-way contingency table?",
+     "question": "A table with 2 rows and 3 columns has six of these. What goes in each one?",
      "options": [
-      "The number of observations in that category combination.",
-      "A regression slope for each individual."
-     ],
-     "answer": 0,
-     "why": "The number of observations in that category combination."
-    },
-    "SUM": {
-     "question": "How are the scaled cell contributions combined into chi-squared?",
-     "options": [
-      "Add them across the table.",
-      "Keep only the largest one."
-     ],
-     "answer": 0,
-     "why": "Add them across the table."
-    },
-    "NULL": {
-     "question": "From which assumptions should expected counts be calculated?",
-     "options": [
-      "The observed alternative chosen after looking at significance.",
-      "The reference hypothesis being tested."
+      "The mean of the row",
+      "How many plants fit both",
+      "The p-value"
      ],
      "answer": 1,
-     "why": "The reference hypothesis being tested."
+     "why": "Each one is where a row meets a column."
+    },
+    "SUM": {
+     "question": "The last step of \u03c7\u00b2 is this. What does a big answer mean?",
+     "options": [
+      "What you saw is far from what you predicted",
+      "What you saw is just what you predicted",
+      "What you saw is too small a sample"
+     ],
+     "answer": 0,
+     "why": "Add them all up."
+    },
+    "NULL": {
+     "question": "This hypothesis says that color and visits are not linked. What does the test ask?",
+     "options": [
+      "Are the data normal?",
+      "Could it be luck?",
+      "Which color is best?"
+     ],
+     "answer": 1,
+     "why": "It is the boring hypothesis."
     }
    }
   }

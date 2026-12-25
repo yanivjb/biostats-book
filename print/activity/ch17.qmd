@@ -9,12 +9,7 @@ options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = 
 
 ```{=typst}
 #puzzle-title("Crossword", "The kingdom of squares")
-#align(center, crossword(("##BETWEEN####", "#####I###R###", "###FSTATISTIC", "#####H###Q###", "#####I###U#R#", "##MEANSQUARE#", "####N####R#S#", "##E#O####E#I#", "##R#V####D#D#", "VARIANCE###U#", "##O##U#####A#", "##R##L#MODEL#", "#####L#######",), ("2-3": 4, "0-2": 1, "0-5": 2, "1-9": 3, "5-2": 6, "5-4": 7, "4-11": 5, "9-0": 9, "11-7": 11, "7-2": 8, "9-5": 10), size: 0.315in, solved: false))
-#v(0.4em)
-#columns(2, gutter: 1.6em)[
-#clues("Across", ((1, "Variation among group fitted means is a ____-group component."), (4, "The ratio comparing model mean square with residual mean square."), (6, "A sum of squares divided by its associated degrees of freedom."), (9, "The basic idea underlying an F ratio: model-explained versus leftover ____."), (11, "Its explained sum of squares contributes to the numerator of the usual overall F test."),))
-#clues("Down", ((2, "Variation remaining inside each group is a ____-group component."), (3, "The fraction of total response variation accounted for by a model."), (5, "Observed minus fitted; squaring and summing these gives error sum of squares."), (7, "A framework that partitions variation and can be expressed as a linear model."), (8, "The leftover variation used as the denominator of the usual F ratio."), (10, "The model F-test asks whether the extra predictors do better than this simpler reference model."),))
-]
+#crossword-page(crossword(("##R#R######B", "MINUS###RULE", "##O#Q###O##T", "##R#U#F#B##W", "##MEANSQUARE", "####R#T#S##E", "####EXACT##N", "####D#T#####", "#A###WITHIN#", "#N#R##S#A#U#", "MODEL#TOTAL#", "#V#S##I###L#", "VARIANCE####", "###D###R####", "###UPPER####", "###A###O####", "###LOWER####",), ("0-2": 1, "0-4": 2, "0-11": 3, "1-0": 4, "1-8": 5, "3-6": 6, "4-2": 7, "6-4": 8, "8-1": 9, "8-5": 10, "8-8": 11, "8-10": 12, "9-3": 13, "10-0": 14, "10-6": 15, "12-0": 16, "12-7": 17, "14-3": 18, "16-3": 19), size: 0.300in, solved: false), ((4, "The sign of r when y goes down as x goes up."), (5, "The 68–95–99.7 ____."), (7, "A sum of squares divided by its degrees of freedom (two words)."), (8, "Try every possible shuffle, and your p-value is this."), (10, "How different are the plants in one group? That is the variation ____ groups."), (14, "The top of F: mean square ____."), (15, "Add up the squared distance from each plant to the grand mean: the ____ sum of squares."), (16, "What the VA stands for in the name of this chapter’s test."), (18, "1 − pnorm(2) is the area in the ____ tail."), (19, "pnorm() gives you the ____ tail."),), ((1, "Draw random values from a bell curve with this function."), (2, "If this is 0.30, the groups explain 30% of the variation."), (3, "How far apart are the group means? That is the variation ____ groups."), (5, "The t-test is this if data are a little bit skewed."), (6, "The ratio of two mean squares (a letter and a word)."), (9, "It asks if any of the group means differ, with one F."), (11, "ŷ wears one."), (12, "All of the groups have the same mean. Which hypothesis is this?"), (13, "How far a plant is from the mean of its group."), (17, "The bottom of F: mean square ____."),))
 ```
 
 ```{=typst}
@@ -27,7 +22,7 @@ options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = 
 #align(center)[#"6 words, including the spangram"]
 #v(1fr)
 #puzzle-title("Connections", "Where did all the variance go?")
-#connections(("RESIDUAL SS", "FITTED GROUP MEANS", "WITHIN-GROUP VARIATION", "LARGE MEAN DIFFERENCES", "LEFTOVER SCATTER", "BETWEEN-GROUP VARIATION", "MODEL SS", "T SQUARED", "LOW RESIDUAL NOISE", "STRONG MODEL EFFECT", "ERROR MEAN SQUARE", "ONE BINARY PREDICTOR", "HIGH SIGNAL/NOISE", "PREDICTOR SIGNAL", "F WITH TWO GROUPS", "SAME P-VALUE",))
+#connections(("RESIDUAL SS", "FITTED GROUP MEANS", "WITHIN-GROUP VARIATION", "GROUP MEANS FAR APART", "SQUARED GAP, POINT TO GROUP MEAN", "BETWEEN-GROUP VARIATION", "MODEL SS", "T SQUARED", "LITTLE SCATTER WITHIN GROUPS", "R² NEAR 1", "ERROR MEAN SQUARE", "ONE BINARY PREDICTOR", "MORE PLANTS PER GROUP", "SQUARED GAP, GROUP MEAN TO GRAND MEAN", "F WITH TWO GROUPS", "SAME P-VALUE",))
 #v(1fr)
 #pagebreak(weak: true)
 ```

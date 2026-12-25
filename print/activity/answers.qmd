@@ -4,17 +4,17 @@
 #block(breakable: false)[
 #chapter-answers("Chapter 1. Getting Started with R")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("L##LOGICAL", "I######O#O", "SCRIPT#N#G", "T###A##S##", "#FUNCTION#", "####K##L##", "CHARACTER#", "####G#####", "#OBJECT#A#", "##A##O##S#", "##S##M##S#", "#SEQ#M##I#", "####DEBUG#", "#####N##NA", "##VECTOR##",), ("14-2": 16, "2-0": 5, "2-4": 6, "8-1": 9, "4-1": 7, "0-3": 2, "8-5": 11, "0-7": 3, "12-4": 14, "8-8": 12, "6-0": 8, "0-0": 1, "0-9": 4, "8-2": 10, "11-1": 13, "13-8": 15), size: 0.170in, solved: true)
+#crossword(("######F###NET", "######U###U#E", "######N###M#X", "######COMMENT", "######T###R##", "######I###I##", "######OBJECT#", "###RAIN##R###", "####S##SCRIPT", "#CONSOLE#O#A#", "####I##Q#R#C#", "##LOG######K#", "##O#N###V##A#", "##G####DEBUG#", "##I#B###C##E#", "##CHARACTER##", "##A#S###O####", "FALSE###R####",), ("0-6": 1, "0-10": 2, "0-12": 3, "3-6": 4, "6-6": 5, "6-9": 6, "7-3": 7, "7-4": 8, "8-7": 9, "8-11": 10, "9-1": 11, "11-2": 12, "12-8": 13, "13-7": 14, "14-4": 15, "15-2": 16, "17-0": 17), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("PAEBUORFEDCCTGNUGAKEVCONETTPTIURRSILIIONLACRSDEC", 8, ((0,1,10,18,17,16,8,), (9,2,3,4,13,), (20,19,11,12,5,6,), (7,15,14,21,28,29,22,23,), (31,30,39,), (47,38,45,46,37,44,35,34,25,24,32,41,40,), (33,42,43,36,27,26,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"PACKAGE, DEBUG, VECTOR, FUNCTION, RUN, CODEISLITERAL, SCRIPT"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"Things an R object can hold:"* #"LEAF LENGTHS, SPECIES LABEL, TRUE OR FALSE, A FUNCTION"] #linebreak()
-#text(size: 8.5pt)[*#"Make your analysis easier to rerun:"* #"SAVED SCRIPT, RERUN IN A FRESH SESSION, EXPLANATORY COMMENTS, LOAD REQUIRED PACKAGES"] #linebreak()
-#text(size: 8.5pt)[*#"Questions or calculations for a numeric vector:"* #"FIND THE MEAN, SQUARE EACH VALUE, COMPARE TO FIVE, TAKE LOGARITHMS"] #linebreak()
-#text(size: 8.5pt)[*#"Unhelpful beliefs about learning to code:"* #"ERRORS MEAN FAILURE, TALENT IS EVERYTHING, NEVER ASK FOR HELP, MEMORIZE EVERYTHING"] #linebreak()
+#text(size: 8.5pt)[*#"R gives back a number:"* #"2^3, mean(c(2, 4)), round(3.7), sqrt(9)"] #linebreak()
+#text(size: 8.5pt)[*#"R gives back text:"* #"\"5\", \"TRUE\", \"pink\", \"sqrt(9)\""] #linebreak()
+#text(size: 8.5pt)[*#"R gives back TRUE or FALSE:"* #"5 > 3, 2 == 3, \"a\" == \"b\", TRUE"] #linebreak()
+#text(size: 8.5pt)[*#"R gives back an error:"* #"2 = 3, \"2\" + 3, Sqrt(9), log(\"5\")"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -100,17 +100,17 @@ mean(leaf_areas)                     # find mean
 #block(breakable: false)[
 #chapter-answers("Chapter 2. Introduction to ggplot")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("##########LM##", "###########A##", "###F#####H#P##", "DATA###G#I#P##", "###C###E#S#I##", "#OVERPLOTTING#", "###T###M#O#G#J", "#########G###I", "###SCATTERPLOT", "##A#O####A#E#T", "BOXPLOT##M#G#E", "##E#O######E#R", "DISTRIBUTION##", "###########D##",), ("8-3": 9, "2-9": 4, "10-0": 13, "2-3": 3, "9-2": 12, "6-13": 8, "8-11": 11, "5-1": 7, "0-11": 2, "12-0": 14, "8-4": 10, "3-0": 5, "3-7": 6, "0-10": 1), size: 0.170in, solved: true)
+#crossword(("########S####", "AESTHETIC####", "#G##I#R#R##J#", "#G##S#U#I##I#", "#SCATTERPLOT#", "##O#O###T##T#", "##LEGEND###E#", "##O#R##I#BAR#", "##R#AXES#A###", "####M##T#S###", "######FREE###", "##F#M##I#####", "#DATA##B#####", "##C#P##U#####", "OVERPLOTTING#", "##T#I##I###E#", "####N#BOXPLOT", "####G##N###M#",), ("0-8": 1, "1-0": 2, "1-1": 3, "1-4": 4, "1-6": 5, "2-11": 6, "4-1": 7, "4-2": 8, "6-2": 9, "6-7": 10, "7-9": 11, "8-4": 12, "10-6": 13, "11-2": 14, "11-4": 15, "12-1": 16, "14-0": 17, "14-11": 18, "16-6": 19), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("TAFACETSADEHOGOHHISTTWRASLTECSRMBETARSCOALELACOL", 8, ((2,3,4,5,6,), (7,15,14,21,20,11,10,9,1,0,8,), (16,17,18,19,12,13,22,23,31,), (38,46,47,39,30,), (29,28,35,34,26,27,36,), (37,45,44,43,42,), (41,40,32,33,25,24,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"FACET, SHOWTHEDATA, HISTOGRAM, COLOR, SCATTER, SCALE, LABELS"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"Reveal a distribution’s shape:"* #"HISTOGRAM, LONG RIGHT TAIL, DENSITY CURVE, TWO PEAKS"] #linebreak()
-#text(size: 8.5pt)[*#"An association involving two numeric variables:"* #"SCATTERPLOT, UPWARD TREND, CLOUD OF POINTS, DOWNWARD TREND"] #linebreak()
-#text(size: 8.5pt)[*#"Ways to compare subgroups visually:"* #"FACETS, SIDE-BY-SIDE BOXES, COLOR BY GROUP, DODGED BARS"] #linebreak()
-#text(size: 8.5pt)[*#"Ways the display might mislead:"* #"OVERPLOTTING, HIDDEN SUBGROUPS, TRUNCATED AXIS, HEAVY SMOOTHING"] #linebreak()
+#text(size: 8.5pt)[*#"Show a distribution’s shape:"* #"HISTOGRAM, DENSITY CURVE, LONG RIGHT TAIL, TWO PEAKS"] #linebreak()
+#text(size: 8.5pt)[*#"Two numeric variables:"* #"SCATTERPLOT, CLOUD OF POINTS, UPWARD TREND, SMOOTHED LINE"] #linebreak()
+#text(size: 8.5pt)[*#"Compare subgroups:"* #"FACETS, SIDE-BY-SIDE BOXES, COLOR BY GROUP, DODGED BARS"] #linebreak()
+#text(size: 8.5pt)[*#"Ways a plot can mislead:"* #"SOLID DOTS, HUGE SAMPLE, ONE COLOR, THREE SPECIES, VERY WIDE BINS, MEANS WITHOUT DOTS"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -211,17 +211,17 @@ ggplot(ril_data, aes(x = asd_mm))+
 #block(breakable: false)[
 #chapter-answers("Chapter 3. Reproducible Science")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("#V#####METADATA", "RAWDATA######I#", "#L######M####D#", "#I##DICTIONARY#", "#D#S####S####D#", "#A#C##L#S#R##A#", "#T#RELATIVEPATH", "#I#I##B#N#A##A#", "#O#P##E#G#D####", "UNITS#L###M####", "######S##READR#",), ("3-4": 6, "1-0": 4, "0-7": 2, "5-10": 9, "0-13": 3, "2-8": 5, "6-3": 10, "0-1": 1, "9-0": 11, "4-3": 7, "5-6": 8, "10-9": 12), size: 0.167in, solved: true)
+#crossword(("####V##R##L#U", "####A#SESSION", "####L##A##N#I", "###FIELDSHEET", "#S##D##R####S", "#CLEAN#######", "#R##T##F#####", "DICTIONARY###", "#P##O##C#####", "#TREND#E#####", "#####O#THEME#", "###T#D####E##", "###I#GGPLOT##", "README#R##A##", "#X#Y##ROUND##", "#C#D###J##A##", "RELATIVEPATH#", "#L#T###C##A##", "##RAWDATA####",), ("0-4": 1, "0-7": 2, "0-10": 3, "0-12": 4, "1-6": 5, "3-3": 6, "4-1": 7, "5-1": 8, "6-7": 9, "7-0": 10, "9-1": 11, "9-5": 12, "10-7": 13, "10-10": 14, "11-3": 15, "12-5": 16, "12-7": 17, "13-0": 18, "13-1": 19, "14-6": 20, "16-0": 21, "18-2": 22), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("EBICOMPELSUDDRERHAREAEENEJOCUMRTCROEDOCTPTDSCRIP", 8, ((40,33,26,25,24,32,41,), (42,34,27,28,29,22,23,31,), (38,37,36,35,), (43,44,45,46,47,39,), (30,21,20,12,5,14,), (15,7,6,13,4,11,10,3,2,1,8,0,), (9,16,17,18,19,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"PROJECT, DOCUMENT, CODE, SCRIPT, README, REPRODUCIBLE, SHARE"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"Give a collaborator the means to reproduce it:"* #"RAW DATA, SAVED SCRIPT, RELATIVE PATH, PACKAGE LIST"] #linebreak()
-#text(size: 8.5pt)[*#"Explain what the numbers mean:"* #"DATA DICTIONARY, MEASUREMENT UNITS, VARIABLE DESCRIPTION, MISSING-VALUE CODE"] #linebreak()
-#text(size: 8.5pt)[*#"Problems worth catching before analysis:"* #"TRANSPOSED VALUES, DUPLICATE RECORDS, IMPLAUSIBLE AGE, SWAPPED LABELS"] #linebreak()
-#text(size: 8.5pt)[*#"No clever script can recover these:"* #"UNRECORDED TREATMENT, LOST SAMPLES, UNKNOWN PROTOCOL, NEVER-MEASURED TRAIT"] #linebreak()
+#text(size: 8.5pt)[*#"Lets someone rerun it:"* #"RAW DATA, SAVED SCRIPT, RELATIVE PATH, PACKAGE LIST"] #linebreak()
+#text(size: 8.5pt)[*#"Explains what the numbers mean:"* #"DATA DICTIONARY, MEASUREMENT UNITS, VARIABLE DESCRIPTION, MISSING-VALUE CODE"] #linebreak()
+#text(size: 8.5pt)[*#"You can fix it later in code:"* #"TWO SPELLINGS OF SETOSA, SPACES IN COLUMN NAMES, SAME ROW ENTERED TWICE, EXTRA COLUMNS"] #linebreak()
+#text(size: 8.5pt)[*#"No code can fix it:"* #"BLANK TUBE LABEL, HEIGHT NOT TAKEN, NO NOTE OF THE TREATMENT, RAW FILE SAVED OVER"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -252,17 +252,17 @@ While some of these (like the long name for date) are clearly shortcomings, spre
 #block(breakable: false)[
 #chapter-answers("Chapter 4. Data in R")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("#P#####T###C", "FILTER#I#M#O", "#P#R###D#I#L", "#E#A#V#Y#S#U", "###N#A#D#S#M", "#OBSERVATION", "#N#F#I#T#N##", "#E#O#A#A#G##", "###R#B##F###", "###M#L##A###", "####SELECT##", "########T###", "########O###", "###VECTOR###",), ("1-0": 4, "10-4": 10, "5-1": 8, "3-5": 7, "8-8": 9, "1-9": 6, "0-11": 3, "1-3": 5, "0-7": 2, "13-3": 11, "0-1": 1), size: 0.170in, solved: true)
+#crossword(("########F#G##", "#######PIPE##", "########L#O##", "######COLUMN#", "#######B#N###", "#####MISSING#", "###T#U#E#T###", "##FILTER#S###", "###D#A#V#####", "###Y#T#A#####", "#DODGE#TEXT##", "###A###I##I##", "###T###O##B#V", "##WARNING#BEE", "####E#####L#C", "####N#P#SHEET", "VARIABLE####O", "#E##M#O#####R", "#SELECT######",), ("0-8": 1, "0-10": 2, "1-7": 3, "3-6": 4, "3-7": 5, "3-9": 6, "5-5": 7, "6-3": 8, "7-2": 9, "10-1": 10, "10-7": 11, "10-10": 12, "12-12": 13, "13-2": 14, "13-4": 15, "13-10": 16, "15-6": 17, "15-8": 18, "16-0": 19, "16-1": 20, "18-1": 21), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("RENAMEMUELESETATCTADYTERATFILDITCEORSCMUSWLLSNOL", 8, ((0,1,2,3,4,5,), (6,7,15,14,13,12,), (11,10,9,8,16,17,), (26,27,28,21,22,23,), (31,30,29,20,19,18,25,24,), (32,33,42,43,44,), (37,46,47,39,38,45,36,), (35,34,41,40,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"RENAME, MUTATE, SELECT, FILTER, TIDYDATA, CELLS, COLUMNS, ROWS"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"Possible observational units:"* #"PLANT 17, FROG 8, PENGUIN 23, JOHN DOE BEFORE TREATMENT"] #linebreak()
-#text(size: 8.5pt)[*#"Possible variables:"* #"PETAL LENGTH, SURVIVAL, FIELD SITE, SPECIES NAME"] #linebreak()
-#text(size: 8.5pt)[*#"Warning signs that the table needs cleaning:"* #"UNITS IN A VALUE, TWO MEASUREMENTS IN ONE CELL, REPEATED HEADER ROWS, ONE VARIABLE SPREAD ACROSS COLUMNS"] #linebreak()
-#text(size: 8.5pt)[*#"Select observations without altering their values:"* #"SETOSA ONLY, DROP MISSING HEIGHT, ONLY SITE A, BEFORE TREATMENT"] #linebreak()
+#text(size: 8.5pt)[*#"filter(): choose rows:"* #"ONLY PINK PLANTS, HEIGHT OVER 20, DROP UNVISITED PLANTS, FEWER ROWS"] #linebreak()
+#text(size: 8.5pt)[*#"select(): choose columns:"* #"ONLY HEIGHT AND SITE, SITE, COLOR, AND VISITS, DROP THE NOTES, FEWER COLUMNS"] #linebreak()
+#text(size: 8.5pt)[*#"mutate(): make or change a column:"* #"LOG OF HEIGHT, LENGTH TIMES WIDTH, MM TURNED INTO CM, ONE MORE COLUMN"] #linebreak()
+#text(size: 8.5pt)[*#"rename(): change a column’s name:"* #"CALL ht HEIGHT, location, NOT loc, SPELL OUT asd, SAME VALUES, NEW HEADER"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -321,17 +321,17 @@ In real workflows, it can be hard to predict which version of a function R will 
 #block(breakable: false)[
 #chapter-answers("Chapter 5. Simple Summaries")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("######MODE#", "R######U##M", "O##QUARTILE", "B######L##D", "U######I##I", "S#V####E##A", "TRANSFORM#N", "##R#####E##", "#HISTOGRAM#", "##A#####N##", "RANGE######", "##C########", "SKEWNESS###",), ("1-10": 4, "6-8": 8, "0-6": 1, "10-0": 10, "2-3": 5, "12-0": 11, "0-7": 2, "5-2": 6, "1-0": 3, "8-1": 9, "6-0": 7), size: 0.170in, solved: true)
+#crossword(("####H########", "####I####S###", "####S####K###", "####T####E###", "####O##ROW###", "####G##A#N###", "##VARIANCE#B#", "####A##G#S#I#", "####MODE#SUM#", "#####U#####O#", "SCRIPT#####D#", "E##Q#L#MEDIAN", "QUARTILE###L#", "#####E#A##R##", "####TRANSFORM", "########H#B#E", "########A#U#S", "########P#S#S", "########ENTRY",), ("0-4": 1, "1-9": 2, "4-7": 3, "6-2": 4, "6-11": 5, "8-4": 6, "8-5": 7, "8-9": 8, "10-0": 9, "10-3": 10, "11-7": 11, "12-0": 12, "13-10": 13, "14-4": 14, "14-8": 15, "14-12": 16, "18-8": 17), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("DREIDIANSEMELTATCRIEDIUOANCBLATAIVESSPRERANAEMDA", 8, ((0,9,8,16,17,18,27,19,20,29,30,31,), (23,22,13,12,3,2,1,), (10,11,4,5,6,7,), (15,14,21,28,35,), (36,37,38,39,47,46,), (45,44,43,42,), (33,41,40,32,24,25,26,34,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"DESCRIBEDATA, OUTLIER, MEDIAN, TAILS, SPREAD, MEAN, VARIANCE"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"One huge observation can pull these around:"* #"MEAN, RANGE, VARIANCE, STANDARD DEVIATION"] #linebreak()
-#text(size: 8.5pt)[*#"More resistant to a single extreme value:"* #"MEDIAN, IQR, FIRST QUARTILE, THIRD QUARTILE"] #linebreak()
-#text(size: 8.5pt)[*#"Clues that a distribution is asymmetric:"* #"SKEWNESS, LONG RIGHT TAIL, MEAN ABOVE MEDIAN, ASYMMETRIC DENSITY"] #linebreak()
-#text(size: 8.5pt)[*#"Rescale or reshape numbers:"* #"LOG, SQUARE ROOT, RECIPROCAL, SQUARING"] #linebreak()
+#text(size: 8.5pt)[*#"One huge value pulls these:"* #"MEAN, RANGE, VARIANCE, STANDARD DEVIATION"] #linebreak()
+#text(size: 8.5pt)[*#"These barely move:"* #"MEDIAN, IQR, THIRD QUARTILE, MEDIAN ABSOLUTE DEVIATION"] #linebreak()
+#text(size: 8.5pt)[*#"Signs of asymmetry:"* #"SKEWNESS, LONG RIGHT TAIL, MEAN ABOVE MEDIAN, LOPSIDED BOX PLOT"] #linebreak()
+#text(size: 8.5pt)[*#"Transformations:"* #"LOG, SQUARE ROOT, RECIPROCAL, SQUARING"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -381,17 +381,17 @@ We can compare the variability of traits measured on different scales by dividin
 #block(breakable: false)[
 #chapter-answers("Chapter 6. Associations: Part I")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("#D###BINARY##", "#I##G###S####", "#F##R###S####", "#F#BOXPLOT###", "#E##U###C####", "#R##P###I####", "#E####P#A####", "#N##M#R#T####", "#CATEGORICAL#", "#E##A#P#O####", "##CONFOUNDING", "##O###R######", "##U###T######", "CONDITIONAL##", "##T###O######", "##S###NUMERIC",), ("6-6": 6, "0-5": 2, "8-1": 8, "13-0": 10, "10-2": 9, "0-1": 1, "15-6": 11, "0-8": 3, "3-3": 5, "7-4": 7, "1-4": 4), size: 0.170in, solved: true)
+#crossword(("CONDITIONAL##", "###I###R##O##", "CONFOUNDING##", "O##F###E#####", "H##E###RENAME", "E##R#####A#A#", "NUMERIC##MODE", "###N#####E###", "#R#C#P##CSV##", "DATE#R##A####", "#T##COUNTS###", "#I###P##E####", "BOXPLOT#G#M##", "I####R#NOTES#", "N####T##R#A##", "ASSOCIATION##", "R####O##C####", "Y####N##A####", "########L####",), ("0-0": 1, "0-3": 2, "0-7": 3, "0-10": 4, "2-0": 5, "4-7": 6, "4-9": 7, "4-11": 8, "6-0": 9, "6-9": 10, "8-1": 11, "8-5": 12, "8-8": 13, "9-0": 14, "10-4": 15, "12-0": 16, "12-10": 17, "13-7": 18, "15-0": 19), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("COAEMSPUSNNNSGRORDOPSTNUAITIROPOTOILTROCSENAVIEW", 8, ((0,1,10,17,25,26,34,33,42,43,35,44,45,46,47,), (39,31,23,22,21,20,), (19,28,29,30,38,37,36,27,18,11,12,), (13,14,15,7,6,5,), (4,3,2,9,8,), (16,24,32,41,40,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"CONDITIONALVIEW, COUNTS, PROPORTIONS, GROUPS, MEANS, RATES"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"Biological observations with two possible outcomes:"* #"POLLINATOR VISITED?, PINK OR WHITE, SEED GERMINATED?, DEAD OR ALIVE"] #linebreak()
-#text(size: 8.5pt)[*#"Categorical predictors:"* #"PETAL COLOR, SEX, TREATMENT, SPECIES"] #linebreak()
-#text(size: 8.5pt)[*#"Clues to an association between categories:"* #"TWO-WAY TABLE, CONDITIONAL PROPORTION, STACKED BAR CHART, GROUP PERCENTAGE"] #linebreak()
-#text(size: 8.5pt)[*#"Describe a numeric outcome across groups:"* #"BOX PLOT, GROUP MEAN, COHEN’S D, DIFFERENCE IN MEANS"] #linebreak()
+#text(size: 8.5pt)[*#"Numeric response: compare means:"* #"MASS BY SEX, PETAL AREA BY COLOR, VISITS PER HOUR BY SITE, HEIGHT BY TREATMENT"] #linebreak()
+#text(size: 8.5pt)[*#"Categorical response: compare proportions:"* #"SURVIVED BY SEX, COLOR BY SITE, VISITED OR NOT BY COLOR, GERMINATED BY TREATMENT"] #linebreak()
+#text(size: 8.5pt)[*#"Summaries for a numeric response:"* #"GROUP MEANS, DIFFERENCE IN MEANS, COHEN’S D, BOX PLOT"] #linebreak()
+#text(size: 8.5pt)[*#"Summaries for a categorical response:"* #"TWO-WAY TABLE, CONDITIONAL PROPORTION, STACKED BARS, PERCENT WITHIN GROUP"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -479,17 +479,17 @@ titanic_males                                     |>
 #block(breakable: false)[
 #chapter-answers("Chapter 7. Associations: Part II")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("ASSOCIATION#####", "#########U######", "#########T######", "#S###P#I#L######", "#CONFOUNDING####", "#A###S#D#E####C#", "#T###I#E#R####A#", "#T###T#P######U#", "NEGATIVE######S#", "#R###V#NONLINEAR", "#P###E#D######T#", "#L#####E######I#", "COVARIANCE####O#", "#T#####C######N#", "###CORRELATION##",), ("14-3": 11, "5-14": 7, "3-5": 4, "8-0": 8, "9-7": 9, "0-9": 2, "3-7": 5, "0-0": 1, "3-1": 3, "12-0": 10, "4-1": 6), size: 0.156in, solved: true)
+#crossword(("T####S###P###", "ASSOCIATION##", "B#C##G###S###", "LEAF#M###I###", "E#T#CAUSATION", "##T#O####I###", "#MEAN####V###", "##R#F##C#E###", "##P#O##O#####", "##L#U#PRODUCT", "#JOINT#R###O#", "##T#D##E###V#", "###MIDDLE##A#", "####N##A###R#", "#RANGE#T#TAIL", "#A####TIDY#A#", "#T#####O#P#N#", "#INDEPENDENCE", "#O#########E#",), ("0-0": 1, "0-5": 2, "0-9": 3, "1-0": 4, "1-2": 5, "3-0": 6, "4-4": 7, "6-1": 8, "7-7": 9, "9-6": 10, "9-11": 11, "10-1": 12, "12-3": 13, "14-1": 14, "14-9": 15, "15-6": 16, "17-1": 17), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("TYNAMTNIYLERRETOPEACORJTNTSONLIASGIOFSCNIELBATSK", 8, ((19,20,12,11,10,9,18,25,34,27,28,), (37,38,31,23,14,13,21,), (22,15,7,6,5,), (4,3,2,1,0,8,16,17,26,35,36,29,30,39,47,46,), (45,44,43,42,41,), (32,40,33,24,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"CORRELATION, SCATTER, JOINT, MANYTYPESOFLINKS, TABLE, SIGN"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"Ways to inspect or quantify co-variation of numbers:"* #"SCATTERPLOT, COVARIANCE, CROSS PRODUCT, CORRELATION"] #linebreak()
-#text(size: 8.5pt)[*#"What two categorical variables can tell us:"* #"TWO-WAY TABLE, JOINT PROPORTION, CONDITIONAL PROPORTION, EXPECTED IF INDEPENDENT"] #linebreak()
-#text(size: 8.5pt)[*#"Why association alone does not establish cause:"* #"HIDDEN COMMON CAUSE, REVERSE CAUSATION, SHARED HABITAT, UNMEASURED ENVIRONMENT"] #linebreak()
-#text(size: 8.5pt)[*#"A straight-line summary can miss these:"* #"U-SHAPED PATTERN, TWO CLUSTERS, STRONG CURVE, SLOPE FLIP BY GROUP"] #linebreak()
+#text(size: 8.5pt)[*#"Describe how two numbers move together:"* #"SCATTERPLOT, COVARIANCE, CROSS PRODUCT, CORRELATION"] #linebreak()
+#text(size: 8.5pt)[*#"Two categorical variables:"* #"JOINT PROPORTION, EXPECTED IF INDEPENDENT, MULTIPLICATION RULE, PINK AND VISITED"] #linebreak()
+#text(size: 8.5pt)[*#"Why association is not cause:"* #"BOTH RISE WITH RAINFALL, Y DRIVES X, SHARED HABITAT, UNMEASURED ENVIRONMENT"] #linebreak()
+#text(size: 8.5pt)[*#"A straight line misses these:"* #"U-SHAPED PATTERN, TWO CLUSTERS, STRONG CURVE, SLOPE FLIP BY GROUP"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -576,17 +576,17 @@ $$ P(A \text{ and } B) = P(A) \times P(B) $$
 #block(breakable: false)[
 #chapter-answers("Chapter 8. Intro to Sampling")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("##########D######", "###POPULATION####", "##########S######", "##########T######", "##S##N#P##R#ERROR", "#LARGE#A#BIAS####", "##M##S#R##B#T####", "REPEAT#A##UNITS#R", "##L####M##T#M###A", "PSEUDOREPLICATION", "#######T##O#T###D", "#NONINDEPENDENT#O", "#######R########M",), ("4-12": 6, "5-9": 8, "0-10": 1, "11-1": 13, "9-0": 12, "4-7": 5, "7-16": 11, "1-3": 2, "4-2": 3, "5-1": 7, "4-5": 4, "7-10": 10, "7-0": 9), size: 0.147in, solved: true)
+#crossword(("##P###CENSUS#", "#SAMPLE##Q#I#", "D#R#S#N##U#Z#", "I#A#ESTIMATE#", "S#M#U#E##R##N", "T#E#D#R##E##O", "R#T#O#####S#N", "I#ERROR###U#I", "BAR#E#A###R#N", "U###POND##V#D", "TABYL#D##LINE", "I###I#O###V#P", "O###C#M##MODE", "N###A###B#R#N", "####T##BIAS#D", "####I###N#H#E", "###POPULATION", "####N###R#P#T", "########Y####",), ("0-2": 1, "0-6": 2, "0-9": 3, "0-11": 4, "1-1": 5, "1-4": 6, "2-0": 7, "3-4": 8, "4-12": 9, "6-10": 10, "7-2": 11, "7-6": 12, "8-0": 13, "9-4": 14, "10-0": 15, "10-9": 16, "12-9": 17, "13-8": 18, "14-7": 19, "16-3": 20), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("CENSUSNAMARFECCHEAMPLESUSRANYEVRSBNTDELEAIIOCOMS", 8, ((0,1,2,3,4,5,), (14,15,7,6,13,12,), (11,10,9,8,16,), (25,26,27,36,45,46,), (47,39,38,37,44,35,42,43,34,33,41,40,32,), (24,17,18,19,20,29,), (22,23,31,30,21,28,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"CENSUS, CHANCE, FRAME, RANDOM, SELECTIONBIAS, SAMPLE, SURVEY"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"Signs of sampling error, rather than systematic bias:"* #"DIFFERENT SAMPLE MEANS, RANDOM FLUCTUATION, REPEATED NEW SAMPLES, STANDARD ERROR"] #linebreak()
-#text(size: 8.5pt)[*#"Ways to sample the wrong population:"* #"SURVIVORS ONLY, ROAD-SIDE PLANTS, CONVENIENCE SAMPLE, DAYTIME FROGS ONLY"] #linebreak()
-#text(size: 8.5pt)[*#"The apparent sample size is misleading:"* #"SAME FROG TEN TIMES, SIBLINGS IN ONE NEST, FISH FROM ONE POND, LEAVES FROM ONE PLANT"] #linebreak()
-#text(size: 8.5pt)[*#"A census rather than a sample:"* #"ALL PONDS ENUMERATED, EVERY FLOWER COUNTED, COMPLETE POPULATION, NO INDIVIDUAL LEFT OUT"] #linebreak()
+#text(size: 8.5pt)[*#"Fixed, but usually unknown:"* #"PARAMETER, TRUE MEAN HEIGHT, WHAT A CENSUS WOULD FIND, SHARE OF ALL PLANTS THAT ARE PINK"] #linebreak()
+#text(size: 8.5pt)[*#"Changes with each sample:"* #"ESTIMATE, MEAN OF MY 20 PLANTS, SAMPLING ERROR, SHARE OF MY PLANTS THAT ARE PINK"] #linebreak()
+#text(size: 8.5pt)[*#"Biased sample:"* #"PLANTS NEAR THE ROAD, PLANES THAT CAME BACK, PEOPLE WHO ANSWERED, FROGS CAUGHT BY DAY"] #linebreak()
+#text(size: 8.5pt)[*#"Not independent:"* #"TEN LEAVES, ONE TREE, CHICKS FROM ONE NEST, FROG WEIGHED FIVE TIMES, PLOTS SIDE BY SIDE"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -617,17 +617,17 @@ This is the entire population. We have a parameter known without sampling error,
 #block(breakable: false)[
 #chapter-answers("Chapter 9. Uncertainty")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("#REPLICATE##", "R##E########", "E##R###C##P#", "PRECISION#O#", "S##E###N##P#", "#B#N#I#F##U#", "#O#T#N#I##L#", "#O#I#T#DATA#", "#T#L#E#E##T#", "#S#E#R#N##I#", "#T###V#C##O#", "#REPLACEMENT", "#A###L##E###", "#P#S####D###", "###I###BIAS#", "###Z####A###", "UNCERTAINTY#",), ("5-1": 7, "11-1": 10, "5-5": 8, "3-0": 6, "16-0": 14, "0-3": 2, "0-1": 1, "2-7": 4, "14-7": 13, "11-8": 11, "2-10": 5, "7-7": 9, "1-0": 3, "13-3": 12), size: 0.170in, solved: true)
+#crossword(("######U###MAD", "#PERCENTILE#R", "###E##C#N#DNA", "###P##E#T#I#W", "BIAS#TRUE#AGE", "O###P#T#R#N#R", "O###O#A#V####", "T#REPLICATE##", "S###U#N#L####", "TABYL#T######", "R#A#A#Y######", "A#S#T###I####", "PRECISION####", "####O###F####", "##CONFIDENCE#", "##A#####R#O##", "##U#######H##", "##S#######E##", "#REPLACEMENT#",), ("0-6": 1, "0-10": 2, "0-12": 3, "1-1": 4, "1-3": 5, "1-8": 6, "2-10": 7, "4-0": 8, "4-5": 9, "4-10": 10, "5-4": 11, "7-2": 12, "9-0": 13, "9-2": 14, "11-8": 15, "12-0": 16, "14-2": 17, "14-10": 18, "18-1": 19), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
-#wordsearch("SNILPMASGEEDRRAPELPETSTORRICATEOORCISNBBPREIOIAS", 8, ((0,9,10,11,), (12,19,18,17,26,27,28,29,30,), (38,45,46,47,), (39,31,23,22,21,20,13,14,15,), (7,6,5,4,3,2,1,8,16,25,24,32,41,), (40,33,42,34,43,36,35,44,37,),), size: 0.24in, solved: true)
-#v(0.3em)#text(size: 8pt)[#"SEED, REPLICATE, BIAS, BOOTSTRAP, SAMPLINGERROR, PRECISION"]
+#wordsearch("SNILPMASGIZERRAPELPETSTORRICATEOORCISNBBPREIOIAS", 8, ((0,9,10,11,), (12,19,18,17,26,27,28,29,30,), (38,45,46,47,), (39,31,23,22,21,20,13,14,15,), (7,6,5,4,3,2,1,8,16,25,24,32,41,), (40,33,42,34,43,36,35,44,37,),), size: 0.24in, solved: true)
+#v(0.3em)#text(size: 8pt)[#"SIZE, REPLICATE, BIAS, BOOTSTRAP, SAMPLINGERROR, PRECISION"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"Inside a bootstrap resample:"* #"WITH REPLACEMENT, SAME SAMPLE SIZE, SOME ROWS APPEAR TWICE, MANY REPEATS"] #linebreak()
-#text(size: 8.5pt)[*#"Summaries of uncertainty:"* #"BOOTSTRAP DISTRIBUTION, STANDARD ERROR, CONFIDENCE INTERVAL, SAMPLING DISTRIBUTION"] #linebreak()
-#text(size: 8.5pt)[*#"More confidence requires a tradeoff:"* #"99% CONFIDENCE, WIDER INTERVAL, MORE LONG-RUN COVERAGE, LESS PRECISION"] #linebreak()
-#text(size: 8.5pt)[*#"The bootstrap cannot repair these:"* #"BIASED SAMPLE, WRONG UNITS, MISRECORDED VALUES, MISSING SUBPOPULATION"] #linebreak()
+#text(size: 8.5pt)[*#"Inside one bootstrap resample:"* #"WITH REPLACEMENT, SAME SAMPLE SIZE, SOME ROWS APPEAR TWICE, SOME FROGS LEFT OUT"] #linebreak()
+#text(size: 8.5pt)[*#"Measures of uncertainty:"* #"STANDARD ERROR, CONFIDENCE INTERVAL, SD OF RESAMPLED MEANS, MIDDLE 95% OF RESAMPLED MEANS"] #linebreak()
+#text(size: 8.5pt)[*#"Going from 95% to 99%:"* #"99% CONFIDENCE, WIDER INTERVAL, MORE LONG-RUN COVERAGE, LESS PRECISION"] #linebreak()
+#text(size: 8.5pt)[*#"The bootstrap cannot fix these:"* #"ONLY ONE SITE VISITED, FLOWERS COUNTED AS PLANTS, RULER READS 2 MM HIGH, RARE COLOR NOT SAMPLED"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -762,17 +762,17 @@ This greater confidence comes at a cost. A 99% confidence interval is wider and 
 #block(breakable: false)[
 #chapter-answers("Chapter 10. Null Hypothesis Significance Testing")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("#####BOOTSTRAP", "#########T####", "#########A#P##", "FALSEPOSITIVE#", "#L#######I#A##", "#P#######S#L##", "#H#######T#U##", "#ALTERNATIVE##", "####X####C##P#", "##N#T###B###O#", "##U#R###I###W#", "FALSENEGATIVE#", "##L#M###S###R#", "####E#########",), ("9-2": 9, "7-1": 6, "2-11": 3, "3-1": 5, "3-0": 4, "11-0": 11, "8-12": 8, "0-9": 2, "7-4": 7, "0-5": 1, "9-8": 10), size: 0.170in, solved: true)
+#crossword(("####F#B##S###", "##STATISTIC##", "##K#L#A##G###", "#CENSUS##NULL", "##W#E####I#I#", "####N####F#N#", "#ALTERNATIVE#", "####G##L#C###", "#B##A##PVALUE", "#O##T##H#N###", "#O#SIGMA#C###", "#T##V#U##E###", "#SPREAD######", "#T#E####J####", "#R#P##P#O#S#L", "FALSEPOSITIVE", "#P####W#N#Z#V", "######EXTREME", "######R#####L",), ("0-4": 1, "0-6": 2, "0-9": 3, "1-2": 4, "3-1": 5, "3-9": 6, "3-11": 7, "6-1": 8, "6-7": 9, "8-1": 10, "8-7": 11, "10-3": 12, "10-6": 13, "12-1": 14, "12-3": 15, "13-8": 16, "14-6": 17, "14-10": 18, "14-12": 19, "15-0": 20, "17-6": 21), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("NULTTSETHEHLRECTYPRAVPEJETOALLRESHISAUATSIGNLIES", 8, ((0,1,2,11,), (18,19,12,13,), (21,20,27,28,37,46,47,), (39,38,45,44,), (35,34,42,43,36,29,), (30,31,23,22,14,15,), (7,6,5,4,3,10,9,8,16,17,26,25,33,24,32,41,40,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"NULL, RARE, PVALUES, TAIL, SIGNAL, REJECT, TESTTHEHYPOTHESIS"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"Pieces needed to obtain a p-value:"* #"NULL MODEL, TEST STATISTIC, TAIL PROBABILITY, AS EXTREME OR MORE"] #linebreak()
-#text(size: 8.5pt)[*#"Claims the p-value alone cannot make:"* #"CHANCE THE NULL IS TRUE, CAUSE HAS BEEN PROVED, EFFECT SIZE IS LARGE, REPLICATION IS GUARANTEED"] #linebreak()
-#text(size: 8.5pt)[*#"These generally improve statistical power:"* #"MORE INDEPENDENT UNITS, LESS MEASUREMENT NOISE, LARGER TRUE EFFECT, BETTER GROUP BALANCE"] #linebreak()
-#text(size: 8.5pt)[*#"Ways to quietly inflate discoveries:"* #"MANY UNADJUSTED TESTS, OPTIONAL STOPPING, SELECTIVE REPORTING, AFTER-THE-FACT HYPOTHESIS"] #linebreak()
+#text(size: 8.5pt)[*#"Pieces of a p-value:"* #"NULL MODEL, TEST STATISTIC, TAIL PROBABILITY, AS EXTREME OR MORE"] #linebreak()
+#text(size: 8.5pt)[*#"A p-value does not tell you:"* #"CHANCE THE NULL IS TRUE, SIZE OF THE EFFECT, WHETHER X CAUSED Y, BIOLOGICAL IMPORTANCE"] #linebreak()
+#text(size: 8.5pt)[*#"Raises power:"* #"80 PLANTS, NOT 20, FINER CALIPERS, STRONGER DOSE, ALPHA OF 0.10"] #linebreak()
+#text(size: 8.5pt)[*#"Sneaks in false discoveries:"* #"MANY UNADJUSTED TESTS, OPTIONAL STOPPING, SELECTIVE REPORTING, AFTER-THE-FACT HYPOTHESIS"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -801,17 +801,17 @@ Remember we should do two-tailed tests!
 #block(breakable: false)[
 #chapter-answers("Chapter 11. Shuffling")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("R##SHUFFLE####", "E##T##########", "S##REPLACEMENT", "T##U#########R", "R##C####PVALUE", "I##T######S##A", "C##U#LABELS##T", "T##R######O##M", "INDEPENDENCE#E", "O##D##U###I##N", "N#####L###A##T", "######L###T###", "##########I###", "##########O###", "PERMUTATION###",), ("14-0": 10, "0-3": 2, "0-0": 1, "6-5": 7, "2-13": 4, "8-6": 9, "2-3": 3, "4-8": 5, "8-0": 8, "4-10": 6), size: 0.170in, solved: true)
+#crossword(("####B########", "#ESTIMATE####", "##H#A###X##J#", "##ASSOCIATION", "##P#####C##I#", "#PERMUTATION#", "######R##N#T#", "######E##D###", "#L##PVALUE#T#", "#A####T##PEAK", "#B####MODE#I#", "MEANS#E##NULL", "#L##H#N##D###", "#STRUCTURED##", "####F##P#N###", "####F##P#C###", "#REPLACEMENT#", "####E##R#####",), ("0-4": 1, "1-1": 2, "1-2": 3, "1-8": 4, "2-11": 5, "3-2": 6, "5-1": 7, "5-6": 8, "5-9": 9, "8-1": 10, "8-4": 11, "8-11": 12, "9-9": 13, "10-6": 14, "11-0": 15, "11-4": 16, "11-9": 17, "13-1": 18, "13-7": 19, "16-1": 20), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("RANDOMRERETUMREPEAISTAEPIGSLABELNLNTULERKEHNKALB", 8, ((0,1,2,3,4,5,), (6,7,15,14,21,20,), (27,28,29,30,31,), (23,22,13,12,11,10,9,), (8,16,17,26,19,18,25,34,), (43,36,37,46,), (47,39,38,45,44,35,42,41,33,24,32,40,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"RANDOM, REPEAT, LABEL, PERMUTE, REASSIGN, NULL, BREAKTHELINK"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"What stays fixed during a label permutation:"* #"RESPONSE VALUES, SAMPLE SIZE, LABEL COUNTS, OBSERVED INDIVIDUALS"] #linebreak()
-#text(size: 8.5pt)[*#"Consequences of a null-world shuffle:"* #"BROKEN ASSOCIATION, RANDOM RELABELING, PERMUTED DISTRIBUTION, NULL REFERENCE"] #linebreak()
-#text(size: 8.5pt)[*#"Contexts needing constrained shuffles:"* #"WITHIN POND, MATCHED PAIRS, SAME YEAR, EXPERIMENTAL BLOCK"] #linebreak()
-#text(size: 8.5pt)[*#"Bootstrap instead of permutation:"* #"WITH REPLACEMENT, DUPLICATED ROWS, ESTIMATED SE, PERCENTILE CI"] #linebreak()
+#text(size: 8.5pt)[*#"Stays fixed in a shuffle:"* #"RESPONSE VALUES, LABEL COUNTS, OBSERVED INDIVIDUALS, WHICH POND EACH FROG IS FROM"] #linebreak()
+#text(size: 8.5pt)[*#"What a shuffle gives you:"* #"BROKEN ASSOCIATION, PERMUTED DISTRIBUTION, NULL REFERENCE, MEAN DIFFERENCES NEAR ZERO"] #linebreak()
+#text(size: 8.5pt)[*#"Shuffle within groups:"* #"FROGS FROM FIVE PONDS, MATCHED PAIRS, TWO FIELD SEASONS, PLOTS IN BLOCKS"] #linebreak()
+#text(size: 8.5pt)[*#"Bootstrap, not permutation:"* #"WITH REPLACEMENT, DUPLICATED ROWS, ESTIMATED SE, PERCENTILE CI"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -983,17 +983,17 @@ Explanation: This is a classic example of structured or "blocked" data. Fish wit
 #block(breakable: false)[
 #chapter-answers("Chapter 12. Study Design")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("######P######", "#####BLOCKING", "P#####A#O####", "R#####C#N#M##", "E#####E#F#A##", "C###P#B#O#T#S", "I###O#O#U#C#A", "S###W###N#H#M", "I###E#V#D#I#P", "OBSERVATIONAL", "N#####L#N#G#E", "#BLINDING####", "######D######", "RANDOMIZATION", "######T######", "######Y######",), ("13-0": 11, "1-5": 2, "3-10": 5, "0-6": 1, "11-1": 10, "8-6": 8, "2-0": 4, "9-0": 9, "1-8": 3, "5-12": 7, "5-4": 6), size: 0.170in, solved: true)
+#crossword(("###G##F##C##B", "OBSERVATIONAL", "###N##L##U##O", "#PRECISION##C", "##A###E##T##K", "##N######S##I", "##D####S##S#N", "##O##BLINDING", "##M#L##G##Z##", "#WIDER#NAMES#", "##Z#V####A#A#", "##A#E##V#T#M#", "PETAL##ACCEPT", "L#I####L#H#L#", "A#O#P##I#I#E#", "CONFOUNDING##", "E###W##I#G###", "B###E##T#####", "O##PROXY#####",), ("0-3": 1, "0-6": 2, "0-9": 3, "0-12": 4, "1-0": 5, "3-1": 6, "3-2": 7, "6-7": 8, "6-10": 9, "7-5": 10, "8-4": 11, "9-1": 12, "9-7": 13, "9-9": 14, "9-11": 15, "11-7": 16, "12-0": 17, "12-7": 18, "14-4": 19, "15-0": 20, "18-3": 21), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("CUOFNOCNNONOLBIGTRODCKRSWOPLAIASDERTPECHNILBHSOA", 8, ((0,9,8,16,17,18,27,35,44,37,38,39,47,46,45,), (36,28,29,22,), (13,12,11,20,21,), (30,31,23,14,15,7,), (6,5,4,3,2,1,10,19,), (26,25,24,33,34,), (43,42,41,40,32,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"CONTROLTHECHAOS, PAIR, BLOCK, ASSIGN, CONFOUND, POWER, BLIND"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"Pieces of a randomized intervention:"* #"TREATMENT LOTTERY, CONTROL GROUP, EXPERIMENTAL UNITS, PRE-OUTCOME ASSIGNMENT"] #linebreak()
-#text(size: 8.5pt)[*#"Threats to an observational causal claim:"* #"CONFOUNDER, SELECTION BIAS, REVERSE CAUSATION, UNMEASURED EXPOSURE"] #linebreak()
-#text(size: 8.5pt)[*#"Strategies to handle nuisance variation:"* #"SITE BLOCK, MATCHED PAIRS, BALANCE WITHIN POND, STRATIFIED COMPARISON"] #linebreak()
-#text(size: 8.5pt)[*#"Ways an experiment can miss its scientific target:"* #"WRONG MEASURE, UNREALISTIC DOSE, UNREPRESENTATIVE POPULATION, PROXY THAT MISSES TRAIT"] #linebreak()
+#text(size: 8.5pt)[*#"Pieces of a randomized experiment:"* #"TREATMENT LOTTERY, CONTROL GROUP, EXPERIMENTAL UNITS, PRE-OUTCOME ASSIGNMENT"] #linebreak()
+#text(size: 8.5pt)[*#"Threats to a causal claim:"* #"CONFOUNDER, SELECTION BIAS, REVERSE CAUSATION, UNMEASURED EXPOSURE"] #linebreak()
+#text(size: 8.5pt)[*#"Handle nuisance variation:"* #"SITE BLOCK, MATCHED PAIRS, BALANCE WITHIN POND, STRATIFIED COMPARISON"] #linebreak()
+#text(size: 8.5pt)[*#"Good experiment, wrong target:"* #"HUGE DOSES IN RATS, CELLS IN A DISH, BLOOD MARKER, NOT DISEASE, TWO WEEKS, NOT TEN YEARS"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -1066,17 +1066,17 @@ This is the distinguishing prediction, not just a justification after the fact. 
 #block(breakable: false)[
 #chapter-answers("Chapter 13. Linear Models")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("#INDICATOR#", "#########E#", "######G##S#", "##INTERCEPT", "######O##O#", "####M#U##N#", "#F##E#P##S#", "LINEARMODEL", "#T##N#E####", "#T#R##A####", "REFERENCE##", "#D#S##S####", "###I#######", "PREDICTOR##", "###U#######", "###A#######", "##SLOPE####",), ("9-3": 8, "6-1": 6, "3-2": 4, "16-2": 11, "13-0": 10, "0-9": 2, "10-0": 9, "0-1": 1, "7-0": 7, "5-4": 5, "2-6": 3), size: 0.170in, solved: true)
+#crossword(("######G#I####", "##REFERENCE##", "##E#I#O#D####", "VISIT#U#I####", "##P#T#P#C####", "SLOPE#MEAN###", "##N#D#E#T####", "##S###A#O####", "##E#CONTROL#D", "######S###IQR", "########I#N#A", "####O#RANGE#W", "##TABLE#T#A#E", "####S#S#ERROR", "####E#I#R#M##", "###PREDICTOR#", "####V#U#E#D##", "###RESAMPLE##", "####D#L#T#L##",), ("0-6": 1, "0-8": 2, "1-2": 3, "1-4": 4, "3-0": 5, "5-0": 6, "5-6": 7, "8-4": 8, "8-10": 9, "8-12": 10, "9-10": 11, "10-8": 12, "11-4": 13, "11-6": 14, "12-2": 15, "13-8": 16, "15-3": 17, "17-3": 18), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("ONEMODELSERNAEAMIDUGLEMNUORALOFYTPEMRPITSRDNSMUL", 8, ((0,1,2,3,4,5,6,7,15,14,23,31,30,29,36,35,44,), (45,46,47,39,38,37,28,21,), (22,13,12,11,), (10,9,8,16,17,18,27,20,), (19,26,25,24,33,40,), (32,41,34,43,42,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"ONEMODELMANYFORMS, MULTIPLE, MEAN, RESIDUAL, GROUPS, TREND"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"Mean-only model:"* #"ONE INTERCEPT, FLAT FIT, GRAND MEAN, SAME PREDICTION"] #linebreak()
-#text(size: 8.5pt)[*#"One binary predictor:"* #"GROUP INDICATOR, TWO FITTED MEANS, MEAN DIFFERENCE, REFERENCE GROUP"] #linebreak()
-#text(size: 8.5pt)[*#"A continuous predictor:"* #"SLOPE, Y INTERCEPT, PER-UNIT CHANGE, STRAIGHT-LINE FIT"] #linebreak()
-#text(size: 8.5pt)[*#"Parts of an observed-versus-predicted comparison:"* #"OBSERVED VALUE, FITTED VALUE, RESIDUAL, PREDICTION ERROR"] #linebreak()
+#text(size: 8.5pt)[*#"Mean-only model:"* #"y ~ 1, GRAND MEAN, FLAT LINE, SAME PREDICTION FOR EVERYONE"] #linebreak()
+#text(size: 8.5pt)[*#"Model with two groups:"* #"y ~ sex, 0/1 INDICATOR, DIFFERENCE FROM THE REFERENCE, TWO PREDICTED VALUES"] #linebreak()
+#text(size: 8.5pt)[*#"Numeric predictor:"* #"y ~ mass, TILTED LINE, CHANGE PER GRAM, PREDICTION AT X = 0"] #linebreak()
+#text(size: 8.5pt)[*#"What the model misses:"* #"y − ŷ, RESIDUAL, UNMODELED VARIABLES, SHAPE OF DATA"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -1158,17 +1158,17 @@ $$e_3 = y_3 -  \hat{y} = 0.250 - 0.088532 = 0.161$$
 #block(breakable: false)[
 #chapter-answers("Chapter 14. Normal Distribution")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("#STANDARDIZE#######", "#A#################", "#M#H##QUANTILE#Z###", "#P#I##Q##O#####S###", "#L#S##P##R#####C#M#", "CENTRALLIMITTHEOREM", "#M#O##O##A#####R#A#", "#E#G##TAILS####E#N#", "#A#R###############", "#N#A###############", "#SYMMETRY##########",), ("2-9": 4, "2-15": 5, "10-1": 9, "7-6": 8, "2-6": 3, "0-1": 1, "5-0": 7, "2-3": 2, "4-17": 6), size: 0.132in, solved: true)
+#crossword(("############C", "####N##ZSCORE", "QQPLOT##T###N", "##N#R###A###T", "QNORM###N###R", "##R#A###D###A", "SAMPLEMEANS#L", "Y#####E#R###L", "M#####A#D#T#I", "M###DENSITY#M", "E#B#O###Z#P#I", "TAILS##DETECT", "R#M#E#S##E##T", "Y#O###Q##S##H", "##D##QUANTILE", "##A###A###N#O", "##LOWER###F#R", "######E###E#E", "####HISTOGRAM",), ("0-12": 1, "1-4": 2, "1-7": 3, "1-8": 4, "2-0": 5, "2-2": 6, "4-0": 7, "6-0": 8, "6-6": 9, "8-10": 10, "9-4": 11, "10-2": 12, "11-0": 13, "11-7": 14, "11-9": 15, "12-6": 16, "14-5": 17, "14-10": 18, "16-2": 19, "18-4": 20), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("NTEMMYSERORLTAIVMAMYLSLRDOLBEZSUERSENOCCAAEURDER", 8, ((0,9,8,16,17,26,), (27,28,20,11,), (18,25,24,32,), (40,33,42,41,34,43,36,45,46,47,39,31,23,15,7,), (6,5,4,3,2,1,10,19,), (12,13,14,22,21,), (29,30,38,37,44,35,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"NORMAL, BELL, MODE, AREASUNDERCURVE, SYMMETRY, TAILS, ZSCORE"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"Recognize a normal distribution:"* #"SYMMETRIC, ONE PEAK, MEAN = MEDIAN, 68–95–99.7 RULE"] #linebreak()
-#text(size: 8.5pt)[*#"Turn a measurement into a z score:"* #"VALUE MINUS MEAN, DIVIDE BY SD, NO UNITS, STANDARD SCORE"] #linebreak()
-#text(size: 8.5pt)[*#"Probability on a continuous curve:"* #"AREA BETWEEN CUTPOINTS, UPPER TAIL, TOTAL AREA ONE, DENSITY, NOT POINT PROBABILITY"] #linebreak()
-#text(size: 8.5pt)[*#"What happens when we average independent samples:"* #"SAMPLING DISTRIBUTION, STANDARD ERROR, AVERAGES OF N, CENTRAL LIMIT THEOREM"] #linebreak()
+#text(size: 8.5pt)[*#"Spot a normal distribution:"* #"SYMMETRIC, ONE PEAK, MEAN = MEDIAN, 68–95–99.7 RULE"] #linebreak()
+#text(size: 8.5pt)[*#"Turning a value into z:"* #"VALUE MINUS MEAN, DIVIDE BY SD, NO UNITS, TWO SDs ABOVE THE MEAN"] #linebreak()
+#text(size: 8.5pt)[*#"Probability under a curve:"* #"AREA BETWEEN CUTPOINTS, UPPER TAIL, TOTAL AREA ONE, pnorm(1.96)"] #linebreak()
+#text(size: 8.5pt)[*#"Averaging many samples:"* #"SAMPLING DISTRIBUTION, STANDARD ERROR, CENTRAL LIMIT THEOREM, MEANS OF 30 PLANTS"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -1262,17 +1262,17 @@ The standard deviation of the sampling distribution is the standard error, calcu
 #block(breakable: false)[
 #chapter-answers("Chapter 15. The t Distribution")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("T####P######C###D", "STANDARDERROR###I", "T####I######I###F", "A####R######T###F", "T####EFFECTSIZE#E", "I####D######C###R", "S#######ONESAMPLE", "T###########L###N", "I#####T#####V###C", "C#NORMAL####A###E", "######I##NULL###S", "######L#####U####", "DEGREESOFFREEDOM#",), ("0-0": 1, "12-0": 11, "0-5": 2, "6-8": 7, "8-6": 8, "0-12": 3, "4-5": 6, "0-16": 4, "1-0": 5, "10-9": 10, "9-2": 9), size: 0.147in, solved: true)
+#crossword(("#U#P##D######", "#NULL#E#O####", "#I#A##G#N#T##", "STANDARDERROR", "######E#S#U##", "######EXACT##", "C#####S#M#HAT", "REPS##O#P###S", "I#A###FALSE#T", "TAILS#F#E#F#A", "I#R#H#R###FIT", "C#E#I#E###E#I", "A#DIFFERENCES", "L###T#D###T#T", "V#####O#S#S#I", "A##NORMAL#I#C", "L#######O#Z##", "U######UPPER#", "E#######E####",), ("0-1": 1, "0-3": 2, "0-6": 3, "1-1": 4, "1-8": 5, "2-10": 6, "3-0": 7, "5-6": 8, "6-0": 9, "6-10": 10, "6-12": 11, "7-0": 12, "7-2": 13, "8-6": 14, "8-10": 15, "9-0": 16, "9-4": 17, "10-10": 18, "12-2": 19, "14-8": 20, "15-3": 21, "17-7": 22), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("ESTIMATIRPATNIENEREIPSGLVDIRRAMPADEWSEETLONETSAD", 8, ((0,1,2,3,4,5,6,7,15,22,21,20,28,37,46,47,), (39,38,45,44,), (35,26,25,16,8,), (9,10,19,27,34,33,), (41,42,43,36,29,30,31,23,14,), (13,12,11,18,17,24,32,40,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"ESTIMATINGSPREAD, TEST, WIDER, PAIRED, ONESAMPLE, INTERVAL"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"A single mean faces a hypothesis:"* #"ONE SAMPLE, HYPOTHESIZED MEAN, ESTIMATED STANDARD ERROR, T STATISTIC"] #linebreak()
-#text(size: 8.5pt)[*#"Comparisons that belong in pairs:"* #"BEFORE / AFTER, MATCHED SIBLINGS, WITHIN-PAIR DIFFERENCES, MEAN CHANGE"] #linebreak()
-#text(size: 8.5pt)[*#"Why t is not quite the normal curve:"* #"UNKNOWN POPULATION SD, SMALL DEGREES OF FREEDOM, HEAVIER TAILS, SAMPLE SD"] #linebreak()
-#text(size: 8.5pt)[*#"What controls a t-based inference:"* #"DISTANCE FROM NULL, DEGREES OF FREEDOM, ONE- OR TWO-SIDED, TAIL AREA"] #linebreak()
+#text(size: 8.5pt)[*#"Real pairs:"* #"BEFORE AND AFTER, SISTER TAXA, DIFFERENT MATING SYSTEM, TWINS ON TWO DIETS, SAME GENOTYPE, TWO SITES"] #linebreak()
+#text(size: 8.5pt)[*#"Pieces of a one-sample t:"* #"SAMPLE MEAN, NULL VALUE, STANDARD ERROR, N − 1"] #linebreak()
+#text(size: 8.5pt)[*#"Pushes t away from zero:"* #"MEAN FAR FROM THE NULL, LARGER SAMPLE, LESS VARIATION, PRECISE MEASURE"] #linebreak()
+#text(size: 8.5pt)[*#"How t differs from the normal:"* #"LONG TAILS, SD IS ESTIMATED, CRITICAL VALUE ABOVE 1.96, SHAPE DEPENDS ON DF"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -1369,17 +1369,17 @@ qt(p = 0.025, df = 8, lower.tail = FALSE)
 #block(breakable: false)[
 #chapter-answers("Chapter 16. Comparing Two Means")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("BOXPLOT########", "###R######I####", "###E######NULL#", "###C####D#T####", "###I##PAIRED#V#", "###S####F#R##A#", "###I####F#V##R#", "##HOMOSCEDASTIC", "###N####R#L##A#", "####POOLED###N#", "########N#WELCH", "########C####E#", "INDEPENDENT####",), ("10-10": 10, "9-4": 9, "12-0": 11, "3-8": 5, "7-2": 8, "4-6": 6, "0-0": 1, "1-10": 3, "2-10": 4, "4-13": 7, "0-3": 2), size: 0.167in, solved: true)
+#crossword(("#####W###B###", "###PRECISION#", "#B#O#L#N#A###", "HOMOSCEDASTIC", "#X#L#H#E####O", "#P#E###P####H", "#L#DIFFERENCE", "#O##N##N####N", "#TRUTH#D#####", "####E##E#####", "##VARIANCE###", "####V##T#####", "####A######T#", "##WILCOXON#A#", "###Q#R###UNIT", "##BROOM##L#L#", "##I##S###LESS", "##NOISE######",), ("0-5": 1, "0-9": 2, "1-3": 3, "1-7": 4, "2-1": 5, "3-0": 6, "3-12": 7, "6-3": 8, "6-4": 9, "8-1": 10, "10-2": 11, "12-11": 12, "13-2": 13, "13-3": 14, "13-5": 15, "13-9": 16, "14-9": 17, "15-2": 18, "16-9": 19, "17-2": 20), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("TNEROREDCONRELIPEWELFFOAIHCIEDPONEPDHNTADENDECTM", 8, ((35,27,20,21,12,11,2,1,8,16,), (17,18,19,26,25,), (24,32,40,33,34,41,42,43,44,37,46,), (47,39,38,45,36,28,29,), (30,31,22,13,6,7,), (15,23,14,5,4,3,10,9,0,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"DIFFERENCE, WELCH, INDEPENDENT, MATCHED, POOLED, PAIRORNOT"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"One-sample comparison:"* #"ONE SAMPLE, HYPOTHESIZED MEAN, N MINUS ONE DF, MEAN MINUS NULL"] #linebreak()
-#text(size: 8.5pt)[*#"Paired comparison:"* #"SAME PEOPLE TWICE, MATCHED PAIRS, WITHIN-PAIR CHANGE, DIFFERENCE SCORES"] #linebreak()
-#text(size: 8.5pt)[*#"Welch two-sample comparison:"* #"INDEPENDENT GROUPS, SEPARATE SDs, UNEQUAL VARIANCES, ADJUSTED DF"] #linebreak()
-#text(size: 8.5pt)[*#"Machinery they share:"* #"STANDARD ERROR, T RATIO, CONFIDENCE INTERVAL, NULL MODEL"] #linebreak()
+#text(size: 8.5pt)[*#"Two-sample t: separate groups:"* #"MASS, MALE VS FEMALE, HEIGHT, SUN VS SHADE PLANTS, VISITS, PINK VS WHITE PLANTS, PULSE, RUNNERS VS SWIMMERS"] #linebreak()
+#text(size: 8.5pt)[*#"Paired t: natural partners:"* #"PULSE, BEFORE VS AFTER, LENGTH, LEFT VS RIGHT WING, YIELD, SAME FARMS, MAY VS JUNE, MASS, OLDER VS YOUNGER TWIN"] #linebreak()
+#text(size: 8.5pt)[*#"One-sample t: a mean against a set value:"* #"BODY TEMPERATURE VS 98.6°F, QUIZ SCORE VS GUESSING, SUGAR VS THE LABEL’S 10 G, DAYS TO SPROUT VS THE PACKET’S 7"] #linebreak()
+#text(size: 8.5pt)[*#"Not a t-test:"* #"SURVIVED OR NOT, SUN VS SHADE, FLOWER COLOR, NORTH VS SOUTH, MASS, SIX SPECIES, HEIGHT VS RAINFALL"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -1505,17 +1505,17 @@ In practice, it is very unlikely that two population means are exactly equal. Ev
 #block(breakable: false)[
 #chapter-answers("Chapter 17. F this!")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("##BETWEEN####", "#####I###R###", "###FSTATISTIC", "#####H###Q###", "#####I###U#R#", "##MEANSQUARE#", "####N####R#S#", "##E#O####E#I#", "##R#V####D#D#", "VARIANCE###U#", "##O##U#####A#", "##R##L#MODEL#", "#####L#######",), ("2-3": 4, "0-2": 1, "0-5": 2, "1-9": 3, "5-2": 6, "5-4": 7, "4-11": 5, "9-0": 9, "11-7": 11, "7-2": 8, "9-5": 10), size: 0.170in, solved: true)
+#crossword(("##R#R######B", "MINUS###RULE", "##O#Q###O##T", "##R#U#F#B##W", "##MEANSQUARE", "####R#T#S##E", "####EXACT##N", "####D#T#####", "#A###WITHIN#", "#N#R##S#A#U#", "MODEL#TOTAL#", "#V#S##I###L#", "VARIANCE####", "###D###R####", "###UPPER####", "###A###O####", "###LOWER####",), ("0-2": 1, "0-4": 2, "0-11": 3, "1-0": 4, "1-8": 5, "3-6": 6, "4-2": 7, "6-4": 8, "8-1": 9, "8-5": 10, "8-8": 11, "8-10": 12, "9-3": 13, "10-0": 14, "10-6": 15, "12-0": 16, "12-7": 17, "14-3": 18, "16-3": 19), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("WITTIOVARAAHINIRERUQNABEARECSNATTPQEREWESSSUAMNE", 8, ((0,1,2,11,12,13,), (22,23,31,38,39,47,46,), (45,37,30,29,28,19,18,9,8,16,), (17,10,3,4,5,), (6,7,15,14,21,20,27,26,33,24,25,32,40,), (41,34,43,44,36,35,42,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"WITHIN, BETWEEN, MEANSQUARE, RATIO, VARIANCEPARTS, SQUARES"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"Explained side of the ledger:"* #"MODEL SS, FITTED GROUP MEANS, BETWEEN-GROUP VARIATION, PREDICTOR SIGNAL"] #linebreak()
-#text(size: 8.5pt)[*#"Unexplained side:"* #"RESIDUAL SS, WITHIN-GROUP VARIATION, ERROR MEAN SQUARE, LEFTOVER SCATTER"] #linebreak()
-#text(size: 8.5pt)[*#"What tends to make F large:"* #"LARGE MEAN DIFFERENCES, LOW RESIDUAL NOISE, HIGH SIGNAL/NOISE, STRONG MODEL EFFECT"] #linebreak()
-#text(size: 8.5pt)[*#"When a t-test and an F-test agree:"* #"T SQUARED, F WITH TWO GROUPS, SAME P-VALUE, ONE BINARY PREDICTOR"] #linebreak()
+#text(size: 8.5pt)[*#"Explained variation:"* #"MODEL SS, FITTED GROUP MEANS, BETWEEN-GROUP VARIATION, SQUARED GAP, GROUP MEAN TO GRAND MEAN"] #linebreak()
+#text(size: 8.5pt)[*#"Unexplained variation:"* #"RESIDUAL SS, WITHIN-GROUP VARIATION, ERROR MEAN SQUARE, SQUARED GAP, POINT TO GROUP MEAN"] #linebreak()
+#text(size: 8.5pt)[*#"Pushes F up:"* #"GROUP MEANS FAR APART, LITTLE SCATTER WITHIN GROUPS, MORE PLANTS PER GROUP, R² NEAR 1"] #linebreak()
+#text(size: 8.5pt)[*#"When t and F agree:"* #"T SQUARED, F WITH TWO GROUPS, SAME P-VALUE, ONE BINARY PREDICTOR"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -1596,17 +1596,17 @@ $$D = 1.12$$
 #block(breakable: false)[
 #chapter-answers("Chapter 18. >2 Groups")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("#P############P###", "#A############O##A", "#I#########T##S##D", "#R######M##U##T##J", "#W#A####E##K##H##U", "SIGNIFICANCEGROUPS", "#S#O##N#N##Y##C##T", "#E#V##T##########M", "##FALSEPOSITIVE##E", "######R##########N", "######V###CONTRAST", "######A###########", "MULTIPLETESTING###",), ("2-11": 4, "1-17": 3, "0-14": 2, "10-10": 10, "0-1": 1, "8-2": 9, "12-0": 11, "5-0": 7, "4-3": 6, "3-8": 5, "5-6": 8), size: 0.139in, solved: true)
+#crossword(("#####PNORM###", "#####L###E###", "#####ALPHA###", "###M#C###N###", "##TUKEY#P#B##", "###L#B#BROOM#", "POSTHOC#E#N##", "###I##U#D#F##", "###PAIRWISE##", "FAIL##V#C#R##", "#N#E#LETTERS#", "ROOT######O##", "#V#E##P###N##", "FALSEPOSITIVE", "###T##W##A###", "###I##E##I###", "##INTERVAL###", "###G#########",), ("0-5": 1, "0-9": 2, "2-5": 3, "3-3": 4, "4-2": 5, "4-8": 6, "4-10": 7, "5-7": 8, "6-0": 9, "6-6": 10, "8-3": 11, "9-0": 12, "9-1": 13, "10-5": 14, "11-0": 15, "12-6": 16, "13-0": 17, "13-9": 18, "16-2": 19), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("MNOCYEANTASYMEFSRANTNGKATESTIUFMESRPTEIAIWIAYLSL", 8, ((0,9,18,11,12,5,6,7,15,), (14,23,31,38,45,44,), (35,43,42,34,41,40,33,32,), (24,25,26,27,28,20,21,), (30,39,47,46,37,), (36,29,22,13,4,), (3,2,1,8,16,17,10,19,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"MANYMEANS, FAMILY, PAIRWISE, TESTING, FALSE, TUKEY, CONTRAST"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"Ask whether any of several group means differ:"* #"MULTIPLE GROUPS, MODEL SS, ERROR SS, ANOVA F TEST"] #linebreak()
-#text(size: 8.5pt)[*#"Recipes for too many false positives:"* #"PAIRWISE TESTS, NO ADJUSTMENT, MANY COMPARISONS, CHERRY-PICKED PAIRS"] #linebreak()
-#text(size: 8.5pt)[*#"After the omnibus test:"* #"TUKEY, POST-HOC COMPARISON, ADJUSTED P, SIGNIFICANCE LETTERS"] #linebreak()
-#text(size: 8.5pt)[*#"What sharing a significance letter does not prove:"* #"EQUAL POPULATION MEANS, NO BIOLOGICAL EFFECT, PRECISE ZERO DIFFERENCE, ADEQUATE POWER"] #linebreak()
+#text(size: 8.5pt)[*#"Does any mean differ?:"* #"ANOVA F TEST, NULL: ALL MEANS EQUAL, AT LEAST ONE MEAN DIFFERS, ONE F, ONE P-VALUE"] #linebreak()
+#text(size: 8.5pt)[*#"Recipes for false positives:"* #"NO ADJUSTMENT, SIX T-TESTS, FOUR GROUPS, TEST ONLY THE BIGGEST GAP, ALPHA = 0.05 EVERY TIME"] #linebreak()
+#text(size: 8.5pt)[*#"After the F test:"* #"TUKEY, ADJUSTED P, SIGNIFICANCE LETTERS, WHICH PAIRS DIFFER?"] #linebreak()
+#text(size: 8.5pt)[*#"A shared letter does not prove:"* #"EQUAL POPULATION MEANS, NO BIOLOGICAL EFFECT, PRECISE ZERO DIFFERENCE, ADEQUATE POWER"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -1777,17 +1777,17 @@ Let’s hone in on the comparisons with `p.adj` $< 0.05$ (i.e., where we reject 
 #block(breakable: false)[
 #chapter-answers("Chapter 19. Regression")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("INFLUENTIAL#P######", "#####X##N###R######", "#S###T##T##RESIDUAL", "#LEVERAGE###D######", "#O###A##R###I###I##", "#P###P##C###C###N##", "HETEROSCEDASTICITY#", "#####L##P###I###E##", "#LINEARITY##O###R##", "#####T######N###V##", "#####I##########A##", "#####O##SCATTERPLOT", "#####N#############",), ("2-1": 5, "0-8": 3, "0-5": 2, "3-1": 7, "6-0": 9, "2-11": 6, "11-8": 11, "0-12": 4, "0-0": 1, "8-1": 10, "4-16": 8), size: 0.132in, solved: true)
+#crossword(("##P#M##MEANS#", "H#RNORM#X##C#", "E#E#D###TOTAL", "T#D#E#I#R##T#", "E#I#LINEARITY", "R#C###T#P##E#", "O#TABLE#O##R#", "S#I###RULE#P#", "COOK##C#A##L#", "E#N##DELTA#O#", "D#####P#I##T#", "A###R#T#O####", "SLOPE###N####", "T###S##T#####", "I###INTERVAL#", "C###D##S#####", "INFLUENTIAL##", "T###A###Q#O##", "Y###LEVERAGE#",), ("0-2": 1, "0-4": 2, "0-7": 3, "0-8": 4, "0-11": 5, "1-0": 6, "1-2": 7, "2-8": 8, "3-6": 9, "4-4": 10, "6-2": 11, "7-6": 12, "8-0": 13, "9-5": 14, "11-4": 15, "12-0": 16, "13-7": 17, "14-4": 18, "16-0": 19, "16-8": 20, "16-10": 21, "18-4": 22), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("EATESLOPGLONITIENAAPUTNLCHRREENIDXTCEDEREETCIPTP", 8, ((40,33,34,26,18,19,10,9,1,2,3,), (4,5,6,7,15,), (23,31,30,29,), (20,11,12,13,), (14,22,21,28,27,35,36,45,46,), (47,39,38,37,44,43,42,41,32,24,25,17,16,8,0,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"EXTRAPOLATE, SLOPE, LINE, UNIT, INTERCEPT, PREDICTEDCHANGE"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"The straight line missed a bend:"* #"U-SHAPED RESIDUALS, RESIDUALS VS FITTED, BENT TREND, MISSING CURVE"] #linebreak()
-#text(size: 8.5pt)[*#"The spread changes with the prediction:"* #"FUNNEL, SCALE-LOCATION PLOT, WIDENING SCATTER, HETEROSCEDASTICITY"] #linebreak()
-#text(size: 8.5pt)[*#"Residuals depart from normality:"* #"QQ PLOT, HEAVY TAILS, SKEWED RESIDUALS, ASYMMETRIC HISTOGRAM"] #linebreak()
-#text(size: 8.5pt)[*#"One point can steer the line:"* #"EXTREME X, HIGH LEVERAGE, COOK’S DISTANCE, SLOPE SHIFTS"] #linebreak()
+#text(size: 8.5pt)[*#"The line missed a bend:"* #"U-SHAPED RESIDUALS, BENT TREND, MISSING CURVE, ADD X²"] #linebreak()
+#text(size: 8.5pt)[*#"Spread changes with the prediction:"* #"FUNNEL, SCALE-LOCATION PLOT, WIDENING SCATTER, HETEROSCEDASTICITY"] #linebreak()
+#text(size: 8.5pt)[*#"Residuals are not normal:"* #"QQ PLOT, HEAVY TAILS, ASYMMETRIC HISTOGRAM, POINTS LEAVE THE QQ LINE"] #linebreak()
+#text(size: 8.5pt)[*#"One point steers the line:"* #"EXTREME X, HIGH LEVERAGE, COOK’S DISTANCE, SLOPE SHIFTS"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -1922,17 +1922,17 @@ pf(7.1,1,47,lower.tail = FALSE)
 #block(breakable: false)[
 #chapter-answers("Chapter 20. Multiple Predictors")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("#C###P###########", "#O#PARTIAL###R#A#", "#N###E#######E#D#", "#F###D####C##F#D#", "#O###I#S##O##E#I#", "MULTICOLLINEARITY", "#N###T#O##D##E#I#", "#D##COMPARISON#V#", "#I###R#E##T##C#E#", "#N###S####I##E###", "#G########O######", "##ADJUSTMENT#####", "##########A######", "###RESIDUAL######",), ("11-2": 10, "3-10": 6, "1-15": 5, "5-0": 8, "1-3": 3, "7-4": 9, "0-5": 2, "13-3": 11, "1-13": 4, "0-1": 1, "4-7": 7), size: 0.147in, solved: true)
+#crossword(("#####R#######", "CHANCE#M##L#R", "A####SQUARE#E", "RAW##I#L##VIF", "#D#ADDITIVE#E", "#J###U#I##R#R", "#U###A#C#BASE", "#S###L#O##G#N", "#T####SLOPE#C", "#MAP###L#A##E", "#E#R#PRIOR###", "#N#E###N#T###", "STUDY##E#I#S#", "###I###A#AXIS", "###CONTROL#G#", "###T###I###M#", "##CONDITIONAL", "###R###Y#####", "###S#########",), ("0-5": 1, "1-0": 2, "1-7": 3, "1-10": 4, "1-12": 5, "2-5": 6, "3-0": 7, "3-1": 8, "3-10": 9, "4-3": 10, "6-9": 11, "8-6": 12, "8-9": 13, "9-1": 14, "9-3": 15, "10-5": 16, "12-0": 17, "12-11": 18, "13-9": 19, "14-3": 20, "16-2": 21), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("PARTIALHOCGNIDLONSTADNUOIFDAOONFXTJNCNCLDESUTTRO", 8, ((0,1,2,3,4,5,6,), (7,15,14,13,12,11,10,9,8,16,17,18,27,35,44,), (36,28,37,45,46,47,39,), (38,29,30,31,23,22,21,20,), (19,26,34,43,42,33,), (25,24,32,41,40,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"PARTIAL, HOLDINGCONSTANT, CONTROL, CONFOUND, ADJUST, FIXED"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"Interpret an association after accounting for another variable:"* #"CONDITIONAL SLOPE, HOLD THE OTHER FIXED, MODEL-ADJUSTED MEAN, PARTIAL R²"] #linebreak()
-#text(size: 8.5pt)[*#"A model where two predictors add rather than modify each other:"* #"PARALLEL LINES, COMMON SLOPE, SEPARATE INTERCEPTS, ADDITIVE MODEL"] #linebreak()
-#text(size: 8.5pt)[*#"Correlated predictors can create these problems:"* #"MULTICOLLINEARITY, LARGE VIF, INFLATED COEFFICIENT SE, UNSTABLE ESTIMATES"] #linebreak()
-#text(size: 8.5pt)[*#"How sums of squares depend on the question:"* #"SEQUENTIAL ORDER, TYPE I SS, TYPE II SS, TERM-LEVEL TEST"] #linebreak()
+#text(size: 8.5pt)[*#"Accounting for another variable:"* #"CONDITIONAL SLOPE, HOLD THE OTHER FIXED, MODEL-ADJUSTED MEAN, PARTIAL R²"] #linebreak()
+#text(size: 8.5pt)[*#"Predictors that add:"* #"PARALLEL LINES, SEPARATE INTERCEPTS, y ~ sex + mass, SAME GAP AT EVERY X"] #linebreak()
+#text(size: 8.5pt)[*#"Correlated predictors cause:"* #"MULTICOLLINEARITY, LARGE VIF, INFLATED COEFFICIENT SE, UNSTABLE ESTIMATES"] #linebreak()
+#text(size: 8.5pt)[*#"The test depends on the question:"* #"SEQUENTIAL ORDER, TYPE I SS, TYPE II SS, TERM-LEVEL TEST"] #linebreak()
 ]
 #v(0.4em)
 ```
@@ -1956,17 +1956,17 @@ pf(7.1,1,47,lower.tail = FALSE)
 #block(breakable: false)[
 #chapter-answers("Chapter 21. Interactions")
 #grid(columns: (1fr, 1fr), gutter: 1em, align: top, [*Crossword*#v(0.3em)
-#crossword(("POLYNOMIAL########", "########D######C##", "#M######D######O##", "#A###Q##I####B#N##", "#I#R#U##T####I#D##", "INTERACTION##O#I##", "#E#F#D##V####L#T##", "#F#E#R##E####O#I##", "#F#R#A####S##G#O##", "#E#EXTRAPOLATION##", "#C#N#I####O##C#A##", "#T#C#C#NONPARALLEL", "###E######E##L####",), ("5-0": 8, "11-7": 11, "2-1": 4, "3-5": 5, "0-0": 1, "3-13": 6, "1-15": 3, "8-10": 9, "0-8": 2, "9-3": 10, "4-3": 7), size: 0.139in, solved: true)
+#crossword(("###REFERENCE#", "#######O##H#P", "####I##O##A#O", "##CONDITIONAL", "####T#N###C#Y", "NOISE#F##MEAN", "O###R#E##A##O", "N#QUADRATIC#M", "P###C##R#N##I", "ADDITIVE#E##A", "R###I##A#FAIL", "A###O####F###", "L#MINUS#WELCH", "L#####L##C#O#", "EXTRAPOLATION", "L##A##P####K#", "###TYPE######", "###E#########",), ("0-3": 1, "0-7": 2, "0-10": 3, "1-12": 4, "2-4": 5, "3-2": 6, "3-6": 7, "5-0": 8, "5-9": 9, "7-2": 10, "7-7": 11, "9-0": 12, "10-9": 13, "12-2": 14, "12-6": 15, "12-8": 16, "12-11": 17, "14-0": 18, "14-3": 19, "16-3": 20), size: 0.170in, solved: true)
 ], [*Word search*#v(0.3em)
 #wordsearch("PNIELEFFRATEVITEALLERTCIOITCAADDTNDEVNUCIDEPERDS", 8, ((0,9,8,16,17,18,11,4,), (5,6,7,15,22,21,), (29,30,31,23,14,13,12,3,), (2,1,10,19,20,28,27,26,25,24,33,), (40,32,41,42,43,44,37,46,47,), (39,38,45,36,35,34,),), size: 0.24in, solved: true)
 #v(0.3em)#text(size: 8pt)[#"PARALLEL, EFFECT, ADDITIVE, INTERACTION, ITDEPENDS, CURVED"]
 ])
 #v(0.4em)
 *Connections* #linebreak()
-#text(size: 8.5pt)[*#"The additive story:"* #"PARALLEL LINES, SAME GROUP DIFFERENCE, COMMON SLOPE, EFFECTS ADD"] #linebreak()
-#text(size: 8.5pt)[*#"The interaction story:"* #"CROSSING LINES, DIFFERENT SLOPES, GROUP DIFFERENCE CHANGES, EFFECT DEPENDS"] #linebreak()
-#text(size: 8.5pt)[*#"What determines the intercept you interpret:"* #"REFERENCE GROUP, X EQUALS ZERO, CHOICE OF UNITS, CODING CHOICES"] #linebreak()
-#text(size: 8.5pt)[*#"Multivariable traps:"* #"CORRELATED PREDICTORS, OMITTED CONFOUNDER, TYPE I SS, EXTRAPOLATION"] #linebreak()
+#text(size: 8.5pt)[*#"No interaction:"* #"FERTILIZER ADDS 2 CM AT EVERY SITE, PINK GETS 3 MORE VISITS, SUN OR SHADE, y ~ a + b, LINES THAT NEVER MEET"] #linebreak()
+#text(size: 8.5pt)[*#"Interaction:"* #"FERTILIZER HELPS ONLY IN SUN, TOOTHPASTE RUINS ORANGE JUICE, y ~ a * b, LINES THAT FAN OUT"] #linebreak()
+#text(size: 8.5pt)[*#"Changes what the intercept means:"* #"REFERENCE GROUP, X EQUALS ZERO, CHOICE OF UNITS, CODING CHOICES"] #linebreak()
+#text(size: 8.5pt)[*#"Ways to misread a model:"* #"CORRELATED PREDICTORS, OMITTED CONFOUNDER, EXTRAPOLATION, MAIN EFFECT READ ALONE"] #linebreak()
 ]
 #v(0.4em)
 ```

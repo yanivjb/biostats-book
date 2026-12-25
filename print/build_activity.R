@@ -163,15 +163,12 @@ practice <- function(f) {                        # list of question blocks in on
 # ---- puzzles -----------------------------------------------------------------
 crossword <- function(p, solved = FALSE) {
   nums <- unique(vapply(p$entries, function(e) sprintf('"%d-%d": %d', e$r, e$c, e$number), ""))
-  side <- p$width <= 12                         # narrow grid: clues beside it; wide grid: clues below
-  size <- if (solved) min(0.17, 2.5 / p$width) else if (side) min(0.32, 6.0 / p$height, 3.7 / p$width) else min(0.32, 4.1 / p$height, 6.2 / p$width)
+  size <- if (solved) min(0.17, 2.5 / p$width) else min(0.3, 5.6 / p$height, 3.75 / p$width)
   grid <- sprintf("crossword((%s,), (%s), size: %.3fin, solved: %s)", paste(q(unlist(p$grid)), collapse = ", "), paste(nums, collapse = ", "), size, tolower(solved))
   if (solved) return(paste0("#", grid))
-  clue <- function(d, name) { e <- Filter(function(e) e$dir == d, p$entries); e <- e[order(vapply(e, `[[`, 0, "number"))]
-    sprintf("#clues(%s, (%s,))", q(name), paste(vapply(e, function(e) sprintf("(%d, %s)", e$number, q(e$clue)), ""), collapse = ", ")) }
-  c(sprintf("#puzzle-title(%s, %s)", q("Crossword"), q(p$title)),
-    if (side) c(sprintf("#grid(columns: (auto, 1fr), gutter: 1.4em, %s, [", grid), clue("A", "Across"), clue("D", "Down"), "])")
-    else c(sprintf("#align(center, %s)", grid), "#v(0.4em)", "#columns(2, gutter: 1.6em)[", clue("A", "Across"), clue("D", "Down"), "]"))
+  clues <- function(d) { e <- Filter(function(e) e$dir == d, p$entries); e <- e[order(vapply(e, `[[`, 0, "number"))]
+    sprintf("(%s,)", paste(vapply(e, function(e) sprintf("(%d, %s)", e$number, q(e$clue)), ""), collapse = ", ")) }
+  c(sprintf("#puzzle-title(%s, %s)", q("Crossword"), q(p$title)), sprintf("#crossword-page(%s, %s, %s)", grid, clues("A"), clues("D")))
 }
 wordsearch <- function(p, solved = FALSE) {
   paths <- vapply(p$entries, function(e) sprintf("(%s,)", paste(unlist(e$path), collapse = ",")), "")

@@ -29,7 +29,21 @@
       if solved { align(center + horizon, text(font: sans, size: size * 0.62, ch)) }
     })
   })).flatten()))
-#let clues(title, items) = [#block(sticky: true, below: 0.6em, text(font: sans, weight: 600, title)) #for (n, t) in items [#block(below: 0.6em, breakable: false, text(font: sans, size: 8.8pt, grid(columns: (1.5em, 1fr), str(n), t)))] #v(0.3em)]
+#let clue-list(title, items) = (block(sticky: true, below: 0.6em, text(font: sans, weight: 600, title)),) + items.map(((n, t)) => block(below: 0.6em, breakable: false, text(font: sans, size: 8.8pt, grid(columns: (1.5em, 1fr), str(n), t))))
+// the grid, with as many clues beside it as fit and the others below in two even columns
+#let crossword-page(board, across, down) = layout(page => context {
+  let gap = 1.4em.to-absolute()
+  let all = clue-list("Across", across) + (v(0.3em),) + clue-list("Down", down)
+  let tall(xs, w) = measure(block(width: w, xs.join())).height
+  let size = measure(board); let side = page.width - size.width - gap; let two = (page.width - gap) / 2
+  let k = all.len()
+  while k > 0 and tall(all.slice(0, k), side) > size.height { k -= 1 }
+  while k > 0 and k < all.len() and k in (1, across.len() + 1, across.len() + 2, across.len() + 3) { k -= 1 }      // no heading by itself
+  let rest = all.slice(k); let j = calc.quo(rest.len() + 1, 2)
+  if rest.len() > 1 { j = 1; while j < rest.len() and tall(rest.slice(0, j), two) < tall(rest.slice(j), two) { j += 1 } }
+  grid(columns: (auto, 1fr), gutter: gap, board, all.slice(0, k).join())
+  if rest.len() > 0 { v(0.5em); grid(columns: (1fr, 1fr), gutter: gap, rest.slice(0, j).join(), rest.slice(j).join()) }
+})
 
 #let tints = (rgb("#cfe3b4"), rgb("#bcd8ea"), rgb("#f6d3b0"), rgb("#e3c9e6"), rgb("#f3e6a2"), rgb("#c8ddd6"), rgb("#f2c4c4"), rgb("#d9d4c3"), rgb("#c9cdf0"))
 #let wordsearch(letters, cols, paths, size: 0.44in, solved: false) = box(stroke: if solved { none } else { 0.6pt + luma(120) }, inset: if solved { 0pt } else { 5pt }, radius: 4pt, grid(

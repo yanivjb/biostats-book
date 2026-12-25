@@ -9,12 +9,7 @@ options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = 
 
 ```{=typst}
 #puzzle-title("Crossword", "The line beyond the greenhouse")
-#align(center, crossword(("INFLUENTIAL#P######", "#####X##N###R######", "#S###T##T##RESIDUAL", "#LEVERAGE###D######", "#O###A##R###I###I##", "#P###P##C###C###N##", "HETEROSCEDASTICITY#", "#####L##P###I###E##", "#LINEARITY##O###R##", "#####T######N###V##", "#####I##########A##", "#####O##SCATTERPLOT", "#####N#############",), ("2-1": 5, "0-8": 3, "0-5": 2, "3-1": 7, "6-0": 9, "2-11": 6, "11-8": 11, "0-12": 4, "0-0": 1, "8-1": 10, "4-16": 8), size: 0.315in, solved: false))
-#v(0.4em)
-#columns(2, gutter: 1.6em)[
-#clues("Across", ((1, "A plant at an extreme petal area whose seed count is also far from the line may be unusually ____ in determining the fitted slope."), (6, "A point far above the fitted line has a large positive one."), (7, "An extreme predictor value can have a lot of this, regardless of its residual."), (9, "A residual fan shape suggests this uneven error variance."), (10, "What a systematic curved residual pattern suggests your straight-line model lacks."), (11, "Inspect the raw association before believing a fitted line."),))
-#clues("Down", ((2, "Using a fitted line to forecast a plant far outside the observed range."), (3, "Predicting at x = 0 may be a valid algebraic operation but a meaningless biological comparison."), (4, "Using the fitted model to anticipate responses, rather than necessarily claiming causality."), (5, "How much expected seed number changes for a one-unit increase in measured petal area."), (8, "Unlike a single predicted seed count, this communicates how uncertain an estimated slope or response might be."),))
-]
+#crossword-page(crossword(("##P#M##MEANS#", "H#RNORM#X##C#", "E#E#D###TOTAL", "T#D#E#I#R##T#", "E#I#LINEARITY", "R#C###T#P##E#", "O#TABLE#O##R#", "S#I###RULE#P#", "COOK##C#A##L#", "E#N##DELTA#O#", "D#####P#I##T#", "A###R#T#O####", "SLOPE###N####", "T###S##T#####", "I###INTERVAL#", "C###D##S#####", "INFLUENTIAL##", "T###A###Q#O##", "Y###LEVERAGE#",), ("0-2": 1, "0-4": 2, "0-7": 3, "0-8": 4, "0-11": 5, "1-0": 6, "1-2": 7, "2-8": 8, "3-6": 9, "4-4": 10, "6-2": 11, "7-6": 12, "8-0": 13, "9-5": 14, "11-4": 15, "12-0": 16, "13-7": 17, "14-4": 18, "16-0": 19, "16-8": 20, "16-10": 21, "18-4": 22), size: 0.288in, solved: false), ((3, "Shuffle the labels, then find the difference in these."), (7, "Simulate the heights of 20 plants from a bell curve with this function."), (8, "Explained plus unexplained variation."), (10, "If the points curve away from the line, this assumption is wrong."), (11, "It holds SS, df, MS, F, and P: an ANOVA ____."), (12, "“You want at least 30” is a ____ of thumb."), (13, "____’s distance: how much the line moves if you leave out one point."), (14, "The Greek letter for a difference."), (16, "When x goes up by 1, y changes by this much."), (18, "The shaded band around a line shows a confidence ____."), (19, "Describes a point that moves the line a lot."), (22, "A point with an unusual x has a lot of this."),), ((1, "Plug x into the equation, and you get one of these."), (2, "What lm() fits."), (4, "Your plants are 10 to 50 cm tall, and you guess for one that is 5 m. What did you do?"), (5, "Plot x and y with this before you fit a line."), (6, "The points fan out as x gets bigger. What is this called?"), (9, "The value of the line at x = 0, even if no plant is that small."), (15, "The up-and-down gap between a point and the line."), (17, "ANOVA is an F ____."), (20, "Unlike the SD, it ignores the highest 25% and the lowest 25% (abbreviation)."), (21, "Take this of data with a long right tail."),))
 ```
 
 ```{=typst}
@@ -27,7 +22,7 @@ options(activity.book = TRUE); knitr::opts_chunk$set(message = FALSE, warning = 
 #align(center)[#"6 words, including the spangram"]
 #v(1fr)
 #puzzle-title("Connections", "Something is hiding in the leftovers")
-#connections(("FUNNEL", "ASYMMETRIC HISTOGRAM", "EXTREME X", "HEAVY TAILS", "RESIDUALS VS FITTED", "SLOPE SHIFTS", "BENT TREND", "WIDENING SCATTER", "HETEROSCEDASTICITY", "MISSING CURVE", "COOK’S DISTANCE", "U-SHAPED RESIDUALS", "QQ PLOT", "SCALE-LOCATION PLOT", "HIGH LEVERAGE", "SKEWED RESIDUALS",))
+#connections(("FUNNEL", "POINTS LEAVE THE QQ LINE", "EXTREME X", "HEAVY TAILS", "BENT TREND", "SLOPE SHIFTS", "MISSING CURVE", "WIDENING SCATTER", "HETEROSCEDASTICITY", "ADD X²", "COOK’S DISTANCE", "U-SHAPED RESIDUALS", "QQ PLOT", "SCALE-LOCATION PLOT", "HIGH LEVERAGE", "ASYMMETRIC HISTOGRAM",))
 #v(1fr)
 #pagebreak(weak: true)
 ```
