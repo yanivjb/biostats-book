@@ -31,7 +31,7 @@ include_graphics("../../figs/summarizing_data/linear_models/t_rex_evolution.png"
 
 --- 
 
-Links to: [Summary](#lm_summary_chapter-summary).  [Chatbot tutor](#lm_summary_chatbot-tutor). [Games](#chapter-13-games). [Questions](#lm_summary_practice-questions).  [Glossary](#lm_summary_glossary-of-terms). [R functions](#lm_summary_key-r-functions). [R packages](#lm_summary_r-packages-introduced). [More resources](#lm_summary_additional-resources).
+Links to: [Summary](#lm_summary_chapter-summary). [Chatbot tutor](#lm_summary_chatbot-tutor). [Games](#chapter-13-games). [Questions](#lm_summary_practice-questions). [Glossary](#lm_summary_glossary-of-terms). [R functions](#lm_summary_key-r-functions). [R packages](#lm_summary_r-packages-introduced). [More resources](#lm_summary_additional-resources).
 
 ---
 
@@ -39,7 +39,7 @@ Links to: [Summary](#lm_summary_chapter-summary).  [Chatbot tutor](#lm_summary_c
 
 Linear models provide a unified framework for estimating the expected value (i.e., the conditional mean) of a numeric response variable as a function of one or more explanatory variables. These models are additive: the expected value is found by summing components of the model — the intercept plus the effect of each variable multiplied by its value. The sum of squared differences between observed values and predicted values describes how closely the data match the model’s predictions. Linear models can be descriptive tools that capture the structure, variation, and relationships in a dataset. In later chapters, we will build on this foundation to evaluate models more critically — assessing how well they fit, how reliable their predictions are, and how to diagnose their limitations.
 
-### Chatbot tutor   {#lm_summary_chatbot-tutor}
+### Chatbot tutor {#lm_summary_chatbot-tutor}
 
 :::tutor
 
@@ -54,7 +54,7 @@ Please interact with this custom chatbot ([**ChatGPT link here**](https://chatgp
 <script src="../../games/embed.js"></script>
 <iframe data-chapter-games src="../../games/assets/biostats-games/index.html?chapter=13&amp;cards=1" title="Chapter 13 game previews" style="display:block;width:100%;height:600px;border:0;" loading="lazy"></iframe>
 
-## Practice Questions {#lm_summary_practice-questions}
+## Practice questions {#lm_summary_practice-questions}
 
 Try these questions! By using the R environment you can work without leaving this "book". To help you jump right into thinking and analysis, I have loaded the ril data, cleaned it some, and have started some of the code!  
 
@@ -238,7 +238,7 @@ library(palmerpenguins)
 
 :::
 
-## 📊 Glossary of Terms {#lm_summary_glossary-of-terms}   
+## 📊 Glossary of terms {#lm_summary_glossary-of-terms}
 
 :::glossary
 
@@ -287,7 +287,7 @@ library(palmerpenguins)
 
 ---
 
-## Key R Functions {#lm_summary_key-r-functions}   
+## Key R functions {#lm_summary_key-r-functions}
 
 :::functions
 
@@ -303,7 +303,7 @@ library(palmerpenguins)
 
 
 
-## R Packages Introduced  {#lm_summary_r-packages-introduced}  
+## R packages introduced {#lm_summary_r-packages-introduced}
 
 
 
@@ -315,7 +315,7 @@ library(palmerpenguins)
 :::
 
 
-## Additional resources   {#lm_summary_additional-resources}  
+## Additional resources {#lm_summary_additional-resources}
 
 :::learnmore 
 

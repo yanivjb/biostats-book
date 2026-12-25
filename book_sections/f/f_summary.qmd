@@ -9,7 +9,7 @@ webr:
 ---
 
 
-Links to: [Summary](#f_summary_chapter-summary). [Chatbot tutor](#f_summary_chatbot_tutor). [Games](#chapter-17-games).  [Questions](#f_summary_practice-questions). [Glossary](#f_summary_glossary-of-terms). [R packages](#f_summaryR_packages-introduced). [R functions](#f_summary_key-r-functions). [More resources](#f_summary_additional-resources).
+Links to: [Summary](#f_summary_chapter-summary). [Chatbot tutor](#f_summary_chatbot_tutor). [Games](#chapter-17-games). [Questions](#f_summary_practice-questions). [Glossary](#f_summary_glossary-of-terms). [R packages](#f_summaryR_packages-introduced). [R functions](#f_summary_key-r-functions). [More resources](#f_summary_additional-resources).
 
 
 ```{r}
@@ -30,7 +30,7 @@ source("../../_plot_style.R")
 
 
 
-## Chapter summary  {#f_summary_chapter-summary}  
+## Chapter summary {#f_summary_chapter-summary}
  
  
 
@@ -47,7 +47,7 @@ include_graphics("../../figs/linear_models/F/anova_joke.jpg")
  
 The analysis of variance (ANOVA) provides a way to understand variation by breaking down the variability attributable to our model and variability unaccounted for by our model. The F statistic compares these two sources of variation. Under the null hypothesis that the groups come from the same (statistical) population, the ratio of between to within group variation has an expected value of  one. In the special case of two groups, ANOVA and the two-sample t-test are mathematically equivalent—both quantify how much separation exists between group means relative to expected sampling variation. 
 
-### Chatbot tutor  {#f_summary_chatbot_tutor} 
+### Chatbot tutor {#f_summary_chatbot_tutor}
 
 :::tutor
 
@@ -67,7 +67,7 @@ Please interact with this custom chatbot ([**ChatGPT link here**](https://chatgp
 <script src="../../games/embed.js"></script>
 <iframe data-chapter-games src="../../games/assets/biostats-games/index.html?chapter=17&amp;cards=1" title="Chapter 17 game previews" style="display:block;width:100%;height:600px;border:0;" loading="lazy"></iframe>
 
-## Practice Questions {#f_summary_practice-questions}
+## Practice questions {#f_summary_practice-questions}
 
 
 Try these questions! By using the R environment you can work without leaving this "book". I even pre-loaded all the packages you need! 
@@ -338,7 +338,7 @@ $$d = 1.12$$
 
 
 
-## 📊 Glossary of Terms {#f_summary_glossary-of-terms}
+## 📊 Glossary of terms {#f_summary_glossary-of-terms}
 
 ---
 
@@ -386,7 +386,7 @@ $$F = \frac{\text{MS}_\text{model}}{\text{MS}_\text{error}}$$
 
 :::
 
-## R Packages Introduced  {#f_summaryR_packages-introduced}  
+## R packages introduced {#f_summaryR_packages-introduced}
 
 :::packages
 
@@ -401,7 +401,7 @@ This chapter relies on packages you've already encountered, including:
 
 
 
-## 🛠️ Key R Functions {#f_summary_key-r-functions}
+## 🛠️ Key R functions {#f_summary_key-r-functions}
 
 :::functions
 
@@ -462,7 +462,7 @@ aov(response ~ group, data = dataset) |>
 ---
 
 
-## Additional resources   {#f_summary_additional-resources}
+## Additional resources {#f_summary_additional-resources}
 
 :::learnmore 
 

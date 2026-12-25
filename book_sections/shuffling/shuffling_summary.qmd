@@ -24,11 +24,11 @@ source("../../_plot_style.R")
 
 
 
-Links to: [Summary](#shuffling_summary_chapter-summary). [Chatbot tutor](#shuffling_summary_chatbot_tutor). [Games](#chapter-11-games).  [Questions](#shuffling_summary_practice-questions). [Glossary](#shuffling_summary_glossary-of-terms). [R packages](#shuffling_summaryR_packages_introduced). [R functions](#shuffling_summary_key-r-functions). [More resources](#shuffling_summary_additional-resources).
+Links to: [Summary](#shuffling_summary_chapter-summary). [Chatbot tutor](#shuffling_summary_chatbot_tutor). [Games](#chapter-11-games). [Questions](#shuffling_summary_practice-questions). [Glossary](#shuffling_summary_glossary-of-terms). [R packages](#shuffling_summaryR_packages_introduced). [R functions](#shuffling_summary_key-r-functions). [More resources](#shuffling_summary_additional-resources).
 
 ---
 
-## Chapter summary {#shuffling_summary_chapter-summary}  
+## Chapter summary {#shuffling_summary_chapter-summary}
 
 The null hypothesis is usually something like "the true population parameter of my response variable is the same for all values of my explanatory variable" (i.e. independence). Permutation approximates the null sampling distribution by (1) randomly swapping values of the explanatory variable in our data, (2) calculating a test statistic summarizing the association in this randomly permuted dataset, and (3) repeating this many times to generate a null sampling distribution. We then find a p-value by finding the proportion of this null distribution that is as or more extreme than the observed test statistic. R's [`infer`](https://infer.netlify.app/) package has a bunch of handy tools to make permutation easier! 
 
@@ -39,7 +39,7 @@ The null hypothesis is usually something like "the true population parameter of 
 :::
 
 
-### Chatbot tutor  {#shuffling_summary_chatbot_tutor} 
+### Chatbot tutor {#shuffling_summary_chatbot_tutor}
 
 :::tutor
 
@@ -56,7 +56,7 @@ Please interact with this custom chatbot ([**link to ChatGPT chatbot here**](htt
 <script src="../../games/embed.js"></script>
 <iframe data-chapter-games src="../../games/assets/biostats-games/index.html?chapter=11&amp;cards=1" title="Chapter 11 game previews" style="display:block;width:100%;height:600px;border:0;" loading="lazy"></iframe>
 
-## Practice Questions {#shuffling_summary_practice-questions}
+## Practice questions {#shuffling_summary_practice-questions}
 
 
 Try these questions! By using the R environment you can work without leaving this "book". I even pre-loaded all the packages you need! 
@@ -312,7 +312,7 @@ Explanation: This is a classic example of structured or "blocked" data. Fish wit
 :::
 
 
-## 📊 Glossary of Terms {#shuffling_summary_glossary-of-terms} 
+## 📊 Glossary of terms {#shuffling_summary_glossary-of-terms}
 
 :::glossary
 
@@ -327,7 +327,7 @@ Explanation: This is a classic example of structured or "blocked" data. Fish wit
 
 ---
 
-## R Packages Introduced  {#shuffling_summaryR_packages_introduced}   
+## R packages introduced {#shuffling_summaryR_packages_introduced}
 
 :::packages
 
@@ -337,7 +337,7 @@ There are no new packages, but we continue to use **[`infer`](https://infer.netl
 
 ---
 
-## 🛠️ Key R Functions{#shuffling_summary_key-r-functions}  
+## 🛠️ Key R functions {#shuffling_summary_key-r-functions}
 
  
 :::functions
@@ -361,7 +361,7 @@ There are no new packages, but we continue to use **[`infer`](https://infer.netl
 
 
 
-## Additional resources   {#shuffling_summary_additional-resources}
+## Additional resources {#shuffling_summary_additional-resources}
 
 :::learnmore 
 

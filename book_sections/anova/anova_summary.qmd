@@ -9,7 +9,7 @@ webr:
 ---
 
 
-Links to: [Summary](#anova_summary_chapter-summary). [Chatbot tutor](#anova_summary_chatbot_tutor). [Games](#chapter-18-games).  [Questions](#anova_summary_practice-questions). [Glossary](#anova_summary_glossary-of-terms). [R packages](#anova_summaryR_packages_introduced). [R functions](#anova_summary_key-r-functions). [More resources](#anova_summary_additional-resources).
+Links to: [Summary](#anova_summary_chapter-summary). [Chatbot tutor](#anova_summary_chatbot_tutor). [Games](#chapter-18-games). [Questions](#anova_summary_practice-questions). [Glossary](#anova_summary_glossary-of-terms). [R packages](#anova_summaryR_packages_introduced). [R functions](#anova_summary_key-r-functions). [More resources](#anova_summary_additional-resources).
 
 
 ```{r}
@@ -30,7 +30,7 @@ source("../../_plot_style.R")
 
 
 
-## Chapter summary  {#anova_summary_chapter-summary}  
+## Chapter summary {#anova_summary_chapter-summary}
  
  
 
@@ -47,7 +47,7 @@ include_graphics("../../figs/linear_models/F/anova_joke.jpg")
  
 We previously introduced F and the ANOVA approach as an alternative to the two sample t-test. Here we show its true utility - by testing the single null hypothesis that all samples come from the same statistical population, we avoid the "multiple testing problem." As such, compared to the naive testing of all pairwise differences, the ANOVA approach allows us to fairly test for differences in means among numerous groups. If we reject the null that all groups are equal, we conduct a "post-hoc" test to see which groups differ.
 
-### Chatbot tutor  {#anova_summary_chatbot_tutor} 
+### Chatbot tutor {#anova_summary_chatbot_tutor}
 
 :::tutor
 
@@ -66,7 +66,7 @@ Please interact with this custom chatbot ([**ChatGPT link here**](https://chatgp
 <script src="../../games/embed.js"></script>
 <iframe data-chapter-games src="../../games/assets/biostats-games/index.html?chapter=18&amp;cards=1" title="Chapter 18 game previews" style="display:block;width:100%;height:600px;border:0;" loading="lazy"></iframe>
 
-## Practice Questions {#anova_summary_practice-questions}
+## Practice questions {#anova_summary_practice-questions}
 
 
 Try these questions! By using the R environment you can work without leaving this "book". I even pre-loaded all the packages you need! 
@@ -443,7 +443,7 @@ Let’s hone in on the comparisons with `p.adj` $< 0.05$ (i.e., where we reject 
 
 ---
 
-## 📊 Glossary of Terms {#anova_summary_glossary-of-terms}
+## 📊 Glossary of terms {#anova_summary_glossary-of-terms}
 
 ---
 
@@ -471,7 +471,7 @@ Let’s hone in on the comparisons with `p.adj` $< 0.05$ (i.e., where we reject 
 ---
 
 
-## 📦 R Packages Introduced {#anova_summaryR_packages_introduced}
+## 📦 R packages introduced {#anova_summaryR_packages_introduced}
 
 :::packages
 
@@ -484,7 +484,7 @@ Let’s hone in on the comparisons with `p.adj` $< 0.05$ (i.e., where we reject 
 
 ---
 
-## 🛠️ Key R Functions {#anova_summary_key-r-functions}
+## 🛠️ Key R functions {#anova_summary_key-r-functions}
 
 :::functions
 
@@ -518,7 +518,7 @@ Let’s hone in on the comparisons with `p.adj` $< 0.05$ (i.e., where we reject 
 
 
 
-## Additional resources   {#anova_summary_additional-resources}
+## Additional resources {#anova_summary_additional-resources}
 
 :::learnmore 
 
