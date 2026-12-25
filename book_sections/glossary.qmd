@@ -1,0 +1,276 @@
+# Glossary {.unnumbered #glossary}
+
+<!--
+HOW THIS PAGE WORKS
+
+Each definition lives here and nowhere else. This page, the glossary at the end of
+each chapter, and the pop-ups in the text are all made from it.
+
+To reword a definition, type over it. To add a word, copy this:
+
+## The word
+also: other ways the book writes it, with commas between them
+except: phrases where it means something else
+chapters: 8, 12
+
+What it means.
+
+chapters: the chapters that list the word in their own glossary.
+also, except: leave these out if you don't need them. Plurals with an s are found without your help.
+draft: yes marks a definition that is not in your words yet. Delete that line once it is.
+The words can be in any order here. The page sorts them.
+-->
+
+Here are the words that you can rest your mouse on (or tap) as you read. The numbers show which chapters lean on each word the most.
+
+## Bias
+also: biased, biasing, unbiased
+chapters: 8, 12
+
+A systematic deviation between estimates and true population parameters. You can't fix bias by collecting more data. A larger biased sample just provides more certainty in the wrong answer.
+
+## Cluster sampling
+chapters: 8
+draft: yes
+
+Sampling whole groups of individuals, like every plant in a quadrat. The plants in one quadrat are not independent.
+
+## Confidence interval
+chapters: 9, 15, 16, 19
+
+A range of plausible values for the true population parameter.
+
+## Control group
+chapters: 12
+
+The group that gets a "do nothing" treatment, or a "sham treatment" (a placebo) that is identical to the treatment in every way except the treatment itself.
+
+## Covariate
+chapters: 12, 20
+draft: yes
+
+Another variable that may be associated with the response. We can add it to a model to account for its effect.
+
+## Distribution
+chapters: 5, 14
+draft: yes
+
+The values that a variable takes, and how often each one occurs. A histogram shows the shape of a distribution.
+
+## Double-blind
+also: blind, blinding
+chapters: 8, 12
+
+Neither the participants nor the researchers assessing the outcomes know who is in the treatment group and who is in the control group. This prevents the expectations of either group from influencing the results.
+
+## Effective sample size
+chapters: 8
+
+The number of independent pieces of information you have. With non-independence, this is much smaller than the number of plants you measured.
+
+## Estimate
+also: sample estimate, estimated, estimating, estimation
+chapters: 8, 9, 13, 15
+draft: yes
+
+What we calculate from a sample to learn about a population parameter (e.g. the average petal area of the plants we measured).
+
+## Experiment
+also: experimental study, experimental studies
+chapters: 12
+
+A study in which we change something and see what happens. In a randomized controlled experiment, treatments are randomly assigned to individuals.
+
+## File drawer problem
+also: file drawer
+chapters: 8
+
+Underwhelming results are kept in a drawer somewhere rather than published, so reported results are often overestimated.
+
+## Haphazard sampling
+also: haphazard, convenience sampling, sample of convenience
+chapters: 8
+draft: yes
+
+A non-random design, also called convenience sampling. If you sample this way, be explicit about your method, and consider how it could introduce bias into your results.
+
+## Histogram
+chapters: 2, 5
+
+A plot that bins the x-axis variable into intervals and shows the number of observations in each bin on the y-axis.
+
+## Independent
+also: independence, independently
+chapters: 8, 15, 16
+
+A sample is independent if knowing something about one observation gives you zero information about any other.
+
+## Law of large numbers
+chapters: 8
+
+As the sample size increases, our sample estimate gets closer and closer to the true population parameter.
+
+## Mean
+also: average
+except: this means, that means, which means, means that, does not always mean, not mean, by no means
+chapters: 5, 13, 14
+draft: yes
+
+The most common description of central tendency. Add up all the values, and divide by the number of observations.
+
+## Mixed effects model
+also: mixed effect model, mixed effect
+chapters: X5
+draft: yes
+
+A model that combines fixed and random effects.
+
+## Non-independent
+also: non-independence, non-independently, nonindependent, nonindependence
+chapters: 8, 11, 12
+
+A sample is non-independent if observations are related or clustered. Non-independence generates a false sense of certainty.
+
+## Null hypothesis
+chapters: 10, 11, 17
+
+The hypothesis of "no effect." It argues that any pattern you see in your data is just an illusion created by random chance or sampling error.
+
+## Null hypothesis significance testing
+also: NHST, hypothesis testing
+chapters: 10, 11
+
+A way to determine whether our observations can be reasonably explained by sampling error.
+
+## Observational study
+also: observational studies
+chapters: 12
+
+A study in which we compare things as they already exist in the world. Treatments are not randomly assigned.
+
+## Parameter
+also: population parameter, true parameter, true population parameter
+chapters: 8, 9, 14, 15
+draft: yes
+
+The truth about a population (e.g. the average petal area of all *Clarkia xantiana* plants). We almost never know it, but we estimate it from a sample.
+
+## Population
+chapters: 8, 9
+
+A collection of all individuals of a circumscribed type. Sometimes we think of a population as a process generating our data.
+
+## Precision
+also: precise
+except: the more precise
+chapters: 8, 12, 15, 16
+
+How certain we can be about our estimate -- quantified, for example, by the width of its confidence interval.
+
+## Pseudoreplication
+chapters: 8, 12
+
+The case in which our replicates are not independent. Ignoring pseudoreplication makes our estimate look far more precise than it really is.
+
+## Random assignment
+also: randomly assigned, randomly assign, randomized, randomized study
+chapters: 8, 12
+
+Randomly assigning treatments to individuals in the study, to ensure that the groups are as similar as possible from the start.
+
+## Random effect
+also: random effect model, random effects model
+chapters: X5
+
+A way to treat group-level differences as coming from a shared distribution rather than estimating them individually.
+
+## Random sample
+also: random sampling, sample randomly, sampled randomly, randomly sample, randomly sampled
+except: random sampling error
+chapters: 8
+
+A sample in which every individual in a population has an equal and independent chance of being chosen.
+
+## Sample
+chapters: 8, 9
+
+A subset of a population. We estimate population parameters using a sample from the population.
+
+## Sample size
+chapters: 8, 10, 12, 15
+draft: yes
+
+The number of observations in a sample, often written as $n$. The larger the sample, the less sampling error.
+
+## Sampling
+also: sampled
+chapters: 8
+
+Taking a sample from a population. In an experiment or a coin flip we generate outcomes that had not yet happened, but we can still use the metaphor of sampling.
+
+## Sampling bias
+chapters: 8, 12
+
+A problem in sample collection that makes the sample unrepresentative of the population. It will cause estimates to reliably differ from the population.
+
+## Sampling distribution
+chapters: 8, 9, 10, 11, 14
+
+A histogram of the sample estimates we would get by repeatedly sampling from a population.
+
+## Sampling error
+chapters: 8, 9, 10
+
+The chance deviation between estimates and population parameters. Larger samples can reduce sampling error, but it cannot be avoided.
+
+## Standard deviation
+chapters: 5, 8, 9, 13, 14, 15
+
+How far, on average, data points are from the mean. It is the square root of the variance.
+
+## Standard error
+also: SE
+chapters: 8, 9, 14, 15, 16, 19
+
+The uncertainty in our estimate due to sampling error. It is the standard deviation of the sampling distribution.
+
+## Statistical model
+also: model
+chapters: 12, 13
+
+A mathematical way to describe patterns in data.
+
+## Stratified random sampling
+also: stratified random
+chapters: 8
+
+First split the population into groups, or "strata" (e.g., plants on sunny vs. shady slopes), and then perform a random sample within each group. This ensures that different subgroups are represented.
+
+## Survivorship bias
+chapters: 8
+
+Bias introduced because the individuals we sample are only the "survivors" of some process (e.g. the WWII planes that returned).
+
+## Systematic sampling
+chapters: 8
+draft: yes
+
+Sampling by a fixed rule, e.g. the single plant closest to a transect line every 5 feet. It is one of the best alternatives when you can't get a random sample.
+
+## Treatment
+chapters: 12
+draft: yes
+
+What we change on purpose in an experiment, to see what happens (e.g. giving patients a new medication).
+
+## Uncertainty
+chapters: 8, 9
+draft: yes
+
+How far our estimate could be from the population parameter because of sampling error. The most common summary of uncertainty is the standard error.
+
+## Volunteer bias
+chapters: 8
+draft: yes
+
+A form of sampling bias. People who choose to respond are rarely representative of the entire population. The same principle applies to flowers that are easier to see, and mice that are easier to catch.

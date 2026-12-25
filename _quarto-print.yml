@@ -163,6 +163,7 @@ book:
     - book_sections/interactions/interactions_warnings_and_gotchas.qmd
     - book_sections/interactions/polynomial_regression.qmd
     - book_sections/interactions/interaction_summary.qmd
+    - book_sections/glossary.qmd
 bibliography: ["assets/modeling.bib", "assets/packages.bib"]
 csl: assets/apa-single-spaced.csl
 citeproc: true
@@ -170,6 +171,7 @@ reference-section-title: References
 execute:
   freeze: auto
 filters:
+  - assets/glossary.lua       # before print-book.lua: it fills in the glossaries
   - print/print-book.lua
 format:
   typst:

@@ -550,7 +550,7 @@ function main.Pandoc(doc)
           shift, chapter, section = 1, num, 0
           b.content:remove(1); if b.content[1] and b.content[1].t == "Space" then b.content:remove(1) end
           raw = numbered(b, "#metadata(none) <chapter-end>\n#counter(footnote).update(0)\n#title-qr.update(none)\n#counter(heading).update(" .. (tonumber(num) - 1) .. ")\n")
-        elseif txt:lower():match("^section [ivx]+") then                               -- the opening pages of a part of the book
+        elseif txt:lower():match("^section [ivx]+") or b.identifier == "glossary" then     -- the opening pages of a part of the book; the glossary at the back
           shift, chapter, section = 1, "", 0
           b.content = b.content:map(function(x) if x.t == "Str" and x.text == "SECTION" then x.text = "Section" end; return x end)
           blocks:insert(T("#metadata(none) <chapter-end>\n#counter(footnote).update(0)\n#title-qr.update(none)"))

@@ -1,0 +1,18 @@
+<script>
+// Glossary words: rest the mouse on one, tap it, or tab to an underlined one, and its definition pops up.
+// The definitions come from book_sections/glossary.qmd (assets/glossary.lua puts them on the page).
+window.addEventListener("load", () => {
+  const meanings = document.querySelector("#glossary-meanings"), tap = matchMedia("(hover: none)").matches;
+  if (!meanings || !window.tippy) return;
+  document.querySelectorAll(".glossary-word").forEach(word => tippy(word, {
+    content: () => meanings.querySelector(`[data-word="${word.dataset.word}"]`).innerHTML,
+    allowHTML: true, theme: "quarto glossary", arrow: false, maxWidth: 420, placement: "top-start", offset: [0, 6],
+    trigger: "mouseenter focus click", interactive: true, appendTo: () => document.body,
+    delay: [tap ? 0 : word.classList.contains("first") ? 150 : 450, 100],          // a passing mouse shouldn't set them off
+    aria: { content: "describedby", expanded: false },                              // a screen reader reads the definition out
+    onShow: me => { tippy.hideAll({ exclude: me }); me.reference.classList.add("open"); },
+    onHide: me => me.reference.classList.remove("open")
+  }));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") tippy.hideAll(); });
+});
+</script>

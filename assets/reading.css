@@ -173,7 +173,23 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   #quarto-document-content .phone-toc a { display: block; padding: .4rem 0; text-decoration: none; line-height: 1.3; }
 }
 
-/* ---- 9. Phones ---- */
+/* ---- 9. Glossary words: the definitions are in book_sections/glossary.qmd ---- */
+.glossary-word { cursor: help; text-underline-offset: .2em; }
+.glossary-word.first { text-decoration: underline dotted 1px var(--book-soft); }          /* the first use on a page */
+.glossary-word:is(:hover, .open) { text-decoration: underline dotted 2px var(--book-green); }
+.glossary-word:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; border-radius: 2px; }
+.tippy-box[data-theme~="glossary"] {
+  font-family: var(--book-ui); font-size: .95rem; line-height: 1.42;
+  border: 1px solid var(--book-line); border-left: 4px solid var(--book-green); border-radius: 6px; box-shadow: 0 3px 14px rgba(0, 0, 0, .16);
+}
+.tippy-box[data-theme~="glossary"] .tippy-content { padding: .6rem .85rem; max-height: 42vh; overflow-y: auto; }
+.tippy-box[data-theme~="glossary"] :is(p, li) { font: inherit; margin: 0 0 .4rem; }
+.tippy-box[data-theme~="glossary"] p:last-child { margin: 0; }
+.glossary-entry { scroll-margin-top: 1.5rem; }
+.glossary-chapters { font-family: var(--book-ui); font-size: .85em; color: var(--book-soft); white-space: nowrap; }
+@media print { .glossary-word, .glossary-word.first { text-decoration: none; } }
+
+/* ---- 10. Phones ---- */
 @media (max-width: 767px) {
   #quarto-document-content h1.title { font-size: 1.8rem; }
   #quarto-document-content h2 { font-size: 1.42rem; margin-top: 2.1rem; }
