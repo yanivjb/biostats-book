@@ -126,7 +126,8 @@ library(tidyr)
 
 # `replicate()` runs the code inside it
 # many times (here, 1000 times).
-# We use `simplify = FALSE` so that each result is stored in a list.
+# We use `simplify = FALSE` so that each
+# result is stored in a list.
 set.seed(1) # so you get the same shuffles as me
 structured_perm <- replicate(1000, simplify = FALSE, {
   # The code inside the curly braces is what gets repeated.
@@ -163,7 +164,8 @@ observed_diff <- frogs |>
   group_by(year, treatment) |>
   summarise(mean_hatched = mean(hatched.eggs, na.rm = TRUE),
             .groups = "drop") |>
-  pivot_wider(names_from = treatment, values_from = mean_hatched) |>
+  pivot_wider(names_from = treatment,
+              values_from = mean_hatched) |>
   summarise(diff_in_means = mean(preferred - nonpreferred)) |>
   pull()
 

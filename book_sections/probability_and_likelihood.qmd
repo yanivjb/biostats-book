@@ -512,7 +512,8 @@ ggplot(likelihood_curve, aes(x = proposed_mean, y = log_lik)) +
            fill = "lightgrey",
            alpha = 0.6) +
   geom_line() +
-  geom_vline(xintercept = pull(MLE, proposed_mean), color = "red") +
+  geom_vline(xintercept = pull(MLE, proposed_mean),
+             color = "red") +
   labs(x = "Proposed mean", y = "Log likelihood")
 ```
 

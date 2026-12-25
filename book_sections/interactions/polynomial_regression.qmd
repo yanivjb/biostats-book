@@ -244,7 +244,8 @@ If you look closely at @fig-bmass-separate-quadratics, you can see different cur
 bmass |>
     ggplot(aes(x = Biomass, y = n.species, color = taxon)) +
     geom_point() +
-    labs(x = expression("Productivity (g " * cm^{-2} * "/15 days)"),
+    labs(x =
+           expression("Productivity (g " * cm^{-2} * "/15 days)"),
          y = "Number of species") +
     geom_smooth(method = "lm", formula = y ~ x + I(x^2)) +
     labs(title = "Linear + squared term")+

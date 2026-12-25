@@ -105,8 +105,10 @@ Calculating a bootstrap confidence interval from the bootstrap distribution is p
 ```{r}
 alpha <- .05
 boot_dist |>
-  summarise(lower_cl = quantile(est_prop_hybrid, probs = alpha/2),
-            upper_cl = quantile(est_prop_hybrid, probs = 1-alpha/2))
+  summarise(lower_cl = quantile(est_prop_hybrid,
+                                probs = alpha/2),
+            upper_cl = quantile(est_prop_hybrid,
+                                probs = 1-alpha/2))
 ```
 
 
@@ -135,7 +137,9 @@ boot_dist <- boot_dist |>
                    (est_prop_hybrid > (boot_cis |> unlist())[2])) 
 
 boot_dist |>
-  ggplot(aes(x = est_prop_hybrid, alpha = extreme, fill = extreme))+
+  ggplot(aes(x = est_prop_hybrid,
+             alpha = extreme,
+             fill = extreme))+
   geom_histogram(bins = 50, color= "white")+
   labs(title = "95% bootstrap confidence interval for proportion hybrids at GC",
        x = "Mean proportion hybrid (sample estimate)",

@@ -127,8 +127,10 @@ alpha <- 0.05
 boot_phyb |>
   summarise(est_prop_hybrid = mean(prop_hybrid)) |>
   summarise(standard_error  = sd(est_prop_hybrid ),
-            lower_cl = quantile(est_prop_hybrid, probs = alpha/2),
-            upper_cl = quantile(est_prop_hybrid, probs = 1-alpha/2))
+            lower_cl = quantile(est_prop_hybrid,
+                                probs = alpha/2),
+            upper_cl = quantile(est_prop_hybrid,
+                                probs = 1-alpha/2))
 ```
 
 `r hide("Show the entire pipeline with infer tools")` 

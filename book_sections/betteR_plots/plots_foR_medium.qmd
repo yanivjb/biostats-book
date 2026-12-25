@@ -561,7 +561,8 @@ ggplot(summary_data,
     theme_void() +
     labs(
         title = "Clarkia xantiana Has Larger Petals",
-        subtitle = "Average petal area for two Clarkia subspecies.",
+        subtitle =
+          "Average petal area for two Clarkia subspecies.",
         x = NULL, y = "petal area"     ) +
     # Start with a completely blank theme
     # and add back only what we need

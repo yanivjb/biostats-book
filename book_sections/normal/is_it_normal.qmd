@@ -101,7 +101,8 @@ gc_rils |>
   geom_qq_line()+
   labs(x = "Theoretical quantiles",
        y = "Observed petal area",
-       title = "Normal QQ plot of petal area among parviflora RILs")
+       title =
+         "Normal QQ plot of petal area among parviflora RILs")
 ```
 
 :::aside

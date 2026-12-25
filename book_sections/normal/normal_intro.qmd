@@ -86,7 +86,8 @@ ggplot(gc_rils, aes(x = log10_petal_area_mm))+
                            mean = gc_rils_mean_log10_petal_area ,
                            sd = gc_rils_sd_log10_petal_area) },
       color = "red", linewidth = 1, xlim = c(1.45,2.1))+
-  labs(x = expression(paste("log"[10], " petal area (", mm^2, ")")),
+  labs(x =
+         expression(paste("log"[10], " petal area (", mm^2, ")")),
        y = "count")
 ```
 

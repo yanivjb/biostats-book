@@ -257,13 +257,16 @@ rils |>
 ```{r}
 #| eval: false
 #| code-fold: true
-ggplot(rils,
-       aes(x = petal_color, y = prop_hybrid, color = petal_color)) +
+ggplot(rils, aes(x = petal_color,
+                 y = prop_hybrid,
+                 color = petal_color)) +
   geom_jitter(height = .025, width = .2, alpha = .4) +
   facet_wrap(~location, nrow = 1) +
   stat_lm_means(interaction = FALSE, color = "black")
 
-ggplot(rils, aes(x = location, y = prop_hybrid, color = location)) +
+ggplot(rils, aes(x = location,
+                 y = prop_hybrid,
+                 color = location)) +
   geom_jitter(height = .025, width = .2, alpha = .4) +
   facet_wrap(~petal_color, nrow = 1) +
   stat_lm_means(interaction = FALSE, color = "black")
