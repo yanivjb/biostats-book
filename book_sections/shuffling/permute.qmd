@@ -115,8 +115,9 @@ one_perm|>ungroup()|>rename(perm_treatment= treatment)|> select(-replicate)|>
 In this permuted dataset we see a test statistic of:  
 
 ```{r}
-one_perm |> 
-  calculate(stat = "diff in means", order = c("preferred","nonpreferred"))
+one_perm |>
+  calculate(stat = "diff in means",
+            order = c("preferred","nonpreferred"))
 ```
 
 This represents one draw from the permuted (null) distribution. Now we do this a bunch to find the sampling distribution and calculate a p-value!
@@ -142,7 +143,8 @@ many_perms <- frogs |>
   specify(hatched.eggs ~ treatment)   |>
   hypothesize(null = "independence")  |>
   generate(reps = 5000, type = "permute")|>
-  calculate(stat = "diff in means", order = c("preferred","nonpreferred"))
+  calculate(stat = "diff in means",
+            order = c("preferred","nonpreferred"))
 ```
 
 
@@ -198,7 +200,9 @@ many_perms |>
 
 
 ```{r}
-get_p_value(x = many_perms, obs_stat = -68.82, direction = "two-sided")
+get_p_value(x = many_perms,
+            obs_stat = -68.82,
+            direction = "two-sided")
 ```    
 
 

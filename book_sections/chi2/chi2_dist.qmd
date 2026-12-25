@@ -177,19 +177,34 @@ library(patchwork)
 chi2_per_sample<- read_csv( "../../data/chi2_for_sim.csv")
 
 plot_a <- ggplot(chi2_per_sample, aes(x = chi2))+
-  geom_histogram(color = "black", bins = 25, aes(y = ..density..), fill = "azure1")+
-  labs(x = expression(chi^2), y ="probability", title = expression(chi^2~~~df==9) )+
- stat_function(fun = dchisq, args = list(df = 9), color = "red", linewidth =1.2,alpha = .4) 
+  geom_histogram(color = "black",
+                 bins = 25,
+                 aes(y = ..density..),
+                 fill = "azure1")+
+  labs(x = expression(chi^2),
+       y ="probability",
+       title = expression(chi^2~~~df==9) )+
+ stat_function(fun = dchisq,
+               args = list(df = 9),
+               color = "red",
+               linewidth =1.2,
+               alpha = .4)
 
 
 
 
 plot_b <- chi2_per_sample|>arrange(chi2)|>
     mutate(pval = rank(-chi2) / max(rank(-chi2)))|>
-    ggplot(aes(x = chi2, y= pval))+ 
-    labs(x = expression(chi^2), y ="p-value", title = expression(chi^2~~~df==9) )+
+    ggplot(aes(x = chi2, y= pval))+
+    labs(x = expression(chi^2),
+         y ="p-value",
+         title = expression(chi^2~~~df==9) )+
     geom_line(linewidth = 1)+
-geom_line(data = tibble(chi2 = seq(0,46,.01), pval = pchisq(chi2,9,lower.tail = FALSE)), color = "red", alpha = .3,linewidth = 1.5)
+geom_line(data = tibble(chi2 = seq(0,46,.01),
+                        pval = pchisq(chi2,9,lower.tail = FALSE)),
+          color = "red",
+          alpha = .3,
+          linewidth = 1.5)
 
 plot_a +plot_b+plot_annotation(tag_levels = "A")
 ```
@@ -204,9 +219,11 @@ In our case, the expected proportions were all the same, so we actually didn't e
 
 
 ```{r}
-number_data<- tibble(number = 1:10, 
+number_data<- tibble(number = 1:10,
                     times_picked= c(1,4,6,3,3,8,7,3,3,3),
-                    expected_proportion = c(0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1))
+                    expected_proportion = c(0.1, 0.1, 0.1, 0.1,
+                                            0.1, 0.1, 0.1, 0.1,
+                                            0.1, 0.1))
 
 chisq.test(x = pull(number_data, times_picked),
            p=  pull(number_data, expected_proportion))
@@ -276,11 +293,17 @@ all_perms_table_chi2 <- read_csv( "../../data/chi2_for_perm.csv")
 
 all_perms_table_chi2|>arrange(chi2)|>
     mutate(pval = rank(-chi2) / max(rank(-chi2)))|>
-    ggplot(aes(x = chi2, y= pval))+ 
-    labs(x = expression(chi^2), y ="p-value", title = expression(chi^2~~~df==1) )+
+    ggplot(aes(x = chi2, y= pval))+
+    labs(x = expression(chi^2),
+         y ="p-value",
+         title = expression(chi^2~~~df==1) )+
   geom_step(linewidth = 1, lty =2, alpha = .5)+
     geom_point()+
-geom_line(data = tibble(chi2 = seq(0,11,.01), pval = pchisq(chi2,1,lower.tail = FALSE)), color = "red", alpha = .3,linewidth = 1.5)
+geom_line(data = tibble(chi2 = seq(0,11,.01),
+                        pval = pchisq(chi2,1,lower.tail = FALSE)),
+          color = "red",
+          alpha = .3,
+          linewidth = 1.5)
 
 
 ```

@@ -79,7 +79,8 @@ Let's revisit our examination of the case when the null is false but the differe
 #| message: false
 #| warning: false
 library(presize)
-prec_meandiff(delta = .2, sd1 = 1,  n1 = 270, r = 1)                                         |> as_tibble()
+prec_meandiff(delta = .2, sd1 = 1,  n1 = 270, r = 1) |>
+  as_tibble()
 ```
 
 --- 

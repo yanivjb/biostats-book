@@ -215,7 +215,9 @@ species_means
 ```
 
 ```{r}
-emmeans::contrast(species_means, method = "pairwise", adjust = "tukey")
+emmeans::contrast(species_means,
+                  method = "pairwise",
+                  adjust = "tukey")
 ```
 
 :::exercises

@@ -159,20 +159,24 @@ a<- ggplot(msleep, aes(bodywt, brainwt, label = name)) +
     geom_point(na.rm = TRUE) +
     scale_x_log10(
         breaks = scales::trans_breaks("log10", function(x) 10^x),
-        labels = scales::trans_format("log10", scales::math_format(10^.x))
+        labels = scales::trans_format("log10",
+                                      scales::math_format(10^.x))
     ) +
     scale_y_log10(
         breaks = scales::trans_breaks("log10", function(x) 10^x),
-        labels = scales::trans_format("log10", scales::math_format(10^.x))
-    )  
+        labels = scales::trans_format("log10",
+                                      scales::math_format(10^.x))
+    )
 
 
-b <- a + 
-  annotation_logticks() + 
-  labs(title = "Mammalian brain weight as a function of body weight", 
+b <- a +
+  annotation_logticks() +
+  labs(title =
+         "Mammalian brain weight as a function of body weight",
        subtitle = "Both axes are plotted on a log10 scale.")
 
-a <- a + labs(title = "Mammalian brain weight as a function of body weight",
+a <- a + labs(title =
+                "Mammalian brain weight as a function of body weight",
               subtitle = " ")
 
 a+b

@@ -155,17 +155,25 @@ $n_\text{pairs} = \binom{n}{2} = \frac{n (n-1)}{2}$, and the experiment-wise fal
 #| fig-alt: "The relationship between the number of groups (x-axis) and the probability of at least one false positive (y-axis). The curve begins near 0 when there are only two groups and rises steeply as the number of groups increases, illustrating how the overall false positive rate inflates as more pairwise tests are performed."
 #| fig-width: 3
 
-comparisons <- tibble(n_groups= 2:15)|>
-    mutate(n_comparisons = choose(n_groups,2),
-           experiment_alpha = 1-.95^n_comparisons)
+comparisons <-
+  tibble(n_groups= 2:15)|>
+  mutate(n_comparisons =
+           choose(n_groups,2),
+         experiment_alpha =
+           1-.95^n_comparisons)
 
-ggplot(comparisons, aes(x = n_groups,  y =experiment_alpha))+
+ggplot(comparisons,
+       aes(x = n_groups,
+           y =experiment_alpha))+
     geom_point()+
     geom_line(linetype = 3)+
-    labs(x = "# groups",
-         y = "P(≥ 1 false positive)", 
-         title ="The multiple testing problem")+
-    scale_x_continuous(breaks = seq(2,14,2))
+    labs(
+      x = "# groups",
+      y = "P(≥ 1 false positive)",
+      title =
+       "The multiple testing problem")+
+    scale_x_continuous(
+      breaks = seq(2,14,2))
 
 ```
 

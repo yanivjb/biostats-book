@@ -122,14 +122,15 @@ qq_clarkia_hz <- clarkia_hz|>
     geom_qq()+
     geom_qq_line()+
     facet_wrap(~site, scales = "free_y", nrow = 1)
-    
+
 hist_clarkia_hz <- clarkia_hz|>
     ggplot(aes(x = admix_proportion))+
     geom_histogram( bins = 10, color = "white")+
     scale_x_continuous(n.breaks = 3)+
     facet_wrap(~site, nrow = 1, scales = "free_y")
 
-qq_clarkia_hz / hist_clarkia_hz + plot_annotation( tag_levels = "A" )
+qq_clarkia_hz / hist_clarkia_hz +
+  plot_annotation( tag_levels = "A" )
 ```
 
 ---

@@ -32,13 +32,22 @@ ril_data <- readr::read_csv(ril_link) |>
 #| code-summary: "Code for selecting data from a few columns from RILs planted at GC"
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
-  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
-                                          .default = growth_rate),  
+  dplyr::mutate(growth_rate =
+                  case_when(growth_rate =="1.8O" ~ "1.80",
+                            .default = growth_rate),
                 growth_rate = as.numeric(growth_rate),
                 visited = mean_visits > 0)
 gc_rils <- ril_data |>
-  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))|>
-  select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm )
+  filter(location == "GC",
+         !is.na(prop_hybrid),
+         ! is.na(mean_visits))|>
+  select(petal_color,
+         petal_area_mm,
+         num_hybrid,
+         offspring_genotyped,
+         prop_hybrid,
+         mean_visits ,
+         asd_mm )
 library(ggthemes)
 ```
 
@@ -239,7 +248,8 @@ We find the sum of squares by summing these values, and then use this to find th
 gc_rils |>
   filter(!is.na(petal_area_mm))|>
   summarise(mean_petal_area = mean(petal_area_mm),
-            ss_petal_area = sum((petal_area_mm - mean_petal_area)^2),
+            ss_petal_area = sum((petal_area_mm -
+                                   mean_petal_area)^2),
             var_petal_area = ss_petal_area / (n()-1),
             sd_petal_area = sqrt(var_petal_area),
             CV_petal_area = sd_petal_area / mean_petal_area )

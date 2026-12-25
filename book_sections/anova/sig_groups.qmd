@@ -81,7 +81,8 @@ library(ggforce)
 hz_summary <-clarkia_hz |>
   group_by(site)|>
   summarise(mean_admix_proportion = mean(admix_proportion ),
-            mean_plus_two_sd = mean_admix_proportion + 2*sd(admix_proportion))|>
+            mean_plus_two_sd = mean_admix_proportion +
+                               2*sd(admix_proportion))|>
   mutate(sig_group = case_when(site %in% c("SR","SM")~"a",
                                site %in% c("S22","S6")~"b"))
 

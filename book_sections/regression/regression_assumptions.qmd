@@ -44,11 +44,16 @@ source("../../_plot_style.R")
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 gc_rils <- readr::read_csv(ril_link) |>
   dplyr::mutate(visited = mean_visits > 0) |>
-  filter(location == "GC", !is.na(prop_hybrid), ! is.na(petal_area_mm))|>
+  filter(location == "GC",
+         !is.na(prop_hybrid),
+         ! is.na(petal_area_mm))|>
   dplyr::select(ril, location, prop_hybrid, petal_area_mm)|>
-  mutate(petal_area_quartile = cut( petal_area_mm,
-                                    breaks = quantile(petal_area_mm, probs = seq(0, 1, 0.25), na.rm = TRUE),
-                                    include.lowest = TRUE))
+  mutate(petal_area_quartile =
+           cut(petal_area_mm,
+               breaks = quantile(petal_area_mm,
+                                 probs = seq(0, 1, 0.25),
+                                 na.rm = TRUE),
+               include.lowest = TRUE))
 ```
 
 ---
@@ -245,9 +250,10 @@ The Scale-Location plot (@fig-scale_loc) shows the fitted value, $\hat{Y_i}$, on
 #| warning: false
 #| eval: false
 # Code for Scale-Location plot
-ggplot(augmented_hybrid_lm,  aes(x = .fitted, y = sqrt(abs(.std.resid)))) +
+ggplot(augmented_hybrid_lm,
+       aes(x = .fitted, y = sqrt(abs(.std.resid)))) +
   geom_point()+
-  geom_smooth(se = FALSE) 
+  geom_smooth(se = FALSE)
 ```
 
 

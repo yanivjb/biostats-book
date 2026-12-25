@@ -100,13 +100,15 @@ mean_lines <- plot_dat |>
 
 # --- (C) Total deviation ---
 c <- ggplot(plot_dat,
-            aes(x = as.numeric(id), y = admix_proportion, color = site)) +
+            aes(x = as.numeric(id),
+                y = admix_proportion,
+                color = site)) +
   geom_point(alpha = 0.7) +
   geom_hline(aes(yintercept = mean_admix)) +
   labs(title = "  (C) Total deviation",
        color = "Site",
        y = "Admixture proportion") +
-  geom_segment(aes(xend = as.numeric(id), 
+  geom_segment(aes(xend = as.numeric(id),
                    yend = mean_admix),
                color = "black", alpha = 0.5, linewidth = 0.5) +
   theme(axis.title.x = element_blank(),
@@ -115,14 +117,19 @@ c <- ggplot(plot_dat,
 
 # --- (A) Model deviation ---
 a <- ggplot(plot_dat,
-            aes(x = as.numeric(id), y = admix_proportion, color = site)) +
+            aes(x = as.numeric(id),
+                y = admix_proportion,
+                color = site)) +
   geom_point(alpha = 0.7) +
   geom_hline(aes(yintercept = mean_admix)) +
   # deviation lines
-  geom_segment(aes(xend = as.numeric(id), y = .fitted, yend = mean_admix),
+  geom_segment(aes(xend = as.numeric(id),
+                   y = .fitted,
+                   yend = mean_admix),
                color = "black", alpha = 0.5, linewidth = 0.5) +
   # fitted line
-  geom_line(aes(y = .fitted), linewidth = 1.2, show.legend = FALSE) +
+  geom_line(aes(y = .fitted),
+            linewidth = 1.2, show.legend = FALSE) +
   # horizontal group means
   geom_segment(data = mean_lines,
                aes(x = xstart, xend = xend,
@@ -138,20 +145,25 @@ a <- ggplot(plot_dat,
 
 # --- (B) Error deviation ---
 b <- ggplot(plot_dat,
-            aes(x = as.numeric(id), y = admix_proportion, color = site)) +
+            aes(x = as.numeric(id),
+                y = admix_proportion,
+                color = site)) +
   geom_point(alpha = 0.7) +
   geom_hline(aes(yintercept = mean_admix)) +
   # deviation lines to fitted
   geom_segment(aes(xend = as.numeric(id), yend = .fitted),
                color = "black", alpha = 0.5, linewidth = 0.5) +
   # fitted line
-  geom_line(aes(y = .fitted), linewidth = 1.2, show.legend = FALSE) +
+  geom_line(aes(y = .fitted),
+            linewidth = 1.2, show.legend = FALSE) +
   # horizontal group means
   geom_segment(data = mean_lines,
                aes(x = xstart, xend = xend,
                    y = mean_val, yend = mean_val,
                    color = site),
-               linewidth = 1.2, inherit.aes = FALSE, show.legend = FALSE) +
+               linewidth = 1.2,
+               inherit.aes = FALSE,
+               show.legend = FALSE) +
   labs(title = "(B) Error (residual) deviation =",
        color = "Site",
        y = "Admixture proportion")  +
@@ -166,7 +178,8 @@ b <- ggplot(plot_dat,
   plot_layout(guides = "collect",
               axis_titles = "collect",
               axes = "collect_y") &
-  theme(legend.position = "bottom", plot.title = element_text(size = rel(.88)))
+  theme(legend.position = "bottom",
+        plot.title = element_text(size = rel(.88)))
 
 ```
 
@@ -213,7 +226,10 @@ anova_results <- ss_site_model |>
   mutate(ms_model =  ss_model / (n_groups - 1),
          ms_error =  ss_error / (n - n_groups),
          F_value   =  ms_model / ms_error,
-         p_value  = pf(F_value , n_groups - 1, n - n_groups, lower.tail = FALSE))
+         p_value  = pf(F_value ,
+                       n_groups - 1,
+                       n - n_groups,
+                       lower.tail = FALSE))
 ```
 
 ```{r}

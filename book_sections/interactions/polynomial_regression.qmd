@@ -69,13 +69,19 @@ To investigate these questions,  @chase2002 collected data on the number of plan
 link <- "https://raw.githubusercontent.com/yanivjb/biostats-book-data/refs/heads/main/speciesXproductivity"
 bmass <- read_csv(link)
 bmass |>
-    ggplot(aes(x = Biomass, y = n.species, color = taxon)) +
+    ggplot(aes(x = Biomass,
+               y = n.species,
+               color = taxon)) +
     geom_point() +
-    labs(x = expression("Productivity (g " * cm^{-2} * "/15 days)"),
-         y = "Number of species") +
+    labs(
+        x = expression(
+            "Productivity (g " * cm^{-2} * "/15 days)"),
+        y = "Number of species") +
     geom_lm_smooth(method = "lm") +
     labs(title = "Linear term")+
-    facet_wrap(~taxon, ncol = 1, scales = "free_y")+
+    facet_wrap(~taxon,
+               ncol = 1,
+               scales = "free_y")+
     theme(legend.position = "none")
 
 ```
@@ -257,7 +263,20 @@ We evaluate significance with Type II sums of squares, adjusting for the others 
 
 
 ```{r}
- lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass) |> Anova() |> tidy()|> rename("F value"  =  statistic , "Pr(>F)" = p.value)  |> mutate(`Pr(>F)` = format_scientific(`Pr(>F)`)) |> mutate(`F value` = round(`F value`, digits = 2))|> mutate(sumsq = round(sumsq, digits = 2))|>kable(escape = FALSE)
+#| eval: false
+lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass) |> Anova()
+```
+
+```{r}
+#| echo: false
+lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass) |>
+  Anova() |>
+  tidy()|>
+  rename("F value"  =  statistic , "Pr(>F)" = p.value)  |>
+  mutate(`Pr(>F)` = format_scientific(`Pr(>F)`)) |>
+  mutate(`F value` = round(`F value`, digits = 2))|>
+  mutate(sumsq = round(sumsq, digits = 2))|>
+  kable(escape = FALSE)
 ```
 
 
@@ -268,7 +287,8 @@ A small p-value for `I(Biomass^2)` provides evidence that the relationship is cu
 - *ANSWER: The linear and squared terms work together to describe the curve.* So, this means that having a linear term (representing the "instantaneous slope" at zero productivity) improves the model, not that there is a linear increase. For this reason, I sometimes prefer to evaluate the significance of both linear and squared terms at once with the [`poly()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/poly.html) function. Here, the 2 means we want the linear and 2nd order (i.e. squared) term, and the `raw = TRUE` means that it will give us coefficients in the scale of our linear model (if we ask for them).   
 
 ```{r}
-lm(n.species ~ taxon + poly(Biomass ,2, raw = TRUE), bmass) |> Anova()
+lm(n.species ~ taxon + poly(Biomass ,2, raw = TRUE), bmass) |>
+  Anova()
 ```
 
 

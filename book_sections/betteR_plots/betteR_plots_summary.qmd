@@ -79,7 +79,8 @@ library(ggplot2)
 library(palmerpenguins)
 
 # The base plot we will improve upon
-base_plot <- ggplot(penguins, aes(x = species, y = flipper_length_mm)) +
+base_plot <- ggplot(penguins,
+                    aes(x = species, y = flipper_length_mm)) +
   geom_point()
 
 base_plot
@@ -144,7 +145,11 @@ Add a `.na_rm =TRUE` to ignore NA values and  `.desc = TRUE` to go from greatest
 library(forcats)
 
 penguins |>
-  mutate(species = fct_reorder(species, flipper_length_mm, median, .na_rm =TRUE, .desc = TRUE))|> 
+  mutate(species = fct_reorder(species,
+                               flipper_length_mm,
+                               median,
+                               .na_rm =TRUE,
+                               .desc = TRUE))|>
   ggplot(aes(x = species, y = flipper_length_mm)) +
   geom_jitter(width = 0.2, height = 0)
 ```

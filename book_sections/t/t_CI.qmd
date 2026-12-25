@@ -43,7 +43,9 @@ library(dplyr)
 range_shift_file <- "https://whitlockschluter3e.zoology.ubc.ca/Data/chapter11/chap11q01RangeShiftsWithClimateChange.csv"
 range_shift <- read_csv(range_shift_file) |>
   mutate(uphill = elevationalRangeShift > 0)|>
-  separate(taxonAndLocation, into = c("taxon", "location"), sep = "_")
+  separate(taxonAndLocation,
+           into = c("taxon", "location"),
+           sep = "_")
 ```
 
 
@@ -361,7 +363,9 @@ library(ggplot2)
 library(Hmisc)
 ggplot(range_shift, aes(x = 0, y =elevationalRangeShift))+
     geom_jitter()+
-    stat_summary(fun.data = "mean_cl_normal", geom = "errorbar", width = .2)+
+    stat_summary(fun.data = "mean_cl_normal",
+                 geom = "errorbar",
+                 width = .2)+
     scale_x_continuous(limits = c(-1,1))
 ```
 

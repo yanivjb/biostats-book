@@ -2734,7 +2734,7 @@
   goal: Decide whether a relationship is curved
   why: Same function as in Section 20.5.
 - in: polynomial_regression
-  find: 'lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass) |> Anova()'
+  find: 'lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass) |> Anova() |> tidy()'
   title: Testing the squared term
   print: result
   run: 'lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass) |> Anova() |> tidy() |> kable()'
@@ -2743,6 +2743,9 @@
   goal: Decide whether a relationship is curved
   why: The squared term has its own row.
   caption: 'ANOVA table for the model with a squared term.'
+- in: polynomial_regression
+  find: 'lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass) |> Anova()'
+  print: skip
 - in: polynomial_regression
   find: 'lm(n.species ~ Biomass + taxon, bmass)'
   title: The straight-line model

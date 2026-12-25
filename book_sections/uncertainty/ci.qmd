@@ -229,7 +229,8 @@ ggplot(ril_data |> filter(location == "GC"),
 #| label: fig-CIall
 #| fig-cap: "Raw data with means and bootstrap confidence intervals for the proportion of hybrid offspring at four different locations. For each location, the black point represents the mean, and the vertical black error bar represents the 95% bootstrap confidence interval."
 #| fig-alt:  "A plot comparing the distribution of 'prop_hybrid' across four locations: GC, LB, SR, and US. For each location, translucent colored dots show the individual data points. Overlaid on the raw data for each group is a black point showing the mean and a vertical black error bar showing the 95 percent confidence interval. The LB site has the highest mean and widest confidence interval."
-ggplot(ril_data, aes(x = location, y =prop_hybrid, color = location))+
+ggplot(ril_data,
+       aes(x = location, y =prop_hybrid, color = location))+
   geom_jitter(height = 0, width = .2, alpha = .6)+
   # THIS IS WHERE WE ADD BOOTSTRAP CONFIDENCE INTERVALS
   stat_summary(fun.data = "mean_cl_boot", colour = "black")+

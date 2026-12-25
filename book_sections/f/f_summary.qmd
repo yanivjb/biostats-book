@@ -164,9 +164,12 @@ clarkia_s22_hz <- read_csv(hz_link)|>
 hz_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
 
 
-clarkia_s22_hz <- read_csv(hz_link)|> 
+clarkia_s22_hz <- read_csv(hz_link)|>
   rename(admix_proportion = `cutoff0.9`) |>
-  filter(!is.na(admix_proportion), !is.na(petal_color), subsp=="P", site == "S22")|>
+  filter(!is.na(admix_proportion),
+         !is.na(petal_color),
+         subsp=="P",
+         site == "S22")|>
   clean_names() |>
   mutate(tmp = as.numeric(factor(petal_color)) + admix_proportion,
          id = as.factor(id),
@@ -190,18 +193,23 @@ glimpse(clarkia_s22_hz)
 `r hide("Code")`
 
 ```{r}
-#  Group the dataset by petal color, then calculate the mean admixture proportion for each group
-mean_admix_by_petal_color <- clarkia_s22_hz |> 
-  group_by(petal_color) |>                     # group data into pink vs white flowers
-  summarise(mean_admix = mean(admix_proportion))  # calculate mean admixture proportion per group
+#  Group the dataset by petal color, then calculate the mean
+#  admixture proportion for each group
+mean_admix_by_petal_color <- clarkia_s22_hz |>
+  # group data into pink vs white flowers
+  group_by(petal_color) |>
+  # calculate mean admixture proportion per group
+  summarise(mean_admix = mean(admix_proportion))
 
 
 mean_admix_by_petal_color #  View the resulting summary table
 
-#  Calculate the difference in mean admixture proportion between the two petal colors
-# `diff()` takes the second value minus the first value of `mean_admix`
+#  Calculate the difference in mean admixture
+#  proportion between the two petal colors
+# `diff()` takes the second value minus
+# the first value of `mean_admix`
 # (Order depends on how petal_color is sorted in the data!)
-mean_admix_by_petal_color |> 
+mean_admix_by_petal_color |>
   summarise(diff_admix = diff(mean_admix))
 ```
 

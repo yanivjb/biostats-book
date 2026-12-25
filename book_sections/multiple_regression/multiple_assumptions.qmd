@@ -27,7 +27,12 @@ source("../../_plot_style.R")
 #| code-summary: "Loading and cleaning data"
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 rils <- readr::read_csv(ril_link) |>
-  dplyr::select( ril, prop_hybrid, petal_area_mm, asd_mm, location, petal_color)|>
+  dplyr::select( ril,
+                prop_hybrid,
+                petal_area_mm,
+                asd_mm,
+                location,
+                petal_color)|>
   na.omit()
 ```
 

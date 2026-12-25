@@ -37,12 +37,15 @@ source("../../_plot_style.R")
 #| code-summary: "Loading and processing data"
 
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
-SR_visits <- readr::read_csv(ril_link) |>
-    dplyr::rename(visits = mean_visits)  |>
+SR_visits <-
+  readr::read_csv(ril_link) |>
+    dplyr::rename(visits =
+                    mean_visits) |>
     dplyr::filter(location == "SR",
                   !is.na(petal_color),
-                  !is.na(visits))        |>
-    dplyr::select(petal_color, visits)
+                  !is.na(visits)) |>
+    dplyr::select(petal_color,
+                  visits)
 ```
 
 ---

@@ -106,13 +106,15 @@ ril_data <-  read_csv(ril_link) |>
   filter(!is.na(prop_hybrid), !is.na(petal_color))|>
   select(location, prop_hybrid, petal_color)
 
-ril_data |> 
+ril_data |>
     filter((location == "US" & petal_color == "pink")|
                (location == "LB" & petal_color == "white"))|>
     ggplot(aes(x = petal_color, y = prop_hybrid))+
     stat_summary(fun = "mean", geom = "bar", alpha = .4)+
     geom_jitter(width = .24, height = 0)+
-    stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = .2)
+    stat_summary(fun.data = mean_cl_boot,
+                 geom = "errorbar",
+                 width = .2)
 ```
 
 ```{r}

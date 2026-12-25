@@ -358,12 +358,13 @@ To address these issues, we usually sum the logs of each likelihood. Remember th
 ```{r}
 #| results: hold
 # Expressively
-dnorm(x = 0.01, mean = 0, sd = 1, log = TRUE)   + 
-  dnorm(x = 0.07, mean = 0, sd = 1, log = TRUE) + 
+dnorm(x = 0.01, mean = 0, sd = 1, log = TRUE)   +
+  dnorm(x = 0.07, mean = 0, sd = 1, log = TRUE) +
   dnorm(x = 2.20, mean = 0, sd = 1, log = TRUE)
 
-# A more compact way to get the same answer: 
-# dnorm(x = c(0.01, 0.07, 2.20), mean = 0, sd = 1, log = TRUE) |>  sum()
+# A more compact way to get the same answer:
+# dnorm(x = c(0.01, 0.07, 2.20), mean = 0, sd = 1, log = TRUE) |>
+#   sum()
 ```
 
 Reassuringly, $\ln(0.00563186) =$  `r log(0.00563186)`, and similarly $e^{-5.179316} =$ `r exp(-5.179316)` 
@@ -376,12 +377,16 @@ We can consider a range of plausible parameter values and calculate the (log) li
 
 ```{r, fig.height=2.5, fig.width=5, message=FALSE}
 obs            <- c(0.01, 0.07, 2.2)    # our observations
-proposed_means <- seq(-1, 2, .001)      # proposing means from -1 to 2 in 0.001 increments
+# proposing means from -1 to 2 in 0.001 increments
+proposed_means <- seq(-1, 2, .001)
 
 likelihood_curve <- tibble(proposed_mean = proposed_means)|>
   group_by(proposed_mean)|>
   # find the loglikelihood of each proposed "model"
-  mutate(log_lik = sum(dnorm(x = obs, mean = proposed_mean , sd = 1, log = TRUE)))|>
+  mutate(log_lik = sum(dnorm(x = obs,
+                             mean = proposed_mean ,
+                             sd = 1,
+                             log = TRUE)))|>
   ungroup()
 ```
 
@@ -499,8 +504,13 @@ We can now build on @fig-loglik-profile by marking the MLE (red line) and the 95
 #| fig-width: 4
 #| fig-height: 2.5
 ggplot(likelihood_curve, aes(x = proposed_mean, y = log_lik)) +
-  annotate("rect", xmin = min(CI$CI), xmax = max(CI$CI),
-           ymin = -Inf, ymax = Inf, fill = "lightgrey", alpha = 0.6) +
+  annotate("rect",
+           xmin = min(CI$CI),
+           xmax = max(CI$CI),
+           ymin = -Inf,
+           ymax = Inf,
+           fill = "lightgrey",
+           alpha = 0.6) +
   geom_line() +
   geom_vline(xintercept = pull(MLE, proposed_mean), color = "red") +
   labs(x = "Proposed mean", y = "Log likelihood")
@@ -536,7 +546,8 @@ c(D = D, p_val = p_val) |> round(digits = 3) |> data.frame() |> t() |> data.fram
 How does this compare to the z-test and t-test? Because we assumed $\sigma$ is known, the LRT here is *exactly* the z-test. In fact, $D = z^2$, so the p-values are identical!!!!
 
 ```{r}
-z       <- (mean(obs) - 0) / (1 / sqrt(length(obs)))   # sigma = 1, n = 3
+# sigma = 1, n = 3
+z       <- (mean(obs) - 0) / (1 / sqrt(length(obs)))
 z_p_val <- 2 * pnorm(abs(z), lower.tail = FALSE)
 
 c(D = D, z_squared = z^2, LRT_p = p_val, z_p = z_p_val) |> round(3)
@@ -576,8 +587,19 @@ ggplot(range_shift, aes(x = x, y = elevationalRangeShift))+
 We could conduct a one sample t-test of the null hypothesis that there has been zero net change on average: 
 
 ```{r}
+#| eval: false
 lm(elevationalRangeShift ~ 1, data = range_shift) |>
-  tidy()                                                                                                                                                                           |> mutate(p.value = p.value* 10^8)%>%mutate_at(2:5, round, digits = 2) %>% mutate(p.value = paste(p.value,"x 10^-8"))|> gt()
+  tidy()
+```
+
+```{r}
+#| echo: false
+lm(elevationalRangeShift ~ 1, data = range_shift) |>
+  tidy() |>
+  mutate(p.value = p.value* 10^8)%>%
+  mutate_at(2:5, round, digits = 2) %>%
+  mutate(p.value = paste(p.value,"x 10^-8"))|>
+  gt()
 ```
 
 
@@ -619,12 +641,13 @@ n              <- length(observations)
 proposed_means <- seq(-100,200,.01)
 
 # Make likelihood profile
-log_lik_uphill <- tibble(mu = proposed_means)|>         # Step 1 
-  group_by(mu)|>                                        # R stuff to make sure we only work within a parameter
-  mutate(sigma   = sqrt(sum((observations-mu)^2) / n) ,  # Step 2: Find the standard deviation  
-         log_lik = dnorm(x = observations,               # Step 3: Find the 
-                         mean = mu,                      #    log-likelihood
-                         sd = sigma,                     #    if each data 
+log_lik_uphill <- tibble(mu = proposed_means)|>         # Step 1
+  # R stuff to make sure we only work within a parameter
+  group_by(mu)|>
+  mutate(sigma   = sqrt(sum((observations-mu)^2) / n) , # Step 2: Find the standard deviation
+         log_lik = dnorm(x = observations,              # Step 3: Find the
+                         mean = mu,                     #    log-likelihood
+                         sd = sigma,                    #    if each data
                          log= TRUE)|>                   #    point
            sum())                 |>                    # Step 4: Sum the log-likelihoods
   ungroup()
@@ -708,8 +731,13 @@ Now we can plot our likelihood profile, noting our MLE (in red) and 95% confiden
 #| code-fold: true
 #| code-summary: "Making a likelihood profile plot with CIs"
 ggplot(log_lik_uphill, aes(x = mu, y = log_lik)) +
-  annotate("rect", xmin = min(CI$CI), xmax = max(CI$CI), ymin = -Inf, 
-           ymax = Inf, fill = "lightgrey", alpha = 0.6) +
+  annotate("rect",
+           xmin = min(CI$CI),
+           xmax = max(CI$CI),
+           ymin = -Inf,
+           ymax = Inf,
+           fill = "lightgrey",
+           alpha = 0.6) +
   geom_line() +
   geom_vline(xintercept = pull(MLE, mu), color = "red") +
   labs(x = "Proposed mean (m)", y = "Log likelihood") +
@@ -836,9 +864,10 @@ Today, we’ll assign an arbitrary prior probability for demonstration purposes.
 ```{r}
 bayes_uphill <- log_lik_uphill |>
   mutate(lik   = exp(log_lik),
-         prior = dnorm(x = mu, mean = 0, sd = 30) / sum(dnorm(x = mu, mean = 0, sd = 30) ),
+         prior = dnorm(x = mu, mean = 0, sd = 30) /
+                 sum(dnorm(x = mu, mean = 0, sd = 30) ),
          evidence  = sum(lik * prior),
-         posterior =  (lik *  prior) / evidence) 
+         posterior =  (lik *  prior) / evidence)
 ```
 
 ```{r, echo=FALSE, fig.height=2, fig.width=4}
@@ -856,7 +885,8 @@ bayes_uphill |>
 
 ```{r}
 bayes_uphill |>
-  filter(posterior == max(posterior))                                                                                                  |> data.frame()
+  filter(posterior == max(posterior)) |>
+  data.frame()
 ```
 
 Note that this MAP estimate does not equal our MLE as it is pulled away from it by our prior.   
@@ -868,7 +898,8 @@ bayes_uphill                                  |>
   mutate(cumProb = cumsum(posterior))         |>
   filter(cumProb > 0.025 & cumProb < 0.975)   |>
   summarise(lower_95cred = min(mu),
-            upper_95cred = max(mu))                                                                                                               |> data.frame()
+            upper_95cred = max(mu)) |>
+  data.frame()
 ```
 
 

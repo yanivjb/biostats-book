@@ -110,9 +110,14 @@ In the real world, taking a random sample from a population can be a challenge (
 #| code-summary: "Loading and formatting saw hybrid zone data."
 hz_pheno_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_hz_phenotypes.csv"
 
-saw_hz_pop <- read_csv(hz_pheno_link)|> 
+saw_hz_pop <- read_csv(hz_pheno_link)|>
   filter(site == "SAW") |>
-  select(id,subspecies, node, protandry = avg_protandry, herkogamy = avg_herkogamy, petal_area = avg_petal_area)|>
+  select(id,
+         subspecies,
+         node,
+         protandry = avg_protandry,
+         herkogamy = avg_herkogamy,
+         petal_area = avg_petal_area)|>
   mutate(petal_area = round(petal_area, digits = 2))
 ```
 
@@ -205,20 +210,30 @@ parameters <- saw_hz_pop |>
   select(-(1:2))|>
   summarise_all(mean, na.rm=TRUE)
 
-trait_names <- c(herkogamy = "Herkogamy", 
-                 node = "Node", 
-                 petal_area = "Petal area", 
-                 prop_xan = "Proportion xantiana", 
+trait_names <- c(herkogamy = "Herkogamy",
+                 node = "Node",
+                 petal_area = "Petal area",
+                 prop_xan = "Proportion xantiana",
                  protandry = "Protandry")
 
-long_estimate <- estimates |> mutate(measure = "estimate")|>pivot_longer(-measure)
-long_param <- parameters |> mutate(measure = "parameter")|>pivot_longer(-measure)
+long_estimate <- estimates |>
+  mutate(measure = "estimate")|>
+  pivot_longer(-measure)
+long_param <- parameters |>
+  mutate(measure = "parameter")|>
+  pivot_longer(-measure)
 bind_rows(long_estimate, long_param) |>
   rename(trait= name)|>
-  ggplot(aes(y = measure, x = value, fill = trait, alpha = measure))+
+  ggplot(aes(y = measure,
+             x = value,
+             fill = trait,
+             alpha = measure))+
   geom_col()+
   labs(x = NULL, y = NULL)+
-  facet_wrap(~trait, scales = "free_x", ncol = 1, labeller = as_labeller(trait_names))+
+  facet_wrap(~trait,
+             scales = "free_x",
+             ncol = 1,
+             labeller = as_labeller(trait_names))+
   scale_alpha_discrete(range = c(1,.5))+
   theme(legend.position = "none")
 ```

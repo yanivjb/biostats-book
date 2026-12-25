@@ -109,24 +109,36 @@ hz_pheno_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/hea
 
 hz_phenos <- read_csv(hz_pheno_link) |>
   filter(replicate == "N", !is.na(avg_petal_area))           |>
-  select(site, ssp =subspecies, prot = avg_protandry, herk = avg_herkogamy, area = avg_petal_area,lat, lon) |>
+  select(site,
+         ssp =subspecies,
+         prot = avg_protandry,
+         herk = avg_herkogamy,
+         area = avg_petal_area,
+         lat,
+         lon) |>
   mutate(site_ssp = paste(site, ssp),
-         site_ssp = str_replace(string = site_ssp , pattern = " X\\?",replacement = " uncertain"),
-         site_ssp = str_replace(string = site_ssp , pattern = " X",replacement = " xantiana"),
-         site_ssp = str_replace(string = site_ssp , pattern = " P",replacement = " parviflora"))
+         site_ssp = str_replace(string = site_ssp ,
+                                pattern = " X\\?",
+                                replacement = " uncertain"),
+         site_ssp = str_replace(string = site_ssp ,
+                                pattern = " X",
+                                replacement = " xantiana"),
+         site_ssp = str_replace(string = site_ssp ,
+                                pattern = " P",
+                                replacement = " parviflora"))
 
 
-initial_plot <- hz_phenos |> 
+initial_plot <- hz_phenos |>
   filter(ssp != "X?")      |>
   mutate(ssp = case_when(ssp == "P"~ "parviflora",
                          ssp == "X"~ "xantiana"))|>
   ggplot(aes(x = site, y = area, color = ssp)) +
   geom_jitter(width = 0.1, height = 0.0, size = 3, alpha = 0.7) +
-  stat_summary(fun.data = "mean_cl_normal", 
-               geom = "errorbar", 
-               width = 0.25, 
+  stat_summary(fun.data = "mean_cl_normal",
+               geom = "errorbar",
+               width = 0.25,
                position = position_nudge(x = .35, y=0))+
-  labs(x = "Site", 
+  labs(x = "Site",
        y = "Petal area (mm^2)",
        color = "subspecies")+
   facet_wrap(~ssp, nrow = 1)
@@ -188,10 +200,14 @@ Below is an interactive R session to get you started on this!
 #| eval: false
 #| column: margin
 initial_plot +
-  theme(axis.text.x =  element_text(size = 18), 
-        axis.title.x = element_text(size = 25),
-        axis.title.y = element_text(size = 25),
-        strip.text = element_text(size = 25),
+  theme(axis.text.x =
+          element_text(size = 18),
+        axis.title.x =
+          element_text(size = 25),
+        axis.title.y =
+          element_text(size = 25),
+        strip.text =
+          element_text(size = 25),
         legend.position = "none")
 ```
 
@@ -263,8 +279,8 @@ Revisit the code above to see this for yourself.
 
 library(ggimage)
 
-plot_data <- hz_phenos |> 
-    filter(ssp != "X?")   
+plot_data <- hz_phenos |>
+    filter(ssp != "X?")
 
 mean_area <- plot_data |>
     group_by(site,ssp)|>
@@ -272,23 +288,27 @@ mean_area <- plot_data |>
 
 
 ggplot(plot_data,aes(x = ssp, y = area)) +
-    geom_image( 
+    geom_image(
       data  = mean_area,
       image = "https://github.com/ybrandvain/datasets/blob/master/clarkia_petal.png?raw=true",
       size  = .1) +
-    geom_jitter( aes(color = ssp), size = 2, alpha = .2, width = .4, height = 0)+
+    geom_jitter( aes(color = ssp),
+                size = 2,
+                alpha = .2,
+                width = .4,
+                height = 0)+
     facet_wrap(~site, ncol=4)+
     coord_cartesian(ylim = c(0, 2.5))+
     stat_summary(aes(color = ssp),
-                 fun.data = "mean_cl_normal", 
-                 geom = "errorbar", 
-                 width = 0.25, 
+                 fun.data = "mean_cl_normal",
+                 geom = "errorbar",
+                 width = 0.25,
                  position = position_nudge(x = .5, y=0))+
-  labs(x = "Subspecies", 
+  labs(x = "Subspecies",
        y = "Petal area (mm^2)",
        color = "subspecies")+
   theme_test()+
-  theme(axis.text.x =  element_text(size = 18), 
+  theme(axis.text.x =  element_text(size = 18),
         axis.title.x = element_text(size = 25),
         axis.title.y = element_text(size = 25),
         strip.text = element_text(size = 25),
@@ -371,14 +391,18 @@ p2 <- ggplot(hz_phenos2, aes(x = prot, fill = ssp)) +
 p3 <- ggplot(hz_phenos2, aes(x = prot, y = herk, color = ssp)) +
   geom_point(alpha = 0.7, size = 3, show.legend = FALSE) +
   theme_bw() +
-  labs(subtitle = "Trait Correlation", x = "Protandry", y = "Herkogamy")
+  labs(subtitle = "Trait Correlation",
+       x = "Protandry",
+       y = "Herkogamy")
 
 
 
 # Combine them with patchwork
 (p1 + p2)/p3 +
-  plot_layout(guides = "collect") + # Collect legends into one
-  plot_annotation(tag_levels = 'A')   # Add "A", "B", and "C" panel labels
+  # Collect legends into one
+  plot_layout(guides = "collect") +
+  # Add "A", "B", and "C" panel labels
+  plot_annotation(tag_levels = 'A')
 ```
 
 ---
@@ -413,7 +437,8 @@ library(ggtext)
 # First, create proper species names for the labels
 hz_phenos_formatted <- hz_phenos |>
   mutate(ssp_name = case_when(
-    ssp == "P" ~ "*C. x. parviflora*", # Use Markdown for italics
+    # Use Markdown for italics
+    ssp == "P" ~ "*C. x. parviflora*",
     ssp == "X" ~ "*C. x. xantiana*",
     ssp == "X?" ~ "Uncertain")) |>
   filter(ssp_name != "Uncertain")
@@ -424,10 +449,12 @@ ggplot(hz_phenos_formatted, aes(x = area, fill = ssp_name)) +
   labs(y = "Frequency",
        x = "Petal Area  (in mm<sup>2</sup>)",
        fill = "Subspecies") +
-  theme(strip.text = element_markdown(size =18), # Use element_markdown() to render italics
-        legend.text = element_markdown(),# Use element_markdown() to render italics
+  # Use element_markdown() to render italics
+  theme(strip.text = element_markdown(size =18),
+        # Use element_markdown() to render italics
+        legend.text = element_markdown(),
         axis.title.x = element_markdown(size = 15),
-        legend.position = "bottom")  
+        legend.position = "bottom")
 ```
 
 
@@ -451,16 +478,18 @@ The default `ggplot2` theme with its grey background is great for data explorati
 #| warning: false
 #| code-summary: "Using publication style themes"
 library(ggplot2)
-library(patchwork) 
+library(patchwork)
 
 # A basic plot with the default theme
-p_default <- ggplot(hz_phenos, aes(x = prot, y = herk, color = ssp)) +
+p_default <- ggplot(hz_phenos,
+                    aes(x = prot, y = herk, color = ssp)) +
   geom_point(alpha = 0.7) +
   labs(title = "Default ggplot2 Theme")+
   theme(legend.position = "bottom")
 
 # The same plot with theme_classic()
-p_classic <- ggplot(hz_phenos, aes(x = prot, y = herk, color = ssp)) +
+p_classic <- ggplot(hz_phenos,
+                    aes(x = prot, y = herk, color = ssp)) +
   geom_point(alpha = 0.7) +
   theme_classic() + # Apply the new theme
   labs(title = "theme_classic()")+
@@ -507,19 +536,22 @@ summary_data <- hz_phenos |>
   mutate(ssp_name = if_else(ssp == "P", "parviflora", "xantiana"))
 
 # 2. Build the infographic-style plot
-ggplot(summary_data, aes(x = ssp_name, y = mean_area, fill = ssp_name)) +
+ggplot(summary_data,
+       aes(x = ssp_name, y = mean_area, fill = ssp_name)) +
     geom_col(width = 0.6, show.legend = FALSE) +
     # Add direct labels with formatted numbers
     geom_text(
         y=0,
-        aes(label = number(mean_area, accuracy = 0.01), size = mean_area),
+        aes(label = number(mean_area, accuracy = 0.01),
+            size = mean_area),
         vjust = -0.2, # Nudge text just above the bar
         fontface = "bold",
       show.legend = FALSE
     ) +
   scale_size_continuous(range = c(2, 15))+
     # Use a deliberate, simple color palette
-  scale_fill_manual(values = c("parviflora" = "gray60", "xantiana" = "#56B4E9"))+
+  scale_fill_manual(values = c("parviflora" = "gray60",
+                               "xantiana" = "#56B4E9"))+
   scale_x_discrete(labels =  c(
   parviflora= "<br>parviflora<br><br><img src='https://www.calflora.org/app/up/entry/57/17193.jpg'
     width='100' />",
@@ -531,15 +563,25 @@ ggplot(summary_data, aes(x = ssp_name, y = mean_area, fill = ssp_name)) +
         title = "Clarkia xantiana Has Larger Petals",
         subtitle = "Average petal area for two Clarkia subspecies.",
         x = NULL, y = "petal area"     ) +
-    # Start with a completely blank theme and add back only what we need
+    # Start with a completely blank theme
+    # and add back only what we need
     theme(
-        plot.title = element_text(size = 22, face = "bold", hjust = 0.5, margin = margin(b = 10)),
-        plot.subtitle = element_text(size = 18, hjust = 0.5, margin = margin(b = 20)),
+        plot.title = element_text(size = 22,
+                                  face = "bold",
+                                  hjust = 0.5,
+                                  margin = margin(b = 10)),
+        plot.subtitle = element_text(size = 18,
+                                     hjust = 0.5,
+                                     margin = margin(b = 20)),
         axis.text.x = element_markdown(size = 18, face = "bold"),
-        axis.title.y = element_text(size = 22, face = "bold",angle = 90),
+        axis.title.y = element_text(size = 22,
+                                    face = "bold",
+                                    angle = 90),
         strip.text =  element_text(size = 18, angle = 270),
         # Add a buffer around the plot
         plot.margin = margin(15, 15, 15, 15),
-        panel.border = element_rect(color = "pink", fill = NA, linewidth = 1))+
+        panel.border = element_rect(color = "pink",
+                                    fill = NA,
+                                    linewidth = 1))+
     facet_grid(site~., labeller = "label_both")
 ```

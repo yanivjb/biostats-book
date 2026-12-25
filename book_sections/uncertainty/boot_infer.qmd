@@ -29,13 +29,22 @@ source("../../_plot_style.R")
 #| code-summary: "Code for selecting data from a few columns from RILs planted at GC"
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
-  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
-                                          .default = growth_rate),  
+  dplyr::mutate(growth_rate =
+                  case_when(growth_rate =="1.8O" ~ "1.80",
+                            .default = growth_rate),
                 growth_rate = as.numeric(growth_rate),
                 visited = mean_visits > 0)
 gc_rils <- ril_data |>
-  dplyr::filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))|>
-  select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm )|>
+  dplyr::filter(location == "GC",
+                !is.na(prop_hybrid),
+                ! is.na(mean_visits))|>
+  select(petal_color,
+         petal_area_mm,
+         num_hybrid,
+         offspring_genotyped,
+         prop_hybrid,
+         mean_visits ,
+         asd_mm )|>
   mutate(id = factor(1:n()))
 ```
 
@@ -91,8 +100,10 @@ The code below shows how to conduct the first two steps -- it makes a **HUGE** t
 library(infer)
 set.seed(1) # so you get the same resamples as me
 boot_phyb <-  gc_rils |>
-  specify(response = prop_hybrid)    |>     # Specify variable of interest
-  generate(reps = 5000, type = "bootstrap") # Generate 5000 bootstrap resamples
+  # Specify variable of interest
+  specify(response = prop_hybrid) |>
+  # Generate 5000 bootstrap resamples
+  generate(reps = 5000, type = "bootstrap")
 ```
 
 
@@ -126,8 +137,10 @@ boot_phyb |>
 library(infer)
 set.seed(1)
 boot_dist_phyb <-  gc_rils %>%
-  specify(response = prop_hybrid)           |>  # Specify variable of interest
-  generate(reps = 5000, type = "bootstrap") |>  # Generate 5000 bootstrap resamples
+  # Specify variable of interest
+  specify(response = prop_hybrid)           |>
+  # Generate 5000 bootstrap resamples
+  generate(reps = 5000, type = "bootstrap") |>
   calculate(stat = "mean")
 ```
 
@@ -208,11 +221,14 @@ I could code this myself, but it's tedious. [`infer`](https://infer.netlify.app/
 ```{r}
 library(infer)
 set.seed(1) # so you get the same resamples as me
-boot_diffs <- gc_rils                   |>
-  filter(!is.na(petal_color))           |>
-  specify(prop_hybrid ~ petal_color)    |>                      # The linear model we're looking into
-  generate(reps = 5000, type = "bootstrap") |>                   # Bootstrapping
-  calculate(stat = "diff in means", order = c("pink", "white"))  # Summarizing the bootstrap replicate
+boot_diffs <- gc_rils                |>
+  filter(!is.na(petal_color))        |>
+  # The linear model we're looking into
+  specify(prop_hybrid ~ petal_color) |>
+  # Bootstrapping
+  generate(reps = 5000, type = "bootstrap") |>
+  # Summarizing the bootstrap replicate
+  calculate(stat = "diff in means", order = c("pink", "white"))
 ```
 
 We can now visualize this bootstrap distribution of differences as a histogram to see the range of plausible values. @fig-diffhybbypetal shows this distribution and its 95% confidence interval.
@@ -226,7 +242,10 @@ boot_diffs_cis <- boot_diffs |>
 
 ggplot(boot_diffs, aes(x = stat))+
   geom_histogram(bins = 50, color = "white")+
-  geom_vline(data = boot_diffs_cis, aes(xintercept = ci), color = "purple", lty = 2)+
+  geom_vline(data = boot_diffs_cis,
+             aes(xintercept = ci),
+             color = "purple",
+             lty = 2)+
   geom_vline(xintercept = 0)
 ```
 
@@ -294,17 +313,23 @@ We can similarly use infer to find the bootstrap distribution of the association
 #| column: margin
 # Estimate the correlation
 gc_rils |>
-  dplyr::filter(!is.na(petal_area_mm)) |>
-  summarise(correlation = cor(petal_area_mm, prop_hybrid) )
+  dplyr::filter(
+      !is.na(petal_area_mm)) |>
+  summarise(correlation =
+              cor(petal_area_mm,
+                  prop_hybrid) )
 ```
 
 ```{r}
 set.seed(1) # so you get the same resamples as me
 boot_cors <- gc_rils                      |>
   dplyr::filter(!is.na(petal_area_mm))             |>
-  specify(prop_hybrid ~ petal_area_mm)      |>        # The relationship we're looking into
-  generate(reps = 5000, type = "bootstrap") |>        # Bootstrapping
-  calculate(stat = "correlation")                     # Summarizing the bootstrap replicate
+  # The relationship we're looking into
+  specify(prop_hybrid ~ petal_area_mm)      |>
+  # Bootstrapping
+  generate(reps = 5000, type = "bootstrap") |>
+  # Summarizing the bootstrap replicate
+  calculate(stat = "correlation")
 
 summarise(boot_cors , se = sd(stat))                # find SE
 get_ci(boot_cors,level = 0.95, type = "percentile") # 95% CI
@@ -323,10 +348,14 @@ get_ci(boot_cors,level = 0.95, type = "percentile") # 95% CI
 #| fig-alt: "A scatter plot with petal area (in square mm) on the x-axis and proportion hybrid on the y-axis. The data points show a positive but noisy trend, with many points clustered near a proportion hybrid of zero. A solid blue line of best fit with a positive slope is drawn through the data, enclosed by a light gray, shaded confidence band."
 #| fig-width: 3
 #| fig-height: 2.6
-ggplot( gc_rils, aes(x = petal_area_mm, y = prop_hybrid))+
+ggplot( gc_rils,
+       aes(x = petal_area_mm,
+           y = prop_hybrid))+
   geom_point(alpha = .7)+
   geom_smooth(method = "lm")+
-  labs( x= "Petal area (in square mm)", y = "proportion hybrid")+
+  labs(
+    x= "Petal area (in square mm)",
+    y = "proportion hybrid")+
   theme(legend.position = "none")
 ```
 

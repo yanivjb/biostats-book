@@ -64,8 +64,10 @@ The [chapter summary](#normal_summary) has a chatbot tutor, games and practice q
 #| code-summary: "Code to make a histogram" 
 #| fig-width: 3
 #| fig-height: 2.6
-ggplot(gc_rils, aes(x = petal_area_mm))+
-  geom_histogram(bins = 12, color = "white")
+ggplot(gc_rils,
+       aes(x = petal_area_mm))+
+  geom_histogram(bins = 12,
+                 color = "white")
 ```
 
 

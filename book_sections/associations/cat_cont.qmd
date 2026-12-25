@@ -42,8 +42,13 @@ library(ggplot2)
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 gc_rils <- readr::read_csv(ril_link) |>
     rename(visits = mean_visits)|>
-    mutate(visited = ifelse(visits > 0,"some_visits","no_visits")) |>
-    dplyr::filter(location == "GC", !is.na(prop_hybrid), ! is.na(visits),!is.na(petal_color))|>
+    mutate(visited = ifelse(visits > 0,
+                            "some_visits",
+                            "no_visits")) |>
+    dplyr::filter(location == "GC",
+                  !is.na(prop_hybrid),
+                  ! is.na(visits),
+                  !is.na(petal_color))|>
     select(petal_color, visits, visited, prop_hybrid)
 ```
 

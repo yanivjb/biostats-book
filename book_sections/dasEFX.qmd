@@ -157,7 +157,8 @@ DT::datatable(lizard_runs, options = list(pageLength = 5, lengthMenu = c(5, 25, 
 #| fig-height: 3.6
 #| fig-width: 10
 #| column: page-right
-ggplot(lizard_runs, aes(x = factor(lizard), y = speed, group = lizard)) +
+ggplot(lizard_runs,
+       aes(x = factor(lizard), y = speed, group = lizard)) +
   geom_point()+
   geom_line()
 ```
@@ -166,7 +167,8 @@ With random effects, we are interested in two sources of variation – the varia
 
 ```{r}
 lizard_runs <- lizard_runs |>
-  mutate( lizard = as.factor(lizard)) # we don't want R thinking lizard 3 is two more than lizard one
+  # we don't want R thinking lizard 3 is two more than lizard one
+  mutate( lizard = as.factor(lizard))
 
 lizard_runs_lm <- lm(speed ~ lizard, data = lizard_runs)
 anova(lizard_runs_lm)
@@ -247,7 +249,10 @@ p <- pchisq(q = d, df = 1, lower.tail = FALSE)
 
 ```{r}
 # Output results
-c(log_lik_rand = log_lik_rand, log_lik_null = log_lik_null, d = d, p = p)
+c(log_lik_rand = log_lik_rand,
+  log_lik_null = log_lik_null,
+  d = d,
+  p = p)
 ```
 
 Alternatively, we can use the [`ranova()`](https://www.rdocumentation.org/packages/lmerTest/versions/3.1-3/topics/ranova) function from the [lmerTest](https://github.com/runehaubo/lmerTestR) package to perform this test:
@@ -416,7 +421,8 @@ bind_rows(fixed_predicted_means, rand_predicted_means)       |>
   mutate(lizard = fct_reorder(lizard, .fitted, .fun = mean)) |>
   ggplot(aes(x = lizard, y = .fitted, color = effect)) +
   geom_point() +
-  geom_hline(yintercept = mean(lizard_runs$speed), linetype = "dashed") +
+  geom_hline(yintercept = mean(lizard_runs$speed),
+             linetype = "dashed") +
   labs(x = "Lizard", y = "Predicted Mean",color = "Model Type")
 ```
 
@@ -498,7 +504,8 @@ anova(selenium_lm1)
 ```{r}
 #| message: false
 #| warning: false
-ggplot(selenium, aes(x = Log_Water_Se, y = Log_fish_Se, label = Lake)) +
+ggplot(selenium,
+       aes(x = Log_Water_Se, y = Log_fish_Se, label = Lake)) +
   geom_point(aes(color = Lake), alpha = .5) +
   geom_smooth(method = "lm")
 ```
@@ -507,11 +514,16 @@ That would be a big mistake – as each fish is not independent. There could be 
 
 ```{r}
 #| message: false
-bind_cols( selenium , augment(selenium_lm1) |>  dplyr::select(.resid)) |>
+bind_cols( selenium ,
+           augment(selenium_lm1) |>  dplyr::select(.resid)) |>
   ggplot(aes(x = Lake, y = .resid, color = Lake)) +
   geom_jitter(width = .2, alpha =.6, show.legend = FALSE)+
   geom_hline(yintercept = 0, color = "red")+
-  stat_summary(data = . %>% group_by(Lake) %>% mutate(n = n()) %>% dplyr::filter(n>1), color = "black")
+  stat_summary(data = . %>%
+                 group_by(Lake) %>%
+                 mutate(n = n()) %>%
+                 dplyr::filter(n>1),
+               color = "black")
 ```
 
 So why is this so bad? It's because we keep pretending each fish is independent when it is not. So, our certainty is WAY bigger than it deserves to be. This means that our p-value is WAY smaller than it deserves to be. Ignoring lake also changes our estimate of the slope itself (0.265 here, vs. 0.367 when we average within lakes, below), because lake b contributes 34 of our 83 fish and so dominates the fit.
@@ -546,7 +558,8 @@ selenium_avg <- selenium                                     |>
   group_by(Lake, Log_Water_Se)                               |>
   summarise(mean_log_fish_Se = mean(Log_fish_Se), n = n())
 
-selenium_lm2 <- lm(mean_log_fish_Se ~  Log_Water_Se, data = selenium_avg)
+selenium_lm2 <- lm(mean_log_fish_Se ~  Log_Water_Se,
+                   data = selenium_avg)
 summary(selenium_lm2)
 ```
 
@@ -557,7 +570,8 @@ anova(selenium_lm2)
 ```{r}
 #| message: false
 #| warning: false
-ggplot(selenium_avg, aes(x = Log_Water_Se, y = mean_log_fish_Se, label = Lake)) +
+ggplot(selenium_avg,
+       aes(x = Log_Water_Se, y = mean_log_fish_Se, label = Lake)) +
   geom_point(aes(size = n)) +
   geom_text_repel(aes(color = Lake), show.legend = FALSE) +
   geom_smooth(method = "lm",se = FALSE)
@@ -573,7 +587,8 @@ This approach isn't too bad, but there are some shortcomings –
 Rather, we can model Lake as a random effect – this allows us to model the non-independence of observations within a Lake, while using all of the data.
 
 ```{r}
-selenium_lme <- lmer(Log_fish_Se ~   (1|Lake) + Log_Water_Se , data = selenium)
+selenium_lme <- lmer(Log_fish_Se ~   (1|Lake) + Log_Water_Se ,
+                     data = selenium)
 summary(selenium_lme)
 ```
 
@@ -604,7 +619,8 @@ Although we do have model estimates, degrees of freedom, and standard deviations
 ```{r}
 #| warning: false
 library(ggeffects)
-selenium_predictions <- ggpredict(selenium_lme, terms = "Log_Water_Se")
+selenium_predictions <- ggpredict(selenium_lme,
+                                  terms = "Log_Water_Se")
 selenium_predictions
 ```
 
@@ -614,7 +630,12 @@ selenium_predictions
 #| code-fold: true
 #| code-summary: "Show plotting code"
 plot(selenium_predictions)+
-  geom_jitter(data = selenium, aes(x = Log_Water_Se , y= Log_fish_Se, color = Lake), alpha = .6, size = 2.2,height = 0, width  = .02)+
+  geom_jitter(data = selenium,
+              aes(x = Log_Water_Se , y= Log_fish_Se, color = Lake),
+              alpha = .6,
+              size = 2.2,
+              height = 0,
+              width  = .02)+
   scale_color_manual(values = scales::hue_pal(l = 50)(9))+
   labs(color = "Lake")
 ```
@@ -627,11 +648,17 @@ We can now see that by modeling Lake as a random effect, the residuals no longer
 #| message: false
 #| code-fold: true
 #| code-summary: "Show plotting code"
-bind_cols( selenium , broom.mixed::augment(selenium_lme) |> dplyr::select(.resid)) |>
+bind_cols( selenium ,
+           broom.mixed::augment(selenium_lme) |>
+             dplyr::select(.resid)) |>
   ggplot(aes(x = Lake, y = .resid, color = Lake)) +
   geom_jitter(width = .2, alpha =.6, show.legend = FALSE)+
   geom_hline(yintercept = 0, color = "red")+
-  stat_summary(data = . %>% group_by(Lake) %>% mutate(n = n()) %>% dplyr::filter(n>1),color = "black")
+  stat_summary(data = . %>%
+                 group_by(Lake) %>%
+                 mutate(n = n()) %>%
+                 dplyr::filter(n>1),
+               color = "black")
 ```
 
 Major assumptions of linear mixed effect models are
@@ -723,7 +750,9 @@ Which model should we prefer? Because these models have the same fixed effects, 
 ```{r}
 loblolly_rand_both <- lmer(height ~ sqrt(age) + (sqrt(age)|Seed),
                            data = filter(Loblolly, age>3))
-AIC(loblolly_rand_slope, loblolly_rand_intercept, loblolly_rand_both)
+AIC(loblolly_rand_slope,
+    loblolly_rand_intercept,
+    loblolly_rand_both)
 ```
 
 The model with the lowest AIC is our best description of how seeds differ (if the model with both random intercepts and slopes gives a "singular fit" warning, it could not estimate both, and we should prefer a simpler model).

@@ -220,12 +220,16 @@ Start with your pipeline from Q7, then:
 `r hide("Just show the code already")`
 ```{r}
 #| eval: false
-set.seed(1)                                      # so you get the same replicates each time
-adelie_torgersen                            |>     
-  specify( A ~ B)                           |> # Fill in with answers from above
-  generate(reps = 5000, type = "bootstrap") |> # Makes the bootstrap
-  calculate(stat = "C", order = c(D,E))     |> # Fill in with answers from above 
-  get_ci(level = 0.95, type = "percentile")    # Get CI (remember the question asks about the lower bound)
+set.seed(1)   # so you get the same replicates each time
+adelie_torgersen                            |>
+  # Fill in with answers from above
+  specify( A ~ B)                           |>
+  # Makes the bootstrap
+  generate(reps = 5000, type = "bootstrap") |>
+  # Fill in with answers from above
+  calculate(stat = "C", order = c(D,E))     |>
+  # Get CI (remember the question asks about the lower bound)
+  get_ci(level = 0.95, type = "percentile")
 ```
 `r unhide()`
 
@@ -260,12 +264,12 @@ Start with your pipeline from Q8, then:
 `r hide("Just show the code already")`
 ```{r}
 #| eval: false
-set.seed(1)                                      # so you get the same shuffles each time
-adelie_torgersen                            |>     
-  specify( A ~ B)                           |> 
-  hypothesize(null = "independence")        |> 
-  generate(reps = 5000, type = "permute")   |> 
-  calculate(stat = "C", order = c(D,E))     |> 
+set.seed(1)   # so you get the same shuffles each time
+adelie_torgersen                            |>
+  specify( A ~ B)                           |>
+  hypothesize(null = "independence")        |>
+  generate(reps = 5000, type = "permute")   |>
+  calculate(stat = "C", order = c(D,E))     |>
   get_p_value(obs_stat = 639, direction = "two-sided")
 ```
 `r unhide()`

@@ -47,11 +47,16 @@ library(broom)
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 gc_rils <- readr::read_csv(ril_link) |>
   dplyr::mutate(visited = mean_visits > 0) |>
-  filter(location == "GC", !is.na(prop_hybrid), ! is.na(petal_area_mm))|>
+  filter(location == "GC",
+         !is.na(prop_hybrid),
+         ! is.na(petal_area_mm))|>
   dplyr::select(ril, location, prop_hybrid, petal_area_mm)|>
-  mutate(petal_area_quartile = cut( petal_area_mm,
-                                    breaks = quantile(petal_area_mm, probs = seq(0, 1, 0.25), na.rm = TRUE),
-                                    include.lowest = TRUE))
+  mutate(petal_area_quartile =
+           cut(petal_area_mm,
+               breaks = quantile(petal_area_mm,
+                                 probs = seq(0, 1, 0.25),
+                                 na.rm = TRUE),
+               include.lowest = TRUE))
 
 
 hybrid_lm <- lm(prop_hybrid ~ petal_area_mm, data = gc_rils)
@@ -114,12 +119,14 @@ slope     <- coef(hybrid_lm)["petal_area_mm"]
 
 hybrid_lm                                                     |>
   augment()                                                   |>
-  summarise(slope        = slope, 
+  summarise(slope        = slope,
             se_numerator = (sd(.resid) / sd(petal_area_mm) ),
-            se           = se_numerator / (sqrt(n()-2)) , 
+            se           = se_numerator / (sqrt(n()-2)) ,
             abs_t        = abs(slope / se),
             df           = n() - 2,
-            p            = 2 * pt(abs_t, df = df, lower.tail = FALSE))
+            p            = 2 * pt(abs_t,
+                                  df = df,
+                                  lower.tail = FALSE))
 ```
 
 
@@ -172,29 +179,62 @@ The second row, with term `petal_area_mm` describes the slope. The tidy output p
 #| column: margin
 #| fig-alt: "Three vertically stacked scatterplots show proportion hybrid seed versus petal area for the same Clarkia RIL data. Panel A, titled Total deviation, shows vertical line segments from each observed point to the overall mean proportion hybrid seed. Panel B, titled Model deviation, shows vertical line segments from each fitted value on the regression line to the overall mean. Panel C, titled Error deviation, shows vertical line segments from each observed point to its fitted value on the regression line. Together, the panels show how total variation in the response can be separated into variation explained by the regression model and residual variation left unexplained." 
 library(patchwork)
-a <- ggplot(mutate(gc_rils, mean_hyb = mean(prop_hybrid)) , 
-            aes(x = petal_area_mm, y = prop_hybrid)) +
+a <- ggplot(mutate(gc_rils,
+                   mean_hyb =
+                     mean(prop_hybrid)) ,
+            aes(x = petal_area_mm,
+                y = prop_hybrid)) +
   geom_point(alpha = .8) +
-  geom_hline(aes(yintercept = mean_hyb)) +
-  geom_segment(aes(xend = petal_area_mm, yend = mean_hyb), color = "black", alpha = .5) +
-  labs(title = "Total deviation", y = "Prop hybrid", x = "Petal area (mm^2)")
+  geom_hline(aes(yintercept =
+                   mean_hyb)) +
+  geom_segment(aes(xend =
+                     petal_area_mm,
+                   yend = mean_hyb),
+               color = "black",
+               alpha = .5) +
+  labs(title = "Total deviation",
+       y = "Prop hybrid",
+       x = "Petal area (mm^2)")
 
-b <- ggplot(mutate(augment(hybrid_lm), mean_hyb = mean(prop_hybrid)), 
-            aes(x = petal_area_mm, y = prop_hybrid)) +
+b <-
+  ggplot(mutate(augment(hybrid_lm),
+                mean_hyb =
+                  mean(prop_hybrid)),
+         aes(x = petal_area_mm,
+             y = prop_hybrid)) +
   geom_point(alpha = .8) +
-  geom_hline(aes(yintercept = mean_hyb)) +
-  geom_segment(aes(xend = petal_area_mm, y = .fitted, yend = mean_hyb), color = "black", alpha = .5) +
-  geom_line(aes(y = .fitted),  color = "blue") + 
-  labs(title = "Model deviation", y = "Prop hybrid", x = "Petal area (mm^2)")
+  geom_hline(aes(yintercept =
+                   mean_hyb)) +
+  geom_segment(aes(xend =
+                     petal_area_mm,
+                   y = .fitted,
+                   yend = mean_hyb),
+               color = "black",
+               alpha = .5) +
+  geom_line(aes(y = .fitted),
+            color = "blue") +
+  labs(title = "Model deviation",
+       y = "Prop hybrid",
+       x = "Petal area (mm^2)")
 
-c <- ggplot(augment(hybrid_lm), 
-            aes(x = petal_area_mm, y = prop_hybrid)) +
+c <- ggplot(augment(hybrid_lm),
+            aes(x = petal_area_mm,
+                y = prop_hybrid)) +
   geom_point(alpha = .8) +
-  geom_segment(aes(xend = petal_area_mm, yend = .fitted), color = "black", alpha = .5) +
-  geom_line(aes(y = .fitted), color = "blue") + 
-  labs(title = "Error deviation", y = "Prop hybrid", x = "Petal area (mm^2)")
+  geom_segment(aes(xend =
+                     petal_area_mm,
+                   yend = .fitted),
+               color = "black",
+               alpha = .5) +
+  geom_line(aes(y = .fitted),
+            color = "blue") +
+  labs(title = "Error deviation",
+       y = "Prop hybrid",
+       x = "Petal area (mm^2)")
 
-a/b/c + plot_annotation(tag_levels = "A",) +plot_layout(axis_titles = "collect")
+a/b/c +
+  plot_annotation(tag_levels = "A") +
+  plot_layout(axis_titles = "collect")
 ```
 
 ---

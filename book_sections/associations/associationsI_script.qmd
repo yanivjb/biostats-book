@@ -129,7 +129,8 @@ titanic_first_class_adults_counts |>
 
 # finding conditional proportions
 titanic_first_class_adults_counts                        |>
-  pivot_wider(names_from = Survived, values_from = Freq) |> #make it wide
+  #make it wide
+  pivot_wider(names_from = Survived, values_from = Freq) |>
   # now were back to the previous version after tabyl
   mutate(n_tot =  No + Yes)                    |>
   mutate(prop_survived =  Yes / n_tot)         |>
@@ -149,11 +150,16 @@ Returning to Clarkia RIL's let's compare petal area of pink plants at GC that we
 #| warning: false
 library(readr)
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
-ril_data <- readr::read_csv(ril_link) 
+ril_data <- readr::read_csv(ril_link)
 
 pink_gc_rils <- ril_data |>
-  dplyr::filter(location == "GC",  petal_color == "pink", !is.na(petal_area_mm), !is.na(mean_visits))|>
-  mutate(visited = ifelse(mean_visits > 0,"some_visits","no_visits")) |>
+  dplyr::filter(location == "GC",
+                petal_color == "pink",
+                !is.na(petal_area_mm),
+                !is.na(mean_visits))|>
+  mutate(visited = ifelse(mean_visits > 0,
+                          "some_visits",
+                          "no_visits")) |>
   select( petal_area_mm,  visited)
 ```
 
@@ -202,6 +208,8 @@ pink_gc_rils |>
 ```{r}
 #| column: page-right
 library(effectsize)
-cohens_d(petal_area_mm ~ visited, data = pink_gc_rils,reference = "no_visits" )
+cohens_d(petal_area_mm ~ visited,
+         data = pink_gc_rils,
+         reference = "no_visits" )
 
 ```

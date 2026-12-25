@@ -212,11 +212,17 @@ titanic_males                                     |>
 #| eval: false
 library(readr)
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
-ril_data <- readr::read_csv(ril_link) 
+ril_data <- readr::read_csv(ril_link)
 gc_rils2 <- readr::read_csv(ril_link) |>
     rename(visits = mean_visits)|>
-    mutate(visited = ifelse(visits > 0,"some_visits","no_visits")) |>
-    dplyr::filter(location == "GC", !is.na(prop_hybrid), ! is.na(visits),!is.na(petal_color),!is.na(petal_area_mm))|>
+    mutate(visited = ifelse(visits > 0,
+                            "some_visits",
+                            "no_visits")) |>
+    dplyr::filter(location == "GC",
+                  !is.na(prop_hybrid),
+                  ! is.na(visits),
+                  !is.na(petal_color),
+                  !is.na(petal_area_mm))|>
     select(anther_stigma_distance = asd_mm , visited)
 ```
 

@@ -84,7 +84,8 @@ titanic_first_class_adults <- Titanic["1st",,,]  |>
 #| eval: false
 titanic_first_class_adults                                      |>
   # turn sex and survival into new, logical columns
-  mutate(   female     = Sex == "Female", lived = Survived == "Yes") |>
+  mutate(   female     = Sex == "Female",
+         lived = Survived == "Yes") |>
   summarise(sample_cov = cov(female, lived),
             sample_cor = cor(female, lived))
 ```

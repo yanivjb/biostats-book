@@ -372,15 +372,21 @@ library(plotly)
 library(dplyr)
 
 shoe_link <- "https://raw.githubusercontent.com/yanivjb/biostats-book-data/refs/heads/main/foot.txt"
-shoe_data <- read.delim(shoe_link) # I use read_delim instead of read_csv because it's a .txt file, not a .csv
-shoe_lm <- lm( height ~ foot , data = shoe_data) 
-augmented_shoe <- augment(shoe_lm)  |> 
+# I use read_delim instead of read_csv
+# because it's a .txt file, not a .csv
+shoe_data <- read.delim(shoe_link)
+shoe_lm <- lm( height ~ foot , data = shoe_data)
+augmented_shoe <- augment(shoe_lm)  |>
   mutate(sample_id = 1:n())|>
   mutate_all(round, digits = 3)
 
 shoe_plot <- augmented_shoe |>
-  ggplot(aes(x = foot, y = height,   ID = sample_id, Leverage = .hat, 
-             Std_Resid = .std.resid, Influence = .cooksd))+
+  ggplot(aes(x = foot,
+             y = height,
+             ID = sample_id,
+             Leverage = .hat,
+             Std_Resid = .std.resid,
+             Influence = .cooksd))+
   geom_point() +
   geom_smooth(method = "lm")
 

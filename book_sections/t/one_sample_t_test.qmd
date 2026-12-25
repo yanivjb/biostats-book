@@ -45,7 +45,9 @@ library(dplyr)
 range_shift_file <- "https://whitlockschluter3e.zoology.ubc.ca/Data/chapter11/chap11q01RangeShiftsWithClimateChange.csv"
 range_shift <- read_csv(range_shift_file) |>
   mutate(uphill = elevationalRangeShift > 0)|>
-  separate(taxonAndLocation, into = c("taxon", "location"), sep = "_")
+  separate(taxonAndLocation,
+           into = c("taxon", "location"),
+           sep = "_")
 ```
 
 
@@ -150,15 +152,24 @@ range_shift_summary <- range_shift |>
 #| fig-alt: "The t-distribution with 30 degrees of freedom. The x-axis ranges from -8 to 8, with major ticks at -8, -4, 0, 4, and 8. The y-axis shows probability density. The curve is bell-shaped, centered at 0, and colored with a white fill and a black outline. Two dashed  vertical red lines go through the t value of 7.14 that we found in our data."
 #| fig-width: 3
 t_30 <- tibble(t = seq(-9,9,.005))|>
-  mutate(prob_density = dt(x = t, df = 30))
+  mutate(prob_density = dt(x = t,
+                           df = 30))
 
 
-ggplot(t_30, aes(x = t, y = prob_density)) +
-  geom_area(fill = "white", color = "black")+
-  labs(title = "Comparing our t\nto the t-distribution", 
+ggplot(t_30,
+       aes(x = t,
+           y = prob_density)) +
+  geom_area(fill = "white",
+            color = "black")+
+  labs(title = "Comparing our t\nto the t-distribution",
        y = "Probability density")+
-  scale_x_continuous(breaks = seq(-8,8,4))+
-  geom_vline(xintercept = c(-7.14,7.14), color = "red", linewidth = 0.9,linetype= 2)
+  scale_x_continuous(breaks =
+                       seq(-8,8,4))+
+  geom_vline(xintercept = c(-7.14,
+                            7.14),
+             color = "red",
+             linewidth = 0.9,
+             linetype= 2)
 ```
 
 

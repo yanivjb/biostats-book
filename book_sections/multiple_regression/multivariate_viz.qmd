@@ -27,7 +27,12 @@ source("../../_plot_style.R")
 #| code-summary: "Loading and cleaning data"
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 rils <- readr::read_csv(ril_link) |>
-  dplyr::select( ril, prop_hybrid, petal_area_mm, asd_mm, location, petal_color)|>
+  dplyr::select( ril,
+                prop_hybrid,
+                petal_area_mm,
+                asd_mm,
+                location,
+                petal_color)|>
   na.omit()
 ```
 
@@ -113,7 +118,9 @@ To minimize distraction, I hid the code for the complete plot (Click "Code" to u
 #| fig-width: 8
 #| fig-height: 3.2
 library(honestlm)
-ggplot(rils, aes(x = asd_mm, y = prop_hybrid, color = petal_color)) +
+ggplot(rils, aes(x = asd_mm,
+                 y = prop_hybrid,
+                 color = petal_color)) +
   geom_point() +
   geom_lm_smooth()
 ```
@@ -187,22 +194,26 @@ This simple additive model is reflected in @fig-catcont A. By contrast @fig-catc
 
 
 geom_lm_smooth_plot <-  rils |>
-  ggplot(aes(x = petal_area_mm, y = prop_hybrid, color = petal_color))+
+  ggplot(aes(x = petal_area_mm,
+             y = prop_hybrid,
+             color = petal_color))+
   geom_point()+
   geom_lm_smooth()+
   ggtitle("A) One slope: geom_lm_smooth()")
 
 geom_smooth_plot <- rils |>
-  ggplot(aes(x = petal_area_mm, y = prop_hybrid, color = petal_color))+
+  ggplot(aes(x = petal_area_mm,
+             y = prop_hybrid,
+             color = petal_color))+
   geom_point()+
   geom_smooth(method = "lm")+
   ggtitle("B) Separate slopes: geom_smooth(method = \"lm\")")
 
 
-(geom_lm_smooth_plot + geom_smooth_plot  ) + 
-  plot_layout(guides = "collect", 
-              axes = "collect_y", 
-              axis_titles = "collect_y") 
+(geom_lm_smooth_plot + geom_smooth_plot  ) +
+  plot_layout(guides = "collect",
+              axes = "collect_y",
+              axis_titles = "collect_y")
 ```
 
 
@@ -232,10 +243,12 @@ This model compares petal colors after accounting for location, and compares loc
 #| eval: false
 library(honestlm)
 rils |>
-  ggplot(aes(x = petal_color, y = prop_hybrid, color = petal_color)) +
+  ggplot(aes(x = petal_color,
+             y = prop_hybrid,
+             color = petal_color)) +
   geom_jitter() +
   facet_wrap(~location, nrow = 1) +
-  stat_lm_means(color = "black") 
+  stat_lm_means(color = "black")
 ```
 
 ---
@@ -244,7 +257,8 @@ rils |>
 ```{r}
 #| eval: false
 #| code-fold: true
-ggplot(rils, aes(x = petal_color, y = prop_hybrid, color = petal_color)) +
+ggplot(rils,
+       aes(x = petal_color, y = prop_hybrid, color = petal_color)) +
   geom_jitter(height = .025, width = .2, alpha = .4) +
   facet_wrap(~location, nrow = 1) +
   stat_lm_means(interaction = FALSE, color = "black")
@@ -389,12 +403,13 @@ The code below uses the [`av_transform()`](https://yanivjb.github.io/honestlm/re
 library(honestlm)
 av_data <- av_transform(rils,
         y = prop_hybrid,
-        x = asd_mm, 
-        adjust = c(petal_area_mm, petal_color)) 
+        x = asd_mm,
+        adjust = c(petal_area_mm, petal_color))
 
-ggplot(av_data,aes(x = .adjusted_asd_mm, y = .adjusted_prop_hybrid))+
+ggplot(av_data,
+       aes(x = .adjusted_asd_mm, y = .adjusted_prop_hybrid))+
   geom_point() +
-  geom_smooth(method = "lm")+  
+  geom_smooth(method = "lm")+
   av_labs(av_data)
 ```
 
@@ -415,26 +430,30 @@ The slope in this plot is the same as the coefficient for the focal explanatory 
 library(honestlm)
 av_data <- av_transform(rils,
         y = prop_hybrid,
-        x = asd_mm, 
-        adjust = c(petal_area_mm, petal_color)) 
+        x = asd_mm,
+        adjust = c(petal_area_mm, petal_color))
 
-a <- ggplot(av_data,aes(x = .adjusted_asd_mm, y = .adjusted_prop_hybrid))+
+a <- ggplot(av_data,
+            aes(x = .adjusted_asd_mm, y = .adjusted_prop_hybrid))+
   geom_point() +
-  geom_smooth(method = "lm")+  
+  geom_smooth(method = "lm")+
   av_labs(av_data)+
-  labs(title = "A) Association between ASD and prop hybrid seed", 
+  labs(title = "A) Association between ASD and prop hybrid seed",
        subtitle = "Adjusting for petal area and petal color")
 
 av_data <- av_transform(rils,
         y = prop_hybrid,
-        x = petal_area_mm, 
-        adjust = c(asd_mm, petal_color)) 
+        x = petal_area_mm,
+        adjust = c(asd_mm, petal_color))
 
-b <- ggplot(av_data,aes(x = .adjusted_petal_area_mm, y = .adjusted_prop_hybrid))+
+b <- ggplot(av_data,
+            aes(x = .adjusted_petal_area_mm,
+                y = .adjusted_prop_hybrid))+
   geom_point() +
-  geom_smooth(method = "lm")+  
+  geom_smooth(method = "lm")+
   av_labs(av_data)+
-  labs(title = "B) Association between petal area and prop hybrid seed", 
+  labs(title =
+         "B) Association between petal area and prop hybrid seed",
        subtitle = "Adjusting for ASD and petal color")
 
 a + b & theme(axis.title = element_text(size = rel(.8)))

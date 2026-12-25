@@ -185,8 +185,9 @@ We expect, for example, $\approx 68\%$ of draws from the normal to be within one
 ```{r}
 se    <- sigma / sqrt(sample_size)
 
-sample_means |> 
-  mutate(within_one_se     = mean_x > mu - se &    mean_x < mu + se) |>
+sample_means |>
+  mutate(within_one_se     = mean_x > mu - se &
+                             mean_x < mu + se) |>
   summarise(prop_within_se = mean(within_one_se))
 ```
 

@@ -52,11 +52,16 @@ library(broom)
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 gc_rils <- readr::read_csv(ril_link) |>
   dplyr::mutate(visited = mean_visits > 0) |>
-  filter(location == "GC", !is.na(prop_hybrid), ! is.na(petal_area_mm))|>
+  filter(location == "GC",
+         !is.na(prop_hybrid),
+         ! is.na(petal_area_mm))|>
   dplyr::select(ril, location, prop_hybrid, petal_area_mm)|>
-  mutate(petal_area_quartile = cut( petal_area_mm,
-                                    breaks = quantile(petal_area_mm, probs = seq(0, 1, 0.25), na.rm = TRUE),
-                                    include.lowest = TRUE))
+  mutate(petal_area_quartile =
+           cut(petal_area_mm,
+               breaks = quantile(petal_area_mm,
+                                 probs = seq(0, 1, 0.25),
+                                 na.rm = TRUE),
+               include.lowest = TRUE))
 
 
 hybrid_lm <- lm(prop_hybrid ~ petal_area_mm, data = gc_rils)
@@ -166,7 +171,8 @@ augmented_hybrid_lm |>
               n        = n(),
               df_error = n - 2,
               crit_t   = abs(qt(0.05/2, df_error)),
-              SE_b     = (1/sqrt(n-2))*(sd(.resid)/sd(petal_area_mm)) ,
+              SE_b     = (1/sqrt(n-2))*
+                         (sd(.resid)/sd(petal_area_mm)) ,
               lower_95 = slope - crit_t * SE_b,
               upper_95 = slope + crit_t * SE_b)
 ```
@@ -209,7 +215,8 @@ augmented_hybrid_lm |>
               s_e   = sd(.resid),
               s_x   = sd(petal_area_mm),
               x_bar = mean(petal_area_mm),
-              SE_a  = (s_e/sqrt(n-2)) *sqrt( (n-1)/n + (x_bar/s_x)^2),
+              SE_a  = (s_e/sqrt(n-2)) *
+                      sqrt( (n-1)/n + (x_bar/s_x)^2),
               lower_95 = intercept - crit_t * SE_a,
               upper_95 = intercept + crit_t * SE_a)|>
   dplyr::select(-s_e, -s_x, -x_bar)

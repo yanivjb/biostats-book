@@ -128,16 +128,36 @@ library(ggforce)
 frog_link <-"https://raw.githubusercontent.com/ybrandvain/biostat/master/data/Swierk_Langkilde_BEHECO_1.csv"
 
 frogs <- read_csv(frog_link)|>
-  dplyr::select(year, pond, treatment,hatched.eggs, 
-                total.eggs, num.metamorphosed,field.survival.num) |>
-  mutate_at(.vars = c("hatched.eggs", "total.eggs", 
-                      "num.metamorphosed" , "field.survival.num"), 
+  dplyr::select(year,
+                pond,
+                treatment,
+                hatched.eggs,
+                total.eggs,
+                num.metamorphosed,
+                field.survival.num) |>
+  mutate_at(.vars =
+              c("hatched.eggs",
+                "total.eggs",
+                "num.metamorphosed" ,
+                "field.survival.num"),
             as.numeric)
 
-ggplot(frogs, aes(x = treatment, y = hatched.eggs, color = treatment, shape = treatment)) +
+ggplot(frogs,
+       aes(x = treatment,
+           y = hatched.eggs,
+           color = treatment,
+           shape = treatment)) +
   geom_violin(show.legend = FALSE)+
-  geom_sina(show.legend = FALSE, alpha = .6) +  # if you don't have ggforce, use geom_jitter
-  stat_summary(fun.data = mean_cl_boot, geom = "pointrange", color = "black", show.legend = FALSE,linewidth = 0.9)
+  # if you don't have ggforce,
+  # use geom_jitter
+  geom_sina(show.legend = FALSE,
+            alpha = .6) +
+  stat_summary(fun.data =
+                 mean_cl_boot,
+               geom = "pointrange",
+               color = "black",
+               show.legend = FALSE,
+               linewidth = 0.9)
 ```
 
 
@@ -173,7 +193,8 @@ How  do we summarize this variation down to a single test statistic? A high-leve
 library(infer)
 frogs |>
     specify(hatched.eggs ~ treatment) |>
-    calculate(stat = "diff in means", order = c("preferred","nonpreferred"))
+    calculate(stat = "diff in means",
+              order = c("preferred","nonpreferred"))
 ```
 
 ... So both visual and numerical summaries suggest that, contrary to our expectations, more eggs hatch when males mate with nonpreferred females. However, we know that sample estimates will differ from population parameters by chance (i.e., sampling error). So we ...
@@ -204,12 +225,14 @@ ci_nonpreferred <- frogs |>
 ci_diff <- frogs |>
     specify(hatched.eggs ~ treatment) |>
     generate(reps = 5000, type = "bootstrap") |>
-    calculate(stat = "diff in means", order = c("preferred","nonpreferred"))|>
+    calculate(stat = "diff in means",
+              order = c("preferred","nonpreferred"))|>
     get_ci()
 
 kable(bind_rows(ci_preferred,ci_nonpreferred,ci_diff)|>
         mutate_all(round)|>
-        mutate(type = c("preferred","nonpreferred","difference in means")))
+        mutate(type = c("preferred","nonpreferred",
+                        "difference in means")))
 
 ```
 

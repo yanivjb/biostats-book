@@ -227,7 +227,9 @@ petal_color_details  |>
     mutate(n = 1:n()) |>
     ggplot(aes( x = n, y = .resid))+
     geom_point()+
-    facet_wrap(~petal_color, scales = "free_x", labeller = "label_both")+
+    facet_wrap(~petal_color,
+               scales = "free_x",
+               labeller = "label_both")+
     geom_hline(aes(yintercept = 0), color = "red")+
     geom_segment(aes(y = .resid, yend =0, x = n, xend = n))+
     labs(x = "Rank within color morph (this makes results easier to visualize.)")+

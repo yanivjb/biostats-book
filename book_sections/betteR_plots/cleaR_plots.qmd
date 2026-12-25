@@ -127,11 +127,23 @@ hz_pheno_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/hea
 
 hz_phenos <- read_csv(hz_pheno_link) |>
   filter(replicate == "N")           |>
-  select(site, ssp =subspecies, prot = avg_protandry, herk = avg_herkogamy, area = avg_petal_area, lat, lon) |>
+  select(site,
+         ssp =subspecies,
+         prot = avg_protandry,
+         herk = avg_herkogamy,
+         area = avg_petal_area,
+         lat,
+         lon) |>
   mutate(site_ssp = paste(site, ssp),
-         site_ssp = str_replace(string = site_ssp , pattern = " X\\?",replacement = " uncertain"),
-         site_ssp = str_replace(string = site_ssp , pattern = " X",replacement = " xantiana"),
-         site_ssp = str_replace(string = site_ssp , pattern = " P",replacement = " parviflora"))
+         site_ssp = str_replace(string = site_ssp ,
+                                pattern = " X\\?",
+                                replacement = " uncertain"),
+         site_ssp = str_replace(string = site_ssp ,
+                                pattern = " X",
+                                replacement = " xantiana"),
+         site_ssp = str_replace(string = site_ssp ,
+                                pattern = " P",
+                                replacement = " parviflora"))
 ```
 
 ```{r}
@@ -267,7 +279,8 @@ ggplot(hz_phenos, aes(x = area, y = site_ssp)) +
 #| warning: false
 ggplot(hz_phenos, aes(x = area, y = site_ssp)) +
   geom_jitter(width = 1, height =1)+
-  labs(x = "Petal area (mm^2)", y = "Site and subspecies combination")
+  labs(x = "Petal area (mm^2)",
+       y = "Site and subspecies combination")
 ```
 
 
@@ -321,12 +334,14 @@ Here we have taken control of defaults, using **[`scale_color_manual()`](https:/
 #| fig-alt: "A scatter plot with 'area' on the x-axis and 'site_ssp' on the y-axis. Data points are scattered and colored by subspecies. The text labels for the categories on the y-axis can now be read, and the meaning of X and Y are now clear! A pattern is beginning to emerge!"
 ggplot(hz_phenos, aes(x = area, y = site_ssp, color = ssp)) +
   geom_jitter(width = 1, height =1)+
-  labs(x = "Petal area (mm^2)", 
-       y = "Site and subspecies combination", 
+  labs(x = "Petal area (mm^2)",
+       y = "Site and subspecies combination",
        color = "subspecies")+
-  scale_color_manual(values = c("yellow3", "red3", "cornflowerblue"),
-                     breaks = c("X?", "X", "P"), 
-                     labels = c("uncertain", "xantiana", "parviflora"))
+  scale_color_manual(values = c("yellow3", "red3",
+                                "cornflowerblue"),
+                     breaks = c("X?", "X", "P"),
+                     labels = c("uncertain", "xantiana",
+                                "parviflora"))
 ```
 
 :::
@@ -377,12 +392,14 @@ There are two solutions:
 #| fig-alt: "A scatter plot with 'area' on the x-axis and 'site_ssp' on the y-axis. Data points are scattered and colored by subspecies. The text labels for the categories on the y-axis can now be read, and the meaning of X and Y are now clear! Points are now pretty good!"
 ggplot(hz_phenos, aes(x = area, y = site_ssp, color = ssp)) +
   geom_jitter(width = 0, height =.25, size=3, alpha = .7)+
-  labs(x = "Petal area (mm^2)", 
-       y = "Site and subspecies combination", 
+  labs(x = "Petal area (mm^2)",
+       y = "Site and subspecies combination",
        color = "subspecies")+
-  scale_color_manual(values = c("yellow3", "red3", "cornflowerblue"),
-                     breaks = c("X?", "X", "P"), 
-                     labels = c("uncertain", "xantiana", "parviflora"))
+  scale_color_manual(values = c("yellow3", "red3",
+                                "cornflowerblue"),
+                     breaks = c("X?", "X", "P"),
+                     labels = c("uncertain", "xantiana",
+                                "parviflora"))
 ```
 
 #### Step 5: Showing Data Summaries
@@ -417,12 +434,14 @@ Bars allow for effective and rapid estimation of group means, and differences am
 ggplot(hz_phenos, aes(x = area, y = site_ssp, color = ssp)) +
   stat_summary(geom = "bar",alpha = .1)+
   geom_jitter(width = 0, height =.25, size=3, alpha = .7)+
-  labs(x = "Petal area (mm^2)", 
-       y = "Site and subspecies combination", 
+  labs(x = "Petal area (mm^2)",
+       y = "Site and subspecies combination",
        color = "subspecies")+
-  scale_color_manual(values = c("yellow3", "red3", "cornflowerblue"),
-                     breaks = c("X?", "X", "P"), 
-                     labels = c("uncertain", "xantiana", "parviflora"))
+  scale_color_manual(values = c("yellow3", "red3",
+                                "cornflowerblue"),
+                     breaks = c("X?", "X", "P"),
+                     labels = c("uncertain", "xantiana",
+                                "parviflora"))
 ```
 
 
@@ -445,15 +464,17 @@ An alternative to bars is to show the mean and its uncertainty with a point and 
 ggplot(hz_phenos, aes(x = area, y = site_ssp, color = ssp)) +
   stat_summary(fun = "mean", geom = "bar", alpha = 0.2) +
   geom_jitter(width = 0.0, height = 0.1, size = 3, alpha = 0.7) +
-  stat_summary(fun.data = "mean_cl_normal", geom = "errorbar", 
-               color = "black", width = 0.25, 
+  stat_summary(fun.data = "mean_cl_normal", geom = "errorbar",
+               color = "black", width = 0.25,
                position = position_nudge(x = 0, y=.35))+
-  labs(x = "Petal area (mm^2)", 
-       y = "Site and subspecies combination", 
+  labs(x = "Petal area (mm^2)",
+       y = "Site and subspecies combination",
        color = "subspecies")+
-  scale_color_manual(values = c("yellow3", "red3", "cornflowerblue"),
-                     breaks = c("X?", "X", "P"), 
-                     labels = c("uncertain", "xantiana", "parviflora"))
+  scale_color_manual(values = c("yellow3", "red3",
+                                "cornflowerblue"),
+                     breaks = c("X?", "X", "P"),
+                     labels = c("uncertain", "xantiana",
+                                "parviflora"))
 ```
 
 
@@ -544,18 +565,20 @@ library(dplyr)
 library(forcats)
 library(ggplot2)
 
-# Reorder site_ssp placing S22 uncertain first  
+# Reorder site_ssp placing S22 uncertain first
 hz_phenos <- hz_phenos |>
-    mutate(site_ssp = fct_relevel(site_ssp, "S22 uncertain", after = 0))
+    mutate(site_ssp = fct_relevel(site_ssp,
+                                  "S22 uncertain",
+                                  after = 0))
 
 # Plot the reordered data
-ggplot(hz_phenos, aes(x = area, 
-                          y = site_ssp, 
+ggplot(hz_phenos, aes(x = area,
+                          y = site_ssp,
                           color = ssp)) +
-  stat_summary(fun = "mean", 
-               geom = "bar", 
+  stat_summary(fun = "mean",
+               geom = "bar",
                alpha = 0.2) +
-  geom_jitter(width = 0.0, height = 0.1, 
+  geom_jitter(width = 0.0, height = 0.1,
               size = 3, alpha = 0.7) +
   labs(y = "Site & Subspecies", x = "Petal Area")
 ```
@@ -615,17 +638,20 @@ library(ggplot2)
 # Reorder site_ssp by area, in descending order
 hz_phenos <- hz_phenos |>
   filter(!is.na(area))|>
-  mutate(site_ssp = fct_reorder(site_ssp, area, .desc = TRUE,.na_rm = TRUE))
+  mutate(site_ssp = fct_reorder(site_ssp,
+                                area,
+                                .desc = TRUE,
+                                .na_rm = TRUE))
 
 
 # Plot the reordered data
-ggplot(hz_phenos, aes(x = area, 
-                          y = site_ssp, 
+ggplot(hz_phenos, aes(x = area,
+                          y = site_ssp,
                           color = ssp)) +
-  stat_summary(fun = "mean", 
-               geom = "bar", 
+  stat_summary(fun = "mean",
+               geom = "bar",
                alpha = 0.2) +
-  geom_jitter(width = 0.0, height = 0.1, 
+  geom_jitter(width = 0.0, height = 0.1,
               size = 3, alpha = 0.7) +
   labs(y = "Site & Subspecies (Ordered by Area)", x = "Petal Area")
 ```
@@ -657,14 +683,15 @@ hz_phenos <- hz_phenos |>
 
 # Plot the reordered data
 ggplot(hz_phenos, aes(x = area,
-                      y = site_ssp, 
+                      y = site_ssp,
                       color = ssp)) +
-  stat_summary(fun = "mean", 
-               geom = "bar", 
+  stat_summary(fun = "mean",
+               geom = "bar",
                alpha = 0.2) +
-  geom_jitter(width = 0.0, height = 0.1, 
+  geom_jitter(width = 0.0, height = 0.1,
               size = 3, alpha = 0.7) +
-  labs(y = "Site & Subspecies (Ordered by latitude)", x = "Petal Area")
+  labs(y = "Site & Subspecies (Ordered by latitude)",
+       x = "Petal Area")
 ```
 
 `r unhide()`
@@ -883,13 +910,21 @@ In the example below, we calculate the mean position for each penguin species on
 #| fig-width: 5
 #| message: false
 #| warning: false 
-ggplot(penguins, aes(x = bill_depth_mm, y = bill_length_mm, color = species)) +
+ggplot(penguins,
+       aes(x = bill_depth_mm,
+           y = bill_length_mm,
+           color = species)) +
     geom_point(alpha = 0.5) +
     # Add labels using a summarized data frame
     geom_label(data = penguins |>
                  group_by(species) |>
-                 summarise_at(c("bill_depth_mm", "bill_length_mm"), mean, na.rm = TRUE),
-               aes(label = species), fontface = "bold", size = 4, alpha=.6) +
+                 summarise_at(c("bill_depth_mm", "bill_length_mm"),
+                              mean,
+                              na.rm = TRUE),
+               aes(label = species),
+               fontface = "bold",
+               size = 4,
+               alpha=.6) +
     # Remove the redundant legend
     theme(legend.position = "none")
 ```
@@ -911,12 +946,19 @@ This gives you precise control over label placement, but it comes at a price: it
 #| fig-width: 5
 #| message: false
 #| warning: false 
-ggplot(penguins, aes(x = bill_depth_mm, y = bill_length_mm, color = species)) +
+ggplot(penguins,
+       aes(x = bill_depth_mm,
+           y = bill_length_mm,
+           color = species)) +
     geom_point(alpha = 0.5) +
-    # Add labels 
-    annotate(geom = "label", label = c("Gentoo", "Chinstrap", "Adelie"), 
-             x = c(14, 18.5,20), y = c(55,55,34), 
-             color = c("blue","forestgreen","red"), 
-             fontface = "bold", size = 5, alpha=.6)+
+    # Add labels
+    annotate(geom = "label",
+             label = c("Gentoo", "Chinstrap", "Adelie"),
+             x = c(14, 18.5,20),
+             y = c(55,55,34),
+             color = c("blue","forestgreen","red"),
+             fontface = "bold",
+             size = 5,
+             alpha=.6)+
     theme(legend.position = "none")
 ```

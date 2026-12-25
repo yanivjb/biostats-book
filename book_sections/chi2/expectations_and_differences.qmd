@@ -71,13 +71,16 @@ But, of course, we never get exactly what we expect. This difference between exp
 #| fig-cap: "Observed counts of numbers 1–10 as provided by 41 students in applied biostatistics. Each number has an expected count of 4.1 (blue horizontal line) under a uniform distribution, but sampling error and/or sampling bias causes observed frequencies to deviate from this expectation."
 #| fig-alt: "Bar plot of counts for numbers 1–10 from 41 student responses, showing uneven bars around the expected value of 4.1."
 
-peoples_numbers <- tibble(numbers= c(6,5,9,9,3,7,8,1,3,2,3,4,3,2,4,7,10,2,5,6,7,3,3,7,6,6,9,5,6,6,7,7,8,6,10,7,10,2,6,8,4))
+peoples_numbers <- tibble(numbers= c(6,5,9,9,3,7,8,1,3,2,3,4,3,2,
+                                     4,7,10,2,5,6,7,3,3,7,6,6,9,5,
+                                     6,6,7,7,8,6,10,7,10,2,6,8,4))
 
 
 ggplot(peoples_numbers, aes(x=numbers))+
     geom_bar()+
     scale_x_continuous(breaks = 1:10)+
-    geom_hline(yintercept = 0:max(table(pull(peoples_numbers))), color = "white")+
+    geom_hline(yintercept = 0:max(table(pull(peoples_numbers))),
+               color = "white")+
     geom_hline(yintercept = 4.1, color = "blue")+
 labs(title="Students \'randomly\' choosing numbers")
 ```
@@ -164,7 +167,8 @@ some_numbers <- sample(1:10,size = 41, replace = TRUE) # generate a random
 ```{r}
 #| eval: false
 set.seed(999) # so you get the same random numbers as me
-some_numbers <- sample(1:10,size = 41, replace = TRUE) # generate a random sample
+# generate a random sample
+some_numbers <- sample(1:10,size = 41, replace = TRUE)
 ```
 
 ---
@@ -182,23 +186,36 @@ some_numbers <- sample(1:10,size = 41, replace = TRUE) # generate a random sampl
 
 # to find chi2
 obs <- table(some_numbers)
-expected <- rep(41/10, 10)  # expected counts under uniform distribution 4.1 for each bin
-chi2 <- sum((obs - expected)^2 / expected) # calculate chi-squared statistic
+# expected counts under uniform distribution 4.1 for each bin
+expected <- rep(41/10, 10)
+# calculate chi-squared statistic
+chi2 <- sum((obs - expected)^2 / expected)
 
 
 
-rand_num <- tibble(rand_num = some_numbers) # put these in a tibble for plotting
+# put these in a tibble for plotting
+rand_num <- tibble(rand_num = some_numbers)
 
 ggplot(rand_num, aes(x=rand_num))+
     geom_bar()+
     scale_x_continuous(breaks = 1:10)+
-    geom_hline(yintercept = 0:max(table(pull(rand_num))), color = "white")+
+    geom_hline(yintercept = 0:max(table(pull(rand_num))),
+               color = "white")+
     geom_hline(yintercept = 4.1, color = "blue")+
 geom_point(data = peoples_numbers|>group_by(numbers)|>tally(),
 aes(x = numbers, y = n), color = "firebrick", size = 2.5)+
 labs(title="Comparing random answers,\nto students \'randomly\' choosing numbers")+
-annotate(x = 3, y = 9.25,label = paste("χ² random data = " , round(chi2, 2)), geom = "text",size= 4)+
-annotate(x = 3, y = 7.5 ,label = "χ² student data = 10.46" , geom = "text",size= 4, color = "firebrick")+
+annotate(x = 3,
+         y = 9.25,
+         label = paste("χ² random data = " , round(chi2, 2)),
+         geom = "text",
+         size= 4)+
+annotate(x = 3,
+         y = 7.5 ,
+         label = "χ² student data = 10.46" ,
+         geom = "text",
+         size= 4,
+         color = "firebrick")+
 coord_cartesian(ylim = c(0,10))
 ```
 

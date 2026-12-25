@@ -63,20 +63,25 @@ gc_rils <- ril_data |>
 #| code-summary: "Code to make a histogram with normal line." 
 #| fig-cap: "A histogram showing the distribution of the log_10 transformed petal area. The red line shows the theoretical normal distribution with the same mean and standard deviation as the sample."
 #| fig-alt: "A histogram with a superimposed red curve. The horizontal x-axis is labeled \"log10_petal_area_mm\" and ranges from below 1.6 to over 2.0. The vertical y-axis is labeled \"count\" and ranges from 0 to 25. The dark grey histogram bars form a bell shape, peaking near an x-value of 1.8. The smooth, red bell curve closely traces the outline of the histogram bars."
-gc_rils <- gc_rils|> 
+gc_rils <- gc_rils|>
   mutate(log10_petal_area_mm = log10(petal_area_mm))
 
-gc_rils_summaries <- gc_rils  |> 
-  summarise(mean_log10_petal_area = mean(log10_petal_area_mm, na.rm = TRUE),
-            sd_log10_petal_area   = sd(log10_petal_area_mm, na.rm = TRUE))
+gc_rils_summaries <- gc_rils  |>
+  summarise(mean_log10_petal_area = mean(log10_petal_area_mm,
+                                         na.rm = TRUE),
+            sd_log10_petal_area   = sd(log10_petal_area_mm,
+                                       na.rm = TRUE))
 
-gc_rils_mean_log10_petal_area <- pull(gc_rils_summaries, mean_log10_petal_area)
-gc_rils_sd_log10_petal_area <- pull(gc_rils_summaries, sd_log10_petal_area)
-this_n <- gc_rils |> summarise(n = sum(!is.na(petal_area_mm))) |> pull()
+gc_rils_mean_log10_petal_area <- pull(gc_rils_summaries,
+                                      mean_log10_petal_area)
+gc_rils_sd_log10_petal_area <- pull(gc_rils_summaries,
+                                    sd_log10_petal_area)
+this_n <- gc_rils |>
+  summarise(n = sum(!is.na(petal_area_mm))) |> pull()
 
 ggplot(gc_rils, aes(x = log10_petal_area_mm))+
     geom_histogram(color = "white", binwidth = .06)+
-    stat_function(fun = function(x) { 
+    stat_function(fun = function(x) {
        this_n * .06 * dnorm(x,
                            mean = gc_rils_mean_log10_petal_area ,
                            sd = gc_rils_sd_log10_petal_area) },

@@ -214,25 +214,29 @@ library(broom)
 simulatePairs <- function(n_pairs, diff, sd){
   # simulate paired data
   pairs <- tibble(control = rnorm(n_pairs)) |>
-    mutate(treatment = control + rnorm(n_pairs, mean = diff, sd = sd))
-  
+    mutate(treatment = control + rnorm(n_pairs,
+                                       mean = diff,
+                                       sd = sd))
+
   # paired t-test
   test_result <- with(pairs,
     t.test(treatment, control, paired = TRUE))
-  
+
   # return the quantities we're interested in
-  glance(test_result) |> 
+  glance(test_result) |>
     mutate(cohens_d_estimate = statistic / sqrt(parameter + 1)) |>
-    dplyr::select(diff_estimate = estimate, cohens_d_estimate, p.value)
-  } 
+    dplyr::select(diff_estimate = estimate,
+                  cohens_d_estimate,
+                  p.value)
+  }
 
 # MANY REPS (1000 is default)
 pairedPower <- function(n_pairs, diff, sd, n_reps = 1000){
   many_sims <- replicate( n = n_reps,
     expr = simulatePairs(n_pairs, diff, sd),
     simplify = FALSE) |>
-    bind_rows() |> 
-    mutate(diff_param = diff, 
+    bind_rows() |>
+    mutate(diff_param = diff,
            replicate = 1:n(),
            n_pairs = n_pairs,
            cohens_d_param = diff / sd)

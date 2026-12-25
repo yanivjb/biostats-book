@@ -139,13 +139,26 @@ Note that while $\chi^2$ is a useful test statistic, it does not convey effect s
 To start, we need the observed counts in each category: 
 
 ```{r}
+#| eval: false
 #| column: page-right
 sr_rils|>
     filter(!is.na(petal_color), !is.na(visited))|>
     summarise(n_pink_visit     = sum(petal_color== "pink"  & visited),
               n_white_visit    = sum(petal_color== "white" & visited),
               n_pink_novisit   = sum(petal_color== "pink"  & !visited),
-              n_white_novisit  = sum(petal_color== "white" & !visited))                                           |>kable()
+              n_white_novisit  = sum(petal_color== "white" & !visited))
+```
+
+```{r}
+#| echo: false
+#| column: page-right
+sr_rils|>
+    filter(!is.na(petal_color), !is.na(visited))|>
+    summarise(n_pink_visit     = sum(petal_color== "pink"  & visited),
+              n_white_visit    = sum(petal_color== "white" & visited),
+              n_pink_novisit   = sum(petal_color== "pink"  & !visited),
+              n_white_novisit  = sum(petal_color== "white" & !visited)) |>
+    kable()
 ```
 
 ---
@@ -157,16 +170,32 @@ We then need the expected counts in each category under the null of no expected 
 
 
 ```{r}
+#| eval: false
 #| column: page-right
 sr_rils|>
     filter(!is.na(petal_color), !is.na(visited))|>
-    summarise(n            = n(), 
+    summarise(n            = n(),
         p_visited          = mean(visited),
         p_pink             = mean(petal_color== "pink"),
         pink_visit_expect  =  n * p_visited * p_pink,
         white_visit_expect =  n * p_visited * (1-p_pink),
         pink_novisit_expect  =  n * (1-p_visited) * p_pink,
-        white_novisit_expect  =  n * (1-p_visited) * (1-p_pink))                                           |>kable()
+        white_novisit_expect  =  n * (1-p_visited) * (1-p_pink))
+```
+
+```{r}
+#| echo: false
+#| column: page-right
+sr_rils|>
+    filter(!is.na(petal_color), !is.na(visited))|>
+    summarise(n            = n(),
+        p_visited          = mean(visited),
+        p_pink             = mean(petal_color== "pink"),
+        pink_visit_expect  =  n * p_visited * p_pink,
+        white_visit_expect =  n * p_visited * (1-p_pink),
+        pink_novisit_expect  =  n * (1-p_visited) * p_pink,
+        white_novisit_expect  =  n * (1-p_visited) * (1-p_pink)) |>
+    kable()
 ```
 
 ---
@@ -206,8 +235,15 @@ all_perms |>
   ggplot(aes(x = stat))+
   geom_histogram(bins = 9, color = "white")+
   geom_vline(xintercept = 10.1, color = "firebrick")+
-  annotate(x = 8,y =6000,color = "firebrick", geom = "label",   label = "observed~chi^2",  parse = TRUE, size = 4)+
-labs(x = expression(chi^2), title = "Permutation based null distribution")
+  annotate(x = 8,
+           y =6000,
+           color = "firebrick",
+           geom = "label",
+           label = "observed~chi^2",
+           parse = TRUE,
+           size = 4)+
+labs(x = expression(chi^2),
+     title = "Permutation based null distribution")
 ```
 
 We can use this to find the p-value. Note that we only examine the right tail of the $\chi^2$ distribution because it encompasses all possible ways to deviate from expectations. This analysis confirms our rejection of the null. It appears that pink flowers are more likely to receive pollinator visits than white flowers.
@@ -216,9 +252,11 @@ We can use this to find the p-value. Note that we only examine the right tail of
 ```{r}
 # calculate the actual chi2
 observed_chi2 <- sr_rils|>
-    specify(visited ~ petal_color,success = "TRUE") |>  
+    specify(visited ~ petal_color,success = "TRUE") |>
     hypothesize(null = "independence") |>
     calculate(stat = "Chisq", correct = FALSE)
 
-get_p_value(obs_stat = observed_chi2, all_perms, direction = "right" )
+get_p_value(obs_stat = observed_chi2,
+            all_perms,
+            direction = "right" )
 ```

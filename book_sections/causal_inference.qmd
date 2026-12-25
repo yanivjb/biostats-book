@@ -254,9 +254,14 @@ Let's begin with a simple confound. Here a good environment leads to larger fish
 ```{r}
 set.seed(40) # so you get the same random numbers as me
 n_fish          <- 100
-confounded_fish <- tibble(env_quality = rnorm(n = n_fish, mean = 50, sd = 5), # simulating environment quality
-                          fish_length = rnorm(n = n_fish, mean = env_quality, sd = 2),
-                          fish_eggs   = rnorm(n = n_fish, mean = env_quality / 2, sd = 6) %>% round())
+confounded_fish <- tibble(
+  # simulating environment quality
+  env_quality = rnorm(n = n_fish, mean = 50, sd = 5),
+  fish_length = rnorm(n = n_fish, mean = env_quality, sd = 2),
+  fish_eggs   = rnorm(n = n_fish,
+                      mean = env_quality / 2,
+                      sd = 6) %>%
+    round())
 ```
 
 
@@ -312,10 +317,15 @@ Let's say we didn't have a clear idea of which trait causally increased the numb
 
 ```{r, eval = FALSE}
 library(emmeans)
-fish_lm_w_confound <- lm(fish_eggs ~ env_quality + fish_length, confounded_fish)  
+fish_lm_w_confound <- lm(fish_eggs ~ env_quality + fish_length,
+                         confounded_fish)
 anova_table        <- Anova(fish_lm_w_confound, type = "II")
-env_qual_est       <- emtrends(fish_lm_w_confound, var = "env_quality") %>% confint()
-fish_length_est    <- emtrends(fish_lm_w_confound, var = "fish_length") %>% confint()
+env_qual_est       <- emtrends(fish_lm_w_confound,
+                               var = "env_quality") %>%
+  confint()
+fish_length_est    <- emtrends(fish_lm_w_confound,
+                               var = "fish_length") %>%
+  confint()
 ```
 
 ```{r, echo = FALSE}
@@ -436,9 +446,13 @@ set.seed(18)
 
 ```{r}
 pipe_fish <- tibble(
-  env_quality = rnorm(n = n_fish, mean = 50, sd = 5),  # Simulating environment
+  # Simulating environment
+  env_quality = rnorm(n = n_fish, mean = 50, sd = 5),
   fish_length = rnorm(n = n_fish, mean = env_quality, sd = 2),
-  fish_eggs   = rnorm(n = n_fish, mean = fish_length / 2, sd = 5) %>% round()
+  fish_eggs   = rnorm(n = n_fish,
+                      mean = fish_length / 2,
+                      sd = 5) %>%
+    round()
 )
 ```
 
@@ -490,10 +504,15 @@ So, let's build a model including both the immediate cause, fish length, as well
 
 ```{r, eval = FALSE}
 library(emmeans)
-fish_lm_w_cause    <- lm(fish_eggs~ fish_length + env_quality, pipe_fish)  
+fish_lm_w_cause    <- lm(fish_eggs~ fish_length + env_quality,
+                         pipe_fish)
 anova_table        <- Anova(fish_lm_w_cause, type = "II")
-fish_length_est    <- emtrends(fish_lm_w_cause, var = "fish_length") %>% confint()
-env_qual_est       <- emtrends(fish_lm_w_cause, var = "env_quality") %>% confint()
+fish_length_est    <- emtrends(fish_lm_w_cause,
+                               var = "fish_length") %>%
+  confint()
+env_qual_est       <- emtrends(fish_lm_w_cause,
+                               var = "env_quality") %>%
+  confint()
 ```
 
 
@@ -583,9 +602,13 @@ Such "collider bias", is tricky to understand, so, let's simulate it:
 set.seed(4) # so you get the same random numbers as me
 n_fish <-1000
 collider_fish <- tibble(
-  env_quality = rnorm(n = n_fish, mean = 50, sd = 8),  # Simulating environment
+  # Simulating environment
+  env_quality = rnorm(n = n_fish, mean = 50, sd = 8),
   fish_length = rnorm(n = n_fish, mean = 50, sd = 8),
-  fish_eggs   = rnorm(n = n_fish, mean = (env_quality+fish_length) / 4, sd = 2) %>% round()
+  fish_eggs   = rnorm(n = n_fish,
+                      mean = (env_quality+fish_length) / 4,
+                      sd = 2) %>%
+    round()
 ) %>%
   mutate(fish_eggs = ifelse(fish_eggs <0,0,fish_eggs))
 ```
@@ -619,10 +642,15 @@ Each cause is associated with egg number, and the two causes are unrelated, just
 
 ```{r, eval = FALSE}
 library(emmeans)
-fish_lm_w_collider <- lm(fish_eggs~ fish_length + env_quality, collider_fish)  
+fish_lm_w_collider <- lm(fish_eggs~ fish_length + env_quality,
+                         collider_fish)
 anova_table        <- Anova(fish_lm_w_collider, type = "II")
-fish_length_est    <- emtrends(fish_lm_w_collider, var = "fish_length") %>% confint()
-env_qual_est       <- emtrends(fish_lm_w_collider, var = "env_quality") %>% confint()
+fish_length_est    <- emtrends(fish_lm_w_collider,
+                               var = "fish_length") %>%
+  confint()
+env_qual_est       <- emtrends(fish_lm_w_collider,
+                               var = "env_quality") %>%
+  confint()
 ```
 
 

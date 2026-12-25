@@ -91,7 +91,8 @@ include_graphics("../../figs/linear_models/F/aov.png")
 ```
 
 ```{r}
-admix_anova <- aov(admix_proportion ~ petal_color, data= clarkia_hz )
+admix_anova <- aov(admix_proportion ~ petal_color,
+                   data= clarkia_hz )
 ```
 
 The [`aov()`](https://stat.ethz.ch/R-manual/R-devel/RHOME/library/stats/html/aov.html) object contains the relevant sums of squares (which match our hand calculations!) and the degrees of freedom. To actually view the [ANOVA table](https://online.stat.psu.edu/stat415/lesson/13/13.2), we use [`summary()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/summary.html) on the aov object. This table includes the sums of squares, mean squares, the F statistic, and the associated p-value.

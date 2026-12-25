@@ -73,28 +73,35 @@ Below I introduce the paired t-test, which tests the null hypothesis that the me
 #| code-summary: "Loading and formatting data"
 #| message: false
 #| warning: false
-# Load packages -------------------------------------------------------------
+# Load packages --------------------------------------------------
 library(readr)   # read_csv()
 library(dplyr)   # filter(), select(), mutate(), case_when()
 library(tidyr)   # pivot_wider(), drop_na()
 
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 
-# Read data and keep each RIL's proportion of hybrid seed at the two sites ----------------
+# Read data and keep each RIL's proportion
+# of hybrid seed at the two sites ----
 lb_sr_data <- read_csv(ril_link) |>
-  filter(location %in% c("LB", "SR"),   # keep only the LB and SR sites
-         !is.na(prop_hybrid)) |>        # drop plants with no hybrid-seed data
+  # keep only the LB and SR sites
+  filter(location %in% c("LB", "SR"),
+         # drop plants with no hybrid-seed data
+         !is.na(prop_hybrid)) |>
   select(ril, location, prop_hybrid)
 
-# Paired, wide format: one row per RIL, one column per site -----------------
+# Paired, wide format: one row per RIL, one column per site ------
 wide_LB_SR <- lb_sr_data |>
   pivot_wider(id_cols     = ril,
-              names_from  = location,     # creates columns LB and SR
+              # creates columns LB and SR
+              names_from  = location,
               values_from = prop_hybrid) |>
-  drop_na(LB, SR) |>                      # keep only RILs measured at BOTH sites
+  # keep only RILs measured at BOTH sites
+  drop_na(LB, SR) |>
   mutate(
-    diffs  = SR - LB,                     # positive = more hybrid seed at SR
-    bigger = case_when(diffs > 0 ~ "SR",  # which site had more hybrid seed?
+    # positive = more hybrid seed at SR
+    diffs  = SR - LB,
+    # which site had more hybrid seed?
+    bigger = case_when(diffs > 0 ~ "SR",
                        diffs < 0 ~ "LB",
                        .default   = "tie")
   )
@@ -185,11 +192,16 @@ But we're not looking for a perfect normal distribution. We want the data to be 
 #| fig-width: 3
 #| fig-height: 2.6
 
-ggplot(wide_LB_SR, aes(sample = diffs))+
+ggplot(wide_LB_SR,
+       aes(sample = diffs))+
   geom_qq()+
   geom_qq_line()+
-  labs(title = "QQ-plot", subtitle = "Difference in hybridization",
-       x = "Theoretical quantile", y= "Observed (SR - LB)")
+  labs(
+    title = "QQ-plot",
+    subtitle =
+      "Difference in hybridization",
+    x = "Theoretical quantile",
+    y= "Observed (SR - LB)")
 ```
 
 ### Summarizing data  

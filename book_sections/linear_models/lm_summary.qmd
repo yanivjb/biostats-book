@@ -204,14 +204,21 @@ library(broom)
 
 
 gentoo_data <- penguins        |>
-  filter(species == "Gentoo") 
+  filter(species == "Gentoo")
 
-lm(bill_depth_mm ~ bill_length_mm +sex, data = gentoo_data)|>
+lm(bill_depth_mm ~ bill_length_mm +
+     sex,
+   data = gentoo_data)|>
   augment() |>
-  ggplot(aes(x=bill_length_mm , y=bill_depth_mm,color = sex))+
+  ggplot(aes(x=bill_length_mm ,
+             y=bill_depth_mm,
+             color = sex))+
   geom_point(alpha = .7)+
-  geom_smooth(method = "lm",se = FALSE, linetype = "dashed")+
-  geom_smooth(aes(y = .fitted), se=FALSE)+
+  geom_smooth(method = "lm",
+              se = FALSE,
+              linetype = "dashed")+
+  geom_smooth(aes(y = .fitted),
+              se=FALSE)+
   theme(legend.position = "top")
 ```
 

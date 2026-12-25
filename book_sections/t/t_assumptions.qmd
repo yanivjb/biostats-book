@@ -180,10 +180,11 @@ ggplot(data_structure, aes(y = taxon, x = location, fill = factor(n))) +
 #| fig-width: 3
 #| fig-height: 2.6
 
-# Code for qq plot 
+# Code for qq plot
 
 range_shift|>
-  ggplot(aes(sample = elevationalRangeShift))+
+  ggplot(aes(sample =
+               elevationalRangeShift))+
   geom_qq()+
   geom_qq_line()
 ```

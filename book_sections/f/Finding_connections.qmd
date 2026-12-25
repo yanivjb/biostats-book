@@ -90,7 +90,9 @@ Let's consider our example from this chapter -- comparing the admixture proporti
 A t-test provides the following results: 
 
 ```{r}
-t.test(admix_proportion ~ petal_color, data = clarkia_hz, var.equal=TRUE)
+t.test(admix_proportion ~ petal_color,
+       data = clarkia_hz,
+       var.equal=TRUE)
 ```
 ---
 

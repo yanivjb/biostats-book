@@ -57,13 +57,22 @@ source("../../_plot_style.R")
 #| code-summary: "Code for selecting data from a few columns from RILs planted at GC"
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
-  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
-                                          .default = growth_rate),  
+  dplyr::mutate(growth_rate =
+                  case_when(growth_rate =="1.8O" ~ "1.80",
+                            .default = growth_rate),
                 growth_rate = as.numeric(growth_rate),
                 visited = mean_visits > 0)
 gc_rils <- ril_data |>
-  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))|>
-  select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm )|>
+  filter(location == "GC",
+         !is.na(prop_hybrid),
+         ! is.na(mean_visits))|>
+  select(petal_color,
+         petal_area_mm,
+         num_hybrid,
+         offspring_genotyped,
+         prop_hybrid,
+         mean_visits ,
+         asd_mm )|>
   mutate(id = factor(1:n()))
 ```
 
@@ -98,7 +107,9 @@ gc_rils                          |>
 #| code-fold: true
 #| code-summary: "Code for making the histogram below"
 ggplot(gc_rils, aes(x = prop_hybrid, fill = id))+
-  geom_histogram(breaks = seq(0,1,length.out=10), color = "white", show.legend = FALSE)
+  geom_histogram(breaks = seq(0,1,length.out=10),
+                 color = "white",
+                 show.legend = FALSE)
 ```
 
 ```{r}
@@ -175,7 +186,9 @@ ggplot(boot_rep1, aes(x = as.numeric(id), fill = id))+
   geom_bar(show.legend = FALSE)
 
 ggplot(boot_rep1, aes(x = prop_hybrid, fill = id))+
-  geom_histogram(breaks = seq(0,1,length.out=10), color = "white", show.legend = FALSE)
+  geom_histogram(breaks = seq(0,1,length.out=10),
+                 color = "white",
+                 show.legend = FALSE)
 ```
 
 ```{r}

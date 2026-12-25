@@ -77,7 +77,8 @@ The R code below loads the data. It is meant to be loaded onto this console belo
 ```{r}
 #| message: false
 #| warning: false
-library(dplyr);    library(readr);  library(ggplot2);   library(janitor)
+library(dplyr);    library(readr)
+library(ggplot2);   library(janitor)
 frog_link <- "https://raw.githubusercontent.com/ybrandvain/biostat/master/data/Swierk_Langkilde_BEHECO_1.csv"
 frogs <- read_csv(frog_link) |>
   clean_names()

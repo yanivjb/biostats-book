@@ -32,11 +32,19 @@ Here I provide streamlined versions of R scripts to estimate uncertainty by a bo
 library(readr)
 library(dplyr)
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
-ril_data <- readr::read_csv(ril_link) 
+ril_data <- readr::read_csv(ril_link)
 
 gc_rils <- ril_data |>
-  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))|>
-  select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm )|>
+  filter(location == "GC",
+         !is.na(prop_hybrid),
+         ! is.na(mean_visits))|>
+  select(petal_color,
+         petal_area_mm,
+         num_hybrid,
+         offspring_genotyped,
+         prop_hybrid,
+         mean_visits ,
+         asd_mm )|>
   mutate(id = factor(1:n()))
 ```
 
@@ -133,11 +141,13 @@ gc_rils                                                          |>
 
 ```{r}
 set.seed(1)
-gc_rils                                           |>
-  filter(!is.na(petal_area_mm))                   |>
-  specify(prop_hybrid ~ petal_area_mm)            |>  # The linear model we're looking into
-  generate(reps = n_boots, type = "bootstrap")    |>  # Bootstrapping
-  calculate(stat = "slope")                       |>
+gc_rils                                        |>
+  filter(!is.na(petal_area_mm))                |>
+  # The linear model we're looking into
+  specify(prop_hybrid ~ petal_area_mm)         |>
+  # Bootstrapping
+  generate(reps = n_boots, type = "bootstrap") |>
+  calculate(stat = "slope")                    |>
   summarise(se = sd(stat),
             lower_ci = quantile(stat, probs = alpha /2),
             upper_ci = quantile(stat, probs = 1 - alpha /2))
