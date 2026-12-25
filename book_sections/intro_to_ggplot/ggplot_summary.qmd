@@ -346,7 +346,7 @@ big_plot <- ril_data |>
              mean_visits =  mean_visits))+ 
   geom_point(size = 3, alpha = .4)+
   facet_grid(petal_color ~ location, labeller = "label_both")+
-  geom_smooth(method = "lm", se = FALSE)
+  geom_smooth(aes(group = 1), method = "lm", se = FALSE)
 
 ggplotly(big_plot)
 ```
