@@ -66,11 +66,11 @@ body:is(.embed, .embed-mode) .topnav :is(.games-home, .utility):hover { color: v
 .meta { max-width: none; font: 400 .95rem/1.4 var(--book-ui); color: var(--soft); }
 
 /* ---- 5. Buttons ---- */
-.btn, .button, .glossary-trigger, .completion-close, #optionsDialog .btn, #optionsDialog .button, .completion-actions button {
+.btn, .button, .glossary-trigger, .completion-close, #optionsDialog .btn, #optionsDialog .button, .completion-actions button, .share-row button {
   min-height: 42px; padding: .45rem .95rem; font: 600 1rem/1.25 var(--book-ui); color: var(--green); background: var(--page); border: 1px solid currentColor; border-radius: 6px; box-shadow: none;
 }
-:is(.btn, .button, .completion-close, .completion-actions button):hover:not(:disabled) { color: #fff; background: var(--fill); border-color: var(--fill); box-shadow: none; }
-:is(.btn, .button).primary, .completion-actions .primary { color: #fff; background: var(--fill); border-color: var(--fill); }
+:is(.btn, .button, .completion-close, .completion-actions button, .share-row button):hover:not(:disabled) { color: #fff; background: var(--fill); border-color: var(--fill); box-shadow: none; }
+:is(.btn, .button).primary, .share-row .primary { color: #fff; background: var(--fill); border-color: var(--fill); }
 :is(.btn, .button).primary:hover:not(:disabled) { color: #fff; background: var(--fill-hover); border-color: var(--fill-hover); }
 button:disabled { opacity: .5; }
 /* quiet ones: words only */
@@ -86,7 +86,7 @@ button:disabled { opacity: .5; }
 .report-question button:hover { color: var(--link-hover); }
 
 /* ---- 6. Messages while you play ---- */
-.status, .feedback, .notice, .mistakes, .statuslabel, .overflow-note, .boardtop .statuslabel, .completion-note { font: 400 1rem/1.45 var(--book-ui); color: var(--soft); }
+.status, .feedback, .notice, .mistakes, .statuslabel, .overflow-note, .boardtop .statuslabel { font: 400 1rem/1.45 var(--book-ui); color: var(--soft); }
 .status.good, .feedback.good, .notice, .earned { color: var(--green); }
 .status.warning, .feedback.bad, .notice.warn, .clue-feedback.warn { color: var(--pink); }
 .status.earned-clue, .answer-clue, .selected-clue, .earned-clue, .missing-clue-panel:not([hidden]) p {
@@ -182,13 +182,13 @@ button:disabled { opacity: .5; }
 .modalhead .btn { align-self: flex-start; }
 :is(.modal, .trap) .report-question button { color: inherit; }
 
-/* ---- 12. Help, options, glossary, feedback, sharing ---- */
-.dialog, #socialResultDialog { font: 400 1.05rem/1.55 var(--book-text); color: var(--ink) !important; background: var(--page) !important; border: 1px solid var(--line) !important; border-radius: 8px !important; }
-.dialog h2, .dialoghead h2, #gardenCelebration h2, #socialResultDialog h2 { font: 600 1.5rem/1.22 var(--book-text); }
-.dialog p, .dialog small, #socialResultDialog p { font-size: 1.05rem !important; line-height: 1.55; color: inherit !important; }
-.dialog small, #socialResultDialog p { font: 400 1rem/1.5 var(--book-ui) !important; color: var(--soft) !important; }
+/* ---- 12. Help, options, glossary, feedback ---- */
+.dialog { font: 400 1.05rem/1.55 var(--book-text); color: var(--ink) !important; background: var(--page) !important; border: 1px solid var(--line) !important; border-radius: 8px !important; }
+.dialog h2, .dialoghead h2 { font: 600 1.5rem/1.22 var(--book-text); }
+.dialog p, .dialog small { font-size: 1.05rem !important; line-height: 1.55; color: inherit !important; }
+.dialog small { font: 400 1rem/1.5 var(--book-ui) !important; color: var(--soft) !important; }
 .dialog summary { font: 400 1rem/1.4 var(--book-ui); color: var(--link); }
-.dialog select, .dialog textarea, #socialResultDialog textarea { font: 400 1rem/1.4 var(--book-ui) !important; color: var(--ink) !important; background: var(--page) !important; border: 1px solid var(--line) !important; border-radius: 6px !important; }
+.dialog select, .dialog textarea { font: 400 1rem/1.4 var(--book-ui) !important; color: var(--ink) !important; background: var(--page) !important; border: 1px solid var(--line) !important; border-radius: 6px !important; }
 #reportDialog label { font: 600 1rem/1.4 var(--book-ui); }
 #glossaryDialog { background: var(--terms) !important; border: 0 !important; border-left: 4px solid var(--terms-accent) !important; border-radius: 0 6px 6px 0 !important; }
 #glossaryDialog :is(.btn, .button) { color: var(--terms-accent); background: transparent; border-color: currentColor; }
@@ -197,27 +197,31 @@ button:disabled { opacity: .5; }
 .definition, .lookup .definition, .definition-result { margin: .7rem 0; padding: .8rem 1rem; font: 400 1.05rem/1.55 var(--book-text); color: var(--ink); background: var(--page); border: 0; border-radius: 6px; }
 .definition strong, .lookup .definition b { color: inherit; }
 .definition .source, .definition-result a { font: 400 1rem/1.4 var(--book-ui); }
-#socialResultDialog { box-sizing: border-box; width: min(460px, calc(100vw - 32px)); max-height: 90dvh; padding: 22px; overflow: auto; }
-#socialResultDialog p { margin: .8rem 0; }
-#socialResultDialog .share-status:empty { display: none; }
-#socialResultDialog textarea { box-sizing: border-box; width: 100%; min-height: 94px; padding: 10px; }
-.share-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.share-head h2 { margin: 0; }
-.share-image { display: block; max-width: 100%; height: 220px; margin: 16px auto; object-fit: contain; }
-.share-logos, .share-more { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
-#socialResultDialog :is(button, a) { min-height: 42px; padding: .45rem .95rem !important; font: 600 1rem/1.4 var(--book-ui) !important; color: var(--green) !important; background: var(--page) !important; border: 1px solid currentColor !important; border-radius: 6px !important; }
-#socialResultDialog :is(button, a):hover { color: #fff !important; background: var(--fill) !important; }
-#socialResultDialog .share-logos a { display: grid; place-items: center; width: 48px; height: 48px; padding: 0 !important; }
-.share-logos svg { width: 24px; height: 24px; fill: currentColor; }
-#socialResultDialog .share-send { width: 100%; margin-top: 4px; color: #fff !important; background: var(--fill) !important; }
 
-/* ---- 13. The finish card ---- */
-#gardenCard { --page: #fff; --green: #3a5f0b; --fill: #3a5f0b; --fill-hover: #2c4808; --line: #dcdfd5; border: 1px solid var(--line); border-radius: 8px; background: #fff; }      /* white in dark mode too, like the picture you share */
-.result-art { color: #212529; border-radius: 6px; }
-.result-brand { font: 400 1.05rem/1.3 var(--book-ui); letter-spacing: .04em; }
-.result-game { font: 600 2.3rem/1.1 var(--book-text); }
-#gardenCelebration .result-art img { max-height: calc(.54 * var(--seen, 100dvh)) !important; }        /* Share and Continue stay on the screen */
-.result-chapter { font: 400 1.2rem/1.35 var(--book-ui); }
+/* ---- 13. The finish card and the share buttons (share.js) ---- */
+#gardenCelebration, #gardenCard { box-sizing: border-box; text-align: center; }
+#gardenCelebration { width: min(520px, 100vw - 24px); max-height: 94dvh; padding: 18px 22px 20px; overflow: auto; }
+#gardenCelebration[open] { display: flex; flex-direction: column; }                       /* on a short screen the image shrinks, so the buttons stay in sight */
+#gardenCelebration > * { flex: none; }
+#gardenCelebration > .result-image { flex: 0 1 auto; min-height: 150px; }
+#gardenCelebration h2 { margin: .3rem 5rem .9rem; }
+#gardenCard { max-width: 520px; margin: 24px auto; padding: 18px 22px 20px; border: 1px solid var(--line); border-radius: 8px; }
+.completion-close { position: absolute; top: 18px; right: 18px; }
+.result-word { max-width: 420px; margin: 0 auto .8rem; }
+.result-image { display: block; box-sizing: border-box; width: 100%; max-height: calc(.5 * var(--seen, 100dvh)); margin: 0 auto 1rem; object-fit: contain; background: #fff; border-radius: 6px; }
+#gardenCard .result-image { max-height: 420px; }
+.share-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+.share-row span { font: 600 1.1rem/1 var(--book-ui); }
+.share-row a { display: grid; place-items: center; width: 48px; height: 48px; color: var(--green); border: 1px solid currentColor; border-radius: 6px; }
+.share-row a:hover { color: #fff; background: var(--fill); border-color: var(--fill); }
+.share-row svg { width: 24px; height: 24px; fill: currentColor; }
+.share-row button { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; min-height: 52px; font-size: 1.15rem; }
+.share-line:empty { display: none; }
+:is(#gardenCelebration, #gardenCard) .share-line { max-width: 25rem; margin: .7rem auto 0; font: 400 1rem/1.45 var(--book-ui) !important; color: var(--soft) !important; }
+.share-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.4rem; margin-top: .3rem; }
+.share-more :is(a, button) { padding: .5rem 0; font: 400 1rem/1.4 var(--book-ui); color: var(--link); background: none; border: 0; text-decoration: underline 1px; text-underline-offset: .18em; cursor: pointer; }
+.share-more :is(a, button):hover { color: var(--link-hover); text-decoration-thickness: 2px; }
+.completion-actions { margin-top: .7rem; }
 
 /* ---- 14. The games page and the cards in each chapter ---- */
 .games-intro, .games-intro p, .games-intro li { max-width: 44rem; font-size: 1.12rem; line-height: 1.6; color: var(--ink); }
@@ -263,7 +267,7 @@ body .garden-links a.incomplete { color: var(--ink); background: var(--tile-hove
   .brand { font-size: 1.25rem; }
   .brand small { font-size: .92rem; }
   .instructions, .puzzle-heading { margin-top: 1.1rem; font-size: 1.05rem; }
-  .result-game { font-size: 1.9rem; }
+  #gardenCelebration h2 { margin: .3rem 5rem .9rem 0; text-align: left; }
 }
 @media (max-width: 600px) {
   .controls > .actions, .toolbar { gap: .3rem; }
@@ -271,7 +275,9 @@ body .garden-links a.incomplete { color: var(--ink); background: var(--tile-hove
   .modal, .trap { padding: 1.1rem 1rem; }
   .section-filters button { padding: .45rem .7rem; font-size: 1rem; }
 }
+@media (max-width: 360px) { .share-row { gap: 8px; } .share-row span { display: none; } }
 @media (max-width: 520px) {
+  #gardenCelebration h2 { font-size: 1.35rem; }
   .tile { padding: .5rem .15rem; font-size: clamp(11.2px, 3.15vw, .82rem); letter-spacing: normal; }
   .letter { font-size: 1.35rem; }
 }
