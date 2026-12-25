@@ -333,19 +333,7 @@ qt(p = 0.025, df = 8, lower.tail = FALSE)
 ## 📊 Glossary of terms {#t_summary_glossary-of-terms}
 
 :::glossary
-
-* **t-distribution**: A continuous probability distribution, similar to the normal distribution but with heavier tails to account for uncertainty when the population standard deviation is unknown. Defined by its degrees of freedom.
-* **Degrees of Freedom (df)**: The number of independent values in a calculation that are free to vary. For a one-sample t-test, $df = n-1$.
-* **Critical Value ($t\_{\alpha/2, df}$)**: The cutoff from the t-distribution that marks the boundary for rejecting the null hypothesis at a chosen significance level $\alpha$.
-* **Effect Size**: A quantitative measure of the magnitude of a phenomenon; here it describes how far the sample mean is from the null hypothesis mean, in standardized units.
-    * **Cohen’s d**: A standardized effect size calculated as the mean difference divided by the sample standard deviation, $d = (\bar{x} - \mu_0)/s$.
-* **t-value**: The distance in estimated standard errors between a sample estimate of the mean $\bar{x}$, and its hypothesized value under the null hypothesis, $\mu_0$.    
-    - *t* is  calculated as $\frac{\bar{x} - \mu_0}{s_\bar{x}}$, where $s_\bar{x}$ is the estimate of the standard error (below). 
-    - *t* is the test statistic for a t-test.    
-* **Standard Error (SE)**: An estimate of the standard deviation of the sampling distribution, calculated as $s_\bar{x}=\frac{s}{\sqrt{n}}$  for the mean of a normal or t distribution.  
-* **One-Sample t-test**: A test used to compare the mean of a single sample to a hypothesized population mean.  
-* **Paired t-test**: A test comparing the means of two related samples (e.g., before vs. after, or paired individuals), by analyzing the distribution of their differences.  
-
+<!-- Filled in when the book is built, from book_sections/glossary.qmd. Change definitions there. -->
 :::
 
 

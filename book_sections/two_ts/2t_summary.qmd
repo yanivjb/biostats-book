@@ -321,46 +321,7 @@ In practice, it is very unlikely that two population means are exactly equal. Ev
 ## 📊 Glossary of terms {#2t_summary_glossary-of-terms}
 
 :::glossary
-
-
-### Assumptions
-
-* **Independence**: Each observation must be independent of others; in two-sample designs, each group’s values should not influence the other.
-
-* **Unbiased Sampling**: Data should be collected without systematic bias so that results generalize to the population.
-
-* **Normality of Residuals**: Within each group, the distribution of residuals (observed – group mean) should be approximately normal.
-
-* **Homoscedasticity (Equal Variance)**: The spread of values should be roughly the same in each group. In practice, differences smaller than a 4:1 ratio usually have little effect.
-
-### Summaries & Estimates
-
-* **Group Mean ($\bar{x}$)**: The average of all observations in a group.
-
-* **Variance ($s^2$)**: The spread of observations within a group, calculated as $s^2 = \frac{\sum (x_i - \bar{x})^2}{n-1}$.
-
-* **Pooled Variance ($s_p^2$)**: A weighted average of group variances used in the standard two-sample *t*-test:
-  $s_p^2 = \frac{df_1 s_1^2 + df_2 s_2^2}{df_1 + df_2}$
-
-* **Difference in Means ($\Delta \bar{x}$)**: The difference between the two group averages, $\Delta \bar{x} = \bar{x}_1 - \bar{x}_2$.
-
-* **Cohen’s d**: A standardized measure of effect size for two means:
-  $d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}$
-  
-### The Two-Sample t-Test
-
-* **Test Statistic (t)**: Measures how many standard errors separate the observed difference from the null hypothesis difference (usually 0):
-  $t = \frac{(\bar{x}_1 - \bar{x}_2)}{s_{\overline{x_1 - x_2}}}$
-
-* **Degrees of Freedom (df)**: For the standard test with equal variance:
-  $df = (n_1 - 1) + (n_2 - 1) = n_1 + n_2 - 2$
-
-* **Welch’s *t*-Test**: A version of the *t*-test that does not assume equal variance. The denominator uses each group’s variance scaled by its sample size, and $df$ are approximated with the Welch–Satterthwaite equation.
-
-
-* **Wilcoxon Rank-Sum Test**: A non-parametric alternative to the two-sample *t*-test that compares the ranks of values between groups, testing if values in one group tend to be larger than values in the other.
-
-
+<!-- Filled in when the book is built, from book_sections/glossary.qmd. Change definitions there. -->
 :::
 
 

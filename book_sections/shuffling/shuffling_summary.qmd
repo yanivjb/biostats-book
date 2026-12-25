@@ -319,13 +319,7 @@ Explanation: This is a classic example of structured or "blocked" data. Fish wit
 ## 📊 Glossary of terms {#shuffling_summary_glossary-of-terms}
 
 :::glossary
-
-* **Permutation**: Randomly shuffling the relationship between individuals' explanatory and response variables. This breaks any real association between them.
-* **Permutation Test**: A test that uses permutation to find a p-value. We permute the data many times to build the null distribution, and then see how often permuted test statistics are as or more extreme than the one we actually observed.
-* **Permuted (Null) Distribution**: The distribution of a test statistic (e.g., difference in means) computed across many permuted datasets. This approximates the sampling distribution of the statistic under the null.
-* **p-value (permutation-based)**: The proportion of permuted (null) test statistics that are as or more extreme than the one actually observed.
-* **Structured (Blocked) Permutation**: A modified permutation procedure that shuffles labels only *within* meaningful subgroups (e.g., within each year or site) so the null distribution respects non-independence in the data instead of ignoring it.
-
+<!-- Filled in when the book is built, from book_sections/glossary.qmd. Change definitions there. -->
 :::
 
 

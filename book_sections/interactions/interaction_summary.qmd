@@ -748,22 +748,7 @@ emmeans(penguin_interaction_model, pairwise ~ species)$contrasts
 
 
 :::glossary
-
-- **Statistical interaction**: A pattern in a model where the association between one explanatory variable and the response depends on another explanatory variable.
-
-- **Biological interaction**: A situation where two biological factors combine in a way that changes the outcome, such that their joint effect is not simply the sum of their separate effects.
-
-- **Interaction term**: The part of a model that allows the effect of one explanatory variable to depend on another explanatory variable, such as `sex:species` or `petal_area_mm:petal_color`.
-
-- **Additive model**: A model where explanatory variables contribute separately to the prediction. In an additive model, the model adds the effects of each predictor but does not let one predictor change the effect of another.
-
-- **Main effect**: The association between one explanatory variable and the response, apart from any interaction terms. In models with interactions, main effects often require extra care.
-
-- **Partial R²**: The proportion of remaining variation in the response associated with a model term after accounting for the other terms in the model.
-
-- **Polynomial regression**: A regression model that includes powers of a predictor, such as `x` and `x^2`, to describe curved relationships.
-
-- **Quadratic term**: A squared predictor, such as `I(x^2)`, used to model curvature.
+<!-- Filled in when the book is built, from book_sections/glossary.qmd. Change definitions there. -->
 :::
 
 ## Key R functions {#interaction_summary_key-r-functions}

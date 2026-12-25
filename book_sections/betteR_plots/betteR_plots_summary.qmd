@@ -232,52 +232,7 @@ After adding the facet layer correctly, which Islands have Chinstrap penguins? (
 ## 📊 Glossary of terms {#better_plots_summary_glossary-of-terms}
 
 :::glossary
-
-#### 🎨 **1. Core Visualization Concepts**
-
--   **Aesthetic Mapping:** The process of connecting variables in the data to visual properties (aesthetics) of the plot, such as x/y position, color, shape, or size.
--   **Geom (Geometric Object):** The visual shape used to represent data, such as a point, a bar, or a line.
--   **Layering:** The process of building a plot by starting with a base and sequentially adding new visual elements on top of each other.
--   **Cognitive Load:** The mental effort required to interpret a plot. A well-designed figure **reduces cognitive load** by being clear and intuitive (e.g., using direct labels instead of a legend), allowing the reader to focus their brainpower on the data's story, not on trying to figure out the plot itself.
-
----
-
-
-
-#### 📊 **2. Representing and Arranging Data**
-
--   **Jittering:** Adding a small amount of random noise to the position of data points to prevent them from overlapping perfectly, making it easier to see the distribution of dense data.
--   **Data Summary:** A statistical value (like a mean or confidence interval) calculated from raw data and added to a plot to help guide the reader's eye to a key pattern.
--   **Categorical Ordering:** The deliberate arrangement of categorical data on an axis in a logical way (e.g., by size, by geographic location) to make trends more obvious, rather than using the default alphabetical order.
--   **Redundant Coding:** The practice of mapping a single variable to multiple aesthetics (e.g., mapping a category to both `color` and `shape`). This improves clarity and accessibility.
-
-
-
----
-
-#### 📝 **3. Annotation and Polishing**
-
--   **Direct Labeling:** The practice of placing text labels directly on or next to data elements, rather than in a separate legend, to make a plot easier to read.
--   **Mathematical Notation:** The use of specially formatted text in labels to represent mathematical symbols, such as superscripts (for units like mm²), subscripts, or Greek letters.
--   **Plot Theme:** The collection of all non-data elements of a plot that control its overall look and feel, such as the background color, grid lines, and font styles.
--   **Color Palette:** A set of colors chosen to represent data in a plot. Palettes can be chosen for clarity (qualitative), to show a gradient (sequential), or for aesthetic style.
-
----
-
-#### 🖼️ **4. Advanced Figure Types**
-
--   **Small Multiples (Faceting):** A series of small plots that use the same scales and axes, with each plot showing a different subset of the data. This technique is used to make comparisons across groups.
--   **Multi-Panel Figure:** A single figure that combines several individual plots into a larger, organized layout, often used in scientific papers to tell a complex story in a compact space.
--   **Isotype Plot:** A type of chart that uses a repeated icon or image to represent quantity, often used in posters and infographics to be more engaging than a standard bar chart.
--   **Infographic:** A visual representation of information that blends data visualization, graphic design, and text to tell a compelling narrative, typically for a general audience.
--   **Interactive Plot:** A plot, typically for a digital medium, that allows the user to engage with the data by hovering, clicking, zooming, or filtering to explore the data themselves.
-
----
-
-#### ✨ **5. Principles & Philosophy**
-
--   **The "Brown M&M" Principle:** A reference to the band Van Halen, who used a "no brown M&Ms" clause in their contract as a quick test for attention to detail. In data visualization, it refers to a small flaw in a plot (like a typo or misalignment) that signals a potential lack of care in the more critical underlying analysis, eroding audience trust.
-
+<!-- Filled in when the book is built, from book_sections/glossary.qmd. Change definitions there. -->
 :::
 
 ---

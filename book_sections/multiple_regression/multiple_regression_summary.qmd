@@ -245,24 +245,7 @@ emmeans::contrast(species_means,
 ## 📊 Glossary of terms {#multiple_regression_summary_glossary-of-terms}
 
 :::glossary
-
-#### 📚 **1. Model Concepts**
-
-- **Multiple regression**: A linear model with more than one explanatory variable.
-- **Additive model**: A model in which we add the contributions of explanatory variables, without interactions.
-- **Conditional association**: The association between a focal explanatory variable and the response after adjusting for other variables in the model.
-- **Statistical adjustment**: Including a variable in a model to account for its association with the response and/or other predictors. This is not experimental control.
-
-
-
-#### 📏 **2. Model Evaluation**
-
-- **Type I sums of squares**: Sequential sums of squares. Results can depend on the order of terms in the formula.
-- **Type II sums of squares**: Sums of squares for a term after accounting for other terms in an additive model.
-- **Partial $R^2$**: A term-level effect size describing how much residual variation is reduced by adding a focal term.
-- **VIF**: Variance inflation factor; a measure of how much uncertainty in a coefficient is inflated by correlations among predictors.
-- **Model-adjusted mean**: A predicted mean for a group after accounting for other variables in the model.
-
+<!-- Filled in when the book is built, from book_sections/glossary.qmd. Change definitions there. -->
 :::
 
 

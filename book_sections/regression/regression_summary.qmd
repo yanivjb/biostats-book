@@ -381,61 +381,7 @@ pf(7.1,1,47,lower.tail = FALSE)
 ## 📊 Glossary of terms {#regression_summary_glossary-of-terms}
 
 ::: glossary
-
-### Concepts    
-
-* **Linear regression**: A linear model that predicts a numeric response variable, $Y_i$, from an intercept, $a$, a slope, $b$, and the value of a numeric explanatory variable, $X_i$: $\hat{Y_i} = a + bX_i$.
-
-* **Slope, $b$**: The expected change in $Y$ for every one-unit increase in $X$. In simple linear regression, $b = \frac{\text{cov}_{xy}}{s^2_x}$.
-
-* **Intercept, $a$**: The predicted value of $Y$ when $X = 0$. This prediction is not always biologically or scientifically meaningful. Often, the intercept is simply the anchor needed to place the regression line correctly. The intercept is $a = \bar{Y} - b\bar{X}$.
-
-* **Correlation, $r$**: A standardized summary of the strength and direction of a linear association between two numeric variables. Correlation ranges from -1 to 1 and is unitless, so it is easier to compare across variables measured on different scales.
-
-* **Covariance**: A summary of the extent to which two variables vary together. Covariance is positive when high values of $X$ tend to occur with high values of $Y$, negative when high values of $X$ tend to occur with low values of $Y$, and near zero when there is little linear association.
-
-* **Fitted value, $\hat{Y_i}$**: The value predicted by the regression model for observation $i$: $\hat{Y_i} = a + bX_i$.
-
-* **Residual, $e_i$**: The difference between an observed value and its fitted value: $e_i = Y_i - \hat{Y_i}$. Residuals tell us how far each observation is from the regression line.
-
-### t-based approach to linear regression
-
-* **Standard error of the slope, $SE_b$**: A measure of uncertainty in the estimated slope. In simple linear regression, $SE_b = \frac{s_e / s_x}{\sqrt{n - 2}}$, where $s_e$ is the standard deviation of the residuals and $s_x$ is the standard deviation of the explanatory variable.
-
-* **t-statistic for a slope**: A test statistic that measures how many standard errors the estimated slope is from the null value of zero: $t = \frac{b}{SE_b}$.
-
-### ANOVA approach to linear regression
-
-* **Model sum of squares, $SS_\text{model}$**: The amount of variation in $Y$ explained by the regression model: $SS_\text{model} = \sum(\hat{Y_i} - \bar{Y})^2$.
-
-* **Error sum of squares, $SS_\text{error}$**: The amount of variation in $Y$ left unexplained by the regression model: $SS_\text{error} = \sum(Y_i - \hat{Y_i})^2 = \sum e_i^2$.
-
-* **Total sum of squares, $SS_\text{total}$**: The total variation in the response variable around its mean: $SS_\text{total} = \sum(Y_i - \bar{Y})^2$.
-
-* **Proportion of variance explained, $R^2$**: The proportion of total variation in $Y$ explained by the regression model: $R^2 = \frac{SS_\text{model}}{SS_\text{total}}$. In simple linear regression, $R^2 = r^2$.
-
-### Assumptions & how to evaluate them  
-
-* **Linearity**: The assumption that the expected value of the response variable can be reasonably modeled as a straight-line function of the explanatory variable.
-
-* **Homoscedasticity**: The assumption that the residuals have roughly equal variance across the range of fitted values or explanatory-variable values.
-
-* **Normality of residuals**: The assumption that residuals are approximately normally distributed. This matters most for standard errors, confidence intervals, and p-values based on the t- and F-distributions.
-
-* **Diagnostic plots**: Plots used to evaluate whether a linear model is a reasonable summary of the data. Common diagnostic plots include residuals vs. fitted values, Q-Q plots, scale-location plots, and residuals vs. leverage plots.
-
-* **Leverage**: A measure of how unusual an observation is in its explanatory-variable value. Points with high leverage have the potential to strongly affect the fitted regression line.
-
-* **Influence**: A measure of how much a fitted model would change if a particular observation were removed. Cook’s distance is a common measure of influence.
-
-### Prediction caveats
-
-* **Extrapolation**: Using a regression model to make predictions outside the range of the data used to fit the model. Extrapolated predictions can be unreliable, even when the model fits the observed data well.
-
-* **Prediction out of context**: Using a regression model in a biological or experimental context different from the one in which the data were collected. This can be risky even when the new values of $X$ are within the original range.
-
-* **Attenuation**: The weakening of an estimated association caused by measurement error. In regression, measurement error in the explanatory variable can make the estimated slope and correlation smaller than the true relationship.
-
+<!-- Filled in when the book is built, from book_sections/glossary.qmd. Change definitions there. -->
 :::
 
 

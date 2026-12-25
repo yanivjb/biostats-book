@@ -250,54 +250,7 @@ tibble(x = rnorm(30, mean = 12, sd = 4))|>
 ## 📊 Glossary of terms {#summarizing_associations_glossary-of-terms_II}
 
 :::glossary
-
-#### 🔗 **1. Types of Association**
-
-- **Association**: A relationship or pattern between two variables, without assuming causation.
-- **Correlation**: A numerical summary of how two variables move together.  
-  - *Positive*: As one increases, the other tends to increase.  
-  - *Negative*: As one increases, the other tends to decrease.  
-- **Causation**: A relationship in which changes in one variable directly produce changes in another.
-- **Confounding Variable**: A third variable that creates a false appearance of association between two others.
-
----
-
-#### ⚖️ **2. Categorical Associations**
-
-- **Conditional Proportion**: The proportion of a category (e.g., visited flowers) within levels of another variable (e.g., pink or white petals).  
-  - Written as $P(A|B)$, the probability of A given B.
-- **Multiplication Rule**: If two variables are independent, then $P(A \text{ and } B) = P(A) \times P(B)$.
-- **Covariance**: Measures how associations between two variables deviate from their expectation. For two categorical variables $COV = P_{AB} - P_A \times P_B$.  
-
----
-
-#### 🔢 **3. Numeric Associations**
-
-
-- **Cross Product**: For two variables, the product of their deviations from their means:  
-  $(X_i - \bar{X})(Y_i - \bar{Y})$
-  
-- **Covariance**: Measures how two numeric variables co-vary. 
-  - Positive: variables increase together.  
-  - Negative: one increases as the other decreases.  
-  - Sensitive to scale.
-  - Two equivalent calculations: 
-    - The average cross product $\frac{\sum{(X_i - \bar{X})(Y_i - \bar{Y}})} {n-1}$
-    - Mean of product minus product of mean $(\overline{XY}-\bar{X}\bar{Y}) \frac{n}{n-1}$
-    - The n-1 weirdness provides a somewhat better estimate than the raw average.  
-
-- **Correlation Coefficient**: A unitless summary of linear association, ranging from -1 to 1.  
-  $r = \frac{\text{Cov}_{X,Y}}{s_X s_Y}$
-  - *r ≈ 0*: No linear relationship  
-  - *r > 0*: Positive linear relationship  
-  - *r < 0*: Negative linear relationship  
-
-
-#### 📈 **4. Visual Summaries of Associations**
-
-- **Scatterplot**: Plots individual observations for two numeric variables. Good for spotting trends and calculating correlation.
-- **Barplot of Conditional Proportions**: Visualizes proportions of one categorical variable within levels of another.
-
+<!-- Filled in when the book is built, from book_sections/glossary.qmd. Change definitions there. -->
 :::  
 
 

@@ -4,8 +4,10 @@
 -- 3. finds each use of a word in the text, so that resting on it shows the definition (web only; assets/glossary.html shows it).
 
 local SOURCE = "book_sections/glossary.qmd"
-local POPUPS = {["8"] = true}                                  -- trial: chapters with pop-ups. Set to nil for the whole book.
-local NO_POPUPS = {"exercises", "webex-check", "tutor", "hidden"}   -- boxes left alone: a pop-up could give away an answer
+-- no pop-ups on these pages, in these boxes, or under these headings (a pop-up could give away an answer)
+local NO_POPUP_PAGES = {"index.qmd", "study_guide.qmd", "study_guide_exam2.qmd", "references.qmd", "games/games.qmd", "book_sections/installing_R.qmd"}
+local NO_POPUP_BOXES = {"exercises", "webex-check", "tutor", "hidden"}
+local NO_POPUP_HEADINGS = {"^practice questions?$", "^quiz$"}
 
 local str = pandoc.utils.stringify
 local web = quarto.doc.is_format("html")
@@ -158,8 +160,9 @@ local function find(s, skip)
             else j = nil end
           end
           for _, x in ipairs(j and except[f.id] or {}) do      -- "this means that ..."
-            local a = p:find(x, math.max(1, i + #f.text - #x), true)          -- "minor adjustment" also covers "minor adjustments"
-            if a and a <= i then j = nil; break end
+            local a = p:find(x, math.max(1, i + #f.text - #x), true)
+            local last = a and a + #x - 1                      -- "minor adjustment" also covers "minor adjustments", but "means a" is not "means are"
+            if a and a <= i and not letter(p, a - 1) and (last <= j or not letter(p, last + 1)) then j = nil; break end
           end
           if j then
             local a = from[i]
@@ -220,7 +223,8 @@ local function mark_inlines(list, ctx)                         -- links, code, c
     if TEXT[x.t] or x.t == "Math" and symbols[x.text] then run[#run + 1] = x
     else
       if #run > 0 then mark_run(run, ctx, out); run = {} end
-      if CONTAINERS[x.t] then x.content = mark_inlines(x.content, ctx)
+      if x.t == "Span" and x.classes:includes("no-popup") then            -- [mean]{.no-popup}: not in this spot
+      elseif CONTAINERS[x.t] then x.content = mark_inlines(x.content, ctx)
       elseif x.t == "Image" then x.caption = mark_inlines(x.caption, {rank = 2, skip = ctx.skip})
       elseif x.t == "Note" then x.content = mark_blocks(x.content, ctx) end
       out:insert(x)
@@ -243,7 +247,7 @@ function mark_block(b, ctx)
     b.content = items
   elseif b.t == "Table" then
     return b:walk({Plain = function(p) p.content = mark_inlines(p.content, {rank = 2}); return p end})
-  elseif b.t == "Div" and not has(b, NO_POPUPS) then
+  elseif b.t == "Div" and not has(b, NO_POPUP_BOXES) then
     local kind, rank = b.attributes.__quarto_custom_type, ctx.rank
     if b.classes:includes("cell") then return mark_captions(b) end
     if kind == "Callout" or kind == "Tabset" then              -- not their titles, which are buttons: a callout is title, text; tabs are text, title, text, title
@@ -256,14 +260,23 @@ function mark_block(b, ctx)
   end
   return b
 end
+local function questions(header)                               -- "Practice Questions"
+  local title = str(header.content):lower()
+  for _, x in ipairs(NO_POPUP_HEADINGS) do if title:match(x) then return true end end
+end
 function mark_blocks(list, ctx)
-  local out = pandoc.Blocks({})
-  for _, b in ipairs(list) do out:insert(mark_block(b, ctx)) end
+  local out, off, button = pandoc.Blocks({}), nil, false       -- off: the level of a heading whose section is left alone. button: inside <button>, from hide()
+  for _, b in ipairs(list) do
+    if b.t == "Header" and (not off or b.level <= off) then off = questions(b) and b.level or nil end
+    if b.t == "RawBlock" and b.text:find("</?button") then button = not b.text:find("</button") end
+    out:insert((off or button) and b or mark_block(b, ctx))
+  end
   return out
 end
 
 -- ---- a list of words: the box at the end of a chapter, and the glossary page ----
-local popups = web and (POPUPS == nil or POPUPS[chapter_of[here] or ""] or here == SOURCE)
+local popups = web
+for _, page in ipairs(NO_POPUP_PAGES) do if here == page then popups = false end end
 local function entry(w, tail, quiet)                           -- "**Word:** meaning"
   local blocks = fresh(w)
   if popups and not quiet then blocks = mark_blocks(blocks, {rank = 9, skip = w.id}) end

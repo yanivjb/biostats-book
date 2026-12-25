@@ -13,7 +13,7 @@ Links to: [Summary](#ggplot_summarySummary). [Chatbot tutor](#ggplot_summaryChat
 
 ::: {style="font-size: 0.85em; color: #6b7280; margin-top: 0.8em; margin-bottom: 1.2em;"}
 
-**Alternative formats:** 🎥 [Watch](hhttps://drive.google.com/file/d/15jr5pujI3OedKNNW7mNP1gawlrsedK4e/view?usp=sharing) &nbsp;·&nbsp; 🎧 [Listen](../../audio/intro_to_r/intro_to_ggplot/ggplot_summary.mp3)
+**Alternative formats:** 🎥 [Watch](https://drive.google.com/file/d/15jr5pujI3OedKNNW7mNP1gawlrsedK4e/view?usp=sharing) &nbsp;·&nbsp; 🎧 [Listen](../../audio/intro_to_r/intro_to_ggplot/ggplot_summary.mp3)
 :::
 
 
@@ -223,13 +223,7 @@ ggplot(ril_data, aes(x = asd_mm))+
 ## Glossary of terms {#ggplot_summaryGlossary_of_terms}
 
 :::glossary
-
-- **Aesthetic Mappings (`aes()`)**: Defines how variables map onto plot elements (e.g., x/y position, color, size).  
-- **Geometric Objects (`geom_*()`)**: Defines how data is represented (e.g., `geom_point()` for scatterplots, `geom_bar()` for bar plots).  
-- **Faceting (`facet_wrap()` and `facet_grid()`)**: Divides plots into multiple panels based on categorical variables.  
-- **Overplotting**: When multiple data points overlap, making them hard to see. Can be addressed with `alpha`, `geom_jitter()`, or `geom_violin()`.  
-- **Small Multiples**: A visualization technique where multiple small plots show variations across categories (e.g., faceting by location).  
-
+<!-- Filled in when the book is built, from book_sections/glossary.qmd. Change definitions there. -->
 :::
 
 ---

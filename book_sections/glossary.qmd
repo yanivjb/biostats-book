@@ -18,6 +18,7 @@ What it means.
 chapters: the chapters that list the word in their own glossary.
 also, except: leave these out if you don't need them. Plurals with an s are found without your help.
 popups: no keeps a word off the pop-ups (R, Factor). popups: 17, X5 is only in those chapters, and popups: not X2 is everywhere but there.
+To stop a pop-up in just one spot, write the word like this in the chapter: [mean]{.no-popup}
 draft: yes marks a definition that is not in your words yet. Delete that line once it is.
 The words can be in any order here. The page sorts them.
 -->
@@ -76,6 +77,8 @@ Living in a different location.
 
 ## Alpha
 also: significance level, significance threshold, $\alpha$
+except: intercept $\alpha$
+popups: not XX, XY
 chapters: 10, 18
 
 The threshold for rejecting the null hypothesis, written as $\alpha$. We reject the null when our p-value is less than $\alpha$, which is set to 0.05 by tradition. This means that we have a 5% chance of rejecting a true null.
@@ -108,6 +111,7 @@ chapters: 20
 The distance between the pollen-producing anther and the ovule-bearing stigma of a flower.
 
 ## Argument
+except: these arguments are, plausible argument, Fisher's argument
 chapters: 1
 
 What we put in the parentheses of a function. For example, when typing `sqrt(25)`, `sqrt()` is the function, `25` is the argument, and `5` is the output.
@@ -119,11 +123,13 @@ The arrow, `<-`, which is for assigning values to variables (e.g. `n_petals <- 4
 
 ## Association
 also: associated
+except: associated installation, associated statistical tests, associated statistical test, associated statistical model, associated bootstrap, associated p-value, p-values associated, probability associated, burden associated, components associated, values associated, hypothesis associated, data point is associated, each associated with a different, associated with uncertainty, associated with sampling error, associated with the null, American Statistical Association
 chapters: 6, 7, 19, 20
 
 A positive association means that when one variable is large (or small) the other is often large (or small). A negative association means that when one variable is large (or small) the other is often small (or large).
 
 ## Assumption
+except: we will test this assumption
 chapters: 15, 16, 18, 19, 20
 draft: yes
 
@@ -148,25 +154,28 @@ Flips a conditional probability, so we can go from the probability of the data g
 
 ## Bias
 also: biased, biasing, unbiased
+except: cognitive bias
 chapters: 8, 12, 16
 
 A systematic deviation between estimates and true population parameters. You can't fix bias by collecting more data. A larger biased sample just provides more certainty in the wrong answer.
 
 ## Binary variable
 also: binary
-except: non-binary
+except: non-binary, binary code, binary decision
 chapters: Types of Variables
 
 A type of nominal variable with only two options (e.g. alive/dead, pass/fail, on/off).
 
 ## Binomial distribution
 also: binomial
+except: negative binomial
 chapters: 14, X4
 
 Describes the number of "successes" in $n$ independent trials (e.g. the number of hybrids among eight seeds).
 
 ## Blocking
 also: block, blocked, randomized complete block design, randomized block design, RCBD
+except: blocks of code, ancestry block, building block
 popups: not X2
 chapters: 12
 
@@ -511,6 +520,7 @@ chapters: 8, 12
 Neither the participants nor the researchers assessing the outcomes know who is in the treatment group and who is in the control group. This prevents the expectations of either group from influencing the results.
 
 ## Duck
+except: duck farmer, sell ducks, duck eggs, duck-formed, Big Duck
 chapters: XX
 
 A figure that is more about the figure than the data. Edward Tufte named it after the Big Duck, a duck-shaped shop.
@@ -559,6 +569,7 @@ The counts we would expect in each category if the null hypothesis were true.
 
 ## Experiment
 also: experimental study, experimental studies
+except: may experiment with, can experiment with, and experiment with, experiment with different, afraid to experiment, best to experiment, not every experiment
 chapters: 12
 
 A study in which we change something and see what happens. In a randomized controlled experiment, treatments are randomly assigned to individuals.
@@ -577,6 +588,7 @@ A well-crafted plot that tells the story in the data to a broader audience.
 
 ## Explanatory variable
 also: explanatory, predictor, predictor variable, independent variable
+except: explanatory power, explanatory refinement, explanatory plotting
 chapters: Types of Variables, 2, 6, 13, 19, 20
 
 A variable that is thought to influence, or be associated with, the response variable. Also called a predictor or independent variable.
@@ -652,13 +664,13 @@ chapters: X5
 A parameter to estimate from data, because we care about these specific groups (e.g. we want to learn the actual mean proportion of hybrid seeds at each field site).
 
 ## Function
-except: function of, density function, mass function, link function, logistic function, smooth function
+except: function of, density function, mass function, link function, logistic function, smooth function, society functions, may function as, and function over, fit a mathematical function, show a function that
 chapters: 1
 
 Functions are the foundation of how we do things in R. They take (zero or more) arguments, and return something. For example, `mean()` takes a vector and returns its average.
 
 ## Generalized linear model
-also: GLM
+also: GLM, Poisson regression
 chapters: X4
 draft: yes
 
@@ -712,6 +724,7 @@ A fancy way of saying that variance is independent of the predicted value. When 
 
 ## Independent
 also: independence, independently
+except: acting independently, independent existence, independent of the data
 chapters: 7, 8, 15, 16, 18, X3
 
 A sample is independent if knowing something about one observation gives you zero information about any other. Likewise, two events are independent if one gives you no information about the other.
@@ -735,6 +748,7 @@ Much like a poster presentation but with fewer details. It should grab attention
 
 ## Interaction
 also: statistical interaction, interact, interacting
+except: interact with statistics, interact with this, interact with each other, interactions should help, biological interaction
 chapters: 21
 
 When the association between one explanatory variable and the response depends on the value of another explanatory variable.
@@ -803,6 +817,7 @@ The key that tells readers which color (or shape, or size) means what.
 
 ## Leverage
 also: high leverage, high leverage point
+except: I leverage
 chapters: 19
 
 A point with high leverage has an extreme value of $x$.
@@ -831,6 +846,7 @@ What we get by adding up all components of a generalized linear model. The inver
 
 ## Linear regression
 also: regression, simple linear regression, regression model
+except: Poisson regression
 chapters: 13, 19
 
 A model to describe how the expected value of a numeric response variable changes with a numeric explanatory variable.
@@ -883,6 +899,7 @@ The association between one explanatory variable and the response, without consi
 
 ## Matching
 also: matched
+except: closely matched, matching the truth, matching summary, better matching
 chapters: 12, 15
 
 Pairing individuals that are nearly identical in every way except the treatment. This gives us more power to observe the effect of treatment.
@@ -895,7 +912,7 @@ The value of a parameter that maximizes the log likelihood of our data. It is th
 
 ## Mean
 also: average
-except: this means, that means, which means, means that, does not always mean, not mean, by no means
+except: this means, that means, which means, means that, does not always mean, not mean, by no means, doesn't mean, not necessarily mean, necessarily mean, automatically mean, always mean, simply means, just means, also means, it means, they mean, we mean, I mean, might mean, will mean, would mean, does this mean, even mean, mean that we, mean that species, taken to mean, means we, means you, means it, means the, means a, means no, means not, means there, means more, means both, means arrows, means variability, means remembering, means predicted, means exponential, means gets, means to R, mean it is, mean you, mean we should, mean the much, mean adding, mean a larger, zero means, one means, ten means, value means, slope means, scale means, p-value means, validity means, interpretation means, interaction means, each variable means, distance means, above means, labels mean, predictions mean, residuals mean, other means to, color means, X and Y mean, or mean there, r² means, | means
 chapters: 5, 13, 14
 draft: yes
 
@@ -952,6 +969,7 @@ A model that combines fixed and random effects.
 
 ## Mode
 also: unimodal, bimodal, trimodal, multimodal
+except: mode of delivery
 chapters: 5
 draft: yes
 
@@ -1047,6 +1065,7 @@ chapters: 10, 11, XZ
 A histogram of test statistics generated under the null hypothesis.
 
 ## Null hypothesis
+also: null model
 chapters: 10, 11, 15, 16, 17, XZ
 
 The hypothesis of "no effect." It argues that any pattern you see in your data is just an illusion created by random chance or sampling error.
@@ -1059,6 +1078,7 @@ A way to determine whether our observations can be reasonably explained by sampl
 
 ## Numeric variable
 also: numeric, numerical variable, quantitative variable
+except: numeric descriptions
 chapters: Types of Variables, 1, 7
 
 A variable that is quantitative and has magnitude (e.g. petal length in centimeters). It can be discrete or continuous.
@@ -1070,7 +1090,7 @@ chapters: 12
 A study in which we compare things as they already exist in the world. Treatments are not randomly assigned.
 
 ## Odds
-except: at odds, odds are
+except: at odds, odds are, what are the odds, odds and evens
 chapters: X4
 
 If $p$ is the probability of "yes," the odds of "yes" are $p/(1-p)$. For example, $p = 0.75$ gives odds of $0.75/0.25 = 3$, or "3 to 1."
@@ -1204,6 +1224,8 @@ chapters: 16
 The average variance within each group, weighted by their degrees of freedom.
 
 ## Population
+except: natural populations, sympatric populations, allopatric populations, parental populations, hybrid zone populations, parviflora populations, RIL population, Line (RIL) populations, from two populations, if two populations, when two populations, the two populations, flow two populations, southern populations, most populations, the populations differ, the populations could, among populations as, different population than, larger populations, not all populations, how populations maintain, populations that may, populations sympatric, populations that occur, populations far away, populations geographically, populations get further, populations in the same environment, populations and examine, northern population, bacterial population, ancestral population, initial population, effective population, population genetic, population genetics, population split, population counts, plants from populations
+popups: not X1
 chapters: 8, 9
 
 A collection of all individuals of a circumscribed type. Sometimes we think of a population as a process generating our data.
@@ -1222,13 +1244,15 @@ chapters: X3
 The probability of our model after observing the data.
 
 ## Power
+except: to the power of, powers and so on, several powers, newfound power, power plant, explanatory power, Power Point, extend the power
 chapters: 10, 12, 15, 16
 
 The probability that we correctly reject a false null hypothesis.
 
 ## Precision
 also: precise
-except: the more precise
+except: the more precise, the precise covariance, precise petal area, precise expectation
+popups: not XX, XY
 chapters: 8, 9, 12, 15, 16
 
 How certain we can be about our estimate -- quantified, for example, by the width of its confidence interval.
@@ -1411,7 +1435,8 @@ The proportion of the total variance that is attributed to differences among gro
 
 ## Replication
 also: replicate, replicated
-except: replicates of, bootstrap replicate
+except: replicates of, bootstrap replicate, or replicate experiments, thrives on replication
+popups: not 3, 9, 11, XX
 chapters: 12
 draft: yes
 
@@ -1437,7 +1462,7 @@ A classic description of how well the model fits the data. It is roughly how far
 
 ## Response variable
 also: response, dependent variable
-except: response bias
+except: response bias, student responses
 chapters: Types of Variables, 2, 6, 12, 13, 19
 
 The outcome we aim to understand. We examine how it changes with different values of one or more explanatory variables.
@@ -1456,7 +1481,7 @@ Recombinant Inbred Line. To make these, we cross individuals from two population
 
 ## Robust
 also: robustness
-except: robust experimental
+except: robust experimental, readable and robust
 chapters: 5, 15, 18
 draft: yes
 
@@ -1469,6 +1494,7 @@ chapters: 1
 A user-friendly interface that makes it easier to get the most out of R.
 
 ## Sample
+except: sample space
 chapters: 8, 9
 
 A subset of a population. We estimate population parameters using a sample from the population.
@@ -1520,6 +1546,7 @@ draft: yes
 Shows the association between two numeric variables, with one point for each observation.
 
 ## Scientific model
+also: biological model
 chapters: 12, 13
 
 A model based on our understanding of the science (in this case biology). No single statistical model or study fully captures it.
@@ -1587,13 +1614,14 @@ A normal distribution with a mean of zero and a standard deviation of one. Its v
 
 ## Statistical adjustment
 also: adjustment, after accounting for, after adjusting for
-except: minor adjustment
+except: minor adjustment, few adjustments, this adjustment reflects
 chapters: 20, X2
 
 When we include a variable in a regression model, we try to compare observations that are similar with respect to that variable. This is not a proper scientific control.
 
 ## Statistical model
 also: model
+except: language model, 3D model, causal model, parallel world model, color model
 chapters: 12, 13, X1
 
 A mathematical way to describe patterns in data.
@@ -1681,6 +1709,7 @@ chapters: 10, 11, 15, 16, 17
 A single value that summarizes our observation. We compare it to its sampling distribution under the null hypothesis.
 
 ## Theme
+except: theme of this book
 chapters: XY
 
 All non-data elements of the plot, such as backgrounds, grid lines, and text styles.
@@ -1692,6 +1721,7 @@ The primary structure that holds data in the tidyverse. Each column is a vector,
 
 ## Tidy data
 also: tidy
+except: tidy up, tidy function, tidy output, tidy the outputs
 chapters: 3, 4
 
 Data in a rectangle where each column represents a variable and each row represents an observation.
@@ -1765,6 +1795,7 @@ chapters: 21
 Test each term after adjusting for all other terms in the model, including interactions.
 
 ## Uncertainty
+except: hopeless uncertainty
 chapters: 8, 9
 draft: yes
 
@@ -1777,7 +1808,7 @@ draft: yes
 How much observations differ from one another. Common summaries include the interquartile range, the variance, and the standard deviation.
 
 ## Variable
-except: is variable
+except: is variable, how variable samples
 chapters: Types of Variables
 draft: yes
 

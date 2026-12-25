@@ -276,26 +276,7 @@ In real workflows, it can be hard to predict which version of a function R will 
 ## Glossary of terms {#data_in_R_summaryGlossary_of_terms}
 
 :::glossary
-
-
-- **Tidy Data**   A structured format where:  
-   - Each **row** represents an **observation**.  
-   - Each **column** represents a **variable**.  
-   - Each **cell** contains a **single measurement**.    
-
-- **Tibbles:**  A modern form of a **data frame** in R with:   
-   - Cleaner printing (only first 10 rows, fits columns to screen).  
-   - Explicit display of **data types** (e.g., <dbl>, <chr>).  
-   - Strict subsetting (prevents automatic type conversion).  
-   - Character data is **not automatically converted to factors**.   
-
-- **Piping (|>) functions:**  A way to **chain operations together**, making code more readable and modular.    
-- **Missing Data (`NA`):** R uses `NA` to represent missing values.   Operations with `NA` return `NA` unless handled explicitly (e.g., na.rm = TRUE to ignore missing values, use = \"pairwise.complete.obs\", etc).     
-- **Warnings**: Indicate a possible issue but allow code to run (e.g., NAs introduced by coercion).     
-- **Errors**: Stop execution completely when something is **invalid**.  
-
-
-
+<!-- Filled in when the book is built, from book_sections/glossary.qmd. Change definitions there. -->
 :::
 
 ---

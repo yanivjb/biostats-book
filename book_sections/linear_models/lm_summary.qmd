@@ -248,47 +248,7 @@ library(palmerpenguins)
 ## 📊 Glossary of terms {#lm_summary_glossary-of-terms}
 
 :::glossary
-
-#### 📚 **1. Concepts of Modeling**
-
-- **Statistical Model**: A mathematical description of patterns in data, often used to summarize, predict, or test hypotheses.
-- **Scientific Model**: A conceptual model based on biological understanding, explaining processes in the real world.
-
----
-
-
-#### 🔀 **2. Different Predictor Types**
-
-- **Categorical Predictor**: A variable with discrete groups. Modeled by differences in intercepts across groups.
-- **Numeric Predictor**: A continuous variable. Modeled by slopes showing expected change in the response per unit change in the predictor.
-- **Indicator Variable**: A numeric coding of a categorical variable (e.g., 0 for "pink," 1 for "white").
-
-- **Reference Level**: The baseline category in a categorical predictor against which other groups are compared.
-
-
-#### 3. **Components of a Linear Model**
-
-- **Conditional Mean, $\hat{y}_i$**: The predicted value of a response variable for given explanatory variable values.  
-   - **General linear model form**:  $\hat{Y}_i = f(\text{explanatory variables}_i)$. 
-   - **Linear combination form**:  $\hat{Y}_i = a + b_1 x_{1,i} + b_2 x_{2,i} + \dots + b_k x_{k,i}$.    
-- **Intercept (`a`)**: The expected value of the response when all explanatory variables are zero (sometimes called $b_0$). 
-- **Slope (`b₁`)**: The expected change in  $\hat{y}_i$ with change in the predictor.     
-   - *For numeric predictor:* The expected change in the response for a one-unit increase in a numeric explanatory variable. $b_1 = \text{cov}_{x,y}/\sigma^2_x$.   
-   - *For binary predictor:* The difference in the mean of non-reference and reference level.  
-- $x_{1,i}$ The value of explanatory variable, $1$, in individual $i$.    
-   - *For numeric predictors:* The value of the explanatory variable.    
-   - *For binary predictors:* The value of the indicator variable.   
-       - $x_1$ equals 0 for the reference group.  
-       - $x_1$ equals 1 for the non-reference group.       
-
-#### 4. **Concepts for Linear Models**.    
-- **Observed value (`yᵢ`)**: The actual value of the response variable: $y_i = \hat{y}_i +e_i$.     
-- **Residual (`eᵢ`)**: The difference between an observed value and its model-predicted value, $e_i = y_i-\hat{y}_i$.  
-- **Residual Sum of Squares**: $\sum e_i^2$
-- **Residual Standard Deviation**: A measure of typical residual size — how far off predictions tend to be $\sqrt{\frac{\sum e_i^2}{n-k}}$, where $k$ is the number of parameters estimated in our model. For a simple linear regression $k=2$, as we estimate the slope and the intercept.
-
-
-
+<!-- Filled in when the book is built, from book_sections/glossary.qmd. Change definitions there. -->
 :::
 
 

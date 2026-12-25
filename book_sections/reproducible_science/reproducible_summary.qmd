@@ -193,31 +193,7 @@ ggplot(silphium_data, aes(x = location, y = yield))+
 ## Glossary of terms {#reproducible_summaryGlossary_of_terms}
 
 :::glossary
-
-
-**Absolute Path** – A file location specified from the root directory (e.g., `/Users/username/Documents/data.csv`), which can cause issues when sharing code across different computers. Using **relative paths** instead is recommended.  
-
-**Data Dictionary** – A structured document that defines each variable in a dataset, including its name, description, units, and expected values. It helps ensure data clarity and consistency.  
-
-**Data Validation** – A method for reducing errors in data entry by restricting input values (e.g., dropdown lists for categorical variables, ranges for numerical values).  
-
-**Field Sheet** – A structured data collection form used in the field or lab, designed for clarity and ease of data entry.  
-
-**Metadata** – Additional information describing a dataset, such as when, where, and how data were collected, the units of measurement, and details about the variables.  
-
-**R Project** – A self-contained environment in RStudio that organizes files, code, and data in a structured way, making analysis more reproducible.  
-
-**Raw Data** – The original, unmodified data collected from an experiment or survey. It should always be preserved in its original form, with any modifications performed in separate scripts.  
-
-**README File** – A text file that provides an overview of a dataset, including project details, data sources, file descriptions, and instructions for use.  
-
-**Reproducibility** – The ability to re-run an analysis and obtain the same results using the same data and code. This requires careful documentation, structured data storage, and clear coding practices.  
-
-**Relative Path** – A file path that specifies a location relative to the current working directory (e.g., `data/my_file.csv`), making it easier to share and reproduce analyses.  
-
-**Tidy Data** – A dataset format where each variable has its own column, each observation has its own row, and each value is in its own cell.  
-
-
+<!-- Filled in when the book is built, from book_sections/glossary.qmd. Change definitions there. -->
 :::
 
 ---
