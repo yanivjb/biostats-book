@@ -40,6 +40,13 @@ source(file.path(PRINT_ROOT, "_plot_style.R"))
   else if (!is.null(a$linewidth)) a$linewidth <- min(a$linewidth, 0.8)
   l$aes_params <- a; l
 }
+# A plot's labels as a list. From version 4, ggplot2 only works out the axis and legend titles when it builds the plot.
+.new_labels <- "get_labs" %in% getNamespaceExports("ggplot2")
+.get_labels <- function(p) {
+  if (!.new_labels) return(p$labels)
+  seed <- get0(".Random.seed", globalenv()); on.exit(if (!is.null(seed)) assign(".Random.seed", seed, globalenv()))      # building draws random numbers for jittered points
+  suppressMessages(suppressWarnings(utils::getFromNamespace("get_labs", "ggplot2")(p)))
+}
 .book_plot <- function(p, single = TRUE, letters = NULL) {
   if (inherits(p, "patchwork")) {
     ann <- p$patches$annotation
@@ -49,17 +56,19 @@ source(file.path(PRINT_ROOT, "_plot_style.R"))
     single <- FALSE
   }
   add <- list(); m <- p$mapping
-  if (single) p$labels$title <- p$labels$subtitle <- NULL                                             # the caption says it
-  p$labels <- lapply(p$labels, .nice)
+  lab <- .get_labels(p)
+  if (single) lab$title <- lab$subtitle <- NULL                                                       # the caption says it
+  lab <- lapply(lab, .nice)
   if (!single) {                                                                                      # a panel's letter goes in front of its title
-    if (!is.null(letters)) { letters$n <- letters$n + 1; p$labels$title <- paste0(letters$set[letters$n], ". ", if (is.character(p$labels$title)) p$labels$title) }
-    p$labels$title <- .wrap(p$labels$title, 36)
+    if (!is.null(letters)) { letters$n <- letters$n + 1; lab$title <- paste0(letters$set[letters$n], ". ", if (is.character(lab$title)) lab$title) }
+    lab$title <- .wrap(lab$title, 36)
   }
-  if (identical(p$labels$y, "y") && any(vapply(p$layers, function(l) inherits(l$stat, "StatBin"), TRUE))) p$labels$y <- "Count"      # a histogram with an annotation
+  if (identical(c(lab$y), "y") && any(vapply(p$layers, function(l) inherits(l$stat, "StatBin"), TRUE))) lab$y <- "Count"      # a histogram with an annotation
   if (any(vapply(p$layers, function(l) inherits(l$stat, "StatQq"), TRUE))) {
-    if (is.null(p$labels$x) || isTRUE(p$labels$x == "x")) p$labels$x <- "Theoretical quantile"
-    if (is.null(p$labels$y) || isTRUE(p$labels$y == "y")) p$labels$y <- "Observed quantile"
+    if (is.null(lab$x) || isTRUE(lab$x == "x")) lab$x <- "Theoretical quantile"
+    if (is.null(lab$y) || isTRUE(lab$y == "y")) lab$y <- "Observed quantile"
   }
+  p$labels <- if (.new_labels) do.call(ggplot2::labs, lab) else lab
   if (!is.null(m$x) && !is.null(m$colour) && identical(rlang::as_label(m$x), rlang::as_label(m$colour))) add$legend.position <- "none"   # the axis says it
   p$layers <- lapply(p$layers, .book_layer)
   sc <- p$scales$clone()
