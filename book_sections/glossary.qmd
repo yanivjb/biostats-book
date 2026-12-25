@@ -17,17 +17,254 @@ What it means.
 
 chapters: the chapters that list the word in their own glossary.
 also, except: leave these out if you don't need them. Plurals with an s are found without your help.
+popups: no keeps a word off the pop-ups (R, Factor). popups: 17, X5 is only in those chapters, and popups: not X2 is everywhere but there.
 draft: yes marks a definition that is not in your words yet. Delete that line once it is.
 The words can be in any order here. The page sorts them.
 -->
 
 Here are the words that you can rest your mouse on (or tap) as you read. The numbers show which chapters lean on each word the most.
 
+## Absolute path
+chapters: 3
+
+Gives the file's full location on one computer. It will not work on anyone else's.
+
+## Accessible
+also: accessibility
+chapters: XX
+
+A figure is accessible if it can be understood by everyone, including readers with color blindness or low vision, people who rely on screen readers, and people who print it in black and white.
+
+## Addition rule
+chapters: 14, X3
+
+To find the total probability of either one *or* the other of two mutually exclusive events happening, simply add their individual probabilities.
+
+## Additive model
+also: additive, additively
+chapters: 20, 21
+
+A model with no interactions. Each explanatory variable contributes to the expected response, without its contribution depending on the value of another explanatory variable.
+
+## Adjusted $R^2$
+chapters: X1
+
+An $R^2$ that accounts for the number of predictors in the model.
+
+## Admixture proportion
+also: admixture
+chapters: 17, 18
+
+The proportion of a plant's genome that comes from recent hybridization with its sister subspecies.
+
+## Aesthetic mapping
+also: aesthetic
+chapters: 2, XY
+
+Tells R how to map each variable onto the plot (e.g. location onto the x-axis, and petal color onto color).
+
+## AIC
+chapters: X1, X5
+
+A number that we use to compare models. It penalizes the log-likelihood for each parameter in the model, so a lower AIC indicates a model that better balances fit and complexity.
+
+## Allopatric
+also: allopatry
+chapters: 12
+
+Living in a different location.
+
+## Alpha
+also: significance level, significance threshold, $\alpha$
+chapters: 10, 18
+
+The threshold for rejecting the null hypothesis, written as $\alpha$. We reject the null when our p-value is less than $\alpha$, which is set to 0.05 by tradition. This means that we have a 5% chance of rejecting a true null.
+
+## Alt text
+chapters: XX
+
+Text that helps readers who can't see your figure still grasp its message. Think of it like narrating your figure to someone over the phone.
+
+## Alternative hypothesis
+chapters: 10
+
+The claim that the null hypothesis is not true. It is not a specific claim. Rather, it's a grab bag for all ways the null could be wrong.
+
+## ANCOVA
+chapters: 20
+
+The linear model with one categorical and one numeric predictor.
+
+## ANOVA
+also: analysis of variance, one-way ANOVA
+chapters: 17, 18
+
+Tests the null hypothesis that the true group means are identical, by comparing the variance among groups to the variance within groups. ANOVA is a special case of a linear model.
+
+## Anther-stigma distance
+also: ASD
+chapters: 20
+
+The distance between the pollen-producing anther and the ovule-bearing stigma of a flower.
+
+## Argument
+chapters: 1
+
+What we put in the parentheses of a function. For example, when typing `sqrt(25)`, `sqrt()` is the function, `25` is the argument, and `5` is the output.
+
+## Assignment operator
+chapters: 1
+
+The arrow, `<-`, which is for assigning values to variables (e.g. `n_petals <- 4`).
+
+## Association
+also: associated
+chapters: 6, 7, 19, 20
+
+A positive association means that when one variable is large (or small) the other is often large (or small). A negative association means that when one variable is large (or small) the other is often small (or large).
+
+## Assumption
+chapters: 15, 16, 18, 19, 20
+draft: yes
+
+What a statistical approach takes to be true about our data. Results are only as good as the data, and how well those data match the assumptions of the analysis.
+
+## Attenuation
+chapters: 19
+
+The impact of noisy data on estimated associations. For example, measurement error in $x$ biases the slope closer to zero.
+
+## Back-door path
+also: back-door, backdoor
+chapters: X2
+
+A path that creates a false correlation between two variables, through a confounder that causes them both. To estimate a causal effect, we need to block the back-door path.
+
+## Bayes' theorem
+also: Bayesian
+chapters: X3
+
+Flips a conditional probability, so we can go from the probability of the data given a model to the probability of the model given the data.
+
 ## Bias
 also: biased, biasing, unbiased
-chapters: 8, 12
+chapters: 8, 12, 16
 
 A systematic deviation between estimates and true population parameters. You can't fix bias by collecting more data. A larger biased sample just provides more certainty in the wrong answer.
+
+## Binary variable
+also: binary
+except: non-binary
+chapters: Types of Variables
+
+A type of nominal variable with only two options (e.g. alive/dead, pass/fail, on/off).
+
+## Binomial distribution
+also: binomial
+chapters: 14, X4
+
+Describes the number of "successes" in $n$ independent trials (e.g. the number of hybrids among eight seeds).
+
+## Blocking
+also: block, blocked, randomized complete block design, randomized block design, RCBD
+popups: not X2
+chapters: 12
+
+Treating each site (or year, or greenhouse) as a mini-experiment, with a balanced set of treatments in every one. That way, we can account for the differences between blocks. This is known as a randomized complete block design.
+
+## Bonferroni correction
+also: Bonferroni
+chapters: 18
+
+The simplest correction for multiple tests. It creates a new $\alpha$ threshold by dividing your stated $\alpha$ by the number of tests.
+
+## Bootstrap distribution
+chapters: 9
+
+A histogram of the estimates from many bootstrap replicates. It approximates the sampling distribution.
+
+## Bootstrap replicate
+also: bootstrap sample
+chapters: 9
+draft: yes
+
+One set of $n$ individuals chosen from our sample with replacement. Each bootstrap replicate gives us one estimate.
+
+## Bootstrap standard error
+chapters: 9
+
+The standard deviation of the bootstrap distribution.
+
+## Bootstrapping
+also: bootstrap, bootstrapped
+chapters: 9, 15
+
+A way to approximate the sampling distribution. We choose $n$ individuals from our sample with replacement, calculate an estimate, and repeat this many times.
+
+## Boxplot
+also: box plot, box-and-whisker plot
+chapters: 2, 5
+
+Shows a box around the first and third quartiles, a line at the median, and "whiskers" that extend to the minimum and maximum values (excluding outliers).
+
+## Brown M&M
+chapters: XX, XY
+
+A small detail that people use to judge everything else. Van Halen asked for a bowl of M&Ms with no brown ones, to check whether the venue had closely read the requirements for the show. For many, a sloppy plot is the brown M&M in the candy bowl.
+
+## Caption
+chapters: XX
+
+The words below a figure. A good caption should add context and background for the point that the plot shows clearly.
+
+## Categorical variable
+also: categorical, qualitative variable
+chapters: Types of Variables, 6, 7, 13, XZ
+
+A variable that is qualitative (e.g. species). Categorical variables include nominal, binary, and ordinal variables.
+
+## Causation
+also: causal, causally
+chapters: 6, 7, 12, X2
+
+Changing one variable produces a change in the other.
+
+## Central limit theorem
+also: CLT
+chapters: 14, 15
+
+The sampling distribution of means tends to be normally distributed, provided the sample size is not too small. This works reasonably well even if the data aren't perfectly normal.
+
+## Central tendency
+chapters: 5
+draft: yes
+
+The center of a distribution. The mean, the median, and the mode are all measures of central tendency.
+
+## Character variable
+also: character vector
+chapters: 1
+
+Text, such as letters, words, phrases, and sentences (e.g. `"pink"` or `"Clarkia xantiana"`).
+
+## Chartjunk
+chapters: XX
+draft: yes
+
+Decoration that does not help readers understand the data. There is a time and place for chartjunk, and that time and place is a poster session.
+
+## Chi-squared distribution
+also: chi-square distribution
+chapters: XZ
+draft: yes
+
+The null distribution of the chi-squared statistic that we get from math, without simulating or permuting the data. To use it, you simply need to know the degrees of freedom.
+
+## Chi-squared statistic
+also: chi-squared, chi-square, $\chi^2$
+chapters: XZ
+
+Quantifies the difference between expected and observed counts, and is written as $\chi^2$. It is the sum of squared differences between observed and expected counts in each category, divided by the expected counts in each category.
 
 ## Cluster sampling
 chapters: 8
@@ -35,21 +272,231 @@ draft: yes
 
 Sampling whole groups of individuals, like every plant in a quadrat. The plants in one quadrat are not independent.
 
+## Coefficient
+also: regression coefficient, model coefficient
+chapters: 13, 18, 20
+draft: yes
+
+A number that the model estimates from our data, like the intercept or a slope.
+
+## Coefficient of variation
+also: CV
+chapters: 5
+
+The standard deviation divided by the mean. It allows for fair comparisons across datasets with different means.
+
+## Cognitive burden
+also: cognitive load
+chapters: XX, XY
+
+How much our readers have to keep in their minds to make sense of a plot.
+
+## Cohen's d
+chapters: 6, 15, 16
+
+A standardized measure of effect size: the difference in group means divided by the pooled standard deviation. With one sample, it is the difference between our mean and the null value, divided by the standard deviation.
+
+## Collider
+chapters: X2
+
+A variable that is caused by two or more others. Conditioning on it creates a false association.
+
+## Color palette
+also: palette
+chapters: XX, XY
+
+The set of colors used in a plot. Make sure that all colors are easy to tell apart, not just as you see them, but as any reader might.
+
+## Color vision deficiency
+also: color blindness, color blind, colorblind, colorblindness
+chapters: XX, XY
+draft: yes
+
+Trouble telling some colors apart (e.g. red and green). Test your figures to see how they appear to readers with a color vision deficiency.
+
+## Comment
+chapters: 1, 3
+
+A note to yourself and other readers about what the code is doing. Start it with a `#`, and R will not interpret it.
+
+## Comparison operator
+also: logical question, logical operator
+chapters: 1, 4
+draft: yes
+
+A symbol that asks R a logical question, like `>` (is it greater?) or `==` (are they equal?). Each such question returns either `TRUE` or `FALSE`.
+
+## Complement rule
+chapters: 14
+
+The probability that something does not happen is 1 minus the probability that it does, since the total probability of all possible outcomes must sum to 1.
+
+## Conditional association
+chapters: 20
+
+The association between one explanatory variable and the response, after accounting for the other explanatory variables in the model. It is not necessarily a causal effect.
+
+## Conditional mean
+chapters: 6, 13
+
+The mean value of a response variable for some value of an explanatory variable.
+
+## Conditional probability
+chapters: 7, X3
+draft: yes
+
+The probability of one thing, given another (e.g. the probability that a coin shows heads, given that it is fair). We write it as $P(A|B)$, where the vertical bar means "given."
+
+## Conditional proportion
+chapters: 6, 7
+draft: yes
+
+The proportion of observations with some outcome, for a given value of another variable (e.g. the proportion of pink flowers that were visited by a pollinator).
+
 ## Confidence interval
 chapters: 9, 15, 16, 19
 
 A range of plausible values for the true population parameter.
+
+## Confidence level
+chapters: 9, 15
+
+With a 95% confidence level, we expect ninety-five of every one hundred confidence intervals to capture the true population parameter. It applies to the process, not to any single interval.
+
+## Confounding variable
+also: confounding, confound, confounded, confounder
+chapters: 6, 7, 12, X2
+
+An unmodeled variable that distorts the relationship between explanatory and response variables. An association between two variables may reflect not a causal connection between them, but rather the fact that both are caused by a third variable.
+
+## Console
+chapters: 1
+
+The panel in RStudio where you run code by typing a command and pressing Enter/Return. The console does not keep a clear record of what we have done. That is what a script is for.
+
+## Construct validity
+also: measurement validity
+chapters: 12
+
+How well the thing we measure connects to the thing we care about. Also known as measurement validity.
+
+## Contingency test
+also: contingency table
+chapters: XZ
+
+Tests the null hypothesis that two categorical variables are independent.
+
+## Continuous variable
+also: continuous
+chapters: Types of Variables, 14
+
+A numeric variable that can take any value within a range. Classic examples include height, weight, and temperature.
 
 ## Control group
 chapters: 12
 
 The group that gets a "do nothing" treatment, or a "sham treatment" (a placebo) that is identical to the treatment in every way except the treatment itself.
 
+## Correlation
+also: correlated, correlation coefficient
+chapters: 6, 7, 19
+
+A summary of the strength and direction of a linear association between two variables, represented by the letter $r$. It is the covariance divided by the product of standard deviations, and falls between -1 and 1.
+
+## Counter-factual thinking
+also: counterfactual, counter-factual
+chapters: X2
+
+Evaluating what would happen if we had changed a treatment. It is the foundation of reasoning about causation.
+
+## Covariance
+chapters: 7, 19
+
+Measures whether large values of one variable tend to occur with large (or small) values of another. It is roughly the mean of the cross products.
+
 ## Covariate
 chapters: 12, 20
 draft: yes
 
 Another variable that may be associated with the response. We can add it to a model to account for its effect.
+
+## Credible interval
+chapters: X3
+
+Unlike a 95% confidence interval, a 95% credible interval has a 95% chance of containing the true parameter (if our prior is correct).
+
+## Critical value
+also: critical t, critical t-value
+chapters: 15, 19
+
+The most extreme t-value we would expect to see $1-\alpha$ of the time under the null. If our t-value is more extreme than this, the p-value is less than $\alpha$ and we reject the null.
+
+## Cross product
+chapters: 7
+
+For each individual, find the deviation of $x$ and $y$ from their means, and multiply these deviations.
+
+## Cross-validation
+also: LOOCV
+chapters: X1
+
+Building a model using a portion of the data, and seeing how well we can predict the "hold-out" data that the model was not trained on.
+
+## DAG
+also: directed acyclic graph
+chapters: X2
+
+A Directed Acyclic Graph is a "visual map" of our assumptions about how variables influence one another. Each arrow represents a causal influence. Acyclic means no arrow loops back to its origin, as nothing causes itself.
+
+## Data dictionary
+chapters: 3
+
+A separate file (or sheet within a file) that explains all the variables in your dataset.
+
+## Data validation
+chapters: 3
+
+A spreadsheet feature that can limit the potential categorical values, or set a range for continuous values, that users can enter.
+
+## Degrees of freedom
+also: degree of freedom, df
+chapters: 15, 16, 17, 18, XZ
+
+The number of values free to vary, which relates to the uncertainty in our estimate. The more degrees of freedom, the more certainty!
+
+## Density plot
+chapters: 2
+
+Fits a smooth function to the histogram, providing a continuous representation of the distribution.
+
+## Diagnostic plot
+chapters: 19
+
+A plot used to evaluate whether the modeled data meet linear model assumptions.
+
+## Difference in means
+also: difference in conditional means, difference in group means, difference between means, difference between group means, differences in means, differences in conditional means, differences between means
+chapters: 6, 16
+
+A summary of the association between a numeric response and a binary explanatory variable. To find it, simply subtract one mean from the other.
+
+## Direct effect
+chapters: X2
+draft: yes
+
+The part of a causal effect that does not flow through a mediator. You estimate direct effects if you include the mediator in your model.
+
+## Direct labeling
+also: direct label, directly label
+chapters: XX, XY
+
+Placing labels right on the plot, next to the data they describe, instead of using a legend.
+
+## Discrete variable
+also: discrete
+chapters: Types of Variables, 14
+
+A numeric variable that comes in chunks. For instance, flowers receive zero, one, two, or three pollinators, and pollinators do not come in fractions.
 
 ## Distribution
 chapters: 5, 14
@@ -63,10 +510,38 @@ chapters: 8, 12
 
 Neither the participants nor the researchers assessing the outcomes know who is in the treatment group and who is in the control group. This prevents the expectations of either group from influencing the results.
 
+## Duck
+chapters: XX
+
+A figure that is more about the figure than the data. Edward Tufte named it after the Big Duck, a duck-shaped shop.
+
+## Ecological validity
+chapters: 12
+
+How comparable our experimental treatment is to what is experienced in "nature", so that our results can be generalized to the "real world."
+
+## Effect size
+chapters: 6, 12, 15, 16, 17, 20
+
+Measures the strength of an association, often after putting effects on a more comparable scale. Cohen's d, $r$, and $R^2$ are all effect sizes.
+
 ## Effective sample size
 chapters: 8
 
 The number of independent pieces of information you have. With non-independence, this is much smaller than the number of plants you measured.
+
+## Error bar
+chapters: 16, XY
+draft: yes
+
+Lines that show the uncertainty in an estimate. Always say what they represent (e.g. a 95% confidence interval, or one standard error).
+
+## Error message
+popups: no
+chapters: 4
+draft: yes
+
+A message saying that R could not do what you asked, and stopped.
 
 ## Estimate
 also: sample estimate, estimated, estimating, estimation
@@ -75,17 +550,142 @@ draft: yes
 
 What we calculate from a sample to learn about a population parameter (e.g. the average petal area of the plants we measured).
 
+## Expected counts
+also: expected count
+chapters: XZ
+draft: yes
+
+The counts we would expect in each category if the null hypothesis were true.
+
 ## Experiment
 also: experimental study, experimental studies
 chapters: 12
 
 A study in which we change something and see what happens. In a randomized controlled experiment, treatments are randomly assigned to individuals.
 
+## Experimental artifact
+also: artifact
+chapters: 12
+
+When the experimental manipulation itself, rather than the treatment we care about, causes the result.
+
+## Explanatory plot
+also: explanatory figure
+chapters: 2, XX
+
+A well-crafted plot that tells the story in the data to a broader audience.
+
+## Explanatory variable
+also: explanatory, predictor, predictor variable, independent variable
+chapters: Types of Variables, 2, 6, 13, 19, 20
+
+A variable that is thought to influence, or be associated with, the response variable. Also called a predictor or independent variable.
+
+## Exploratory plot
+also: exploratory figure
+chapters: 2, XX
+
+A plot we make to make sense of the story in the data.
+
+## External validity
+chapters: 12
+
+How far our results generalize beyond this study.
+
+## Extrapolation
+also: extrapolate, extrapolating
+chapters: 19, 21
+
+Making a prediction for values outside the range in which we collected our data. We should not trust it, because we have no observations to ground this prediction.
+
+## F statistic
+also: F value, F ratio
+chapters: 17, 18, 19, 20
+
+The ratio of mean squares model to mean squares error. If all groups come from the same population, we expect $F$ to be close to one (save for some sampling error).
+
+## Facet
+also: faceting, faceted
+chapters: 2, XY
+
+A way to add small multiples to a plot. For a single categorical variable, use the `facet_wrap()` function. For two, use `facet_grid()`.
+
+## Factor
+popups: no
+chapters: 1, XY
+
+A categorical variable in R that stores predefined levels. When we plot a factor, its categories are shown in the order of its levels.
+
+## Fail to reject
+also: failed to reject, failing to reject, failure to reject, fails to reject
+chapters: 10
+
+We tentatively conclude that there is not enough evidence to reject the null hypothesis. This does not mean the null is true.
+
+## False negative
+also: type II error
+chapters: 10
+
+Failing to reject a false null hypothesis (also known as a Type II Error). This occurs with probability $\beta$, which depends on the effect size and sample size.
+
+## False positive
+also: type I error
+chapters: 10, 18
+
+Rejecting a true null hypothesis (also known as a Type I Error). When the null is true, this occurs with probability $\alpha$.
+
+## Field sheet
+also: data sheet
+chapters: 3
+
+A well-designed sheet for collecting data. It should closely resemble your spreadsheet but with a few extra considerations for readability and usability.
+
 ## File drawer problem
 also: file drawer
 chapters: 8
 
 Underwhelming results are kept in a drawer somewhere rather than published, so reported results are often overestimated.
+
+## Fixed effect
+chapters: X5
+
+A parameter to estimate from data, because we care about these specific groups (e.g. we want to learn the actual mean proportion of hybrid seeds at each field site).
+
+## Function
+except: function of, density function, mass function, link function, logistic function, smooth function
+chapters: 1
+
+Functions are the foundation of how we do things in R. They take (zero or more) arguments, and return something. For example, `mean()` takes a vector and returns its average.
+
+## Generalized linear model
+also: GLM
+chapters: X4
+draft: yes
+
+A linear model for data that do not follow a normal distribution, such as yes/no outcomes or counts.
+
+## Geom
+also: geometric object
+chapters: 2, XY
+
+The geometric object that displays the data. For example, we use `geom_histogram()` for a histogram and `geom_density()` for a density plot.
+
+## Geometric mean
+chapters: 5
+
+The $n^{th}$ root of the product of all values, often used for multiplicative data.
+
+## Goodness of fit test
+also: goodness of fit
+chapters: XZ
+
+Tests whether data in categories are consistent with their null distribution (e.g. "each is equally likely").
+
+## Grand mean
+chapters: 6, 17, 18, X5
+draft: yes
+
+The mean of all observations, no matter which group they came from.
 
 ## Haphazard sampling
 also: haphazard, convenience sampling, sample of convenience
@@ -94,21 +694,204 @@ draft: yes
 
 A non-random design, also called convenience sampling. If you sample this way, be explicit about your method, and consider how it could introduce bias into your results.
 
+## Harmonic mean
+chapters: 5
+
+The reciprocal of the mean of reciprocals, useful for averaging rates.
+
 ## Histogram
 chapters: 2, 5
 
 A plot that bins the x-axis variable into intervals and shows the number of observations in each bin on the y-axis.
 
+## Homoscedasticity
+also: homoscedastic, equal variance
+chapters: 16, 18, 19
+
+A fancy way of saying that variance is independent of the predicted value. When we compare groups, this simply means that all groups have similar variance.
+
 ## Independent
 also: independence, independently
-chapters: 8, 15, 16
+chapters: 7, 8, 15, 16, 18, X3
 
-A sample is independent if knowing something about one observation gives you zero information about any other.
+A sample is independent if knowing something about one observation gives you zero information about any other. Likewise, two events are independent if one gives you no information about the other.
+
+## Indicator variable
+also: indicator
+chapters: 13, 19
+
+A variable that equals 1 for individuals in a group and 0 for all others (e.g. 1 for white flowers and 0 for pink flowers).
+
+## Influential point
+also: influential
+chapters: 19
+
+A point that strongly changes the result of a regression. Influential points are both outliers and high leverage points.
+
+## Infographic
+chapters: XY
+
+Much like a poster presentation but with fewer details. It should grab attention and make a clear point.
+
+## Interaction
+also: statistical interaction, interact, interacting
+chapters: 21
+
+When the association between one explanatory variable and the response depends on the value of another explanatory variable.
+
+## Interaction term
+chapters: 21
+draft: yes
+
+The part of a linear model that lets the slope for one variable differ with the value of another (e.g. a steep slope for pink flowers, and a nearly flat one for white flowers).
+
+## Interactive plot
+also: interactive graph
+chapters: XY
+draft: yes
+
+A plot that readers can explore, e.g. by hovering over its points.
+
+## Intercept
+chapters: 13, 18, 19
+
+The value of the response variable if we follow the line to $x = 0$. In a model with a categorical predictor, it is the mean of the reference level.
+
+## Internal validity
+chapters: 12
+
+How well a study design lets us draw the specific causal conclusion we're actually after.
+
+## Interquartile range
+also: IQR
+chapters: 5
+
+The difference between the 25th and 75th percentiles, summarizing the middle 50% of the data.
+
+## Isotype plot
+chapters: XY
+
+A bar graph made of images.
+
+## Jitter
+also: jittering, jittered
+chapters: 2, XX, XY
+draft: yes
+
+Randomly spreading data out along the x-axis, so that overlapping points do not hide one another.
 
 ## Law of large numbers
 chapters: 8
 
 As the sample size increases, our sample estimate gets closer and closer to the true population parameter.
+
+## Law of total probability
+chapters: X3
+
+The probability of some outcome is the sum of all the mutually exclusive ways that the outcome can occur.
+
+## Layer
+chapters: 2, XY
+
+We build up plots layer by layer. We need to (minimally) specify three key layers: the data, the aesthetic mapping, and the geom.
+
+## Legend
+chapters: XX, XY
+draft: yes
+
+The key that tells readers which color (or shape, or size) means what.
+
+## Leverage
+also: high leverage, high leverage point
+chapters: 19
+
+A point with high leverage has an extreme value of $x$.
+
+## Likelihood
+chapters: X1, X3
+
+The probability of our data, given a model. With likelihood, we view the outcome as fixed and consider the various models that might have generated it.
+
+## Likelihood ratio test
+chapters: X3, X4
+
+Tests the null hypothesis by comparing the likelihood of our maximum likelihood estimate to the likelihood of the null model.
+
+## Linear model
+also: general linear model
+chapters: 13, 16, 18, 19, 20
+
+A statistical model that estimates the conditional mean of the response by adding up all components of the model.
+
+## Linear predictor
+chapters: X4
+draft: yes
+
+What we get by adding up all components of a generalized linear model. The inverse of the link function takes us from the linear predictor back to the predicted mean.
+
+## Linear regression
+also: regression, simple linear regression, regression model
+chapters: 13, 19
+
+A model to describe how the expected value of a numeric response variable changes with a numeric explanatory variable.
+
+## Linearity
+chapters: 19, 20
+
+We assume that we can describe the expected value of the response by adding up components of the model. For a linear regression, this means that a straight line does a good job.
+
+## Link function
+chapters: X4
+
+Connects the expected value (mean) of the response to the linear predictor. For yes/no data, the link function is the logit.
+
+## Log-likelihood
+chapters: X1, X3
+draft: yes
+
+The log of the likelihood. We use logs because a likelihood is the product of many probabilities, so it gets very close to zero.
+
+## Log transformation
+also: log transform, log-transformed
+chapters: 5, 14
+draft: yes
+
+Taking the log of each value. Try it for right skewed data, but note that it fails on zero or negative values.
+
+## Logical variable
+also: logical vector
+chapters: 1
+
+A variable that is `TRUE` or `FALSE`, often used for comparisons and conditional statements.
+
+## Logistic regression
+chapters: X4
+
+A type of generalized linear model which models a yes/no outcome (e.g. win/lose, live/die, presence/absence) as a function of one or more predictors.
+
+## Logit
+also: log odds
+chapters: X4
+
+The natural log of the odds. While probabilities are bounded between zero and one, log odds can be any number.
+
+## Main effect
+chapters: 21
+draft: yes
+
+The association between one explanatory variable and the response, without considering interactions. In the presence of an interaction, a main effect cannot tell the whole story.
+
+## Matching
+also: matched
+chapters: 12, 15
+
+Pairing individuals that are nearly identical in every way except the treatment. This gives us more power to observe the effect of treatment.
+
+## Maximum likelihood estimate
+also: MLE, maximum likelihood
+chapters: X3
+
+The value of a parameter that maximizes the log likelihood of our data. It is the peak of the log-likelihood curve.
 
 ## Mean
 also: average
@@ -118,6 +901,48 @@ draft: yes
 
 The most common description of central tendency. Add up all the values, and divide by the number of observations.
 
+## Mean absolute deviation
+also: MAD
+chapters: 5
+draft: yes
+
+The average of how far each observation is from the mean, whether it is above or below.
+
+## Mean squares
+also: mean square, mean squares model, mean squares error
+chapters: 17, 18
+draft: yes
+
+Sums of squares divided by their degrees of freedom. Mean squares model describes the variance among groups, and mean squares error describes the variance within groups.
+
+## Measurement reliability
+also: reliability
+chapters: 12
+
+How similar our measurement would be if we did it again.
+
+## Median
+chapters: 5
+
+The middle observation, which is found by sorting data from smallest to biggest.
+
+## Mediator
+chapters: X2
+
+A variable through which the causal effect flows (also known as a pipe). Including it in the model blocks that path, so you estimate only the direct effect.
+
+## Metadata
+chapters: 3
+
+Information about our data, like the date, location, and who collected it.
+
+## Missing data
+also: missing value
+chapters: 4
+draft: yes
+
+Values that we did not record. R shows them as `NA`.
+
 ## Mixed effects model
 also: mixed effect model, mixed effect
 chapters: X5
@@ -125,14 +950,104 @@ draft: yes
 
 A model that combines fixed and random effects.
 
+## Mode
+also: unimodal, bimodal, trimodal, multimodal
+chapters: 5
+draft: yes
+
+A peak in a distribution. Unimodal distributions have a single, clear peak, while bimodal distributions have two distinct peaks separated by a trough.
+
+## Model-adjusted mean
+also: adjusted mean
+chapters: 20
+draft: yes
+
+The mean we would expect in a group if all groups had the same values of the other explanatory variables. This can differ from the raw mean.
+
+## Monotonic
+chapters: 5, 14
+
+A monotonic transformation keeps values in order. Larger values in the original data remain larger after transformation (or large become small and small become large, so long as everyone stays in line).
+
+## Multi-panel figure
+also: multi-panel
+chapters: XY
+
+Several plots combined into a single, cohesive figure.
+
+## Multicollinearity
+also: collinearity
+chapters: 20, X2
+
+When explanatory variables are very strongly correlated with one another. If they are too strongly correlated, estimates get wobbly.
+
+## Multiple regression
+chapters: 20
+
+A linear model with more than one explanatory variable. We use it to ask if a trait is still associated with the response after accounting for the others.
+
+## Multiple testing problem
+also: multiple testing, multiple tests, multiple comparisons
+chapters: 18
+
+The probability of rejecting one or more true null hypotheses increases as you test more null hypotheses.
+
+## Multiplication rule
+chapters: 7, X3
+
+To find the probability of A *and* B, multiply the probability of A by the probability of B given A. If A and B are independent, simply multiply their probabilities.
+
+## Mutually exclusive
+chapters: 14, X3
+
+Events that cannot happen at the same time (e.g. a single value cannot be in both the upper tail and the lower tail).
+
+## Natural experiment
+chapters: 12
+draft: yes
+
+When something other than a scientist hands out the treatments (e.g. when a law changes on one side of a border but not the other). We can use these to ask questions when an artificial experiment is not possible.
+
+## Nominal variable
+also: nominal
+except: nominal α
+chapters: Types of Variables
+
+A categorical variable that cannot be ordered and has names, like sample ID, species, or study site.
+
 ## Non-independent
 also: non-independence, non-independently, nonindependent, nonindependence
 chapters: 8, 11, 12
 
 A sample is non-independent if observations are related or clustered. Non-independence generates a false sense of certainty.
 
+## Nonparametric
+also: non-parametric, parametric
+chapters: 5, 16, 18
+draft: yes
+
+Parametric approaches describe data with the parameters of a known distribution (e.g. the mean and variance of a normal distribution). Nonparametric approaches, like the median, ranks, and permutation, do not.
+
+## Normal distribution
+also: normally distributed, normal curve
+chapters: 14, 15
+
+A symmetric, bell-shaped curve defined by its mean ($\mu$) and standard deviation ($\sigma$). It is worth knowing because many statistical models assume normality.
+
+## Normality of residuals
+also: normal residuals, normally distributed residuals
+chapters: 16, 18, 19
+
+We assume that residuals (the differences between observations and their predicted values) are approximately normally distributed. It's ok if the combined data are non-normal.
+
+## Null distribution
+also: null sampling distribution, the null distribution, the null sampling distribution
+chapters: 10, 11, XZ
+
+A histogram of test statistics generated under the null hypothesis.
+
 ## Null hypothesis
-chapters: 10, 11, 17
+chapters: 10, 11, 15, 16, 17, XZ
 
 The hypothesis of "no effect." It argues that any pattern you see in your data is just an illusion created by random chance or sampling error.
 
@@ -142,11 +1057,86 @@ chapters: 10, 11
 
 A way to determine whether our observations can be reasonably explained by sampling error.
 
+## Numeric variable
+also: numeric, numerical variable, quantitative variable
+chapters: Types of Variables, 1, 7
+
+A variable that is quantitative and has magnitude (e.g. petal length in centimeters). It can be discrete or continuous.
+
 ## Observational study
 also: observational studies
 chapters: 12
 
 A study in which we compare things as they already exist in the world. Treatments are not randomly assigned.
+
+## Odds
+except: at odds, odds are
+chapters: X4
+
+If $p$ is the probability of "yes," the odds of "yes" are $p/(1-p)$. For example, $p = 0.75$ gives odds of $0.75/0.25 = 3$, or "3 to 1."
+
+## Odds ratio
+chapters: X4
+
+How much the odds of "yes" are multiplied for each one-unit increase in the predictor.
+
+## One-sample t-test
+chapters: 15
+
+Tests the null hypothesis that an approximately normally distributed sample came from a population with mean $\mu_0$.
+
+## One-tailed test
+also: one-tailed, one-sided
+chapters: 10
+
+A test in which we only care about a specific direction (e.g. pink flowers have a *higher* proportion of hybrids). One-tailed tests are rare and often inappropriate.
+
+## Ordinal variable
+also: ordinal
+chapters: Types of Variables
+
+A categorical variable that can be ordered, but does not correspond to a magnitude. For example, medals in the Olympics are ranked from best to worst, but first is not some reliable distance away from second.
+
+## Outlier
+chapters: 5, 19
+
+An unexpectedly extreme observation. A single one can strongly influence the range or the mean.
+
+## Overdispersion
+also: overdispersed
+chapters: X4
+
+More variance than predicted by the model (e.g. by the Poisson).
+
+## Overfitting
+also: overfit
+chapters: X1, 21
+draft: yes
+
+When a model is so complex that it describes the noise in our data, and does a poor job of predicting new data.
+
+## Overplotting
+also: over-plotting, overplotted
+chapters: 2, XX, XY
+
+When data points in a plot overlap or cluster so densely that it's difficult to make out individual values or patterns in the data.
+
+## P-value
+chapters: 10, 11, 15
+
+The probability that we would observe our data, or something more extreme, assuming the null hypothesis is true. It is not the probability that the null hypothesis is true.
+
+## Package
+also: R package
+chapters: 1
+
+An add-on that extends R's capabilities by providing even more functions. Install a package the first time you use it, and load it every R session you need it.
+
+## Paired t-test
+also: paired
+chapters: 15
+
+A one-sample t-test performed on the differences between pairs.
 
 ## Parameter
 also: population parameter, true parameter, true population parameter
@@ -155,22 +1145,182 @@ draft: yes
 
 The truth about a population (e.g. the average petal area of all *Clarkia xantiana* plants). We almost never know it, but we estimate it from a sample.
 
+## Partial $R^2$
+chapters: 20, 21
+
+How much of the variation left unexplained by the other variables in the model is "explained" by a focal explanatory variable.
+
+## Partitioning variance
+also: partition variance
+chapters: 17
+
+Splitting the variability in the response into a part associated with predictors in our model and a "residual" part that is not in our model.
+
+## Permutation
+also: permute, permuting, permuted, shuffle, shuffling, shuffled
+chapters: 11
+
+Randomly shuffling the explanatory variable labels across observations. This breaks any true relationship between variables, so we can use it to generate a null distribution directly from the data.
+
+## Permutation test
+chapters: 11, 18
+
+Tests the null hypothesis by comparing our test statistic to a permuted null distribution. The p-value is the proportion of permuted results that are as or more extreme than our observed statistic.
+
+## Pipe
+also: piping
+popups: not X2
+chapters: 1, 4
+
+`|>` passes the output of one R function into the next one.
+
+## Placebo
+also: placebo effect, sham treatment
+chapters: 12
+
+A "sham treatment" that is identical to the treatment in every way except the treatment itself. We need it because people who think they've been treated might prime themselves for improvement (a placebo effect).
+
+## Poisson distribution
+also: Poisson
+chapters: 14, X4
+
+Describes the number of observations in a certain space or over a certain time, if they are random over space or time. Its variance equals its mean.
+
+## Polynomial regression
+also: polynomial, quadratic regression
+chapters: 21
+
+A regression in which we allow the effect of $x$ on $y$ to depend on the value of $x$ itself. This allows us to describe curved relationships.
+
+## Pooled standard deviation
+also: pooled sd
+chapters: 6, 16
+
+The standard deviation within groups, where groups with more observations contribute more. It is the square root of the pooled variance.
+
+## Pooled variance
+chapters: 16
+
+The average variance within each group, weighted by their degrees of freedom.
+
 ## Population
 chapters: 8, 9
 
 A collection of all individuals of a circumscribed type. Sometimes we think of a population as a process generating our data.
 
+## Post hoc test
+also: post hoc
+except: post hoc ergo
+chapters: 18, 20
+
+After you reject the null hypothesis that all groups come from the same population, you can run a post hoc test to see which groups differ from one another. These control for false positives from multiple comparisons.
+
+## Posterior probability
+also: posterior, posterior distribution
+chapters: X3
+
+The probability of our model after observing the data.
+
+## Power
+chapters: 10, 12, 15, 16
+
+The probability that we correctly reject a false null hypothesis.
+
 ## Precision
 also: precise
 except: the more precise
-chapters: 8, 12, 15, 16
+chapters: 8, 9, 12, 15, 16
 
 How certain we can be about our estimate -- quantified, for example, by the width of its confidence interval.
+
+## Predicted value
+also: fitted value
+chapters: 13, 18, 19
+draft: yes
+
+The value of the response that the model expects for an individual, given its explanatory variables. Predicted values are simply conditional means! We write them as $\hat{y}$.
+
+## Prediction interval
+chapters: 19
+
+A range where we expect a new observation of $y$ to fall, given $x$. Prediction intervals are wider than confidence intervals because they describe uncertainty for individual observations.
+
+## Prior probability
+chapters: X3
+
+Our belief about the probability of a given model before observing the data. Since we rarely know this, we usually assign a value that seems reasonable.
+
+## Probability
+chapters: X3
+
+The proportion of times a model would produce a particular result if we did the same thing many many times.
+
+## Probability density
+also: probability density function, density function
+chapters: 14
+
+The height of the curve for a continuous variable. It is not the probability of that exact value, and it can exceed one. The area under the whole curve equals one.
+
+## Probability mass function
+also: probability mass
+chapters: 14
+draft: yes
+
+The probability of each value of a discrete variable. These probabilities sum to one.
+
+## Proxy
+chapters: 12
+draft: yes
+
+Something we measure in place of the thing we really care about (e.g. pollinator visitation as a proxy for hybridization).
 
 ## Pseudoreplication
 chapters: 8, 12
 
 The case in which our replicates are not independent. Ignoring pseudoreplication makes our estimate look far more precise than it really is.
+
+## QQ plot
+also: Q-Q plot, quantile-quantile plot
+chapters: 14, 15, 19
+
+Compares the quantiles of your data against the quantiles you would expect if your data came from a normal distribution. If your data are normal, the points will fall along a straight line.
+
+## Quadratic term
+also: quadratic
+chapters: 21
+draft: yes
+
+The $x^2$ in a polynomial regression, which lets the line bend.
+
+## Quantile
+also: quartile, percentile
+chapters: 5, 9, 14
+draft: yes
+
+The value that a given share of the data falls below. For example, 25% of the data falls below the 25th percentile (also known as the first quartile).
+
+## R
+popups: no
+chapters: 1
+
+A computer program built for data analysis. R is focused on writing and sharing scripts.
+
+## $R^2$
+also: R-squared, proportion of variance explained
+chapters: 17, 18, 19, X1
+
+The proportion of variance in the response variable explained by our model. It is the sum of squares model divided by the sum of squares total.
+
+## R project
+chapters: 3
+
+A folder with a `.Rproj` file in it. An R project makes it easy to recreate your analyses because it points R to this location.
+
+## R script
+also: script
+chapters: 1, 3
+
+A record of the code that is required to generate the final products (e.g. data summaries, statistical analyses, and figures).
 
 ## Random assignment
 also: randomly assigned, randomly assign, randomized, randomized study
@@ -184,12 +1334,139 @@ chapters: X5
 
 A way to treat group-level differences as coming from a shared distribution rather than estimating them individually.
 
+## Random intercept
+chapters: X5
+
+Each group gets its own intercept, which is drawn from some distribution.
+
 ## Random sample
 also: random sampling, sample randomly, sampled randomly, randomly sample, randomly sampled
 except: random sampling error
 chapters: 8
 
 A sample in which every individual in a population has an equal and independent chance of being chosen.
+
+## Random slope
+chapters: X5
+
+Each group gets its own slope, which is drawn from some distribution.
+
+## Range
+popups: no
+chapters: 5
+
+The difference between the smallest and largest values. It is a pretty poor summary of variability because it is highly sensitive to outliers.
+
+## Rank-based test
+also: rank-based, Kruskal-Wallis test
+chapters: 18
+
+Compares ranks (i.e. do values in some groups tend to be larger than in others?) rather than means. These are less sensitive to assumption violations.
+
+## Raw data
+chapters: 3
+
+The data as they were first recorded. Never edit your raw data. Rather, manage data in a reproducible R script.
+
+## README
+also: README file
+chapters: 3
+
+A file that provides an overview of the project and dataset, explaining the purpose of the study and how the data were collected.
+
+## Redundant coding
+also: redundant encoding
+chapters: XX, XY
+draft: yes
+
+Showing the same information in two ways (e.g. shape + color), so that readers who miss one can use the other.
+
+## Reference level
+also: reference group, reference category
+chapters: 13, 18
+draft: yes
+
+The group whose mean is the intercept (e.g. pink is the reference level for petal color). The model describes each other group by its difference from this one.
+
+## Regression to the mean
+chapters: 12
+
+Extreme observations tend to move closer to the average when we measure them again, even without any experimental intervention. That's because extreme values partly reflect random noise.
+
+## Reinforcement
+chapters: 12
+
+An increase in reproductive isolation that has evolved by natural selection to prevent hybridization.
+
+## Relative path
+chapters: 3
+
+Describes the location of a file relative to your `.Rproj` file. The code will work on anyone's computer as long as they have the same project folder and file structure.
+
+## Repeatability
+also: intraclass correlation coefficient, intraclass correlation, ICC
+chapters: X5
+
+The proportion of the total variance that is attributed to differences among groups. If the groups are individuals that we measured several times, a repeatability of one implies no variation within individuals (perfect consistency).
+
+## Replication
+also: replicate, replicated
+except: replicates of, bootstrap replicate
+chapters: 12
+draft: yes
+
+Giving the same treatment to many independent individuals. More replicates make our estimates more precise.
+
+## Reproducible
+also: reproducibility, reproducibly
+chapters: 1, 3
+draft: yes
+
+Research is reproducible if someone else could recreate your results from your data and your scripts. The greatest beneficiary is often the lead author themselves.
+
+## Residual
+chapters: 13, 17, 18, 19
+
+The difference between the observed and predicted value of the response variable in a given individual.
+
+## Residual standard deviation
+also: residual standard error
+chapters: 13
+
+A classic description of how well the model fits the data. It is roughly how far, on average, observations are from their predicted values.
+
+## Response variable
+also: response, dependent variable
+except: response bias
+chapters: Types of Variables, 2, 6, 12, 13, 19
+
+The outcome we aim to understand. We examine how it changes with different values of one or more explanatory variables.
+
+## Reverse causation
+chapters: 6
+draft: yes
+
+We think X causes Y, but really Y causes X. The data alone can't tell us which way the effect goes.
+
+## RIL
+also: Recombinant Inbred Line
+chapters: 2
+
+Recombinant Inbred Line. To make these, we cross individuals from two populations, and follow this with multiple generations of self-fertilization, so each "line" becomes a mosaic of its two initial parents.
+
+## Robust
+also: robustness
+except: robust experimental
+chapters: 5, 15, 18
+draft: yes
+
+A robust summary does not change much because of a few extreme values. A robust test can be trusted even if its assumptions are not quite met.
+
+## RStudio
+popups: no
+chapters: 1
+
+A user-friendly interface that makes it easier to get the most out of R.
 
 ## Sample
 chapters: 8, 9
@@ -223,6 +1500,74 @@ chapters: 8, 9, 10
 
 The chance deviation between estimates and population parameters. Larger samples can reduce sampling error, but it cannot be avoided.
 
+## Sampling with replacement
+also: with replacement, sample with replacement
+chapters: 9
+
+We might pick the same individual more than once. This is how we bootstrap.
+
+## Sampling without replacement
+also: without replacement
+chapters: 9
+
+We do not select the same individual twice. This is how we take a statistical sample from a population.
+
+## Scatterplot
+also: scatter plot
+chapters: 2, 7, 19
+draft: yes
+
+Shows the association between two numeric variables, with one point for each observation.
+
+## Scientific model
+chapters: 12, 13
+
+A model based on our understanding of the science (in this case biology). No single statistical model or study fully captures it.
+
+## Shrinkage
+chapters: X5
+
+The extent to which a group's mean is pulled toward the grand mean in a random effects model.
+
+## Significance groups
+also: significance group
+chapters: 18, 20
+
+Letters that show which groups differ. Assign the same letter to groups that do not differ significantly, and different letters to groups that do.
+
+## Sina plot
+chapters: XX
+draft: yes
+
+A plot that shows both the shape of the data and individual data points.
+
+## Skew
+also: skewed, skewness, right-skewed, left-skewed
+except: skew our
+chapters: 5
+
+When a distribution is not symmetric. In right-skewed data most values are small, and some are very large. In left-skewed data most values are large, and some are very small.
+
+## Slope
+except: shady slopes
+chapters: 13, 19, 21
+
+The expected change in $y$ for every unit increase in $x$.
+
+## Small multiples
+also: small multiple
+chapters: 2, XY
+draft: yes
+
+Panels that show data with the same structure across various comparisons (e.g. one panel for each field site).
+
+## Split-plot design
+also: split-plot, split plot
+chapters: 12
+draft: yes
+
+A design used when one factor is hard to randomize at a fine scale. It has two nested levels of randomization (e.g. fertilizer is randomized among patches, and petal color is randomized within patches).
+
 ## Standard deviation
 chapters: 5, 8, 9, 13, 14, 15
 
@@ -234,11 +1579,31 @@ chapters: 8, 9, 14, 15, 16, 19
 
 The uncertainty in our estimate due to sampling error. It is the standard deviation of the sampling distribution.
 
+## Standard normal distribution
+also: standard normal, Z-distribution
+chapters: 14, 15
+
+A normal distribution with a mean of zero and a standard deviation of one. Its values directly correspond to the number of standard deviations from the mean.
+
+## Statistical adjustment
+also: adjustment, after accounting for, after adjusting for
+except: minor adjustment
+chapters: 20, X2
+
+When we include a variable in a regression model, we try to compare observations that are similar with respect to that variable. This is not a proper scientific control.
+
 ## Statistical model
 also: model
-chapters: 12, 13
+chapters: 12, 13, X1
 
 A mathematical way to describe patterns in data.
+
+## Statistically significant
+also: statistical significance
+chapters: 10
+draft: yes
+
+A label for results with a p-value less than $\alpha$. It does not tell us that the effect is large, or that it matters.
 
 ## Stratified random sampling
 also: stratified random
@@ -246,10 +1611,52 @@ chapters: 8
 
 First split the population into groups, or "strata" (e.g., plants on sunny vs. shady slopes), and then perform a random sample within each group. This ensures that different subgroups are represented.
 
+## Stratify
+also: stratifying, stratification
+chapters: 12
+
+To compare individuals within a suspected confounder's levels, much like we try to do with blocking in experimental design.
+
+## Structured permutation
+also: permuting with structure, blocked permutation
+chapters: 11
+
+Shuffling treatment labels within groups (e.g. within each year) rather than across the entire dataset. We do this when data are not independent.
+
+## Sum of squares
+also: sums of squares, SS, sum of squared deviations
+chapters: 5, 17
+
+The sum of squared differences between each observation and the mean. From the sum of squares we can easily find the variance and the standard deviation.
+
+## Sum of squares error
+also: error sum of squares, sums of squares error, residual sum of squares, sum of squared residuals
+chapters: 13, 17, 18, 19
+
+The sum of the squared difference between each observed value and its predicted value. It describes how closely the data match the model's predictions.
+
+## Sum of squares model
+also: model sum of squares, sums of squares model
+chapters: 17, 18, 19
+
+The sum of the squared difference between each individual's predicted value and the grand mean.
+
+## Sum of squares total
+also: total sum of squares, sums of squares total
+chapters: 17, 18, 19
+
+The sum of the squared difference between each observed value and the grand mean. It equals the sum of squares model plus the sum of squares error.
+
 ## Survivorship bias
 chapters: 8
 
 Bias introduced because the individuals we sample are only the "survivors" of some process (e.g. the WWII planes that returned).
+
+## Sympatric
+also: sympatry
+chapters: 12
+
+Living in the same location.
 
 ## Systematic sampling
 chapters: 8
@@ -257,11 +1664,105 @@ draft: yes
 
 Sampling by a fixed rule, e.g. the single plant closest to a transect line every 5 feet. It is one of the best alternatives when you can't get a random sample.
 
+## t-distribution
+chapters: 15, 16
+
+Like the standard normal, the t-distribution is unimodal and symmetric. But it has "fatter tails," to account for the additional uncertainty that comes from using the sample standard deviation instead of the true population value.
+
+## t-value
+also: t-statistic, t-score
+chapters: 15, 16, 19
+
+How many standard errors our estimate is from the value proposed under the null hypothesis.
+
+## Test statistic
+chapters: 10, 11, 15, 16, 17
+
+A single value that summarizes our observation. We compare it to its sampling distribution under the null hypothesis.
+
+## Theme
+chapters: XY
+
+All non-data elements of the plot, such as backgrounds, grid lines, and text styles.
+
+## Tibble
+chapters: 4
+
+The primary structure that holds data in the tidyverse. Each column is a vector, so all entries in a column must be of the same class.
+
+## Tidy data
+also: tidy
+chapters: 3, 4
+
+Data in a rectangle where each column represents a variable and each row represents an observation.
+
+## Tidyverse
+chapters: 4
+draft: yes
+
+A set of R packages that work well together, including ggplot2, readr, and dplyr.
+
+## Total effect
+chapters: X2
+draft: yes
+
+The whole causal effect, including what flows through a mediator. You estimate total effects if you omit the mediator from your model.
+
+## Transformation
+also: transform, transformed, transforming, data transformation
+chapters: 5, 14
+
+Replacing each value with its log, square root, or the like. This can change the shape of a dataset. There is nothing inherently "natural" about the linear scale.
+
 ## Treatment
 chapters: 12
 draft: yes
 
 What we change on purpose in an experiment, to see what happens (e.g. giving patients a new medication).
+
+## Triangulation
+also: triangulate, triangulating
+chapters: 12
+
+Synthesizing different forms of evidence to get towards the right answer. For example, observational studies can complement experimental results.
+
+## Trimmed mean
+chapters: 5
+
+The average after removing a fixed percentage of the smallest and largest values.
+
+## Truncated axis
+also: truncated y-axis, truncating the axis, truncating the y-axis
+chapters: XX
+
+An axis that does not start at zero. Truncating the y-axis is most misleading for filled plots, like bar plots, making modest differences look dramatic.
+
+## Two-sample t-test
+chapters: 16
+
+Tests the null hypothesis that two samples come from populations with the same mean.
+
+## Two-tailed test
+also: two-tailed, two-sided
+chapters: 10, 15
+
+A test in which we note deviations from the null in either direction. The significance level, $\alpha$, is split evenly between both tails of the null distribution. We almost always use a two-tailed test.
+
+## Type I sums of squares
+also: sequential sums of squares
+chapters: 20
+
+Each term is only adjusted for the terms entered before it. So the p-value for a term can literally depend on the order it is entered into the `lm()` function.
+
+## Type II sums of squares
+chapters: 20, 21
+
+How much extra variation in the response is captured when a given term is added to a model that contains all the other terms (but not interactions that include it).
+
+## Type III sums of squares
+chapters: 21
+
+Test each term after adjusting for all other terms in the model, including interactions.
 
 ## Uncertainty
 chapters: 8, 9
@@ -269,8 +1770,88 @@ draft: yes
 
 How far our estimate could be from the population parameter because of sampling error. The most common summary of uncertainty is the standard error.
 
+## Variability
+chapters: 5, 9
+draft: yes
+
+How much observations differ from one another. Common summaries include the interquartile range, the variance, and the standard deviation.
+
+## Variable
+except: is variable
+chapters: Types of Variables
+draft: yes
+
+Something we measure or record that can differ from one individual to the next (e.g. petal color).
+
+## Variance
+chapters: 5, 14, 16, 17
+
+Roughly the average squared deviation from the mean, but we divide the sum of squares by our sample size minus 1. It is the square of the standard deviation.
+
+## Variance among groups
+also: among-group variance, between-group variance, among-group variability, between-group variability, among-group variation, between-group variation
+popups: 17, X5
+chapters: 17, X5
+draft: yes
+
+How different the group means are from one another.
+
+## Variance inflation factor
+also: VIF
+chapters: 20
+
+How much the uncertainty in a coefficient is inflated because that predictor is correlated with the other predictors in the model. When VIFs get to about five we might worry a bit.
+
+## Variance within groups
+also: within-group variance, within-group variability, within-group variation
+popups: 17, X5
+chapters: 17, X5
+draft: yes
+
+How different individuals in the same group are from one another.
+
+## Vector
+chapters: 1, 4
+
+The primary way that data is stored in R. Vectors are handy because we can keep many observations together in one collection (e.g. a vector of petal lengths).
+
 ## Volunteer bias
 chapters: 8
 draft: yes
 
 A form of sampling bias. People who choose to respond are rarely representative of the entire population. The same principle applies to flowers that are easier to see, and mice that are easier to catch.
+
+## Warning message
+popups: no
+chapters: 4
+draft: yes
+
+A message saying that R ran your code, but that something may not be what you expected.
+
+## Welch's ANOVA
+chapters: 18
+
+An ANOVA which allows group variances to differ.
+
+## Welch's t-test
+chapters: 16
+
+A two-sample t-test which does not assume equal variance. It is the default in R's `t.test()` function.
+
+## Wilcoxon rank-sum test
+also: Wilcoxon, Mann-Whitney U test
+chapters: 16
+
+A non-parametric alternative to the two-sample t-test that compares ranks between two groups.
+
+## Z-test
+also: Z-statistic
+chapters: 14
+
+Evaluates the null hypothesis that a normally distributed test statistic is equal to a specific value. Z is the number of standard errors between our observation and the value proposed under the null hypothesis.
+
+## Z-transformation
+also: Z-transform, Z-transformed, Z-score, Z-value
+chapters: 14
+
+Take each value, subtract the mean, and divide the result by the standard deviation. The resulting Z-score is the number of standard deviations from the mean.

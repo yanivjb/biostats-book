@@ -22,7 +22,7 @@ local function has(el, names)
   for _, n in ipairs(names) do if el.classes:includes(n) then return true end end
 end
 
--- ---- which chapter each page belongs to: 8, 12, X5. From the web book's list of pages and each chapter's title ----
+-- ---- which chapter each page belongs to: 8, 12, X5, or the title of a page with no number. From the web book's list of pages and their titles ----
 local chapter_of, chapters = {}, {}
 do
   local now
@@ -30,9 +30,10 @@ do
     local gap, part, page = line:match("^(%s*)%-%s*(p?a?r?t?:?)%s*(%S+%.qmd)")
     if page then
       if part == "part:" or #gap <= 4 then
-        local title = ("\n" .. (read(page) or "")):match("\n#+%s+([^\n{]+)") or ""
-        now = title:match("^(%w+)%.%s")
-        if now and not chapters[now] then chapters[now] = {page = page, title = title:gsub("%s+$", "")} end
+        local title = (("\n" .. (read(page) or "")):match("\n#+%s+([^\n{]+)") or ""):gsub("%s+$", "")
+        local number = title:match("^(%w+)%.%s")
+        now = (number or title):upper()
+        if now ~= "" and not chapters[now] then chapters[now] = {page = page, title = title, number = number} end
       end
       if now then chapter_of[page] = now end
     end
@@ -45,16 +46,26 @@ local function split(s)
   for x in s:gmatch("[^,]+") do x = x:gsub("^%s+", ""):gsub("%s+$", ""); if x ~= "" then out[#out + 1] = x end end
   return out
 end
+local symbols = {}                                             -- words that are math, like $R^2$
+local function note_symbols(x) pandoc.Inlines(x):walk({Math = function(m) symbols[m.text] = true end}) end
 -- takes the "also: ..." and "chapters: ..." lines off the top of a paragraph; what is left is definition
 local function take_settings(para, word)
   local x = para.content
   while #x > 0 do
     local stop = 1
     while x[stop] and x[stop].t ~= "SoftBreak" and x[stop].t ~= "LineBreak" do stop = stop + 1 end
-    local key, value = str(pandoc.Inlines({table.unpack(x, 1, stop - 1)})):match("^%s*(%a+):%s*(.*)$")
+    local line = pandoc.Inlines({table.unpack(x, 1, stop - 1)})
+    local key, value = str(line):match("^%s*(%a+):%s*(.*)$")
     key = key and key:lower()
-    if key == "chapters" or key == "chapter" then for c in value:upper():gmatch("%w+") do table.insert(word.chapters, c) end
-    elseif key == "also" or key == "except" then word[key] = split(value)
+    if key == "chapters" or key == "chapter" then
+      for _, c in ipairs(split(value:upper())) do
+        if chapters[c] then table.insert(word.chapters, c) else for n in c:gsub("AND", " "):gmatch("%w+") do table.insert(word.chapters, n) end end
+      end
+    elseif key == "popups" then                                -- no, or: 2, XY (only there), or: not X2 (everywhere but there)
+      local v = value:upper()
+      word.popups = {none = v:match("^NO%f[%W]") ~= nil, but = v:match("^NOT%f[%W]") ~= nil}
+      for c in v:gsub("^NOT%s", ""):gmatch("%w+") do word.popups[c] = true end
+    elseif key == "also" or key == "except" then word[key] = split(value); note_symbols(line)
     elseif key ~= "draft" then break end
     for _ = 1, math.min(stop, #x) do x:remove(1) end
   end
@@ -64,7 +75,7 @@ local function words_in(blocks)
   local intro, words, now = pandoc.Blocks({}), {}, nil
   for _, b in ipairs(blocks) do
     if b.t == "Header" and b.level == 2 then
-      local name = str(b.content)
+      local name = str(b.content); note_symbols(b.content)
       now = {word = b.content, name = name, id = name:lower():gsub("[^%w]+", "-"):gsub("^%-", ""):gsub("%-$", ""), also = {}, except = {}, chapters = {}, meaning = pandoc.Blocks({})}
       words[#words + 1] = now
     elseif not now then
@@ -86,12 +97,13 @@ end
 local function fresh(w) return pandoc.Blocks(w.meaning:map(function(b) return b:clone() end)) end
 
 -- ---- finding the words in a stretch of text ----
--- the same text in lower case, with spaces for hyphens and no curly quotes, and where each letter came from
+-- the same text in lower case, with spaces for hyphens and dashes and no curly quotes, and where each letter came from
 local function plain(s)
   local out, from, i = {}, {}, 1
   while i <= #s do
     local three = s:sub(i, i + 2)
     if three == "“" or three == "”" then i = i + 3
+    elseif three == "–" then out[#out + 1] = " "; from[#out] = i; i = i + 3
     else
       local c = s:sub(i, i)
       out[#out + 1] = c == "-" and " " or c:lower(); from[#out] = i; i = i + 1
@@ -106,9 +118,15 @@ local function add_form(text, id)
   local k = p:sub(1, 2)
   forms[k] = forms[k] or {}; table.insert(forms[k], f)
 end
+local function pops_up(w)                                      -- on this page?
+  local p = w.popups
+  return not p or not p.none and (p[chapter_of[here] or ""] or false) ~= p.but
+end
 for _, w in ipairs(words) do
-  add_form(w.name, w.id)
-  for _, a in ipairs(w.also) do add_form(a, w.id) end
+  if pops_up(w) then
+    add_form(w.name, w.id)
+    for _, a in ipairs(w.also) do add_form(a, w.id) end
+  end
   except[w.id] = {}
   for _, x in ipairs(w.except) do table.insert(except[w.id], (plain(x))) end
 end
@@ -140,7 +158,7 @@ local function find(s, skip)
             else j = nil end
           end
           for _, x in ipairs(j and except[f.id] or {}) do      -- "this means that ..."
-            local a = p:find(x, math.max(1, j - #x + 1), true)
+            local a = p:find(x, math.max(1, i + #f.text - #x), true)          -- "minor adjustment" also covers "minor adjustments"
             if a and a <= i then j = nil; break end
           end
           if j then
@@ -161,10 +179,10 @@ local marks = {}                                               -- every marked w
 local log
 local function mark_run(run, ctx, out)
   local s = ""
-  for _, x in ipairs(run) do s = s .. (x.t == "Str" and x.text or " ") end
+  for _, x in ipairs(run) do s = s .. (x.text or " ") end
   local hits, h, pos, inner = find(s, ctx.skip), 1, 1, pandoc.Inlines({})
   for _, x in ipairs(run) do
-    local t = x.t == "Str" and x.text or " "
+    local t = x.text or " "
     local a, k = pos, 1
     while k <= #t do
       local hit, at, stop = hits[h], a + k - 1, #t
@@ -189,7 +207,7 @@ end
 local TEXT = {Str = true, Space = true, SoftBreak = true}
 local CONTAINERS = {Emph = true, Strong = true, Strikeout = true, Underline = true, SmallCaps = true, Superscript = true, Subscript = true, Span = true}
 local mark_block, mark_blocks
-local function mark_inlines(list, ctx)                         -- links, code, math and citations stay as they are
+local function mark_inlines(list, ctx)                         -- links, code, citations and other math stay as they are
   local flat = pandoc.Inlines({})
   for _, x in ipairs(list) do
     if x.t == "Quoted" then
@@ -199,7 +217,7 @@ local function mark_inlines(list, ctx)                         -- links, code, m
   end
   local out, run = pandoc.Inlines({}), {}
   for _, x in ipairs(flat) do
-    if TEXT[x.t] then run[#run + 1] = x
+    if TEXT[x.t] or x.t == "Math" and symbols[x.text] then run[#run + 1] = x
     else
       if #run > 0 then mark_run(run, ctx, out); run = {} end
       if CONTAINERS[x.t] then x.content = mark_inlines(x.content, ctx)
@@ -258,15 +276,20 @@ local function entry(w, tail, quiet)                           -- "**Word:** mea
   end
   return blocks
 end
-local function where(w)                                        -- "Chapters 8, 12", with links
-  local out = pandoc.Inlines({pandoc.Str(#w.chapters == 1 and "Chapter\u{a0}" or "Chapters\u{a0}")})
-  for i, c in ipairs(w.chapters) do
-    local ch = chapters[c]
-    if not ch then io.stderr:write("GLOSSARY CHECK: there is no chapter ", c, " (see ", w.name, ")\n") end
-    out:insert(ch and web and pandoc.Link(c, link_to(ch.page), ch.title) or pandoc.Str(c))
-    if i < #w.chapters then out:insert(pandoc.Str(",\u{a0}")) end
-  end
+local function where(w)                                        -- "Types of Variables, Chapters 8, 12", with links
   if #w.chapters == 0 then return end
+  local out, numbers = pandoc.Inlines({}), 0
+  for _, c in ipairs(w.chapters) do
+    if not chapters[c] then io.stderr:write("GLOSSARY CHECK: there is no chapter ", c, " (see ", w.name, ")\n") end
+    if not chapters[c] or chapters[c].number then numbers = numbers + 1 end
+  end
+  local say = numbers == 1 and "Chapter\u{a0}" or "Chapters\u{a0}"
+  for i, c in ipairs(w.chapters) do
+    local ch = chapters[c] or {number = c}
+    if i > 1 then out:extend({pandoc.Str(","), pandoc.Space()}) end
+    if ch.number then out:insert(pandoc.Str(say)); say = "" end
+    out:insert(ch.page and web and pandoc.Link(ch.number or ch.title, link_to(ch.page), ch.title) or pandoc.Str(ch.number or ch.title))
+  end
   if not web then out:insert(1, pandoc.RawInline("typst", "#text(fill: luma(105))[")); out:insert(pandoc.RawInline("typst", "]")) end
   return pandoc.Inlines({pandoc.Space(), pandoc.Span(out, pandoc.Attr("", {"glossary-chapters"}))})
 end
@@ -287,12 +310,12 @@ local function glossary_page(blocks)
     for _, w in ipairs(list) do
       local l = w.name:sub(1, 1):upper()
       if l ~= letter_now then letter_now = l; out:insert(pandoc.Header(2, l, pandoc.Attr("glossary-" .. l:lower(), {"unnumbered"}))) end
-      out:insert(pandoc.Div(entry(by_id[w.id], where(w)), pandoc.Attr("word-" .. w.id, {"glossary-entry"})))
+      out:insert(pandoc.Div(entry(by_id[w.id], where(w)), pandoc.Attr("word-" .. w.id, {"glossary-entry"}, {names = table.concat({w.name, table.unpack(w.also)}, ", ")})))      -- names: for the page's search box
     end
   else
     local all = pandoc.Blocks({})
     for _, w in ipairs(list) do all:extend(entry(by_id[w.id], where(w))) end
-    return pandoc.Blocks({pandoc.Div(all, pandoc.Attr("", {"glossary"}))})             -- no "rest your mouse on" on paper
+    return pandoc.Blocks({pandoc.Div(all, pandoc.Attr("", {"back-glossary"}))})        -- no "rest your mouse on" on paper
   end
   return out
 end
@@ -303,8 +326,9 @@ local function fill(blocks)
   while i <= #blocks do
     local b = blocks[i]
     if b.t == "Header" then
-      local c = str(b.content):match("^(%w+)%.%d*%s")          -- "8. Intro to Sampling", "8.6 Sampling summary"
-      if chapters[c or ""] then chapter = c end
+      local title = str(b.content)
+      local c = (title:match("^(%w+)%.%d*%s") or not web and b.level == 1 and title or ""):upper()         -- "8. Intro to Sampling", "8.6 Sampling summary", "Types of Variables"
+      if chapters[c] then chapter = c end
     end
     if b.t == "Div" and b.classes:includes("glossary") then b = chapter_box(b, chapter) end
     out:insert(b); i = i + 1

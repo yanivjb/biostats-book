@@ -186,8 +186,24 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .tippy-box[data-theme~="glossary"] :is(p, li) { font: inherit; margin: 0 0 .4rem; }
 .tippy-box[data-theme~="glossary"] p:last-child { margin: 0; }
 .glossary-entry { scroll-margin-top: 1.5rem; }
-.glossary-chapters { font-family: var(--book-ui); font-size: .85em; color: var(--book-soft); white-space: nowrap; }
-@media print { .glossary-word, .glossary-word.first { text-decoration: none; } }
+.glossary-chapters { font-family: var(--book-ui); font-size: .85em; color: var(--book-soft); }
+#glossary-search {                                                                         /* "Search this page": stays in reach as the list scrolls */
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: .9rem; margin: 1.2rem 0 .6rem; padding: .7rem 0;
+  background: var(--bs-body-bg); font-family: var(--book-ui);
+}
+#glossary-search input {
+  flex: 0 1 22rem; min-width: 0; padding: .45rem .8rem; font-size: 1rem; color: inherit;
+  background: transparent; border: 1px solid var(--book-soft); border-radius: 6px;
+}
+#glossary-search input::placeholder { color: var(--book-soft); opacity: 1; }
+.quarto-dark #glossary-search input { color-scheme: dark; }                                /* its little x */
+#glossary-search input:focus { border-color: var(--book-green); outline: 3px solid #e0a100; outline-offset: 1px; }
+#glossary-search output { white-space: nowrap; }
+#glossary-search output, #glossary-found > p { font-family: var(--book-ui); font-size: .95rem; color: var(--book-soft); }
+#glossary-found > p:not(:first-child) { margin: 1.6rem 0 .8rem; padding-top: .8rem; border-top: 1px solid var(--book-line); }
+#glossary-found button { padding: 0; font: inherit; color: var(--book-green); text-decoration: underline; background: none; border: 0; }
+main:has(#glossary-search) :is(h2, section, .glossary-entry) { scroll-margin-top: 5rem; }          /* a link to a word lands below the box */
+@media print { .glossary-word, .glossary-word.first { text-decoration: none; } #glossary-search { display: none; } }
 
 /* ---- 10. Phones ---- */
 @media (max-width: 767px) {

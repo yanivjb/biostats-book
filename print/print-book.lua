@@ -199,6 +199,7 @@ function main.Div(div)
   if big then local out = pandoc.List({T("#display-line[")}); out:extend(div.content); out:insert(T("]")); return out end
   for c, open in pairs(NOTES) do if cls:includes(c) then return note(div, open) end end
   for c, _ in pairs(DEFS) do if cls:includes(c) then return defs(div) end end
+  if cls:includes("back-glossary") then local out = pandoc.List({T("#back-glossary[")}); out:extend(div.content); out:insert(T("]")); return out end
   if cls:includes("result") then
     div.content:insert(1, pandoc.RawBlock("typst", "#result[")); div.content:insert(pandoc.RawBlock("typst", "]"))
     return div.content

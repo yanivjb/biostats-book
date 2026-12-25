@@ -16,3 +16,58 @@ window.addEventListener("load", () => {
   document.addEventListener("keydown", e => { if (e.key === "Escape") tippy.hideAll(); });
 });
 </script>
+
+<script>
+// The glossary page: "Search this page". Words with that name come first, then definitions that mention it.
+(() => {
+  const words = [...document.querySelectorAll(".glossary-entry")];
+  if (!words.length) return;
+  const letters = [...new Set(words.map(w => w.parentElement))];
+  letters[0].insertAdjacentHTML("beforebegin", `
+    <form id="glossary-search" role="search">
+      <input type="search" placeholder="Search this page" aria-label="Search this page" autocomplete="off" spellcheck="false">
+      <output></output>
+    </form>
+    <div id="glossary-found" hidden></div>`);
+  const form = document.querySelector("#glossary-search"), box = form.querySelector("input"), count = form.querySelector("output"), found = document.querySelector("#glossary-found");
+
+  // "P-value", "p value" and "R²", "R^2", "r2" should all find the same thing
+  const plain = s => " " + s.toLowerCase().replace(/²/g, "2").replace(/χ/g, "chi").replace(/α/g, "alpha").replace(/[’'^\\]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const list = words.map(w => ({ w, home: w.parentElement, names: w.dataset.names.split(", ").map(plain), text: plain(w.dataset.names + " " + w.textContent) }));
+  const line = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+
+  function search() {
+    const q = plain(box.value), parts = q.trim().split(" "), typed = box.value.trim(), on = q !== " ", tight = q.replaceAll(" ", "");
+    list.forEach(x => x.home.append(x.w));                                       // everything back in its place
+    found.replaceChildren(); found.hidden = !on; letters.forEach(l => l.hidden = on); count.textContent = "";
+    if (!on) return;
+    const has = s => parts.every(p => s.includes(" " + p));
+    const joined = s => tight.length > 2 && s.trim().split(" ").some((_, i, all) => all.slice(i).join("").startsWith(tight));          // "ttest" for "t-test"
+    const rank = x => x.names.includes(q) ? 0 : x.names[0].startsWith(q) ? 1 : x.names.some(n => has(n) || joined(n)) ? 2 : has(x.text) ? 3 : 4;
+    const hits = list.map(x => ({ w: x.w, r: rank(x) })).filter(x => x.r < 4).sort((a, b) => a.r - b.r);
+    const named = hits.filter(x => x.r < 3).map(x => x.w), mention = hits.filter(x => x.r === 3).map(x => x.w);
+    found.append(...named);
+    if (mention.length) found.append(line("p", `Definitions that mention “${typed}”`));
+    found.append(...mention);
+    count.textContent = hits.length === 1 ? "1 word" : hits.length ? `${hits.length} words` : "";
+    if (!hits.length) {
+      const all = Object.assign(line("button", "Search the whole book"), { type: "button" });
+      all.addEventListener("click", () => {
+        window.quartoOpenSearch?.();
+        setTimeout(() => {
+          const site = document.querySelector(".aa-Input");
+          if (site) { site.value = typed; site.dispatchEvent(new Event("input", { bubbles: true })); }
+        }, 50);
+      });
+      const none = line("p", `“${typed}” is not in the glossary. `);
+      none.append(all); found.append(none);
+    }
+    if (form.getBoundingClientRect().top <= 0) letters[0].parentElement.scrollIntoView();          // results start at the top, however far down you were
+  }
+  box.addEventListener("input", search);
+  box.addEventListener("keydown", e => { if (e.key === "Escape") { box.value = ""; search(); } });
+  form.addEventListener("submit", e => e.preventDefault());
+  document.querySelectorAll("#TOC a").forEach(a => a.addEventListener("click", () => { box.value = ""; search(); }));          // a letter: show the whole list again
+  window.addEventListener("pageshow", () => { if (box.value) search(); });                          // back from a chapter, with the search still typed in
+})();
+</script>
