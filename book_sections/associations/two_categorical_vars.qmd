@@ -83,7 +83,7 @@ gc_rils <- readr::read_csv(ril_link) |>
 ```
 
 :::aside
-**`ifelse()`** picks between two values. In the code above, `ifelse(visits > 0,"some_visits","no_visits")` returns `"some_visits"` if `visits > 0` is `TRUE`, and `"no_visits"` if it is `FALSE`.
+**`ifelse()`** picks between two values. `ifelse(visits > 0,"some_visits","no_visits")` returns `"some_visits"` if `visits > 0` is `TRUE`, and `"no_visits"` if it is `FALSE`.
 :::
 
 ---  

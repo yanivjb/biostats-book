@@ -220,7 +220,7 @@ Start with your pipeline from Q7, then:
 `r hide("Just show the code already")`
 ```{r}
 #| eval: false
-set.seed(1)   # so you get the same replicates each time
+set.seed(4)   # so you get the same replicates each time
 adelie_torgersen                            |>
   # Fill in with answers from above
   specify( A ~ B)                           |>
@@ -264,7 +264,7 @@ Start with your pipeline from Q8, then:
 `r hide("Just show the code already")`
 ```{r}
 #| eval: false
-set.seed(1)   # so you get the same shuffles each time
+set.seed(4)   # so you get the same shuffles each time
 adelie_torgersen                            |>
   specify( A ~ B)                           |>
   hypothesize(null = "independence")        |>
