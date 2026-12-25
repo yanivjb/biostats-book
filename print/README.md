@@ -78,7 +78,9 @@ out of date: to change where one leads, change its target and rebuild.
   - `q/`: the forwarding pages, made by `print/postrender.R`
   - `code/`: each chapter's online page and its code as one R file, made by `print/chapter_pages.R` from the chapter itself: a picture
     or video, the data and code, animations and videos, things to try, resources, and a link to the practice questions.
-    `print/chapter-pages.yml` picks the picture or video at the top; nothing else is chosen by hand
+    `print/chapter-pages.yml` picks the picture or video at the top, and `print/scripts.yml` lists what the R file
+    needs to run from top to bottom: code that gets a # in front (an error made on purpose, a pattern to fill in), and pages
+    that make a table their own way; nothing else is chosen by hand
   - `run/`: one small page for each live R box that has a code
 
 After changing a live R box, or `print/run-boxes.yml`:

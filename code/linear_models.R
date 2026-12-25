@@ -92,6 +92,20 @@ lm(prop_hybrid ~ petal_color, data = gc_rils)         |>
 
 # Using the lm() function -----------------------------------------------
 
+gc_rils <- ril_data |>
+  filter(location == "GC",
+         !is.na(prop_hybrid),
+         ! is.na(petal_area_mm))|>
+  select(petal_color,
+         petal_area_mm,
+         num_hybrid,
+         offspring_genotyped,
+         prop_hybrid,
+         mean_visits ,
+         asd_mm,
+         visited )|>
+  mutate(log10_petal_area_mm = log10(petal_area_mm))
+
 lm(prop_hybrid ~ petal_area_mm, data = gc_rils)
 
 # Residuals with lm()|>augment() pipeline -------------------------------
@@ -113,6 +127,20 @@ lm(prop_hybrid ~ petal_area_mm, data = gc_rils)         |>
   sigma()
 
 # General Linear models in R --------------------------------------------
+
+gc_rils <- ril_data |>
+  filter(location == "GC",
+         !is.na(prop_hybrid),
+         ! is.na(mean_visits))|>
+  select(petal_color,
+         petal_area_mm,
+         num_hybrid,
+         offspring_genotyped,
+         prop_hybrid,
+         mean_visits ,
+         asd_mm,
+         visited )|>
+  mutate(log10_petal_area_mm = log10(petal_area_mm))
 
 lm(prop_hybrid ~ petal_area_mm + petal_color, data = gc_rils)
 

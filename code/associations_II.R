@@ -22,20 +22,6 @@ ril_data <- readr::read_csv(ril_link) |>
                             .default = growth_rate),
                 growth_rate = as.numeric(growth_rate),
                 visited = mean_visits > 0)
-gc_rils <- ril_data |>
-  filter(location == "GC",
-         !is.na(prop_hybrid),
-         ! is.na(mean_visits))|>
-  select(petal_color,
-         petal_area_mm,
-         num_hybrid,
-         offspring_genotyped,
-         prop_hybrid,
-         mean_visits ,
-         asd_mm,
-         visited )|>
-  mutate(log10_petal_area_mm = log10(petal_area_mm))
-ril_data <- readr::read_csv(ril_link)
 pink_sr_rils <- ril_data |>
     dplyr::filter(location == "SR",  petal_color == "pink", 
                   !is.na(petal_area_mm), !is.na(mean_visits)) |>
@@ -96,6 +82,20 @@ gc_rils |>
   summarise(cor_pink_visited = cor(petal_color == "pink", visited  == "some_visits"))
 
 # The covariance as a deviation from expectations -----------------------
+
+gc_rils <- ril_data |>
+  filter(location == "GC",
+         !is.na(prop_hybrid),
+         ! is.na(mean_visits))|>
+  select(petal_color,
+         petal_area_mm,
+         num_hybrid,
+         offspring_genotyped,
+         prop_hybrid,
+         mean_visits ,
+         asd_mm,
+         visited )|>
+  mutate(log10_petal_area_mm = log10(petal_area_mm))
 
 gc_rils |>
   filter(!is.na(log10_petal_area_mm), !is.na(prop_hybrid))|>

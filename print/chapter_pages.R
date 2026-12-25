@@ -20,7 +20,7 @@ key_chunks <- function(f, mode = "marked") {
       open <- mode == "open" && shown && !any(grepl("code-fold", body)) && !any(grepl("datatable", body)) && !any(grepl("^#\\|\\s*(practice|webex)", body))
       planned <- mode == "open" && identical(.plan_for(f, body[!grepl("^#\\|", body)])$print, "excerpt")
       if (planned || any(grepl("^#\\|\\s*key:\\s*true", body)) || (script && shown) || open)
-        out[[length(out) + 1]] <- list(head = head, code = trimws(paste(body[!grepl("^#\\|", body)], collapse = "\n"), whitespace = "\n"))
+        out[[length(out) + 1]] <- list(file = f, at = i, head = head, code = trimws(paste(body[!grepl("^#\\|", body)], collapse = "\n"), whitespace = "\n"))
       i <- j
     }
     i <- i + 1
@@ -52,13 +52,12 @@ made_data <- function(files, used, have) {
   }
   out
 }
+.link <- function(n) grepl("_(link|file)$|^(link|path)$", n)
 # the chunks that load the data used on the page (folded or hidden in the chapter), without plotting code
-data_chunk <- function(files, used) {
-  found <- list()
-  for (f in files) {
-    x <- paste(read(f), collapse = "\n")
-    for (b in regmatches(x, gregexpr("(?s)```\\{r[^\n]*\n.*?\n```", x, perl = TRUE))[[1]]) {
-      code <- strsplit(b, "\n")[[1]]; hidden <- any(grepl("^#\\|\\s*(echo|include):\\s*false", code)); code <- code[!grepl("^(```|#\\|)", code)]
+page_data <- function(f) {
+  found <- list(); x <- read(f)
+    for (at in grep("^```\\{r", x)) {
+      code <- x[at:(at + which(grepl("^```\\s*$", x[-(1:at)]))[1])]; hidden <- any(grepl("^#\\|\\s*(echo|include):\\s*false", code)); code <- code[!grepl("^(```|#\\|)", code)]
       e <- tryCatch(parse(text = code, keep.source = TRUE), error = function(e) NULL)
       txt <- vapply(e, function(z) paste(deparse(z), collapse = " "), "")
       load <- which(grepl("read(_csv|\\.delim|\\.csv)\\(", txt))
@@ -68,15 +67,18 @@ data_chunk <- function(files, used) {
       keep <- integer(); known <- character()                                      # the link, the load, and what is made from it
       for (k in seq_along(txt)) if (nzchar(name[k]) && !grepl("lm\\(|ggplot\\(|summari[sz]e|slice_sample\\(", txt[k]) &&
         (k %in% load || grepl("_(link|file)$|^(link|path)$", name[k]) || any(vapply(known, function(n) grepl(paste0("\\b", n, "\\b"), txt[k]), TRUE)))) { keep <- c(keep, k); known <- c(known, name[k]) }
-      found[[length(found) + 1]] <- list(names = known, src = src[keep], hidden = hidden, whole = src[sort(unique(c(which(grepl("_link\\s*<-", txt)), load, which(grepl("^(gc_rils|frogs|ril_data|saw_hz_pop|rils)\\s*<-", txt)))))])
+      found[[length(found) + 1]] <- list(at = at, names = known, src = src[keep], hidden = hidden, whole = src[sort(unique(c(which(grepl("_link\\s*<-", txt)), load, which(grepl("^(gc_rils|frogs|ril_data|saw_hz_pop|rils)\\s*<-", txt)))))])
     }
-  }
+  found
+}
+data_chunk <- function(files, used) {
+  found <- unlist(lapply(files, page_data), recursive = FALSE)
   if (!length(found)) return(NULL)
   need <- function(n) grepl(paste0("\\b", gsub(".", "\\.", n, fixed = TRUE), "\\b"), used)
   out <- character(); have <- character()
   for (h in found[order(vapply(found, `[[`, TRUE, "hidden"))]) {
-    new <- setdiff(h$names[!grepl("_(link|file)$|^(link|path)$", h$names)], have)
-    if (length(new) && any(vapply(new, need, TRUE))) { out <- c(out, setdiff(h$src, out)); have <- c(have, h$names) }
+    new <- setdiff(h$names[!.link(h$names)], have)
+    if (length(new) && any(vapply(new, need, TRUE))) { out <- c(out, setdiff(h$src[!h$names %in% have | .link(h$names)], out)); have <- c(have, h$names) }
   }
   if (!length(out)) out <- found[[1]]$whole
   out <- c(out, made_data(files, used, have))
@@ -103,6 +105,30 @@ sentence <- function(z, x) {
   if (nchar(s) > 280) s <- paste0(if (nchar(a) > 130) paste0("\u2026", sub("^\\S* ", "", substring(a, nchar(a) - 130))) else a, w, if (nchar(b) > 130) paste0(sub(" \\S*$", "", substr(b, 1, 130)), "\u2026") else b)
   s <- gsub(" +([,.;:)])", "\\1", trimws(sub("[\"']$", "", trimws(gsub("^([-*>#:| ]+)|:$", "", trimws(s)))))); if (nchar(s) < nchar(w) + 12) "" else s
 }
+# Code that would stop the chapter's R script (an error made on purpose, a pattern to fill in) gets a # in front: print/scripts.yml
+.scripts <- yaml::read_yaml("print/scripts.yml")
+switch_off <- function(ch, s) {
+  for (i in seq_along(ch)) {
+    src <- attr(tryCatch(parse(text = ch[[i]]$code, keep.source = TRUE), error = function(e) NULL), "srcref")
+    hit <- Filter(function(r) grepl(.squash(s$find), .squash(as.character(r)), fixed = TRUE), src); if (!length(hit)) next
+    x <- strsplit(ch[[i]]$code, "\n")[[1]]; at <- hit[[1]][1]:hit[[1]][3]; x[at] <- paste("#", x[at])
+    if (!is.null(s$note)) x <- append(x, paste("#", s$note), at[1] - 1)
+    ch[[i]]$code <- paste(c(s$first, x, if (!is.null(s$last)) c("", s$last)), collapse = "\n"); return(ch)
+  }
+  message("PAGE CHECK: nothing in code/", s$script, ".R matches \"", s$find, "\" (print/scripts.yml)"); ch
+}
+# Most pages of a chapter use the same data, which is loaded once, at the top of the script. The pages listed under own-data in
+# print/scripts.yml make a table their own way (other plants, other columns), so their version goes in front of their code.
+own_data <- function(ch, load) {
+  sets <- function(code) { src <- vapply(attr(parse(text = code, keep.source = TRUE), "srcref"), function(r) paste(as.character(r), collapse = "\n"), ""); setNames(src, sub("\\s*<-(.|\n)*", "", src)) }
+  now <- sets(load); from <- vapply(ch, `[[`, "", "file")
+  for (f in intersect(from, sprintf("book_sections/%s.qmd", unlist(.scripts$`own-data`)))) {
+    k <- match(f, from); d <- unlist(lapply(Filter(function(h) h$at < ch[[k]]$at, page_data(f)), function(h) setNames(h$src, h$names)))
+    d <- d[!duplicated(names(d), fromLast = TRUE)]; d <- d[!d %in% now[!duplicated(names(now), fromLast = TRUE)]]
+    ch[[k]]$code <- paste(c(d, "", ch[[k]]$code), collapse = "\n"); now <- c(now, d)
+  }
+  ch
+}
 # The chapter's code: the data, then the code printed in the chapter, then its *_script section. Also written as one R script, code/<name>.R
 chapter_code <- function(name, title, files) {
   script <- grepl("_script\\.qmd$", files)
@@ -110,6 +136,8 @@ chapter_code <- function(name, title, files) {
   for (i in seq_along(ch)) ch[[i]]$code <- gsub("\\s*\\|>\\s*tidy\\(\\)[^\n]*format_scientific[^\n]*", "", ch[[i]]$code)      # formatting for the web table
   load <- data_chunk(files, paste(vapply(ch, `[[`, "", "code"), collapse = "\n"))
   if (!length(ch) && is.null(load)) return(NULL)
+  if (!is.null(load)) ch <- own_data(ch, load)
+  for (s in .scripts$`not-run`) if (s$script == name) ch <- switch_off(ch, s)
   if (any(grepl("kable\\(", vapply(ch, `[[`, "", "code")))) load <- sub("library(tidyverse)", "library(tidyverse)\nlibrary(knitr)", load, fixed = TRUE)
   for (i in seq_along(ch)) ch[[i]]$head <- sub("^(\\S+ )?[0-9]+\\.[0-9]* ", "", gsub("\\*\\*|\\s*\\{[-.#][^}]*\\}", "", gsub("\\[([^]]*)\\]\\([^)]*\\)", "\\1", ch[[i]]$head)))      # "9.1 Bootstrap" or "• 9. Bootstrap" -> "Bootstrap"
   for (i in seq_along(ch)) ch[[i]]$head <- gsub("\\$", "", gsub("\\\\text\\{([^}]*)\\}", "\\1", ch[[i]]$head))      # "$SS_\\text{term}$" -> "SS_term"

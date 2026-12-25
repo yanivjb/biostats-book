@@ -84,7 +84,21 @@ lm(prop_hybrid ~ petal_color, data = gc_rils)         |&gt;
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_color, data = gc_rils)         |&gt;
   sigma()</code></pre></div>
 <h3>Using the lm() function</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm, data = gc_rils)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils &lt;- ril_data |&gt;
+  filter(location == "GC",
+         !is.na(prop_hybrid),
+         ! is.na(petal_area_mm))|&gt;
+  select(petal_color,
+         petal_area_mm,
+         num_hybrid,
+         offspring_genotyped,
+         prop_hybrid,
+         mean_visits ,
+         asd_mm,
+         visited )|&gt;
+  mutate(log10_petal_area_mm = log10(petal_area_mm))
+
+lm(prop_hybrid ~ petal_area_mm, data = gc_rils)</code></pre></div>
 <h3>Residuals with lm()|&gt;augment() pipeline</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 lm(prop_hybrid ~ petal_area_mm, data = gc_rils)         |&gt;
@@ -99,7 +113,21 @@ lm(prop_hybrid ~ petal_area_mm, data = gc_rils)         |&gt;
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm, data = gc_rils)         |&gt;
   sigma()</code></pre></div>
 <h3>General Linear models in R</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm + petal_color, data = gc_rils)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils &lt;- ril_data |&gt;
+  filter(location == "GC",
+         !is.na(prop_hybrid),
+         ! is.na(mean_visits))|&gt;
+  select(petal_color,
+         petal_area_mm,
+         num_hybrid,
+         offspring_genotyped,
+         prop_hybrid,
+         mean_visits ,
+         asd_mm,
+         visited )|&gt;
+  mutate(log10_petal_area_mm = log10(petal_area_mm))
+
+lm(prop_hybrid ~ petal_area_mm + petal_color, data = gc_rils)</code></pre></div>
 <h3>A worked example and challenge questions</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># prediction for i = 1
 # prediction = intercept + slope * petal area + effect of white * white (1) or pink(0)

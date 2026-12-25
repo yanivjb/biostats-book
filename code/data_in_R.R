@@ -58,6 +58,9 @@ ril_data <- ril_data |>
 
 # Warning: Consider order -----------------------------------------------
 
+# Load the data again, so the columns have their old names
+ril_data <- read_csv(path)
+
 # A)
 ril_data |> 
   select(location,  prop_hybrid,  
@@ -68,13 +71,14 @@ ril_data |>
          visits     = mean_visits)
 
 # B) 
-ril_data |> 
-  rename(petal_area = petal_area_mm,  
-         asd        = asd_mm,
-         visits     = mean_visits) |>
-  select(location,  prop_hybrid,  
-         mean_visits, petal_color, 
-         petal_area_mm, asd_mm, growth_rate) 
+# This one gives an error. Can you see why?
+# ril_data |> 
+#   rename(petal_area = petal_area_mm,  
+#          asd        = asd_mm,
+#          visits     = mean_visits) |>
+#   select(location,  prop_hybrid,  
+#          mean_visits, petal_color, 
+#          petal_area_mm, asd_mm, growth_rate) 
 
 # C) 
 ril_data |> 
@@ -84,6 +88,14 @@ ril_data |>
   select(location,  prop_hybrid,  
          visits, petal_color, petal_area, 
          asd, growth_rate) 
+
+# Now make the changes and keep them
+ril_data <- ril_data |> 
+  select(location,  prop_hybrid,  mean_visits, petal_color, 
+         petal_area_mm, asd_mm, growth_rate) |>
+  rename(petal_area = petal_area_mm, 
+         asd        = asd_mm,
+         visits     = mean_visits)
 
 # Why clean a column? ---------------------------------------------------
 

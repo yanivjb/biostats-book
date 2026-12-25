@@ -34,7 +34,6 @@ gc_rils &lt;- ril_data |&gt;
          prop_hybrid,
          mean_visits ,
          asd_mm )
-ril_data &lt;- readr::read_csv(ril_link)
 gc_visits &lt;- ril_data           |&gt;
   # Focus on two columns of interest
   select(location, mean_visits) |&gt;

@@ -60,8 +60,8 @@ lm(biomass ~ group, data = plant_growth)
 # Replace x with the name of the explanatory variable
 # Replace "<REF LEVEL>" with the name of the reference level
 
-data <- data |>
-  mutate(x = fct_relevel(x, "<REF LEVEL>"))
+# data <- data |>
+#   mutate(x = fct_relevel(x, "<REF LEVEL>"))
 
 # Run the linear model --------------------------------------------------
 

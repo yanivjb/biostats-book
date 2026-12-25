@@ -1,0 +1,54 @@
+# Each chapter's R script (code/*.R) is made from the chapter by print/chapter_pages.R, and runs from top to bottom.
+# Two things have to be listed here. The book itself doesn't change.
+
+# Pages that make a table their own way (other plants, other columns) than the pages before them.
+# The script makes it again, the way the page does, in front of the page's code.
+own-data:
+  - associations/cont_cont
+  - linear_models/regression
+  - linear_models/two_predictors
+
+# Code that would stop the script: errors made on purpose, patterns to fill in, files on someone's own computer. It gets a # in front.
+#   script:  the script it is in
+#   find:    the line or pipeline, the first time it appears (spacing doesn't matter)
+#   note:    a comment to put above it
+#   first:   code to run before the chunk it is in
+#   last:    code to run after the chunk it is in
+not-run:
+  - script: getting_started
+    find: '2 * 3 = 6'
+  - script: getting_started
+    find: 'praise()'
+    note: This gives an error until you load the package.
+
+  - script: reproducible_science
+    find: 'read_csv("data/clarkia_rils.csv")'
+    note: A relative path. It works on anyone's computer with the same project folder and file structure.
+  - script: reproducible_science
+    find: 'read_csv("/Users/ybrandvain/Desktop/clarkia_reinforcement/data/clarkia_rils.csv")'
+    note: An absolute path. It works on my computer but probably not on yours.
+
+  - script: data_in_R
+    find: 'visits = mean_visits) |> select(location, prop_hybrid, mean_visits'
+    note: This one gives an error. Can you see why?
+    first: |
+      # Load the data again, so the columns have their old names
+      ril_data <- read_csv(path)
+    last: |
+      # Now make the changes and keep them
+      ril_data <- ril_data |> 
+        select(location,  prop_hybrid,  mean_visits, petal_color, 
+               petal_area_mm, asd_mm, growth_rate) |>
+        rename(petal_area = petal_area_mm, 
+               asd        = asd_mm,
+               visits     = mean_visits)
+
+  - script: anova
+    find: 'fct_relevel(x, "<REF LEVEL>")'
+
+  - script: interactions
+    find: 'lm(y ~ x1 + x2 + x1:x2, data = dat1)'
+    note: 'A pattern: put in your own names.'
+  - script: interactions
+    find: 'lm(y ~ x1 * x2, data = dat1)'
+    note: 'The same model, more concise.'

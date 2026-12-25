@@ -4,7 +4,7 @@
 # Asking logical questions ----------------------------------------------
 
 2 * 3 == 6  # Right way
-2 * 3 = 6   # Wrong way  
+# 2 * 3 = 6   # Wrong way  
 
 # Pipe together functions with |> ---------------------------------------
 
@@ -64,7 +64,8 @@ sum(num_flowers    * seeds_per_flower)   # total seeds (overall)
 
 # Loading  packages -----------------------------------------------------
 
-praise()
+# This gives an error until you load the package.
+# praise()
 
 library(praise)
 praise()

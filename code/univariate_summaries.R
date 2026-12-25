@@ -23,7 +23,6 @@ gc_rils <- ril_data |>
          prop_hybrid,
          mean_visits ,
          asd_mm )
-ril_data <- readr::read_csv(ril_link)
 gc_visits <- ril_data           |>
   # Focus on two columns of interest
   select(location, mean_visits) |>

@@ -35,9 +35,11 @@ ril_data <- read_excel("clarkia_rils.xlsx")
 
 # Loading data from your computer ---------------------------------------
 
-read_csv("data/clarkia_rils.csv")
+# A relative path. It works on anyone's computer with the same project folder and file structure.
+# read_csv("data/clarkia_rils.csv")
 
-read_csv("/Users/ybrandvain/Desktop/clarkia_reinforcement/data/clarkia_rils.csv")
+# An absolute path. It works on my computer but probably not on yours.
+# read_csv("/Users/ybrandvain/Desktop/clarkia_reinforcement/data/clarkia_rils.csv")
 
 # Best practices for managing data in R ---------------------------------
 

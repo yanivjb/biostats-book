@@ -23,9 +23,11 @@ lm(prop_hybrid ~ petal_color + petal_area_mm, data = rils)
 
 # Specifying interactions in lm() ---------------------------------------
 
-lm(y ~ x1 + x2 + x1:x2, data = dat1)
+# A pattern: put in your own names.
+# lm(y ~ x1 + x2 + x1:x2, data = dat1)
 
-lm(y ~ x1 * x2, data = dat1)
+# The same model, more concise.
+# lm(y ~ x1 * x2, data = dat1)
 
 # Linear models with an interaction -------------------------------------
 

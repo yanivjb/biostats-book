@@ -33,8 +33,10 @@ bmass &lt;- read_csv(link)</code></pre></div>
 <h3>Review: Linear models without interactions</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_color + petal_area_mm, data = rils)</code></pre></div>
 <h3>Specifying interactions in lm()</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(y ~ x1 + x2 + x1:x2, data = dat1)</code></pre></div>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(y ~ x1 * x2, data = dat1)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># A pattern: put in your own names.
+# lm(y ~ x1 + x2 + x1:x2, data = dat1)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># The same model, more concise.
+# lm(y ~ x1 * x2, data = dat1)</code></pre></div>
 <h3>Linear models with an interaction</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_color + petal_area_mm + petal_color:petal_area_mm, data = rils)</code></pre></div>
 <h3>Visualizing a linear model with an interaction</h3>

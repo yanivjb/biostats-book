@@ -56,7 +56,10 @@ ril_data &lt;- read_csv(path)</code></pre></div>
          visits     = mean_visits)
   </code></pre></div>
 <h3>Warning: Consider order</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># A)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Load the data again, so the columns have their old names
+ril_data &lt;- read_csv(path)
+
+# A)
 ril_data |&gt; 
   select(location,  prop_hybrid,  
          mean_visits, petal_color, 
@@ -66,13 +69,14 @@ ril_data |&gt;
          visits     = mean_visits)
 
 # B) 
-ril_data |&gt; 
-  rename(petal_area = petal_area_mm,  
-         asd        = asd_mm,
-         visits     = mean_visits) |&gt;
-  select(location,  prop_hybrid,  
-         mean_visits, petal_color, 
-         petal_area_mm, asd_mm, growth_rate) 
+# This one gives an error. Can you see why?
+# ril_data |&gt; 
+#   rename(petal_area = petal_area_mm,  
+#          asd        = asd_mm,
+#          visits     = mean_visits) |&gt;
+#   select(location,  prop_hybrid,  
+#          mean_visits, petal_color, 
+#          petal_area_mm, asd_mm, growth_rate) 
 
 # C) 
 ril_data |&gt; 
@@ -81,7 +85,15 @@ ril_data |&gt;
          visits     = mean_visits) |&gt;
   select(location,  prop_hybrid,  
          visits, petal_color, petal_area, 
-         asd, growth_rate) </code></pre></div>
+         asd, growth_rate) 
+
+# Now make the changes and keep them
+ril_data &lt;- ril_data |&gt; 
+  select(location,  prop_hybrid,  mean_visits, petal_color, 
+         petal_area_mm, asd_mm, growth_rate) |&gt;
+  rename(petal_area = petal_area_mm, 
+         asd        = asd_mm,
+         visits     = mean_visits)</code></pre></div>
 <h3>Why clean a column?</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(ggplot2)
 ggplot(ril_data, aes(x = growth_rate,  y = petal_area))+

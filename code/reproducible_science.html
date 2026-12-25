@@ -42,8 +42,10 @@ path     &lt;- "https://github.com/yanivjb/biostats-book-data/raw/refs/heads/mai
 download.file(path, "clarkia_rils.xlsx", mode = "wb")
 ril_data &lt;- read_excel("clarkia_rils.xlsx")</code></pre></div>
 <h3>Loading data from your computer</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>read_csv("data/clarkia_rils.csv")</code></pre></div>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>read_csv("/Users/ybrandvain/Desktop/clarkia_reinforcement/data/clarkia_rils.csv")</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># A relative path. It works on anyone's computer with the same project folder and file structure.
+# read_csv("data/clarkia_rils.csv")</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># An absolute path. It works on my computer but probably not on yours.
+# read_csv("/Users/ybrandvain/Desktop/clarkia_reinforcement/data/clarkia_rils.csv")</code></pre></div>
 <h3>Best practices for managing data in R</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># loading packages
 library(dplyr)
