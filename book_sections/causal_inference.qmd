@@ -252,7 +252,7 @@ Let's begin with a simple confound. Here a good environment leads to larger fish
 
 
 ```{r}
-set.seed(40) # so you get the same random numbers as me
+set.seed(46) # so you get the same random numbers as me
 n_fish          <- 100
 confounded_fish <- tibble(
   # simulating environment quality
