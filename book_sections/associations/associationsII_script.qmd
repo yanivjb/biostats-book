@@ -66,6 +66,7 @@ library(tidyr) # for "uncount"
 library(dplyr)
 library(janitor)
 library(ggplot2)
+set.seed(1) # so you get the same row order as me
 titanic_first_class_adults <- Titanic["1st",,,]  |>
     data.frame()                                 |> 
     filter(Age == "Adult")                       |> 

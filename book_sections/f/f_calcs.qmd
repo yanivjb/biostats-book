@@ -342,6 +342,7 @@ subsample <- function(n_white){dat2 <- bind_rows(
     pull(r.squared)
 }
 
+set.seed(1)
 tibble(n_white = 3:27, mean_r2 = sapply(3:27, function(X){
   replicate(30,subsample(X) )|> 
     mean()

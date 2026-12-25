@@ -107,6 +107,7 @@ Bootstrapping uses sampling to approximate the sampling distribution. This means
 
 ```{r}
 #| echo: false
+set.seed(1)
 lapply(1:5,function(X){gc_rils|>
     specify(response = prop_hybrid)    |>     
     generate(reps = 100, type = "bootstrap") |>
@@ -125,6 +126,7 @@ lapply(1:5,function(X){gc_rils|>
 
 ```{r}
 #| echo: false
+set.seed(1)
 lapply(1:5,function(X){gc_rils|>
     specify(response = prop_hybrid)    |>     
     generate(reps = 5000, type = "bootstrap") |>

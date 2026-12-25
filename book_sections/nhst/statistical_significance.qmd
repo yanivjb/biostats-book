@@ -138,6 +138,7 @@ We come back to this [when we plan sample sizes](#sec-power-precision).
 #| fig-alt: "This figure contains two panels, labeled *a* and *b.* **Panel *a*** displays the cumulative distribution of p-values across different sample sizes for two scenarios: when the null hypothesis is true and when the null hypothesis is false. Each curve is color-coded by sample size, with smaller p-values more common when the null hypothesis is false. A vertical line is drawn at p = 0.05. **Panel *b*** shows how the probability of rejecting the null hypothesis (y-axis) changes with increasing sample size (x-axis on a log2 scale). When the null hypothesis is true, the rejection probability stays at the alpha level of 0.05, while when the null hypothesis is false, the rejection probability increases as the sample size grows, illustrating increased statistical power." 
 #| fig-height: 5.6
 library(cowplot)
+set.seed(1)
 sample.size <- c(2^(1:9))
 sim <- tibble(p_reject = 
                 c(sapply(sample.size , function(X){

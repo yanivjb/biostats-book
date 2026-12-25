@@ -89,6 +89,7 @@ The code below shows how to conduct the first two steps -- it makes a **HUGE** t
 
 ```{r}
 library(infer)
+set.seed(1) # so you get the same resamples as me
 boot_phyb <-  gc_rils |>
   specify(response = prop_hybrid)    |>     # Specify variable of interest
   generate(reps = 5000, type = "bootstrap") # Generate 5000 bootstrap resamples
@@ -123,6 +124,7 @@ boot_phyb |>
 
 ```{r}
 library(infer)
+set.seed(1)
 boot_dist_phyb <-  gc_rils %>%
   specify(response = prop_hybrid)           |>  # Specify variable of interest
   generate(reps = 5000, type = "bootstrap") |>  # Generate 5000 bootstrap resamples
@@ -205,6 +207,7 @@ I could code this myself, but it's tedious. [`infer`](https://infer.netlify.app/
 
 ```{r}
 library(infer)
+set.seed(1) # so you get the same resamples as me
 boot_diffs <- gc_rils                   |>
   filter(!is.na(petal_color))           |>
   specify(prop_hybrid ~ petal_color)    |>                      # The linear model we're looking into
@@ -296,6 +299,7 @@ gc_rils |>
 ```
 
 ```{r}
+set.seed(1) # so you get the same resamples as me
 boot_cors <- gc_rils                      |>
   dplyr::filter(!is.na(petal_area_mm))             |>
   specify(prop_hybrid ~ petal_area_mm)      |>        # The relationship we're looking into

@@ -163,6 +163,7 @@ some_numbers <- sample(1:10,size = 41, replace = TRUE) # generate a random
 
 ```{r}
 #| eval: false
+set.seed(999) # so you get the same random numbers as me
 some_numbers <- sample(1:10,size = 41, replace = TRUE) # generate a random sample
 ```
 

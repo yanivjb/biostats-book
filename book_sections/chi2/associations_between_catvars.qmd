@@ -90,6 +90,7 @@ sr_rils <- sr_rils|>
          visited_01 = as.numeric(visited))
 
 # find the bootstrap confidence interval
+set.seed(1) # so you get the same resamples as me
 sr_rils |>
     specify(visited_01 ~ pink_01) |>
     generate(reps = 50000, type = "bootstrap") |>
@@ -109,17 +110,18 @@ As you can see by permutation, using our observed correlation as the test statis
 
 ```{r}
 #| eval: false
+set.seed(9) # so you get the same shuffles as me
 sr_rils |>
     specify(visited_01 ~ pink_01) |>
     hypothesize(null = "independence") |> 
-    generate(reps = 10000, type = "permute") |>
+    generate(reps = 100000, type = "permute") |>
     calculate(stat = "correlation")  |>
     get_p_value(0.310,direction = "both")
 ```
 
 ```{r}
 #| echo: false
-tibble(p_value = 0.00272) # to save on computation each compile
+tibble(p_value = 0.0027) # to save on computation each compile
 ```
 
 ## Contingent expectations
@@ -183,6 +185,7 @@ We can permute with the infer() pipeline. Note that we specify `stat = "Chisq"`,
 
 ```{r}
 ### permute the data 10k times
+set.seed(1) # so you get the same shuffles as me
 all_perms <- sr_rils|>
     specify(visited ~ petal_color,success = "TRUE") |>  
     hypothesize(null = "independence") |>

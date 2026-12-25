@@ -252,6 +252,7 @@ Let's begin with a simple confound. Here a good environment leads to larger fish
 
 
 ```{r}
+set.seed(40) # so you get the same random numbers as me
 n_fish          <- 100
 confounded_fish <- tibble(env_quality = rnorm(n = n_fish, mean = 50, sd = 5), # simulating environment quality
                           fish_length = rnorm(n = n_fish, mean = env_quality, sd = 2),
@@ -579,6 +580,7 @@ Such "collider bias", is tricky to understand, so, let's simulate it:
 
 
 ```{r}
+set.seed(4) # so you get the same random numbers as me
 n_fish <-1000
 collider_fish <- tibble(
   env_quality = rnorm(n = n_fish, mean = 50, sd = 8),  # Simulating environment
@@ -664,7 +666,7 @@ ggplot(collider_fish, aes(x = env_quality, y = fish_length)) +
 ```
 
 
-Why? A fish can lay 30 or more eggs (the average is about 25, so this is roughly the top 7%). Among high-egg fish, those in poor environments must be long, and short ones must be in good environments. Selecting on the collider creates an association that doesn't exist in the population.
+Why? A fish can lay 30 or more eggs (the average is about 25, so this is roughly the top 10%). Among high-egg fish, those in poor environments must be long, and short ones must be in good environments. Selecting on the collider creates an association that doesn't exist in the population.
 
 :::warning
 **Collider bias:**  Conditioning on a collider, by selecting on it or adjusting for it in a model, creates an association between its causes even when none exists. In the lung cancer example, suppose smoking and a genetic risk for lung cancer are unrelated in the population. Among lung cancer patients only, smokers are less likely to carry the genetic risk (their cancer is already "explained" by smoking), so smoking and genetic risk appear negatively related. This is also called selection bias.

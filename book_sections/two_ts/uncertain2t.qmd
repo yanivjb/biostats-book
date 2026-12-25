@@ -180,6 +180,7 @@ raw_diff <- SR_visits %>%
             order = c("pink", "white"))
 
 # BOOTSTRAP
+set.seed(1)
 boot_SR_visits <-  SR_visits %>%
   specify(visits ~ petal_color) |>              # specify response ~ explanatory
   generate(reps = 50000, type = "bootstrap") |>  # resample
@@ -229,9 +230,10 @@ raw_diff <- SR_visits %>%
             order = c("pink", "white"))
 
 # BOOTSTRAP
+set.seed(1) # so you get the same resamples as me
 boot_SR_visits <-  SR_visits %>%
   specify(visits ~ petal_color) |>                 # specify response ~ explanatory
-  generate(reps = 5000, type = "bootstrap") |>     # resample
+  generate(reps = 50000, type = "bootstrap") |>    # resample
   calculate(stat = "diff in means",                # calculate difference in means
             order = c("pink", "white"))
 

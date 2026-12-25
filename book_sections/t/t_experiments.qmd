@@ -247,6 +247,7 @@ Now, we can run the simulation:
 
 ```{r}
 #| column: page-right
+set.seed(1) # so you get the same random numbers as me
 power_sim <- pairedPower(n_pairs = 270, diff = 0.2, sd = 1)
 ```
 

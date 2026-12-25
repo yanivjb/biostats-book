@@ -297,6 +297,7 @@ Because our data do not perfectly match assumptions of the linear regression (se
 ```{r}
 #| eval: false
 library(infer)
+set.seed(7) # so you get the same shuffles as me
 perm_dist <- gc_rils|>
     specify(prop_hybrid ~ petal_area_mm) |> 
     hypothesize(null = "independence") |>

@@ -77,7 +77,7 @@ n_boots <- 5000
 #| echo: false
 #| column: margin
 
- tibble(se = 0.023, lower_ci = 0.107, upper_ci = 0.197)|>kable()
+ tibble(se = 0.024, lower_ci = 0.107, upper_ci = 0.2)|>kable()
 ```
 
 ```{r}
@@ -86,6 +86,7 @@ n_boots <- 5000
 #| eval: false
 library(dplyr)
 library(infer)
+set.seed(1) # so you get the same resamples as me
 gc_rils |>
     specify(response = prop_hybrid)               |> 
     generate(reps = n_boots, type = "bootstrap")  |> 
@@ -104,10 +105,11 @@ gc_rils |>
 ```{r}
 #| echo: false
 #| column: margin
- tibble(se = 0.042, lower_ci = 0.149, upper_ci = 0.312)|>kable()
+ tibble(se = 0.042, lower_ci = 0.149, upper_ci = 0.313)|>kable()
 ```
 
 ```{r}
+set.seed(1)
 gc_rils                                                          |>
   filter(!is.na(petal_color))                                    |>
   specify(prop_hybrid ~ petal_color)                             |>                      
@@ -126,10 +128,11 @@ gc_rils                                                          |>
 ```{r}
 #| echo: false
 #| column: margin
- tibble(se = 0.00173, lower_ci = 0.00217, upper_ci = 0.00896)|>kable()
+ tibble(se = 0.00176, lower_ci = 0.0021, upper_ci = 0.00894)|>kable()
 ```
 
 ```{r}
+set.seed(1)
 gc_rils                                           |>
   filter(!is.na(petal_area_mm))                   |>
   specify(prop_hybrid ~ petal_area_mm)            |>  # The linear model we're looking into

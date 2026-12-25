@@ -210,6 +210,7 @@ library(tidyr)
 library(ggforce)
 source("../../_common.R") 
 source("../../_plot_style.R")
+set.seed(2501) # with these numbers the answers to Q7-Q10 are right
 bind_rows(
   tibble(x = rnorm(50, mean = 12, sd = 4))|>
     mutate( y = rnorm(50, x^4,sd = 120)/1e4,

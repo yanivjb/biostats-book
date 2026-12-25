@@ -115,6 +115,7 @@ US_pink <-  tibble(a = rep(c(1,0), times= c(9,47)),b = "pink")   # Entering data
 US_white <-  tibble(a = rep(c(1,0), times= c(4,54)),b = "white") # Entering data
 
 
+set.seed(1)
 US_hyb_boot_pink <- US_pink |> 
   specify(response = a)|>
   generate(10000)|>

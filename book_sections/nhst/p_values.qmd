@@ -96,6 +96,7 @@ Now, rather than comparing the raw data to the null model, we compare the test s
 #| label: fig-null1
 #| fig-width: 3
 #| fig-height: 2.6
+set.seed(1)
 us_rils_perm <- us_rils |>
     mutate(nonzero_hybs = as.numeric(nonzero_hybs))|>
     specify(nonzero_hybs ~ petal_color) |>
@@ -235,6 +236,7 @@ gc_rils_stat <- gc_rils |>
 #| label: fig-null4
 #| fig-width: 3
 #| fig-height: 2.6
+set.seed(1)
 gc_rils_perm <- gc_rils |>
     mutate(nonzero_hybs = as.numeric(nonzero_hybs))|>
     specify(nonzero_hybs ~ petal_color) |>

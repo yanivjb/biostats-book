@@ -279,6 +279,7 @@ Because our data do not fit assumptions of the linear model particularly well ([
 
 ```{r}
 library(infer)
+set.seed(1) # so you get the same resamples as me
 boot_regression <- gc_rils |>
   specify(prop_hybrid ~ petal_area_mm) |>
   generate(reps = 10000, type = "bootstrap") |>
@@ -338,6 +339,7 @@ These bootstrap-based estimates are quite close to our t-based summaries (Interc
 #| fig-alt: "Two-panel figure showing bootstrap uncertainty for a regression of prop_hybrid on petal_area_mm. Panel A is a scatterplot with petal area in millimeters on the x-axis and proportion hybrid seed on the y-axis. Points are widely scattered, with many observations at zero hybrid seed and some observations between about 0.25 and 1.00. A red fitted regression line slopes upward, indicating that plants with larger petals tend to have higher predicted hybrid seed proportion. Many faint gray bootstrap regression lines are drawn behind it, forming a cloud of possible fitted lines around the original fit. Panel B plots the bootstrap estimates of intercepts on the x-axis and slopes on the y-axis. The points form a narrow downward-sloping band: bootstrap samples with higher intercepts tend to have lower slopes, and samples with lower intercepts tend to have higher slopes. Marginal histograms show the bootstrap distributions of intercepts and slopes. A red point marks the intercept and slope estimated from the original data."
 library(ggExtra)
 library(patchwork)
+set.seed(1)
 a <- ggplot(gc_rils, aes(x = petal_area_mm, y = prop_hybrid)) + 
   geom_abline(data = boot_regression|> pivot_wider(id_cols = replicate,names_from = term, values_from = estimate)|>ungroup()|>slice_sample(n=1000), 
               alpha = .025 , 

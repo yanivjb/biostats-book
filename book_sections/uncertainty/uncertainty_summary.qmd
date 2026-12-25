@@ -181,6 +181,7 @@ ggplot(___, aes(___)) +
 
 ```{r}
 #| message: false
+set.seed(1) # so you get the same resamples as me
 wait_dist <-  faithful |>
     specify(response = waiting)           |>
     generate(reps = 5000, type = "bootstrap") |> 

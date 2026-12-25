@@ -204,6 +204,7 @@ raw_diff <- SR_visits %>%
             order = c("pink", "white"))
 
 # PERMUTE
+set.seed(12) # so you get the same shuffles as me
 perm_SR_visits <-  SR_visits %>%
   specify(visits ~ petal_color) |>              # specify response ~ explanatory
   hypothesize(null = "independence") |>
@@ -216,7 +217,7 @@ perm_SR_visits  |>
 
 ```{r}
 #| echo: false
-tibble(p_value = 0.00006)
+tibble(p_value = 0.000062)
 ```
 
 
