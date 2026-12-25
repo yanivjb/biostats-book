@@ -220,6 +220,7 @@ Start with your pipeline from Q7, then:
 `r hide("Just show the code already")`
 ```{r}
 #| eval: false
+set.seed(1)                                      # so you get the same replicates each time
 adelie_torgersen                            |>     
   specify( A ~ B)                           |> # Fill in with answers from above
   generate(reps = 5000, type = "bootstrap") |> # Makes the bootstrap
@@ -259,6 +260,7 @@ Start with your pipeline from Q8, then:
 `r hide("Just show the code already")`
 ```{r}
 #| eval: false
+set.seed(1)                                      # so you get the same shuffles each time
 adelie_torgersen                            |>     
   specify( A ~ B)                           |> 
   hypothesize(null = "independence")        |> 
@@ -277,6 +279,8 @@ If you follow the link to [`get_p_value()`](https://infer.tidymodels.org/referen
 
 
 Though a true p-value of 0 is impossible, get_p_value() may return 0 in some cases. This is due to the simulation-based nature of the {infer} package; the output of this function is an approximation based on the number of reps chosen in the generate() step. When the observed statistic is very unlikely given the null hypothesis, and only a small number of reps have been generated to form a null distribution, it is possible that the observed statistic will be more extreme than every test statistic generated to form the null distribution, resulting in an approximate p-value of 0. **In this case, the true p-value is a small value likely less than 3/reps (based on a poisson approximation).**
+
+**Why 3?** None of the 5000 shuffles was as extreme as the data. When that happens in $n$ shuffles, you can be about 95% sure that P is below $3/n$.
 `r unhide()`
 `r unhide()`
 

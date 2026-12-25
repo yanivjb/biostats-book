@@ -64,6 +64,8 @@ path     <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/ma
 ril_data <- read_csv(path)
 ```
 
+Use quotes when you type the file name. Leave them off when you saved the name first, like `path`.
+
 :::
 
 ### Load `.xlsx` 

@@ -89,4 +89,4 @@ A permutation test follows the standard steps of Null Hypothesis Significance Te
 
   * **Q: My structured permutation null distribution isn't centered at zero. Is it broken?**
 
-      * **A:** No, that's the correct behavior\! The center of the structured null represents the effect of the confounding variable (e.g., the `year` effect). By keeping the structure, you've created a null distribution that correctly accounts for it. The p-value is then calculated based on the distance from *this new center*.
+      * **A:** Check the test statistic. If you shuffle within years but still use the overall difference in means, the difference between years is mixed in, and the null distribution shifts away from zero. Use the difference in means within each year, averaged over years. Then the null distribution is centered at (about) zero, and the p-value is the proportion of shuffles at least as far from zero as the observed value. This is blocking, and it does the same job as adding year to a linear model.

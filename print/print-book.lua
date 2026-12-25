@@ -177,6 +177,7 @@ function main.Div(div)
   local cls = div.classes
   local txt = pandoc.utils.stringify(div)
   if txt:match("^%s*Alternative formats") then return {} end
+  if txt:match("^%s*The chapter summary has a chatbot tutor") then return {} end      -- the summaries are not in print
   if cls:includes("exercises") and div.content:find_if(function(b) return b.t == "Div" and b.classes:includes("qr-note") end) then return div.content end      -- an online form
   if cls:includes("exercises") or cls:includes("webex-check") then
     return pointer("Practice questions for this section are in the Activity Book.")

@@ -1,4 +1,4 @@
-# 6.3 Association Summary: I {.unnumbered}
+# 6.3 Association Summary: I {.unnumbered #summarizing_associations_I}
 
 
 ---
@@ -247,7 +247,7 @@ glimpse(gc_rils2)
 
 **Q6)** The difference in mean anther stigma distance conditional on being visited (`some_visits - no_visits`)  is: `r fitb(0.143 , tol = 0.01)`. 
 
-**Q7)** According to traditional interpretations of Cohen's D, this "effect" is: `r mcq(c("Not worth reporting","Tiny", answer = "Small","Medium","Large"))`
+**Q7)** According to traditional interpretations of Cohen's d, this "effect" is: `r mcq(c("Not worth reporting","Tiny", answer = "Small","Medium","Large"))`
 
 **Q8)** From these analyses we conclude (pick best): `r longmcq(c("Anther–stigma distance causes pollinators to visit plants more often.", "Pollinators prefer plants with greater anther–stigma separation.", "There is no relationship between anther–stigma distance and visitation.",answer = "Visited plants tend to have greater anther–stigma distance than plants that did not receive visits."))`
 
@@ -312,8 +312,8 @@ library(ggplot2)
   - Written as $P(A|B)$, the probability of A given B.
 - **Conditional Mean**: The average of a numeric variable within each group of a categorical variable.
 - **Difference in Means**: A common summary of how a numeric variable differs across groups.
-- **Cohen’s D**: Standardized difference between two group means.  
-  $D = \frac{\bar{X}_1 - \bar{X}_2}{s_{pooled}}$
+- **Cohen’s d**: Standardized difference between two group means.  
+  $d = \frac{\bar{X}_1 - \bar{X}_2}{s_{pooled}}$
 - **Confounding Variable**: A third variable that creates a false appearance of association between two others.
 
 
@@ -345,7 +345,7 @@ We often combine these below with the following chain of operations.
 
 ####  **Judging the Strength of Associations**
 
-- **[`cohens_d()`](https://easystats.github.io/effectsize/reference/cohens_d.html)** from the [`effectsize`](https://easystats.github.io/effectsize/) package. Computes Cohen's D.      
+- **[`cohens_d()`](https://easystats.github.io/effectsize/reference/cohens_d.html)** from the [`effectsize`](https://easystats.github.io/effectsize/) package. Computes Cohen's d.      
     - *Example syntax:* `cohens_d(y ~ x, data = my_data )`.  
 
 
@@ -358,7 +358,7 @@ We often combine these below with the following chain of operations.
 ## R Packages Introduced     {#summarizing_associations_r-packages-introduced_I}    
 
 :::packages
-[`effectsize`](https://easystats.github.io/effectsize/): Calculates standard measures of effect size, including Cohen's D.  
+[`effectsize`](https://easystats.github.io/effectsize/): Calculates standard measures of effect size, including Cohen's d.  
 
 
 
@@ -378,8 +378,8 @@ We often combine these below with the following chain of operations.
 
 - [Probability Part 1: Rules and Patterns: Crash Course Statistics #13](https://www.youtube.com/watch?v=OyddY7DlV58): Covers the multiplication rule and conditional probability -- the same ideas behind conditional proportions in this chapter.  
 
-- [Degrees of Freedom and Effect Sizes: Crash Course Statistics #28](https://www.youtube.com/watch?v=Cm0vFoGVMB8): Covers effect size more broadly, building on what you learned here about Cohen's D.  
+- [Degrees of Freedom and Effect Sizes: Crash Course Statistics #28](https://www.youtube.com/watch?v=Cm0vFoGVMB8): Covers effect size more broadly, building on what you learned here about Cohen's d.  
 
-- [StatQuest: Cohen's D](https://www.youtube.com/watch?v=rKkI45rPYiQ): A clear, focused walkthrough of Cohen's D specifically.  
+- [StatQuest: Cohen's d](https://www.youtube.com/watch?v=rKkI45rPYiQ): A clear, focused walkthrough of Cohen's d specifically.  
 
 :::

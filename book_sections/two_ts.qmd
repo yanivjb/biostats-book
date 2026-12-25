@@ -40,12 +40,17 @@ gc_rils <- ril_data |>
 1. **Describe the assumptions** underlying a two-sample t-test, and know what to do when they don't match our data.    
 2. **Visualize two samples** and their uncertainty using ggplot2.
 3. **Calculate and Interpret a t-value** from a two-sample comparison.   
-4. **Interpret Cohen's D** as a measure of effect size in a two-sample comparison.     
+4. **Interpret Cohen's d** as a measure of effect size in a two-sample comparison.     
 5. **Use the $t$ distribution to calculate a 95% confidence interval** for the difference in sample means.        
 6. **Test the null hypothesis** that two samples come from the same population with 
     - Standard calculations, the [`pt()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html) function.    
     - The [`t.test()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html) function.   
     - The [`lm()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html) pipeline.   
+:::
+
+::: {style="font-size: 0.85em; color: #6b7280; margin-top: 0.8em; margin-bottom: 0em;"}
+
+The [chapter summary](#2t_summary) has a chatbot tutor, games and practice questions.
 :::
 
 

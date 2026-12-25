@@ -228,14 +228,14 @@ frogs |>
 
 **Q5.** Given the answers above, characterize this effect size. 
 
-`r longmcq(c("Not worth reporting (Cohen's D is less than 0.01)", "Tiny	(Cohen's D is between 0.01 and 0.20)",answer =  "Small	(Cohen's D is between 0.20 and 0.50)", "Medium	(Cohen's D is between 0.50 and 0.80)", "Large	(Cohen's D is between 0.80 and 1.20)", "Very large	(Cohen's D is between 1.20 and 2.00)", "Huge	(Cohen's D is greater than 2.00)"))`
+`r longmcq(c("Not worth reporting (Cohen's d is less than 0.01)", "Tiny	(Cohen's d is between 0.01 and 0.20)",answer =  "Small	(Cohen's d is between 0.20 and 0.50)", "Medium	(Cohen's d is between 0.50 and 0.80)", "Large	(Cohen's d is between 0.80 and 1.20)", "Very large	(Cohen's d is between 1.20 and 2.00)", "Huge	(Cohen's d is greater than 2.00)"))`
 
 
 ---
 
 
 
-**Q6.**  From this Cohen's D value, we conclude that:
+**Q6.**  From this Cohen's d value, we conclude that:
 `r longmcq(c("We should reject the null hypothesis","We should fail to reject the null hypothesis","The null is false","The null is true",answer = "Even if statistically significant, this effect size would be practically negligible."))`
 
 ---
@@ -343,7 +343,7 @@ In practice, it is very unlikely that two population means are exactly equal. Ev
 
 * **Difference in Means ($\Delta \bar{x}$)**: The difference between the two group averages, $\Delta \bar{x} = \bar{x}_1 - \bar{x}_2$.
 
-* **Cohen’s D**: A standardized measure of effect size for two means:
+* **Cohen’s d**: A standardized measure of effect size for two means:
   $d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}$
   
 ### The Two-Sample t-Test

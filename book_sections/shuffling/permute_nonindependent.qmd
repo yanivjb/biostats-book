@@ -103,6 +103,12 @@ This plot reveals a classic statistical problem. It’s possible that one treatm
 
 To address this non-independence, we need to shuffle treatment labels **within each year** rather than across the entire dataset. This ensures that any differences we detect are not confounded by the year of data collection. With more complex datasets, this issue can become even trickier, but the same principle applies: you need to preserve the structure of the data by permuting within appropriate groups.
 
+Our test statistic should respect this structure too. So instead of the overall difference in means, we find the difference in means within each year, and then take the average of these two differences.
+
+:::aside
+Comparing preferred and nonpreferred matings within each year is **blocking**, with year as the block (see [Chapter 12](#sec-power-precision)). It does the same job as adding year to a [linear model](#multiple_regression).
+:::
+
 
 
 To do this, we will split our data into different years, permute within each year, and then combine the permuted data to build a null sampling distribution reflecting the structure in the data. Unfortunately `infer` can only get us so far. So instead, we'll take matters into our own hands!
@@ -119,6 +125,7 @@ library(tidyr)
 
 # `replicate()` runs the code inside it many times (here, 1000 times).
 # We use `simplify = FALSE` so that each result is stored in a list.
+set.seed(1) # so you get the same shuffles as me
 structured_perm <- replicate(1000, simplify = FALSE, {
   # The code inside the curly braces is what gets repeated.
   # For each repetition, it starts with the original 'frogs' dataset.
@@ -129,32 +136,39 @@ structured_perm <- replicate(1000, simplify = FALSE, {
     # `sample(treatment)` shuffles the treatment labels *within each year*.
     # We store these newly shuffled labels in a new column.
     mutate(permuted_treatment = sample(treatment)) |>
-    # Now that the labels are shuffled correctly, we can forget the  
-    # 'year' grouping and re-group the whole dataset by our new
-    # shuffled treatment labels to calculate the overall mean difference.
-    group_by(permuted_treatment) |>
-    summarise(mean_hatched = mean(hatched.eggs, na.rm = TRUE)) |>    # Calculate the mean number of eggs for each shuffled group.
+    # Now that the labels are shuffled correctly, calculate the
+    # mean number of eggs for each shuffled group in each year.
+    group_by(year, permuted_treatment) |>
+    summarise(mean_hatched = mean(hatched.eggs, na.rm = TRUE), .groups = "drop") |>
     # Change data from long to wide format, with separate columns for the 'preferred' and 'nonpreferred' means.
-    pivot_wider(names_from = permuted_treatment,values_from = mean_hatched) |>
-    mutate(diff_in_means = preferred - nonpreferred)}) |> # Calculate the difference in means for this single replicate.
+    pivot_wider(names_from = permuted_treatment, values_from = mean_hatched) |>
+    # Calculate the difference in means within each year, and average over years.
+    summarise(diff_in_means = mean(preferred - nonpreferred))}) |>
   bind_rows() # stacks all replicates into a single, clean data frame.
+```
+
+We find the observed difference in the same way, but without shuffling:
+
+```{r}
+observed_diff <- frogs |>
+  group_by(year, treatment) |>
+  summarise(mean_hatched = mean(hatched.eggs, na.rm = TRUE), .groups = "drop") |>
+  pivot_wider(names_from = treatment, values_from = mean_hatched) |>
+  summarise(diff_in_means = mean(preferred - nonpreferred)) |>
+  pull()
+
+observed_diff
 ```
 
 ```{r}
 #| eval: false
 #| code-fold: true
 #| code-summary: "Code to make the histogram below."
-permuted_mean      <- summarise(structured_perm, mean(diff_in_means))|>pull()
-observed_mean      <- -68.8
-distance_from_null <- abs(observed_mean  - permuted_mean)
-right_bound        <- permuted_mean + distance_from_null
-
 structured_perm |>
-  mutate(as_or_more_extreme = (diff_in_means < observed_mean) |(diff_in_means > right_bound))|>
+  mutate(as_or_more_extreme = abs(diff_in_means) >= abs(observed_diff))|>
   ggplot(aes(x = diff_in_means, fill = as_or_more_extreme))+
   geom_histogram()+
-  geom_vline(xintercept = c(observed_mean, right_bound), color = "red", lty = 2)+
-  geom_vline(xintercept = permuted_mean)
+  geom_vline(xintercept = c(observed_diff, -observed_diff), color = "red", lty = 2)
 ```
 
 ```{r}
@@ -162,20 +176,14 @@ structured_perm |>
 #| label: fig-permstructure
 #| message: false
 #| warning: false
-#| fig-cap: "The null distribution from a structured permutation, where treatment labels were shuffled only within each year. Notice that the distribution is not centered at zero. This shift occurs because we have preserved the unbalanced structure of the data (the year effect), which is now correctly reflected in our null distribution. The p-value is the proportion of results in the red tails that are as or more extreme than our observed statistic."
-#| fig-alt: "A histogram titled \"Structured permutation distribution\" showing the \"Difference in means.\" The distribution is skewed to the left, with its center visibly less than zero. A dashed red vertical line near -70 marks the observed statistic, and the tail to the left of this line is colored dark red. The black vertical line shows the permuted distribution is now centered around -14, rather than zero, more accurately reflecting our null hypothesis."
-permuted_mean      <- summarise(structured_perm, mean(diff_in_means))|>pull()
-observed_mean      <- -68.8
-distance_from_null <- abs(observed_mean  - permuted_mean)
-right_bound        <- permuted_mean + distance_from_null
-
+#| fig-cap: "The null distribution from a structured permutation, where treatment labels were shuffled only within each year. The test statistic is the average of the two within-year differences in means. The p-value is the proportion of results in the red tails that are as or more extreme than our observed statistic."
+#| fig-alt: "A histogram titled \"Structured permutation distribution\" showing the \"Difference in means.\" The distribution is roughly bell-shaped and centered near zero. Dashed red vertical lines at -58 and 58 mark the observed statistic and its positive counterpart. The bars in the tails beyond these lines are colored dark red, while the bars between the lines are gray."
 structured_perm |>
-  mutate(as_or_more_extreme = (diff_in_means < observed_mean) |(diff_in_means > right_bound))|>
+  mutate(as_or_more_extreme = abs(diff_in_means) >= abs(observed_diff))|>
   ggplot(aes(x = diff_in_means, fill = as_or_more_extreme))+
   geom_histogram()+
   scale_fill_manual(values = c("darkgrey","firebrick"))+
-  geom_vline(xintercept = c(observed_mean, right_bound), color = "red",lty = 2, linewidth = 1)+
-  geom_vline(xintercept = summarise(structured_perm, mean(diff_in_means))|>pull())+
+  geom_vline(xintercept = c(observed_diff, -observed_diff), color = "red",lty = 2, linewidth = 1)+
   labs(x = "Difference in means", fill = "As or more extreme", title = "Structured permutation distribution")+
   theme(axis.text.y = element_blank(),
         axis.title.y = element_blank(),
@@ -185,23 +193,12 @@ structured_perm |>
 
 ## Finding the p-value 
 
-By permuting within years, we've controlled for the potential confounding effect of year in our analysis. Now, let's calculate summary statistics and find the p-value.
-
-But because our null distribution is no longer centered at zero (see @fig-permstructure), we redefine "extreme" as the distance away from the mean of the null sampling distribution (rather than the distance away from zero). We then add up the area in the right and left tails to find our p-value.
+By permuting within years, we've controlled for the potential confounding effect of year in our analysis. Now, let's find the p-value. As before, this is the proportion of permuted values that are as or more extreme than what was observed in the actual data (the red tails in @fig-permstructure).
 
 ```{r}
-permuted_mean      <- summarise(structured_perm, mean(diff_in_means))|>pull()
-observed_mean      <- -68.8
-distance_from_null <- abs(observed_mean  - permuted_mean)
-right_bound        <- permuted_mean + distance_from_null
-
 structured_perm |>
-  mutate(left_tail  = diff_in_means < observed_mean,
-         right_tail = diff_in_means > right_bound )|>
-  summarise(prop_left_tail = mean(as.numeric(left_tail)),
-            prop_right_tail = mean(as.numeric(right_tail)),
-            p_value = prop_left_tail + prop_right_tail ) |>
-  select(p_value)
+  mutate(as_or_more_extreme = abs(diff_in_means) >= abs(observed_diff)) |>
+  summarise(p_value = mean(as_or_more_extreme))
 ```
 
 This more appropriate p-value is still greater than the conventional $\alpha$ threshold of 0.05. This means that even after accounting for the confounding effect of year, we still do not have enough evidence to reject the null hypothesis.

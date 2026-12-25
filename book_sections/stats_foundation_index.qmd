@@ -18,7 +18,7 @@ library(knitr)
 
 
 :::note
-$^*$ We actually often want to know if petal size causes a shift in hybrid seed set, but that issue of causal inference is reserved for a later section.  
+$^*$ We actually often want to know if petal size causes a shift in hybrid seed set, but that issue of causal inference is reserved for [Chapter 12](#study_design).  
 :::
 
 
@@ -42,3 +42,4 @@ The difference between describing our sample versus describing the population is
 * We must first understand the process of sampling, including how and why a sample may differ from a population, which is the subject of **[Chapter 8](#sampling_intro)**.
 *  **[Chapter 9](#uncertainty)** introduces how we can add a measure of humility to our estimates by noting the uncertainty around them, and introduces bootstrapping as a technique to think more clearly about and quantify this uncertainty.
 * Finally, we aim to evaluate if two samples plausibly come from the same "population." **[Chapter 10](#nhst)** lays out the foundational idea of Null Hypothesis Significance Testing (NHST), while **[Chapter 11](#shuffling)** introduces permutation as a method to both clarify NHST and perform such a test.
+* **[Chapter 12](#study_design)** then lays out best practices for designing studies that can actually answer the question that motivated them, including questions about cause.

@@ -731,7 +731,7 @@ Now we are ready to evaluate assumptions.
 vif(full_model)
 ```
 
-While we see some association among predictors, these are just on the edge at which we start to take notice. I don't think we're fully in the danger zone yet.  
+While we see some association among predictors, these are just on the edge at which we start to take notice (for `GVIF^(1/(2*Df))`, that is about 2.2, see [20.3](#multiple_assumptions)). I don't think we're fully in the danger zone yet.  
 
 - Next we evaluate assumptions of linearity, normality of residuals, and homoscedasticity with diagnostic plots:
 

@@ -44,6 +44,8 @@ source("../_plot_style.R")
 ::: {style="font-size: 0.85em; color: #6b7280; margin-top: 0.8em; margin-bottom: 1.2em;"}
 
 **Alternative formats:** 🎥 [Watch](https://drive.google.com/file/d/1HVyPwIGFuYn5O-i_937SwAQ3BKSKsM_R/view?usp=sharing) &nbsp;·&nbsp; 🎧 [Listen](../audio/intro_to_r/intro_to_ggplot.mp3)
+
+The [chapter summary](#ggplot_summary) has a chatbot tutor, games and practice questions.
 :::
 
 
@@ -142,6 +144,8 @@ Before starting your R coding, consider the plots you want to make and why. It i
 
 **For the** ***Clarkia*** **RIL datasets:**      
 
+RILs are Recombinant Inbred Lines. To make them, we cross individuals from two populations, and follow this with multiple generations of self-fertilization, so each "line" becomes a mosaic of its two initial parents ([more here](#clarkia_and_its_data)).
+
 We primarily want to know which (if any) phenotypes influence the amount of pollinator visitation and hybrid seed formation.       
 
 - Our response variables are hybrid seed production and pollinator visitation (and perhaps we would like to know the extent to which pollinator visitation predicts the proportion of hybrid seed).   
@@ -193,6 +197,8 @@ include_graphics("../figs/intro_to_r/intro_to_ggplot/clarkia_sketch.png")
 
 
 ## The idea of `ggplot`   
+
+**Copy the code in the data boxes for now.** Chapters [3](#reproducible_science) and [4](#data_in_R) explain it.
 
 ```{r}
 #| fig-cap: "Watch [this video](https://www.youtube.com/watch?v=cqcQT44mJTM) about getting started with ggplot2 (It is 7 min and 17 sec long), from STAT 545."

@@ -14,12 +14,12 @@
 
 ---
 
-## Cohen's D: Differences in group means    
+## Cohen's d: Differences in group means    
 
 
-Cohen’s D standardizes the difference in means by the variability within groups (the pooled standard deviation), allowing for more intuitive comparisons across studies and systems.  
+Cohen’s d standardizes the difference in means by the variability within groups (the pooled standard deviation), allowing for more intuitive comparisons across studies and systems.  
 
-$$\text{Cohen's D} = \frac{\text{Difference in means}}{\text{pooled sd}}$$
+$$\text{Cohen's d} = \frac{\text{Difference in means}}{\text{pooled sd}}$$
 
 
 ::: aside 
@@ -28,7 +28,7 @@ pooled sd $= \sqrt{\frac{s^2_1\times(n_1-1) + s^2_2\times(n_2-1)}{n-2}}$ Where:<
 
 
 
-Finding Cohen's D with the [`effectsize`](http://easystats.github.io/effectsize/index.html) package: 
+Finding Cohen's d with the [`effectsize`](http://easystats.github.io/effectsize/index.html) package: 
 
 
 ```{r}
@@ -40,9 +40,9 @@ cohens_d(y ~ x, data = data)
 
 :::
 
-**Interpreting Cohen's D:** There aren't hard and fast rules for interpreting Cohen's D — this varies by field —  but the rough guidelines are presented below.
+**Interpreting Cohen's d:** There aren't hard and fast rules for interpreting Cohen's d — this varies by field —  but the rough guidelines are presented below.
 
-| Size              | Range of Cohen's D     |
+| Size              | Range of Cohen's d     |
 |------------------|------------------------|
 | Not worth reporting | < 0.01               |
 | Tiny              | 0.01 – 0.20           |
@@ -61,7 +61,7 @@ The correlation coefficient,  *r* -- a summary of the strength and direction of 
 
 $$r = \frac{\text{Covariance}_{X,Y}}{s_X \times s_Y}$$
 
-**Interpreting |r|:** As in Cohen's D, what is a "large" or "small" correlation coefficient depends on the study, the question and the  field of study, but there are rough guides 
+**Interpreting |r|:** As in Cohen's d, what is a "large" or "small" correlation coefficient depends on the study, the question and the  field of study, but there are rough guides 
 
 
 | Size              | Range of $|r|$    |

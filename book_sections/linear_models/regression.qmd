@@ -44,7 +44,7 @@ ril_data <- readr::read_csv(ril_link) |>
                 growth_rate = as.numeric(growth_rate),
                 visited = mean_visits > 0)
 gc_rils <- ril_data |>
-  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))|>
+  filter(location == "GC", !is.na(prop_hybrid), ! is.na(petal_area_mm))|>
   select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm,visited )|>
   mutate(log10_petal_area_mm = log10(petal_area_mm))
 ```
@@ -55,7 +55,7 @@ gc_rils <- ril_data |>
 #| context: setup
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 gc_rils <- readr::read_csv(ril_link) |>
-  filter(location == "GC", !is.na(prop_hybrid), !is.na(mean_visits))|>
+  filter(location == "GC", !is.na(prop_hybrid), !is.na(petal_area_mm))|>
   dplyr::select(prop_hybrid, petal_area_mm, petal_color,mean_visits, asd_mm)|>
   mutate(log10_petal_area_mm = log10(petal_area_mm))
 ```
@@ -164,12 +164,12 @@ lm(prop_hybrid ~ petal_area_mm, data = gc_rils)
 The R output above corresponds to the following linear model:
 
 
-$$\text{PROPORTION HYBRID}_i =  -0.2000 + 0.005659  \times \text{PETAL AREA}_i$$   
+$$\text{PROPORTION HYBRID}_i =  -0.2078 + 0.005738  \times \text{PETAL AREA}_i$$   
 
-- **The intercept of -0.200** means that if we followed the line down to a petal area of zero, the math would predict that such a plant would produce a nonsensical negative 20% hybrid seed. This is a mathematically useful construct but is biologically and statistically unjustified (see below). Of course, we can still use this equation (and implausible intercept), to make predictions in the range of our data.   
+- **The intercept of -0.208** means that if we followed the line down to a petal area of zero, the math would predict that such a plant would produce a nonsensical negative 21% hybrid seed. This is a mathematically useful construct but is biologically and statistically unjustified (see below). Of course, we can still use this equation (and implausible intercept), to make predictions in the range of our data.   
 
 
-- **The slope of 0.005659** means that for every additional $mm^2$ increase in area, we expect about a half percent (i.e. about 0.0057 or 0.57%) additional proportion of hybrid seeds. 
+- **The slope of 0.005738** means that for every additional $mm^2$ increase in area, we expect about a half percent (i.e. about 0.0057 or 0.57%) additional proportion of hybrid seeds. 
 
 
 ```{r}
@@ -181,7 +181,7 @@ library(webexercises)
 
 
 :::exercises
-**CONCEPT CHECK** Predict the "mean"  proportion hybrid seed for a plant with a petal area of 100 $mm^2$. `r fitb(num = TRUE, answer = 0.3659, tol = .07)`  
+**CONCEPT CHECK** Predict the "mean"  proportion hybrid seed for a plant with a petal area of 100 $mm^2$. `r fitb(num = TRUE, answer = 0.3660, tol = .07)`  
 
 `r hide("How to solve this.")`
 
@@ -189,11 +189,11 @@ library(webexercises)
 
 $$\hat{y_i} = a + b_1 \times x_1$$  
   
-- The intercept, $a$, equals -0.200.   
-- The slope, $b_1$, equals  0.005659.  
+- The intercept, $a$, equals -0.2078.   
+- The slope, $b_1$, equals  0.005738.  
 - The trait value, $x_1$, equals 100. 
 
-$$\hat{y_i} = -0.200 + 0.005659 \times 100 = 0.3659$$
+$$\hat{y_i} = -0.2078 + 0.005738 \times 100 = 0.3660$$
 `r unhide()`
 
 :::
@@ -250,8 +250,8 @@ ggplot(gc_rils|> mutate(i = 1:n()),
 **Math Approach:** As above, let's visually approximate the petal area of observation 3 as 51 mm. Plugging this visual estimate into our equation (with coefficients from our linear model):
 
 
-$$\hat{y}_{\text{petal area} \approx 50 mm} =-0.200077 + 0.005659 \times 51 = 0.088532$$
-$$e_3 = y_3 -  \hat{y} = 0.250 - 0.088532 = 0.161$$
+$$\hat{y}_{\text{petal area} \approx 50 mm} =-0.207834 + 0.005738 \times 51 = 0.084804$$
+$$e_3 = y_3 -  \hat{y} = 0.250 - 0.084804 = 0.165$$
 
 `r unhide()`
 :::
@@ -277,7 +277,6 @@ library(DT)
 library(broom)
 lm(prop_hybrid ~ petal_area_mm, data = gc_rils)         |>
   augment()                                           |>
-  select(-.rownames)|>
   mutate_all( round, digits = 3)              |>
   datatable(options = list(pageLength = 5))
 ```
@@ -286,7 +285,7 @@ lm(prop_hybrid ~ petal_area_mm, data = gc_rils)         |>
 
 
 :::exercises
-**CONCEPT CHECK:**  Use the augment function to find the exact residual of data point 3 to three decimal places `r fitb(answer = 0.157,tol = 0)`.
+**CONCEPT CHECK:**  Use the augment function to find the exact residual of data point 3 to three decimal places `r fitb(answer = 0.161,tol = 0)`.
 :::
 
 

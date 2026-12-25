@@ -72,7 +72,7 @@ By contrast **random assignment** describes randomly assigning treatments to ind
 
 ---
 
-**Q2)** IMO "effect size" is a bad name. Take for example, our RIL study, which estimated the "effect size" of petal area on proportion hybrid seed as $r = .227$. Why is calling this an effect size misleading?  `r longmcq(c("Because effect sizes below a certain threshold don't count as real effects.", answer = "Because we have not shown any effect, let alone quantified its \"size\"", "Because effect sizes are measured as Cohen's D.", "Because 0.227 is not a measure of size."))`
+**Q2)** IMO "effect size" is a bad name. Take for example, our RIL study, which estimated the "effect size" of petal area on proportion hybrid seed as $r = .227$. Why is calling this an effect size misleading?  `r longmcq(c("Because effect sizes below a certain threshold don't count as real effects.", answer = "Because we have not shown any effect, let alone quantified its \"size\"", "Because effect sizes are measured as Cohen's d.", "Because 0.227 is not a measure of size."))`
 `r hide("Explanation")`
 Because we often apply the term "effect size" to observational studies, which do not show "effects," just "associations."
 `r unhide()`

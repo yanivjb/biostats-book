@@ -90,7 +90,7 @@ lm(prop_hybrid ~ petal_area_mm + petal_color + asd_mm , data = rils) |>
     vif()
 ```
 
-- If your model includes a categorical explanatory variable with more than two categories, you will get GVIFs which aim to calculate something like a VIF for such models. In that case, pay attention to the `GVIF^(1/(2*Df))` value.
+- If your model includes a categorical explanatory variable with more than two categories, you will get GVIFs which aim to calculate something like a VIF for such models. In that case, pay attention to the `GVIF^(1/(2*Df))` value. This value is on a square root scale. For example, for a variable with one degree of freedom, it is simply the square root of the VIF. So we need the square roots of our cutoffs, too: we might worry a bit when it gets to about 2.2 ($\sqrt{5}$), and more when it gets above 3.2 ($\sqrt{10}$).
 
 
 ```{r}

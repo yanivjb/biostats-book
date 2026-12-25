@@ -117,7 +117,7 @@ lm(n.species ~ Biomass + taxon, bmass) |> Anova() |> tidy()|> rename("F value"  
 
 
 :::{.callout-note}
-**Note.** A formal statistical model fails to reject the null of no straight line between the number of species and productivity, adjusting for taxon (plant/animal, above). But even if we did reject the null, the model would still be bad because it's a poor fit to the data (@fig-bmass). 
+**Note.** A formal statistical model fails to reject the null of no linear relationship between the number of species and productivity, adjusting for taxon (plant/animal, above). But even if we did reject the null, the model would still be bad because it's a poor fit to the data (@fig-bmass). 
 :::
 
 ### Polynomial regression example 

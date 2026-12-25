@@ -195,7 +195,7 @@ lm(prop_hybrid ~  asd_mm + petal_color + petal_area_mm + location, data = rils )
     anova()
 ```
 
-- Or correctly conclude that there is no such association if `asd_mm` is entered last:  
+- Or correctly fail to reject the null of no association if `asd_mm` is entered last:  
 
 ```{r}
 #| column: page-right

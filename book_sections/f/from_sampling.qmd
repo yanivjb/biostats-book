@@ -32,7 +32,7 @@ clarkia_hz <-read_csv("https://raw.githubusercontent.com/ybrandvain/datasets/ref
 1. **Explain** how variance among sample means relates to variance in the population.
 2. **Define** mean squares for the model and for error. 
 3. **Interpret** the $F$ ratio as a comparison of variance among vs. within groups.
-4. **Recognize** that if all groups represent samples from the same population, the expected value of $F$ is one (allowing for sampling error).
+4. **Recognize** that if all groups represent samples from the same population, the expected value of $F$ is close to one (allowing for sampling error).
 
 :::
 
@@ -82,7 +82,7 @@ So we can turn these ideas into parameters to estimate.
 | Model  | $n \times \sigma_\bar{x}^2$ | Mean square model | $\text{MS}_\text{Model}$ |
 | Error | $\sigma^2_x$ | Mean square error | $\text{MS}_\text{Error}$ |
 
-We can use these values to calculate the  ratio of variance among groups to variance within groups, $F$. **Notice** that when our two samples come from the same population, we expect $F$ to equal one (save for some sampling error).
+We can use these values to calculate the  ratio of variance among groups to variance within groups, $F$. **Notice** that when our two samples come from the same population, we expect $F$ to be close to one (save for some sampling error).
 
 
 $$F = \frac{\text{MS}_\text{Model}}{ \text{MS}_\text{Error} }$$

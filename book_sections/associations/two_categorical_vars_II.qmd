@@ -1,4 +1,4 @@
-# 7.1 Revisiting two cats {.unnumbered #two_categorical_vars_II}
+# 7.1 Revisiting two categorical variables {.unnumbered #two_categorical_vars_II}
 
 
 
@@ -257,7 +257,11 @@ gc_rils |>
 ```
 
 
-Alternatively, R can calculate the covariance with the [`cov()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html) function. This only works if the values are numbers or logical (TRUE [1] / FALSE [0]). Note the slight mismatch between our calculation due to "Bessel's correction" (see fyi box, below).
+Alternatively, R can calculate the covariance with the [`cov()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html) function. This only works if the values are numbers or logical (TRUE [1] / FALSE [0]). Note the slight mismatch between our calculation due to "Bessel's correction" (see fyi box, below). **For a sample, divide by $n-1$.** `cov()` does this for you.
+
+:::aside
+**A look ahead:** Our plants are a *sample* -- a subset of a *population*, which is a collection of all individuals of a circumscribed type. We use *estimates* from the sample to learn about the *parameters* of the population. We come back to this in [Chapter 8](#sampling_intro).
+:::
 
 
 ```{r}
@@ -391,7 +395,7 @@ gc_rils |>
 
 ### $r$: effect size guide
 
-As in Cohen's D, what is a "large" or "small" correlation coefficient depends on the study, the question and the  field of study, but there are rough guides (see below). So our observed correlation between petal color and being visited by a pollinator, 0.46, is large. 
+As in Cohen's d, what is a "large" or "small" correlation coefficient depends on the study, the question and the  field of study, but there are rough guides (see below). So our observed correlation between petal color and being visited by a pollinator, 0.46, is large. 
 
 
 

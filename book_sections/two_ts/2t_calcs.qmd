@@ -28,7 +28,7 @@ source("../../_plot_style.R")
 - **Calculate** the common summaries of two samples.    
     - Means. 
     - "Pooled" variance.  
-    - Cohen's D.  
+    - Cohen's d.  
 :::
 
 ```{r}
@@ -114,7 +114,7 @@ color_visit_summaries <- SR_visits |>
 
 We would also like to summarize the two groups jointly by estimating the pooled variance, the difference in group means, and a standardized version of that difference.
 
-- **The pooled variance:** To estimate both the effect size as Cohen’s D and uncertainty, we need to calculate the variance. But we have two groups, so we need something like "the average variance within each group." The pooled variance, $s^2_p$ -- the variance in each group weighted by their degrees of freedom and divided by the total degrees of freedom, is this average (see margin for hand calculation).    
+- **The pooled variance:** To estimate both the effect size as Cohen’s d and uncertainty, we need to calculate the variance. But we have two groups, so we need something like "the average variance within each group." The pooled variance, $s^2_p$ -- the variance in each group weighted by their degrees of freedom and divided by the total degrees of freedom, is this average (see margin for hand calculation).    
 
 :::aside 
 $$
@@ -129,7 +129,7 @@ $$
 
 - **The difference in means:** To find this, simply subtract one mean from the other: $\text{mean}\_\text{diff}=  1.76 - 0.733 =  1.03$. <br><br>
 
-- **Cohen's D** as the difference in means standardized by the pooled standard deviation (i.e. the square root of the pooled variance). Cohen's D $=\frac{\text{mean diff}}{s_p}$ $=\frac{1.03}{\sqrt{1.834}}$ $=\frac{1.027}{1.35}$   $= 0.76$.  This is considered a medium (borderline large) effect, so it likely matters (if true). 
+- **Cohen's d** as the difference in means standardized by the pooled standard deviation (i.e. the square root of the pooled variance). Cohen's d $=\frac{\text{mean diff}}{s_p}$ $=\frac{1.03}{\sqrt{1.834}}$ $=\frac{1.027}{1.35}$   $= 0.76$.  This is considered a medium (borderline large) effect, so it likely matters (if true). 
 
 
 
@@ -137,7 +137,7 @@ We can calculate these global summaries from the calculations of each petal colo
 
 :::aside
 
-| Size              | Cohen's D     |
+| Size              | Cohen's d     |
 |------------------|------------------------|
 | Tiny              | 0.01 – 0.20           |
 | Small             | 0.20 – 0.50           |
@@ -154,7 +154,7 @@ color_visit_summaries|>
     summarise(mean_diff  = diff(MEAN) |> abs(), 
               pooled_var = sum((N-1)*(VAR)) / (sum(N)-2),
               pooled_sd  = sqrt(pooled_var),
-              cohens_D   = mean_diff / pooled_sd)
+              cohens_d   = mean_diff / pooled_sd)
 ```
 
 
@@ -166,7 +166,7 @@ color_visit_summaries|>
   summarise(mean_diff  = diff(MEAN) |> abs(), 
             pooled_var = sum(DF*(VAR)) / (sum(DF)),
             pooled_sd  = sqrt(pooled_var),
-            cohens_D   = mean_diff / pooled_sd)|>
+            cohens_d   = mean_diff / pooled_sd)|>
     pivot_longer(values_to = "estimate", cols=1:4,names_to = "summary")|>
     mutate(estimate = round(estimate, digits=2))|>
     pivot_wider(names_from = summary, values_from = estimate)|>
@@ -176,7 +176,7 @@ color_visit_summaries|>
 
 :::fyi
 
-The [`cohens_d()`](https://easystats.github.io/effectsize/reference/cohens_d.html) function in the [`effectsize`](https://easystats.github.io/effectsize/) package will calculate Cohen's D for you! It even provides a 95% confidence interval for this estimated effect size. This package includes additional summaries of the effect size in a two-sample analysis depending on modeling assumptions. Read more [here](https://easystats.github.io/effectsize/articles/standardized_differences.html).
+The [`cohens_d()`](https://easystats.github.io/effectsize/reference/cohens_d.html) function in the [`effectsize`](https://easystats.github.io/effectsize/) package will calculate Cohen's d for you! It even provides a 95% confidence interval for this estimated effect size. This package includes additional summaries of the effect size in a two-sample analysis depending on modeling assumptions. Read more [here](https://easystats.github.io/effectsize/articles/standardized_differences.html).
 
 ```{r}
 # Not working? Install the effectsize package!

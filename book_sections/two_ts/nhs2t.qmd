@@ -133,7 +133,7 @@ SR_visits |>
   summarise(mean_diff  = diff(MEAN) |> abs(), 
             pooled_var = sum(DF*(VAR)) / (sum(DF)),
             pooled_sd  = sqrt(pooled_var),
-            cohens_D   = mean_diff / pooled_sd)|>
+            cohens_d   = mean_diff / pooled_sd)|>
     pivot_longer(values_to = "estimate", cols=1:4,names_to = "summary")|>
     mutate(estimate = round(estimate, digits=3))|>
   gt()
@@ -150,7 +150,7 @@ color_visit_summaries <- SR_visits |>
     summarise(mean_diff  = diff(MEAN) |> abs(), 
               pooled_var = sum((N-1)*(VAR)) / (sum(N)-2),
               pooled_sd  = sqrt(pooled_var),
-              cohens_D   = mean_diff / pooled_sd)
+              cohens_d   = mean_diff / pooled_sd)
 ```
 
 **Now let's use R to test the null hypothesis and estimate confidence intervals.** For fun let's compare results from an analysis assuming equal variance to one that does not: 
@@ -230,5 +230,5 @@ Now we can write up our results. Note this takes some thinking because we had to
 Note that I chose to report values from Welch's t-test (which does not assume equal variance) on untransformed data. To me, this strikes a balance between interpretability and statistical correctness. Although the result is essentially the same as above, not assuming equal variance may help build readers' trust. 
 :::
 
-*At the Sawmill Road site, pink-flowered Clarkia xantiana ssp. parviflora RILs received, on average, more pollinators during a 15-minute observation than white-flowered RILs (mean pink = 1.76, mean white = 0.73). The mean difference of 1.03 visits (95% CI: 0.52 to 1.53) was statistically significant (Welch's t = 4.05, df = 89.6, p = 0.00011) and associated with a moderate-to-large effect size (Cohen’s D = 0.76). Results were robust to the right-skew in the data -- bootstrap confidence intervals closely matched analytic ones, and a permutation-based p-value was similarly small (p = 0.00006). We reject the null and conclude that pink-flowered plants attract more pollinators than white-flowered plants at this site.*
+*At the Sawmill Road site, pink-flowered Clarkia xantiana ssp. parviflora RILs received, on average, more pollinators during a 15-minute observation than white-flowered RILs (mean pink = 1.76, mean white = 0.73). The mean difference of 1.03 visits (95% CI: 0.52 to 1.53) was statistically significant (Welch's t = 4.05, df = 89.6, p = 0.00011) and associated with a moderate-to-large effect size (Cohen’s d = 0.76). Results were robust to the right-skew in the data -- bootstrap confidence intervals closely matched analytic ones, and a permutation-based p-value was similarly small (p = 0.00006). We reject the null and conclude that pink-flowered plants attract more pollinators than white-flowered plants at this site.*
 

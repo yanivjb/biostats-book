@@ -57,6 +57,11 @@ clarkia_hz <- read_csv(hz_link)|>
 
 :::
 
+::: {style="font-size: 0.85em; color: #6b7280; margin-top: 0.8em; margin-bottom: 0em;"}
+
+The [chapter summary](#multiple_regression_summary) has a chatbot tutor, games and practice questions.
+:::
+
 ---
 
 ```{r}
@@ -85,7 +90,7 @@ Treating these separate models as our final analysis is awkward and potentially 
 
 3. *Lots of separate tests create a multiple-comparisons problem.* If we keep asking many related questions one at a time, some small p-values will appear by chance. Thus, we are risking a false positive at a level greater than our advertised  $\alpha$.</br>  
 
-Multiple regression -- the focus of this chapter -- addresses these shortcomings by simultaneously considering multiple explanatory variables in one model.
+Multiple regression -- the focus of this chapter -- addresses the first two of these shortcomings by simultaneously considering multiple explanatory variables in one model.
 
 ### Focal traits for this chapter
 
@@ -259,6 +264,6 @@ We are now ready to begin our tour of more complex linear models. To understand 
 
 ---
 
-Multiple regression is lots of fun! When first learning about it, it's easy to get carried away and put every variable in the data set into the model. **BUT PLEASE DON'T**. In the best case modeling $y$ as a function of a grab bag of all explanatory variables that come to mind, generates results that are hard to interpret, and that are statistically under-powered. What's worse, is that a kitchen sink of explanatory variables can yield surprising or unstable regression coefficients, and may mistakenly attribute patterns to the wrong variable.  
+Multiple regression is lots of fun! When first learning about it, it's easy to get carried away and put every variable in the data set into the model. **BUT PLEASE DON'T**. In the best case modeling $y$ as a function of a grab bag of all explanatory variables that come to mind, generates results that are hard to interpret, and that are statistically under-powered. What's worse, is that a kitchen sink of explanatory variables can yield surprising or unstable regression coefficients, and may mistakenly attribute patterns to the wrong variable. Which variables to adjust for is a causal question, which we take on in [Causal inference](#causal_inference).  
 
 There is an art to building an informative multivariate model. For now, err on the side of "less is more." We will revisit these ideas later in this chapter and in future chapters.

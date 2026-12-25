@@ -205,7 +205,7 @@ diffs_summaries <- wide_LB_SR  |>
   summarise(n = n(),
             mean_diff = mean(diffs), 
             sd_diffs  = sd(diffs),
-            cohens_D  = (mean_diff - 0) / sd_diffs,
+            cohens_d  = (mean_diff - 0) / sd_diffs,
             
             se_diffs  = sd_diffs / sqrt(n),
             t         = (mean_diff - 0) /  se_diffs)
@@ -228,7 +228,7 @@ diffs_summaries  |>
 
 Before doing the whole NHST thing, you should immediately notice two things:   
 
-1. Because Cohen's D is in the "tiny" (0.01 – 0.20) range, even if the estimated effect was true, it would not be particularly  strong.   
+1. Because Cohen's d is in the "tiny" (0.01 – 0.20) range, even if the estimated effect was true, it would not be particularly  strong.   
 2. This will not be significant at the $\alpha = 0.05$ level -- results will never be statistically significant when the absolute value of t is less than 1.96.   
 
 ---

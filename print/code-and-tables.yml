@@ -536,12 +536,17 @@
   goal: Describe how a permutation can be modified to accommodate non-independence
   why: The section says "no need to know how to do this now", yet this was the longest code in these chapters. The two lines that shuffle within years show the idea; the rest is on the code page.
 - in: permute_nonindependent
-  find: 'summarise(prop_left_tail'
-  title: p-value from the structured permutation
+  find: 'observed_diff <- frogs'
+  title: Observed difference within years
   print: result
   goal: none
-  why: Eleven lines of bookkeeping for something the paragraph above explains in words.
-  columns: {p_value: p-value}
+  why: The same pipeline as above, without the shuffle; the text says so. The number is what the reader needs.
+- in: permute_nonindependent
+  find: 'summarise(p_value = mean(as_or_more_extreme))'
+  title: p-value from the structured permutation
+  print: code
+  goal: none
+  why: Three lines that say what the p-value is.
 
 # ---- 8.1 Sampling ----
 - in: sampling
@@ -730,7 +735,7 @@
 
 # ---- 13.4 Linear regression ----
 - in: linear_models/regression
-  find: 'augment() |> select(-.rownames)'
+  find: 'augment() |> mutate_all( round, digits = 3)'
   title: augment() with a numeric predictor
   print: result
   goal: Inspect residuals and predictions with augment()
@@ -911,7 +916,7 @@
   digits: 1
 - in: summaries_4_t
   find: 'mu_0 <-0 # summarize data range_shift_summary <- range_shift |> summarise(mean = mean(elevationalRangeShift), sd = sd(elevationalRangeShift), cohens_d = (mean - mu_0) / sd)'
-  title: Mean, standard deviation and Cohen's D
+  title: Mean, standard deviation and Cohen's d
   print: code
   digits: 2
   goal: Calculate the mean and standard deviation for a sample in R
@@ -1225,20 +1230,20 @@
   why: The next chunk starts from this table.
 - in: 2t_calcs
   find: 'summarise(mean_diff = diff(MEAN) |> abs(), pooled_var = sum(DF*(VAR))'
-  title: Pooled variance and Cohen's D
+  title: Pooled variance and Cohen's d
   print: result
 - in: 2t_calcs
-  find: 'cohens_D = mean_diff / pooled_sd'
-  title: Pooled variance and Cohen's D
+  find: 'cohens_d = mean_diff / pooled_sd'
+  title: Pooled variance and Cohen's d
   print: code
   goal: Calculate the common summaries of two samples
   why: Follows the formulas in the list above.
 - in: 2t_calcs
   find: 'cohens_d(visits ~ petal_color'
-  title: Cohen's D with effectsize
+  title: Cohen's d with effectsize
   print: code
   output: true
-  goal: Calculate Cohen's D
+  goal: Calculate Cohen's d
   why: Checks the calculation by hand.
 - in: uncertain2t
   find: 'pivot_longer(values_to = "value", cols=1:7'
@@ -1292,7 +1297,7 @@
   print: result
   run: |-
     SR_visits |> group_by(petal_color) |> summarise(MEAN = mean(visits), VAR = var(visits), N = n()) |>
-      summarise(mean_diff = diff(MEAN) |> abs(), pooled_var = sum((N-1)*VAR) / (sum(N)-2), pooled_sd = sqrt(pooled_var), cohens_D = mean_diff / pooled_sd) |> gt()
+      summarise(mean_diff = diff(MEAN) |> abs(), pooled_var = sum((N-1)*VAR) / (sum(N)-2), pooled_sd = sqrt(pooled_var), cohens_d = mean_diff / pooled_sd) |> gt()
 - in: nhs2t
   find: 'color_visit_summaries <- SR_visits |> group_by(petal_color)|> summarise(MEAN = mean(visits), VAR = var(visits), N = n()) |>'
   title: Summary statistics

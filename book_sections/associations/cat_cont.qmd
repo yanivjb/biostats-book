@@ -65,7 +65,7 @@ You are continuing your exploration of a fresh new dataset. You have figured out
 1. **Calculate and explain conditional means:**   You should be able to do this with basic math and with R code. 
     - Combine [`group_by()`](https://dplyr.tidyverse.org/reference/group_by.html)  with [`summarise()`](https://dplyr.tidyverse.org/reference/summarise.html) to do so in R.
 
-2. **Calculate and explain Cohen's D as a measure of effect size.** In addition to being able to calculate Cohen's D, you should be able to distinguish between "large" and small "effect sizes".  
+2. **Calculate and explain Cohen's d as a measure of effect size.** In addition to being able to calculate Cohen's d, you should be able to distinguish between "large" and small "effect sizes".  
 
 3. **Visualize differences between means:**  with pen and pencil as well as ggplot.     
     - Be sure to show all the data! 
@@ -249,16 +249,16 @@ gc_rils                                                          |>
   kable(digits = 3)
 ```
 
-## Summarizing associations: Cohen's D  {#cat_cont_summarizing-associations-cohens-d}  
+## Summarizing associations: Cohen's d  {#cat_cont_summarizing-associations-cohens-d}  
 
 Above, we found that on average, visited plants had a 0.299 higher proportion of hybrid seeds than not visited ones. That might seem like a big difference, but raw differences can be hard to interpret on their own. Is 0.299 a lot? A little? To better understand how meaningful that difference is, we can compare it to the variability in hybrid seed production. 
 
-Cohen’s D is a summary that addresses this question by standardizing the difference in means by the variability within groups (the pooled standard deviation), allowing for more intuitive comparisons across studies and systems.  For this dataset, that gives us a D of 1.47 (see calculation below). This is considered a very large effect size (see guide in margin), and suggests that being visited (during our observation window) is strongly associated with producing more hybrid seeds.
+Cohen’s d is a summary that addresses this question by standardizing the difference in means by the variability within groups (the pooled standard deviation), allowing for more intuitive comparisons across studies and systems.  For this dataset, that gives us a *d* of 1.47 (see calculation below). This is considered a very large effect size (see guide in margin), and suggests that being visited (during our observation window) is strongly associated with producing more hybrid seeds.
 
-$$\text{Cohen's D} = \frac{\text{Difference in means}}{\text{pooled sd}}$$
+$$\text{Cohen's d} = \frac{\text{Difference in means}}{\text{pooled sd}}$$
 
 
-- **Cohen's D**  the difference in group means divided by the "pooled standard deviation" allows us to better interpret such difference.  
+- **Cohen's d**  the difference in group means divided by the "pooled standard deviation" allows us to better interpret such difference.  
 - **Pooled standard deviation** a weighted average of the within-group standard deviations, where groups with more observations contribute more.
 
 ::: aside 
@@ -268,10 +268,10 @@ pooled sd $= \sqrt{\frac{s^2_1\times(n_1-1) + s^2_2\times(n_2-1)}{n-2}}$ Where:<
 :::
 
 :::warning
-**Don't be confused by "effect size."** Cohen's D is called an "effect size" but it is just a measure of an association. A large effect size tells us the groups are very different, but it does not tell us why.  
+**Don't be confused by "effect size."** Cohen's d is called an "effect size" but it is just a measure of an association. A large effect size tells us the groups are very different, but it does not tell us why.  
 :::
 
-We can find the pooled sd and Cohen's D in R as follows:
+We can find the pooled sd and Cohen's d in R as follows:
 
 
 
@@ -290,7 +290,7 @@ each_var |>
                                                    sum(n_minus_1),
             pooled_sd  = sqrt(pooled_var),
             difference = diff(mean_prop_hybrid), 
-            Cohens_D   = abs(difference)  / pooled_sd )
+            cohens_d   = abs(difference)  / pooled_sd )
 ```
 
 
@@ -308,7 +308,7 @@ each_var |>
   summarise(pooled_var = sum(var_prop_hybrid * n_minus_1) / sum(n_minus_1),
             pooled_sd  = sqrt(pooled_var),
             difference = diff(mean_prop_hybrid), 
-            Cohens_D   = abs(difference)  / pooled_sd )|>
+            cohens_d   = abs(difference)  / pooled_sd )|>
   kable(digits = 2)
 ```
 
@@ -319,9 +319,9 @@ each_var |>
 
 ---
 
-**Interpreting Cohen's D:** There aren't hard and fast rules for interpreting Cohen's D, as this varies by field, question, etc etc..,  but the rough guidelines are presented below. Our observed Cohen's D of $\approx$ 1.5 is very large. 
+**Interpreting Cohen's d:** There aren't hard and fast rules for interpreting Cohen's d, as this varies by field, question, etc etc..,  but the rough guidelines are presented below. Our observed Cohen's d of $\approx$ 1.5 is very large. 
 
-| Size              | Range of Cohen's D     |
+| Size              | Range of Cohen's d     |
 |------------------|------------------------|
 | Not worth reporting | < 0.01               |
 | Tiny              | 0.01 – 0.20           |
@@ -334,9 +334,9 @@ each_var |>
 
 ::: fyi
 
-**Cohen's D with the effectsize package.** 
+**Cohen's d with the effectsize package.** 
 
-The calculations above are somewhat tedious. The [cohens_d()](https://easystats.github.io/effectsize/reference/cohens_d.html) function in the  [effectsize](https://easystats.github.io/effectsize/) package calculates Cohen's D. After installing the package (`install.packages("effectsize")`) type: 
+The calculations above are somewhat tedious. The [cohens_d()](https://easystats.github.io/effectsize/reference/cohens_d.html) function in the  [effectsize](https://easystats.github.io/effectsize/) package calculates Cohen's d. After installing the package (`install.packages("effectsize")`) type: 
 
 ```{r}
 #| eval: false
@@ -350,7 +350,7 @@ library(effectsize)
 cohens_d(prop_hybrid ~ visited, data = gc_rils)|>kable(digits = 3)
 ```
 
-This shows both Cohen's D and a 95% confidence interval about this estimate. We will discuss confidence intervals in [Chapter 9](#ci).  
+This shows both Cohen's d and a 95% confidence interval about this estimate. We will discuss confidence intervals in [Chapter 9](#ci).  
 
 
 :::

@@ -315,7 +315,7 @@ tibble(p_value = 0.00033)
 
 ---
 
-Our p-value from permutation is essentially identical to those above. This reassures us that our rejection of the null of no relationship between petal area and proportion hybrid seeds is not attributable to the deviation of our data from the linearity and equal variance assumptions of a linear model. 
+Our p-value from permutation is essentially identical to those above. This reassures us that our rejection of the null of no relationship between petal area and proportion hybrid seeds is not attributable to the deviation of our data from the normality assumption of a linear model. 
 
 ::: note
 Together, these three approaches tell the same story. The observed relationship between petal area and proportion hybrid seed is much stronger than we would expect if there were no association between the variables. The t-test says the slope is large relative to its standard error, the ANOVA says the model explains much more variation than expected relative to residual error, and the permutation test shows that slopes this extreme are rare when we shuffle away the association.

@@ -81,7 +81,7 @@ Try these questions! By using the R environment you can work without leaving thi
 
 
 
-**Q1)** Under the null hypothesis that both groups come from the same population, the expected value of $F$ is `r mcq(c("0", answer = "1", "It depends on the degrees of freedom"))`.
+**Q1)** Under the null hypothesis that both groups come from the same population, the expected value of $F$ is `r mcq(c("0", answer = "Close to 1", "It depends on the degrees of freedom"))`.
 
 **Q2)** If $F$ is greater than the expected value under the null, *(select all correct)* `r longmcq(c("The null is false", "The null is true","We reject the null", "We fail to reject the null" , answer = "We may or may not reject the null depending on the degrees of freedom."))`.
 
@@ -311,11 +311,11 @@ Recall:
 
 `r unhide()`
 
-**Q15)**  From this output and your answer to question eight ("What's the difference in mean admixture proportion by petal color"), Cohen's D is `r longmcq(c("Not worth reporting (< 0.01)","Tiny (0.01 – 0.20)", "Small (0.20 – 0.50)",  "Medium (0.50 – 0.80)", answer = "Large (0.80 – 1.20)", "Very large (1.20 – 2.00)", "Huge (> 2.00)"))`. 
+**Q15)**  From this output and your answer to question eight ("What's the difference in mean admixture proportion by petal color"), Cohen's d is `r longmcq(c("Not worth reporting (< 0.01)","Tiny (0.01 – 0.20)", "Small (0.20 – 0.50)",  "Medium (0.50 – 0.80)", answer = "Large (0.80 – 1.20)", "Very large (1.20 – 2.00)", "Huge (> 2.00)"))`. 
 
-`r hide("Equation for Cohen's D")`
+`r hide("Equation for Cohen's d")`
 
-$$\text{Cohen's D} = \frac{\text{Difference in group means}}{\text{pooled standard deviation}}$$
+$$\text{Cohen's d} = \frac{\text{Difference in group means}}{\text{pooled standard deviation}}$$
 `r unhide()`
 
 `r hide("Finding the pooled standard deviation")`
@@ -327,11 +327,11 @@ With just two samples the mean squared error equals the pooled variance. So the 
 
 `r hide("Math")`
 
-$$D = \frac{0.0199}{\sqrt{0.00031557}}$$   
+$$d = \frac{0.0199}{\sqrt{0.00031557}}$$   
 
-$$D = \frac{0.0199}{0.01776}$$     
+$$d = \frac{0.0199}{0.01776}$$     
 
-$$D = 1.12$$     
+$$d = 1.12$$     
 `r unhide()`
 
 :::
