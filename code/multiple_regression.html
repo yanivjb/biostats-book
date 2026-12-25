@@ -19,7 +19,12 @@ library(broom)
 
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 rils &lt;- readr::read_csv(ril_link) |&gt;
-  dplyr::select( ril, prop_hybrid, petal_area_mm, asd_mm, location, petal_color)|&gt;
+  dplyr::select( ril,
+                prop_hybrid,
+                petal_area_mm,
+                asd_mm,
+                location,
+                petal_color)|&gt;
   na.omit()</code></pre></div>
 <p class="get"><b>The chapter&rsquo;s R code:</b> <a href="multiple_regression.R" download>Download multiple_regression.R</a></p>
 <details class="all-code"><summary>Look at the code</summary>
@@ -46,26 +51,31 @@ install_github("yanivjb/honestlm")  # To get my package</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(honestlm)                   # To load my package</code></pre></div>
 <h3>A continuous and categorical explanatory variable</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(honestlm)
-ggplot(rils, aes(x = asd_mm, y = prop_hybrid, color = petal_color)) +
+ggplot(rils, aes(x = asd_mm,
+                 y = prop_hybrid,
+                 color = petal_color)) +
   geom_point() +
   geom_lm_smooth()</code></pre></div>
 <h3>Two categorical explanatory variables</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(honestlm)
 rils |&gt;
-  ggplot(aes(x = petal_color, y = prop_hybrid, color = petal_color)) +
+  ggplot(aes(x = petal_color,
+             y = prop_hybrid,
+             color = petal_color)) +
   geom_jitter() +
   facet_wrap(~location, nrow = 1) +
-  stat_lm_means(color = "black") </code></pre></div>
+  stat_lm_means(color = "black")</code></pre></div>
 <h3>Two continuous explanatory variables</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(honestlm)
 av_data &lt;- av_transform(rils,
         y = prop_hybrid,
-        x = asd_mm, 
-        adjust = c(petal_area_mm, petal_color)) 
+        x = asd_mm,
+        adjust = c(petal_area_mm, petal_color))
 
-ggplot(av_data,aes(x = .adjusted_asd_mm, y = .adjusted_prop_hybrid))+
+ggplot(av_data,
+       aes(x = .adjusted_asd_mm, y = .adjusted_prop_hybrid))+
   geom_point() +
-  geom_smooth(method = "lm")+  
+  geom_smooth(method = "lm")+
   av_labs(av_data)</code></pre></div>
 <h3>Multiple regression assumes no multicollinearity</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(car)
@@ -84,7 +94,8 @@ lm(prop_hybrid ~ petal_area_mm + petal_color + asd_mm + location, data = rils) |
 lm(prop_hybrid ~ petal_area_mm + petal_color + location + asd_mm, data = rils)|&gt;
   autoplot(nrow=1)</code></pre></div>
 <h3>Model coefficients</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm + petal_color+ asd_mm, data = rils) |&gt; 
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm + petal_color+ asd_mm,
+   data = rils) |&gt;
   coef()</code></pre></div>
 <h3>Standardizing continuous explanatory variables</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(scale(prop_hybrid) ~ scale(petal_area_mm) + scale(asd_mm) + petal_color, data = rils)</code></pre></div>

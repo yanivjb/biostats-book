@@ -8,17 +8,32 @@ library(tidyverse)
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 gc_rils <- readr::read_csv(ril_link) |>
     rename(visits = mean_visits)|>
-    mutate(visited = ifelse(visits > 0,"some_visits","no_visits")) |>
-    dplyr::filter(location == "GC", !is.na(prop_hybrid), ! is.na(visits),!is.na(petal_color))|>
+    mutate(visited = ifelse(visits > 0,
+                            "some_visits",
+                            "no_visits")) |>
+    dplyr::filter(location == "GC",
+                  !is.na(prop_hybrid),
+                  ! is.na(visits),
+                  !is.na(petal_color))|>
     select(petal_color, visits, visited, prop_hybrid)
 ril_data <- readr::read_csv(ril_link) |>
-  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
-                                          .default = growth_rate),  
+  dplyr::mutate(growth_rate =
+                  case_when(growth_rate =="1.8O" ~ "1.80",
+                            .default = growth_rate),
                 growth_rate = as.numeric(growth_rate),
                 visited = mean_visits > 0)
 gc_rils <- ril_data |>
-  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))|>
-  select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm,visited )|>
+  filter(location == "GC",
+         !is.na(prop_hybrid),
+         ! is.na(mean_visits))|>
+  select(petal_color,
+         petal_area_mm,
+         num_hybrid,
+         offspring_genotyped,
+         prop_hybrid,
+         mean_visits ,
+         asd_mm,
+         visited )|>
   mutate(log10_petal_area_mm = log10(petal_area_mm))
 ril_data <- readr::read_csv(ril_link)
 pink_sr_rils <- ril_data |>
@@ -110,7 +125,7 @@ gc_rils |>
   dplyr::filter(!is.na(log10_petal_area_mm))  |>
   dplyr::filter(!is.na(prop_hybrid))          |>
   summarise(r = cov(log10_petal_area_mm, prop_hybrid) /
-                   ## -- Divide by product of standard deviations -- ##
+              ## -- Divide by product of standard deviations -- ##
                    (sd(log10_petal_area_mm) * sd(prop_hybrid)))
 
 # Two categorical variables ---------------------------------------------
@@ -119,6 +134,7 @@ library(tidyr) # for "uncount"
 library(dplyr)
 library(janitor)
 library(ggplot2)
+set.seed(1) # so you get the same row order as me
 titanic_first_class_adults <- Titanic["1st",,,]  |>
     data.frame()                                 |> 
     filter(Age == "Adult")                       |> 
@@ -128,7 +144,8 @@ titanic_first_class_adults <- Titanic["1st",,,]  |>
 
 titanic_first_class_adults                                      |>
   # turn sex and survival into new, logical columns
-  mutate(   female     = Sex == "Female", lived = Survived == "Yes") |>
+  mutate(   female     = Sex == "Female",
+         lived = Survived == "Yes") |>
   summarise(sample_cov = cov(female, lived),
             sample_cor = cor(female, lived))
 

@@ -22,20 +22,28 @@ library(broom)
 range_shift_file &lt;- "https://whitlockschluter3e.zoology.ubc.ca/Data/chapter11/chap11q01RangeShiftsWithClimateChange.csv"
 range_shift &lt;- read_csv(range_shift_file) |&gt;
   mutate(uphill = elevationalRangeShift &gt; 0)|&gt;
-  separate(taxonAndLocation, into = c("taxon", "location"), sep = "_")
+  separate(taxonAndLocation,
+           into = c("taxon", "location"),
+           sep = "_")
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 lb_sr_data &lt;- read_csv(ril_link) |&gt;
-  filter(location %in% c("LB", "SR"),   # keep only the LB and SR sites
-         !is.na(prop_hybrid)) |&gt;        # drop plants with no hybrid-seed data
+  # keep only the LB and SR sites
+  filter(location %in% c("LB", "SR"),
+         # drop plants with no hybrid-seed data
+         !is.na(prop_hybrid)) |&gt;
   select(ril, location, prop_hybrid)
 wide_LB_SR &lt;- lb_sr_data |&gt;
   pivot_wider(id_cols     = ril,
-              names_from  = location,     # creates columns LB and SR
+              # creates columns LB and SR
+              names_from  = location,
               values_from = prop_hybrid) |&gt;
-  drop_na(LB, SR) |&gt;                      # keep only RILs measured at BOTH sites
+  # keep only RILs measured at BOTH sites
+  drop_na(LB, SR) |&gt;
   mutate(
-    diffs  = SR - LB,                     # positive = more hybrid seed at SR
-    bigger = case_when(diffs &gt; 0 ~ "SR",  # which site had more hybrid seed?
+    # positive = more hybrid seed at SR
+    diffs  = SR - LB,
+    # which site had more hybrid seed?
+    bigger = case_when(diffs &gt; 0 ~ "SR",
                        diffs &lt; 0 ~ "LB",
                        .default   = "tie")
   )</code></pre></div>
@@ -51,10 +59,11 @@ range_shift_summary &lt;- range_shift |&gt;
             sd       = sd(elevationalRangeShift),
             cohens_d = (mean - mu_0) / sd)  </code></pre></div>
 <h3>Evaluating Assumptions for our Data</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Code for qq plot 
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Code for qq plot
 
 range_shift|&gt;
-  ggplot(aes(sample = elevationalRangeShift))+
+  ggplot(aes(sample =
+               elevationalRangeShift))+
   geom_qq()+
   geom_qq_line()</code></pre></div>
 <h3>The Standard Error</h3>
@@ -78,6 +87,7 @@ range_shift_summary &lt;- range_shift_summary  |&gt;
 <h3>Comparison to the bootstrap CI</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
 a &lt;- 0.05
+set.seed(1) # so you get the same resamples as me
 range_shift_boot_summary &lt;-  range_shift                  |&gt;
   specify(response = elevationalRangeShift)          |&gt;  
   generate(reps = 10000, type = "bootstrap")         |&gt;
@@ -90,7 +100,9 @@ range_shift_boot_summary &lt;-  range_shift                  |&gt;
 library(Hmisc)
 ggplot(range_shift, aes(x = 0, y =elevationalRangeShift))+
     geom_jitter()+
-    stat_summary(fun.data = "mean_cl_normal", geom = "errorbar", width = .2)+
+    stat_summary(fun.data = "mean_cl_normal",
+                 geom = "errorbar",
+                 width = .2)+
     scale_x_continuous(limits = c(-1,1))</code></pre></div>
 <h3>Calculate the t-value</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>mu_0  &lt;- 0 # set the null
@@ -106,7 +118,8 @@ range_shift_summary &lt;- range_shift |&gt;
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Our p-value
 2 * pt(7.14, df= 30, lower.tail = FALSE) </code></pre></div>
 <h3>t.test()</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code> # **Note:** Because `x` must be a vector, I pull the column out of its tibble.
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code> # **Note:** Because `x` must be a vector,
+ # I pull the column out of its tibble.
 t.test(x = pull(range_shift,elevationalRangeShift) , mu = 0)</code></pre></div>
 <h3>Tidying up R model outputs</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
@@ -128,17 +141,22 @@ lm(elevationalRangeShift ~ 1, data = range_shift) |&gt;
   select(1:3)|&gt;
   slice_head(n = 5)</code></pre></div>
 <h3>Evaluating assumptions</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(wide_LB_SR, aes(sample = diffs))+
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(wide_LB_SR,
+       aes(sample = diffs))+
   geom_qq()+
   geom_qq_line()+
-  labs(title = "QQ-plot", subtitle = "Difference in hybridization",
-       x = "Theoretical quantile", y= "Observed (SR - LB)")</code></pre></div>
+  labs(
+    title = "QQ-plot",
+    subtitle =
+      "Difference in hybridization",
+    x = "Theoretical quantile",
+    y= "Observed (SR - LB)")</code></pre></div>
 <h3>Summarizing data</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>diffs_summaries &lt;- wide_LB_SR  |&gt;
   summarise(n = n(),
             mean_diff = mean(diffs), 
             sd_diffs  = sd(diffs),
-            cohens_D  = (mean_diff - 0) / sd_diffs,
+            cohens_d  = (mean_diff - 0) / sd_diffs,
             
             se_diffs  = sd_diffs / sqrt(n),
             t         = (mean_diff - 0) /  se_diffs)</code></pre></div>
@@ -171,31 +189,36 @@ library(broom)
 simulatePairs &lt;- function(n_pairs, diff, sd){
   # simulate paired data
   pairs &lt;- tibble(control = rnorm(n_pairs)) |&gt;
-    mutate(treatment = control + rnorm(n_pairs, mean = diff, sd = sd))
-  
+    mutate(treatment = control + rnorm(n_pairs,
+                                       mean = diff,
+                                       sd = sd))
+
   # paired t-test
   test_result &lt;- with(pairs,
     t.test(treatment, control, paired = TRUE))
-  
+
   # return the quantities we're interested in
-  glance(test_result) |&gt; 
+  glance(test_result) |&gt;
     mutate(cohens_d_estimate = statistic / sqrt(parameter + 1)) |&gt;
-    dplyr::select(diff_estimate = estimate, cohens_d_estimate, p.value)
-  } 
+    dplyr::select(diff_estimate = estimate,
+                  cohens_d_estimate,
+                  p.value)
+  }
 
 # MANY REPS (1000 is default)
 pairedPower &lt;- function(n_pairs, diff, sd, n_reps = 1000){
   many_sims &lt;- replicate( n = n_reps,
     expr = simulatePairs(n_pairs, diff, sd),
     simplify = FALSE) |&gt;
-    bind_rows() |&gt; 
-    mutate(diff_param = diff, 
+    bind_rows() |&gt;
+    mutate(diff_param = diff,
            replicate = 1:n(),
            n_pairs = n_pairs,
            cohens_d_param = diff / sd)
   return(many_sims)
 }</code></pre></div>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>power_sim &lt;- pairedPower(n_pairs = 270, diff = 0.2, sd = 1)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>set.seed(1) # so you get the same random numbers as me
+power_sim &lt;- pairedPower(n_pairs = 270, diff = 0.2, sd = 1)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>power_sim |&gt;
   mutate(significant = p.value &lt; 0.05)|&gt;
   summarise(power = mean(significant))</code></pre></div>

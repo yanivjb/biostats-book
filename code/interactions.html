@@ -19,7 +19,12 @@
 
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 rils &lt;- readr::read_csv(ril_link) |&gt;
-  dplyr::select( ril, prop_hybrid, petal_area_mm, asd_mm, location, petal_color)|&gt;
+  dplyr::select( ril,
+                prop_hybrid,
+                petal_area_mm,
+                asd_mm,
+                location,
+                petal_color)|&gt;
   na.omit()
 link &lt;- "https://raw.githubusercontent.com/yanivjb/biostats-book-data/refs/heads/main/speciesXproductivity"
 bmass &lt;- read_csv(link)</code></pre></div>
@@ -129,15 +134,17 @@ lm(n.species ~ Biomass + taxon, bmass) |&gt; Anova()</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>bmass |&gt;
     ggplot(aes(x = Biomass, y = n.species, color = taxon)) +
     geom_point() +
-    labs(x = expression("Productivity (g " * cm^{-2} * "/15 days)"),
+    labs(x =
+           expression("Productivity (g " * cm^{-2} * "/15 days)"),
          y = "Number of species") +
     geom_smooth(method = "lm", formula = y ~ x + I(x^2)) +
     labs(title = "Linear + squared term")+
     facet_wrap(~taxon, ncol = 2, scales = "free_y")+
     theme(legend.position = "none")</code></pre></div>
 <h3>Does the relationship curve?</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code> lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass) |&gt; Anova()</code></pre></div>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(n.species ~ taxon + poly(Biomass ,2, raw = TRUE), bmass) |&gt; Anova()</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass) |&gt; Anova()</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(n.species ~ taxon + poly(Biomass ,2, raw = TRUE), bmass) |&gt;
+  Anova()</code></pre></div>
 </details>
 </section>
 <section id="try">

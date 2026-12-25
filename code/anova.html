@@ -34,17 +34,25 @@ plant_growth &lt;- PlantGrowth |&gt; mutate(group = case_when(group == "ctrl"~"c
 <p class="get"><b>The chapter&rsquo;s R code:</b> <a href="anova.R" download>Download anova.R</a></p>
 <details class="all-code"><summary>Look at the code</summary>
 <h3>Multiple tests make a liar of your p-value</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>comparisons &lt;- tibble(n_groups= 2:15)|&gt;
-    mutate(n_comparisons = choose(n_groups,2),
-           experiment_alpha = 1-.95^n_comparisons)
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>comparisons &lt;-
+  tibble(n_groups= 2:15)|&gt;
+  mutate(n_comparisons =
+           choose(n_groups,2),
+         experiment_alpha =
+           1-.95^n_comparisons)
 
-ggplot(comparisons, aes(x = n_groups,  y =experiment_alpha))+
+ggplot(comparisons,
+       aes(x = n_groups,
+           y =experiment_alpha))+
     geom_point()+
     geom_line(linetype = 3)+
-    labs(x = "# groups",
-         y = "P(≥ 1 false positive)", 
-         title ="The multiple testing problem")+
-    scale_x_continuous(breaks = seq(2,14,2))</code></pre></div>
+    labs(
+      x = "# groups",
+      y = "P(≥ 1 false positive)",
+      title =
+       "The multiple testing problem")+
+    scale_x_continuous(
+      breaks = seq(2,14,2))</code></pre></div>
 <h3>Setting up our linear model</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>hybrid_anova &lt;- lm(admix_proportion ~ site, data = clarkia_hz)</code></pre></div>
 <h3>Residuals</h3>
@@ -92,7 +100,10 @@ lm(biomass ~ group, data = plant_growth)</code></pre></div>
   mutate(ms_model =  ss_model / (n_groups - 1),
          ms_error =  ss_error / (n - n_groups),
          F_value   =  ms_model / ms_error,
-         p_value  = pf(F_value , n_groups - 1, n - n_groups, lower.tail = FALSE))</code></pre></div>
+         p_value  = pf(F_value ,
+                       n_groups - 1,
+                       n - n_groups,
+                       lower.tail = FALSE))</code></pre></div>
 <h3>aov() |&gt; summary()</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>aov(admix_proportion ~ site, data = clarkia_hz)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>aov(admix_proportion ~ site, data = clarkia_hz)|&gt;
@@ -120,7 +131,8 @@ games_howell_test(admix_proportion ~ site, data = clarkia_hz)</code></pre></div>
 hz_summary &lt;-clarkia_hz |&gt;
   group_by(site)|&gt;
   summarise(mean_admix_proportion = mean(admix_proportion ),
-            mean_plus_two_sd = mean_admix_proportion + 2*sd(admix_proportion))|&gt;
+            mean_plus_two_sd = mean_admix_proportion +
+                               2*sd(admix_proportion))|&gt;
   mutate(sig_group = case_when(site %in% c("SR","SM")~"a",
                                site %in% c("S22","S6")~"b"))
 

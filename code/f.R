@@ -35,15 +35,17 @@ sm_lm_augment <- augment(sm_lm) |>
 
 sm_lm_augment |>
   summarise(SS_model = sum((.fitted - grand_mean)^2),
-            SS_resid  = sum((.fitted - admix_proportion)^2),# OR alternatively
+            # OR alternatively
+            SS_resid  = sum((.fitted - admix_proportion)^2),
             other_SS_resid_calc = sum(.resid^2),
-            SS_total = sum((admix_proportion- grand_mean)^2), 
+            SS_total = sum((admix_proportion- grand_mean)^2),
             n = n(),
             n_groups = n_distinct(petal_color))
 
 # The aov() |> summary() pipeline ---------------------------------------
 
-admix_anova <- aov(admix_proportion ~ petal_color, data= clarkia_hz )
+admix_anova <- aov(admix_proportion ~ petal_color,
+                   data= clarkia_hz )
 
 summary(admix_anova)
 
@@ -61,7 +63,9 @@ lm(admix_proportion ~ petal_color, data= clarkia_hz ) |>
 
 # Comparing F and t -----------------------------------------------------
 
-t.test(admix_proportion ~ petal_color, data = clarkia_hz, var.equal=TRUE)
+t.test(admix_proportion ~ petal_color,
+       data = clarkia_hz,
+       var.equal=TRUE)
 
 lm(admix_proportion ~ petal_color, data = clarkia_hz) |>
   anova()

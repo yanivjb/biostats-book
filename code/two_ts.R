@@ -79,7 +79,7 @@ color_visit_summaries|>
     summarise(mean_diff  = diff(MEAN) |> abs(), 
               pooled_var = sum((N-1)*(VAR)) / (sum(N)-2),
               pooled_sd  = sqrt(pooled_var),
-              cohens_D   = mean_diff / pooled_sd)
+              cohens_d   = mean_diff / pooled_sd)
 
 # Not working? Install the effectsize package!
 
@@ -106,15 +106,21 @@ library(infer)
 
 # SUMMARIZE THE DATA
 raw_diff <- SR_visits %>%
-  specify(visits ~ petal_color) |>                 # response ~ explanatory
-  calculate(stat = "diff in means",                # difference in group means
+  # response ~ explanatory
+  specify(visits ~ petal_color) |>
+  # difference in group means
+  calculate(stat = "diff in means",
             order = c("pink", "white"))
 
 # BOOTSTRAP
+set.seed(1) # so you get the same resamples as me
 boot_SR_visits <-  SR_visits %>%
-  specify(visits ~ petal_color) |>                 # specify response ~ explanatory
-  generate(reps = 5000, type = "bootstrap") |>     # resample
-  calculate(stat = "diff in means",                # calculate difference in means
+  # specify response ~ explanatory
+  specify(visits ~ petal_color) |>
+  # resample
+  generate(reps = 50000, type = "bootstrap") |>
+  # calculate difference in means
+  calculate(stat = "diff in means",
             order = c("pink", "white"))
 
 # SUMMARIZE THE BOOTSTRAP
@@ -144,26 +150,33 @@ color_visit_summaries <- SR_visits |>
     summarise(mean_diff  = diff(MEAN) |> abs(), 
               pooled_var = sum((N-1)*(VAR)) / (sum(N)-2),
               pooled_sd  = sqrt(pooled_var),
-              cohens_D   = mean_diff / pooled_sd)
+              cohens_d   = mean_diff / pooled_sd)
 
 library(broom)
 
 bind_rows(
-  t.test(visits ~ petal_color, data = SR_visits, var.equal = TRUE)|> tidy(),
-  t.test(visits ~ petal_color, data = SR_visits, var.equal = FALSE)|> tidy()
+  t.test(visits ~ petal_color,
+         data = SR_visits,
+         var.equal = TRUE)|>
+    tidy(),
+  t.test(visits ~ petal_color,
+         data = SR_visits,
+         var.equal = FALSE)|>
+    tidy()
 )
 
 # Permutation test ------------------------------------------------------
 
 library(infer)
 raw_diff <- SR_visits %>%
-  specify(visits ~ petal_color) |>              # response ~ explanatory
-  calculate(stat = "diff in means",             # difference in group means
+  specify(visits ~ petal_color) |>    # response ~ explanatory
+  calculate(stat = "diff in means",   # difference in group means
             order = c("pink", "white"))
 
 # PERMUTE
+set.seed(12) # so you get the same shuffles as me
 perm_SR_visits <-  SR_visits %>%
-  specify(visits ~ petal_color) |>              # specify response ~ explanatory
+  specify(visits ~ petal_color) |> # specify response ~ explanatory
   hypothesize(null = "independence") |>
   generate(reps = 1000000, type = "permute") |>
   calculate(stat = "diff in means", order = c("pink", "white"))
@@ -181,4 +194,5 @@ pwr.t2n.test(d = 0.2,
     alternative = "two.sided")
 
 library(presize)
-prec_meandiff(delta = .2, sd1 = 1,  n1 = 270, r = 1)                                         |> as_tibble()
+prec_meandiff(delta = .2, sd1 = 1,  n1 = 270, r = 1) |>
+  as_tibble()

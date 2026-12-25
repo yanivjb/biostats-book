@@ -18,17 +18,32 @@
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 gc_rils &lt;- readr::read_csv(ril_link) |&gt;
     rename(visits = mean_visits)|&gt;
-    mutate(visited = ifelse(visits &gt; 0,"some_visits","no_visits")) |&gt;
-    dplyr::filter(location == "GC", !is.na(prop_hybrid), ! is.na(visits),!is.na(petal_color))|&gt;
+    mutate(visited = ifelse(visits &gt; 0,
+                            "some_visits",
+                            "no_visits")) |&gt;
+    dplyr::filter(location == "GC",
+                  !is.na(prop_hybrid),
+                  ! is.na(visits),
+                  !is.na(petal_color))|&gt;
     select(petal_color, visits, visited, prop_hybrid)
 ril_data &lt;- readr::read_csv(ril_link) |&gt;
-  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
-                                          .default = growth_rate),  
+  dplyr::mutate(growth_rate =
+                  case_when(growth_rate =="1.8O" ~ "1.80",
+                            .default = growth_rate),
                 growth_rate = as.numeric(growth_rate),
                 visited = mean_visits &gt; 0)
 gc_rils &lt;- ril_data |&gt;
-  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))|&gt;
-  select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm,visited )|&gt;
+  filter(location == "GC",
+         !is.na(prop_hybrid),
+         ! is.na(mean_visits))|&gt;
+  select(petal_color,
+         petal_area_mm,
+         num_hybrid,
+         offspring_genotyped,
+         prop_hybrid,
+         mean_visits ,
+         asd_mm,
+         visited )|&gt;
   mutate(log10_petal_area_mm = log10(petal_area_mm))
 ril_data &lt;- readr::read_csv(ril_link)
 pink_sr_rils &lt;- ril_data |&gt;
@@ -101,13 +116,14 @@ pink_sr_rils &lt;- ril_data |&gt;
   dplyr::filter(!is.na(log10_petal_area_mm))  |&gt;
   dplyr::filter(!is.na(prop_hybrid))          |&gt;
   summarise(r = cov(log10_petal_area_mm, prop_hybrid) /
-                   ## -- Divide by product of standard deviations -- ##
+              ## -- Divide by product of standard deviations -- ##
                    (sd(log10_petal_area_mm) * sd(prop_hybrid)))</code></pre></div>
 <h3>Two categorical variables</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyr) # for "uncount"
 library(dplyr)
 library(janitor)
 library(ggplot2)
+set.seed(1) # so you get the same row order as me
 titanic_first_class_adults &lt;- Titanic["1st",,,]  |&gt;
     data.frame()                                 |&gt; 
     filter(Age == "Adult")                       |&gt; 
@@ -116,7 +132,8 @@ titanic_first_class_adults &lt;- Titanic["1st",,,]  |&gt;
   slice_sample(prop = 1)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>titanic_first_class_adults                                      |&gt;
   # turn sex and survival into new, logical columns
-  mutate(   female     = Sex == "Female", lived = Survived == "Yes") |&gt;
+  mutate(   female     = Sex == "Female",
+         lived = Survived == "Yes") |&gt;
   summarise(sample_cov = cov(female, lived),
             sample_cor = cor(female, lived))</code></pre></div>
 <h3>Two continuous variables</h3>
@@ -158,7 +175,7 @@ pink_sr_rils |&gt;
 <h2>Resources</h2>
 <p><strong>Other web resources:</strong></p>
 <ul>
-<li><p><a href="https://tinystats.github.io/teacups-giraffes-and-statistics/05_correlation.html">Covariance and correlation from teacups giraffes</a>: This is awesome. I love this book I wish they wrote more of it.</p></li>
+<li><p><a href="https://tinystats.github.io/teacups-giraffes-and-statistics/05_correlation.html">Covariance and correlation from teacups giraffes</a>: This is awesome.</p></li>
 <li><p><a href="https://elevanth.org/blog/2021/06/15/regression-fire-and-dangerous-things-1-3/">Regression, Fire, and Dangerous Things (1/3)</a>: A fantastic essay about challenges in going from correlation to causation.<br />
 </p></li>
 <li><p><a href="https://www.tylervigen.com/spurious-correlations">Spurious correlations</a>: A humorous collection of weird correlations from the world.<br />

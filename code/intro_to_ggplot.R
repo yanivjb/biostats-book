@@ -82,7 +82,7 @@ ggsave("ril_visit_hist.pdf", plot = my_plot,  width = 6, height = 4)
 
 # Unscroll for code to access the ril_data and gc_sr_rils datasets for this section ----
 
-# Be sure the readt, dplyr, and ggplot2 packages are installed
+# Be sure the readr, dplyr, and ggplot2 packages are installed
 library(readr)
 library(dplyr)
 library(ggplot2)

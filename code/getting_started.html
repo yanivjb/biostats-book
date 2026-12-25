@@ -31,7 +31,8 @@ c(8, 1, 2)
 seq(from=-1, to=11, by=3)</code></pre></div>
 <h3>Using vectors</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>range(x = c(1, 2, 3, 2))</code></pre></div>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>mean(x = c(1, 2, 3, 2)) # Taking the mean number of flowers per plant.</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Taking the mean number of flowers per plant.
+mean(x = c(1, 2, 3, 2))</code></pre></div>
 <h3>Mathematical operations</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Multiplying a vector of flower numbers 
 # by a constant petal number 
@@ -48,10 +49,10 @@ c(3, 0.5, 1, 1) * c(1, 2, 3, 2)   </code></pre></div>
 num_flowers       &lt;- c(1,   2, 3, 2)
 seeds_per_flower  &lt;- c(3, 0.5, 1, 1)</code></pre></div>
 <h3>Math on assigned variables</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>num_flowers        * seeds_per_flower          # total seeds (for each plant)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>num_flowers       * seeds_per_flower # total seeds (for each plant)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>total_seeds &lt;- num_flowers        * seeds_per_flower  </code></pre></div>
 <h3>Applying functions</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>sum(num_flowers    * seeds_per_flower)         # total seeds (overall)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>sum(num_flowers    * seeds_per_flower)   # total seeds (overall)</code></pre></div>
 <h3>Loading  packages</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>praise()</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(praise)

@@ -23,7 +23,7 @@ ril_data &lt;- readr::read_csv(ril_link) |&gt;
                 visited = mean_visits &gt; 0)
 gc_rils &lt;- ril_data |&gt;
   filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))
-gc_rils &lt;- gc_rils|&gt; 
+gc_rils &lt;- gc_rils|&gt;
   mutate(log10_petal_area_mm = log10(petal_area_mm))</code></pre></div>
 <p class="get"><b>The chapter&rsquo;s R code:</b> <a href="normal.R" download>Download normal.R</a></p>
 <details class="all-code"><summary>Look at the code</summary>
@@ -45,13 +45,15 @@ dnorm(x     =  value,
   geom_qq_line()+
   labs(x = "Theoretical quantiles",
        y = "Observed petal area",
-       title = "Normal QQ plot of petal area among parviflora RILs")</code></pre></div>
+       title =
+         "Normal QQ plot of petal area among parviflora RILs")</code></pre></div>
 <h3>Transformation example: The log transformation</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Transform
 gc_rils &lt;-gc_rils |&gt;
     mutate(log10_petal_area = log10(petal_area_mm))</code></pre></div>
 <h3>Simple Simulation with rnorm()</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>normal_sim &lt;- tibble(x = rnorm(mean = 1.78, sd = 0.1, n = 1000) )
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>set.seed(1) # so you get the same random numbers as me
+normal_sim &lt;- tibble(x = rnorm(mean = 1.78, sd = 0.1, n = 1000) )
 
 normal_sim |&gt;
   mutate(within_sd = x &gt; 1.68 &amp; x &lt; 1.88) |&gt;
@@ -62,6 +64,7 @@ sigma            &lt;- 1
 sample_size      &lt;- 9 
 n_samples        &lt;- 100000
 
+set.seed(1) # so you get the same random numbers as me
 normal_sampling_sim &lt;- tibble(
   x = rnorm(mean = mu, sd = sigma, n = sample_size * n_samples),
   group = rep(1:n_samples, each = sample_size)
@@ -75,8 +78,9 @@ sample_means &lt;- normal_sampling_sim |&gt;
 <h3>Multiple samples from a normal within a range</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>se    &lt;- sigma / sqrt(sample_size)
 
-sample_means |&gt; 
-  mutate(within_one_se     = mean_x &gt; mu - se &amp;    mean_x &lt; mu + se) |&gt;
+sample_means |&gt;
+  mutate(within_one_se     = mean_x &gt; mu - se &amp;
+                             mean_x &lt; mu + se) |&gt;
   summarise(prop_within_se = mean(within_one_se))</code></pre></div>
 </details>
 </section>

@@ -8,13 +8,23 @@ library(tidyverse)
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 gc_rils <- readr::read_csv(ril_link) |>
     rename(visits = mean_visits)|>
-    mutate(visited = ifelse(visits > 0,"some_visits","no_visits")) |>
-    dplyr::filter(location == "GC", !is.na(prop_hybrid), ! is.na(visits),!is.na(petal_color))|>
+    mutate(visited = ifelse(visits > 0,
+                            "some_visits",
+                            "no_visits")) |>
+    dplyr::filter(location == "GC",
+                  !is.na(prop_hybrid),
+                  ! is.na(visits),
+                  !is.na(petal_color))|>
     select(petal_color, visits, visited, prop_hybrid)
 ril_data <- readr::read_csv(ril_link)
 pink_gc_rils <- ril_data |>
-  dplyr::filter(location == "GC",  petal_color == "pink", !is.na(petal_area_mm), !is.na(mean_visits))|>
-  mutate(visited = ifelse(mean_visits > 0,"some_visits","no_visits")) |>
+  dplyr::filter(location == "GC",
+                petal_color == "pink",
+                !is.na(petal_area_mm),
+                !is.na(mean_visits))|>
+  mutate(visited = ifelse(mean_visits > 0,
+                          "some_visits",
+                          "no_visits")) |>
   select( petal_area_mm,  visited)
 
 # Associations: Part I --------------------------------------------------
@@ -100,7 +110,7 @@ gc_rils                                                          |>
 # Ratio of conditional means 
 0.375 / 0.076
 
-# Summarizing associations: Cohen's D -----------------------------------
+# Summarizing associations: Cohen's d -----------------------------------
 
 each_var <- gc_rils                                              |>
   filter(!is.na(prop_hybrid))                                    |>
@@ -114,7 +124,7 @@ each_var |>
                                                    sum(n_minus_1),
             pooled_sd  = sqrt(pooled_var),
             difference = diff(mean_prop_hybrid), 
-            Cohens_D   = abs(difference)  / pooled_sd )
+            cohens_d   = abs(difference)  / pooled_sd )
 
 library(effectsize)
 cohens_d(prop_hybrid ~ visited, data = gc_rils)
@@ -152,6 +162,7 @@ library(tidyr) # for "uncount"
 library(dplyr)
 library(janitor)
 library(ggplot2)
+set.seed(1) # so you get the same row order as me
 titanic_first_class_adults <- Titanic["1st",,,]  |>
     data.frame()                                 |> 
     filter(Age == "Adult")                       |> 
@@ -197,7 +208,8 @@ titanic_first_class_adults_counts |>
 
 # finding conditional proportions
 titanic_first_class_adults_counts                        |>
-  pivot_wider(names_from = Survived, values_from = Freq) |> #make it wide
+  #make it wide
+  pivot_wider(names_from = Survived, values_from = Freq) |>
   # now were back to the previous version after tabyl
   mutate(n_tot =  No + Yes)                    |>
   mutate(prop_survived =  Yes / n_tot)         |>
@@ -207,11 +219,16 @@ titanic_first_class_adults_counts                        |>
 
 library(readr)
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
-ril_data <- readr::read_csv(ril_link) 
+ril_data <- readr::read_csv(ril_link)
 
 pink_gc_rils <- ril_data |>
-  dplyr::filter(location == "GC",  petal_color == "pink", !is.na(petal_area_mm), !is.na(mean_visits))|>
-  mutate(visited = ifelse(mean_visits > 0,"some_visits","no_visits")) |>
+  dplyr::filter(location == "GC",
+                petal_color == "pink",
+                !is.na(petal_area_mm),
+                !is.na(mean_visits))|>
+  mutate(visited = ifelse(mean_visits > 0,
+                          "some_visits",
+                          "no_visits")) |>
   select( petal_area_mm,  visited)
 
 library(effectsize)
@@ -231,4 +248,6 @@ pink_gc_rils |>
     summarise(mean_petal_area = mean(petal_area_mm))
 
 library(effectsize)
-cohens_d(petal_area_mm ~ visited, data = pink_gc_rils,reference = "no_visits" )
+cohens_d(petal_area_mm ~ visited,
+         data = pink_gc_rils,
+         reference = "no_visits" )

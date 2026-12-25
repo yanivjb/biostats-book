@@ -148,7 +148,7 @@ prop_xanANDxanChloro
 What is the covariance between being a *xantiana* plant and having a *xantiana* chloroplast?  **Hint:** remember [Bessel's correction](https://en.wikipedia.org/wiki/Bessel%27s_correction). `#blank`{=typst} (Include three digits past the decimal).
 
 
-**Q9 SETUP** Consider the plots below for the next few questions: 
+**Q7-Q10 SETUP** Consider the plots below for the next few questions: 
 
 ```{r}
 #| fig-width: 4.8
@@ -164,6 +164,7 @@ library(tidyr)
 library(ggforce)
 source("../../_common.R") 
 source("../../_plot_style.R")
+set.seed(2501) # with these numbers the answers to Q7-Q10 are right
 bind_rows(
   tibble(x = rnorm(50, mean = 12, sd = 4))|>
     mutate( y = rnorm(50, x^4,sd = 120)/1e4,

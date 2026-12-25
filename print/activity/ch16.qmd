@@ -160,7 +160,8 @@ The R code below loads the data. It is meant to be loaded onto this console belo
 ```{r}
 #| message: false
 #| warning: false
-library(dplyr);    library(readr);  library(ggplot2);   library(janitor)
+library(dplyr);    library(readr)
+library(ggplot2);   library(janitor)
 frog_link <- "https://raw.githubusercontent.com/ybrandvain/biostat/master/data/Swierk_Langkilde_BEHECO_1.csv"
 frogs <- read_csv(frog_link) |>
   clean_names()
@@ -287,20 +288,20 @@ E.  Can you repeat the question?
 
 
 
-A.  Not worth reporting (Cohen's D is less than 0.01)
-B.  Tiny	(Cohen's D is between 0.01 and 0.20)
-C.  Small	(Cohen's D is between 0.20 and 0.50)
-D.  Medium	(Cohen's D is between 0.50 and 0.80)
-E.  Large	(Cohen's D is between 0.80 and 1.20)
-F.  Very large	(Cohen's D is between 1.20 and 2.00)
-G.  Huge	(Cohen's D is greater than 2.00)
+A.  Not worth reporting (Cohen's d is less than 0.01)
+B.  Tiny	(Cohen's d is between 0.01 and 0.20)
+C.  Small	(Cohen's d is between 0.20 and 0.50)
+D.  Medium	(Cohen's d is between 0.50 and 0.80)
+E.  Large	(Cohen's d is between 0.80 and 1.20)
+F.  Very large	(Cohen's d is between 1.20 and 2.00)
+G.  Huge	(Cohen's d is greater than 2.00)
 
 
 
 
 
 
-**Q6.**  From this Cohen's D value, we conclude that:
+**Q6.**  From this Cohen's d value, we conclude that:
 
 
 A.  We should reject the null hypothesis
@@ -381,7 +382,7 @@ C.  Can't tell you without the degrees of freedom.
 
 A.  TRUE
 B.  FALSE
-C.  I dont know
+C.  I don't know
 
 
 

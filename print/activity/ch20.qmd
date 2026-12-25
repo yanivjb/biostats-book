@@ -110,6 +110,7 @@ Here are two ways of plotting petal length as a function of sepal length and spe
 #| out-width: "3.8in"
 #| dev: svglite
 #| echo: false
+#| message: false
 #| label: fig-iris-multiple-summary
 #| fig-cap: "Petal length as a function of sepal length and species in iris. The two plots show the same data but with different models."
 #| fig-alt: "Scatterplot of iris petal length  against sepal length, colored by species. Fitted lines are shown for each species with the lines being somewhat different in A (different slopes), and B (same slopes)."
@@ -237,7 +238,9 @@ species_means
 ```
 
 ```{r}
-emmeans::contrast(species_means, method = "pairwise", adjust = "tukey")
+emmeans::contrast(species_means,
+                  method = "pairwise",
+                  adjust = "tukey")
 ```
 
 

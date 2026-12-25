@@ -90,7 +90,7 @@ C.  A statement explaining that in the  date collected column, empty means same 
 
 
 
-**Q3)** How do you read data from a Excel sheet, called *raw_data* in an Excel filed named *bird_data.xlsx* located  inside the R project  you are working in?
+**Q3)** How do you read data from an Excel sheet, called *raw_data* in an Excel file named *bird_data.xlsx* located  inside the R project  you are working in?
 
 A.  You cannot load excel files into R. You must save it as a csv, and read it in with <code>read_csv()</code>.
 B.  Assuming the readxl package is installed and loaded, type <code>read_xlsx(path = "bird_data.xlsx", sheet = "raw_data")</code>.
@@ -102,7 +102,7 @@ C.  While you can read excel into R, you cannot specify the sheet.
 
 A.  Specify the working directory with <code>setwd()</code>
 B.  Show the packages installed with <code>install.packages()</code>
-C.  Restart R once your done, and rerun your script to see if it works
+C.  Restart R once you're done, and rerun your script to see if it works
 
 
 
@@ -157,6 +157,8 @@ The [code in the previous section](https://yanivjb.github.io/biostats-book/book_
 library(dplyr)
 library(readr)
 library(janitor)
+
+diabetes <- read_csv("https://yanivjb.github.io/biostats-book/datasets/diabetes.csv")
 ```
 
 
@@ -196,7 +198,7 @@ D.  I used the View function
 
 A.  Setting this working directory.
 B.  Loading data from an absolute path, not a relative path.
-C.  Neglecting to load libraies.
+C.  Neglecting to load libraries.
 D.  Using the View function
 
 

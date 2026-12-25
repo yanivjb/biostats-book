@@ -29,8 +29,9 @@ library(readxl)
 
 path     <- "https://github.com/yanivjb/biostats-book-data/raw/refs/heads/main/clarkia_rils.xlsx"
 
-
-ril_data <- read_excel(path)
+# Download the file, and then open it
+download.file(path, "clarkia_rils.xlsx", mode = "wb")
+ril_data <- read_excel("clarkia_rils.xlsx")
 
 # Loading data from your computer ---------------------------------------
 

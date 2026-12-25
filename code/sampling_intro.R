@@ -6,9 +6,14 @@
 library(tidyverse)
 
 hz_pheno_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_hz_phenotypes.csv"
-saw_hz_pop <- read_csv(hz_pheno_link)|> 
+saw_hz_pop <- read_csv(hz_pheno_link)|>
   filter(site == "SAW") |>
-  select(id,subspecies, node, protandry = avg_protandry, herkogamy = avg_herkogamy, petal_area = avg_petal_area)|>
+  select(id,
+         subspecies,
+         node,
+         protandry = avg_protandry,
+         herkogamy = avg_herkogamy,
+         petal_area = avg_petal_area)|>
   mutate(petal_area = round(petal_area, digits = 2))
 
 # Random sampling example -----------------------------------------------

@@ -57,7 +57,7 @@ source("../../_plot_style.R")
 **Q1)** Under the null hypothesis that both groups come from the same population, the expected value of $F$ is
 
 A.  0
-B.  1
+B.  Close to 1
 C.  It depends on the degrees of freedom
 
 
@@ -150,9 +150,12 @@ C.  SS_C
 hz_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/zones_df_admix_weight_cutoff0.9_gps_dist2het_phenos_excl_GC.csv"
 
 
-clarkia_s22_hz <- read_csv(hz_link)|> 
+clarkia_s22_hz <- read_csv(hz_link)|>
   rename(admix_proportion = `cutoff0.9`) |>
-  filter(!is.na(admix_proportion), !is.na(petal_color), subsp=="P", site == "S22")|>
+  filter(!is.na(admix_proportion),
+         !is.na(petal_color),
+         subsp=="P",
+         site == "S22")|>
   clean_names() |>
   mutate(tmp = as.numeric(factor(petal_color)) + admix_proportion,
          id = as.factor(id),
@@ -302,7 +305,7 @@ D.  We can’t say for sure.
 
 
 
-**Q15)**  From this output and your answer to question eight ("What's the difference in mean admixture proportion by petal color"), Cohen's D is
+**Q15)**  From this output and your answer to question eight ("What's the difference in mean admixture proportion by petal color"), Cohen's d is
 
 A.  Not worth reporting (< 0.01)
 B.  Tiny (0.01 – 0.20)

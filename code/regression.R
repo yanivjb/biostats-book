@@ -10,11 +10,16 @@ library(broom)
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 gc_rils <- readr::read_csv(ril_link) |>
   dplyr::mutate(visited = mean_visits > 0) |>
-  filter(location == "GC", !is.na(prop_hybrid), ! is.na(petal_area_mm))|>
+  filter(location == "GC",
+         !is.na(prop_hybrid),
+         ! is.na(petal_area_mm))|>
   dplyr::select(ril, location, prop_hybrid, petal_area_mm)|>
-  mutate(petal_area_quartile = cut( petal_area_mm,
-                                    breaks = quantile(petal_area_mm, probs = seq(0, 1, 0.25), na.rm = TRUE),
-                                    include.lowest = TRUE))
+  mutate(petal_area_quartile =
+           cut(petal_area_mm,
+               breaks = quantile(petal_area_mm,
+                                 probs = seq(0, 1, 0.25),
+                                 na.rm = TRUE),
+               include.lowest = TRUE))
 shoe_link <- "https://raw.githubusercontent.com/yanivjb/biostats-book-data/refs/heads/main/foot.txt"
 shoe_data <- read.delim(shoe_link)
 set.seed(11)
@@ -47,12 +52,15 @@ gc_rils |>
 
 # The correlation as the standardized regression coefficient ------------
 
-gc_rils |> 
-  mutate(Z_petal  = (petal_area_mm - mean(petal_area_mm))/ sd(petal_area_mm),
-         Z_hybrid = (prop_hybrid - mean(prop_hybrid))/ sd(prop_hybrid))|>
+gc_rils |>
+  mutate(Z_petal  = (petal_area_mm - mean(petal_area_mm))/
+                    sd(petal_area_mm),
+         Z_hybrid = (prop_hybrid - mean(prop_hybrid))/
+                    sd(prop_hybrid))|>
   summarise(standardized_covariance  = cov(Z_petal,  Z_hybrid),
             standardized_correlation = cor(Z_petal,  Z_hybrid),
-            standardized_slope       = standardized_covariance / var(Z_petal))
+            standardized_slope       = standardized_covariance /
+                                       var(Z_petal))
 
 # Linear regression in R ------------------------------------------------
 
@@ -81,9 +89,10 @@ ggplot(augmented_hybrid_lm,  aes(x = .fitted, y = .resid)) +
 # Evaluating homoscedasticity with the Scale-Location plot --------------
 
 # Code for Scale-Location plot
-ggplot(augmented_hybrid_lm,  aes(x = .fitted, y = sqrt(abs(.std.resid)))) +
+ggplot(augmented_hybrid_lm,
+       aes(x = .fitted, y = sqrt(abs(.std.resid)))) +
   geom_point()+
-  geom_smooth(se = FALSE) 
+  geom_smooth(se = FALSE)
 
 # Evaluating normality of residuals with a QQ plot ----------------------
 
@@ -111,7 +120,8 @@ augmented_hybrid_lm |>
               n        = n(),
               df_error = n - 2,
               crit_t   = abs(qt(0.05/2, df_error)),
-              SE_b     = (1/sqrt(n-2))*(sd(.resid)/sd(petal_area_mm)) ,
+              SE_b     = (1/sqrt(n-2))*
+                         (sd(.resid)/sd(petal_area_mm)) ,
               lower_95 = slope - crit_t * SE_b,
               upper_95 = slope + crit_t * SE_b)
 
@@ -125,7 +135,8 @@ augmented_hybrid_lm |>
               s_e   = sd(.resid),
               s_x   = sd(petal_area_mm),
               x_bar = mean(petal_area_mm),
-              SE_a  = (s_e/sqrt(n-2)) *sqrt( (n-1)/n + (x_bar/s_x)^2),
+              SE_a  = (s_e/sqrt(n-2)) *
+                      sqrt( (n-1)/n + (x_bar/s_x)^2),
               lower_95 = intercept - crit_t * SE_a,
               upper_95 = intercept + crit_t * SE_a)|>
   dplyr::select(-s_e, -s_x, -x_bar)
@@ -141,6 +152,7 @@ summary(hybrid_lm)
 # Bootstrap-based uncertainty -------------------------------------------
 
 library(infer)
+set.seed(1) # so you get the same resamples as me
 boot_regression <- gc_rils |>
   specify(prop_hybrid ~ petal_area_mm) |>
   generate(reps = 10000, type = "bootstrap") |>
@@ -159,12 +171,14 @@ slope     <- coef(hybrid_lm)["petal_area_mm"]
 
 hybrid_lm                                                     |>
   augment()                                                   |>
-  summarise(slope        = slope, 
+  summarise(slope        = slope,
             se_numerator = (sd(.resid) / sd(petal_area_mm) ),
-            se           = se_numerator / (sqrt(n()-2)) , 
+            se           = se_numerator / (sqrt(n()-2)) ,
             abs_t        = abs(slope / se),
             df           = n() - 2,
-            p            = 2 * pt(abs_t, df = df, lower.tail = FALSE))
+            p            = 2 * pt(abs_t,
+                                  df = df,
+                                  lower.tail = FALSE))
 
 # Interpreting R's output -----------------------------------------------
 
@@ -201,6 +215,7 @@ anova(hybrid_lm) |>
 # Permutation based NHST ------------------------------------------------
 
 library(infer)
+set.seed(7) # so you get the same shuffles as me
 perm_dist <- gc_rils|>
     specify(prop_hybrid ~ petal_area_mm) |> 
     hypothesize(null = "independence") |>
@@ -231,15 +246,21 @@ library(plotly)
 library(dplyr)
 
 shoe_link <- "https://raw.githubusercontent.com/yanivjb/biostats-book-data/refs/heads/main/foot.txt"
-shoe_data <- read.delim(shoe_link) # I use read_delim instead of read_csv because it's a .txt file, not a .csv
-shoe_lm <- lm( height ~ foot , data = shoe_data) 
-augmented_shoe <- augment(shoe_lm)  |> 
+# I use read_delim instead of read_csv
+# because it's a .txt file, not a .csv
+shoe_data <- read.delim(shoe_link)
+shoe_lm <- lm( height ~ foot , data = shoe_data)
+augmented_shoe <- augment(shoe_lm)  |>
   mutate(sample_id = 1:n())|>
   mutate_all(round, digits = 3)
 
 shoe_plot <- augmented_shoe |>
-  ggplot(aes(x = foot, y = height,   ID = sample_id, Leverage = .hat, 
-             Std_Resid = .std.resid, Influence = .cooksd))+
+  ggplot(aes(x = foot,
+             y = height,
+             ID = sample_id,
+             Leverage = .hat,
+             Std_Resid = .std.resid,
+             Influence = .cooksd))+
   geom_point() +
   geom_smooth(method = "lm")
 
@@ -281,6 +302,7 @@ par(mfrow = c(1, 1)) # reset layout
 
 # Bootstrap based Uncertainty -------------------------------------------
 
+set.seed(1) # so you get the same resamples as me
 boot_dist <- gc_rils |>
   specify(prop_hybrid ~ petal_area_mm) |> 
   generate(reps = 10000, type = "bootstrap") |>
@@ -292,6 +314,7 @@ boot_dist |>
 # Permutation based NHST ------------------------------------------------
 
 library(infer)
+set.seed(1) # so you get the same shuffles as me
 perm_dist <- gc_rils |>
   specify(prop_hybrid ~ petal_area_mm) |>
   hypothesize(null = "independence") |>

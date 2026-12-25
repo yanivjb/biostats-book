@@ -19,10 +19,18 @@ library(infer)
 
 frog_link &lt;-"https://raw.githubusercontent.com/ybrandvain/biostat/master/data/Swierk_Langkilde_BEHECO_1.csv"
 frogs &lt;- read_csv(frog_link)|&gt;
-  dplyr::select(year, pond, treatment,hatched.eggs, 
-                total.eggs, num.metamorphosed,field.survival.num) |&gt;
-  mutate_at(.vars = c("hatched.eggs", "total.eggs", 
-                      "num.metamorphosed" , "field.survival.num"), 
+  dplyr::select(year,
+                pond,
+                treatment,
+                hatched.eggs,
+                total.eggs,
+                num.metamorphosed,
+                field.survival.num) |&gt;
+  mutate_at(.vars =
+              c("hatched.eggs",
+                "total.eggs",
+                "num.metamorphosed" ,
+                "field.survival.num"),
             as.numeric)</code></pre></div>
 <p class="get"><b>The chapter&rsquo;s R code:</b> <a href="shuffling.R" download>Download shuffling.R</a></p>
 <details class="all-code"><summary>Look at the code</summary>
@@ -35,9 +43,11 @@ frogs &lt;- read_csv(frog_link)|&gt;
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
 frogs |&gt;
     specify(hatched.eggs ~ treatment) |&gt;
-    calculate(stat = "diff in means", order = c("preferred","nonpreferred"))</code></pre></div>
+    calculate(stat = "diff in means",
+              order = c("preferred","nonpreferred"))</code></pre></div>
 <h3>Bootstrap to estimate the difference in means</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
+set.seed(1) # so you get the same resamples as me
 ci_preferred &lt;- frogs |&gt;
     filter(treatment == "preferred")|&gt;
     specify(response = hatched.eggs) |&gt;
@@ -55,29 +65,35 @@ ci_nonpreferred &lt;- frogs |&gt;
 ci_diff &lt;- frogs |&gt;
     specify(hatched.eggs ~ treatment) |&gt;
     generate(reps = 5000, type = "bootstrap") |&gt;
-    calculate(stat = "diff in means", order = c("preferred","nonpreferred"))|&gt;
+    calculate(stat = "diff in means",
+              order = c("preferred","nonpreferred"))|&gt;
     get_ci()
 
 kable(bind_rows(ci_preferred,ci_nonpreferred,ci_diff)|&gt;
         mutate_all(round)|&gt;
-        mutate(type = c("preferred","nonpreferred","difference in means")))</code></pre></div>
+        mutate(type = c("preferred","nonpreferred",
+                        "difference in means")))</code></pre></div>
 <h3>Permuting once</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>set.seed(1) # so you get the same shuffle as me
 one_perm &lt;- frogs |&gt;
   specify(hatched.eggs ~ treatment)   |&gt;
   hypothesize(null = "independence")  |&gt;
   generate(reps = 1, type = "permute")</code></pre></div>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>one_perm |&gt; 
-  calculate(stat = "diff in means", order = c("preferred","nonpreferred"))</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>one_perm |&gt;
+  calculate(stat = "diff in means",
+            order = c("preferred","nonpreferred"))</code></pre></div>
 <h3>The permuted (null) distribution</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>set.seed(1) # so you get the same shuffles as me
 many_perms &lt;- frogs |&gt;
   specify(hatched.eggs ~ treatment)   |&gt;
   hypothesize(null = "independence")  |&gt;
   generate(reps = 5000, type = "permute")|&gt;
-  calculate(stat = "diff in means", order = c("preferred","nonpreferred"))</code></pre></div>
+  calculate(stat = "diff in means",
+            order = c("preferred","nonpreferred"))</code></pre></div>
 <h3>The p-value</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>get_p_value(x = many_perms, obs_stat = -68.82, direction = "two-sided")</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>get_p_value(x = many_perms,
+            obs_stat = -68.82,
+            direction = "two-sided")</code></pre></div>
 <h3>The problem of nonindependence</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(janitor)
 frogs |&gt;
@@ -86,43 +102,56 @@ frogs |&gt;
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(dplyr)
 library(tidyr)
 # This code creates the structured null distribution.
-# It's an advanced example; the goal is to understand the logical steps,
+# It's an advanced example; the goal is
+# to understand the logical steps,
 # not to memorize the specific syntax.
 
-# `replicate()` runs the code inside it many times (here, 1000 times).
-# We use `simplify = FALSE` so that each result is stored in a list.
+# `replicate()` runs the code inside it
+# many times (here, 1000 times).
+# We use `simplify = FALSE` so that each
+# result is stored in a list.
+set.seed(1) # so you get the same shuffles as me
 structured_perm &lt;- replicate(1000, simplify = FALSE, {
   # The code inside the curly braces is what gets repeated.
-  # For each repetition, it starts with the original 'frogs' dataset.
+  # For each repetition, it starts
+  # with the original 'frogs' dataset.
   frogs |&gt;
     # First, group the data by the blocking variable, 'year'.
     group_by(year) |&gt;
     # This is the key permutation step.
-    # `sample(treatment)` shuffles the treatment labels *within each year*.
+    # `sample(treatment)` shuffles the
+    # treatment labels *within each year*.
     # We store these newly shuffled labels in a new column.
     mutate(permuted_treatment = sample(treatment)) |&gt;
-    # Now that the labels are shuffled correctly, we can forget the  
-    # 'year' grouping and re-group the whole dataset by our new
-    # shuffled treatment labels to calculate the overall mean difference.
-    group_by(permuted_treatment) |&gt;
-    summarise(mean_hatched = mean(hatched.eggs, na.rm = TRUE)) |&gt;    # Calculate the mean number of eggs for each shuffled group.
-    # Change data from long to wide format, with separate columns for the 'preferred' and 'nonpreferred' means.
-    pivot_wider(names_from = permuted_treatment,values_from = mean_hatched) |&gt;
-    mutate(diff_in_means = preferred - nonpreferred)}) |&gt; # Calculate the difference in means for this single replicate.
-  bind_rows() # stacks all replicates into a single, clean data frame.</code></pre></div>
-<h3>Finding the p-value</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>permuted_mean      &lt;- summarise(structured_perm, mean(diff_in_means))|&gt;pull()
-observed_mean      &lt;- -68.8
-distance_from_null &lt;- abs(observed_mean  - permuted_mean)
-right_bound        &lt;- permuted_mean + distance_from_null
+    # Now that the labels are shuffled correctly, calculate the
+    # mean number of eggs for each shuffled group in each year.
+    group_by(year, permuted_treatment) |&gt;
+    summarise(mean_hatched = mean(hatched.eggs, na.rm = TRUE),
+              .groups = "drop") |&gt;
+    # Change data from long to wide format, with separate columns
+    # for the 'preferred' and 'nonpreferred' means.
+    pivot_wider(names_from = permuted_treatment,
+                values_from = mean_hatched) |&gt;
+    # Calculate the difference in means within each year,
+    # and average over years.
+    summarise(diff_in_means = mean(preferred - nonpreferred))}) |&gt;
+  # stacks all replicates into a single, clean data frame.
+  bind_rows()</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>observed_diff &lt;- frogs |&gt;
+  group_by(year, treatment) |&gt;
+  summarise(mean_hatched = mean(hatched.eggs, na.rm = TRUE),
+            .groups = "drop") |&gt;
+  pivot_wider(names_from = treatment,
+              values_from = mean_hatched) |&gt;
+  summarise(diff_in_means = mean(preferred - nonpreferred)) |&gt;
+  pull()
 
-structured_perm |&gt;
-  mutate(left_tail  = diff_in_means &lt; observed_mean,
-         right_tail = diff_in_means &gt; right_bound )|&gt;
-  summarise(prop_left_tail = mean(as.numeric(left_tail)),
-            prop_right_tail = mean(as.numeric(right_tail)),
-            p_value = prop_left_tail + prop_right_tail ) |&gt;
-  select(p_value)</code></pre></div>
+observed_diff</code></pre></div>
+<h3>Finding the p-value</h3>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>structured_perm |&gt;
+  mutate(as_or_more_extreme =
+           abs(diff_in_means) &gt;= abs(observed_diff)) |&gt;
+  summarise(p_value = mean(as_or_more_extreme))</code></pre></div>
 </details>
 </section>
 <section id="resources">

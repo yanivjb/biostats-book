@@ -205,7 +205,7 @@ adelie  |>
 ```
 
 
-**NOTE:** Here we find separate results for each species by analyzing different, tibbles each [`filter()`](https://dplyr.tidyverse.org/reference/filter.html)ed by a different species. In the next chapter we will see how to [`group_by()`](https://dplyr.tidyverse.org/reference/group_by.html) a categorical variable to smoothly group category specific summaries.
+**NOTE:** Here we find separate results for each species by analyzing different tibbles, each [`filter()`](https://dplyr.tidyverse.org/reference/filter.html)ed by a different species. In the next chapter we will see how to [`group_by()`](https://dplyr.tidyverse.org/reference/group_by.html) a categorical variable to get category specific summaries.
 
 
 

@@ -25,7 +25,8 @@ seq(from=-1, to=11, by=3)
 
 range(x = c(1, 2, 3, 2))
 
-mean(x = c(1, 2, 3, 2)) # Taking the mean number of flowers per plant.
+# Taking the mean number of flowers per plant.
+mean(x = c(1, 2, 3, 2))
 
 # Mathematical operations -----------------------------------------------
 
@@ -53,13 +54,13 @@ seeds_per_flower  <- c(3, 0.5, 1, 1)
 
 # Math on assigned variables --------------------------------------------
 
-num_flowers        * seeds_per_flower          # total seeds (for each plant)
+num_flowers       * seeds_per_flower # total seeds (for each plant)
 
 total_seeds <- num_flowers        * seeds_per_flower  
 
 # Applying functions ----------------------------------------------------
 
-sum(num_flowers    * seeds_per_flower)         # total seeds (overall)
+sum(num_flowers    * seeds_per_flower)   # total seeds (overall)
 
 # Loading  packages -----------------------------------------------------
 

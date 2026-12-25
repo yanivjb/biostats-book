@@ -8,13 +8,23 @@ library(broom)
 
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link) |>
-  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
-                                          .default = growth_rate),  
+  dplyr::mutate(growth_rate =
+                  case_when(growth_rate =="1.8O" ~ "1.80",
+                            .default = growth_rate),
                 growth_rate = as.numeric(growth_rate),
                 visited = mean_visits > 0)
 gc_rils <- ril_data |>
-  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))|>
-  select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm,visited )|>
+  filter(location == "GC",
+         !is.na(prop_hybrid),
+         ! is.na(mean_visits))|>
+  select(petal_color,
+         petal_area_mm,
+         num_hybrid,
+         offspring_genotyped,
+         prop_hybrid,
+         mean_visits ,
+         asd_mm,
+         visited )|>
   mutate(log10_petal_area_mm = log10(petal_area_mm))
 
 # The lm() function in R ------------------------------------------------
@@ -133,9 +143,10 @@ y_1_pred
 lm(prop_hybrid ~ petal_area_mm + petal_color, data = gc_rils)  |>
   augment()                                                    |>
   mutate(sq_resid=.resid^2)                                    |>
-  summarise(SS_resid = sum(sq_resid), 
+  summarise(SS_resid = sum(sq_resid),
             n        = n(),
-            sd_resid = sqrt(SS_resid / (n - 3))) # three parameters to estimate
+            # three parameters to estimate
+            sd_resid = sqrt(SS_resid / (n - 3)))
 
-lm(prop_hybrid ~ petal_area_mm + petal_color, data = gc_rils)         |>
+lm(prop_hybrid ~ petal_area_mm + petal_color, data = gc_rils) |>
   sigma()

@@ -88,7 +88,7 @@ mean(leaf_areas)                     # find mean
 
 * **a** and **d** are required for your code to work, so they must be included.    
 * **b) `class(x)`** checks the type of an object.   This is useful while exploring or debugging, but it is not required to reproduce the analysis. Scripts should focus on the steps needed to recreate results.
-* **c) `install.package("ggplot2")`** installs a package.  Installing packages is a one-time setup step, not part of a reproducible workflow.
+* **c) `install.packages("ggplot2")`** installs a package.  Installing packages is a one-time setup step, not part of a reproducible workflow.
 
 
 ```{=typst}
@@ -723,6 +723,7 @@ In this case we are sampling from a population with a known actual parameter!
 
 
 ```r
+set.seed(1) # so you get the same resamples as me
 wait_dist <-  faithful |>
     specify(response = waiting)           |>
     generate(reps = 5000, type = "bootstrap") |> 
@@ -912,11 +913,16 @@ Start with your pipeline from Q7, then:
 
 
 ```r
-adelie_torgersen                            |>     
-  specify( A ~ B)                           |> # Fill in with answers from above
-  generate(reps = 5000, type = "bootstrap") |> # Makes the bootstrap
-  calculate(stat = "C", order = c(D,E))     |> # Fill in with answers from above 
-  get_ci(level = 0.95, type = "percentile")    # Get CI (remember the question asks about the lower bound)
+set.seed(4)   # so you get the same replicates each time
+adelie_torgersen                            |>
+  # Fill in with answers from above
+  specify( A ~ B)                           |>
+  # Makes the bootstrap
+  generate(reps = 5000, type = "bootstrap") |>
+  # Fill in with answers from above
+  calculate(stat = "C", order = c(D,E))     |>
+  # Get CI (remember the question asks about the lower bound)
+  get_ci(level = 0.95, type = "percentile")
 ```
 
 
@@ -944,11 +950,12 @@ Start with your pipeline from Q8, then:
 
 
 ```r
-adelie_torgersen                            |>     
-  specify( A ~ B)                           |> 
-  hypothesize(null = "independence")        |> 
-  generate(reps = 5000, type = "permute")   |> 
-  calculate(stat = "C", order = c(D,E))     |> 
+set.seed(4)   # so you get the same shuffles each time
+adelie_torgersen                            |>
+  specify( A ~ B)                           |>
+  hypothesize(null = "independence")        |>
+  generate(reps = 5000, type = "permute")   |>
+  calculate(stat = "C", order = c(D,E))     |>
   get_p_value(obs_stat = 639, direction = "two-sided")
 ```
 
@@ -966,6 +973,8 @@ If you follow the link to [`get_p_value()`](https://infer.tidymodels.org/referen
 
 
 Though a true p-value of 0 is impossible, get_p_value() may return 0 in some cases. This is due to the simulation-based nature of the {infer} package; the output of this function is an approximation based on the number of reps chosen in the generate() step. When the observed statistic is very unlikely given the null hypothesis, and only a small number of reps have been generated to form a null distribution, it is possible that the observed statistic will be more extreme than every test statistic generated to form the null distribution, resulting in an approximate p-value of 0. **In this case, the true p-value is a small value likely less than 3/reps (based on a poisson approximation).**
+
+**Why 3?** None of the 5000 shuffles was as extreme as the data. When that happens in $n$ shuffles, you can be about 95% sure that P is below $3/n$.
 
 
 
@@ -1091,7 +1100,7 @@ This is the distinguishing prediction, not just a justification after the fact. 
 **Linear regression: Interpretation**
 
 
-**C1**&nbsp;0.3659
+**C1**&nbsp;0.366
 
 
 **C1** *How to solve this.*
@@ -1101,11 +1110,11 @@ This is the distinguishing prediction, not just a justification after the fact. 
 
 $$\hat{y_i} = a + b_1 \times x_1$$  
 
-- The intercept, $a$, equals -0.200.   
-- The slope, $b_1$, equals  0.005659.  
+- The intercept, $a$, equals -0.2078.   
+- The slope, $b_1$, equals  0.005738.  
 - The trait value, $x_1$, equals 100. 
 
-$$\hat{y_i} = -0.200 + 0.005659 \times 100 = 0.3659$$
+$$\hat{y_i} = -0.2078 + 0.005738 \times 100 = 0.3660$$
 
 
 **Linear regression: Residuals**
@@ -1125,15 +1134,15 @@ $$\hat{y_i} = -0.200 + 0.005659 \times 100 = 0.3659$$
 **Math Approach:** As above, let's visually approximate the petal area of observation 3 as 51 mm. Plugging this visual estimate into our equation (with coefficients from our linear model):
 
 
-$$\hat{y}_{\text{petal area} \approx 50 mm} =-0.200077 + 0.005659 \times 51 = 0.088532$$
-$$e_3 = y_3 -  \hat{y} = 0.250 - 0.088532 = 0.161$$
+$$\hat{y}_{\text{petal area} \approx 50 mm} =-0.207834 + 0.005738 \times 51 = 0.084804$$
+$$e_3 = y_3 -  \hat{y} = 0.250 - 0.084804 = 0.165$$
 
 
 
 **Linear regression: Residuals with `lm()|>augment()` pipeline**
 
 
-**C3**&nbsp;0.157
+**C3**&nbsp;0.161
 
 
 **Practice questions**
@@ -1535,18 +1544,23 @@ In practice, it is very unlikely that two population means are exactly equal. Ev
 
 
 ```r
-#  Group the dataset by petal color, then calculate the mean admixture proportion for each group
-mean_admix_by_petal_color <- clarkia_s22_hz |> 
-  group_by(petal_color) |>                     # group data into pink vs white flowers
-  summarise(mean_admix = mean(admix_proportion))  # calculate mean admixture proportion per group
+#  Group the dataset by petal color, then calculate the mean
+#  admixture proportion for each group
+mean_admix_by_petal_color <- clarkia_s22_hz |>
+  # group data into pink vs white flowers
+  group_by(petal_color) |>
+  # calculate mean admixture proportion per group
+  summarise(mean_admix = mean(admix_proportion))
 
 
 mean_admix_by_petal_color #  View the resulting summary table
 
-#  Calculate the difference in mean admixture proportion between the two petal colors
-# `diff()` takes the second value minus the first value of `mean_admix`
+#  Calculate the difference in mean admixture
+#  proportion between the two petal colors
+# `diff()` takes the second value minus
+# the first value of `mean_admix`
 # (Order depends on how petal_color is sorted in the data!)
-mean_admix_by_petal_color |> 
+mean_admix_by_petal_color |>
   summarise(diff_admix = diff(mean_admix))
 ```
 
@@ -1564,10 +1578,10 @@ Recall:
 
 
 
-**Q15** *Equation for Cohen's D*
+**Q15** *Equation for Cohen's d*
 
 
-$$\text{Cohen's D} = \frac{\text{Difference in group means}}{\text{pooled standard deviation}}$$
+$$\text{Cohen's d} = \frac{\text{Difference in group means}}{\text{pooled standard deviation}}$$
 
 
 *Finding the pooled standard deviation*
@@ -1580,11 +1594,11 @@ With just two samples the mean squared error equals the pooled variance. So the 
 *Math*
 
 
-$$D = \frac{0.0199}{\sqrt{0.00031557}}$$   
+$$d = \frac{0.0199}{\sqrt{0.00031557}}$$   
 
-$$D = \frac{0.0199}{0.01776}$$     
+$$d = \frac{0.0199}{0.01776}$$     
 
-$$D = 1.12$$     
+$$d = 1.12$$     
 
 
 ```{=typst}

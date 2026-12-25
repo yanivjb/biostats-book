@@ -18,18 +18,32 @@
 
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data &lt;- readr::read_csv(ril_link) |&gt;
-  dplyr::mutate(growth_rate = case_when(growth_rate =="1.8O" ~ "1.80",
-                                          .default = growth_rate),  
+  dplyr::mutate(growth_rate =
+                  case_when(growth_rate =="1.8O" ~ "1.80",
+                            .default = growth_rate),
                 growth_rate = as.numeric(growth_rate),
                 visited = mean_visits &gt; 0)
 gc_rils &lt;- ril_data |&gt;
-  filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))|&gt;
-  select(petal_color, petal_area_mm, num_hybrid, offspring_genotyped, prop_hybrid, mean_visits , asd_mm )
+  filter(location == "GC",
+         !is.na(prop_hybrid),
+         ! is.na(mean_visits))|&gt;
+  select(petal_color,
+         petal_area_mm,
+         num_hybrid,
+         offspring_genotyped,
+         prop_hybrid,
+         mean_visits ,
+         asd_mm )
 ril_data &lt;- readr::read_csv(ril_link)
-gc_visits &lt;- ril_data            |&gt; 
-  select(location, mean_visits)  |&gt;   # Focus on two columns of interest
-  rename(visits = mean_visits)   |&gt;   # "mean visits" confuses me because it was mean per plant, so let's call it visits
-  filter(location == "GC",            # let's focus on plants at GC 
+gc_visits &lt;- ril_data           |&gt;
+  # Focus on two columns of interest
+  select(location, mean_visits) |&gt;
+  # "mean visits" confuses me because it was mean per plant,
+  # so let's call it visits
+  rename(visits = mean_visits)  |&gt;
+  # let's focus on plants at GC
+  filter(location == "GC",
+         # with non-na-visits
          !is.na(visits))</code></pre></div>
 <p class="get"><b>The chapter&rsquo;s R code:</b> <a href="univariate_summaries.R" download>Download univariate_summaries.R</a></p>
 <details class="all-code"><summary>Look at the code</summary>
@@ -88,7 +102,8 @@ gc_rils|&gt;
 gc_rils |&gt;
   filter(!is.na(petal_area_mm))|&gt;
   summarise(mean_petal_area = mean(petal_area_mm),
-            ss_petal_area = sum((petal_area_mm - mean_petal_area)^2),
+            ss_petal_area = sum((petal_area_mm -
+                                   mean_petal_area)^2),
             var_petal_area = ss_petal_area / (n()-1),
             sd_petal_area = sqrt(var_petal_area),
             CV_petal_area = sd_petal_area / mean_petal_area )</code></pre></div>
@@ -115,11 +130,16 @@ ril_data &lt;- readr::read_csv(ril_link)
 
 ###--------------------------
 ### Format data
-gc_visits &lt;- ril_data            |&gt; 
-  select(location, mean_visits)  |&gt;   # Focus on two columns of interest
-  rename(visits = mean_visits)   |&gt;   # "mean visits" confuses me because it was mean per plant, so let's call it visits
-  filter(location == "GC",            # let's focus on plants at GC 
-         !is.na(visits))                  # with non-na-visits
+gc_visits &lt;- ril_data           |&gt;
+  # Focus on two columns of interest
+  select(location, mean_visits) |&gt;
+  # "mean visits" confuses me because it was mean per plant,
+  # so let's call it visits
+  rename(visits = mean_visits)  |&gt;
+  # let's focus on plants at GC
+  filter(location == "GC",
+         # with non-na-visits
+         !is.na(visits))
 
 ###--------------------------
 ### Visualize before you summarize
@@ -130,9 +150,9 @@ ggplot(gc_visits, aes(x = location, y = visits))+
 # histogram
 ggplot(gc_visits, aes(x = visits))+
   geom_histogram(binwidth = 0.15, color = "white")</code></pre></div>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># The plots show highly right skewed data - most plants 
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># The plots show highly right skewed data - most plants
 #   receive zero or few visits, some receive many
-# I will continue with the standard run of summaries, 
+# I will continue with the standard run of summaries,
 #   but note, some are less appropriate for this shape
 
 ###--------------------------
@@ -140,15 +160,21 @@ ggplot(gc_visits, aes(x = visits))+
 
 ## Summarizing center
 gc_visits |&gt;
-  summarise(mean_visits   = mean(visits),                # Mean
-            median_visits = median(visits))              # Median
+  # Mean
+  summarise(mean_visits   = mean(visits),
+            # Median
+            median_visits = median(visits))
 
 ## Summarizing variability
 gc_visits |&gt;
-  summarise(iqr_visits    = IQR(visits),                 # Interquartile range
-            sd_visits     = sd(visits),                  # Standard deviation
-            var_visits    = var(visits),                 # Variance
-            coef_var_visits = sd(visits) / mean(visits)) # Coefficient of variation</code></pre></div>
+  # Interquartile range
+  summarise(iqr_visits    = IQR(visits),
+            # Standard deviation
+            sd_visits     = sd(visits),
+            # Variance
+            var_visits    = var(visits),
+            # Coefficient of variation
+            coef_var_visits = sd(visits) / mean(visits))</code></pre></div>
 </details>
 </section>
 <section id="watch">
@@ -167,12 +193,12 @@ gc_visits |&gt;
 </section>
 <section id="resources">
 <h2>Resources</h2>
-<p><strong>Fun”</strong></p>
+<p><strong>Fun</strong></p>
 <p>The Speed of Justice, According to Law &amp; Order <a href="https://open.spotify.com/episode/1TOfs1eCOvhKVgqfLXj4h9?si=pF4SrfN2SdSi1g3sLiaWOg">podcast</a>, <a href="https://regressiontothemeangirls.com/posts/03-law-and-order-timeline/">blogpost</a>. From <a href="https://regressiontothemeangirls.com/">Regression to the mean girls</a>. How many days does a case take on <em>Law &amp; Order</em>? They used the dates on the scene cards to find out.</p>
 <p><strong>Web resources:</strong></p>
 <ul>
 <li><p><a href="https://tinystats.github.io/teacups-giraffes-and-statistics/03_mean.html">Mean, Median, and Mode from teacups giraffes</a>: This is awesome. I love this book I wish they wrote more of it.</p></li>
-<li><p><a href="https://tinystats.github.io/teacups-giraffes-and-statistics/04_mean.html">Spread of the data from teacups giraffes</a>: This is awesome. I love this book I wish they wrote more of it.</p></li>
+<li><p><a href="https://tinystats.github.io/teacups-giraffes-and-statistics/04_mean.html">Spread of the data from teacups giraffes</a>: This is awesome.</p></li>
 </ul>
 <p><strong>R Recipes:</strong></p>
 <ul>
@@ -184,7 +210,7 @@ gc_visits |&gt;
 </ul>
 <p><strong>Videos:</strong></p>
 <ul>
-<li><p><a href="https://www.youtube.com/watch?v=fWvo1biJuYE">THINK OF MEAN MEDIAN MODE BALANCE</a>. Form the amazing Mr. <a href="https://www.youtube.com/watch?v=fWvo1biJuYE">MrNystrom</a>. Think of the mean as the point where the data balance.</p></li>
+<li><p><a href="https://www.youtube.com/watch?v=fWvo1biJuYE">THINK OF MEAN MEDIAN MODE BALANCE</a>. From the amazing Mr. <a href="https://www.youtube.com/watch?v=fWvo1biJuYE">Nystrom</a>. Think of the mean as the point where the data balance.</p></li>
 <li><p><a href="https://www.youtube.com/watch?v=mc-6-v2c4WM">Data summaries</a> from Calling Bullshit <span class="citation" data-cites="bergstrom2020">(Bergstrom &amp; West, 2020)</span>. Fun video to help with thinking about various summaries of center, and when to use which.</p></li>
 <li><p><a href="https://www.youtube.com/watch?v=bPFNxD3Yg6U">The shape of data</a> from crash course in statistics. What a distribution is, and what its shape tells you.</p></li>
 </ul>

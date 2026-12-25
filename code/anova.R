@@ -23,17 +23,25 @@ plant_growth <- PlantGrowth |> mutate(group = case_when(group == "ctrl"~"control
 
 # Multiple tests make a liar of your p-value ----------------------------
 
-comparisons <- tibble(n_groups= 2:15)|>
-    mutate(n_comparisons = choose(n_groups,2),
-           experiment_alpha = 1-.95^n_comparisons)
+comparisons <-
+  tibble(n_groups= 2:15)|>
+  mutate(n_comparisons =
+           choose(n_groups,2),
+         experiment_alpha =
+           1-.95^n_comparisons)
 
-ggplot(comparisons, aes(x = n_groups,  y =experiment_alpha))+
+ggplot(comparisons,
+       aes(x = n_groups,
+           y =experiment_alpha))+
     geom_point()+
     geom_line(linetype = 3)+
-    labs(x = "# groups",
-         y = "P(≥ 1 false positive)", 
-         title ="The multiple testing problem")+
-    scale_x_continuous(breaks = seq(2,14,2))
+    labs(
+      x = "# groups",
+      y = "P(≥ 1 false positive)",
+      title =
+       "The multiple testing problem")+
+    scale_x_continuous(
+      breaks = seq(2,14,2))
 
 # Setting up our linear model -------------------------------------------
 
@@ -97,7 +105,10 @@ anova_results <- ss_site_model |>
   mutate(ms_model =  ss_model / (n_groups - 1),
          ms_error =  ss_error / (n - n_groups),
          F_value   =  ms_model / ms_error,
-         p_value  = pf(F_value , n_groups - 1, n - n_groups, lower.tail = FALSE))
+         p_value  = pf(F_value ,
+                       n_groups - 1,
+                       n - n_groups,
+                       lower.tail = FALSE))
 
 # aov() |> summary() ----------------------------------------------------
 
@@ -141,7 +152,8 @@ library(ggforce)
 hz_summary <-clarkia_hz |>
   group_by(site)|>
   summarise(mean_admix_proportion = mean(admix_proportion ),
-            mean_plus_two_sd = mean_admix_proportion + 2*sd(admix_proportion))|>
+            mean_plus_two_sd = mean_admix_proportion +
+                               2*sd(admix_proportion))|>
   mutate(sig_group = case_when(site %in% c("SR","SM")~"a",
                                site %in% c("S22","S6")~"b"))
 

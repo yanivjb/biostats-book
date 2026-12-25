@@ -42,7 +42,7 @@ source("../../_plot_style.R")
 #| code-fold: true
 #| message: false
 #| warning: false
-#| code-summary: "Code for data formating"
+#| code-summary: "Code for data formatting"
 library(dplyr)
 library(tidyr)
 titanic_males <- Titanic[,"Male","Adult",]     |>
@@ -175,7 +175,7 @@ glimpse(gc_rils2)
 
 **Q6)** The difference in mean anther stigma distance conditional on being visited (`some_visits - no_visits`)  is: `#blank`{=typst}
 
-**Q7)** According to traditional interpretations of Cohen's D, this "effect" is:
+**Q7)** According to traditional interpretations of Cohen's d, this "effect" is:
 
 A.  Not worth reporting
 B.  Tiny
@@ -184,7 +184,7 @@ D.  Medium
 E.  Large
 
 
-**Q8)**From these analyses we conclude (pick best):
+**Q8)** From these analyses we conclude (pick best):
 
 A.  Anther–stigma distance causes pollinators to visit plants more often.
 B.  Pollinators prefer plants with greater anther–stigma separation.

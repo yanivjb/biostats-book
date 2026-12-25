@@ -13,7 +13,7 @@ ril_data <- readr::read_csv(ril_link) |>
                 visited = mean_visits > 0)
 gc_rils <- ril_data |>
   filter(location == "GC", !is.na(prop_hybrid), ! is.na(mean_visits))
-gc_rils <- gc_rils|> 
+gc_rils <- gc_rils|>
   mutate(log10_petal_area_mm = log10(petal_area_mm))
 
 # A normal-ish distribution ---------------------------------------------
@@ -39,7 +39,8 @@ gc_rils |>
   geom_qq_line()+
   labs(x = "Theoretical quantiles",
        y = "Observed petal area",
-       title = "Normal QQ plot of petal area among parviflora RILs")
+       title =
+         "Normal QQ plot of petal area among parviflora RILs")
 
 # Transformation example: The log transformation ------------------------
 
@@ -49,6 +50,7 @@ gc_rils <-gc_rils |>
 
 # Simple Simulation with rnorm() ----------------------------------------
 
+set.seed(1) # so you get the same random numbers as me
 normal_sim <- tibble(x = rnorm(mean = 1.78, sd = 0.1, n = 1000) )
 
 normal_sim |>
@@ -62,6 +64,7 @@ sigma            <- 1
 sample_size      <- 9 
 n_samples        <- 100000
 
+set.seed(1) # so you get the same random numbers as me
 normal_sampling_sim <- tibble(
   x = rnorm(mean = mu, sd = sigma, n = sample_size * n_samples),
   group = rep(1:n_samples, each = sample_size)
@@ -78,6 +81,7 @@ sample_means |>
 
 se    <- sigma / sqrt(sample_size)
 
-sample_means |> 
-  mutate(within_one_se     = mean_x > mu - se &    mean_x < mu + se) |>
+sample_means |>
+  mutate(within_one_se     = mean_x > mu - se &
+                             mean_x < mu + se) |>
   summarise(prop_within_se = mean(within_one_se))

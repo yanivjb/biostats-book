@@ -7,7 +7,12 @@ library(tidyverse)
 
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 rils <- readr::read_csv(ril_link) |>
-  dplyr::select( ril, prop_hybrid, petal_area_mm, asd_mm, location, petal_color)|>
+  dplyr::select( ril,
+                prop_hybrid,
+                petal_area_mm,
+                asd_mm,
+                location,
+                petal_color)|>
   na.omit()
 link <- "https://raw.githubusercontent.com/yanivjb/biostats-book-data/refs/heads/main/speciesXproductivity"
 bmass <- read_csv(link)
@@ -160,7 +165,8 @@ bmass |>
 bmass |>
     ggplot(aes(x = Biomass, y = n.species, color = taxon)) +
     geom_point() +
-    labs(x = expression("Productivity (g " * cm^{-2} * "/15 days)"),
+    labs(x =
+           expression("Productivity (g " * cm^{-2} * "/15 days)"),
          y = "Number of species") +
     geom_smooth(method = "lm", formula = y ~ x + I(x^2)) +
     labs(title = "Linear + squared term")+
@@ -169,6 +175,7 @@ bmass |>
 
 # Does the relationship curve? ------------------------------------------
 
- lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass) |> Anova()
+lm(n.species ~ taxon + Biomass + I(Biomass^2), bmass) |> Anova()
 
-lm(n.species ~ taxon + poly(Biomass ,2, raw = TRUE), bmass) |> Anova()
+lm(n.species ~ taxon + poly(Biomass ,2, raw = TRUE), bmass) |>
+  Anova()

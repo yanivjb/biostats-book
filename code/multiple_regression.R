@@ -8,7 +8,12 @@ library(broom)
 
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 rils <- readr::read_csv(ril_link) |>
-  dplyr::select( ril, prop_hybrid, petal_area_mm, asd_mm, location, petal_color)|>
+  dplyr::select( ril,
+                prop_hybrid,
+                petal_area_mm,
+                asd_mm,
+                location,
+                petal_color)|>
   na.omit()
 
 # Proportion hybrid seed increases with ASD -----------------------------
@@ -52,7 +57,9 @@ library(honestlm)                   # To load my package
 # A continuous and categorical explanatory variable ---------------------
 
 library(honestlm)
-ggplot(rils, aes(x = asd_mm, y = prop_hybrid, color = petal_color)) +
+ggplot(rils, aes(x = asd_mm,
+                 y = prop_hybrid,
+                 color = petal_color)) +
   geom_point() +
   geom_lm_smooth()
 
@@ -60,22 +67,25 @@ ggplot(rils, aes(x = asd_mm, y = prop_hybrid, color = petal_color)) +
 
 library(honestlm)
 rils |>
-  ggplot(aes(x = petal_color, y = prop_hybrid, color = petal_color)) +
+  ggplot(aes(x = petal_color,
+             y = prop_hybrid,
+             color = petal_color)) +
   geom_jitter() +
   facet_wrap(~location, nrow = 1) +
-  stat_lm_means(color = "black") 
+  stat_lm_means(color = "black")
 
 # Two continuous explanatory variables ----------------------------------
 
 library(honestlm)
 av_data <- av_transform(rils,
         y = prop_hybrid,
-        x = asd_mm, 
-        adjust = c(petal_area_mm, petal_color)) 
+        x = asd_mm,
+        adjust = c(petal_area_mm, petal_color))
 
-ggplot(av_data,aes(x = .adjusted_asd_mm, y = .adjusted_prop_hybrid))+
+ggplot(av_data,
+       aes(x = .adjusted_asd_mm, y = .adjusted_prop_hybrid))+
   geom_point() +
-  geom_smooth(method = "lm")+  
+  geom_smooth(method = "lm")+
   av_labs(av_data)
 
 # Multiple regression assumes no multicollinearity ----------------------
@@ -102,7 +112,8 @@ lm(prop_hybrid ~ petal_area_mm + petal_color + location + asd_mm, data = rils)|>
 
 # Model coefficients ----------------------------------------------------
 
-lm(prop_hybrid ~ petal_area_mm + petal_color+ asd_mm, data = rils) |> 
+lm(prop_hybrid ~ petal_area_mm + petal_color+ asd_mm,
+   data = rils) |>
   coef()
 
 # Standardizing continuous explanatory variables ------------------------

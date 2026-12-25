@@ -76,7 +76,7 @@ petal_color_details &lt;- augment(petal_color_model)  </code></pre></div>
     summarise(mean_diff  = diff(MEAN) |&gt; abs(), 
               pooled_var = sum((N-1)*(VAR)) / (sum(N)-2),
               pooled_sd  = sqrt(pooled_var),
-              cohens_D   = mean_diff / pooled_sd)</code></pre></div>
+              cohens_d   = mean_diff / pooled_sd)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Not working? Install the effectsize package!
 
 library(effectsize) 
@@ -98,15 +98,21 @@ cohens_d(visits ~ petal_color, data = SR_visits )</code></pre></div>
 
 # SUMMARIZE THE DATA
 raw_diff &lt;- SR_visits %&gt;%
-  specify(visits ~ petal_color) |&gt;                 # response ~ explanatory
-  calculate(stat = "diff in means",                # difference in group means
+  # response ~ explanatory
+  specify(visits ~ petal_color) |&gt;
+  # difference in group means
+  calculate(stat = "diff in means",
             order = c("pink", "white"))
 
 # BOOTSTRAP
+set.seed(1) # so you get the same resamples as me
 boot_SR_visits &lt;-  SR_visits %&gt;%
-  specify(visits ~ petal_color) |&gt;                 # specify response ~ explanatory
-  generate(reps = 5000, type = "bootstrap") |&gt;     # resample
-  calculate(stat = "diff in means",                # calculate difference in means
+  # specify response ~ explanatory
+  specify(visits ~ petal_color) |&gt;
+  # resample
+  generate(reps = 50000, type = "bootstrap") |&gt;
+  # calculate difference in means
+  calculate(stat = "diff in means",
             order = c("pink", "white"))
 
 # SUMMARIZE THE BOOTSTRAP
@@ -131,23 +137,30 @@ t.test(visits ~ petal_color, data = SR_visits, var.equal = TRUE)|&gt;
     summarise(mean_diff  = diff(MEAN) |&gt; abs(), 
               pooled_var = sum((N-1)*(VAR)) / (sum(N)-2),
               pooled_sd  = sqrt(pooled_var),
-              cohens_D   = mean_diff / pooled_sd)</code></pre></div>
+              cohens_d   = mean_diff / pooled_sd)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
 
 bind_rows(
-  t.test(visits ~ petal_color, data = SR_visits, var.equal = TRUE)|&gt; tidy(),
-  t.test(visits ~ petal_color, data = SR_visits, var.equal = FALSE)|&gt; tidy()
+  t.test(visits ~ petal_color,
+         data = SR_visits,
+         var.equal = TRUE)|&gt;
+    tidy(),
+  t.test(visits ~ petal_color,
+         data = SR_visits,
+         var.equal = FALSE)|&gt;
+    tidy()
 )</code></pre></div>
 <h3>Permutation test</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
 raw_diff &lt;- SR_visits %&gt;%
-  specify(visits ~ petal_color) |&gt;              # response ~ explanatory
-  calculate(stat = "diff in means",             # difference in group means
+  specify(visits ~ petal_color) |&gt;    # response ~ explanatory
+  calculate(stat = "diff in means",   # difference in group means
             order = c("pink", "white"))
 
 # PERMUTE
+set.seed(12) # so you get the same shuffles as me
 perm_SR_visits &lt;-  SR_visits %&gt;%
-  specify(visits ~ petal_color) |&gt;              # specify response ~ explanatory
+  specify(visits ~ petal_color) |&gt; # specify response ~ explanatory
   hypothesize(null = "independence") |&gt;
   generate(reps = 1000000, type = "permute") |&gt;
   calculate(stat = "diff in means", order = c("pink", "white"))
@@ -162,7 +175,8 @@ pwr.t2n.test(d = 0.2,
             sig.level = 0.05,
     alternative = "two.sided")</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(presize)
-prec_meandiff(delta = .2, sd1 = 1,  n1 = 270, r = 1)                                         |&gt; as_tibble()</code></pre></div>
+prec_meandiff(delta = .2, sd1 = 1,  n1 = 270, r = 1) |&gt;
+  as_tibble()</code></pre></div>
 </details>
 </section>
 <section id="try">
@@ -190,7 +204,7 @@ T-Tests: A Matched Pair Made in Heaven (Crash Course Statistics #27).</p>
 <li><a href="https://hbiostat.org/r/hmisc/">Hmisc</a><br><span class="said">When we specify mean_cl_normal for the fun.data argument, ggplot uses a function from the Hmisc package, so you may need to install it by entering install.packages("Hmisc") and load it by entering library(Hmisc).</span></li>
 <li><a href="https://ggforce.data-imaginist.com/">ggforce</a><br><span class="said">Here, I introduce the sina plot from the ggforce package as an alternative to a traditional jitter.</span></li>
 <li><a href="https://broom.tidymodels.org/">broom</a><br><span class="said">Let's first build a model with the lm() function, and then use broom's augment() function to find predictions and residuals</span></li>
-<li><a href="https://easystats.github.io/effectsize/">effectsize</a><br><span class="said">The cohens_d() function in the effectsize package will calculate Cohen's D for you!</span></li>
+<li><a href="https://easystats.github.io/effectsize/">effectsize</a><br><span class="said">The cohens_d() function in the effectsize package will calculate Cohen's d for you!</span></li>
 <li><a href="https://easystats.github.io/effectsize/articles/standardized_differences.html">... depending on modeling assumptions. Read more here</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Welch%27s_t-test">Welch's two-sample t-test</a><br><span class="said">The Welch's two-sample t-test does not assume equal variance, and in practice is universally better than the standard two-sample t-test (that's why R has it as a default).</span></li>
 <li><a href="https://search.r-project.org/CRAN/refmans/pwr/html/pwr.t2n.test.html">pwr.t2n.test()</a><br><span class="said">The pwr.t2n.test() function in the pwr package can tell us the power of a two sample t-test directly.</span></li>

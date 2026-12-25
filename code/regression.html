@@ -21,11 +21,16 @@ library(broom)
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 gc_rils &lt;- readr::read_csv(ril_link) |&gt;
   dplyr::mutate(visited = mean_visits &gt; 0) |&gt;
-  filter(location == "GC", !is.na(prop_hybrid), ! is.na(petal_area_mm))|&gt;
+  filter(location == "GC",
+         !is.na(prop_hybrid),
+         ! is.na(petal_area_mm))|&gt;
   dplyr::select(ril, location, prop_hybrid, petal_area_mm)|&gt;
-  mutate(petal_area_quartile = cut( petal_area_mm,
-                                    breaks = quantile(petal_area_mm, probs = seq(0, 1, 0.25), na.rm = TRUE),
-                                    include.lowest = TRUE))
+  mutate(petal_area_quartile =
+           cut(petal_area_mm,
+               breaks = quantile(petal_area_mm,
+                                 probs = seq(0, 1, 0.25),
+                                 na.rm = TRUE),
+               include.lowest = TRUE))
 shoe_link &lt;- "https://raw.githubusercontent.com/yanivjb/biostats-book-data/refs/heads/main/foot.txt"
 shoe_data &lt;- read.delim(shoe_link)
 set.seed(11)
@@ -51,12 +56,15 @@ anova(linear_model)</code></pre></div>
             correlation = cor(petal_area_mm,  prop_hybrid),
             slope       = covariance / var(petal_area_mm))</code></pre></div>
 <h3>The correlation as the standardized regression coefficient</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt; 
-  mutate(Z_petal  = (petal_area_mm - mean(petal_area_mm))/ sd(petal_area_mm),
-         Z_hybrid = (prop_hybrid - mean(prop_hybrid))/ sd(prop_hybrid))|&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils |&gt;
+  mutate(Z_petal  = (petal_area_mm - mean(petal_area_mm))/
+                    sd(petal_area_mm),
+         Z_hybrid = (prop_hybrid - mean(prop_hybrid))/
+                    sd(prop_hybrid))|&gt;
   summarise(standardized_covariance  = cov(Z_petal,  Z_hybrid),
             standardized_correlation = cor(Z_petal,  Z_hybrid),
-            standardized_slope       = standardized_covariance / var(Z_petal))</code></pre></div>
+            standardized_slope       = standardized_covariance /
+                                       var(Z_petal))</code></pre></div>
 <h3>Linear regression in R</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(prop_hybrid ~ petal_area_mm, data = gc_rils)</code></pre></div>
 <h3>Residuals</h3>
@@ -75,9 +83,10 @@ ggplot(augmented_hybrid_lm,  aes(x = .fitted, y = .resid)) +
   geom_smooth(se = FALSE) </code></pre></div>
 <h3>Evaluating homoscedasticity with the Scale-Location plot</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Code for Scale-Location plot
-ggplot(augmented_hybrid_lm,  aes(x = .fitted, y = sqrt(abs(.std.resid)))) +
+ggplot(augmented_hybrid_lm,
+       aes(x = .fitted, y = sqrt(abs(.std.resid)))) +
   geom_point()+
-  geom_smooth(se = FALSE) </code></pre></div>
+  geom_smooth(se = FALSE)</code></pre></div>
 <h3>Evaluating normality of residuals with a QQ plot</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Code for Normal QQ plot
 augmented_hybrid_lm |&gt;
@@ -97,7 +106,8 @@ autoplot(hybrid_lm,nrow = 1) # or plot(hybrid_lm)</code></pre></div>
               n        = n(),
               df_error = n - 2,
               crit_t   = abs(qt(0.05/2, df_error)),
-              SE_b     = (1/sqrt(n-2))*(sd(.resid)/sd(petal_area_mm)) ,
+              SE_b     = (1/sqrt(n-2))*
+                         (sd(.resid)/sd(petal_area_mm)) ,
               lower_95 = slope - crit_t * SE_b,
               upper_95 = slope + crit_t * SE_b)</code></pre></div>
 <h3>Uncertainty in the intercept</h3>
@@ -109,7 +119,8 @@ autoplot(hybrid_lm,nrow = 1) # or plot(hybrid_lm)</code></pre></div>
               s_e   = sd(.resid),
               s_x   = sd(petal_area_mm),
               x_bar = mean(petal_area_mm),
-              SE_a  = (s_e/sqrt(n-2)) *sqrt( (n-1)/n + (x_bar/s_x)^2),
+              SE_a  = (s_e/sqrt(n-2)) *
+                      sqrt( (n-1)/n + (x_bar/s_x)^2),
               lower_95 = intercept - crit_t * SE_a,
               upper_95 = intercept + crit_t * SE_a)|&gt;
   dplyr::select(-s_e, -s_x, -x_bar)</code></pre></div>
@@ -120,6 +131,7 @@ autoplot(hybrid_lm,nrow = 1) # or plot(hybrid_lm)</code></pre></div>
 summary(hybrid_lm)</code></pre></div>
 <h3>Bootstrap-based uncertainty</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
+set.seed(1) # so you get the same resamples as me
 boot_regression &lt;- gc_rils |&gt;
   specify(prop_hybrid ~ petal_area_mm) |&gt;
   generate(reps = 10000, type = "bootstrap") |&gt;
@@ -135,12 +147,14 @@ slope     &lt;- coef(hybrid_lm)["petal_area_mm"]
 
 hybrid_lm                                                     |&gt;
   augment()                                                   |&gt;
-  summarise(slope        = slope, 
+  summarise(slope        = slope,
             se_numerator = (sd(.resid) / sd(petal_area_mm) ),
-            se           = se_numerator / (sqrt(n()-2)) , 
+            se           = se_numerator / (sqrt(n()-2)) ,
             abs_t        = abs(slope / se),
             df           = n() - 2,
-            p            = 2 * pt(abs_t, df = df, lower.tail = FALSE))</code></pre></div>
+            p            = 2 * pt(abs_t,
+                                  df = df,
+                                  lower.tail = FALSE))</code></pre></div>
 <h3>Interpreting R's output</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>tidy(hybrid_lm)</code></pre></div>
 <h3>Does the model explain more variation than we would expect under the null?</h3>
@@ -167,6 +181,7 @@ hybrid_lm                                                     |&gt;
   tidy()</code></pre></div>
 <h3>Permutation based NHST</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
+set.seed(7) # so you get the same shuffles as me
 perm_dist &lt;- gc_rils|&gt;
     specify(prop_hybrid ~ petal_area_mm) |&gt; 
     hypothesize(null = "independence") |&gt;
@@ -191,15 +206,21 @@ library(plotly)
 library(dplyr)
 
 shoe_link &lt;- "https://raw.githubusercontent.com/yanivjb/biostats-book-data/refs/heads/main/foot.txt"
-shoe_data &lt;- read.delim(shoe_link) # I use read_delim instead of read_csv because it's a .txt file, not a .csv
-shoe_lm &lt;- lm( height ~ foot , data = shoe_data) 
-augmented_shoe &lt;- augment(shoe_lm)  |&gt; 
+# I use read_delim instead of read_csv
+# because it's a .txt file, not a .csv
+shoe_data &lt;- read.delim(shoe_link)
+shoe_lm &lt;- lm( height ~ foot , data = shoe_data)
+augmented_shoe &lt;- augment(shoe_lm)  |&gt;
   mutate(sample_id = 1:n())|&gt;
   mutate_all(round, digits = 3)
 
 shoe_plot &lt;- augmented_shoe |&gt;
-  ggplot(aes(x = foot, y = height,   ID = sample_id, Leverage = .hat, 
-             Std_Resid = .std.resid, Influence = .cooksd))+
+  ggplot(aes(x = foot,
+             y = height,
+             ID = sample_id,
+             Leverage = .hat,
+             Std_Resid = .std.resid,
+             Influence = .cooksd))+
   geom_point() +
   geom_smooth(method = "lm")
 
@@ -227,7 +248,8 @@ lm( height ~ foot , data = slice(shoe_data , -28))  |&gt;
 plot(hybrid_lm)      # make base r plots 2x2
 par(mfrow = c(1, 1)) # reset layout</code></pre></div>
 <h3>Bootstrap based Uncertainty</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>boot_dist &lt;- gc_rils |&gt;
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>set.seed(1) # so you get the same resamples as me
+boot_dist &lt;- gc_rils |&gt;
   specify(prop_hybrid ~ petal_area_mm) |&gt; 
   generate(reps = 10000, type = "bootstrap") |&gt;
   calculate(stat = "slope")
@@ -236,6 +258,7 @@ boot_dist |&gt;
   get_confidence_interval(level = 0.95, type = "percentile")</code></pre></div>
 <h3>Permutation based NHST</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(infer)
+set.seed(1) # so you get the same shuffles as me
 perm_dist &lt;- gc_rils |&gt;
   specify(prop_hybrid ~ petal_area_mm) |&gt;
   hypothesize(null = "independence") |&gt;
