@@ -1,45 +1,282 @@
-/* Shared book typography and restrained navigation. Boards retain their legible tile fonts. */
-@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap');
-:root{--ink:#2c2c2c;--muted:#5f634f;--green:#3a5f0b;--pink:#c2185b;--line:#d5d7ce}
-body{font-family:'Crimson Text',Georgia,serif;font-size:18px;color:var(--ink)}
-.brand,.chapter-context h2,.game-header h2,.instructions,.sectionview h2,.sectionview h3,.specimen strong,.game-preview-card h3{font-family:'Crimson Text',Georgia,serif;letter-spacing:normal}
-.brand{font-weight:600}.brand small{font-family:inherit;letter-spacing:.04em}
-.specimen strong{font-size:17px;font-weight:600}.chapter-section>h2{font-size:26px;font-weight:600}
-.games-intro{font-size:20px;color:var(--ink);line-height:1.5}
-.specimen,.game-preview-card{border-radius:3px;box-shadow:none}
-.game-preview-card:hover{transform:none;box-shadow:none;border-color:#3a5f0b}
-.game-preview-card h3{font-weight:600}.preview-action{border-radius:3px;font-family:inherit;font-size:17px}
-.section-filters{gap:8px 24px;border-bottom:1px solid var(--line);padding-bottom:0;flex-wrap:wrap}
-.section-filters button,.filters button,.filter{background:transparent;border:0;border-radius:0;border-bottom:2px solid transparent;color:#5f634f;padding:9px 2px;font-family:inherit;box-shadow:none}
-.section-filters button[aria-pressed=true],.filters button.active,.filter.active{background:transparent;color:#3a5f0b;border-color:#3a5f0b;font-weight:600}
-.section-filters button:hover{color:#c2185b}
-.specimen:not(.collected) svg.sprout path{fill:revert-layer;stroke:revert-layer}
-.specimen:not(.collected) svg.sprout .stem{fill:none;stroke:#536b3b;stroke-width:2.5}
-.specimen:not(.collected) svg.sprout .leaf{fill:#9aaa6e;stroke:#536b3b;stroke-width:1.5}
-.specimen:not(.collected) svg.sprout .soil{fill:none;stroke:#a58a63;stroke-width:2}
-body.embedded .games-intro{display:none}
-@media(max-width:540px){.section-filters{gap:4px 16px}.specimen strong{font-size:16px}}
+/* The look of the games, matched to the book: its fonts, colours, links, buttons and boxes (from assets/reading.css).
+   The games page and all four games load this file last, so it wins over the styles inside them. */
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap");
 
-body .shell{max-width:960px}
-body .sectionview{max-width:100%}
-body.embedded .shell,body.embed-mode .shell,body.embed .shell{max-width:none;padding-left:0;padding-right:0}
+/* ---- 1. Fonts and colours: change these first ---- */
+:root {
+  --book-text: "Source Serif 4", Georgia, serif;           /* headings, questions, anything you read */
+  --book-ui: "Source Sans 3", system-ui, sans-serif;       /* tiles, letters, clues, buttons */
+  --page: #fff; --ink: #212529; --soft: #57606a; --line: #dcdfd5;
+  --link: #157172; --link-hover: #a3154e;
+  --bar: #3a5f0b;                                          /* the green of the book's side menu */
+  --green: #3a5f0b; --fill: #3a5f0b; --fill-hover: #2c4808;
+  --greenlight: #f3f7ec;
+  --pink: #a3154e; --pinklight: #ffe6f7;                   /* what you have picked */
+  --tile: #f0f2ec; --tile-hover: #e5eadc;
+  --ask: #e5edff; --ask-ink: #29313e; --ask-accent: #3156a5; --ask-fill: #3156a5;      /* the book's practice questions */
+  --terms: #f4f0e8; --terms-accent: #77644a;                                           /* the book's glossary box */
+  --right: #59935b; --wrong: #983e82;                      /* borders of right and wrong answers, as in the book */
+  --muted: var(--soft); --lime: var(--greenlight); --paper: var(--page); --panel: var(--page); --teal: var(--green);
+}
+/* the book's dark mode (theme.js follows the reader's choice) */
+:root.dark {
+  color-scheme: dark;
+  --page: #222; --ink: #e6e9ed; --soft: #b4bcc6; --line: #444b42;
+  --link: #63c9ca; --link-hover: #f3a3c4;
+  --green: #b9d598; --fill: #4b7418; --fill-hover: #5d8c22;
+  --greenlight: #2b3324;
+  --pink: #f3a3c4; --pinklight: #5a3346;
+  --tile: #343a31; --tile-hover: #414939;
+  --ask: #243454; --ask-ink: #edf0f6; --ask-accent: #a8c1ff; --ask-fill: #41639f;
+  --terms: #342f27; --terms-accent: #d6c5a8;
+  --right: #8cc48e; --wrong: #e09acb;
+}
 
-.games-intro p{margin:0 0 1em}.games-intro li{margin-bottom:.55em}.games-intro ul{padding-left:1.4em}
+@media screen {
 
-/* Serif for reading; a compact sans-serif for interacting. */
-:root{--control-font:Arial,Helvetica,sans-serif}
-button,select,input,textarea,.tab,.utility,.btn,.glossary-trigger,
-.garden-links a,.preview-action,.games-home,.mistakes,.meta,
-.section-filters button,.filters button,.filter{font-family:var(--control-font)}
-button,.tab,.utility,.btn,.glossary-trigger{font-weight:600;letter-spacing:normal}
-/* Rounded outlines distinguish actions; reference tools remain quiet text. */
-body .btn,body .preview-action,body #earn{border-radius:22px}
-body #earn{background:transparent;border:1px solid #a8afa1;color:var(--green)}
-body #glossaryOpen,body #optionsOpen{background:transparent;border:0;border-radius:0;box-shadow:none;padding:8px 10px;color:#5f634f}
-body #glossaryOpen:hover,body #optionsOpen:hover{text-decoration:underline;text-underline-offset:4px}
-body .garden-links a{border:0;border-radius:3px;background:transparent}
-body .garden-links a:hover{text-decoration:underline;text-underline-offset:3px}
-body .garden-links a.marked{background:#546d38;color:#fff}
-body .garden-links a.incomplete{background:#d9dcd5;color:#384332}
-/* Keep the four-by-four board crisp, with its familiar readable lettering. */
-.tile,.solved strong,.solved .words{font-family:var(--control-font)}
+/* ---- 2. Text and links ---- */
+body, body.embed { font: 400 1.05rem/1.55 var(--book-text); color: var(--ink); background: var(--page); }
+body .shell { max-width: 960px; }
+body:is(.embed, .embed-mode, .embedded) .shell { max-width: none; padding-inline: 0; }
+h2, h3, .sectionview h2, .sectionview h3 { font-family: var(--book-text); font-weight: 600; line-height: 1.22; letter-spacing: normal; }
+b, strong { font-weight: 600; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
+button, select, input, textarea { font-family: var(--book-ui); letter-spacing: normal; }
+:is(a, button, input, select, textarea, summary):focus-visible, .game-preview-card:focus-visible, .garden-links a:focus-visible, .section-filters button:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
+
+/* ---- 3. The bar at the top: the green of the book's side menu ---- */
+.topbar { min-height: 0 !important; padding: .55rem 0 !important; border: 0; background: var(--bar); box-shadow: 0 0 0 100vmax var(--bar); clip-path: inset(0 -100vmax); }
+.brand { font: 600 1.4rem/1.15 var(--book-text); letter-spacing: normal; color: #fff; }
+.brand small { margin-top: .15rem; font: 400 .98rem/1.2 var(--book-ui); letter-spacing: normal; text-transform: none; color: #ffe6f7; }
+.topnav { gap: 1.5rem !important; }
+.topnav .games-home, .topnav .utility, .chapter-only .topbar > a { font: 400 1.05rem/1.2 var(--book-ui) !important; color: #ffe6f7; text-decoration: none; }
+.topnav :is(.games-home, .utility):hover, .chapter-only .topbar > a:hover { color: #fff; text-decoration: underline 1px; }
+/* inside a page of the book the side menu is already there, so the bar stays plain */
+body:is(.embed, .embed-mode) .topbar { background: none; box-shadow: none; clip-path: none; border-bottom: 1px solid var(--line); }
+body:is(.embed, .embed-mode) .brand { color: var(--ink); }
+body:is(.embed, .embed-mode) .brand small { display: none; }
+body:is(.embed, .embed-mode) .topnav :is(.games-home, .utility) { color: var(--link); }
+body:is(.embed, .embed-mode) .topnav :is(.games-home, .utility):hover { color: var(--link-hover); }
+
+/* ---- 4. What to do, under the bar ---- */
+.instructions, .puzzle-heading { margin-top: 1.5rem; font: 400 1.12rem/1.5 var(--book-text); color: var(--ink); }
+:is(#puzzletitle, #title) { font-weight: 600; }
+#chapters, .instructions #chapters, #bookLink, #sourceLink { margin-left: .5rem; font-size: 1em; }
+.meta { max-width: none; font: 400 .95rem/1.4 var(--book-ui); color: var(--soft); }
+
+/* ---- 5. Buttons ---- */
+.btn, .button, .glossary-trigger, .completion-close, #optionsDialog .btn, #optionsDialog .button, .completion-actions button {
+  min-height: 42px; padding: .45rem .95rem; font: 600 1rem/1.25 var(--book-ui); color: var(--green); background: var(--page); border: 1px solid currentColor; border-radius: 6px; box-shadow: none;
+}
+:is(.btn, .button, .completion-close, .completion-actions button):hover:not(:disabled) { color: #fff; background: var(--fill); border-color: var(--fill); box-shadow: none; }
+:is(.btn, .button).primary, .completion-actions .primary { color: #fff; background: var(--fill); border-color: var(--fill); }
+:is(.btn, .button).primary:hover:not(:disabled) { color: #fff; background: var(--fill-hover); border-color: var(--fill-hover); }
+button:disabled { opacity: .5; }
+/* quiet ones: words only */
+#glossaryOpen, #optionsOpen { font-weight: 600; color: var(--link); background: none; border: 0; }
+:is(#glossaryOpen, #optionsOpen):hover:not(:disabled) { color: var(--link-hover); background: none; text-decoration: underline 1px; text-underline-offset: .18em; }
+/* the ones that lead to a question, in the blue of the book's practice questions */
+#earn, #earnLetter, #hintButton, .missing-clue-panel .btn { color: var(--ask-accent); background: var(--page); border: 1px solid currentColor; }
+#earn:hover:not(:disabled), #earnLetter:hover:not(:disabled), #hintButton:hover:not(:disabled), .missing-clue-panel .btn:hover:not(:disabled), #earn.ready, #earn.ready:hover { color: #fff; background: var(--ask-fill); border-color: var(--ask-fill); }
+.controls > .actions > :is(.btn, .glossary-trigger, .utility), .toolbar :is(.btn, .button) { min-height: 42px; padding: .45rem .95rem; font-size: 1rem; }
+.controls > .actions, .toolbar { gap: .55rem; }
+.report-question { margin: .6rem 0 0; }
+.report-question button { font: 400 .9rem/1.3 var(--book-ui); color: var(--soft); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.report-question button:hover { color: var(--link-hover); }
+
+/* ---- 6. Messages while you play ---- */
+.status, .feedback, .notice, .mistakes, .statuslabel, .overflow-note, .boardtop .statuslabel, .completion-note { font: 400 1rem/1.45 var(--book-ui); color: var(--soft); }
+.status.good, .feedback.good, .notice, .earned { color: var(--green); }
+.status.warning, .feedback.bad, .notice.warn, .clue-feedback.warn { color: var(--pink); }
+.status.earned-clue, .answer-clue, .selected-clue, .earned-clue, .missing-clue-panel:not([hidden]) p {
+  padding: .7rem 1rem; font: 400 1.05rem/1.5 var(--book-text); text-align: left; color: var(--ink); background: var(--greenlight); border: 0; border-left: 4px solid var(--green); border-radius: 0 6px 6px 0;
+}
+.mistakes { gap: .5rem; }
+.dot { background: var(--green); }
+.dot.used { background: var(--line); }
+.earned { font-size: .95rem; }
+
+/* ---- 7. Connections ---- */
+.tile { hyphens: none; padding: .6rem .45rem; font: 600 1rem/1.25 var(--book-ui); color: var(--ink); background: var(--tile); border-radius: 6px; }
+.tile:hover { background: var(--tile-hover); }
+.tile.selected { color: var(--ink); background: var(--pinklight); border-color: var(--pink); }
+.solved:not(.letter) { padding: .9rem 1rem; border-radius: 6px; color: #212529; }
+.solved strong { font: 600 1.15rem/1.3 var(--book-text); }
+.solved .words { font: 600 .95rem/1.45 var(--book-ui); }
+.why-question, .solved .why-question strong { font: 600 1.05rem/1.4 var(--book-text); }
+.why-option { padding: .6rem .8rem; font: 400 1rem/1.35 var(--book-ui); color: #212529; background: #ffffffb8; border: 1px solid #6c757d80; border-radius: 5px; }
+.why-option:hover:not(:disabled) { background: #fff; border-color: #495057; }
+.why-feedback, .why-success { font: 400 1.02rem/1.5 var(--book-text); }
+
+/* ---- 8. Crossword ---- */
+.wordtag, .selected-clue .wordtag { font: 600 .95rem/1.3 var(--book-ui); letter-spacing: normal; text-transform: none; color: var(--green); }
+.selected-clue .wordtext { margin-top: .2rem; font: 400 1.12rem/1.45 var(--book-text); color: var(--ink); }
+.cross-grid, .block { background: #212529; border-color: #212529; }
+:root.dark .cross-grid { border-color: #6b7280; }
+.square input, .square .sqnum { font-family: var(--book-ui); font-weight: 600; color: #212529; }
+.square.held { box-shadow: inset 0 0 0 2px #a3154e; }
+.square input:focus-visible { outline: 2px solid #a3154e; outline-offset: -2px; }
+.grid-view-tools .utility { min-height: 30px; padding: .15rem .6rem; font: 400 .92rem/1.3 var(--book-ui); color: var(--link); background: none; border: 1px solid var(--line); border-radius: 6px; }
+.grid-view-tools .utility:hover { border-color: currentColor; }
+.boardcard, .cluescard, .endcard, .boardcard .toolbar { background: var(--page); border-color: var(--line); }
+.cluelist h3 { margin-bottom: .4rem; padding-bottom: .4rem; font: 600 1.15rem/1.3 var(--book-text); letter-spacing: normal; text-transform: none; color: var(--ink); border-color: var(--line); }
+.cluebutton { padding: .42rem .5rem; gap: .5rem; font: 400 .96rem/1.4 var(--book-ui); color: var(--ink); border-radius: 4px; }
+.cluebutton:hover { background: var(--greenlight); }
+.cluebutton.active { background: var(--pinklight); }
+.cluebutton .n { min-width: 1.45rem; font-size: 1em; font-weight: 600; color: var(--ink); }
+.cluebutton .ctxt { font-size: 1em; line-height: 1.4; }
+.cluebutton .count { margin-left: auto; font-size: .88em; line-height: 1.6; color: var(--soft); }
+.cluebutton .tick { color: var(--green); }
+
+/* ---- 9. Strands ---- */
+.letter { font: 600 1.45rem/1 var(--book-ui); color: var(--ink); }
+.letter:hover:not(.solved, .selected, .hinted)::before { background: var(--tile); }
+.letter.selected, .letter.selected:hover:not(.solved) { color: #681436; }
+.letter.selected:hover:not(.solved)::before { background: #f5c8df; }
+.letter.solved, .letter.spangram, .letter.hinted { color: #212529; }
+.theme-card { border-color: var(--line); border-radius: 6px; }
+.theme-label { padding: .4rem; font: 600 .92rem/1.3 var(--book-ui); letter-spacing: .04em; color: var(--ink); background: var(--greenlight); }
+.theme-card p { font: 600 1.35rem/1.35 var(--book-text); }
+.theme-progress { font: 400 1.1rem/1.4 var(--book-text); }
+.spangram-status, .type-alternative { font: 400 1rem/1.4 var(--book-ui); color: var(--soft); }
+.foundword { font: 600 .9rem/1.3 var(--book-ui); letter-spacing: normal; color: #212529; border-radius: 6px; }
+.selected-readout { font: 600 1.15rem/1.4 var(--book-ui); letter-spacing: .08em; color: var(--green); }
+.type-row input { font: 400 1rem/1.3 var(--book-ui); color: var(--ink); background: var(--page); border: 1px solid var(--line); border-radius: 6px; }
+.notice .earned-clue { margin-top: .3rem; font-size: 1rem; }
+
+/* ---- 10. Wordle ---- */
+.wcell, .key { font-family: var(--book-ui); font-weight: 600; }
+.wcell { color: var(--ink); background: var(--page); border-color: var(--line); }
+.wcell.filled { border-color: var(--soft); }
+.key { font-size: 1.1rem; color: var(--ink); background: var(--tile-hover); }
+.key.wide { font-size: .95rem; }
+:is(.wcell, .key).hit { color: #fff; background: #5e8028; border-color: #5e8028; }
+:is(.wcell, .key).near { color: #2a2410; background: #d9b53e; border-color: #d9b53e; }
+:is(.wcell, .key).miss { color: #fff; background: #6f7668; border-color: #6f7668; }
+.wordcard { padding: 1rem 1.2rem; color: #212529; border-radius: 6px; }
+.wordcard .big { font: 600 1.8rem/1.2 var(--book-ui); letter-spacing: .06em; }
+.wordcard p, .result-word { font: 400 1.05rem/1.5 var(--book-text); }
+
+/* ---- 11. Questions: the book's practice question box ---- */
+.modal, .trap { padding: 1.4rem 1.5rem; color: var(--ask-ink); background: var(--ask); border: 0; border-left: 4px solid var(--ask-accent); border-radius: 0 6px 6px 0; }
+.modal { box-shadow: 0 16px 60px #1e291c40; }
+.modal :is(h2, h3), .trap h3 { margin: .15rem 0 .5rem; font: 600 1.45rem/1.22 var(--book-text); color: inherit; }
+.modal :is(.eyebrow, .quizhead) { margin: 0; font: 600 .95rem/1.3 var(--book-ui); letter-spacing: normal; text-transform: none; color: var(--ask-accent) !important; }
+.modal p, .trap p, .modal .dim { margin: 0 0 .7rem; font: 400 1rem/1.45 var(--book-ui); font-size: 1rem !important; color: inherit !important; }
+#quizquestion, #hintQuestion, #modalContent p[style], .trap .clue { margin: .9rem 0 .8rem !important; font: 600 1.15rem/1.45 var(--book-text) !important; color: inherit !important; }
+.quiz-options, .optionlist, .answers, .trap-options { display: grid; gap: .5rem; margin: .8rem 0; }
+.answer, .option { padding: .6rem .8rem; font: 400 1.05rem/1.35 var(--book-ui); text-align: left; color: #22272e; background: #fff; border: 1px solid #a9bde7; border-radius: 5px; }
+:is(.answer, .option):hover:not(:disabled) { color: #22272e; background: #dbe5fd; border-color: var(--ask-fill); }
+:is(.answer, .option):disabled { opacity: 1; color: #5b6472; }
+:is(.answer, .option).correct { padding: calc(.6rem - 1px) calc(.8rem - 1px); font-weight: 400; color: #22272e; background: #fff; border: 2px solid #59935b; }
+:is(.answer, .option).incorrect { padding: calc(.6rem - 1px) calc(.8rem - 1px); color: #22272e; background: #fff; border: 2px dotted #983e82; }
+:is(.answer, .option).correct::before { content: "✅ "; }
+:is(.answer, .option).incorrect::before { content: "❌ "; }
+.answer strong { width: auto; margin-right: .3rem; color: inherit; }
+.trap-options .answer { font-weight: 600; text-align: center; letter-spacing: .04em; }
+.quizfeedback, .modal .modalmessage, .stagefeedback, .quizfeedback.good, .quizfeedback.bad, .stagefeedback.warn { margin-top: .9rem; font: 400 1.05rem/1.5 var(--book-text); color: inherit; }
+.modal-counter { font: 400 .95rem/1.3 var(--book-ui); color: inherit; }
+:is(.modal, .trap) :is(.btn, .button) { color: var(--ask-accent); background: transparent; border: 1px solid currentColor; }
+:is(.modal, .trap) :is(.btn, .button):hover:not(:disabled), :is(.modal, .trap) .primary { color: #fff !important; background: var(--ask-fill) !important; border-color: var(--ask-fill) !important; }
+.modalhead .btn { align-self: flex-start; }
+:is(.modal, .trap) .report-question button { color: inherit; }
+
+/* ---- 12. Help, options, glossary, feedback, sharing ---- */
+.dialog, #socialResultDialog { font: 400 1.05rem/1.55 var(--book-text); color: var(--ink) !important; background: var(--page) !important; border: 1px solid var(--line) !important; border-radius: 8px !important; }
+.dialog h2, .dialoghead h2, #gardenCelebration h2, #socialResultDialog h2 { font: 600 1.5rem/1.22 var(--book-text); }
+.dialog p, .dialog small, #socialResultDialog p { font-size: 1.05rem !important; line-height: 1.55; color: inherit !important; }
+.dialog small, #socialResultDialog p { font: 400 1rem/1.5 var(--book-ui) !important; color: var(--soft) !important; }
+.dialog summary { font: 400 1rem/1.4 var(--book-ui); color: var(--link); }
+.dialog select, .dialog textarea, #socialResultDialog textarea { font: 400 1rem/1.4 var(--book-ui) !important; color: var(--ink) !important; background: var(--page) !important; border: 1px solid var(--line) !important; border-radius: 6px !important; }
+#reportDialog label { font: 600 1rem/1.4 var(--book-ui); }
+#glossaryDialog { background: var(--terms) !important; border: 0 !important; border-left: 4px solid var(--terms-accent) !important; border-radius: 0 6px 6px 0 !important; }
+#glossaryDialog :is(.btn, .button) { color: var(--terms-accent); background: transparent; border-color: currentColor; }
+#glossaryDialog :is(.btn, .button):hover:not(:disabled) { color: var(--page); background: var(--terms-accent); }
+.lookup-title span, .lookup-note, .lookup-detail { font: 400 1rem/1.5 var(--book-ui); color: var(--soft); }
+.definition, .lookup .definition, .definition-result { margin: .7rem 0; padding: .8rem 1rem; font: 400 1.05rem/1.55 var(--book-text); color: var(--ink); background: var(--page); border: 0; border-radius: 6px; }
+.definition strong, .lookup .definition b { color: inherit; }
+.definition .source, .definition-result a { font: 400 1rem/1.4 var(--book-ui); }
+#socialResultDialog :is(button, a) { min-height: 42px; padding: .45rem .95rem !important; font: 600 1rem/1.4 var(--book-ui) !important; color: var(--green) !important; background: var(--page) !important; border: 1px solid currentColor !important; border-radius: 6px !important; }
+#socialResultDialog :is(button, a):hover { color: #fff !important; background: var(--fill) !important; }
+
+/* ---- 13. The finish card ---- */
+#gardenCard { --page: #fff; --green: #3a5f0b; --fill: #3a5f0b; --fill-hover: #2c4808; --line: #dcdfd5; border: 1px solid var(--line); border-radius: 8px; background: #fff; }      /* white in dark mode too, like the picture you share */
+.result-art { color: #212529; border-radius: 6px; }
+.result-brand { font: 400 1.05rem/1.3 var(--book-ui); letter-spacing: .04em; }
+.result-game { font: 600 2.3rem/1.1 var(--book-text); }
+#gardenCelebration .result-art img { max-height: 54dvh !important; }        /* Share and Continue stay on the screen */
+.result-chapter { font: 400 1.2rem/1.35 var(--book-ui); }
+
+/* ---- 14. The games page and the cards in each chapter ---- */
+.games-intro, .games-intro p, .games-intro li { max-width: 44rem; font-size: 1.12rem; line-height: 1.6; color: var(--ink); }
+.games-intro { max-width: none; margin: 0 0 1.6rem; }
+.games-intro p { margin: 0 0 1.05em; }
+.games-intro li { margin-bottom: .3em; }
+.games-intro ul { margin: 0 0 1.05em; padding-left: 1.6rem; }
+body .sectionview { max-width: 100%; }
+body.embedded .games-intro { display: none; }
+/* sections, as the book's tabs */
+.section-filters { gap: 0; margin: 0 0 1.6rem; border-bottom: 1px solid var(--line); }
+.section-filters button { margin-bottom: -1px; padding: .5rem 1.15rem; font: 400 1.1rem/1.4 var(--book-text); color: var(--soft); background: none; border: 1px solid transparent; border-radius: 5px 5px 0 0; }
+.section-filters button:hover { color: var(--link-hover); }
+.section-filters button[aria-pressed=true] { font-weight: 600; color: var(--ink); background: var(--page); border-color: var(--line) var(--line) var(--green); }
+.chapter-section > h2 { margin-bottom: 1rem; font-size: 1.62rem; }
+.section-reviews-heading, .sectionview .section-reviews-heading { margin: 1.6rem 0 .8rem; font: 600 1.25rem/1.3 var(--book-text); color: var(--ink); }
+.specimen { padding: .8rem .6rem .7rem; background: var(--page); border: 1px solid var(--line); border-radius: 6px; }
+.specimen.full { background: var(--greenlight); box-shadow: inset 0 0 0 1px var(--green); }
+.specimen strong { font: 600 1.08rem/1.3 var(--book-text); color: var(--ink); }
+.chapter-book-link { color: var(--link); text-decoration: underline 1px; text-underline-offset: .18em; }
+.chapter-book-link:hover { color: var(--link-hover); }
+body .garden-links a { height: 34px; padding: 0 .3rem; font: 400 1rem/1 var(--book-ui); color: var(--link); background: none; border: 0; border-radius: 6px; }
+body .garden-links a:hover { color: var(--link-hover); text-decoration: underline 1px; }
+body .garden-links a.marked { color: #fff; background: var(--fill); }
+body .garden-links a.incomplete { color: var(--ink); background: var(--tile-hover); }
+.specimen:not(.collected) svg.sprout .soil { fill: none; stroke: #a66b2e; stroke-width: 2; }
+.specimen:not(.collected) svg.sprout .stem { fill: none; stroke: #557233; stroke-width: 3; }
+.specimen:not(.collected) svg.sprout .leaf { fill: #9aab6b; stroke: #53702f; stroke-width: 2; }
+.game-preview-card, .game-preview-card:hover { color: var(--ink); background: var(--page); border: 1px solid var(--line); border-radius: 6px; box-shadow: none; transform: none; }
+.game-preview-card:hover { border-color: var(--green); }
+.game-miniature text { font-family: var(--book-ui); }
+:root.dark .game-miniature .loose { fill: var(--ink); }
+.game-preview-card h3, body.compact-cards .game-preview-card h3 { font: 600 1.25rem/1.2 var(--book-text); }
+.preview-action, body.compact-cards .preview-action { padding: .4rem 1.3rem; font: 600 1.05rem/1.35 var(--book-ui); color: var(--green); border: 1px solid currentColor; border-radius: 6px; }
+.game-preview-card:hover .preview-action, .game-preview-card.done .preview-action { color: #fff; background: var(--fill); border-color: var(--fill); }
+.game-preview-card.started .preview-action { color: var(--ink); background: var(--tile-hover); border-color: transparent; }
+
+/* ---- 15. Phones ---- */
+@media (max-width: 700px) { .tile { hyphens: manual; } }
+@media (max-width: 650px) {
+  .topnav { gap: .95rem !important; }
+  .topnav :is(.games-home, .utility) { font-size: 1rem !important; }
+  .brand { font-size: 1.25rem; }
+  .brand small { font-size: .92rem; }
+  .instructions, .puzzle-heading { margin-top: 1.1rem; font-size: 1.05rem; }
+  .result-game { font-size: 1.9rem; }
+}
+@media (max-width: 600px) {
+  .controls > .actions, .toolbar { gap: .3rem; }
+  .controls > .actions > :is(.btn, .glossary-trigger, .utility), .toolbar :is(.btn, .button) { padding: .45rem .55rem; font-size: .92rem; }
+  .modal, .trap { padding: 1.1rem 1rem; }
+  .section-filters button { padding: .45rem .7rem; font-size: 1rem; }
+}
+@media (max-width: 520px) {
+  .tile { padding: .5rem .15rem; font-size: clamp(11.2px, 3.15vw, .82rem); letter-spacing: normal; }
+  .letter { font-size: 1.35rem; }
+}
+@media (max-width: 345px) { .topbar .brand small { display: none; } }
+@media (max-width: 360px) {
+  .brand { font-size: 1.1rem; }
+  .brand small { font-size: .82rem; }
+  .topnav { gap: .7rem !important; }
+  .topnav :is(.games-home, .utility) { font-size: .92rem !important; }
+  .controls > .actions > :is(.btn, .glossary-trigger, .utility), .toolbar :is(.btn, .button) { padding: .45rem .4rem; font-size: .82rem; }
+}
+}
+
+/* ---- 16. Printing a blank crossword: the book's fonts, the layout stays in the crossword page ---- */
+@media print {
+  body, .puzzle-heading { font-family: var(--book-text); }
+  .cluebutton, .square .sqnum { font-family: var(--book-ui); }
+  .cluelist h3 { font-family: var(--book-text); }
+}
