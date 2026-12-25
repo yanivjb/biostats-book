@@ -39,12 +39,13 @@ made_data <- function(files, used, have) {
         n <- as.character(e[[k]][[2]]); rhs <- e[[k]][[3]]; text <- paste(as.character(src[[k]]), collapse = "\n")
         first <- regmatches(used, regexpr(paste0("(?m)^.*(?<![\\w.])", n, "(?![\\w.]).*$"), used, perl = TRUE)); if (!length(first) || text %in% out || n == "data") next
         cols <- unlist(regmatches(text, gregexpr("(?<=mutate\\()\\s*[A-Za-z][\\w.]*(?=\\s*=[^=])", text, perl = TRUE)))                          # the new column
-        if (!n %in% have && grepl("^(tibble|data\\.frame)\\(", deparse(rhs)[1]) && any(grepl("set.seed", code))) {                       # simulated data: with its seed, and what was drawn before it
+        made <- grepl(paste0("^\\s*", n, "\\s*<-"), first)                                                                                        # the page makes it itself
+        if (!n %in% have && !made && grepl("^(tibble|data\\.frame)\\(", deparse(rhs)[1]) && any(grepl("set.seed", code))) {              # simulated data: with its seed, and what was drawn before it
           a <- vapply(e, function(z) grepl("^set\\.seed|^[A-Za-z_.0-9]+ <- .*(tibble|data\\.frame)\\(", paste(deparse(z), collapse = " ")), TRUE)
           out <- c(out, vapply(src[which(a & seq_along(e) <= k)], function(r) paste(as.character(r), collapse = "\n"), "")); have <- c(have, n)
         }
         else if (n %in% have && n %in% all.vars(rhs)) { if (length(cols) == 1 && grepl(paste0("\\b", trimws(cols), "\\b"), used) && !grepl(paste0("\\b", trimws(cols), "\\s*=[^=]"), used)) out <- c(out, text) }
-        else if (!n %in% have && !n %in% all.vars(rhs) && !grepl(paste0("^\\s*", n, "\\s*<-"), first) && !grepl("read(_csv|\\.csv|_delim)", text) &&
+        else if (!n %in% have && !n %in% all.vars(rhs) && !made && !grepl("read(_csv|\\.csv|_delim)", text) &&
                  any(all.vars(rhs) %in% c(have, ls("package:datasets")))) { out <- c(out, text); have <- c(have, n) }
       }
     }

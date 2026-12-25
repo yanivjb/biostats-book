@@ -287,6 +287,14 @@
   rest: true
   print: code
 - in: associationsII_script
+  find: 'pink_sr_rils <- ril_data'
+  title: Formatting the Sawmill Road data
+  print: excerpt
+  from: 'pink_sr_rils <- ril_data'
+  to: 'rename(visits = mean_visits)'
+  goal: none
+  why: The sentence before it says "First we format the data", and nothing followed.
+- in: associationsII_script
   rest: true
   print: code
 
@@ -539,6 +547,7 @@
   find: 'observed_diff <- frogs'
   title: Observed difference within years
   print: result
+  output: true
   goal: none
   why: The same pipeline as above, without the shuffle; the text says so. The number is what the reader needs.
 - in: permute_nonindependent
