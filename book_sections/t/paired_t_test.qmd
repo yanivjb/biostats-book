@@ -30,7 +30,7 @@ ril_data <- readr::read_csv(ril_link) |>
 
 **Motivating Example:** You want to look into the differences between treatments in an experiment where pairs of otherwise identical individuals receive different treatments. 
 
-**Learning Goals:** By the end of this section, you will be able to:
+**Learning Goals: By the end of this section, you should be able to:**
 
 * **Identify** the difference between "paired" and "unpaired" data. 
 * **Explain** the paired t-test as a one-sample t-test performed on the differences between pairs.

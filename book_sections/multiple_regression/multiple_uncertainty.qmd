@@ -34,9 +34,9 @@ source("../../_plot_style.R")
 
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
 
-**Motivating example:** Each multiple regression coefficient is an estimate. But we know that estimates come with uncertainty, and that it is best practice to accompany estimates with statements of uncertainty. In this subsection we look into quantifying and communicating uncertainty in multiple regression coefficients. 
+**Motivating Example:** Each multiple regression coefficient is an estimate. But we know that estimates come with uncertainty, and that it is best practice to accompany estimates with statements of uncertainty. In this subsection we look into quantifying and communicating uncertainty in multiple regression coefficients. 
 
-**Learning goals: By the end of this section, you should be able to:**
+**Learning Goals: By the end of this section, you should be able to:**
 
 
 * Use `emmeans()` to estimate model-adjusted means and their uncertainty.

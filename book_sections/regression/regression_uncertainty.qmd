@@ -21,11 +21,11 @@ source("../../_plot_style.R")
 
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
 
-**Motivating scenario:**     We fit a regression line because we want to describe how $Y$  changes with $X$. But we know that the line we see is only one estimate from one sample, not the true population parameter. Here, we quantify uncertainty in estimates of the slope and intercept with both mathematical and resampling-based approaches.   
+**Motivating Scenario:**     We fit a regression line because we want to describe how $Y$  changes with $X$. But we know that the line we see is only one estimate from one sample, not the true population parameter. Here, we quantify uncertainty in estimates of the slope and intercept with both mathematical and resampling-based approaches.   
 
 
 
-**Learning goals: By the end of this section, you should be able to:**  
+**Learning Goals: By the end of this section, you should be able to:**  
 
 1. Explain why estimated regression slopes and intercepts vary from sample to sample.    
 2. Calculate and interpret standard errors and 95% confidence intervals for regression coefficients.  

@@ -16,9 +16,9 @@ library(DT)
 
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
 
-**Motivating example:**  We have learned a few linear models (a two-sample t-test and an ANOVA), and now we want to see how linear regression fits in this linear model framework. Here, we connect linear regression to the models we have already seen by showing how an intercept and slope generate predicted values, how residuals measure prediction error, and how to build this model in R with the  [`lm()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/help/lm.html) function.  
+**Motivating Example:**  We have learned a few linear models (a two-sample t-test and an ANOVA), and now we want to see how linear regression fits in this linear model framework. Here, we connect linear regression to the models we have already seen by showing how an intercept and slope generate predicted values, how residuals measure prediction error, and how to build this model in R with the  [`lm()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/help/lm.html) function.  
 
-**Learning goals: By the end of this section, you should be able to:**  
+**Learning Goals: By the end of this section, you should be able to:**  
 
 1. Explain how a regression model predicts $\hat{Y}$ from an intercept and slope.    
 2. Calculate and interpret fitted values and residuals.     

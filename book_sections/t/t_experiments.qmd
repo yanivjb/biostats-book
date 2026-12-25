@@ -25,7 +25,7 @@ library(tidyr)
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
 **Motivating Example:** You've decided a paired design is the right experimental setup! You know that pairing *can* add statistical power, but you want to know how to do that best. You also want to know the sample size you need to come to a reasonable scientific conclusion.
 
-**Learning Goals:** By the end of this section, you will be able to:
+**Learning Goals: By the end of this section, you should be able to:**
 
 - Avoid common sources of bias as you design a paired experimental design.
 - Use the `pwr` package to find the power of a planned paired t-test.

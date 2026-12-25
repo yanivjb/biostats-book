@@ -16,11 +16,11 @@ source("../../_plot_style.R")
 
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
 
-**Motivating scenario:** 
+**Motivating Scenario:** 
 A straight-line model assumes that each additional unit of $x$ has the same expected effect on $y$. But linear models need not be limited to straight lines. E.g. with interactions, the effect of increasing $x_1$ can depend on the value of $x_2$. In polynomial regression, we allow the effect of $x$ on $y$ to depend on the value of $x$ itself. This allows us to describe curved relationships. Although this approach can add biological realism, it can also complicate interpretation and increase the risk of overfitting.
 
 
-**Learning goals: By the end of this section, you should be able to:**  
+**Learning Goals: By the end of this section, you should be able to:**  
 
 
 - Explain how polynomial regression can describe a curved relationship while remaining a linear model.

@@ -30,9 +30,9 @@ ril_data <- readr::read_csv(ril_link)|>
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
 
 
-**Motivating scenario:**  You have made a plot and want to save it!
+**Motivating Scenario:**  You have made a plot and want to save it!
 
-**Learning goals: By the end of this sub-chapter you should be able to**   
+**Learning Goals: By the end of this section, you should be able to:**   
 
 1. Save a ggplot using either a screen grab, RStudio's point-and-click options, or the [`ggsave()`](https://ggplot2.tidyverse.org/reference/ggsave.html) function.    
 2. Know the costs and benefits of each approach and when to use which. 

@@ -33,10 +33,10 @@ rils <- readr::read_csv(ril_link) |>
 
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
 
-**Motivating example:** We can now build linear models with multiple explanatory variables and use them to estimate the expected value of a response for an individual, conditional on its values for those explanatory variables. But how do we compare which explanatory variables are most strongly associated with the response when they are measured on different scales or represented in different ways? In this section, we introduce several ways to compare effect sizes across predictors while keeping track of what each comparison does, and does not, mean.
+**Motivating Example:** We can now build linear models with multiple explanatory variables and use them to estimate the expected value of a response for an individual, conditional on its values for those explanatory variables. But how do we compare which explanatory variables are most strongly associated with the response when they are measured on different scales or represented in different ways? In this section, we introduce several ways to compare effect sizes across predictors while keeping track of what each comparison does, and does not, mean.
 
 
-**Learning goals: By the end of this section, you should be able to:**
+**Learning Goals: By the end of this section, you should be able to:**
 
 * Compare effect sizes using biologically meaningful ranges of predictor values.
 * Explain why coefficients measured in different units cannot be compared directly.

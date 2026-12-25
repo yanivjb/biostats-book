@@ -32,9 +32,9 @@ gc_rils <- ril_data |>
 
 
 
-**Motivating scenario:** We often want to quantify the difference between sample means but cannot design an experiment that allows a paired t-test (e.g. how do pink- and white- flowered RILs differ in their pollinator visitation?). We want to estimate the difference between group means, quantify the uncertainty in that estimate, describe the size of the effect, and test the null hypothesis that the two samples come from the same population. It's time for a two-sample t comparison!  
+**Motivating Scenario:** We often want to quantify the difference between sample means but cannot design an experiment that allows a paired t-test (e.g. how do pink- and white- flowered RILs differ in their pollinator visitation?). We want to estimate the difference between group means, quantify the uncertainty in that estimate, describe the size of the effect, and test the null hypothesis that the two samples come from the same population. It's time for a two-sample t comparison!  
 
-**Learning goals: By the end of this chapter you should be able to:**    
+**Learning Goals: By the end of this chapter, you should be able to:**    
 
 
 1. **Describe the assumptions** underlying a two-sample t-test, and know what to do when they don't match our data.    

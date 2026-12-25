@@ -39,10 +39,10 @@ source("../../_plot_style.R")
 
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
 
-**Motivating scenario:** We fit a model with an interaction, and this interaction seems to influence our predictions. Now we want to test the null hypothesis that the interaction (and main effects)  reflect only sampling error from one population rather than a real difference among populations.
+**Motivating Scenario:** We fit a model with an interaction, and this interaction seems to influence our predictions. Now we want to test the null hypothesis that the interaction (and main effects)  reflect only sampling error from one population rather than a real difference among populations.
 
 
-**Learning goals: By the end of this section, you should be able to:**    
+**Learning Goals: By the end of this section, you should be able to:**    
 
 - State the null hypothesis associated with an interaction term.  
 - Use a Type II ANOVA table to test an interaction as a whole.  

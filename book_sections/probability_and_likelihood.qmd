@@ -60,7 +60,7 @@ html_tag_audio <- function(file, type = c("mp3")) {
 
 **Motivating Scenario:**  So far, we've used p-values, confidence intervals, and model coefficients as standard tools without thinking too hard about them. In this chapter we show how we can build probability and likelihood  based models (which underlie standard linear models) from scratch, and use them to fit and evaluate a simple model. We start by considering simple probability rules. We then show how we can apply these rules to recover results from standard linear models, and how we can further adapt likelihood to address non-standard problems. Finally we show how we can apply Bayes' theorem, which flips conditional probabilities to open the world of Bayesian statistics. In contrast to frequentist statistics which asks about our data under some null model, or fixed parameter, Bayesian statistics asks about the probability of a set of parameters given the data. 
 
-**Learning Goals:** By the end of this chapter, you should be able to:
+**Learning Goals: By the end of this chapter, you should be able to:**
 
 1. Calculate and combine probabilities using the addition rule (OR) and multiplication rule (AND), and use Bayes' theorem to flip a conditional probability.
 

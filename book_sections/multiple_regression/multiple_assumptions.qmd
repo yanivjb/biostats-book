@@ -34,9 +34,9 @@ rils <- readr::read_csv(ril_link) |>
 
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
 
-**Motivating example:** We have  numerous explanatory variables and we want to build a multiple regression model. But before we get carried away in interpreting our results we want to know if our results can even be trusted. 
+**Motivating Example:** We have  numerous explanatory variables and we want to build a multiple regression model. But before we get carried away in interpreting our results we want to know if our results can even be trusted. 
 
-**Learning goals: By the end of this section, you should be able to:**
+**Learning Goals: By the end of this section, you should be able to:**
 
 
 * Explain why multiple regression can struggle when explanatory variables are strongly correlated with one another.

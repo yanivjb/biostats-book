@@ -21,7 +21,7 @@ source("../../_common.R")
 
 **Motivating Example:** You understand the t-distribution, and using it to estimate uncertainty and test whether a mean equals $\mu_0$. But doing this by hand is a lot of work. If only there were an easier way 🤔. Here, we show how R can do this for us.   
 
-**Learning Goals:** By the end of this section, you will be able to:
+**Learning Goals: By the end of this section, you should be able to:**
 
 1.  **Perform** a one-sample t-test using the [`t.test()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html) function.
 2.  **Use** the [`broom`](https://broom.tidymodels.org/) package ([`tidy()`](https://generics.r-lib.org/reference/tidy.html), [`augment()`](https://broom.tidymodels.org/reference/augment.lm.html)) to generate clean, predictable output from model objects.
