@@ -119,7 +119,7 @@ ril_data_no_missing_visits <- ril_data |>
 ```
 
 
-Now that we have removed the missing data, @fig-better clearly reveals that a higher proportion of Clarkia RILs planted at SR receive a pollinator visit than those planted at GC. @fig-better also clearly shows that at both locations a larger share of pink-petalled plants appear to receive visits than white-petalled plants. Note that because we filtered on `visits` and not p`etal_color`, the NA category still appears on the x-axis. 
+Now that we have removed the missing data, @fig-better clearly reveals that a higher proportion of Clarkia RILs planted at SR receive a pollinator visit than those planted at GC. @fig-better also clearly shows that at both locations a larger share of pink-petalled plants appear to receive visits than white-petalled plants. Note that because we filtered on `visits` and not `petal_color`, the NA category still appears on the x-axis. 
 
 ```{r}
 #| fig-height: 3.2

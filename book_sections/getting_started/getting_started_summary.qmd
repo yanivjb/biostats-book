@@ -259,7 +259,7 @@ d) `library(ggplot2)`
 
 * **a** and **d** are required for your code to work, so they must be included.    
 * **b) `class(x)`** checks the type of an object.   This is useful while exploring or debugging, but it is not required to reproduce the analysis. Scripts should focus on the steps needed to recreate results.
-* **c) `install.package("ggplot2")`** installs a package.  Installing packages is a one-time setup step, not part of a reproducible workflow.
+* **c) `install.packages("ggplot2")`** installs a package.  Installing packages is a one-time setup step, not part of a reproducible workflow.
 `r unhide()`
 
 

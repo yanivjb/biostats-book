@@ -204,7 +204,7 @@ This result makes it clear that, after adjusting for other variables in the mode
 ::: fyi
 ## [`partial_r2()`](https://yanivjb.github.io/honestlm/reference/partial_r2.html)  in  [`honestlm`](https://yanivjb.github.io/honestlm/index.html) 
 
-I added a [`partial_r2()`](https://yanivjb.github.io/honestlm/reference/partial_r2.html) function to my  [`honestlm`](https://yanivjb.github.io/honestlm/index.html)  package to calculate $R^2_\text{partial}$ from an `lm` object. The syntax is as follows: 
+I added a [`partial_r2()`](https://yanivjb.github.io/honestlm/reference/partial_r2.html) function to my  [`honestlm`](https://yanivjb.github.io/honestlm/index.html)  package to calculate $R^2_\text{partial}$ from an `lm` object. If you have not installed it yet, type `remotes::install_github("yanivjb/honestlm")`. The syntax is as follows: 
 
 ```{r}
 library(honestlm)

@@ -103,7 +103,7 @@ YOU, THE SCIENTIST, have a scientific question. Your job is to sharpen this: Wha
 ```{r} 
 #| label: fig-motivation
 #| fig-cap: '**(A)** Measuring petal size in *Clarkia xantiana subspecies xantiana* (top) and subspecies *parviflora* (bottom). **(B)** Petal size of subspecies parviflora decreases in populations geographically closer to subspecies *xantiana*.'
-#| fig-alt: "A two-panel figure. Panel A shows two photographs demonstrating how petal size is measured with calipers or a ruler on flowers of Clarkia xantiana subspecies xantiana (top) and subspecies parviflora (bottom), illustrating that xantiana flowers are noticeably larger than parviflora flowers. Panel B is a scatterplot showing parviflora petal size on the y-axis against geographic distance to the nearest xantiana population on the x-axis, with a downward-sloping trend line indicating that parviflora petal size is smaller in populations located closer to xantiana (sympatric) and larger in populations located farther away (allopatric)."
+#| fig-alt: "A two-panel figure. Panel A shows two photographs demonstrating how petal size is measured with calipers or a ruler on flowers of Clarkia xantiana subspecies xantiana (top) and subspecies parviflora (bottom), illustrating that xantiana flowers are noticeably larger than parviflora flowers. Panel B is a scatterplot showing parviflora petal size on the y-axis against geographic distance to the nearest xantiana population on the x-axis, with an upward-sloping trend line indicating that parviflora petal size is smaller in populations located closer to xantiana (sympatric) and larger in populations located farther away (allopatric)."
 #| echo: FALSE
 include_graphics("../../figs/stats_foundations/study_design/parv_motivation.png")
 ``` 

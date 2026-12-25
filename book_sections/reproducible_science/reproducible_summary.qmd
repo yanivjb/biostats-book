@@ -94,11 +94,11 @@ While some of these (like the long name for date) are clearly shortcomings, spre
 ---  
 
 :::exercises
-**Q3)** How do you read data from a Excel sheet, called *raw_data* in an Excel filed named *bird_data.xlsx* located  inside the R project  you are working in? `r longmcq(c( "You cannot load excel files into R. You must save it as a csv, and read it in with <code>read_csv()</code>.",answer = "Assuming the readxl package is installed and loaded, type <code>read_xlsx(path = \"bird_data.xlsx\", sheet = \"raw_data\")</code>.",  "While you can read excel into R, you cannot specify the sheet."))`  
+**Q3)** How do you read data from an Excel sheet, called *raw_data* in an Excel file named *bird_data.xlsx* located  inside the R project  you are working in? `r longmcq(c( "You cannot load excel files into R. You must save it as a csv, and read it in with <code>read_csv()</code>.",answer = "Assuming the readxl package is installed and loaded, type <code>read_xlsx(path = \"bird_data.xlsx\", sheet = \"raw_data\")</code>.",  "While you can read excel into R, you cannot specify the sheet."))`  
 
 ---  
 
-**Q4)** What should you do to make code reproducible?  (pick the best answer) `r longmcq(c("Specify the working directory with <code>setwd()</code>","Show the packages installed with <code>install.packages()</code>", answer = "Restart R once your done, and rerun your script to see if it works"))`
+**Q4)** What should you do to make code reproducible?  (pick the best answer) `r longmcq(c("Specify the working directory with <code>setwd()</code>","Show the packages installed with <code>install.packages()</code>", answer = "Restart R once you're done, and rerun your script to see if it works"))`
 
 :::
 
@@ -141,6 +141,8 @@ The [code in the previous section](#reproducible-code-example) assigns the plot 
 library(dplyr)
 library(readr)
 library(janitor)
+
+diabetes <- read_csv("https://yanivjb.github.io/biostats-book/datasets/diabetes.csv")
 ```  
 
 
@@ -176,7 +178,7 @@ ggplot(silphium_data, aes(x = location, y = yield))+
 
 ---
 
-**Q9)** What about this script would prevent it from working on someone else's computer but allow it to work on mine?  `r mcq(c(answer = "Setting this working directory.", "Loading data from an absolute path, not a relative path.", "Neglecting to load libraies.", "Using the View function"))`
+**Q9)** What about this script would prevent it from working on someone else's computer but allow it to work on mine?  `r mcq(c(answer = "Setting this working directory.", "Loading data from an absolute path, not a relative path.", "Neglecting to load libraries.", "Using the View function"))`
 
 ---
 
@@ -266,6 +268,8 @@ ggplot(silphium_data, aes(x = location, y = yield))+
 
 
 - **[`readr`](https://readr.tidyverse.org/)** – Provides fast and flexible functions for reading tabular data (here we revisited [`read_csv()`](https://readr.tidyverse.org/reference/read_delim.html) for CSV files).  
+
+- **[`readxl`](https://readxl.tidyverse.org/)** – Reads Excel files into R. Here we introduced [`read_excel()`](https://readxl.tidyverse.org/reference/read_excel.html) for .xlsx files.   
 
 - **[`dplyr`](https://dplyr.tidyverse.org/)** – A grammar for data manipulation. Here we introduced the [`rename(data, new_name = old_name)`](https://dplyr.tidyverse.org/reference/rename.html) function to give columns better names.    
 

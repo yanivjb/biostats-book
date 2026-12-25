@@ -144,6 +144,7 @@ $$Y_i=\hat{Y_i}+e_i$$
 ```{r}
 #| fig-height: 2.4
 #| label: fig-resid
+#| fig-cap: "Residuals are the lengths of the lines connecting individual observations to group means."
 #| echo: false
 clarkia_hz |>
   arrange(as.numeric(as.factor(site)) + admix_proportion)|>

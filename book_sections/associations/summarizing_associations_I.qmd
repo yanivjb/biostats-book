@@ -70,7 +70,7 @@ Try these questions! By using the R environment you can work without leaving thi
 #| code-fold: true
 #| message: false
 #| warning: false
-#| code-summary: "Code for data formating"
+#| code-summary: "Code for data formatting"
 library(dplyr)
 library(tidyr)
 titanic_males <- Titanic[,"Male","Adult",]     |>
@@ -249,7 +249,7 @@ glimpse(gc_rils2)
 
 **Q7)** According to traditional interpretations of Cohen's D, this "effect" is: `r mcq(c("Not worth reporting","Tiny", answer = "Small","Medium","Large"))`
 
-**Q8)**From these analyses we conclude (pick best): `r longmcq(c("Anther–stigma distance causes pollinators to visit plants more often.", "Pollinators prefer plants with greater anther–stigma separation.", "There is no relationship between anther–stigma distance and visitation.",answer = "Visited plants tend to have greater anther–stigma distance than plants that did not receive visits."))`
+**Q8)** From these analyses we conclude (pick best): `r longmcq(c("Anther–stigma distance causes pollinators to visit plants more often.", "Pollinators prefer plants with greater anther–stigma separation.", "There is no relationship between anther–stigma distance and visitation.",answer = "Visited plants tend to have greater anther–stigma distance than plants that did not receive visits."))`
 
 ---
 

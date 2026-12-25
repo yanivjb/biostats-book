@@ -180,6 +180,7 @@ ggplot(___, aes(___)) +
 `r hide("R code")`
 
 ```{r}
+#| message: false
 wait_dist <-  faithful |>
     specify(response = waiting)           |>
     generate(reps = 5000, type = "bootstrap") |> 

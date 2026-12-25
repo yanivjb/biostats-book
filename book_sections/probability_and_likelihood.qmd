@@ -130,7 +130,7 @@ $$\widehat{p} = \frac{\# \text{ of times the focal outcome occurred}}{\# \text{ 
 
 In some cases, knowing a condition does not provide additional information about the probability of the outcome. For example, my fair coin is  equally likely to come up heads any day of the week. So:
 
-$$P(\text{Heads} \mid \text{fair on monday}) = P(\text{Heads} \mid \text{fair on tuesday}) = 0.5$$
+$$P(\text{Heads} \mid \text{fair on Monday}) = P(\text{Heads} \mid \text{fair on Tuesday}) = 0.5$$
 
 Here the probability of heads, $P(\text{Heads})$, is independent of the day of the week.  If P(A|B) equals P(A), we say that A is independent of B. Similarly, the probability of rain is likely independent of the day of the week -- it's no less likely to rain on a Saturday than on a Wednesday.  
 
@@ -294,7 +294,7 @@ include_graphics("../figs/old/likVprob.jpeg")
 If our data points are independent, we can calculate the likelihood of a parameter (or combination of parameters, hereafter a model), by taking the product of each individual likelihood. That is, $\mathscr{L}(\text{Model} | \text{Data}) = \prod_{i=1}^{n} P(x_i\mid\text{Model})$. Here's how we can apply this to a sample from the normal: 
 
 :::aside
-For continuous data like these, we find the probability denisty with `dnorm()`, rather than a probability, but the logic is the same.
+For continuous data like these, we find the probability density with `dnorm()`, rather than a probability, but the logic is the same.
 :::
 
 Suppose we have a sample with values 0.01, 0.07, and 2.2, and **we know the population standard deviation** is one, but we don't know the population mean. We can find the likelihood of a proposed mean by multiplying the probability density of each observation given that mean. For example, $\mathscr{L}(\mu = 0 \mid \sigma = 1, \text{data})$ is:
@@ -353,7 +353,7 @@ The approach above works, but it introduces some practical challenges:
 - Multiplying many probabilities often results in numbers so small  that computers struggle to handle them accurately (This is called underflow).       
 - Products of probabilities are also less convenient in mathematical operations -- (remember the central limit theorem works when we add bits, not when we multiply bits).  
 
-To address these issues, we usually sum the logs of each likelihood. Remember that addding on the log scale is the same as multiplying on the linear scale (e.g. `0.5 * 0.2 = 0.1` becomes `log(0.5) + log(0.2) = -2.302585`, and $e^{-2.302585} = 0.1$). So people usually talk about log-likelihoods instead of raw likelihoods.  So, the log likelihood in this case is: 
+To address these issues, we usually sum the logs of each likelihood. Remember that adding on the log scale is the same as multiplying on the linear scale (e.g. `0.5 * 0.2 = 0.1` becomes `log(0.5) + log(0.2) = -2.302585`, and $e^{-2.302585} = 0.1$). So people usually talk about log-likelihoods instead of raw likelihoods.  So, the log likelihood in this case is: 
 
 ```{r}
 #| results: hold
@@ -552,7 +552,7 @@ t.test(obs, mu = 0) |>
 
 This difference is because the t-test doesn't assume we know $\sigma$, and therefore estimates it from the data. With only three observations, that estimate is very uncertain, so the t-test reasonably includes skepticism about this estimate (i.e. it has a super long tailed, see [the chapter on the t-distribution](#t)). If we really knew $\sigma$, the z-test and LRT would be right. 
 
-Because we rarely know $\sigma$ for real data, p-values and confidence intervals from likelihood ratio tests are often a bit overconfident with small samples. Luckily, as I show below, there is a simple trick, known as "Bartlett's correction", that can correct fro this overconfidence. 
+Because we rarely know $\sigma$ for real data, p-values and confidence intervals from likelihood ratio tests are often a bit overconfident with small samples. Luckily, as I show below, there is a simple trick, known as "Bartlett's correction", that can correct for this overconfidence. 
 
 
 ## Example 1: Are species moving uphill?
@@ -717,7 +717,7 @@ ggplot(log_lik_uphill, aes(x = mu, y = log_lik)) +
 ```
 
 :::fyi
-## The likelihood CI too narrow. Here's the fix. 
+## The likelihood CI is too narrow. Here's the fix. 
 
 The likelihood-based interval (`r round(min(CI$CI), 1)` to `r round(max(CI$CI), 1)`, found above) is narrower than the t-based CI (shown below).
 
@@ -980,5 +980,5 @@ include_app("https://docs.google.com/forms/d/e/1FAIpQLSejgE7KvCVj6VZ9xDTp6etgByk
 
 :::learnmore
 
-https://marcoshuerta.com/posts/baby-births/
+- [Having a boy or girl at birth is a coin toss: Reanalyzing a new study](https://marcoshuerta.com/posts/baby-births/), by Marcos Huerta.  
 :::

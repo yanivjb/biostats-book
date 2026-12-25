@@ -88,7 +88,7 @@ html_tag_audio <- function(file, type = c("mp3")) {
 For quantitative treatments, we can envision multiple worlds where the treatment level varies by degree, observing how each variation impacts the outcome.
 :::
 
-This concept of evaluating what would happen if we had changed a treatment is known as *counter-factual thinking*, and it is  the foundation of reasoning about causation. In the previous chapter, we showed that experiments best approximate this "parallel world" model as individuals are randomly assigned to treatment or control group. In this chapter, we consider the best practices in inferring  causation when we cannot do experiments. 
+This concept of evaluating what would happen if we had changed a treatment is known as *counter-factual thinking*, and it is  the foundation of reasoning about causation. In [Chapter 12](#study_design), we showed that experiments best approximate this "parallel world" model as individuals are randomly assigned to treatment or control group. In this chapter, we consider the best practices in inferring  causation when we cannot do experiments. 
 
 
 
@@ -338,7 +338,7 @@ bind_rows(
   )
 ```
 
-**This model answers our question right!** Kepping the environment constant, the slope for length is basically zero and its 95% CI includes 0, matching the truth. The environment slope is estimated less precisely than it would be on its own, because length and environment are so correlated (r = `r round(cor(confounded_fish$env_quality, confounded_fish$fish_length), 2)`). 
+**This model answers our question right!** Keeping the environment constant, the slope for length is basically zero and its 95% CI includes 0, matching the truth. The environment slope is estimated less precisely than it would be on its own, because length and environment are so correlated (r = `r round(cor(confounded_fish$env_quality, confounded_fish$fish_length), 2)`). 
 
 
 :::note
@@ -386,7 +386,7 @@ lm(fish_eggs ~ env_quality , confounded_fish)  %>% tidy()%>% mutate_at(-1,round,
 
 
 :::aside
-**Multicollinearity:**  This example also shows a statistical problem of *,ulticollinearity* -- that is our predictors are correlated. This makes building and interpreting a model challenging. 
+**Multicollinearity:**  This example also shows a statistical problem of *multicollinearity* -- that is our predictors are correlated. This makes building and interpreting a model challenging. 
 :::
 
 
@@ -484,7 +484,7 @@ So, let's build a model including both the immediate cause, fish length, as well
 
 - The slope for environment estimates the direct effect of environment, holding length constant. From our simulation set-up, we know that this should be zero.    
 - The length slope estimates the effect of length, holding environment constant. From our simulation set up, this should be 0.5.  
-- But becsaue length and environment are correlated (r = `r round(cor(pipe_fish$env_quality, pipe_fish$fish_length), 2)`), there is little independent variation left in either. because of this, both estimates are imprecise, and adjusting for each in turn (as we do with type II sums of squares) can rob us of statistical power to detect the effect of either.
+- But because length and environment are correlated (r = `r round(cor(pipe_fish$env_quality, pipe_fish$fish_length), 2)`), there is little independent variation left in either. because of this, both estimates are imprecise, and adjusting for each in turn (as we do with type II sums of squares) can rob us of statistical power to detect the effect of either.
 
 
 ```{r, eval = FALSE}
@@ -519,7 +519,7 @@ bind_rows(
 ```
 
 
-In our simulated data, the estimated environment slope is `r round(coef(fish_lm_w_cause)["env_quality"], 2)` and the estimated slope for length slope is`r round(coef(fish_lm_w_cause)["fish_length"], 2)`, and both have wide 95% CIs
+In our simulated data, the estimated environment slope is `r round(coef(fish_lm_w_cause)["env_quality"], 2)` and the estimated slope for length is `r round(coef(fish_lm_w_cause)["fish_length"], 2)`, and both have wide 95% CIs
 
 **What to do?**
 
@@ -705,14 +705,11 @@ The field of causal inference is developing rapidly. If you want to hear more, t
 
 -  **Collider:** A variable that is caused by two or more others; conditioning on it creates a false association.  
     - *Example DAG:* Smoking → Cancer ← Genes. In this example there would be a negative relationship between smoking and genetic predisposition to lung cancer among lung cancer patients, but not in the broader population. 
-    - *What to do?* What to do? When studying the relationship between two variables, don't adjust for or select on a variable they both cause. If the collider is your outcome, of course you model it; the problem is conditioning on it while studying its causes.
+    - *What to do?* When studying the relationship between two variables, don't adjust for or select on a variable they both cause. If the collider is your outcome, of course you model it; the problem is conditioning on it while studying its causes.
 :::
 
 
 
-https://pmc.ncbi.nlm.nih.gov/articles/PMC11420194/
-
-https://theinfinitesimal.substack.com/p/family-based-admixture-analyses-are?r=43f9ax&utm_campaign=post&utm_medium=web
-
-
-https://marcoshuerta.com/posts/salt-lake-zodiac/
+- [Causal interpretations of family GWAS in the presence of heterogeneous effects](https://pmc.ncbi.nlm.nih.gov/articles/PMC11420194/), by Carl Veller, Molly Przeworski, and Graham Coop.  
+- [Family-based admixture analyses are playing with fire](https://theinfinitesimal.substack.com/p/family-based-admixture-analyses-are), by Sasha Gusev.  
+- [Did Salt Lake City Vaccination Rates Vary by Zodiac Sign?](https://marcoshuerta.com/posts/salt-lake-zodiac/), by Marcos Huerta.  

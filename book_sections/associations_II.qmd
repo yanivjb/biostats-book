@@ -137,7 +137,7 @@ left_join(a,b)|> ggplot(aes(x = height , y =`VORP`))+
 
 ---
 
-A related, but different issue -- known as [**Countergradient variation**](https://en.wikipedia.org/wiki/Countergradient_variation) is observed in ecological genetics. Here, measures of some trait, like growth rate, are similar across the species range (e.g. between northern and southern populations), but when grown in a common environment, the populations differ (e.g. the northern population grows faster). This might reflect divergence among population as a consequence of natural selection that may favor greater efficiency or acquisition of energy in northern regions. 
+A related, but different issue -- known as [**Countergradient variation**](https://en.wikipedia.org/wiki/Countergradient_variation) is observed in ecological genetics. Here, measures of some trait, like growth rate, are similar across the species range (e.g. between northern and southern populations), but when grown in a common environment, the populations differ (e.g. the northern population grows faster). This might reflect divergence among populations as a consequence of natural selection that may favor greater efficiency or acquisition of energy in northern regions. 
 
 ## Making predictions is hard
 
@@ -155,7 +155,7 @@ There are different kinds of predictions we might want to make.
 
 - We may want to predict what we would expect for unsampled individuals from the same population as we are describing. In this case, a statistical association can be pretty useful.    
 
-- We may want to predict what we would expect for individuals from a different population than what we are describing. In this case, a statistical association might help, but need some care.
+- We may want to predict what we would expect for individuals from a different population than what we are describing. In this case, a statistical association might help, but needs some care.
 
 - We may want to predict what we would expect if we experimentally changed one value of an explanatory variable in an individual (e.g. if "I experimentally decreased anther-stigma distance, would plants set more hybrid seed?") This is a causal prediction! 
 

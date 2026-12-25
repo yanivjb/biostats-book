@@ -100,7 +100,7 @@ Crucially we planted all RILs at all sites, but assume we didn't. What would hav
 ```{r}
 #| eval: false
 #| code-fold: true
-#| code-summary: "Code for data processesing and plotting."
+#| code-summary: "Code for data processing and plotting."
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <-  read_csv(ril_link) |>
   filter(!is.na(prop_hybrid), !is.na(petal_color))|>

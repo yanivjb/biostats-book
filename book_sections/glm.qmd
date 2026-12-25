@@ -256,8 +256,8 @@ Either way, we get the same estimates and standard errors (otherwise, I'd be wor
 Some issues with the p-values from `summary()` in GLMs:
  
 - The p-values come from a Wald z-test which uses an approximate likelihood, not a likelihood ratio test.  
-- They don't compare likelihoods of models with and without the term. Rather, they just compare see how many SEs away from the null the estimate is. 
-- As in a linear model `Anova(test.statistic=c(\"LR\")` provides the appropriate p-values (you can use `anova(test = \"LRT\")` if you have only one explanatory variable).
+- They don't compare likelihoods of models with and without the term. Rather, they just see how many SEs away from the null the estimate is. 
+- As in a linear model `Anova(test.statistic = \"LR\")` provides the appropriate p-values (you can use `anova(test = \"LRT\")` if you have only one explanatory variable).
 :::
 
 ###### Interpreting and communicating the results
@@ -626,7 +626,7 @@ broom::augment(elephant.glm)
 ```
 
 
-It is not the difference between our observation, mates, and $\widehat{\eta_i}$, nor is it the difference between our observation and the predicted $\lambda_i$ (for example, we have zero mates and a prediction of $e^{0.273} = 1.3139$). These are "deviance residuals" (the default type of residual for a GLM). *NOTE:* `.fitted` ison the log (link) scale.  To get the expected count, exponentiate it: $\widehat{\lambda_i} = e^{.fitted}$
+It is not the difference between our observation, mates, and $\widehat{\eta_i}$, nor is it the difference between our observation and the predicted $\lambda_i$ (for example, we have zero mates and a prediction of $e^{0.273} = 1.3139$). These are "deviance residuals" (the default type of residual for a GLM). *NOTE:* `.fitted` is on the log (link) scale.  To get the expected count, exponentiate it: $\widehat{\lambda_i} = e^{.fitted}$
  
 
 See [this](https://www.datascienceblog.net/post/machine-learning/interpreting_generalized_linear_models/) for more background on interpreting residuals from Poisson regression.

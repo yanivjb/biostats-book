@@ -116,6 +116,7 @@ Here are two ways of plotting petal length as a function of sepal length and spe
 
 ```{r}
 #| echo: false
+#| message: false
 #| fig-height: 2.4
 #| label: fig-iris-multiple-summary
 #| fig-cap: "Petal length as a function of sepal length and species in iris. The two plots show the same data but with different models."
@@ -270,7 +271,6 @@ emmeans::contrast(species_means, method = "pairwise", adjust = "tukey")
 #### Building and interpreting models
 
 - `lm(y ~ x1 + x2 + group, data = data)` fits an additive multiple regression.
-- [`honest_lm(y ~ x1 + x2 + group, data = data)`](https://yanivjb.github.io/honestlm/reference/honest_lm.html) fits an additive multiple regression with guardrails.
 - [`broom::tidy(model, conf.int = TRUE)`](https://generics.r-lib.org/reference/tidy.html) creates a coefficient table with confidence intervals.
 - [`broom::augment(model)`](https://generics.r-lib.org/reference/augment.html) adds fitted values and residuals to the data.  
 - `ggfortify::autoplot(model)` makes standard diagnostic plots for a fitted model.  
@@ -285,7 +285,6 @@ emmeans::contrast(species_means, method = "pairwise", adjust = "tukey")
 - [`honestlm::av_transform()`](https://yanivjb.github.io/honestlm/reference/av_transform.html) helps make added variable plots.
 - [`modelbased::estimate_means(model, by = "group")`](https://easystats.github.io/modelbased/reference/estimate_means.html) estimates model-adjusted means.
 - [`modelbased::estimate_slopes(model, slope = "x")`](https://easystats.github.io/modelbased/reference/estimate_slopes.html) estimates model-based slopes.
-- [`parameters::standardize_parameters(model)`](https://easystats.github.io/parameters/reference/standardize_parameters.html) reports standardized coefficients.
 
 
 #### Model-matching plots
@@ -301,7 +300,7 @@ emmeans::contrast(species_means, method = "pairwise", adjust = "tukey")
 
 - [`car`](https://cran.r-project.org/web/packages/car/index.html): Provides tools for regression diagnostics and term-level tests, including [`Anova()`](https://cran.r-project.org/web/packages/car/refman/car.html#Anova) for Type II sums of squares and [`vif()`](https://cran.r-project.org/web/packages/car/refman/car.html#vif) for multicollinearity.
 - [`emmeans`](https://rvlenth.github.io/emmeans/): Estimates model-adjusted means and compares them with post-hoc contrasts.
-- [`honestlm`](https://yanivjb.github.io/honestlm/index.html): Provides helper functions for plotting additive linear models and calculating partial $R^2$.
+- [`honestlm`](https://yanivjb.github.io/honestlm/index.html): Provides helper functions for plotting additive linear models and calculating partial $R^2$. Install it with `remotes::install_github("yanivjb/honestlm")`.
 - [`broom`](https://broom.tidymodels.org/): Converts model output into tidy data frames with [`tidy()`](https://generics.r-lib.org/reference/tidy.html) and [`augment()`](https://generics.r-lib.org/reference/augment.html).
 - [`modelbased`](https://easystats.github.io/modelbased/index.html): Estimates model-based means, slopes, predictions, and contrasts.
 - [`parameters`](https://easystats.github.io/parameters/index.html): Summarizes and standardizes model parameters.

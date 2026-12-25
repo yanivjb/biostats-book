@@ -71,7 +71,7 @@ ril_data <- read_csv(path)
 ::: {.loadxls style="background-color: #FDEFB5; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
 
 
-Use the code below as an example of how to load a `.xlsx`. Make sure the [`readxl`](https://readxl.tidyverse.org/) package is installed. 
+Use the code below as an example of how to load a `.xlsx`. Make sure the [`readxl`](https://readxl.tidyverse.org/) package is installed. Unlike [`read_csv()`](https://readr.tidyverse.org/reference/read_delim.html), [`read_excel()`](https://readxl.tidyverse.org/reference/read_excel.html) cannot open a web link, so you need to download the file first, and then open it.  
 
 
 
@@ -85,9 +85,9 @@ library(readxl)
 
 path     <- "https://github.com/yanivjb/biostats-book-data/raw/refs/heads/main/clarkia_rils.xlsx"
 
-
-ril_data <- read_excel(path)
-
+# Download the file, and then open it
+download.file(path, "clarkia_rils.xlsx", mode = "wb")
+ril_data <- read_excel("clarkia_rils.xlsx")
 ```
 
 :::fyi

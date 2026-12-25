@@ -60,7 +60,7 @@ include_graphics("../../figs/intro_to_r/intro_to_ggplot/ggplo2_logo.png")
 ### Chapter Summary {#ggplot_summarySummary}
 
   
-Solid data visualization starts with clear biological questions and curiosity about their potential answers. Before beginning coding, consider what you want to learn from your data and how best to visualize that information. After sketching out soe ideas, you are ready to use ggplot to bring these ideas to paper (or maybe your computer screen). ggplot is built around the idea that plots are constructed by layering components: you begin by mapping variables to aesthetic properties like position, color, or size, and then choose how to display those mapped variables using geometric elements like histograms, barplots, or points. With this approach, you can iteratively build visualizations that reflect your questions and highlight meaningful patterns. 
+Solid data visualization starts with clear biological questions and curiosity about their potential answers. Before beginning coding, consider what you want to learn from your data and how best to visualize that information. After sketching out some ideas, you are ready to use ggplot to bring these ideas to paper (or maybe your computer screen). ggplot is built around the idea that plots are constructed by layering components: you begin by mapping variables to aesthetic properties like position, color, or size, and then choose how to display those mapped variables using geometric elements like histograms, barplots, or points. With this approach, you can iteratively build visualizations that reflect your questions and highlight meaningful patterns. 
 
 
 ### Chatbot tutor  {#ggplot_summaryChatbot} 
@@ -114,6 +114,7 @@ ggplot(ril_data, aes(x = petal_area_mm ,
 `r hide("Click here for code")`
 
 ```{r}
+#| message: false
 ggplot(ril_data, aes(x = petal_area_mm , y = asd_mm))+
   geom_point()+
   geom_smooth(method = "lm")
@@ -131,6 +132,7 @@ ggplot(ril_data, aes(x = petal_area_mm , y = asd_mm))+
 The slopes may be a bit different, but it is more obvious that the red line is higher than the turquoise. 
 
 ```{r}
+#| message: false
 ggplot(ril_data, aes(x = petal_area_mm , 
                      y = asd_mm, 
                      color = petal_color))+
@@ -176,11 +178,13 @@ ggplot(ril_data, aes(x = asd_mm, color = "green"))+
 As you can see the bar's color is the standard dark grey. The lines around the bars are reddish. This is because we mapped the variable "green" onto color. Instead keep it out of an `aes()` call. Also be sure to note the difference between `color` and `fill` arguments.
 
 ```{r}
+#| message: false
 ggplot(ril_data, aes(x = asd_mm))+
     geom_histogram(color = "green")
 ```
 
 ```{r}
+#| message: false
 ggplot(ril_data, aes(x = asd_mm))+
     geom_histogram(fill = "green")
 ```  

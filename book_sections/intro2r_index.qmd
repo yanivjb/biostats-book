@@ -16,7 +16,7 @@ library(knitr)
 
 
 
-<article class="drop-cap">Modern data analysis and visualization usually requires a computer a computer. To make such analyses reproducible, a scripting language like R helps a lot. While there are "point and click" programs that you can use for stats, these are often expensive and/or limited. So our goal in this section is to get everyone on board with using R for stats.</article>
+<article class="drop-cap">Modern data analysis and visualization usually requires a computer. To make such analyses reproducible, a scripting language like R helps a lot. While there are "point and click" programs that you can use for stats, these are often expensive and/or limited. So our goal in this section is to get everyone on board with using R for stats.</article>
 
 ```{r}
 #| echo: false
@@ -33,7 +33,7 @@ hist(c(1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 7, 8),
 axis(1, at = 1:10, labels = 1:10, cex.axis = 1.75)
 ```
 
-Of course, there is a lot covered under "getting on board with using R for stats." So in the next six sections our immediate goals are:   
+Of course, there is a lot covered under "getting on board with using R for stats." So in the next seven chapters our immediate goals are:   
 
 - **Get everyone up to speed on reading, writing, and debugging code in `R`:** Students in this course typically have a wide range of prior programming experience (@fig-experience). I aim to quickly get beginners up to speed, and hope that advanced users will discover new techniques and have opportunities to support their peers.   
 
@@ -106,13 +106,13 @@ include_graphics("../figs/intro_to_r/intro_to_R/pretty_scene.png")
 
 Now we begin our intro to R. While we will keep practicing what we have learned and learning new R stuff all term, the  next four chapters, listed below will get you started:
 
-- **[Getting up and Running](#getting_started).** This section introduces RStudio, math in R, vectors, variable assignment, using functions, r packages, loading data (from the internet), and data types. There is a lot here! 
+- **[Getting up and Running](#getting_started).** This section introduces RStudio, math in R, vectors, variable assignment, using functions, r packages, and data types. There is a lot here! 
 
 
 - **[Intro to ggplot](#intro_to_ggplot).** The ggplot package allows us to make nice plots quickly. We will get started understanding how ggplot thinks, and introduce the wide variety of figures you can make. Later in this term we will make better figures in [ggplot](https://ggplot2.tidyverse.org/).
 
 
-- **[Reproducible science](#reproducible_science).** We consider how to collect data, and store it in a folder and write reproducible R pipelines.
+- **[Reproducible science](#reproducible_science).** We consider how to collect data, store it in a folder, load it into R (from the internet or your computer), and write reproducible R pipelines.
 
 - **[Data in R](#data_in_R).**   Here we continue on our introduction to R. We first introduce the concept of tidy data, and introduce the capabilities of the tidyverse package, [dplyr](https://dplyr.tidyverse.org/).   
 

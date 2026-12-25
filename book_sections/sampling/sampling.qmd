@@ -195,7 +195,21 @@ We can now compare our estimates from our sample of size ten to our "true" param
 #| fig-height: 5
 #| code-fold: true
 #| eval: false
+estimates <- saw_hz_sample |>
+  mutate(prop_xan = subspecies != "P")|>
+  select(-(1:2))|>
+  summarise_all(mean, na.rm=TRUE)
 
+parameters <- saw_hz_pop |>
+  mutate(prop_xan = subspecies != "P")|>
+  select(-(1:2))|>
+  summarise_all(mean, na.rm=TRUE)
+
+trait_names <- c(herkogamy = "Herkogamy", 
+                 node = "Node", 
+                 petal_area = "Petal area", 
+                 prop_xan = "Proportion xantiana", 
+                 protandry = "Protandry")
 
 long_estimate <- estimates |> mutate(measure = "estimate")|>pivot_longer(-measure)
 long_param <- parameters |> mutate(measure = "parameter")|>pivot_longer(-measure)

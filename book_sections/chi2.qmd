@@ -38,7 +38,7 @@ We want more practice with the idea of permuting and hope to connect null distri
 **Learning Goals: By the end of this chapter, you should be able to:** 
 
 
-- **Know that computational tools like can be used to  generate null distributions.**  Specifically, we can   
+- **Know that computational tools can be used to  generate null distributions.**  Specifically, we can   
    - Simulate, with [`sample()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/sample.html), to generate the null distribution of expected counts to evaluate the "goodness of fit".   
    - Permute, (with the [`infer`](https://infer.netlify.app/) package) to generate the null distribution for associations between categorical variables.  
 - Describe how these computationally generated nulls  match the theoretical $\chi^2$  distribution, and why that’s useful.  
@@ -52,13 +52,13 @@ We want more practice with the idea of permuting and hope to connect null distri
 
 Fundamentally, a p-value quantifies the idea of some outcome being "unexpected." P-values work by comparing our observed value of some test statistic to its expected distribution under the null hypothesis.
 
-In the previous chapter, we generated a null sampling distribution by shuffling (or "permuting") the relationship between the explanatory and response variables. Here, we will both introduce how to simulate to generate a null sampling distribution or "expected counts", and how we can permute to generate a null for associations between categorical variables.
+In [Chapter 11](#shuffling), we generated a null sampling distribution by shuffling (or "permuting") the relationship between the explanatory and response variables. Here, we will both introduce how to simulate to generate a null sampling distribution or "expected counts", and how we can permute to generate a null for associations between categorical variables.
 
 
 
 
 
-We begin by introducing the $\chi^2$ statistic itself — a test statistic that quantifies the difference between expected and observed counts. We will work through this concept with a "goodness of fit" example, in which we see if data in categories are consistent with their null distribution. We then use the familiar permutation approach from the previous chapter to explore the distribution of this test statistic under the null.
+We begin by introducing the $\chi^2$ statistic itself — a test statistic that quantifies the difference between expected and observed counts. We will work through this concept with a "goodness of fit" example, in which we see if data in categories are consistent with their null distribution. We then use the familiar permutation approach from [Chapter 11](#shuffling) to explore the distribution of this test statistic under the null.
 
 We then show that this computationally-derived distribution matches the mathematical $\chi^2$ distribution. We can therefore use this distribution to test whether count data are truly “unexpected” under the null hypothesis without simulating or permuting the data! This section bridges our permutation-based intuition for a null distribution to analytical shortcuts used to generate null distributions with less computational effort.
 

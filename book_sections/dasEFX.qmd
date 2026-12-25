@@ -497,6 +497,7 @@ anova(selenium_lm1)
 
 ```{r}
 #| message: false
+#| warning: false
 ggplot(selenium, aes(x = Log_Water_Se, y = Log_fish_Se, label = Lake)) +
   geom_point(aes(color = Lake), alpha = .5) +
   geom_smooth(method = "lm")
@@ -759,4 +760,4 @@ Huey, R. B., and A. E. Dunham. 1987. Repeatability of locomotor performance in n
 
 
 
-- https://regressiontothemeangirls.com/posts/08-love-island/
+- [Mixed Effects, Mixed Signals: Love Island Kissing Scores](https://regressiontothemeangirls.com/posts/08-love-island/), from [Regression to the mean girls](https://regressiontothemeangirls.com/).

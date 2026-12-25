@@ -360,12 +360,10 @@ a + b + plot_annotation(tag_levels = 'A')   +plot_layout(widths = c(4,5))
 
 ```
 
-## Optional 
+## Optional: Uncertainty in predictions  {#uncertainty-in-predictions}
 
 
 ::: fyi 
-## Uncertainty in predictions
-
 
 We often think of a regression line as "predicting" the value of the response variable, given the value of the explanatory variable. But what exactly is being predicted? The fitted value, $\widehat{Y_i}$, is our estimate of the mean value of $Y$ for observations with a given value of $X$. In this example, the regression line estimates the mean proportion hybrid for RILs with a given petal area (@fig-lmunc). The confidence interval around the regression line shows uncertainty in this estimated mean. But this is not the same as predicting where a new individual observation will fall. 
 
