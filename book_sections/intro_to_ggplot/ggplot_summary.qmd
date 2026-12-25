@@ -324,6 +324,7 @@ library(webexercises)
 library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
+options(htmltools.dir.version = TRUE) # the interactive plot below needs its own jquery
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link)|>
   dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
