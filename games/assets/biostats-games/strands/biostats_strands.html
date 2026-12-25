@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4f2e9">
 <title>Strands · Applied Biostatistics</title>
+<!-- what a shared link looks like in a post: name, words and picture -->
+<meta property="og:type" content="website"><meta property="og:site_name" content="Applied Biostatistics">
+<meta property="og:title" content="Strands · Applied Biostatistics"><meta property="og:description" content="NYT-style games based on each chapter of the book.">
+<meta property="og:image" content="https://yanivjb.github.io/biostats-book/games/assets/biostats-games/cards/strands.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A finished Strands board from Applied Biostatistics">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--ink:#172a36;--soft:#566773;--cream:#f5f3e9;--paper:#fffefa;--line:#dce3e3;--teal:#167b76;--blue:#385a92;--yellow:#f4c962;--rose:#e9b8c0;--purple:#d8cbed;--radius:17px;--shadow:0 12px 40px rgba(22,47,56,.08);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f4f3e9 0%,#f8f7f1 56%,#edf5f2 100%);min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #de8d4a;outline-offset:2px}a{color:#0a656c}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.75rem,3vw,2.7rem);line-height:1.08;letter-spacing:-.055em}h2{font-size:1.25rem;letter-spacing:-.025em}.subtle{color:var(--soft)}.tiny{font-size:.78rem}.small{font-size:.88rem}
@@ -382,27 +387,10 @@ for(const el of document.querySelectorAll('.topnav [role=tablist]'))el.setAttrib
 // A completed board from the previous release receives its reward without a final quiz.
 gardenCard();
 
-// Social result sharing: no operating-system share sheet.
-function socialPost(){const d=shareDetails(),s=gardenSnapshot();const chapter=gardenTitle(s).replace(/^(?:Chapter\s+\d+:?\s*|Ch\s+\d+\s*)/i,'');const verb=s.finished?'I solved':'I tried';return {...d,text:`${verb} the Biostats ${gardenGame} on “${chapter}”!\n${d.url}`};}
-function openSocialResult(){
- const s=gardenSnapshot(),d=socialPost(),e=encodeURIComponent;let dlg=document.getElementById('socialResultDialog');
- if(!dlg){dlg=document.createElement('dialog');dlg.id='socialResultDialog';dlg.setAttribute('aria-labelledby','socialResultHeading');document.body.append(dlg);}
- dlg.replaceChildren();dlg.style.cssText='width:min(460px,calc(100vw - 32px));max-height:90dvh;overflow:auto;border:1px solid #dce2d6;border-radius:20px;padding:22px;color:#293525;background:white;box-sizing:border-box';
- const head=document.createElement('div');head.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:16px';const title=document.createElement('h2');title.id='socialResultHeading';title.textContent='Share your result';title.style.margin='0';const close=document.createElement('button');close.textContent='Close';close.onclick=()=>dlg.close();head.append(title,close);dlg.append(head);
- if(s.finished||s.explored){const preview=document.createElement('img');preview.alt='Your spoiler-free result board, including help colors';preview.style.cssText='display:block;max-width:100%;height:220px;object-fit:contain;margin:16px auto';dlg.append(preview);prepareResultImage().then(file=>{if(!preview.isConnected)return;const url=URL.createObjectURL(file);preview.onload=()=>URL.revokeObjectURL(url);preview.src=url;}).catch(()=>{preview.remove();});}
- const caption=document.createElement('textarea');caption.readOnly=true;caption.value=d.text;caption.setAttribute('aria-label','Post caption and puzzle link');caption.style.cssText='width:100%;box-sizing:border-box;min-height:94px;padding:10px;border:1px solid #dce2d6;border-radius:8px;font:inherit';dlg.append(caption);
- const row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:10px;margin:14px 0';
- const destinations=[['Facebook','https://www.facebook.com/sharer/sharer.php?u='+e(d.url)],['X','https://x.com/intent/tweet?text='+e(d.text)],['Bluesky','https://bsky.app/intent/compose?text='+e(d.text)],['Email','mailto:?subject='+e('Biostats '+gardenGame)+'&body='+e(d.text)]];
- for(const [name,url] of destinations){const a=document.createElement('a');a.textContent=name;a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='border:1px solid #3a5f0b;border-radius:20px;padding:8px 14px;color:#3a5f0b;text-decoration:none';row.append(a);}dlg.append(row);
- const note=document.createElement('p');note.style.cssText='font-size:13px;color:#62665f';note.textContent='Save your result image and attach it to your post. X and Bluesky prefill the caption; Facebook requires pasting it.';note.textContent+=' Social buttons send text and a link only—not the result image. Save or copy the image, then attach or paste it in your post.';dlg.insertBefore(note,row);
- if(d.local){const local=document.createElement('p');local.style.cssText='font-size:12px;color:#62665f';local.textContent='Local preview: the puzzle link uses the book’s planned games/assets/biostats-games location. It will work after this package is published there.';dlg.append(local);}
- const status=document.createElement('p');status.setAttribute('role','status');const actions=document.createElement('div');actions.style.cssText='display:flex;flex-wrap:wrap;gap:10px';const copy=document.createElement('button');copy.textContent='Copy post';copy.onclick=async()=>{try{await navigator.clipboard.writeText(caption.value);status.textContent='Post copied.';}catch(err){caption.focus();caption.select();status.textContent='Press Command-C or Ctrl-C to copy.';}};actions.append(copy);
- if((s.finished||s.explored)&&typeof ClipboardItem!=='undefined'&&navigator.clipboard?.write){const imageCopy=document.createElement('button');imageCopy.textContent='Copy image';imageCopy.onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':prepareResultImage().then(file=>file)})]);status.textContent='Result image copied. Paste it into your post where supported, or use Save image and attach it.';}catch(err){status.textContent='Image copying is unavailable here. Use Save image, then attach it using the picture button in your post.';}};actions.append(imageCopy);}
-
- if(s.finished||s.explored){const save=document.createElement('button');save.textContent='Save image';save.onclick=async()=>{await saveResult();status.textContent='Use the saved image as your post attachment.';};actions.append(save);const next=document.createElement('button');next.textContent='All games';next.onclick=goGarden;actions.append(next);}
- for(const b of [...actions.children,close])b.style.cssText='border:1px solid #3a5f0b;border-radius:20px;background:white;color:#3a5f0b;padding:8px 14px;font:inherit;cursor:pointer';dlg.append(actions,status);if(!dlg.open)dlg.showModal();
-}
+// Sharing: the box itself is in ../share.js, the same for all four games.
+function socialPost(){const d=shareDetails(),s=gardenSnapshot();const chapter=gardenTitle(s).replace(/^(?:Chapter|Ch)\s+\d+:?\s*/i,'');const verb=s.finished?'I solved':'I tried';return {...d,text:`${verb} the Biostats ${gardenGame} on “${chapter}”!\n${d.url}`};}
+function openSocialResult(){const s=gardenSnapshot();openShareBox({post:socialPost(),game:gardenGame,done:s.finished||s.explored,image:prepareResultImage,save:saveResult,home:goGarden});}
 shareResult=function(){openSocialResult()};openShare=openSocialResult;$('shareOpen').onclick=openSocialResult;$('shareMore').onclick=openSocialResult;
 </script>
-<script src="../embed-size.js"></script></body>
+<script src="../share.js"></script><script src="../embed-size.js"></script></body>
 </html>
