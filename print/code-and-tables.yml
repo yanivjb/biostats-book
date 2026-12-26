@@ -2561,6 +2561,18 @@
   goal: Visualize an interaction
   why: geom_smooth() fits one line for each color, which is this model.
 - in: linear_models_w_interactions
+  find: 'models <- list("Mean only" = prop_hybrid ~ 1,'
+  title: Four models for the same two RILs
+  print: result
+  goal: Use coefficients from interaction models to calculate predicted values
+  why: The website shows these one at a time. Side by side they can be compared on paper.
+  qr: {name: app-interaction-predictions, to: 'book_sections/interactions/linear_models_w_interactions.html#fig-fourmodels', label: One model at a time}
+- in: linear_models_w_interactions
+  find: 'id="four-models-data"'
+  title: The same numbers, for the plot on the website
+  print: skip
+  why: Print has the picture.
+- in: linear_models_w_interactions
   find: 'lm(prop_hybrid ~ location + petal_color + location:petal_color, data = rils)'
   title: Two categorical predictors
   print: result

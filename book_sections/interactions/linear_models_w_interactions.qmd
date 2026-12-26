@@ -6,6 +6,7 @@ format: html
 webr:
   packages: ['dplyr', 'readr',  'broom', 'car', 'emmeans']
   autoload-packages: true
+include-after-body: ../../assets/four-models.html
 ---
 
 
@@ -249,6 +250,122 @@ Our model predicts a similarly low proportion of hybrid seeds for the smallest p
 
 :::
 
+### Predictions and residuals for two RILs
+
+To see what each part of this model does, let's follow two RILs, both planted at GC, through four models (@fig-fourmodels). Their petals are about the same size, but one is pink and the other is white. Four of eight seeds from our pink RIL were hybrids (0.5), and none of the eight seeds from our white RIL were. 
+
+::::: {.column-page-right}
+:::: {.four-models}
+
+::: {.model}
+**Mean only** `lm(prop_hybrid ~ 1)`
+
+With no explanatory variables, we predict the mean for every RIL. This is too low for our pink RIL (its residual is $0.5 - 0.138 = 0.362$), and too high for our white one ($0 - 0.138 = -0.138$). 
+
+$$\begin{aligned}
+\hat{Y}_{i\mid\text{pink}}  &= 0.138 \\
+\hat{Y}_{i\mid\text{white}} &= {\underbrace{0.138}_{\text{mean}}}
+\end{aligned}$$
+:::
+
+::: {.model}
+**Slope** `lm(prop_hybrid ~ petal_area_mm)`
+
+Now our prediction depends on petal area. Both of our RILs have large petals, so both predictions go up. This is better for the pink RIL, but worse for the white one. 
+
+$$\begin{aligned}
+\hat{Y}_{i\mid\text{pink}}  &= -0.080 + 86 \times 0.0035 = 0.221 \\
+\hat{Y}_{i\mid\text{white}} &= {\underbrace{-0.080}_{\text{intercept}}} + {\underbrace{84 \times 0.0035}_{\text{petal area}}} = 0.214
+\end{aligned}$$
+:::
+
+::: {.model}
+**Slope + color** `lm(prop_hybrid ~ petal_area_mm + petal_color)`
+
+Now we subtract 0.181 for white petals. The slope is the same for both colors, so the lines are parallel. Both residuals are closer to zero. 
+
+$$\begin{aligned}
+\hat{Y}_{i\mid\text{pink}}  &= 0.007 + 86 \times 0.0036 = 0.317 \\
+\hat{Y}_{i\mid\text{white}} &= {\underbrace{0.007}_{\text{intercept}}} + {\underbrace{84 \times 0.0036}_{\text{petal area}}} - {\underbrace{0.181}_{\text{white}}} = 0.128
+\end{aligned}$$
+:::
+
+::: {.model}
+**Slope + color + interaction** `lm(prop_hybrid ~ petal_area_mm + petal_color + petal_area_mm:petal_color)`
+
+Now the slope depends on petal color, too. It is steep for pink petals (0.0075) and nearly zero for white petals ($0.0075 - 0.0067 = 0.0008$). Both residuals are closer to zero again. 
+
+$$\begin{aligned}
+\hat{Y}_{i\mid\text{pink}}  &= -0.236 + 86 \times 0.0075 = 0.409 \\
+\hat{Y}_{i\mid\text{white}} &= {\underbrace{-0.236}_{\text{intercept}}} + {\underbrace{84 \times 0.0075}_{\text{petal area}}} + {\underbrace{0.237}_{\text{white}}} - {\underbrace{84 \times 0.0067}_{\text{interaction}}} = 0.068
+\end{aligned}$$
+:::
+
+::::
+:::::
+
+```{r}
+#| label: fig-fourmodels
+#| echo: false
+#| warning: false
+#| fig-width: 8
+#| fig-height: 5.8
+#| fig-cap: "Our two RILs (large points), the predictions of each model (lines), and the residuals (black vertical lines). Small points are the rest of our data."
+#| fig-alt: "Scatterplots of the proportion of hybrid seed against petal area for pink- and white-petaled RILs, with the predictions of four models. With the mean only, the line is flat. With a slope, it rises with petal area. With slope and color, there are two parallel lines. With the interaction, the pink line is steep and the white line is nearly flat. The residual of our pink RIL goes from 0.362 to 0.279, 0.183, and 0.091. The residual of our white RIL goes from -0.138 to -0.214, -0.128, and -0.068."
+# All four models in one picture, for print. On the website, assets/four-models.html shows one model at a time in its place.
+# Both of our RILs are from GC. Coefficients and petal areas are rounded as they are in the equations.
+two <- rils |> filter(location == "GC", ril %in% c("A27", "B58"))
+models <- list("Mean only" = prop_hybrid ~ 1,
+               "Slope" = prop_hybrid ~ petal_area_mm,
+               "Slope + color" = prop_hybrid ~ petal_area_mm + petal_color,
+               "Slope + color + interaction" = prop_hybrid ~ petal_area_mm + petal_color + petal_area_mm:petal_color)
+coefs <- lapply(models, function(model) {
+  b <- coef(lm(model, data = rils))
+  round(b, digits = c(3, 4, 3, 4)[seq_along(b)])
+})
+add_predictions <- function(dat) {
+  lapply(names(models), function(model) {
+    b <- c(coefs[[model]], 0, 0, 0)
+    dat |> mutate(model = factor(model, levels = names(models)),
+                  predicted = b[1] + b[2] * petal_area_mm + (petal_color == "white") * (b[3] + b[4] * petal_area_mm),
+                  line = ifelse(model %in% names(models)[1:2], "both", petal_color))
+  }) |> bind_rows()
+}
+all_rils <- add_predictions(rils)
+our_two <- two |>
+  mutate(petal_area_mm = round(petal_area_mm)) |>
+  add_predictions() |>
+  mutate(residual = sprintf("residual = %.3f", prop_hybrid - round(predicted, 3)),
+         on_left = petal_color == "pink" & grepl("interaction", model))      # where the label would be on the line
+
+ggplot(all_rils, aes(x = petal_area_mm, y = prop_hybrid)) +
+  geom_point(aes(fill = petal_color), shape = 21, color = "grey60", size = 1.6, stroke = .4) +
+  geom_line(aes(y = predicted, group = petal_color), color = "grey20", linewidth = 1.6) +
+  geom_line(aes(y = predicted, group = petal_color, color = line), linewidth = .9) +
+  geom_segment(aes(xend = petal_area_mm, yend = predicted), data = our_two, linewidth = .8) +
+  geom_point(aes(fill = petal_color), data = our_two, shape = 21, size = 4, stroke = .9) +
+  geom_label(aes(x = petal_area_mm + ifelse(on_left, -1.5, 1.5), y = (prop_hybrid + predicted) / 2,
+                 label = sub("-", "\u2212", residual), hjust = ifelse(on_left, 1, 0)),
+             data = our_two, size = 3.8, fill = alpha("white", .75), label.size = 0, label.padding = unit(.05, "lines")) +
+  facet_wrap(~model) +
+  scale_fill_manual(values = c(pink = "pink", white = "white")) +
+  scale_color_manual(values = c(pink = "pink", white = "white", both = "grey20")) +
+  labs(x = "Petal area (mm\u00b2)", y = "Proportion of hybrid seed") +
+  theme(legend.position = "none")
+```
+
+```{r}
+#| echo: false
+#| results: asis
+# The same RILs and coefficients, for the plot on the website
+points <- function(dat) dat |> transmute(round(petal_area_mm, 1), prop_hybrid, petal_color)
+list(rils = points(rils), two = points(two), coefs = unname(coefs)) |>
+  jsonlite::toJSON(dataframe = "values") |>
+  cat('<script type="application/json" id="four-models-data">', x = _, '</script>', sep = "")
+```
+
+I picked these two RILs because they show the interaction well. In the [next section](evaluating_significant_interactions.qmd) we test the interaction with all of our data.
+
 
 ### Interactions between categorical explanatory variables 
 
@@ -347,174 +464,6 @@ We can use these coefficients to find $\hat{Y}_i$ for all combinations of petal 
   &= `r ab[["(Intercept)"]] + ab[["locationUS"]] + ab[["petal_colorwhite"]] + ab[["locationUS:petal_colorwhite"]]`
 \end{aligned}
 
-**The app below shows predictions from the interaction model and compares it to a model without interactions. Play with it to find $\hat{Y_i}$ for different combinations of petal color and location in models with and without interactions**
-
-```{=html}
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Interaction Prediction Explorer</title>
-<style>
-  *{box-sizing:border-box}
-  .app{max-width:760px;margin:18px auto;padding:14px}
-  h1{font-size:1.35rem;margin:0 0 12px}
-  .controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-  select,button{font:inherit;padding:7px 10px;border:1px solid #ccc;border-radius:8px;background:white}
-  button{cursor:pointer;font-weight:700}
-  button.active{background:#5555c8;color:white;border-color:#5555c8}
-  .card{background:white;border:1px solid #ddd;border-radius:12px;padding:14px}
-  .formula{font-family:ui-monospace,monospace;background:#f2f3f6;padding:9px;border-radius:8px;margin-bottom:10px}
-  .row{display:grid;grid-template-columns:1.7fr .8fr .55fr .85fr;gap:8px;padding:6px 0;border-bottom:1px solid #eee;font-size:.9rem}
-  .row.head{font-weight:700;color:#666}
-  .row:last-child{border-bottom:none}
-  .on{font-weight:800}
-  .pred{margin-top:10px;padding:10px;background:#eeeeff;border-radius:9px}
-  .big{font-size:1.6rem;font-weight:800}
-  .compare{margin-top:8px;font-size:.9rem;color:#555}
-  @media(max-width:600px){
-    .row{grid-template-columns:1.5fr .75fr .5fr .8fr;font-size:.82rem}
-  }
-</style>
-</head>
-<body>
-<div class="app">
-  <h1>Interaction Prediction Explorer</h1>
-
-  <div class="controls">
-    <select id="location">
-      <option value="GC">GC</option>
-      <option value="LB">LB</option>
-      <option value="SR">SR</option>
-      <option value="US">US</option>
-    </select>
-
-    <select id="color">
-      <option value="pink">Pink</option>
-      <option value="white">White</option>
-    </select>
-
-    <button class="model" data-model="additive">No interaction</button>
-    <button class="model active" data-model="interaction">Interaction</button>
-  </div>
-
-  <div class="card">
-    <div id="formula" class="formula"></div>
-
-    <div class="row head">
-      <div>Term</div><div>Coef.</div><div>Use</div><div>Add</div>
-    </div>
-    <div id="terms"></div>
-
-    <div class="pred">
-      <div>Prediction</div>
-      <div id="prediction" class="big"></div>
-      <div id="sumline"></div>
-    </div>
-
-    <div id="compare" class="compare"></div>
-  </div>
-</div>
-
-<script>
-const additive={
-  "(Intercept)":0.24071475,
-  "locationLB":0.07047425,
-  "locationSR":0.01815048,
-  "locationUS":-0.12025684,
-  "petal_colorwhite":-0.17895864
-};
-
-const interaction={
-  "(Intercept)":0.270461310,
-  "locationLB":0.071313582,
-  "locationSR":0.014916049,
-  "locationUS":-0.225980790,
-  "petal_colorwhite":-0.240434854,
-  "locationLB:petal_colorwhite":0.002256721,
-  "locationSR:petal_colorwhite":0.007942111,
-  "locationUS:petal_colorwhite":0.209501133
-};
-
-let active="interaction";
-const loc=document.getElementById("location");
-const col=document.getElementById("color");
-
-function ind(term,l,c){
-  if(term==="(Intercept)") return 1;
-  if(term==="petal_colorwhite") return c==="white"?1:0;
-  if(term.includes(":")){
-    const site=term.match(/location(LB|SR|US)/)[1];
-    return l===site && c==="white" ? 1 : 0;
-  }
-  if(term.startsWith("location")) return l===term.replace("location","")?1:0;
-  return 0;
-}
-
-function pred(model,l,c){
-  return Object.entries(model).reduce((s,[t,b])=>s+b*ind(t,l,c),0);
-}
-
-function label(term){
-  return term
-    .replace("(Intercept)","Intercept")
-    .replace("petal_colorwhite","White")
-    .replace("locationLB:petal_colorwhite","LB × white")
-    .replace("locationSR:petal_colorwhite","SR × white")
-    .replace("locationUS:petal_colorwhite","US × white")
-    .replace("locationLB","LB")
-    .replace("locationSR","SR")
-    .replace("locationUS","US");
-}
-
-function f(x){return x.toFixed(3)}
-
-function render(){
-  const model=active==="additive"?additive:interaction;
-  const l=loc.value, c=col.value;
-  document.getElementById("formula").textContent=
-    active==="additive"
-    ? "Ŷ = intercept + location + color"
-    : "Ŷ = intercept + location + color + location × color";
-
-  const terms=document.getElementById("terms");
-  terms.innerHTML="";
-  const adds=[];
-
-  Object.entries(model).forEach(([term,b])=>{
-    const i=ind(term,l,c);
-    if(i===0) return;
-    const a=b;
-    adds.push(a);
-    const row=document.createElement("div");
-    row.className="row";
-    row.innerHTML=`<div>${label(term)}</div><div>${f(b)}</div><div class="on">1</div><div>${f(a)}</div>`;
-    terms.appendChild(row);
-  });
-
-  const p=pred(model,l,c);
-  document.getElementById("prediction").textContent=f(p);
-  document.getElementById("sumline").textContent=
-    adds.map(f).join(" + ").replace(/\+ -/g,"− ")+" = "+f(p);
-
-  const pa=pred(additive,l,c);
-  const pi=pred(interaction,l,c);
-  document.getElementById("compare").textContent=
-    `No interaction: ${f(pa)}   |   Interaction: ${f(pi)}`;
-}
-
-document.querySelectorAll(".model").forEach(b=>{
-  b.onclick=()=>{
-    document.querySelectorAll(".model").forEach(x=>x.classList.remove("active"));
-    b.classList.add("active");
-    active=b.dataset.model;
-    render();
-  };
-});
-
-loc.onchange=render;
-col.onchange=render;
-render();
-</script>
-```
 ---
 
 

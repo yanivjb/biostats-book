@@ -129,7 +129,6 @@ web-only:
     caption: 'Gray points show the original data. Black points show the measured data after adding error to *y*. The dashed gray line is the true relationship; the red line is the regression line fit to the measured data. Measurement error in *y* makes the relationship noisier, but the fitted slope is not systematically pulled toward zero.'
   - {find: 'hybrid-seed-predictor.html', name: app-hybrid-seed-predictor, to: 'book_sections/multiple_regression/hybrid-seed-predictor.html'}
   - {find: '1FAIpQLSfeupDq8o1zdIwKXhWPbc2E3p4v8f9ngjIlWF8K', name: form-two-categorical, to: 'https://docs.google.com/forms/d/e/1FAIpQLSfeupDq8o1zdIwKXhWPbc2E3p4v8f9ngjIlWF8K-63pxugB6g/viewform', label: Answer online}
-  - {find: 'Interaction Prediction Explorer', name: app-interaction-predictions, to: 'book_sections/interactions/linear_models_w_interactions.html#interactions-between-categorical-explanatory-variables'}
 
 # Videos that don't get a QR code (entertainment, or the text stands without them).
 # Every link in a chapter is also listed on the chapter's code page.
@@ -161,6 +160,7 @@ size:
   fig-mix: 5.35 x 2.6
   fig-DMI: 4.2 x 2.1
   fig-interact: 5.35 x 1.75
+  fig-fourmodels: 5.35 x 3.9
   fig-resid: 5.35 x 1.9
   fig-diag: 5.35 x 1.6
   fig-diag2: 5.35 x 1.6

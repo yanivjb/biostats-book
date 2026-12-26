@@ -1,0 +1,160 @@
+<!-- Section 21.1: four models for the same two RILs. The plot stays in view while the text scrolls, and goes from one model to the next.
+     The words, equations and caption are in the chapter. Its R code draws all four models in one picture (for print), and hands over the
+     RILs and the coefficients for this plot, which takes the picture's place. -->
+<style>
+.four-models-still { display: none; }
+.cell:has(> #four-models-data) { display: none; }
+.tippy-content > .four-models-still { display: block; }                /* links to the figure show the picture of all four when you point at them */
+.tippy-content > .sides, .tippy-content > .sides ~ figcaption { display: none; }
+#quarto-document-content .four-models { margin-block: .6rem 1.6rem; container: four-models / inline-size; }
+#quarto-document-content .four-models .model p { text-align: left; }
+#quarto-document-content .four-models.live .model p { margin-bottom: 0; }
+.four-models .stage { background: var(--bs-body-bg); container-type: inline-size; }
+.four-models .tops { display: grid; margin-bottom: .6rem; }
+.four-models .top { grid-area: 1 / 1; opacity: 0; transition: opacity .2s; }
+.four-models .top.on { opacity: 1; }
+#quarto-document-content .four-models .top p { text-align: left; margin: 0; }
+.four-models .top strong { display: block; font: 700 1.1rem/1.4 var(--book-ui); }
+.four-models .top code { font-size: clamp(.75rem, 2.65cqw, .92rem) !important; color: inherit; background: none; padding: 0; }
+.four-models .top b { font-weight: 700; }
+.four-models .top .math { font-size: clamp(.82em, 3.3cqw, 1em); }
+#quarto-document-content .four-models .top mjx-container[display="true"] { text-align: left; margin: .35rem 0 0; }
+.four-models svg { display: block; width: 100%; background: #fff; font-family: var(--book-ui); }
+#quarto-document-content .four-models.live figcaption { margin: .5rem 0 0; text-align: left; }
+@container four-models (min-width: 840px) {             /* text beside the plot */
+  .four-models .sides { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 16fr); column-gap: 2rem; }
+  .four-models .steps { padding-top: 8.5rem; }
+  .four-models.live .model { min-height: 66svh; }
+  .four-models .stage { position: sticky; top: 2.6rem; align-self: start; }     /* below the "On this page" tab */
+}
+@container four-models (max-width: 839.9px) {           /* text under the plot */
+  .four-models .stage { position: sticky; top: 0; z-index: 2; padding: .5rem 0; border-bottom: 1px solid var(--book-line); transition: top .2s; }
+  body:has(#quarto-header.headroom--pinned:not(.headroom--top)) .four-models .stage { top: var(--header); }
+  .four-models .sides { display: flex; flex-direction: column-reverse; }
+  .four-models.live .model { min-height: 56svh; padding-top: 1.1rem; }
+  .four-models.live .model:last-child { min-height: 36svh; }
+}
+@media (min-width: 768px) { @container four-models (max-width: 839.9px) { .four-models .stage { padding-top: 2.6rem; } } }
+@media (max-width: 575px) { .four-models .top code { display: none; } }
+@media print {                                          /* the text, the equations, and the picture of all four */
+  #quarto-document-content .four-models { container-type: normal; }
+  .four-models-still { display: revert; }
+  .four-models .stage, .four-models > figcaption { display: none; }
+}
+</style>
+<script>
+(() => {
+  const root = document.querySelector(".four-models"), float = document.querySelector("#fig-fourmodels"), data = document.querySelector("#four-models-data");
+  if (!root || !float || !data) return;
+  const { rils, two, coefs } = JSON.parse(data.textContent);
+  const steps = [...root.querySelectorAll(".model")], picture = float.closest(".cell"), caption = float.querySelector("figcaption").cloneNode(true);
+
+  // Text on the left. On the right: the model and its equations, the plot, and the caption.
+  const make = className => Object.assign(document.createElement("div"), { className });
+  const sides = make("sides"), text = make("steps"), stage = make("stage"), tops = make("tops");
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  steps.forEach((step, i) => {
+    const top = make("top"), math = step.querySelector(".math.display"), parts = [step.querySelector("p"), math.closest("p") || math];
+    top.append(...parts.map(part => part.cloneNode(true)));
+    top.querySelectorAll(".glossary-word").forEach(word => word.replaceWith(word.textContent));
+    parts.forEach(part => part.classList.add("four-models-still"));
+    if (i) {                                        // what is new in this model, in bold
+      const code = top.querySelector("code"), now = code.textContent, before = tops.lastChild.querySelector("code").textContent;
+      let same = 0; while (now[same] === before[same]) same++;
+      code.replaceChildren(now.slice(0, same), Object.assign(document.createElement("b"), { textContent: now.slice(same, -1) }), ")");
+    }
+    tops.append(top); text.append(step);
+  });
+  svg.setAttribute("role", "img"); svg.setAttribute("aria-label", float.querySelector("img").alt);
+  stage.append(tops, svg); sides.append(text, stage); root.append(sides, picture);
+  root.classList.add("live"); picture.classList.add("four-models-still");
+  float.removeAttribute("id"); caption.removeAttribute("id"); root.id = "fig-fourmodels";             // links to the figure lead here
+  const wide = () => root.clientWidth >= 840;
+
+  // Each model: intercept and slope for each petal color, and how far its lines go
+  const range = color => { const a = rils.filter(r => !color || r[2] === color).map(r => r[0]); return [Math.min(...a), Math.max(...a)]; };
+  const models = coefs.map(([intercept, area = 0, white = 0, both = 0], i) => ({
+    split: i > 1 ? 1 : 0,
+    pink: [intercept, area, ...range(i > 1 && "pink")],
+    white: [intercept + white, area + both, ...range(i > 1 && "white")]
+  }));
+
+  const set = (e, at) => { for (const k in at) e.setAttribute(k, at[k]); return e; };
+  const add = (tag, at, words = "") => { const e = set(document.createElementNS(svg.namespaceURI, tag), at); e.textContent = words; return svg.appendChild(e); };
+  const mix = (a, b, t) => a + (b - a) * t;
+  const blend = (a, b, t) => `rgb(${a.map((v, i) => Math.round(mix(v, b[i], t)))})`;
+  const round = v => Math.sign(v) * Math.round(Math.abs(v) * 1000 + 1e-6) / 1000;
+  const DARK = [51, 51, 51], PETAL = { pink: [255, 192, 203], white: [255, 255, 255] };
+  let x, y, follow, small, at, shown = 0;
+
+  // The parts that stay: axes, all the RILs, and an empty line, residual and label for each of our two
+  function build() {
+    svg.replaceChildren();
+    (wide() ? stage : root).append(caption);            // under the plot, or after the text when that is under the plot
+    root.style.setProperty("--header", (document.querySelector("#quarto-header")?.offsetHeight || 0) + "px");
+    const W = svg.clientWidth; small = W < 480;
+    const free = wide() ? innerHeight - tops.offsetHeight - caption.offsetHeight - 72 : innerHeight * (small ? .33 : .42);       // so the figure fits in the window
+    const H = Math.round(Math.max(200, Math.min(free, W * .66, 420))), size = small ? 13 : 17;
+    const left = small ? 44 : 62, right = W - 1, top = 1, bottom = H - (small ? 38 : 52);
+    set(svg, { viewBox: `0 0 ${W} ${H}` }).style.height = H + "px";
+    const longest = add("text", { "font-size": size }, (small ? "" : "residual = ") + "\u22120.138"), room = (longest.getComputedTextLength() + 18) / (right - left);
+    const end = Math.max(116, (two[0][0] - 29 * room) / (1 - room));         // the axis goes on until there is room for the labels
+    longest.remove();
+    x = v => mix(left, right, (v - 29) / (end - 29));
+    y = v => mix(bottom, top, (v + .09) / 1.13);
+    for (const v of [0, .25, .5, .75, 1]) {
+      add("line", { x1: left, x2: right, y1: y(v), y2: y(v), stroke: "#e5e5e5" });
+      add("text", { x: left - 8, y: y(v) + size * .3, "text-anchor": "end", "font-size": size * .9, fill: "#4d4d4d" }, v.toFixed(2));
+    }
+    for (const v of [50, 75, 100]) {
+      add("line", { x1: x(v), x2: x(v), y1: bottom, y2: bottom + 4, stroke: "#737373" });
+      add("text", { x: x(v), y: bottom + size * 1.25, "text-anchor": "middle", "font-size": size * .9, fill: "#4d4d4d" }, v);
+    }
+    add("rect", { x: left, y: top, width: right - left, height: bottom - top, fill: "none", stroke: "#a6a6a6" });
+    add("text", { x: (left + right) / 2, y: H - size * .35, "text-anchor": "middle", "font-size": size, fill: "#262626" }, "Petal area (mm\u00b2)");
+    const up = add("text", { transform: `translate(${size * .8} ${(top + bottom) / 2}) rotate(-90)`, "text-anchor": "middle", "font-size": size, fill: "#262626" }, "Proportion of hybrid seed");
+    if (up.getComputedTextLength() > top + bottom) up.textContent = "Prop. hybrid seed";
+    for (const [area, hybrid, color] of rils)
+      add("circle", { cx: x(area), cy: y(hybrid), r: small ? 2.4 : 3.3, fill: `rgb(${PETAL[color]})`, stroke: "#999", "stroke-width": .8, opacity: .8 });
+    follow = two.map(([area, hybrid, color]) => ({ area, hybrid, color, edge: add("line", { stroke: "#333" }), line: add("line", {}) }));
+    for (const ril of follow) {
+      ril.residual = add("line", { x1: x(ril.area), x2: x(ril.area), y1: y(ril.hybrid), stroke: "#000", "stroke-width": small ? 1.6 : 2 });
+      add("circle", { cx: x(ril.area), cy: y(ril.hybrid), r: small ? 6 : 8, fill: `rgb(${PETAL[ril.color]})`, stroke: "#000", "stroke-width": small ? 1.4 : 1.8 });
+      ril.label = add("text", { "font-size": size, fill: "#000", stroke: "#fff", "stroke-width": 4, "paint-order": "stroke", "stroke-linejoin": "round" });
+    }
+  }
+
+  // The parts that move. 0 is the first model, 1 the second, and 1.4 is on the way from the second to the third
+  function draw(where) {
+    const k = Math.min(Math.floor(where), models.length - 2), t = where - k, split = mix(models[k].split, models[k + 1].split, t), nearest = Math.round(where);
+    for (const { area, hybrid, color, edge, line, residual, label } of follow) {
+      const [intercept, slope, from, to] = models[k][color].map((v, i) => mix(v, models[k + 1][color][i], t));
+      const ends = { x1: x(from), x2: x(to), y1: y(intercept + slope * from), y2: y(intercept + slope * to) }, thick = small ? .8 : 1;
+      set(edge, { ...ends, "stroke-width": mix(2.8, 4.8, split) * thick });          // one dark line, then a pink and a white one with dark edges
+      set(line, { ...ends, "stroke-width": 2.8 * thick, stroke: blend(DARK, PETAL[color], split) });
+      const predicted = intercept + slope * Math.round(area), side = nearest === 3 && color === "pink" ? -1 : 1;       // on the left where the line would cross it
+      residual.setAttribute("y2", y(predicted));
+      set(label, { x: x(area) + side * (small ? 9 : 13), y: y((predicted + hybrid) / 2) + 5, "text-anchor": side < 0 ? "end" : "start" });
+      label.textContent = (small ? "" : "residual = ") + round(hybrid - round(predicted)).toFixed(3).replace("-", "\u2212");
+    }
+    if (at !== (at = nearest)) [...tops.children].forEach((top, i) => top.classList.toggle("on", i === at));
+  }
+
+  // When the text of a model scrolls up into view, the plot moves to that model (and always ends on one of the four)
+  const target = () => steps.slice(1).filter(step => step.getBoundingClientRect().top < innerHeight * (wide() ? .7 : .88)).length;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  let last = 0, size = "";
+  function move(now) {
+    const to = target(), part = last ? 1 - Math.exp((last - now) / 170) : .08;
+    shown = calm.matches || Math.abs(to - shown) < .002 ? to : shown + (to - shown) * part;
+    draw(shown);
+    last = shown === to ? 0 : now;
+    if (last) requestAnimationFrame(move);
+  }
+  addEventListener("scroll", () => { if (!last && target() !== shown) requestAnimationFrame(move); }, { passive: true });
+  const start = () => { build(); draw(shown = target()); };
+  new ResizeObserver(() => { if (size !== (size = tops.clientWidth + " " + tops.offsetHeight)) start(); }).observe(tops);      // also once the equations are set
+  addEventListener("resize", () => wide() && start());
+  document.fonts.ready.then(start);
+})();
+</script>
