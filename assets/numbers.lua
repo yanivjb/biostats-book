@@ -2,29 +2,19 @@
 -- "Figure 19.4.1" at the start of a caption and "Eq. 19.4.1" beside an equation. The pages keep their words; how the numbers look is set in assets/reading.css.
 
 local root = quarto.project.directory or "."
-local labels_on = dofile(pandoc.path.join({root, "assets", "label-numbers.lua"})).labels_on
+local labels = dofile(pandoc.path.join({root, "assets", "label-numbers.lua"}))
 local function span(x, classes) return pandoc.Span(x, pandoc.Attr("", classes)) end
 
 local numbers = {}                                                          -- label -> number, on this page
-for _, x in ipairs(labels_on(quarto.doc.input_file)) do numbers[x.label] = x.number end
+for _, x in ipairs((labels.labels_on(quarto.doc.input_file))) do numbers[x.label] = x.number end
+local book                                                                  -- the same for the whole book, read only if this page mentions another one
 
 -- something on another page: its number and its address
 local function elsewhere(label)
+  book = book or labels.labels_in("_quarto-web.yml", root)
+  if not book[label] then return end
   local here = pandoc.path.directory(pandoc.path.make_relative(quarto.doc.input_file, root))
-  local function search(folder)
-    for _, name in ipairs(pandoc.system.list_directory(pandoc.path.join({root, folder}))) do
-      local path = pandoc.path.join({folder, name})
-      if name:match("%.qmd$") then
-        for _, x in ipairs(labels_on(pandoc.path.join({root, path}))) do
-          if x.label == label then return x.number, pandoc.path.make_relative(path, here, true):gsub("\\", "/"):gsub("%.qmd$", ".html") .. "#" .. label end
-        end
-      elseif not name:find(".", 1, true) then
-        local number, address = search(path)
-        if number then return number, address end
-      end
-    end
-  end
-  return search("book_sections")
+  return book[label].number, pandoc.path.make_relative(book[label].page, here, true):gsub("\\", "/"):gsub("%.qmd$", ".html") .. "#" .. label
 end
 
 -- "19. Regression" or "19.4 Regression: Uncertainty". A chapter's full stop stays in the page, for search engines and screen readers, but is not drawn.

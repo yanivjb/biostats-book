@@ -269,12 +269,10 @@
   find: 'ggplot(aes(x = Sex, fill = Survived))'
   title: Survival on the Titanic
   print: code
-  size: 5.35 x 1.9
 - in: associationsI_script
   find: 'ggplot(aes(x = visited, y = petal_area_mm))'
   title: Petal area of visited and unvisited plants
   print: code
-  size: 5.35 x 2.1
 - in: associationsI_script
   rest: true
   print: code
@@ -1731,7 +1729,7 @@
 
 # ---- 19 Regression ----
 - in: regression
-  find: 'kable(digits = 3,caption = "Table 1) '
+  find: 'coef(qual_model)|>data.frame('
   title: Coefficients of the categorical model
   print: result
   caption: 'Model coefficients for the categorical model.'
@@ -1739,12 +1737,12 @@
   goal: Explain why ANOVA is not the right tool here
   why: The text counts these estimates.
 - in: regression
-  find: 'caption = "Table 2) '
+  find: 'anova(qual_model)|> kable('
   title: ANOVA table for the categorical model
   print: result
   caption: 'ANOVA table for the categorical model.'
 - in: regression
-  find: 'caption = "Table 3) '
+  find: 'coef(linear_model)|>data.frame('
   title: Coefficients of the regression
   print: result
   rows: all
@@ -1752,7 +1750,7 @@
   columns: {term: term, coef.linear_model.: estimate}
   digits: 5
 - in: regression
-  find: 'caption = "Table 4) '
+  find: 'anova(linear_model)|> kable('
   title: ANOVA table for the regression
   print: result
   caption: 'ANOVA table for the linear regression.'

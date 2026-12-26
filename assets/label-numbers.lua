@@ -9,19 +9,18 @@ local function page_number(title)
   return first:match("^%w%w?%.%d+$")
 end
 
--- every label on a page, in order: {label = "fig-holiday", number = "12.1.2"}
+-- the labels on a page, in order, {label = "fig-holiday", number = "12.1.2"}, and the page's own number, "12.1"
 local function labels_on(path)
   local file = io.open(path, "r")
   if not file then return {} end
   local text = file:read("a"):gsub("\r", ""):gsub("<!%-%-.-%-%->", "")
   file:close()
-  local page, counts, found, chunk = nil, {fig = 0, tbl = 0, eq = 0}, {}, nil
+  local page, counts, found, chunk, titled = nil, {fig = 0, tbl = 0, eq = 0}, {}, nil, false
   local function add(kind, name)
     if not counts[kind] then return end
     counts[kind] = counts[kind] + 1
     found[#found + 1] = {label = kind .. "-" .. name, number = (page and page .. "." or "") .. counts[kind]}
   end
-  local titled = false
   for line in text:gmatch("[^\n]*") do
     local fence, rest = line:match("^[ \t>]*(```+)(.*)$")
     if chunk then
@@ -35,15 +34,30 @@ local function labels_on(path)
       end
     elseif fence then
       chunk = {fence = fence}
+      chunk.kind, chunk.name = rest:match("^{%a+[ ,]+(%a+)%-([%w_%-]+)")                                                                                   -- ```{r fig-holiday}
     else
       if not titled then
         local title = line:match("^#+%s+(.+)$")
         if title then page, titled = page_number(title), true end
       end
-      for kind, name in line:gmatch("{#(%a+)%-([%w_%-]+)") do add(kind, name) end      -- typed after a picture, a table or an equation
+      for kind, name in line:gmatch("{#(%a+)%-([%w_%-]+)") do add(kind, name) end                                                                          -- typed after a picture, a table or an equation
     end
   end
-  return found
+  return found, page
 end
 
-return {labels_on = labels_on}
+-- the labels on every page that a settings file lists: where["fig-holiday"] = {number = "12.1.2", page = "book_sections/... .qmd"}, and each page's own list
+local function labels_in(settings, root)
+  local where, pages = {}, {}
+  for line in io.lines(root .. "/" .. settings) do
+    local path = line:gsub("%-%s+part:%s*", "- "):match("^%s*%-%s+[\"']?([^%s\"'#]+%.qmd)[\"']?%s*$")
+    if path then
+      local labels, number = labels_on(root .. "/" .. path)
+      pages[path] = {labels = labels, number = number}
+      for _, x in ipairs(labels) do where[x.label] = where[x.label] or {number = x.number, page = path} end
+    end
+  end
+  return where, pages
+end
+
+return {labels_on = labels_on, labels_in = labels_in}

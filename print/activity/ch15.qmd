@@ -253,10 +253,11 @@ include_url("https://www.youtube.com/embed/FQaSRKP8Dho?si=iUzw0axcFnCypJkQ")
 
 
 
-**Setup.** We’re not sure about the function of laughter, but there are ideas that it may function as a signal related to dominance or subordination. [Mathevon and colleagues](https://bmcecol.biomedcentral.com/articles/10.1186/1472-6785-10-9) looked into this idea in hyenas. They found natural pairs of hyenas hanging out and noted which of the two was dominant and which was subordinate. They provided a measure of giggling (big number means more giggles). Because these data come naturally paired, we can conduct a t-test on the difference between pairs by testing the null hypothesis that this difference is zero. The data are available [here](https://whitlockschluter3e.zoology.ubc.ca/Data/chapter12/chap12q23HyenaGiggles.csv), plotted in @fig-giggles, loaded below, and presented in  Table 1:   
+**Setup.** We’re not sure about the function of laughter, but there are ideas that it may function as a signal related to dominance or subordination. [Mathevon and colleagues](https://bmcecol.biomedcentral.com/articles/10.1186/1472-6785-10-9) looked into this idea in hyenas. They found natural pairs of hyenas hanging out and noted which of the two was dominant and which was subordinate. They provided a measure of giggling (big number means more giggles). Because these data come naturally paired, we can conduct a t-test on the difference between pairs by testing the null hypothesis that this difference is zero. The data are available [here](https://whitlockschluter3e.zoology.ubc.ca/Data/chapter12/chap12q23HyenaGiggles.csv), plotted in @fig-giggles, loaded below, and presented in  @tbl-hyenas:   
 
 
 ```{r}
+#| label: tbl-hyenas
 #| echo: false
 #| message: false
 #| warning: false
@@ -266,7 +267,7 @@ hyenas<-read_csv(link) |>
  rename_all( str_remove, "IndividualGiggleVariation") |>
  mutate(diffs = subordinate - dominant)
 library(gt)
-gt(hyenas,caption = "Table 1")
+gt(hyenas)
 ```
 
 ```{r}

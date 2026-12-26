@@ -4,7 +4,9 @@
 --    book), chatbot tutors, "alternative formats" lines, games embeds.
 -- 3. Removes emoji (print fonts lack them) and references to figures that are
 --    dropped from print (listed in print/figures.yml).
--- 4. Turns asides into footnotes, and sets QR codes beside the text they go with.
+-- 4. Numbers figures, tables and equations as on the website (assets/label-numbers.lua). Where print has
+--    left a figure out, the next caption says so.
+-- 5. Turns asides into footnotes, and sets QR codes beside the text they go with.
 --    Nothing is printed in the margin.
 
 -- web boxes -> print components (defined in print/typst/typst-show.typ)
@@ -12,7 +14,7 @@ local NOTES = {note = "#note[", fyi = "#note[", protip = "#note[", learnmore = "
 local DEFS = {glossary = true, functions = true, packages = true}
 local DROP_DIVS = {tutor = true, games = true}
 
-local dropped, skip_video = {}, {}
+local dropped, skip_video, by_video, online = {}, {}, {}, {}
 local function load_drops()
   local f = io.open("print/figures.yml", "r")
   if not f then return end
@@ -22,6 +24,8 @@ local function load_drops()
     local lab = line:match("^%s*%-%s*([%w%-_]+)")
     if lab and (section == "drop" or section == "qr-instead") then dropped[lab] = true end
     if lab and section == "skip-video" then skip_video[lab] = true end
+    if lab and section == "qr-instead" then by_video[lab] = true end
+    if section == "online" then local id, what = line:match("^%s+([%w%-_]+):%s*(.-)%s*$"); if id then online[id] = what end end
   end
   f:close()
 end
@@ -34,6 +38,10 @@ do
   if f then for line in f:lines() do local id, pg = line:match("^(%S+)\t(%S+)"); if id then pages[id] = pg end end; f:close() end
 end
 local function exists(path) local f = io.open(path, "r"); if f then f:close(); return true end end
+
+local where, page_labels = dofile("assets/label-numbers.lua").labels_in("_quarto-print.yml", ".")      -- the website's numbers
+local function number(id) return where[id] and where[id].number end
+local function online_at(id) return SITE .. (pages[id] or where[id] and where[id].page:gsub("%.qmd$", ".html") or "") .. "#" .. id end
 
 local function T(x) return pandoc.RawBlock("typst", x) end
 local place_qr                                                              -- defined below
@@ -207,7 +215,8 @@ function main.Div(div)
   if cls:includes("print-table") then
     local cap, tab = nil, pandoc.List()
     for _, b in ipairs(div.content) do if b.t == "Div" and b.classes:includes("table-caption") then cap = b else tab:insert(b) end end
-    local out = pandoc.List({pandoc.RawBlock("typst", "#captioned(stacked: " .. tostring(cls:includes("stacked")) .. ", [")})
+    local lab = div.attributes["for"]
+    local out = pandoc.List({T(string.format('#captioned(num: "%s", %sstacked: %s, [', div.attributes.num, lab and "lab: <" .. lab .. ">, " or "", tostring(cls:includes("stacked"))))})
     out:insert(pandoc.Plain(pandoc.utils.blocks_to_inlines(cap.content))); out:insert(pandoc.RawBlock("typst", "], ["))
     for _, t in ipairs(tab) do if t.t == "Table" then t.classes:insert("captioned"); t.colspecs = t.colspecs:map(function(c) return {c[1], nil} end) end end      -- columns as wide as what is in them
     out:extend(tab); out:insert(pandoc.RawBlock("typst", "])"))
@@ -267,8 +276,8 @@ end
 
 -- References to figures that are not printed.
 --   "(@fig-x)" or "(see @fig-x)": the whole parenthesis goes.
---   Anywhere else ("As @fig-x shows"): removing it would break the sentence, so it becomes a
---   link to the figure on the website, and the build log asks for the sentence to be checked.
+--   Anywhere else ("As @fig-x shows"): removing it would break the sentence, so it becomes a link,
+--   "Figure 19.6.1 (online)", and the build log asks for the sentence to be checked.
 local function is_dropped(el) return el.t == "Cite" and el.citations[1] and dropped[el.citations[1].id] end
 function main.Inlines(inl)
   local out, i = pandoc.List(), 1
@@ -296,13 +305,21 @@ function main.Inlines(inl)
       else
         io.stderr:write("PRINT CHECK: a sentence depends on ", id, ", which is not in print: \"",
           pandoc.utils.stringify(inl):sub(1, 160), "\"\n")
-        local prev = out[#out] and out[#out].t == "Space" and out[#out - 1] or out[#out]
-        out:insert(pandoc.Link({pandoc.Str((not prev or pandoc.utils.stringify(prev):match("[%.!?]$")) and "The" or "the"), pandoc.Space(), pandoc.Str("figure"), pandoc.Space(), pandoc.Str("online")}, SITE .. (pages[id] or "") .. "#" .. id))
+        out:insert(pandoc.Link({pandoc.Str(number(id) and "Figure\u{a0}" .. number(id) or "The figure")}, online_at(id))); out:extend({pandoc.Space(), pandoc.Str("(online)")})
       end
     end
     i = i + 1
   end
   return out
+end
+
+-- Mentions of equations, of videos and of tables that _tables.R sets: Quarto would not know them
+local own_table = {}
+function main.Cite(el)
+  local id = el.citations[1].id
+  if by_video[id] then return pandoc.Link({pandoc.Str("Figure\u{a0}" .. (number(id) or "?"))}, online_at(id)) end
+  local name = id:match("^eq%-") and "Eq." or own_table[id] and "Table"
+  if name and number(id) then return pandoc.RawInline("typst", "#link(<" .. id .. ">)[" .. name .. "~" .. number(id) .. "]") end
 end
 
 -- drop whole sections that are web-only: chatbot tutor, games, practice questions
@@ -315,7 +332,8 @@ local function typ(x) return pandoc.RawBlock("typst", x) end
 local function qr_info(div)
   local src
   div:walk({Image = function(i) src = i.src:match("print/qr/[^/]+$") end})
-  return string.format('"%s", "%s"', src, pandoc.utils.stringify(div))
+  local n = number(div.attributes["for"])
+  return string.format('"%s", "%s"', src, pandoc.utils.stringify(div)) .. (n and ', num: "' .. n .. '"' or "")
 end
 -- Put each QR code beside the paragraph it goes with (an animation's goes beside the caption),
 -- and small figures beside their captions.
@@ -398,6 +416,11 @@ local function has(b, kind)
   local found = false
   b:walk({[kind] = function() found = true end})
   return found
+end
+local function is_label(x) return x and x.t == "Str" and x.text:match("^{#eq%-[^}]*}$") end
+local function is_equation(b)                                              -- a paragraph with nothing but an equation, and maybe its label
+  local c = (b.t == "Para" or b.t == "Plain") and b.content or {}
+  return c[1] and c[1].t == "Math" and (#c == 1 or (#c <= 3 and is_label(c[#c])))
 end
 local function short_list(b)
   return (b.t == "BulletList" or b.t == "OrderedList") and #b.content <= 5 and #pandoc.utils.stringify(b) < 260
@@ -487,12 +510,12 @@ local function keep_together(blocks)
     local bare = b.t == "Div" and nxt and nxt.t == "Div" and b.classes:includes("cell") and has(b, "CodeBlock") and not has(b, "Table")
       and has(nxt, "Table") and not has(nxt, "CodeBlock")                                                                  -- code, then its table
     if (step and nxt) or bare then intro = true
-    elseif b.t == "Para" and #b.content == 1 and b.content[1].t == "Math" then intro = false                             -- an equation keeps its own spacing
+    elseif is_equation(b) then intro = false                                                                             -- an equation keeps its own spacing
     elseif b.t == "Para" and nxt and #pandoc.utils.stringify(b) < (pandoc.utils.stringify(b):match(":%s*$") and 330 or 200) and not has(b, "Note") then
       local result = false
       if nxt.t == "Div" then nxt:walk({RawBlock = function(r) if (r.text:match("^#result") or r.text:match("^#captioned") or r.text:match("^#run")) then result = true end end, Table = function() result = true end, CodeBlock = function() result = true end}) end
       if nxt.t == "RawBlock" and nxt.text:match("^#beside%-qr") and pandoc.utils.stringify(b):match(":%s*$") then result = true end
-      if nxt.t == "Para" and #nxt.content == 1 and nxt.content[1].t == "Math" then result = true end                     -- a sentence and its equation
+      if is_equation(nxt) then result = true end                                                                         -- a sentence and its equation
       intro = result or nxt.t == "Table" or (#pandoc.utils.stringify(b) < 120 and (nxt.t == "BulletList" or nxt.t == "OrderedList")) or (pandoc.utils.stringify(b):match(":%s*$") and (nxt.t == "BulletList" or nxt.t == "OrderedList"))
     end
     local head = b.t == "Para" and b.content[1] and b.content[1].t == "Strong" and #pandoc.utils.stringify(b) < 70
@@ -625,7 +648,7 @@ end
 -- Tables written in HTML in a chapter arrive as loose tags; read them back in as one table
 -- Asides become footnotes on the text they follow (an aside holding a picture stays in the text)
 local function last_text(b)
-  if (b.t == "Para" or b.t == "Plain") and not (#b.content == 1 and b.content[1].t == "Math") then return b end
+  if (b.t == "Para" or b.t == "Plain") and not is_equation(b) then return b end
   if (b.t == "BulletList" or b.t == "OrderedList") and #b.content > 0 then
     local item = b.content[#b.content]
     return #item > 0 and last_text(item[#item]) or nil
@@ -633,7 +656,7 @@ local function last_text(b)
 end
 local function add_note(text, notes)
   local c, tail = text.content, pandoc.List()
-  while #c > 1 and (c[#c].t == "Space" or c[#c].t == "SoftBreak" or (c[#c].t == "Math" and c[#c].mathtype == "DisplayMath")) do tail:insert(1, c:remove(#c)) end      -- the mark goes before an equation, not under it
+  while #c > 1 and (c[#c].t == "Space" or c[#c].t == "SoftBreak" or (c[#c].t == "Math" and c[#c].mathtype == "DisplayMath") or is_label(c[#c])) do tail:insert(1, c:remove(#c)) end      -- the mark goes before an equation, not under it
   while #c > 0 and (c[#c].t == "Space" or c[#c].t == "SoftBreak") do c:remove(#c) end
   for _, n in ipairs(notes) do
     local e = n[#n]; e = e and (e.t == "Para" or e.t == "Plain") and e.content
@@ -792,10 +815,11 @@ function display.Para(p)
   end
   if big then return {pandoc.RawBlock("typst", "#display-line["), p, pandoc.RawBlock("typst", "]")} end
   local parts, now = pandoc.List(), pandoc.List()                                                     -- an equation typed inside a paragraph gets its own line
+  local function trim() while now[1] and (now[1].t == "Space" or now[1].t == "SoftBreak" or now[1].t == "LineBreak" or now[1].t == "RawInline") do now:remove(1) end end
   local function flush()
-    while now[1] and (now[1].t == "Space" or now[1].t == "SoftBreak" or now[1].t == "LineBreak" or now[1].t == "RawInline") do now:remove(1) end
+    trim()
+    if #parts > 0 and is_label(now[1]) then parts[#parts].content:extend({pandoc.Space(), now:remove(1)}); trim() end      -- the equation's own label stays with it
     if #now == 0 then return end
-    if #parts > 0 and pandoc.utils.stringify(now):match("^{#eq%-[^}]*}$") then now:insert(1, pandoc.Space()); parts[#parts].content:extend(now); now = pandoc.List(); return end      -- the equation's own label
     if #parts > 0 and pandoc.utils.stringify(now):match("^%p$") then parts[#parts].content:extend(now) else parts:insert(pandoc.Para(now)) end
     now = pandoc.List()
   end
@@ -843,4 +867,94 @@ local collect = {
   Div = function(el) if el.identifier ~= "" then here[el.identifier] = true end end,
   Image = function(el) if el.identifier ~= "" then here[el.identifier] = true end end,
 }
-return {display, tables, collect, main}
+-- A table whose caption is only in print takes the next number on its page
+function collect.Pandoc(doc)
+  local page, last = {}, 0
+  local function give(d)
+    if not d.classes:includes("print-table") then return end
+    local id = d.attributes["for"]
+    if id then own_table[id] = true; d.attributes.num = number(id)
+    else last = last + 1; d.attributes.num = (page.number and page.number .. "." or "") .. last end
+    return d
+  end
+  for i, b in ipairs(doc.blocks) do
+    local mark = b.t == "RawBlock" and b.text:match("quarto%-file%-metadata:%s*([%w+/=]+)")      -- where a page of the book begins
+    local file = mark and quarto.json.decode(quarto.base64.decode(mark)).bookItemFile
+    if file and page_labels[file] then
+      page, last = page_labels[file], 0
+      for _, x in ipairs(page.labels) do if x.label:match("^tbl%-") then last = last + 1 end end
+    end
+    doc.blocks[i] = pandoc.Div({b}):walk({Div = give}).content[1]
+  end
+  return doc
+end
+
+-- What is in the book, now that the web-only parts are gone
+local printed = {}
+local count = {
+  FloatRefTarget = function(float) printed[float.identifier] = true end,
+  Str = function(s) if is_label(s) then printed[s.text:sub(3, -2)] = true end end,
+}
+-- Print leaves some figures out, so a number can be missing. The caption of the next figure says what the missing one is:
+-- "Figure 12.1.1, a tweet, is online only." (`online:` in figures.yml)
+local function list(items)                                                  -- "a", "a and b", "a, b and c"
+  local out = pandoc.Inlines({})
+  for i, x in ipairs(items) do
+    if i > 1 then out:extend(i == #items and {pandoc.Space(), pandoc.Str("and"), pandoc.Space()} or {pandoc.Str(","), pandoc.Space()}) end
+    out:insert(x)
+  end
+  return out
+end
+local function missing_before(id)
+  local gone, what, links = pandoc.List(), {}, {}
+  for _, x in ipairs(where[id] and page_labels[where[id].page].labels or {}) do
+    if x.label == id then break end
+    if x.label:match("^fig%-") then if printed[x.label] or by_video[x.label] then gone = pandoc.List() else gone:insert(x) end end
+  end
+  if #gone == 0 then return end
+  for i, x in ipairs(gone) do
+    links[i] = pandoc.Link((#gone == 1 and "Figure\u{a0}" or "") .. x.number, online_at(x.label))
+    if online[x.label] then what[#what + 1] = pandoc.Str(online[x.label]) end
+  end
+  local out = list(links)
+  if #gone > 1 then out:insert(1, pandoc.Str("Figures\u{a0}")) end
+  local activity = online[gone[1].label] == "in the Activity Book"
+  if #what == #gone and not activity then out:insert(pandoc.Str(", ")); out:extend(list(what)); out:insert(pandoc.Str(",")) end
+  out:insert(pandoc.Str((#gone > 1 and " are " or " is ") .. (activity and "in the Activity Book." or "online only.")))
+  return pandoc.Emph(out)
+end
+local finish = {}
+function finish.Inlines(words)                                               -- "$$ ... $$ {#eq-name}"
+  for i = #words, 2, -1 do
+    if is_label(words[i]) then
+      local id, at = words[i].text:sub(3, -2), i - 1
+      if words[at].t == "Space" then words:remove(at); at = at - 1 end
+      words[at + 1] = pandoc.RawInline("typst", " ])<" .. id .. ">")
+      words:insert(at, pandoc.RawInline("typst", string.format('#math.equation(block: true, numbering: _ => eq-number("%s"), [ ', number(id) or "?")))
+    end
+  end
+  return words
+end
+function finish.FloatRefTarget(float)
+  local note = float.identifier:match("^fig%-") and missing_before(float.identifier)
+  if not note then return end
+  local cap = float.caption_long.content and float.caption_long or float.caption_long[#float.caption_long]
+  local c = cap.content
+  while #c > 0 and (c[#c].t == "Space" or c[#c].t == "SoftBreak" or c[#c].t == "LineBreak") do c:remove(#c) end
+  if not pandoc.utils.stringify(c):match("[%.!?][%)\"\u{201d}]*$") then c:insert(pandoc.Str(".")) end
+  c:extend({pandoc.Space(), note}); cap.content = c
+  float.caption_long = pandoc.Plain(c)
+  return float
+end
+-- Each figure and table gets its number by name
+function finish.Pandoc(doc)
+  local rules = pandoc.List()
+  for id in pairs(printed) do
+    if not number(id) then io.stderr:write("NUMBER CHECK: no number for ", id, "\n") end
+    if not id:match("^eq%-") then rules:insert(string.format('#show <%s>: set figure(numbering: _ => "%s")', id, number(id) or "?")) end
+  end
+  rules:sort()
+  doc.blocks:insert(1, T(table.concat(rules, "\n")))
+  return doc
+end
+return {display, tables, collect, main, count, finish}

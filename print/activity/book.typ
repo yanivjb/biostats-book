@@ -59,8 +59,8 @@
   set enum(numbering: "1.a.i.", body-indent: 0.55em)
   set list(marker: ([•], [–], [◦]), body-indent: 0.55em)
   set heading(numbering: (..n) => { let v = n.pos(); if v.len() <= 2 { numbering("1.1", ..v) } })
-  set math.equation(numbering: n => numbering("(1.1)", counter(heading).get().first(), n))
-  set figure(numbering: n => numbering("1.1", counter(heading).get().first(), n))
+  set math.equation(numbering: none)                                    // the numbers are the website's: print-book.lua and activity.lua hand them out
+  set figure(numbering: none)
   set page(width: width, height: height, margin: margin, header-ascent: 0.33in, header: running-head(), footer: running-foot())
   // chapter opening: a large number, the title, and the chapter's code QR at the right
   show heading.where(level: 1): it => {

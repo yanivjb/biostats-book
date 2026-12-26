@@ -12,7 +12,7 @@
   d[] <- lapply(d, function(v) { base::names(v) <- NULL; if (is.factor(v)) as.character(v) else v })
   if (!is.null(names) && length(names) == ncol(d)) base::names(d) <- names
   if (is.null(e$caption) && length(caption) && !all(is.na(caption)))                                            # the web's own caption
-    e$caption <- gsub("\n", " ", sub("^Table \\d+\\) *", "", caption), fixed = FALSE)
+    e$caption <- gsub("\n", " ", caption)
   if (is.null(e$digits)) e$digits <- digits
   d[] <- lapply(d, function(v) if (is.character(v) && all(v %in% names(TRAITS))) unname(TRAITS[v]) else v)      # traits in words
   num <- vapply(d, is.numeric, TRUE); dg <- rep_len(if (is.null(e$digits)) 3 else e$digits, ncol(d))
@@ -30,7 +30,7 @@
   if (!is.null(gap)) { d <- rbind(d[1:gap, , drop = FALSE], d[1, , drop = FALSE], d[-(1:gap), , drop = FALSE]); d[gap + 1, ] <- "&#8942;" }     # rows left out
   md <- paste(knitr::kable(d, format = "pipe", align = ifelse(num, "r", "l"), row.names = FALSE), collapse = "\n")
   if (is.null(e$caption) || isTRUE(getOption("activity.book"))) return(knitr::asis_output(paste0("\n\n", md, "\n\n")))
-  knitr::asis_output(paste0("\n\n:::: {.print-table}\n\n", md, "\n\n::: {.table-caption}\n", e$caption, "\n:::\n\n::::\n\n"))
+  knitr::asis_output(paste0("\n\n:::: {.print-table", if (!is.null(e$label)) sprintf(" for=\"%s\"", e$label), "}\n\n", md, "\n\n::: {.table-caption}\n", e$caption, "\n:::\n\n::::\n\n"))
 }
 kable <- function(x, ..., caption = NULL, digits = NULL, col.names = NULL)
   if (identical(.cur$rows, "first and last")) datatable(x) else if (.single(x)) .one_row(if (is.null(col.names)) x else stats::setNames(as.data.frame(x), col.names)) else

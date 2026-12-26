@@ -113,16 +113,14 @@ convert <- function(x, prefix, n = 0) {          # x: lines; n: concept checks s
   }
   list(ask = ask, ans = ans, n = n)
 }
-# A question about a figure in the chapter gets that figure under it (as drawn for the print book, so build that first);
-# a comic or photo that print leaves out becomes a link.
+# A question about a figure in the chapter gets that figure under it (as drawn for the print book, so build that first).
+# A comic or photo that print leaves out stays online; activity.lua writes "Figure 13.6.1 (online)" for it.
 add_figures <- function(x, f) {
   labs <- unique(unlist(regmatches(x, gregexpr("(?<=@)fig-[A-Za-z0-9_-]+", x, perl = TRUE)))); src <- readLines(f, warn = FALSE, encoding = "UTF-8")
   for (l in labs) {
     if (any(grepl(paste0("label: *[\"']?", l, "\\b"), x))) next                                # the question brings its own figure
     svg <- file.path("_freeze", sub("\\.qmd$", "", f), "figure-typst", paste0(l, "-1.svg"))
-    if (l %in% .figs$drop || !file.exists(svg)) {
-      x <- gsub(paste0("@", l, "\\b"), sprintf("[the figure online](%s%s#%s)", SITE, sub("\\.qmd$", ".html", f), l), x); next
-    }
+    if (l %in% .figs$drop || !file.exists(svg)) next
     dir.create("print/activity/figs", showWarnings = FALSE); file.copy(svg, "print/activity/figs", overwrite = TRUE)
     cap <- src[grep(paste0("label: *[\"']?", l, "\\b"), src)[1] + 0:8]; cap <- sub("^#\\| *fig-cap: *\"(.*)\" *$", "\\1", grep("^#\\| *fig-cap:", cap, value = TRUE)[1])
     at <- grep(paste0("@", l, "\\b"), x)[1]
@@ -223,7 +221,7 @@ for (ch in chapters) {
   checks <- 0
   for (s in sets[order(!vapply(sets, function(s) is.null(s$blocks[[1]]$head), TRUE), decreasing = TRUE)]) for (b in s$blocks) {
     r <- convert(b$lines, b$prefix, checks); checks <- r$n
-    r$ask <- add_figures(r$ask, s$file); r$ans <- lapply(r$ans, function(a) { if (!isTRUE(a$key)) a$text <- gsub("@(fig-[A-Za-z0-9_-]+)", sprintf("[the figure online](%s%s#\\1)", SITE, s$page), a$text); a })
+    r$ask <- add_figures(r$ask, s$file)
     head <- if (is.null(b$head)) "Practice questions" else b$head
     out <- c(out, "", if (!is.null(s$setup)) s$setup, "", paste0("## ", head, " {.unnumbered}"), "")
     if (any(r$ask == "<<web-r>>")) {

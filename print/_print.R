@@ -57,7 +57,8 @@ qr_note <- function(slug, target, label) {
 include_graphics <- function(path, ...) {
   if (length(path) == 1 && grepl("\\.mp4$", path, ignore.case = TRUE)) {              # a video file: a QR code, no picture
     at <- fs::path_rel(normalizePath(path), PRINT_ROOT)
-    .print_pending <<- c(.print_pending, qr_note(paste0("video-", substr(.slug(tools::file_path_sans_ext(basename(path))), 1, 24)), paste0(PRINT_SITE, utils::URLencode(at)), "Watch the video") |> sub(pattern = ".qr-note", replacement = ".qr-note .qr-next", fixed = TRUE))
+    note <- qr_note(paste0("video-", substr(.slug(tools::file_path_sans_ext(basename(path))), 1, 24)), paste0(PRINT_SITE, utils::URLencode(at)), "Watch the video")
+    .print_pending <<- c(.print_pending, sub("{.qr-note}", sprintf("{.qr-note .qr-next for=\"%s\"}", knitr::opts_current$get("label")), note, fixed = TRUE))      # its number goes under the code
     return(invisible(NULL))
   }
   if (length(path) == 1 && grepl("^https?://.*\\.gif$", path, ignore.case = TRUE)) {   # an animation on another site: a still if it can be fetched, and a QR code to the site
@@ -252,6 +253,9 @@ unhide <- function(...) ""
   if (!is.null(e$run)) { options$code <- c(if (identical(e$print, "result")) grep("^\\s*library\\(", options$code, value = TRUE), strsplit(e$run, "\n")[[1]]); if (startsWith(e$run, ".")) options$own_design <- TRUE }
   if (isTRUE(e$`beside`)) { options$code <- .with_results(options$code); options$eval <- FALSE }
   if (!is.null(e$size)) { v <- as.numeric(strsplit(e$size, "x")[[1]]); options$fig.width <- v[1]; options$fig.height <- v[2]; options$dev <- "svglite"; options$out.width <- "100%" }
+  if (grepl("^tbl-", options$label) && !is.null(e$caption)) {                         # a numbered table with a caption written for print: only that one is used
+    .cur$label <<- options$label; options$label <- paste0("print-", options$label); options$tbl.cap <- options$`tbl-cap` <- NULL
+  }
   if (!is.null(e$qr)) .print_pending <<- c(.print_pending, qr_note(e$qr$name, paste0(PRINT_SITE, e$qr$to), e$qr$label))
   options$excerpt <- if (identical(e$print, "excerpt")) .fit_code(.excerpt(e, options$code))
   if (options$echo) options$code <- .fit_code(options$code)
@@ -308,9 +312,6 @@ knitr::knit_hooks$set(document = function(x) {
     if (is.na(k) || !i) message("PRINT CHECK: `leave-out:` in figures.yml, box not found: ", b$box) else gone[i:.end(i)] <- TRUE
   }
   x <- x[!gone]; rule <- rule[!gone]; code <- code[!gone]
-  # tables the web numbers by hand ("Table 1) ...") are numbered by chapter in print, and so are the mentions of them
-  if (any(grepl("Table 1\\)", readLines(knitr::current_input(), warn = FALSE)))) for (ch in strsplit(readLines(file.path(PRINT_ROOT, "print/chapters.txt")), "\t"))
-    if (basename(sub("\\..*$", "", knitr::current_input())) == ch[1]) x[!code] <- gsub("\\bTable (\\d)\\b(?!\\.\\d)", paste0("Table ", sub("\\..*", "", ch[2]), ".\\1"), x[!code], perl = TRUE)
   x[rule] <- "\n***\n"; x <- paste(x, collapse = "\n"); me <- sub("\\..*$", "", basename(knitr::current_input()))
   for (w in .figs$wording) if (w$`in` == me) {                                   # "see margin" and the like: where the thing is in print
     if (!grepl(w$from, x, fixed = TRUE)) message("PRINT CHECK: `wording:` in figures.yml, text not found in ", me, ": ", w$from)

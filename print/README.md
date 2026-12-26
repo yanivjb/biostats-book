@@ -61,11 +61,22 @@ a page. The print build prints `NUMBER CHECK:` if a web number and a print numbe
 - Diagnostic plots: `.diagnostics(model)` and `.leverage_plot(model)` in `print/_figures.R` stand in for `autoplot(model)` and `plot(model)`.
 - `wording:` in figures.yml: phrases that only make sense on the web page ("see margin") and what print says instead.
   The chapters keep their own words.
-- `qr-instead:` in figures.yml: videos used as a figure, which print as a QR code. `leave-out:` skips a folded box.
+- `qr-instead:` in figures.yml: videos used as a figure, which print as a QR code with the figure's number under it. `leave-out:` skips a folded box.
 - `web-only:` in figures.yml: things that need a screen (a rollover plot, an app). Print shows a QR code, or a still picture
   drawn by `print/web-pictures.R`.
 - A chunk result with one row prints as a line (`p_value = 0.302`) instead of a table.
 - Big figures float to the top or bottom of a page.
+
+## Numbers of figures, tables and equations
+Print, the activity book and the website use the same numbers. The second figure on the page of Section 12.1 is Figure 12.1.2, and a
+chapter's opening page counts as 12.0. `assets/label-numbers.lua` works them out from the labels in the chapters (`fig-`, `tbl-` and
+`eq-`), so leaving a figure out of print doesn't change any number.
+
+- Where print leaves a figure out, the next caption explains the gap: "Figure 12.1.1, a tweet, is online only." The words
+  for "a tweet" are under `online:` in figures.yml.
+- An equation has a number only if it has a label: `$$ ... $$ {#eq-name}`. Mention it with `@eq-name`.
+- A table with a caption only in print (from `code-and-tables.yml`) takes the next number on its page.
+- The build prints `NUMBER CHECK:` if something has a label but no number.
 
 ## QR codes
 Each code is drawn as a stamp (`print/_stamp_qr.R`) that says what it opens (Digital resources, Run it, Watch, Listen, Try it, Practice, Answer)
@@ -101,6 +112,6 @@ The data set, chapter code and R box pages share one stylesheet, `scripts/small-
 
 ## Sentences that mention a dropped figure
 "(@fig-x)" and "(see @fig-x)" are removed with their brackets. A mention inside a sentence
-("As @fig-x shows") becomes a link, "the figure online", and the build prints a line starting
+("As @fig-x shows") becomes a link, "Figure 19.6.1 (online)", and the build prints a line starting
 `PRINT CHECK:` so you can keep the figure or reword. "Below" or "the comic above" with no
 @fig reference can't be detected.

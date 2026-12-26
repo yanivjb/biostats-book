@@ -17,9 +17,14 @@
 #show enum: it => { show list: set block(above: 0.62em, below: 0.62em); it }
 // a tall equation inside a line of text pushes the lines apart instead of running into them
 #show math.equation.where(block: false): it => context { if measure(it).height > 1.3 * text.size { box(inset: (y: 3.2pt), it) } else { box(it) } }
-// an equation wider than the page is set smaller
-#show math.equation.where(block: true): it => layout(size => { let w = measure(it).width; if w > size.width { align(center, scale(calc.max(62%, size.width / w * 100%), reflow: true, it)) } else { it } })
-#set math.equation(numbering: none)                       // as on the web: only a labelled equation gets a number
+// an equation wider than the page is set smaller; a number that doesn't fit beside its equation goes under it
+#show math.equation.where(block: true): it => layout(size => {
+  let w = measure(it).width
+  if w <= size.width { it }
+  else if it.numbering != none { math.equation(block: true, it.body); block(width: 100%, above: 0.5em, align(right, (it.numbering)(1))) }
+  else { align(center, scale(calc.max(62%, size.width / w * 100%), reflow: true, it)) }
+})
+#let eq-number(n) = text(font: sans, size: 8.5pt, weight: 600, fill: green)[Eq. #n]
 #show math.attach.where(base: $$Y$$.body): it => {        // Y with its i: the typeface leaves a gap between them
   if it.fields().at("b", default: none) == $$i$$.body and it.fields().at("t", default: none) == none { math.attach(it.base, b: $$#h(-0.2em) i$$) } else { it }
 }
@@ -72,7 +77,7 @@
 // captions: small sans, the number in green
 #show figure.caption: it => context {
   set align(left); set par(justify: false, first-line-indent: 0pt, leading: 0.56em)
-  text(font: sans, size: 8.5pt, fill: luma(45))[#text(weight: 600, fill: green)[#it.supplement #it.counter.display(it.numbering)]#h(0.7em)#it.body]
+  text(font: sans, size: 8.5pt, fill: luma(45))[#if it.numbering != none [#text(weight: 600, fill: green)[#it.supplement #it.counter.display(it.numbering)]#h(0.7em)]#it.body]
 }
 // tables: sans type, thin rules, caption beside the table or above it when stacked
 #set table(inset: (x: 7pt, y: 3.4pt), stroke: none)
@@ -82,12 +87,12 @@
 #show table: set par(justify: false, first-line-indent: 0pt, leading: 0.5em)
 #show table: it => block(stroke: (top: 0.9pt, bottom: 0.9pt), inset: (y: 1pt), it)
 #show table.cell.where(y: 0): set text(weight: 600)
-#let captioned(stacked: false, cap, body) = {
+#let captioned(num: none, lab: none, stacked: false, cap, body) = {
   // a table wider than about two thirds of the page gets its caption on top
   show figure: it => block(width: 100%, above: 1.35em, below: 1.45em, breakable: false, layout(size => if stacked or measure(it.body).width > 0.68 * size.width {
     set align(left); block(below: 0.75em, it.caption); it.body
   } else { grid(columns: (auto, 1fr), column-gutter: 16pt, align: (left + top, left + top), it.body, it.caption) }))
-  figure(kind: "quarto-float-tbl", supplement: [Table], placement: none, caption: figure.caption(position: top, cap), body)
+  [#figure(kind: "quarto-float-tbl", supplement: [Table], placement: none, numbering: _ => num, caption: figure.caption(position: top, cap), body) #lab]
 }
 #let two-up(n, ..cols) = block(width: 100%, above: 1.1em, below: 1.1em, breakable: false, layout(size => {
   // the first paragraphs get equal heights, so what follows lines up
@@ -148,9 +153,13 @@
 
 // QR code, drawn as a stamp that says what it opens, set beside a paragraph or a caption
 #let qr-mark(path, label) = image(path, width: 0.95in, alt: label)
-#let beside-qr(path, label, body) = block(width: 100%, above: 1.05em, below: 1.05em, breakable: false,
-  grid(columns: (1fr, 0.95in), gutter: 13pt, align: (left + top, center + top), plain(body), qr-mark(path, label)))
-#let caption-qr(path, label, body) = {
+// (a video that has a figure number on the website keeps it, under its code)
+#let beside-qr(path, label, num: none, body) = block(width: 100%, above: 1.05em, below: 1.05em, breakable: false,
+  grid(columns: (1fr, 0.95in), gutter: 13pt, align: (left + top, center + top), plain(body), {
+    qr-mark(path, label)
+    if num != none { v(-0.75em); text(font: sans, size: 7.5pt, weight: 600, fill: green)[Figure #num] }
+  }))
+#let caption-qr(path, label, num: none, body) = {
   show figure.caption: it => grid(columns: (1fr, 0.95in), gutter: 13pt, align: (left + top, center + top), it, qr-mark(path, label))
   body
 }

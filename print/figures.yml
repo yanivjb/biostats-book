@@ -51,6 +51,28 @@ qr-instead:
   - fig-train            # ch 6: a man and a train
   - fig-visit-vid        # ch 6: carpenter bees
 
+# Figures left out of print keep their numbers on the website, so print skips those numbers. The caption of the
+# next printed figure explains each gap: "Figure 12.1.1, a tweet, is online only." These are the words for "a tweet".
+online:
+  fig-wereoff: a photo
+  fig-xkcd: a cartoon
+  fig-clarkia_image: a photo
+  fig-herntweet: a tweet
+  fig-xkcd_errorbars: a cartoon
+  fig-xkcdsig: a cartoon
+  fig-russ: a GIF
+  fig-xkcdsignif: a cartoon
+  fig-frogpic: a photo
+  fig-kermit: a meme
+  fig-design: a tweet
+  fig-proxy: a cartoon
+  fig-notnorm: a cartoon
+  fig-q: in the Activity Book
+  fig-q2: in the Activity Book
+  fig-meme: a meme
+  fig-extrap: a cartoon
+  fig-oj: a photo
+
 # Pictures from these sites are left out even when they have no label (ch 12 has two)
 drop-pictures-from:
   - imgs.xkcd.com
@@ -156,6 +178,9 @@ size:
   fig-pnas: 5.35 x 4             # ch 1: too detailed to read when small
   fig-balanced: 5.35 x 4
   fig-experience: 2.5 x 1.8
+  fig-admix_by_site: 5.35 x 3.55
+  fig-titanic: 5.35 x 1.9
+  fig-petals_by_visits: 5.35 x 2.1
 
 # Words that point to a place on the web page (the margin, a Code button), and what print says instead.
 # Only the PDF changes; the chapters keep their own words.
@@ -178,14 +203,12 @@ wording:
   - {in: check_and_prep, from: '(see output on the right)', to: '(see the output above)'}
   - {in: collecting_data, from: 'As shown in the margin', to: 'As shown in the footnote'}
   - {in: cont_cat, from: 'in the margin here', to: 'below'}
-  - {in: collecting_data, from: '**Table 1.**', to: '**Table 3.1.**'}
   - {in: cont_cat, from: 'In the tabs below I show', to: 'Below I show'}
   - {in: two_categorical, from: 'In the hidden code below', to: 'In the code below'}
   - {in: two_categorical, from: ' Unfold the box below to see how.', to: ''}
   - {in: univariate_summaries, from: ' (in the *Num hybrid bar plot* tab)', to: ''}
   - {in: univariate_summaries, from: ' (in the *Prop hybrid bar plot* tab)', to: ''}
   - {in: univariate_summaries, from: ' (in the *Prop hybrid hist* tab)', to: ''}
-  - {in: associations_I, from: 'Take the video in @fig-train', to: 'Take the video online'}
   - {in: intro_to_ggplot, from: '**Copy the code in the data boxes for now.** Chapters [3](#reproducible_science) and [4](#data_in_R) explain it.', to: ''}
   - {in: intro_to_ggplot, from: 'As described in the [video above]', to: 'As described in the [video]'}
   - {in: summarizing_variability, from: ' (see video above)', to: ' (see the video)'}
@@ -211,6 +234,10 @@ inline:
   - fig-num_hyb          # ch 5: each plot under its code
   - fig-prop_hyb
   - fig-prop_hyb_hist
+  - fig-prop_hyb_hist2
+  - fig-clarkia_sketch   # ch 2 and 6: after the video with the number before it
+  - fig-confound
+  - fig-diagnostic       # ch 19: after the plots it brings together
 
 # Pictures (not plots): share of the text width
 image-width:
