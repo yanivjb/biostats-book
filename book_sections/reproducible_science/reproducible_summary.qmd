@@ -96,7 +96,7 @@ While some of these (like the long name for date) are clearly shortcomings, spre
 ---  
 
 :::exercises
-**Q3)** How do you read data from an Excel sheet, called *raw_data* in an Excel file named *bird_data.xlsx* located  inside the R project  you are working in? `r longmcq(c( "You cannot load excel files into R. You must save it as a csv, and read it in with <code>read_csv()</code>.",answer = "Assuming the readxl package is installed and loaded, type <code>read_xlsx(path = \"bird_data.xlsx\", sheet = \"raw_data\")</code>.",  "While you can read excel into R, you cannot specify the sheet."))`  
+**Q3)** How do you read data from an Excel sheet, called *raw_data* in an Excel file named *bird_data.xlsx* located  inside the R project  you are working in? `r longmcq(c( "You cannot load excel files into R. You must save it as a csv, and read it in with <code>read_csv()</code>.",answer = "Assuming the readxl package is installed and loaded, type <code>read_xlsx(path = &quot;bird_data.xlsx&quot;, sheet = &quot;raw_data&quot;)</code>.",  "While you can read excel into R, you cannot specify the sheet."))`  
 
 ---  
 

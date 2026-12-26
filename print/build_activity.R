@@ -17,7 +17,16 @@ q <- function(s) paste0('"', gsub('"', '\\\\"', gsub("\\\\", "\\\\\\\\", s)), '"
 typ <- function(...) paste0("```{=typst}\n", paste(c(...), collapse = "\n"), "\n```\n")
 
 # ---- questions ---------------------------------------------------------------
-mc <- function(opts, ...) { a <- names(opts); if (is.null(a)) a <- rep("", length(opts)); list(kind = "mc", opts = unname(opts), right = which(a == "answer")) }
+# choices typed with HTML tags: <code> becomes code, </br> a space
+untag <- function(s) {
+  code <- gregexpr("<code>.*?</code>", s, perl = TRUE)
+  regmatches(s, code) <- lapply(regmatches(s, code), function(x) {
+    for (e in list(c("</?code>", "`"), c("&quot;", "\""), c("&lt;", "<"), c("&gt;", ">"), c("&amp;", "&"))) x <- gsub(e[1], e[2], x)
+    x
+  })
+  gsub("</?br ?/?>", " ", sub("(\\s*</?br ?/?>)+\\s*$", "", s))
+}
+mc <- function(opts, ...) { opts[] <- untag(opts); a <- names(opts); if (is.null(a)) a <- rep("", length(opts)); list(kind = "mc", opts = unname(opts), right = which(a == "answer")) }
 quiz <- list(mcq = mc, longmcq = mc, torf = function(answer, ...) list(kind = "tf", right = isTRUE(answer)),
              fitb = function(answer, ...) list(kind = "blank", right = answer[1]))
 # split a line into text and inline `r quiz()` calls (backticks and quotes inside calls are fine)

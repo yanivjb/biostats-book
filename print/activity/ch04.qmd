@@ -244,11 +244,11 @@ F.  R used stats::filter() instead of dplyr::filter(), so Species was looked for
 **Q10)** How to fix the error  \"Error: object 'Species' not found.\"? Find both correct answers: 
 
 
-A.  Convert iris to a tibble first:</br><code>as_tibble(iris) |> filter(Species == "setosa")</code></br></br>
-B.  Tell R to use dplyr's filter:</br><code>iris|>dplyr::filter(Species == "setosa")</code></br></br>
-C.  Rename species to Species:</br><code> iris|>rename(Species=species)|>filter(Species=="setosa")</code></br></br>
-D.  Filter on species, not Species:</br><code>iris|>filter(species == "setosa")</code></br></br>
-E.  Tell R to use dplyr's filter. After library(dplyr), type:</br><code>conflicts_prefer(dplyr::filter)</code></br></br> 
+A.  Convert iris to a tibble first: `as_tibble(iris) |> filter(Species == "setosa")`
+B.  Tell R to use dplyr's filter: `iris|>dplyr::filter(Species == "setosa")`
+C.  Rename species to Species: ` iris|>rename(Species=species)|>filter(Species=="setosa")`
+D.  Filter on species, not Species: `iris|>filter(species == "setosa")`
+E.  Tell R to use dplyr's filter. After library(dplyr), type: `conflicts_prefer(dplyr::filter)`
 
 
 

@@ -92,16 +92,16 @@ C.  A statement explaining that in the  date collected column, empty means same 
 
 **Q3)** How do you read data from an Excel sheet, called *raw_data* in an Excel file named *bird_data.xlsx* located  inside the R project  you are working in?
 
-A.  You cannot load excel files into R. You must save it as a csv, and read it in with <code>read_csv()</code>.
-B.  Assuming the readxl package is installed and loaded, type <code>read_xlsx(path = "bird_data.xlsx", sheet = "raw_data")</code>.
+A.  You cannot load excel files into R. You must save it as a csv, and read it in with `read_csv()`.
+B.  Assuming the readxl package is installed and loaded, type `read_xlsx(path = "bird_data.xlsx", sheet = "raw_data")`.
 C.  While you can read excel into R, you cannot specify the sheet.
 
 
 
 **Q4)** What should you do to make code reproducible?  (pick the best answer)
 
-A.  Specify the working directory with <code>setwd()</code>
-B.  Show the packages installed with <code>install.packages()</code>
+A.  Specify the working directory with `setwd()`
+B.  Show the packages installed with `install.packages()`
 C.  Restart R once you're done, and rerun your script to see if it works
 
 
@@ -129,10 +129,10 @@ C.  Restart R once you're done, and rerun your script to see if it works
 
 **Q5)** As we saw in this chapter, R has a built-in dataset called *iris*. You can look at it or give it to functions by typing *iris*. Which variable type is the *Species* in the *iris* dataset?
 
-A.  numeric <code>&lt;dbl&gt;</code>
-B.  logical <code>&lt;lgl&gt;</code>
-C.  character <code>&lt;chr&gt;</code>
-D.  factor <code>&lt;fct&gt;</code>
+A.  numeric `<dbl>`
+B.  logical `<lgl>`
+C.  character `<chr>`
+D.  factor `<fct>`
 
 
 
