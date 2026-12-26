@@ -22,6 +22,7 @@ book:
   twitter-card: true
   back-to-top-navigation: true
   sidebar:
+    style: docked          # at the edge of the window, also on wide screens
     search: true
     background: '#3A5F0B' #"#9f86c0"
     logo: "figs/fun_figs/stamp.png"
@@ -30,7 +31,6 @@ book:
     - index.qmd
     - book_sections/clarkia_and_its_data/clarkia_and_its_data.qmd
     - book_sections/example_mini/varType.qmd
-    - book_sections/filler.qmd
     - book_sections/intro2r_index.qmd
     - part: book_sections/getting_started.qmd
       chapters: 
@@ -85,7 +85,6 @@ book:
         - book_sections/associations/cont_cont.qmd
         - book_sections/associations/associationsII_script.qmd
         - book_sections/associations/summarizing_associations_II.qmd
-    - book_sections/filler.qmd
     - book_sections/stats_foundation_index.qmd
     - part: book_sections/sampling_intro.qmd
       chapters: 
@@ -125,7 +124,6 @@ book:
         - book_sections/study_design/observational_studies.qmd
         - book_sections/study_design/study_design_summary.qmd
     - study_guide.qmd
-    - book_sections/filler.qmd
     - book_sections/stats_4_linear_models_index.qmd
     - part: book_sections/linear_models.qmd
       chapters: 
@@ -212,7 +210,6 @@ book:
         - book_sections/interactions/interaction_summary.qmd
     - book_sections/model_evaluation.qmd
     - study_guide_exam2.qmd
-    - book_sections/filler.qmd
     - book_sections/future_incomplete.qmd
     - book_sections/causal_inference.qmd
     - book_sections/probability_and_likelihood.qmd
@@ -240,7 +237,6 @@ book:
         - book_sections/chi2/associations_between_catvars.qmd
         - book_sections/chi2/chi2_dist.qmd
         - book_sections/chi2/chi2_summary.qmd   
-    - book_sections/filler.qmd
     - book_sections/additional_resources_index.qmd
     - book_sections/glossary.qmd
     - games/games.qmd
@@ -276,7 +272,7 @@ format:
           <link id="quarto-text-highlighting-styles" class="quarto-color-scheme-extra" rel="disabled-stylesheet">
           <link rel="preconnect" href="https://fonts.googleapis.com">
           <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-          <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+          <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Inconsolata:wght@400;600&display=swap" rel="stylesheet">
     include-after-body: [assets/webex.js, assets/reading.html, assets/data-links.html, assets/glossary.html]
     code-copy: true
     highlight-style: default
@@ -289,7 +285,7 @@ format:
     toc-title: "On this page"
     code-overflow: wrap
     grid:
-      sidebar-width: 270px
+      sidebar-width: 300px
       body-width: 920px
       margin-width: 270px
     link-external-newwindow: true
@@ -298,6 +294,7 @@ filters:
  - webr
  - shinylive
  - assets/glossary.lua   # one definition for each word: book_sections/glossary.qmd
+ - {path: assets/numbers.lua, at: post-render}   # the green chapter and figure numbers
  
  
 resources:

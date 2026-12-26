@@ -12,6 +12,7 @@
 #| message: false
 #| warning: false
 library(knitr)
+source("../_plot_style.R")
 ```
 
 
@@ -22,6 +23,8 @@ library(knitr)
 #| echo: false
 #| column: margin 
 #| label: fig-experience
+#| fig-width: 7
+#| fig-height: 5
 #| fig-cap: "Most of you have very little programming experience, but some of you have a lot of experience."
 par(mar = c(6, 8, 4, 1))
 hist(c(1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 7, 8), 

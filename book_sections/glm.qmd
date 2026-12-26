@@ -17,16 +17,19 @@ library(ggthemes)
 library(emojifont)
 # Use the emoji font registered by the installed emojifont version.
 emoji_family <- if ("OpenMoji" %in% sysfonts::font_families()) "OpenMoji" else "EmojiOne"
+if (knitr::is_html_output()) use_book_font() # from _plot_style.R; again, now that the emoji font is loaded
 library(knitr)
 library(DT)
 ```
 
 ### Try this chapter’s games {#extra-25-games}
 
+:::games
 [Play this chapter’s games](../games/assets/biostats-games/index.html?chapter=25){target="_blank"}
 
 <script src="../games/embed.js"></script>
 <iframe data-chapter-games src="../games/assets/biostats-games/index.html?chapter=25&amp;cards=1" title="Generalized Linear Models game previews" style="display:block;width:100%;height:600px;border:0;" loading="lazy"></iframe>
+:::
 
 **Motivating Scenario:** We want to model data that are not normally distributed. Here we use yes/no (or proportion) data and count data as examples.
 

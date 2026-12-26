@@ -9,6 +9,23 @@
 # Print draws the same plots smaller, so it sets a smaller size and its own font (print/_figures.R).
 library(ggplot2)
 
+# The font of the captions, Source Sans 3 (its files are in print/fonts), for every plot on a web page, whatever its theme.
+# "" is the font R uses when a plot does not name one; "symbol" is the one it uses for Greek letters in expression().
+# try(): if this ever fails, the page still builds, with R's own font in its plots.
+use_book_font <- function() try({
+  folder <- "print/fonts"; while (!dir.exists(folder) && nchar(folder) < 60) folder <- file.path("..", folder)
+  file <- function(style) normalizePath(file.path(folder, paste0("SourceSans3-", style, ".otf")), mustWork = TRUE)
+  systemfonts::register_font("", plain = file("Regular"), bold = file("Semibold"), italic = file("It"), bolditalic = file("SemiboldIt"))
+  systemfonts::register_font("symbol", plain = file("Regular"))
+  if (isNamespaceLoaded("showtext")) {      # with the emojifont package (the GLM chapter) showtext draws all the text, so it needs the font and the size too
+    sysfonts::font_add("Source Sans 3", regular = file("Regular"), bold = file("Semibold"), italic = file("It"), bolditalic = file("SemiboldIt"))
+    showtext::showtext_opts(dpi = 192)
+    theme_set(theme_book(font = "Source Sans 3")); update_geom_defaults("text", list(family = "Source Sans 3"))
+  }
+  knitr::opts_chunk$set(dev = "ragg_png")
+})
+if (knitr::is_html_output()) use_book_font()
+
 # (inherit.blank: a chapter can still switch things off with element_blank())
 theme_book <- function(size = getOption("book.text", 12.5), font = getOption("book.font", "")) theme_minimal(base_size = size, base_family = font) + theme(
   text = element_text(colour = "grey15"),
@@ -56,7 +73,7 @@ knitr::opts_hooks$set(dev = function(options) {
 #   width, height: in inches, as for other plots
 save_animation <- function(draw, frames, file, width = 8, height = 3, seconds = 0.5, dpi = 160) {
   folder <- tempfile(); dir.create(folder); tick <- min(seconds)
-  png(file.path(folder, "%04d.png"), width = width, height = height, units = "in", res = dpi, type = "cairo")
+  use_book_font(); ragg::agg_png(file.path(folder, "%04d.png"), width = width, height = height, units = "in", res = dpi)
   for (f in frames) print(draw(f))
   dev.off()
   gifski::gifski(rep(list.files(folder, full.names = TRUE), times = round(rep_len(seconds, length(frames)) / tick)), file,

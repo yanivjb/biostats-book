@@ -33,12 +33,16 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
         enabled: false
       },
       fontSize: qwebrScaledFontSize(editorDiv, qwebrOptions),         
+      fontFamily: 'Inconsolata, Menlo, Consolas, monospace',   // the book's code font (--book-code in assets/reading.css)
       renderLineHighlight: "none",      // Disable current line highlighting
       hideCursorInOverviewRuler: true,  // Remove cursor indictor in right hand side scroll bar
       readOnly: qwebrOptions['read-only'] ?? false,
       quickSuggestions: qwebrOptions['editor-quick-suggestions'] ?? false,
       wordWrap: (qwebrOptions['editor-word-wrap'] == 'true' ? "on" : "off")
     });
+
+    // The font can arrive after the editor is made: measure the letters again, so the cursor sits in the right place
+    document.fonts.load('16px Inconsolata').then(() => monaco.editor.remeasureFonts());
 
     // Store the official counter ID to be used in keyboard shortcuts
     editor.__qwebrCounter = qwebrCounter;

@@ -3,7 +3,7 @@
  if (parent === window) return;
  let pending=false,last=0;
  const report=()=>{pending=false;const shell=document.querySelector('.shell')||document.querySelector('main');if(!shell)return;
- const height=Math.ceil(shell.getBoundingClientRect().bottom+scrollY+24);
+ const height=Math.ceil(shell.getBoundingClientRect().bottom+scrollY+(document.body.classList.contains('compact-cards')?0:24));
  if(height===last)return;last=height;
  parent.postMessage({type:'biostats-cards-height',height},location.origin==='null'?'*':location.origin);
  };

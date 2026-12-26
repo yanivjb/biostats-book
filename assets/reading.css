@@ -4,7 +4,8 @@
 /* ---- 1. Fonts and colours: change these first ---- */
 :root {
   --book-text: "Source Serif 4", Georgia, serif;          /* old look: "Crimson Text", serif */
-  --book-ui: "Source Sans 3", system-ui, sans-serif;      /* captions, tables, boxes, menus */
+  --book-ui: "Source Sans 3", system-ui, sans-serif;      /* captions, tables, boxes, menus, plots */
+  --book-code: Inconsolata, Menlo, Consolas, monospace;   /* code */
   --book-link: #157172;
   --book-link-hover: #a3154e;
   --book-green: #3a5f0b;
@@ -27,6 +28,10 @@ body.quarto-dark {
 #quarto-document-content :is(strong, b) { font-weight: 600; }
 #quarto-document-content :is(h1, h2, h3, h4) { font-family: var(--book-text); font-weight: 600; line-height: 1.22; text-wrap: balance; }
 #quarto-document-content h1.title { font-size: 2.35rem; letter-spacing: -.01em; }
+/* a chapter opens with its number in green, the title and a thin line; a section's number is green (assets/numbers.lua marks the numbers) */
+.title-number { display: block; font-size: 1.75em; font-weight: 400; line-height: 1; color: var(--book-green); margin-bottom: .1em; }
+.title-number.section { display: inline; font-size: 1em; font-weight: 600; margin: 0 .1em 0 0; }
+#title-block-header:has(.title-number:not(.section)) { border-bottom: 1px solid currentColor; padding-bottom: .9rem; margin-bottom: 1.6rem; }
 #quarto-document-content h2 { font-size: 1.62rem; margin-top: 2.1rem; margin-bottom: .7rem; padding-bottom: 0; border-bottom: 0; }
 #quarto-document-content h3 { font-size: 1.27rem; margin-top: 1.5rem; margin-bottom: .5rem; }
 #quarto-document-content h4 { font-size: 1.08rem; margin-top: 1.6rem; margin-bottom: .4rem; }
@@ -61,33 +66,21 @@ body.quarto-dark {
 #quarto-document-content [style*="0.85em"] ~ section:first-of-type > h2 { margin-top: 1.6rem; }
 #quarto-document-content [style*="0.85em"] p { font-family: var(--book-ui); color: var(--book-soft); margin: 0; }
 
-/* ---- 4. Boxes: same colours and icons, one quiet shape ---- */
-:is(.note, .tutor, .protip, .fyi, .exercises, .learnmore, .glossary, .packages, .functions, .warning, .motivation, .probtheory),
-.motivation[style*="#ffe6f7"] {
-  border: 0 !important; border-left: 4px solid var(--box-accent) !important; border-radius: 0 6px 6px 0 !important;
-  padding: 1.05rem 1.3rem 1.05rem 3.6rem !important; margin-block: 1.6rem !important;
-}
-:is(.note, .tutor, .protip, .fyi, .exercises, .learnmore, .glossary, .packages, .functions, .warning, .motivation, .probtheory)::before {
-  width: 1.45rem !important; height: 1.45rem !important; left: 1.05rem !important; top: 1.15rem !important;
-}
-#quarto-document-content :is(.note, .protip, .fyi, .learnmore, .glossary, .packages, .functions, .motivation) :is(p, li) { font-family: var(--book-ui); font-size: .95em; line-height: 1.5; }
-#quarto-document-content :is(.note, .protip, .fyi, .learnmore, .glossary, .packages, .functions, .motivation) :is(p, li) :is(p, li) { font-size: 1em; }
-#quarto-document-content :is(.note, .tutor, .protip, .fyi, .exercises, .learnmore, .glossary, .packages, .functions, .warning, .motivation, .probtheory) > :last-child { margin-bottom: 0; }
-.motivation ol > li { padding-left: .15em; }
-.motivation li > strong:only-child { font-weight: 600; }
+/* ---- 4. Boxes: see assets/sticky-notes.css ---- */
 
 /* ---- 5. Code: nothing hidden off the right edge ---- */
-#quarto-document-content pre { font-size: .8em; line-height: 1.5; }
+#quarto-document-content :is(pre, code, kbd, samp) { font-family: var(--book-code); }
+#quarto-document-content pre { font-size: .9em; line-height: 1.4; }
 #quarto-document-content pre code { font-size: inherit; }
 /* a wrapped line is indented, so it still reads as one line of code */
 #quarto-document-content pre > code.sourceCode > span:not(:empty) { display: inline-block; padding-left: 2.5ch; text-indent: -2.5ch; }
 #quarto-document-content :is(pre.sourceCode, pre.sourceCode > code) { white-space: pre-wrap !important; overflow-wrap: anywhere; }
 #quarto-document-content .cell { margin-block: 1.1rem 1.25rem !important; }
 #quarto-document-content .cell .quarto-figure { margin-top: .4rem; }
-#quarto-document-content div.sourceCode, #quarto-document-content pre.sourceCode { border-radius: 6px; }
-#quarto-document-content :is(p, li, td, th) code { font-size: .84em; overflow-wrap: anywhere; }
+#quarto-document-content div.sourceCode, #quarto-document-content pre.sourceCode { border-radius: 0; }
+#quarto-document-content :is(p, li, td, th) code { font-size: .95em; overflow-wrap: anywhere; }
 #quarto-document-content details > summary { font-family: var(--book-ui); font-size: .92em; color: var(--book-soft); line-height: 1.4; }
-#quarto-document-content .column-margin pre { font-size: .64rem; }
+#quarto-document-content .column-margin pre { font-size: .72rem; }
 
 /* ---- Practice questions ---- */
 #quarto-document-content .exercises { font-family: var(--book-text); line-height: 1.6; }
@@ -95,10 +88,15 @@ body.quarto-dark {
 .webex-radiogroup { margin: .5rem 0 1rem; }
 .webex-radiogroup label { display: grid; grid-template-columns: 1.5rem 1fr; align-items: baseline; margin: 0; padding: .35rem .5rem; text-indent: 0; border-width: 1px; border-radius: 5px; font-family: var(--book-ui); line-height: 1.4; cursor: pointer; }
 .webex-radiogroup label input { left: 0; }
-.webex-radiogroup label:hover { background: color-mix(in srgb, var(--box-accent, #3156a5) 12%, transparent); }
-.webex-solution button { font-family: var(--book-ui); font-size: .92rem; font-weight: 600; line-height: 1.3; height: auto; margin: 0 0 .5rem; padding: .3rem .8rem; color: var(--box-accent, var(--book-link)); background: transparent; border: 1px solid currentColor; border-radius: 6px; }
-.webex-solution button:hover { color: #fff; background: #3156a5; }
+.webex-radiogroup label:hover { background: color-mix(in srgb, var(--box-accent, var(--book-green)) 12%, transparent); }
+.webex-solution.open { border: 1px solid var(--box-accent, var(--book-green)); border-radius: 0; }
+.webex-solution button:not(.code-copy-button) { font-family: var(--book-ui); font-size: .92rem; font-weight: 600; line-height: 1.3; height: auto; margin: 0 0 .5rem; padding: .3rem .8rem; color: var(--box-accent, var(--book-green)); background: transparent; border: 1px solid currentColor; border-radius: 6px; }
+.webex-solution button:not(.code-copy-button):hover { color: var(--box-bg, var(--bs-body-bg)); background: var(--box-accent, var(--book-green)); }
 .webex-select, input.webex-solveme { font-family: var(--book-ui); font-size: .95rem; padding: .15rem .35rem; max-width: 100%; }
+
+/* ---- Tabs, in dark mode ---- */
+body.quarto-dark .nav-tabs .nav-link { color: var(--book-soft) !important; }
+body.quarto-dark .nav-tabs .nav-link.active { color: #fff !important; }
 
 /* ---- 6. Tables ---- */
 #quarto-document-content table { font-family: var(--book-ui); font-size: .92em; line-height: 1.4; font-variant-numeric: tabular-nums; }
@@ -127,6 +125,8 @@ body .blockquote, #quarto-document-content blockquote { color: inherit !importan
 /* ---- 7. Captions and margin notes ---- */
 #quarto-document-content :is(figcaption, .figure-caption, .table caption),
 #quarto-document-content :is(figcaption, .figure-caption) p { font-family: var(--book-ui); font-size: .92rem; font-style: normal; line-height: 1.45; color: var(--book-soft); }
+.caption-number { font-weight: 600; color: var(--book-green); margin-right: .3em; }      /* "Figure 1" */
+.js-plotly-plot text { font-family: var(--book-ui) !important; }          /* the plots you can point at */
 #quarto-document-content :is(.column-margin, .aside) p { font-family: var(--book-ui); font-size: .92rem; line-height: 1.45; color: var(--book-soft); }
 
 /* ---- 8. Finding your way: breadcrumb, side menu, "On this page", previous and next ---- */
@@ -142,10 +142,6 @@ body .blockquote, #quarto-document-content blockquote { color: inherit !importan
 #quarto-sidebar .sidebar-item-container:has(> .sidebar-link.active) { background: rgba(255, 255, 255, .17); border-radius: 5px; margin-left: -.45rem; padding-left: .55rem; }
 #quarto-sidebar .sidebar-item-container .sidebar-link.active { color: #fff !important; font-weight: 600; }
 #quarto-sidebar a:hover { color: #fff !important; }
-/* the item after each divider names a section of the book */
-#quarto-sidebar .sidebar-item:has(> .sidebar-item-container > a[href$="/filler.html"]) + .sidebar-item > .sidebar-item-container .menu-text {
-  font-weight: 600; color: #dbe8c6;
-}
 #quarto-sidebar ul.sidebar-section { padding-left: 1rem; }      /* sections sit under their chapter */
 
 #quarto-margin-sidebar #toc-title { font-family: var(--book-ui); font-size: .95rem; font-weight: 600; }
@@ -180,7 +176,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .glossary-word:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; border-radius: 2px; }
 .tippy-box[data-theme~="glossary"] {
   font-family: var(--book-ui); font-size: .95rem; line-height: 1.42;
-  border: 1px solid var(--book-line); border-left: 4px solid var(--book-green); border-radius: 6px; box-shadow: 0 3px 14px rgba(0, 0, 0, .16);
+  border: 1px solid var(--book-line); border-radius: 0; box-shadow: 0 3px 14px rgba(0, 0, 0, .16);
 }
 .tippy-box[data-theme~="glossary"] .tippy-content { padding: .6rem .85rem; max-height: 42vh; overflow-y: auto; }
 .tippy-box[data-theme~="glossary"] :is(p, li) { font: inherit; margin: 0 0 .4rem; }
@@ -208,12 +204,9 @@ main:has(#glossary-search) :is(h2, section, .glossary-entry) { scroll-margin-top
 @media (max-width: 767px) {
   #quarto-document-content h1.title { font-size: 1.8rem; }
   #quarto-document-content h2 { font-size: 1.42rem; margin-top: 2.1rem; }
-  :is(.note, .tutor, .protip, .fyi, .exercises, .learnmore, .glossary, .packages, .functions, .warning, .motivation, .probtheory),
-  .motivation[style*="#ffe6f7"] { padding: .9rem 1rem .9rem 1rem !important; }
-  :is(.note, .protip, .fyi, .learnmore, .glossary, .packages, .functions, .motivation, .exercises, .warning, .probtheory, .tutor)::before { display: none; }
   #quarto-document-content :is(ol, ul) { padding-left: 1.35rem; }
-  #quarto-document-content pre { font-size: .74em; }
-  .webex-solution button { font-size: .84rem; }
+  #quarto-document-content pre { font-size: .83em; }
+  .webex-solution button:not(.code-copy-button) { font-size: .84rem; }
   #quarto-document-content .table { display: block; overflow-x: auto; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

@@ -151,10 +151,6 @@ What is the covariance between being a *xantiana* plant and having a *xantiana* 
 **Q7-Q10 SETUP** Consider the plots below for the next few questions: 
 
 ```{r}
-#| fig-width: 4.8
-#| fig-height: 3.4
-#| out-width: "4.8in"
-#| dev: svglite
 #| echo: false
 #| message: false
 #| warning: false
@@ -164,6 +160,16 @@ library(tidyr)
 library(ggforce)
 source("../../_common.R") 
 source("../../_plot_style.R")
+```
+
+```{r}
+#| fig-width: 4.8
+#| fig-height: 3.4
+#| out-width: "4.8in"
+#| dev: svglite
+#| echo: false
+#| message: false
+#| warning: false
 set.seed(2501) # with these numbers the answers to Q7-Q10 are right
 bind_rows(
   tibble(x = rnorm(50, mean = 12, sd = 4))|>

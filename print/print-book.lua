@@ -10,7 +10,7 @@
 -- web boxes -> print components (defined in print/typst/typst-show.typ)
 local NOTES = {note = "#note[", fyi = "#note[", protip = "#note[", learnmore = "#note[", warning = "#note(warning: true)["}
 local DEFS = {glossary = true, functions = true, packages = true}
-local DROP_DIVS = {tutor = true}
+local DROP_DIVS = {tutor = true, games = true}
 
 local dropped, skip_video = {}, {}
 local function load_drops()

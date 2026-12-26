@@ -86,7 +86,7 @@ input.webex-solveme.webex-correct,
     border: 2px solid var(--highlight);
     border-radius: 5px;
 }
-.webex-solution button, .webex-check-button {
+.webex-solution button:not(.code-copy-button), .webex-check-button {
     height: 2em;
     margin-bottom: 0.5em;
     border-radius: 0.5em;

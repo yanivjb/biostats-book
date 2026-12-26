@@ -23,10 +23,12 @@ source("../_plot_style.R")
 
 ### Try this chapter’s games {#extra-26-games}
 
+:::games
 [Play this chapter’s games](../games/assets/biostats-games/index.html?chapter=26){target="_blank"}
 
 <script src="../games/embed.js"></script>
 <iframe data-chapter-games src="../games/assets/biostats-games/index.html?chapter=26&amp;cards=1" title="Random Effects game previews" style="display:block;width:100%;height:600px;border:0;" loading="lazy"></iframe>
+:::
 
 **Motivating Scenario:** Often data are not independent. For example, numerous plants may come from the same field, fish from the same lakes, or students from the same class. If we were specifically interested in the impact of a given field, lake, or class, we could include this as a "fixed effect," as in an ANCOVA. However, this focuses on specific fields, lakes, or classes rather than the variability among them, which is often our primary interest.
 
@@ -362,7 +364,7 @@ ggplot() +
   annotate("text", x = c(mu, mu + 0.55), y = c(top_y + 1.12, top_y + 0.68),
            label = c("mu", "sigma"), parse = TRUE, size = 4) +
   annotate("text", x = mu - 0.3, y = top_y + 1.12, label = "population mean",
-           hjust = 1, size = 4, family = "serif") +
+           hjust = 1, size = 4) +
   # arrows: each group mean comes from the population distribution
   geom_segment(data = groups,
                aes(x = mean, xend = mean * 0.85, y = 0.95, yend = top_y - 0.1),
