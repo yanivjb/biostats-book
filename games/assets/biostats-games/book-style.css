@@ -248,9 +248,8 @@ body .garden-links a { height: 34px; padding: 0 .3rem; font: 400 1rem/1 var(--bo
 body .garden-links a:hover { color: var(--link-hover); text-decoration: underline 1px; }
 body .garden-links a.marked { color: #fff; background: var(--fill); }
 body .garden-links a.incomplete { color: var(--ink); background: var(--tile-hover); }
-.specimen:not(.collected) svg.sprout .soil { fill: none; stroke: #a66b2e; stroke-width: 2; }
-.specimen:not(.collected) svg.sprout .stem { fill: none; stroke: #557233; stroke-width: 3; }
-.specimen:not(.collected) svg.sprout .leaf { fill: #9aab6b; stroke: #53702f; stroke-width: 2; }
+.specimen > svg.chapter-flower { width: auto; max-width: 100%; height: 116px; margin-bottom: .2rem; }                /* flowers.js: one flower for each chapter */
+.chapter-flower .frame { fill: var(--page); stroke: #ab8251; stroke-width: 1.6; }
 .game-preview-card, .game-preview-card:hover { color: var(--ink); background: var(--page); border: 1px solid var(--line); border-radius: 6px; box-shadow: none; transform: none; }
 .game-preview-card:hover { border-color: var(--green); }
 .game-miniature text { font-family: var(--book-ui); }
