@@ -111,7 +111,7 @@ Notably, Gelman rejects my solution of teaching better. He says teachers are the
 
 Here, I briefly introduce Bayesian statistics. Bayesian statistics aims to find the probability of a model given the data, using Bayes' theorem. This is often the type of question we want to answer. However, a word of caution—frequentists believe there is no probability associated with the true parameter, as populations have fixed parameters. In contrast, Bayesians believe that parameters have probability distributions that reflect uncertainty or prior knowledge about them. This represents a fundamentally different way of thinking about the world.
 
-$$P(\text{Model}|\text{Data}) = \frac{P(\text{Data}|\text{Model}) \times P(\text{Model})}{P(\text{Data})}$$
+$$P(\text{Model}|\text{Data}) = \frac{P(\text{Data}|\text{Model}) \times P(\text{Model})}{P(\text{Data})}$$ {#eq-bayes-model}
 
 We can break this down with new terminology:
 
@@ -120,7 +120,7 @@ We can break this down with new terminology:
 - $P(\text{Model})$: the "prior" — our prior belief about the probability of the model or parameter values before seeing the data. This can come from previous studies, expert knowledge, or assumptions.    
 - $P(\text{Data})$: the "evidence" — the overall probability of the data, which serves to normalize the result. It can be computationally intensive to calculate, but there are methods like Markov Chain Monte Carlo (MCMC) to approximate this value.
 
-$$\text{Posterior Probability} = \frac{\text{Likelihood} \times \text{Prior}}{\text{Evidence}}$$
+$$\text{Posterior Probability} = \frac{\text{Likelihood} \times \text{Prior}}{\text{Evidence}}$$ {#eq-bayes-words}
 
 Notably, Bayesian methods allow us to study "credible intervals" — regions with a 95% probability of containing the true population parameter, as opposed to "confidence intervals," which in frequentist statistics only describe the frequency with which the interval will contain the true parameter in repeated samples.
 

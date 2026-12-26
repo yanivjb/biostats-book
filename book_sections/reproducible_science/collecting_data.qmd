@@ -164,8 +164,6 @@ Alongside your data dictionary, you should also create a README file that provid
 
 ::: {.column-page-right}
 
-**Table 1.** An example Data Dictionary.   
-
 | name              | plot_name          | group        | description                                              |
 |-------------------|-------------------|-------------|----------------------------------------------------------|
 | mouse             | Mouse              | demographic  | Animal identifier                                        |
@@ -175,4 +173,6 @@ Alongside your data dictionary, you should also create a README file that provid
 | coat_color        | Coat color         | demographic  | Coat color, by visual inspection                         |
 | crumblers         | Crumblers          | clinical     | Indicates if mouse stored food in their bedding          |
 | diet_days         | Days on diet       | clinical     | Number of days on high–fat diet                          |
+
+: An example Data Dictionary. {#tbl-data_dictionary}
 :::

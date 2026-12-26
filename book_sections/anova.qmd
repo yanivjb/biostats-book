@@ -91,6 +91,7 @@ We will revisit the data from parviflora plants in natural hybrid zones introduc
 #| code-fold: true
 #| fig-height: 4
 #| code-summary: "Code for plotting"
+#| label: fig-admix_by_site
 #| fig-cap: "Variability in admixture proportion among Clarkia parviflora populations across four natural hybrid zone sites. Boxplots show the median and interquartile ranges, overlaid with individual data points (colored by site) and the mean with 95% confidence intervals (black error bars)."
 #| fig-alt: "Variability in admixture proportion among Clarkia parviflora populations across four natural hybrid zone sites. Boxplots show the median and interquartile ranges, overlaid with individual data points (colored by site) and the mean with 95% confidence intervals (black error bars)."
 ggplot(clarkia_hz ,

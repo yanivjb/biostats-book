@@ -42,11 +42,11 @@ A statistical model describes the predicted value of a response variable as a fu
 
 A linear model predicts the response variable by adding up all components of the model. So, in a linear model, we predict the value of a response variable, $\widehat{Y_i}$, knowing that the observed value, $Y_i$, will deviate from this prediction by some normally distributed "residual" value, $e_i$.
 
-$$Y_i = \widehat{Y_i} + e_i$$
+$$Y_i = \widehat{Y_i} + e_i$$ {#eq-lm-observation}
 
 We predict Y as a deviation from some constant, a, as a function of a bunch of stuff.
 
-$$\widehat{Y_i} = a + b_1 \times x_{1,i} + b_2 \times x_{2,i}  + \dots$$
+$$\widehat{Y_i} = a + b_1 \times x_{1,i} + b_2 \times x_{2,i}  + \dots$$ {#eq-lm-prediction}
 
 ##### Assumptions of Linear Models
 
@@ -115,17 +115,17 @@ A particularly common type of biological data is yes/no data. Common examples of
 
 Such data are poorly described by a standard linear model, but we can generalize the linear model to non-normal data. Logistic regression is a type of generalized linear model (GLM) which models a yes/no outcome (e.g. win/lose, live/die, presence/absence) as a function of one or more predictors. The linear predictor is the familiar regression equation:
 
-$$\widehat{\eta_i} = a + b_1 \times x_{1,i} + b_2 \times x_{2,i}  + \dots$$
+$$\widehat{\eta_i} = a + b_1 \times x_{1,i} + b_2 \times x_{2,i}  + \dots$$ {#eq-logistic-predictor}
 
 $\widehat{\eta_i}$ is not our prediction for the probability of "yes", $\widehat{p_i}$.  In fact, that's why I'm using $\widehat{\eta_i}$ as notation for the linear predictor, rather than $\widehat{Y_i}$. We can convert our linear predictor to the actual scale we care about through the "link function".
 
 For yes/no data, the link function is the logit. If $p$ is the probability of "yes," the odds of "yes" are $p/(1-p)$. For example, $p = 0.75$ gives odds of $0.75/0.25 = 3$, or "3 to 1." The logit is the natural log of the odds:
 
-$$\text{logit}(p) = \ln\left(\frac{p}{1-p}\right)$$
+$$\text{logit}(p) = \ln\left(\frac{p}{1-p}\right)$$ {#eq-logit}
 
 This is useful because, while probabilities are bounded between zero and one, log odds can be any number. So whatever value the linear predictor gives, it corresponds to a valid probability (unlike the linear models we'll see below, which can predict impossible values). The problem is that few of us think in log odds, so we usually want to convert from log odds (our prediction scale) to probabilities (a scale we can understand). We do this with the inverse of the logit link function (the "logistic" function):
 
-$$\widehat{p_i} = \frac{e^{\widehat{\eta_i}}}{1+e^{\widehat{\eta_i}}}$$
+$$\widehat{p_i} = \frac{e^{\widehat{\eta_i}}}{1+e^{\widehat{\eta_i}}}$$ {#eq-inverse-logit}
 
 So if the linear predictor gives log odds, $\widehat{\eta_i}$, of negative one, the probability of "yes" is $\frac{e^{-1}}{1+e^{-1}} = 0.269$. We can find this in R as:
 
@@ -402,7 +402,7 @@ If these counts are randomly distributed over time or space, they will follow a 
 
 If there are, on average, $\lambda$ things per unit of time or space, the Poisson equation predicts the probability that we have X things in one unit of time or space equals
 
-$$P(X) = \frac{e^{-\lambda} \lambda^X}{X!}$$
+$$P(X) = \frac{e^{-\lambda} \lambda^X}{X!}$$ {#eq-poisson}
 
 The mean of the Poisson is $\lambda$, as is the variance. Because the variance increases with the mean, Poisson distributed data often violate the homoscedasticity assumption of linear models.
 
@@ -450,13 +450,13 @@ location_histogram +
 
 The Poisson regression is a generalized linear model for Poisson distributed data. As in the logistic regression, the linear predictor is the familiar regression equation:
 
-$$\widehat{\eta_i} = a + b_1 \times x_{1,i} + b_2 \times x_{2,i}  + \dots$$
+$$\widehat{\eta_i} = a + b_1 \times x_{1,i} + b_2 \times x_{2,i}  + \dots$$ {#eq-poisson-predictor}
 
 $\widehat{\eta_i}$ is not our prediction for the count $\widehat{\lambda_i}$. Rather, in a GLM, we use this "linear predictor" through the "link function" to find our prediction.
 
 For a Poisson regression, the "linear predictor" describes the log of the predicted number, which we can convert to the predicted count by exponentiation. That is,
 
-$$\widehat{\lambda_i} = e^{\widehat{\eta_i}}$$
+$$\widehat{\lambda_i} = e^{\widehat{\eta_i}}$$ {#eq-poisson-prediction}
 
 So if the linear predictor gives a log expected count, $\widehat{\eta_i}$, of 3, we expect, on average, a count of $e^{3} \approx 20.1$. We can find this in R as
 

@@ -119,7 +119,7 @@ I introduce both because each provides a different lens for understanding the co
 
 In the previous section, I introduced the covariance as the difference between the proportion of observations with a specific pair of values for two variables (e.g., pink flowers and being visited by a pollinator) and how frequently we would expect to see this pairing if the variables were independent: $\text{Covariance}_{A,B} = (P_{AB}-P_{A} \times P_{B})$. Because we can think of proportions as a mean, we can use this same math to describe the covariance of two numeric variables, *X* and *Y*, as  the difference between the mean of the products and the product of the means: 
 
-$$\text{Covariance}_{X,Y} = (\overline{XY}-\overline{X} \times \overline{Y})$$
+$$\text{Covariance}_{X,Y} = (\overline{XY}-\overline{X} \times \overline{Y})$$ {#eq-covariance-expectation}
 
 
 :::aside
@@ -160,7 +160,7 @@ gc_rils |>
 
 Alternatively, we can think of the covariance as how far an individual's value of X and Y jointly differ from their means. 
 
-$$\text{Covariance }_{X,Y} = \frac{\Sigma{(X_i-\overline{X})(Y_i-\overline{Y})}}{(n-1)}$$
+$$\text{Covariance }_{X,Y} = \frac{\Sigma{(X_i-\overline{X})(Y_i-\overline{Y})}}{(n-1)}$$ {#eq-covariance}
 
 In this formulation, 
 
@@ -248,7 +248,7 @@ Much like the variance and the difference in means, the covariance is  a very us
 
 Mathematically *r* is simply the covariance divided by the product of standard deviations ($s_X$ and $s_Y$), and we can find it in `R` with the  [`cor()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html) function: 
 
-$$r_{X,Y} = \frac{\text{Covariance}_{X,Y}}{s_X \times s_Y}$$
+$$r_{X,Y} = \frac{\text{Covariance}_{X,Y}}{s_X \times s_Y}$$ {#eq-correlation}
 
 ```{r}
 #| eval: false
@@ -318,7 +318,7 @@ For now, I am setting `se = FALSE` to highlight the trend, and not the uncertain
 #| warning: false
 #| fig-height: 5
 #| fig-cap: "**Association between petal size and hybrid seed production in Clarkia RILs.** This is a recreation of @fig-petal_hybrid."
-#| fig-alt: "Figure 1 -- again."
+#| fig-alt: "Figure 7.2.1 -- again."
 #| label: fig-dists2
 
 ggplot(gc_rils, aes(x = log10_petal_area_mm,

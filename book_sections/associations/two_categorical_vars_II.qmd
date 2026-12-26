@@ -194,9 +194,9 @@ gc_rils |>
 A common quantification of the association between two binary variables is the covariance. This quantification follows some simple mathematical logic:  
 
 - If two categorical variables, A & B are independent, the probability of observing both A and B  (aka, $P_{AB}$) should equal the product of their unconditional probabilities:
-$$P_{AB \mid \text{independence}} = P_A \times P_B$$
+$$P_{AB \mid \text{independence}} = P_A \times P_B$$ {#eq-independence}
 
-- The covariance is the deviation from this expectation: $$COV_{AB} = P_{AB} - P_A \times P_B$$
+- The covariance is the deviation from this expectation: $$COV_{AB} = P_{AB} - P_A \times P_B$$ {#eq-covariance-two-categories}
 
 So for the association between petal color and  being visited, the covariance is:
 
@@ -306,9 +306,9 @@ We can find *r* by dividing the covariance by the product of standard deviations
 
 
 
-$$r_{x,y}= \frac{cov_{x,y}}{s_x s_y}$$
+$$r_{x,y}= \frac{cov_{x,y}}{s_x s_y}$$ {#eq-correlation-two-categories}
 
-We have previously seen the equation for a standard deviation: $$s_x = \sqrt{\frac{\sum{(x_i-\bar{x})^2 }}{n-1}}$$ 
+We have previously seen the equation for a standard deviation: $$s_x = \sqrt{\frac{\sum{(x_i-\bar{x})^2 }}{n-1}}$$ {#eq-standard-deviation}
 
 For a binary variable, this equation is approximately $s_x=\sqrt{p_x (1-p_x)}$ (ignoring Bessel's correction).
 

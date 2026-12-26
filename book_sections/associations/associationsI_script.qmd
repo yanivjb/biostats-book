@@ -48,7 +48,7 @@ glimpse(titanic_first_class_adults)
 #| echo: false
 #| column: margin
 #| fig-height: 2.8
-#| label: figo-ne
+#| label: fig-titanic
 #| fig-cap: "Survival counts for adult first-class passengers on the Titanic by sex. Stacked bars show the number of adult first-class passengers who did or did not survive, separated by sex."
 #| fig-alt: "Stacked bar chart showing counts of adult first-class Titanic passengers by sex and survival status. For males, the majority did not survive, with a smaller portion surviving. For females, most survived, with very few deaths. The y-axis shows counts, the x-axis shows sex, and colors distinguish survival status (teal = survived, coral = did not survive)."
 #| fig-width: 3
@@ -188,6 +188,7 @@ pink_gc_rils |>
 #| echo: false
 #| warning: false
 #| fig-height: 3
+#| label: fig-petals_by_visits
 #| fig-cap: "Mean petal area differs slightly between visited and unvisited pink-flowered RILs at the GC site. Each point represents an individual pink-flowered recombinant inbred line (RIL). Black points show individual observations. Red points indicate group means for plants receiving no visits and those receiving at least one visit. The dashed line connects the group mean."
 #| fig-alt: "Scatter plot of petal area (mm²) by visitation category (no_visits vs. some_visits) for pink-flowered plants. Black dots show individual plant values. Red dots show group means. The mean petal area for plants receiving visits is slightly larger than for plants receiving no visits. A dashed line connects the two group means, highlighting the small difference."
 pink_gc_rils |>

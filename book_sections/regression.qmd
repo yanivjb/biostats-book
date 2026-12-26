@@ -138,8 +138,10 @@ anova(qual_model)
   
 ```{r}
 #| echo: false
+#| label: tbl-categorical_coefs
+#| tbl-cap: "Model coefficients for categorical model."
 qual_model <- lm(prop_hybrid ~ petal_area_quartile, data = gc_rils)
-coef(qual_model)|>data.frame(row.names = c("(Intercept)","petal_area:Q2","petal_area:Q3","petal_area:Q4"))|> kable(digits = 3,caption = "Table 1) Model coefficients for categorical model.")
+coef(qual_model)|>data.frame(row.names = c("(Intercept)","petal_area:Q2","petal_area:Q3","petal_area:Q4"))|> kable(digits = 3)
 ```
 
 
@@ -147,14 +149,16 @@ coef(qual_model)|>data.frame(row.names = c("(Intercept)","petal_area:Q2","petal_
 
 ```{r}
 #| echo: false
-anova(qual_model)|> kable(digits = 3, caption = "Table 2) Anova table for categorical model.",
+#| label: tbl-categorical_anova
+#| tbl-cap: "Anova table for categorical model."
+anova(qual_model)|> kable(digits = 3,
   escape = FALSE
 )
 ```
 
 ---
 
-This procedure  uses three degrees of freedom (one for each model estimate aside from the intercept -- Table 1), and does not allow us to reject the null hypothesis ($p > 0.05$, Table 2). **While a fine start, these results -- and particularly our inability to reject the null hypothesis -- are partly a consequence of this modeling decision, not just the underlying relationship in the data.** There are two main reasons why this is a less than ideal choice:    
+This procedure  uses three degrees of freedom (one for each model estimate aside from the intercept -- @tbl-categorical_coefs), and does not allow us to reject the null hypothesis ($p > 0.05$, @tbl-categorical_anova). **While a fine start, these results -- and particularly our inability to reject the null hypothesis -- are partly a consequence of this modeling decision, not just the underlying relationship in the data.** There are two main reasons why this is a less than ideal choice:    
 
 1. It makes the same prediction for each observation in a given category, regardless of their precise petal area. These imprecise predictions are both less informative and generate more residual variation than a model that treats x as a true numeric variable.   
 2. It spreads the model variation across three degrees of freedom, thereby reducing our power to reject the null hypothesis.   
@@ -183,14 +187,16 @@ gc_rils|>
 
 
  
-A linear regression circumvents these issues by directly modeling the response variable as a function of the numeric explanatory variable (@fig-regression). Thus, each observation gets its own prediction, and the petal-area term uses only one degree of freedom: the slope (Table 3). As a result, we have both a greater model sum of squares than the categorical case, and a much larger model mean square, so we now strongly reject the null hypothesis (Table 4)!
+A linear regression circumvents these issues by directly modeling the response variable as a function of the numeric explanatory variable (@fig-regression). Thus, each observation gets its own prediction, and the petal-area term uses only one degree of freedom: the slope (@tbl-linear_coefs). As a result, we have both a greater model sum of squares than the categorical case, and a much larger model mean square, so we now strongly reject the null hypothesis (@tbl-linear_anova)!
 
 
 ```{r}
 #| echo: false
 #| column: margin 
+#| label: tbl-linear_coefs
+#| tbl-cap: "Model coefficients for linear regression."
 linear_model <- lm(prop_hybrid ~ petal_area_mm, data = gc_rils)
-coef(linear_model)|>data.frame(row.names = c("(Intercept)","petal_area_mm"))|> kable(digits = 5,caption = "Table 3) Model coefficients for linear regression.")
+coef(linear_model)|>data.frame(row.names = c("(Intercept)","petal_area_mm"))|> kable(digits = 5)
 ```
 
 
@@ -204,8 +210,10 @@ anova(linear_model)
 
 ```{r}
 #| echo: false
+#| label: tbl-linear_anova
+#| tbl-cap: "Anova table for linear regression."
 linear_model <- lm(prop_hybrid ~ petal_area_mm, data = gc_rils)
-anova(linear_model)|> kable(digits = 4, caption = "Table 4) Anova table for linear regression.",
+anova(linear_model)|> kable(digits = 4,
   escape = FALSE
 )
 ```

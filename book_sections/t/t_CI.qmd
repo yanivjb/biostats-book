@@ -62,14 +62,14 @@ Assuming a t-distribution, and data that conform to its assumptions, of course.
 
 We know that the standard error is the standard deviation of the sampling distribution. We also saw that the standard error of the normal distribution is a parameter that equals:    
 
-$$\sigma_\bar{x}=\frac{\sigma}{\sqrt{n}} = \frac{\sqrt{\Sigma{(x_i-\mu)^2}/n}}{\sqrt{n}}$$     
+$$\sigma_\bar{x}=\frac{\sigma}{\sqrt{n}} = \frac{\sqrt{\Sigma{(x_i-\mu)^2}/n}}{\sqrt{n}}$$ {#eq-standard-error}
 
 
 
 
 Of course we don't know $\sigma$, so to find the standard error of the t-distribution we replace the unknown population standard deviation, $\sigma$, with our estimate of it, $s$:  
 
-$$s_\bar{x}=\frac{s}{\sqrt{n}} =  \frac{\sqrt{\Sigma{(x_i-\bar{x})^2}/(n-1)}}{\sqrt{n}}$$       
+$$s_\bar{x}=\frac{s}{\sqrt{n}} =  \frac{\sqrt{\Sigma{(x_i-\bar{x})^2}/(n-1)}}{\sqrt{n}}$$ {#eq-standard-error-estimate}
 
 
 

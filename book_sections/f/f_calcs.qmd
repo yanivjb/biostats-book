@@ -323,7 +323,7 @@ sm_lm_augment |>
 
 Remember that testing the null hypothesis is only one goal of statistics -- we also want to know the extent to which our explanatory variable(s) modulate the value of the response variable.  $R^2$ quantifies the overall effect of predictors  on the response variable as:
 
-$$R^2 = \frac{\text{SS}_\text{model}}{\text{SS}_\text{total}}$$ 
+$$R^2 = \frac{\text{SS}_\text{model}}{\text{SS}_\text{total}}$$ {#eq-r-squared}
 
 $R^2$ summarizes the effect size as the proportion of variance in the response variable explained by our model. For our example, petal color "explains"  $R^2 = \frac{0.00183}{0.00288} =0.635$, or $\approx 63.5\%$ of the variance in admixture proportion at Squirrel Mountain.
 
@@ -409,7 +409,7 @@ Thus to test the null hypothesis that all samples came from the same population,
 
 #### Mean Squares Model
 
-$$\text{Mean Squares Model} = \frac{\text{SS model}}{\text{df}_\text{model}}$$  
+$$\text{Mean Squares Model} = \frac{\text{SS model}}{\text{df}_\text{model}}$$ {#eq-ms-model}
 In our case, $\text{MS}_\text{model} = \frac{0.00183}{2-1}=0.00183$.
 
 :::aside
@@ -420,7 +420,7 @@ $$\text{Where    }  \text{df}_\text{model}= n_\text{groups} - 1$$
 
 #### Mean Squares Error
 
- $$\text{Mean Squares Error} = \frac{\text{SS error}}{\text{df}_\text{error}}$$
+ $$\text{Mean Squares Error} = \frac{\text{SS error}}{\text{df}_\text{error}}$$ {#eq-ms-error}
 
 :::aside
 $$\text{Where  }   \text{ df}_\text{error}= n - n_\text{groups}$$ 
@@ -434,7 +434,7 @@ In our case, $\text{MS}_\text{error} = \frac{0.001052719}{46-2}=0.000023925$.
 
 **Under the null hypothesis Mean Squares Model equals Mean Squares Error** ($\sigma_{\overline{x}}^2 \times n  = \sigma_x^2$). Like all null hypotheses, we need a test statistic to evaluate the compatibility of the data with this null model. Here our test statistic is the ratio of Mean Squares Model to Mean Squares Error, $F$:
 
-$$F = \frac{\text{MS}_\text{Model}}{\text{MS}_\text{Error}}$$
+$$F = \frac{\text{MS}_\text{Model}}{\text{MS}_\text{Error}}$$ {#eq-f}
 
 In our case, $F = \frac{0.00183}{0.00002392}=76.5$.
 

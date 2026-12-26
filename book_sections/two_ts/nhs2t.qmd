@@ -56,7 +56,7 @@ color_visit_summaries <- SR_visits |>
 
 In the previous section, we calculated a difference between pink- and white- petaled RILs at site SR of $1.76 - 0.733 \approx 1.03$.  We also quantified uncertainty about this estimate as a standard error of 0.262. Recalling the equation for the t-statistic:
 
-$$t = \frac{\bar{x}-\mu_0}{s_\bar{x}}  = \frac{(\bar{x_1}-\bar{x_2})-0}{s_\overline{x_1-x_2}}$$ 
+$$t = \frac{\bar{x}-\mu_0}{s_\bar{x}}  = \frac{(\bar{x_1}-\bar{x_2})-0}{s_\overline{x_1-x_2}}$$ {#eq-t-two-sample}
 In this case 
 
 $$t = \frac{1.76 - 0.733}{0.262}= 3.91$$ 
@@ -191,7 +191,7 @@ bind_rows(
 The [Welch's two-sample t-test](https://en.wikipedia.org/wiki/Welch%27s_t-test) does not assume equal variance, and in practice is universally better than the standard two-sample t-test (that's why R has it as a default). 
 
 $$t = \frac{\overline{X}_1 - \overline{X}_2}{\sqrt{\frac{s_1^2}{N_1} + \frac{s_2^2}{N_2}}}
-\text{, and degrees of freedom: } \text{df} \approx \frac{\left(\frac{s_1^2}{N_1} + \frac{s_2^2}{N_2}\right)^2}{\frac{s_1^4}{N_1^2 \times df_1} + \frac{s_2^4}{N_2^2 \times df_2}}$$
+\text{, and degrees of freedom: } \text{df} \approx \frac{\left(\frac{s_1^2}{N_1} + \frac{s_2^2}{N_2}\right)^2}{\frac{s_1^4}{N_1^2 \times df_1} + \frac{s_2^4}{N_2^2 \times df_2}}$$ {#eq-t-welch}
 
 However the standard two-sample t-test is often good enough. It also has the benefit of being much like all linear modeling efforts, and is  simpler mathematically, so we usually teach the standard two-sample t-test. In practice the difference between these tests rarely matters, except for when the variance between groups is massively different.
 :::

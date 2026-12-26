@@ -326,12 +326,12 @@ ggplot(plot_data,aes(x = ssp, y = area)) +
    
 - [gganimate](https://gganimate.com/index.html) enables the creation of animations. Animations can be fun, and can capture the attention of your audience, but remember not to get carried away. Use animation when appropriate, don't spend time thinking about how to fit your data into  an animation. 
    
-- Other packages, such as [`plotly`](https://plotly.com/ggplot2/getting-started/), [`ggiraph`](https://davidgohel.github.io/ggiraph/), and [`highcharter`](https://www.highcharts.com/blog/integration/highcharts-for-r-users/), allow for different types of interactive plots. @fig-highcharter shows an interactive plot that focuses on a specific penguin species when you hover over its points.
+- Other packages, such as [`plotly`](https://plotly.com/ggplot2/getting-started/), [`ggiraph`](https://davidgohel.github.io/ggiraph/), and [`highcharter`](https://www.highcharts.com/blog/integration/highcharts-for-r-users/), allow for different types of interactive plots. @fig-highcharter_penguins shows an interactive plot that focuses on a specific penguin species when you hover over its points.
 
 For more information, check out the [*Interactive Graphs*](https://rkabacoff.github.io/datavis/Interactive.html) chapter in *Modern Data Visualization with R* [@kabacoff2024]. For deeper exploration, see the book [*Interactive Web-Based Data Visualization with R, plotly, and shiny*](https://plotly-r.com/) [@sievert2020].
 
 ```{r} 
-#| label: fig-highcharter 
+#| label: fig-highcharter_penguins 
 #| fig-cap: "Example interactive plot using [`highcharter`](https://jkunst.com/highcharter/)"
 #| message: false
 #| warning: false

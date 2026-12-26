@@ -42,7 +42,7 @@ Random effects, by contrast, treat group-level differences as coming from a shar
 
 Linear models predict $Y$ as a deviation from some constant, $a$, as a function of a bunch of stuff:
 
-$$\widehat{Y_i} = a + b_1 \times x_{1,i} + b_2 \times x_{2,i} + \dots$$
+$$\widehat{Y_i} = a + b_1 \times x_{1,i} + b_2 \times x_{2,i} + \dots$$ {#eq-lm-random-effects}
 
 ##### Biology Breaks Assumptions of Linear Models
 
@@ -183,7 +183,7 @@ How much of this variability is due to true differences among lizards? To estima
 
 To isolate the variability among lizards, we subtract $s^2_{\text{within}}$ (estimated as $MS_{\text{error}}$) from $MS_{\text{group}}$. However, because $MS_{\text{group}}$ is the number of observations per group times the variance among group means, this difference estimates $n_{\text{per group}}$ times the variance among lizards. So we divide the difference by the number of observations per group ($n_{\text{per group}}$). This gives us the variance among lizards:
 
-$$s_A^2 = \frac{MS_{\text{group}} - MS_{\text{error}}}{n_{\text{per group}}}$$
+$$s_A^2 = \frac{MS_{\text{group}} - MS_{\text{error}}}{n_{\text{per group}}}$$ {#eq-variance-among-groups}
 
 For this example:
 
@@ -268,7 +268,7 @@ ranova(lizard_runs_rand)
 
 In a random-effects model, we estimate the variance among groups, $s_A^2$. We may also want to assess what proportion of the total variance in the population is attributed to differences among groups. This measure, known as repeatability or the intraclass correlation coefficient (ICC), is calculated as:
 
-$$\text{Repeatability} = \frac{s_A^2}{s_A^2 + s^2_{\text{within}}}$$
+$$\text{Repeatability} = \frac{s_A^2}{s_A^2 + s^2_{\text{within}}}$$ {#eq-repeatability}
 
 A repeatability of zero means that measuring the same sample twice is no more consistent than taking two random samples, while a repeatability of one implies no variation within individuals (perfect consistency).
 

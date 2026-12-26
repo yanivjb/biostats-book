@@ -89,7 +89,7 @@ labs(title="Students \'randomly\' choosing numbers")
 
 How can we summarize the multidimensional view in @fig-unif into a single summary statistic?  While there are many potential options (e.g., the number of times the most common number appears, the difference in counts between odds and evens, etc.). $\chi^2$ -- the sum of squared differences between observed and expected counts in each category divided by the expected counts in each category --  is the most common summary. 
 
-$$\chi^2 = \sum{\frac{(\text{Observed}_i - \text{Expected}_i)^2}{\text{Expected}_i}}$$
+$$\chi^2 = \sum{\frac{(\text{Observed}_i - \text{Expected}_i)^2}{\text{Expected}_i}}$$ {#eq-chi2}
 
 ---
 

@@ -91,7 +91,7 @@ To start, let’s focus on petal color, because perhaps white petals do not attr
 
 As a vaguely stated  linear model, this is: 
 
-$$\hat{y}_i = a + x_i \times b_1$$ In general words:    $$\text{Prediction} = \text{Intercept} + \text{``Effect'' of thing} \times \text{value of thing}$$ 
+$$\hat{y}_i = a + x_i \times b_1$$ {#eq-lm-categorical} In general words:    $$\text{Prediction} = \text{Intercept} + \text{``Effect'' of thing} \times \text{value of thing}$$ {#eq-lm-words}
 
 In the specific case of petal color, and assuming pink is the "reference level":
  

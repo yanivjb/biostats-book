@@ -47,7 +47,7 @@ Remember our "statistical" view of where data come from. We imagine that the dat
 
 We envision the distribution of sample means we would get by repeatedly sampling from the same population as the **sampling distribution**. If the population is normally distributed with standard deviation $\sigma$, then the standard deviation of the sample means (aka the standard error) is:
 
-$$\sigma_{\overline{x}} = \frac{\sigma}{\sqrt{n}}$$
+$$\sigma_{\overline{x}} = \frac{\sigma}{\sqrt{n}}$$ {#eq-se-of-means}
 
 
 
@@ -65,10 +65,10 @@ include_graphics("https://media.giphy.com/media/3orif8Epddpd8KSELe/giphy.gif")
 
 Squaring both sides gives the variance of the sampling distribution of the mean as the population variance divided by the sample size: 
 
-$$\sigma_{\overline{x}}^2 = \frac{\sigma_x^2}{n}$$
+$$\sigma_{\overline{x}}^2 = \frac{\sigma_x^2}{n}$$ {#eq-variance-of-means}
 Multiplying both sides by $n$ shows that the variance among sample means (for the same population), multiplied by the sample size, equals the population variance:  
 
-$$\sigma_{\overline{x}}^2 \times n  = \sigma_x^2$$
+$$\sigma_{\overline{x}}^2 \times n  = \sigma_x^2$$ {#eq-variance-from-means}
 
 
 
@@ -85,7 +85,7 @@ So we can turn these ideas into parameters to estimate.
 We can use these values to calculate the  ratio of variance among groups to variance within groups, $F$. **Notice** that when our two samples come from the same population, we expect $F$ to be close to one (save for some sampling error).
 
 
-$$F = \frac{\text{MS}_\text{Model}}{ \text{MS}_\text{Error} }$$
+$$F = \frac{\text{MS}_\text{Model}}{ \text{MS}_\text{Error} }$$ {#eq-f-components}
 
 
 :::fyi

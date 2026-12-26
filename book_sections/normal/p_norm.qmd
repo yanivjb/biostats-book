@@ -135,7 +135,7 @@ Above we found that $6.68\%$ of the normal distribution is 1.5 standard deviatio
 
 Because a single value cannot be in both the upper tail and the lower tail at the same time, these events are **mutually exclusive**. To find the total probability of either one OR the other happening, we simply add their individual probabilities.
 
-$$P(A \text{ or }B) = P(A) +P(B)$$
+$$P(A \text{ or }B) = P(A) +P(B)$$ {#eq-addition-rule}
 So the proportion of a normal distribution that is more than 1.5 standard deviations away from the mean (in either direction) equals $0.0668 + 0.0668 = 0.1336$. Because these are symmetric we could have just multiplied $0.0668$ by two. However this addition rule applies for any combination of mutually exclusive options. 
 
 :::warning
@@ -171,5 +171,5 @@ To conduct a Z-test we:
 :::note 
 Finding the Z statistic should remind you of the Z-transform, but rather than transforming each data point, we transform our data summary. As such we subtract the proposed value under the null, $\mu_0$, from our observed value, $\bar{x}$, and divide by the standard error (i.e. the standard deviation of the sampling distribution).
 
-$$Z=\frac{\bar{x}-\mu_0}{\sigma_\bar{x}}$$
+$$Z=\frac{\bar{x}-\mu_0}{\sigma_\bar{x}}$$ {#eq-z-test}
 :::

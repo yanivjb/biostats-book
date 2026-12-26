@@ -178,7 +178,7 @@ Perhaps the most fair way to compare the "effect size" of a mix of categorical a
 
 The partial $R^2$ describes how much of the variation left unexplained by the other variables in the model is "explained" by a focal explanatory variable. This is equal to one minus the ratio of $SS_\text{error}$ in a model with and without the focal explanatory variable. 
 
-$$R^2_\text{partial} = 1-\frac{SS_\text{error (full model)}}{SS_\text{error (model without focal predictor)}}$$
+$$R^2_\text{partial} = 1-\frac{SS_\text{error (full model)}}{SS_\text{error (model without focal predictor)}}$$ {#eq-partial-r-squared}
 
 ::: aside
 Because partial $R^2$ adjusts for other variables in the model, $\sum R^2$ does not generally add up to the $R^2$ of the full model. 

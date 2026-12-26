@@ -128,7 +128,7 @@ tibble(p_value = 0.0027) # to save on computation each compile
 
 Everything above is 100% legit. We can conduct a permutation test on any test statistic. However, as a bridge to the idea of an analytically derived null distribution, let’s calculate a $\chi^2$ value as our test statistic:
 
-$$\chi^2 = \Sigma{\frac{(\text{observed}_i - \text{expected}_i)^2}{\text{expected}_i}}$$
+$$\chi^2 = \Sigma{\frac{(\text{observed}_i - \text{expected}_i)^2}{\text{expected}_i}}$$ {#eq-chi2-contingency}
 
 :::aside 
 Note that while $\chi^2$ is a useful test statistic, it does not convey effect size, so it should be used for hypothesis testing rather than as a summary measure.

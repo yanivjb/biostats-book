@@ -166,7 +166,7 @@ Continuous distributions are a bit funny:
 To address this we work, not with raw probabilities, but with probability densities -- numbers whose area over an interval corresponds to probability. **The probability density function of the Gaussian (aka normal) distribution equals** 
 
 
-$$f(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}$$     
+$$f(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}$$ {#eq-normal-density}
 
 
 

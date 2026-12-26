@@ -108,7 +108,7 @@ range_shift_summary <- range_shift |>
 
 To calculate the t-value, we simply follow the equation:
 
-$$t = \frac{\bar{x}-\mu_0}{s_\bar{x}} = \frac{`r range_shift_summary$mean |> round(digits = 2)` - `r mu_0`}{`r range_shift_summary$se |> round(digits = 2)`} = `r (range_shift_summary$mean / range_shift_summary$se) |> round(digits = 2)`$$ 
+$$t = \frac{\bar{x}-\mu_0}{s_\bar{x}} = \frac{`r range_shift_summary$mean |> round(digits = 2)` - `r mu_0`}{`r range_shift_summary$se |> round(digits = 2)`} = `r (range_shift_summary$mean / range_shift_summary$se) |> round(digits = 2)`$$ {#eq-t}
 
 
 

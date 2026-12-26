@@ -267,7 +267,7 @@ confounded_fish <- tibble(
 
 
 
-Because we simulated the data, we know that fish length does not cause fish to lay more eggs. Nonetheless, a plot (@fig-confound) and a statistical test show a strong association between length and egg count if we exclude environmental quality from the model.
+Because we simulated the data, we know that fish length does not cause fish to lay more eggs. Nonetheless, a plot (@fig-confound_scatter) and a statistical test show a strong association between length and egg count if we exclude environmental quality from the model.
 
 
 ####  **Our statistical analysis will not show cause: Confounds**
@@ -282,7 +282,7 @@ Wrong model 1: Omitting the confound
 #| warning: false
 #| echo: false
 #| column: margin
-#| label: fig-confound
+#| label: fig-confound_scatter
 #| fig-cap: "Confounds are confounding: Length and eggs are associated only because environment affects both."  
 #| fig-width: 3
 #| fig-height: 2.6

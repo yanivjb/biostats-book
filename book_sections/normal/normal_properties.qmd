@@ -142,7 +142,7 @@ The answer is the **Z-transformation**, a simple formula that allows us to conve
 
 We Z-transform by taking each value, subtracting the mean, and dividing the result by the standard deviation.  So, if the $i^{th}$ observation has a value of $x_i$, its Z-value is:
 
-$$Z_i=\frac{x_i-\mu}{\sigma}$$
+$$Z_i=\frac{x_i-\mu}{\sigma}$$ {#eq-z-transform}
 
 So, although we just worked through the results thinking about the standard normal, they apply to any normal distribution!
 
@@ -150,7 +150,7 @@ So, although we just worked through the results thinking about the standard norm
 
 The mathematical notation for a normal distribution is written as follows:
 
-$$X \sim \mathcal{N}(\mu,\,\sigma^{2})$$
+$$X \sim \mathcal{N}(\mu,\,\sigma^{2})$$ {#eq-normal-notation}
 
 -   So the standard normal is written as: $X \sim \mathcal{N}(0,\,1^2)$.
 -   And a normal with a mean of $1.78$, and an sd of 0.1 (i.e. a variance of $0.01$) is written as: $X \sim \mathcal{N}(1.78,\,0.01)$.

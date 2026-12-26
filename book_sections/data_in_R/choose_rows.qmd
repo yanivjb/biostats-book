@@ -66,7 +66,7 @@ ril_data <- ril_data |>
 ```{r}
 #| fig-height: 2.4
 #| fig-width: 8
-#| label: fig-bad
+#| label: fig-bad_counts
 #| column: page-right
 #| fig-cap: "Counts of pink and white Clarkia RILs by location, including cases with missing pollinator visit data."
 #| fig-alt: "Bar charts faceted by location (GC and SR) showing counts of pink, white, and missing (NA) petal colors, filled by whether a pollinator visit occurred. Many observations include missing visit data, causing large NA bars that dominate the plots and make patterns difficult to see."
@@ -82,7 +82,7 @@ ril_data |>
 
 ---   
 
-@fig-bad is not good. Most of the space is wasted on `NA` values. This waste also obscures the true pattern. We can fix this by removing cases in which we did not record pollinator visits (i.e. when `visits` are `NA`).  Below, I show how to use [`dplyr`](https://dplyr.tidyverse.org/)'s  [`filter()`](https://dplyr.tidyverse.org/reference/filter.html)  function to do this!
+@fig-bad_counts is not good. Most of the space is wasted on `NA` values. This waste also obscures the true pattern. We can fix this by removing cases in which we did not record pollinator visits (i.e. when `visits` are `NA`).  Below, I show how to use [`dplyr`](https://dplyr.tidyverse.org/)'s  [`filter()`](https://dplyr.tidyverse.org/reference/filter.html)  function to do this!
 
 
 ## Remove rows with `filter()` 

@@ -108,11 +108,11 @@ In reality, of course, observations rarely match prediction perfectly.
 
 So for individual, $i$, the observed value equals the predicted value plus the residual: 
 
-$${y}_i = \hat{y}_i + e_i$$
+$${y}_i = \hat{y}_i + e_i$$ {#eq-observation}
 
 **The residual, $e_i$, is the difference between the observed and predicted value of the response variable in a given individual. With some rearrangement, we can restate the residual as follows:**  
 
-$$e_i = {y}_i - \hat{y}_i$$
+$$e_i = {y}_i - \hat{y}_i$$ {#eq-residual}
   
 Positive residuals mean the observation is above the model prediction, while negative residuals mean it is below the model prediction.
   
@@ -244,7 +244,7 @@ lm(prop_hybrid ~ 1, data = gc_rils)        |>
 > 
 > - You, probably.  
 
-We can now calculate the residual standard deviation, as $$s_\text{resid}=\sqrt{\frac{\text{SS}_\text{residual}}{n-1}} = \sqrt{\frac{\sum{e_i^2}}{n-1}}$$ 
+We can now calculate the residual standard deviation, as $$s_\text{resid}=\sqrt{\frac{\text{SS}_\text{residual}}{n-1}} = \sqrt{\frac{\sum{e_i^2}}{n-1}}$$ {#eq-residual-sd}
 
 :::aside
 Somewhat confusingly, the residual standard deviation is sometimes called the "residual standard error."  

@@ -122,7 +122,7 @@ t.test(x = pull(range_shift,elevationalRangeShift) , mu = 0) |>
 
 An alternative approach to the  [`t.test()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html) function is to use `R`'s framework for general linear models. Remember that a linear model predicts the value of the response variable for the $i^{th}$ observation $\hat{Y_i}$ as a function of things in our model. For a one sample t-test, our model contains only the mean, which we represent as the "intercept", $a$:      
 
-$$\hat{Y_i} = a$$
+$$\hat{Y_i} = a$$ {#eq-t-prediction}
 
 
 Actual observations ($Y_i$) will deviate from model predictions ($\hat{Y_i}$). This deviation, known as the "residual" is denoted by $e_i$:   
@@ -132,8 +132,8 @@ See [section on Residuals](#resids) in the [linear model chapter](#linear_models
 :::
 
 
-$$Y_i = \hat{Y_i} + e_i$$
-$$Y_i =  a+e_i$$
+$$Y_i = \hat{Y_i} + e_i$$ {#eq-t-observation}
+$$Y_i =  a+e_i$$ {#eq-t-model}
 
 The [`lm()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html) function in `R` builds such linear models. If we are only modeling the mean, the syntax is:     
 

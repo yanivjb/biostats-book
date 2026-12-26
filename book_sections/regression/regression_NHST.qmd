@@ -105,11 +105,11 @@ In the equation for $SE_b$:
 
 Because the null hypothesis says that the slope equals zero, the t-statistic is: 
 
-$$t = \frac{b - 0}{SE_b} = \frac{b}{SE_b}$$
+$$t = \frac{b - 0}{SE_b} = \frac{b}{SE_b}$$ {#eq-t-slope}
 
 As we saw [earlier](#regression_uncertainty), the standard error of the slope is:
 
-$$ SE_b = \frac{s_e / s_x}{\sqrt{n - 2}}$$
+$$ SE_b = \frac{s_e / s_x}{\sqrt{n - 2}}$$ {#eq-se-slope}
 Recalling that a linear regression with one explanatory variable has $n-2$ degrees of freedom, we're ready to go and calculate these values ourselves:
 
 ```{r}

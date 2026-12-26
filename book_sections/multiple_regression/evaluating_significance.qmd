@@ -75,7 +75,7 @@ In the (relatively simple) linear models in this and the next chapter, both equa
 :::
 
 
-$$SS_\text{term} =SS_\text{model(full model)}-SS_\text{model(model without term)}$$
+$$SS_\text{term} =SS_\text{model(full model)}-SS_\text{model(model without term)}$$ {#eq-ss-term}
 
 ::: warning
 ## Reminder: Don't use [`summary()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html) for NHST 

@@ -272,7 +272,7 @@ In the interaction model, the predicted proportion of hybrid seed increases stro
 
 $R^2$, the proportion of variation explained is a standard summary of "effect size." In the section on multiple regression, we saw that we could calculate partial $R^2$ as:  
 
-$$R^2_\text{partial} = 1-\frac{SS_\text{error (full model)}}{SS_\text{error (model without focal predictor)}}$$ 
+$$R^2_\text{partial} = 1-\frac{SS_\text{error (full model)}}{SS_\text{error (model without focal predictor)}}$$ {#eq-partial-r-squared-interaction}
 
 **For an interaction model we do the same thing, first for a main effects model:**
 

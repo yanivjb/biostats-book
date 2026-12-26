@@ -75,7 +75,7 @@ body.quarto-dark {
 /* a wrapped line is indented, so it still reads as one line of code */
 #quarto-document-content pre > code.sourceCode > span:not(:empty) { display: inline-block; padding-left: 2.5ch; text-indent: -2.5ch; }
 #quarto-document-content :is(pre.sourceCode, pre.sourceCode > code) { white-space: pre-wrap !important; overflow-wrap: anywhere; }
-#quarto-document-content .cell { margin-block: 1.1rem 1.25rem !important; }
+#quarto-document-content div.cell:not(.column-container > *) { margin-block: 1.1rem 1.25rem !important; }      /* in the margin, Quarto moves one table below another */
 #quarto-document-content .cell .quarto-figure { margin-top: .4rem; }
 #quarto-document-content div.sourceCode, #quarto-document-content pre.sourceCode { border-radius: 0; }
 #quarto-document-content :is(p, li, td, th) code { font-size: .95em; overflow-wrap: anywhere; }
@@ -121,6 +121,12 @@ body.quarto-dark .dataTables_wrapper :is(select, input) { color: #e6e9ed; backgr
 /* ---- Equations ---- typeface, size and line breaks: assets/math.html */
 #quarto-document-content mjx-container[display="true"] { max-width: 100%; margin-block: .35em; padding-block: .2em; overflow-x: auto; overflow-y: hidden; }   /* one that is still too wide scrolls */
 .keep-together, mjx-container.whole[jax] mjx-break { white-space: nowrap; }   /* "(" and the equation after it; a short equation */
+.numbered-equation { display: flex; align-items: center; gap: 1rem; }      /* its number sits at the right; */
+.numbered-equation > .math { flex: 1; min-width: 0; }
+.numbered-equation > .caption-number { font-family: var(--book-ui); font-size: .92rem; margin: 0; white-space: nowrap; }
+.column-margin .numbered-equation { flex-direction: column; align-items: stretch; gap: 0; }      /* in a margin note and on a phone, below it */
+.column-margin .numbered-equation > .caption-number { text-align: right; }
+@media (max-width: 576px) { .numbered-equation { flex-direction: column; align-items: stretch; gap: 0; } .numbered-equation > .caption-number { text-align: right; } }
 
 /* ---- Quotes ---- */
 body .blockquote, #quarto-document-content blockquote { color: inherit !important; font-family: var(--book-text) !important; font-size: 1.05em !important; border-left: 3px solid var(--book-line); padding-left: 1.1rem; margin-left: .2rem; }

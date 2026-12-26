@@ -88,7 +88,7 @@ We are beginning our tour of interpreting linear models with the mean. We start 
 
 In a simple linear model with no predictors, the intercept is the mean and the only other term is the residual variation (see next section on residuals). So we predict the $i^{th}$ individual's value of the response variable to be: 
 
-$$\hat{y}_i = a$$
+$$\hat{y}_i = a$$ {#eq-lm-mean}
 
 Where $a$ is the intercept (i.e. the sample mean). This means that the model predicts the same value for every observation: the mean.
 

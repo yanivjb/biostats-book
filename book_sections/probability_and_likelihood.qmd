@@ -125,7 +125,7 @@ $$P(\text{Heads} \mid \text{Yaniv's trick coin}) = \frac{3}{4}$$
 
 As for any parameter, we almost never KNOW the true probability. Rather, we usually estimate it as the proportion $\hat{p}$:
 
-$$\widehat{p} = \frac{\# \text{ of times the focal outcome occurred}}{\# \text{ of trials}}$$
+$$\widehat{p} = \frac{\# \text{ of times the focal outcome occurred}}{\# \text{ of trials}}$$ {#eq-proportion}
 
 :::note
 **Independence and non-independence:** 
@@ -154,7 +154,7 @@ We are often interested in more complex probabilities. For example:
 
 To find the probability that **A OR B** happened, we add the probability of A and the probability of B, and then subtract the probability of both happening so we don't double-count:
 
-$$P(\text{A OR B}) = P(\text{A}) + P(\text{B}) - P(\text{A \& B})$$
+$$P(\text{A OR B}) = P(\text{A}) + P(\text{B}) - P(\text{A \& B})$$ {#eq-or}
 
 As a concrete example, consider the probability that it’s raining or cloudy. These aren’t mutually exclusive events—rain usually comes with clouds—so:
 
@@ -166,13 +166,13 @@ Here the term, $P(\text{rain AND cloudy})$, is non-zero because it can be cloudy
 
 When A and B **cannot** happen at the same time (i.e., when they’re mutually exclusive), the overlap is zero. In that special case, the formula simplifies to:
 
-$$P(\text{A OR B}) = P(\text{A}) + P(\text{B})$$
+$$P(\text{A OR B}) = P(\text{A}) + P(\text{B})$$ {#eq-or-exclusive}
 
 The last "OR" rule we need is the **law of total probability**. This says that the probability of some outcome is the sum of all the mutually exclusive ways that the outcome can occur. For example:
 
 :::aside
 More broadly, the **law of total probability** states:
-$$P(B) = \sum P(B|A_i) \times P(A_i)$$
+$$P(B) = \sum P(B|A_i) \times P(A_i)$$ {#eq-total-probability}
 :::
 
 $$P(\text{rain}) = P(\text{rain AND sunny}) + P(\text{rain AND cloudy})$$ $$=P(\text{rain | sunny})\times P(\text{sunny}) + P(\text{rain | cloudy})\times P(\text{cloudy})$$
@@ -187,14 +187,14 @@ This leads to the rule for NOT: the probability of *not* having some outcome is 
 Here we treat "sunny" and "cloudy" as mutually exclusive conditions. Of course, real weather can include things like "partly sunny," "partly cloudy," or days with both sun and clouds etc... We're ignoring those complications for now to keep the example simple.
 :::
 
-$$P(\text{NOT A}) = 1 - P(A)$$
+$$P(\text{NOT A}) = 1 - P(A)$$ {#eq-not}
 
 
 #### **Multiply probabilities for the probability of AND**
 
 To find the probability that two things happen together, we multiply the probability of one event (say A) by the probability of the second event *given that the first one occurs*.
 
-$$P(\text{A \& B}) = P(A)\times P(B|A) = P(B)\times P(A|B) \qquad \text{(general multiplication rule)}$$
+$$P(\text{A \& B}) = P(A)\times P(B|A) = P(B)\times P(A|B) \qquad \text{(general multiplication rule)}$$ {#eq-and}
 
 
 
@@ -210,7 +210,7 @@ Similarly, because rainy days cluster (and rain is seasonal), rain tomorrow is n
 
 When A and B are independent, $P(B|A) = P(B)$, so the general multiplication rule  simplifies to
 
-$$P(\text{A \& B}) = P(A) \times P(B) \qquad \text{(if A and B are independent)}$$
+$$P(\text{A \& B}) = P(A) \times P(B) \qquad \text{(if A and B are independent)}$$ {#eq-and-independent}
 
 For example, rain is independent of the day of the week, so the probability that it's a Wednesday and it rains is $P(\text{rain AND Wednesday}) = P(\text{rain}) \times \frac{1}{7}$.
 
@@ -245,7 +245,7 @@ $$P(\text{Sunny | No rain}) = \frac{0.9 \times 0.6}{0.9 \times 0.6 + 0.5 \times 
 
 More broadly, Bayes' theorem allows us to flip conditional probabilities as:
 
-$$P(A|B) = \frac{P(B|A) \times P(A)}{P(B)}$$
+$$P(A|B) = \frac{P(B|A) \times P(A)}{P(B)}$$ {#eq-bayes-theorem}
 
 
 
@@ -271,7 +271,7 @@ Mathematically, calculating a likelihood is identical to calculating a probabili
 
 In this way, a likelihood represents a conditional probability.
 
-$$P(\text{Data} | \text{Model}) = \mathscr{L}(\text{Model} | \text{Data})$$
+$$P(\text{Data} | \text{Model}) = \mathscr{L}(\text{Model} | \text{Data})$$ {#eq-likelihood}
 
 :::note
 Unlike probabilities, likelihoods do not sum to one. That's because we consider alternative models but not alternative outcomes. Therefore a likelihood's value means little on its own. Rather, we get meaning from how it compares to the likelihoods of other models for the same data.
@@ -852,7 +852,7 @@ The results from [`lrtest()`](https://search.r-project.org/CRAN/refmans/lmtest/h
 
 We often care about how probable our model is given the data, rather than the reverse. Likelihoods can help us approach this! Remember Bayes' theorem:  
 
-$$P(\text{Model|Data}) = \frac{P(\text{Data|Model}) \times P(\text{Model})}{P(\text{Data})}$$
+$$P(\text{Model|Data}) = \frac{P(\text{Data|Model}) \times P(\text{Model})}{P(\text{Data})}$$ {#eq-bayes-inference}
 
 Taking this apart:    
 

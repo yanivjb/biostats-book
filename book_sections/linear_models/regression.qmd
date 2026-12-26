@@ -126,7 +126,7 @@ While these measures summarize the strength of an  association, neither allows u
 
 So, how do we find $\hat{y}_i$? The answer comes from our standard equation for a line — $y = mx + b$.  But statisticians have their own notation:  
 
-$$\hat{y}_i = a + b_1 \times x_i$$
+$$\hat{y}_i = a + b_1 \times x_i$$ {#eq-lm-regression}
 The variables in this  model are interpreted as follows:
 
 - **$\hat{y}_i$ is the conditional mean of the response variable** for an individual with a value of $x_i$.  Note this is a guess at what the mean would be if we had many such observations - but we usually have one or fewer observations of y at a specific value of x.   
