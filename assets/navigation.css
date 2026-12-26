@@ -4,16 +4,16 @@
  border-top:1px solid rgba(255,255,255,.3);margin-top:.85rem;padding-top:.6rem;
 }
 #quarto-sidebar a:is([href$="_index.html"], [href$="/future_incomplete.html"]) .menu-text {font-weight:600;color:#dbe8c6}
-/* The right TOC has its own light surface, unlike the green book sidebar. */
+/* The right TOC has its own light surface, unlike the green book sidebar. Beside a wide figure it folds into a drop-down, #quarto-toc-toggle. */
 #quarto-margin-sidebar {background-color:transparent}
 #quarto-margin-sidebar #toc-title {color:#414751}
-#quarto-margin-sidebar nav[role="doc-toc"] a {color:#505866 !important}
-#quarto-margin-sidebar nav[role="doc-toc"] a.active,
-#quarto-margin-sidebar nav[role="doc-toc"] a:hover {color:#3a5f0b !important}
+:is(#quarto-margin-sidebar, #quarto-toc-toggle) nav[role="doc-toc"] a {color:#505866 !important}
+:is(#quarto-margin-sidebar, #quarto-toc-toggle) nav[role="doc-toc"] a:is(.active, :hover) {color:#3a5f0b !important}
 body.quarto-dark #quarto-margin-sidebar #toc-title {color:#edf0f6}
-body.quarto-dark #quarto-margin-sidebar nav[role="doc-toc"] a {color:#c5cdda !important}
-body.quarto-dark #quarto-margin-sidebar nav[role="doc-toc"] a.active,
-body.quarto-dark #quarto-margin-sidebar nav[role="doc-toc"] a:hover {color:#d0e3b7 !important}
+body.quarto-dark :is(#quarto-margin-sidebar, #quarto-toc-toggle) nav[role="doc-toc"] a {color:#c5cdda !important}
+body.quarto-dark :is(#quarto-margin-sidebar, #quarto-toc-toggle) nav[role="doc-toc"] a:is(.active, :hover) {color:#d0e3b7 !important}
+#quarto-toc-toggle #toc-title {display:none}
+#quarto-toc-toggle:not(.expanded) .quarto-sidebar-toggle-contents {overflow:hidden}
 /* The green bar on phones: a white search icon, and no gray block behind the page's name in dark mode. */
 .quarto-secondary-nav .quarto-search-button {color:#fff}
 .quarto-secondary-nav .breadcrumb {background:none}
