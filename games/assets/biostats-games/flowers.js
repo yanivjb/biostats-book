@@ -1,5 +1,5 @@
 // The flowers on the Games page: one for each chapter, wildflowers for Chapters 1-21 (and a sweet pea) and cut flowers for the extra chapters.
-// flowerSvg(chapter, solved) draws the chapter's plant, plus one more plant for each game solved there, and a frame around all of them after the fourth.
+// flowerSvg(chapter, solved) draws one plant for each game solved in the chapter (nothing before the first), and a frame around all four.
 // Each flower is on a 120 by 120 square, and its petal colors are at the top of its own block below.
 (function () {
 const n1=v=>String(Math.round(v*10)/10).replace(/^(-?)0\./,'$1.');
@@ -382,14 +382,14 @@ flower(29, 'Snapdragon', 'Antirrhinum majus', a => {
 
 const drawn = {};
 window.flowerSvg = function (n, solved = 0) {
- const f = FLOWERS[n]; if (!f) return '';
+ const f = FLOWERS[n], k = Math.min(4, solved); if (!f || !k) return '';
  if (!drawn[n]) { const art = new Art(); f.draw(art); drawn[n] = art.g(); }
- const k = Math.max(0, Math.min(4, solved)), w = k ? 200 : 120, size = [1, .84, .74, .66, .6][k], ground = k === 4 ? 107 : 113;
- const step = k ? Math.min(84 * size, (w - 16 - 104 * size) / k) : 0;
- let bed = drawn[n];
- if (k) {
+ let bed = drawn[n], w = 120;
+ if (k > 1) {
+  w = 200;
+  const size = [.84, .74, .66][k - 2], step = Math.min(84 * size, (w - 16 - 104 * size) / (k - 1)), ground = k === 4 ? 107 : 113;
   bed = '<defs><g id="flower-' + n + '">' + drawn[n] + '</g></defs>' + (k === 4 ? '<rect class="frame" x="1.5" y="1.5" width="197" height="117" rx="6"/>' : '');
-  for (let i = 0; i <= k; i++) bed += '<use href="#flower-' + n + '" transform="translate(' + n1(w / 2 + (i - k / 2) * step) + ' ' + ground + ') rotate(' + [-2, 2, 0, 2.5, -1.5][i] + ') scale(' + (f.turn && i % 2 ? '-1 1) scale(' : '') + n1(100 * size * [1, .92, 1.04, .94, 1][i]) / 100 + ') translate(-60 -113)"/>';
+  for (let i = 0; i < k; i++) bed += '<use href="#flower-' + n + '" transform="translate(' + n1(w / 2 + (i - (k - 1) / 2) * step) + ' ' + ground + ') rotate(' + [-2, 2, 0, 2.5][i] + ') scale(' + (f.turn && i % 2 ? '-1 1) scale(' : '') + n1(100 * size * [1, .92, 1.04, .94][i]) / 100 + ') translate(-60 -113)"/>';
  }
  return '<svg class="chapter-flower" aria-hidden="true" viewBox="0 0 ' + w + ' 120" xmlns="http://www.w3.org/2000/svg"><title>' + f.name + ' (' + f.latin + ')</title>' + bed + '</svg>';
 };
