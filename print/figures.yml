@@ -216,6 +216,13 @@ wording:
   - {in: cat_cont, from: 'Where:</br>* $s^2_i$', to: 'Where $s^2_i$'}
   - {in: cat_cont, from: ' </br>* $n_i$ is the size of each group, and </br>*n is', to: ' $n_i$ is the size of each group, and *n* is'}
   - {in: polynomial_regression, from: 'Expand to learn about fitting quadratic models', to: 'Fitting quadratic models'}
+  # the list of what ends a chapter: in print, only the summary
+  - {in: intro_to_ggplot, from: ', present  a [chatbot tutor](#ggplot_summaryChatbot), [practice questions](#ggplot_summaryPractice_questions), a [glossary](#ggplot_summaryGlossary_of_terms),  a review of [R functions](#ggplot_summaryNew_r_functions) and [R packages](#ggplot_summaryR_packages_introduced) introduced, and [provide links to additional resources](#ggplot_summaryAdditional_resources)', to: ''}
+  - {in: data_in_R, from: ', present  a [chatbot tutor](#data_in_R_summaryChatbot), [practice questions](#data_in_R_summaryPractice_questions), a [glossary](#data_in_R_summaryGlossary_of_terms),  a review of [R functions](#data_in_R_summaryNew_r_functions) and [R packages](#data_in_R_summaryR_packages_introduced) introduced, and [provide links to additional resources](#data_in_R_summaryAdditional_resources)', to: ''}
+  - {in: univariate_summaries, from: ', present [practice questions](#summarizing_summaries_practice-questions), a [glossary](#summarizing_summaries_glossary-of-terms), a review of [R functions](#summarizing_summaries_key-r-functions) and [R packages](#summarizing_summaries_r-packages-introduced) introduced, and [present additional resources](#summarizing_summaries_additional-resources)', to: ''}
+  - {in: associations_I, from: ', present [practice questions](#summarizing_associations_practice-questions_I), a [glossary](#summarizing_associations_glossary-of-terms_I), a review of [R functions](#summarizing_associations_key-r-functions_I) and [R packages](#summarizing_associations_r-packages-introduced_I) introduced, and [present additional resources](#summarizing_associations_additional-resources_I)', to: ''}
+  - {in: associations_II, from: ', present [practice questions](#summarizing_associations_practice-questions_II), a [glossary](#summarizing_associations_glossary-of-terms_II), a review of [R functions](#summarizing_associations_key-r-functions_II), and [present additional resources](#summarizing_associations_additional-resources_II)', to: ''}
+  - {in: sampling_intro, from: ', a [chatbot tutor](#sampling_summary_chatbot_tutor), [practice questions](#sampling_summary_practice-questions), a [glossary](#sampling_summary_glossary-of-terms), and [additional resources](#sampling_summary_additional-resources)', to: ''}
 
 # Folded boxes print does without: some words from the box's title
 leave-out:
