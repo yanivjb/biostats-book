@@ -4,7 +4,7 @@
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
 <header><h1>5. Simple Summaries</h1>
 <p class="get"><a href="../book_sections/univariate_summaries.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/sum1</p>
-<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#watch">Animations and videos</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#pipeline">Summarizing Data: Script</a> <a href="#watch">Animations and videos</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
 <figure class="lead">
 <img src="https://imgs.xkcd.com/comics/box_plot_2x.png" alt="">
@@ -114,7 +114,29 @@ gc_rils |&gt;
             sd_petal_area  = sd(petal_area_mm),
             CV_petal_area = sd_petal_area / mean_petal_area,
             mad_petal_area = mad(petal_area_mm ))</code></pre></div>
-<h3>Overview</h3>
+</details>
+</section>
+<section id="pipeline">
+<h2>Summarizing Data: Script</h2>
+<p>Here I provide simple R code to generate the most common univariate data summaries. Note the steps:</p>
+<ol type="1">
+<li><strong>Load packages.</strong> See the <a href="../book_sections/getting_started/packages.html#packages">section on packages</a> from chapter one.<br />
+</li>
+<li><strong>Load data.</strong> See the <a href="../book_sections/reproducible_science/loading_data.html#loading_data">section on loading data</a> from chapter three.<br />
+</li>
+<li><strong>Format data.</strong> See <a href="../book_sections/data_in_R.html#data_in_R">chapter four</a> for more info.
+<ul>
+<li>Here I removed all <code>NA</code> data before analyzing. If you do not remove NA data before summarizing, be sure to include <code>na.rm=TRUE</code>. e.g. <code>mean(x, na.rm = TRUE)</code>.<br />
+</li>
+</ul></li>
+<li><strong>Visualize data.</strong> See the <a href="../book_sections/intro_to_ggplot/one_continuous.html#one_continuous">section on visualizing a continuous variable</a> from chapter two, and the sections on <a href="../book_sections/univariate_summaries/summarizing_shape.html#summarizing_shape">summarizing shape</a>, and <a href="../book_sections/univariate_summaries/summarizing_variability.html#summarizing_variability">summarizing variability</a>, from this chapter.<br />
+</li>
+<li><strong>Summarize data</strong>
+<ul>
+<li>Appropriate summaries depend on the <a href="../book_sections/univariate_summaries/summarizing_shape.html#summarizing_shape">shape of the data</a>. Here I present all standard summaries of the <a href="../book_sections/univariate_summaries/summarizing_center.html#summarizing_center">“average”</a> and the <a href="../book_sections/univariate_summaries/summarizing_variability.html#summarizing_variability">variability</a>, but note that the right skew makes these somewhat difficult to interpret.</li>
+</ul></li>
+</ol>
+<p class="get"><a href="../book_sections/univariate_summaries/summary_script.html">Read this section in the book</a>, with its results</p>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>###--------------------------
 ### Load Packages
 library(dplyr)
@@ -148,8 +170,9 @@ ggplot(gc_visits, aes(x = location, y = visits))+
 
 # histogram
 ggplot(gc_visits, aes(x = visits))+
-  geom_histogram(binwidth = 0.15, color = "white")</code></pre></div>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># The plots show highly right skewed data - most plants
+  geom_histogram(binwidth = 0.15, color = "white")
+
+# The plots show highly right skewed data - most plants
 #   receive zero or few visits, some receive many
 # I will continue with the standard run of summaries,
 #   but note, some are less appropriate for this shape
@@ -174,7 +197,6 @@ gc_visits |&gt;
             var_visits    = var(visits),
             # Coefficient of variation
             coef_var_visits = sd(visits) / mean(visits))</code></pre></div>
-</details>
 </section>
 <section id="watch">
 <h2>Animations and videos</h2>

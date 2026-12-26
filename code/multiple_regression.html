@@ -4,7 +4,7 @@
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
 <header><h1>20. Multiple Predictors</h1>
 <p class="get"><a href="../book_sections/multiple_regression.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/mul1</p>
-<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#pipeline">Multiple Regression in R</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
 <figure class="lead">
 <img src="https://imgs.xkcd.com/comics/good_science.png" alt="[Miss Lenhart is standing in front of a whiteboard with some scribbles on it. She is looking away from it.] Miss Lenhart: I'm supposed to give you the tools to do good science. [Miss Lenhart is now seen standing in front of Jill and Kidball, who are seated at classroom desks. She is shrugging and has her arms up and looking away from board.] Miss Lenhart: But what are those tools? Miss Lenhart: Methodology is hard and there are so many ways to get incorrect results. Miss Lenhart: What is the magic ingredient that makes for good science? [Miss Lenhart headshot.] Miss Lenhart: To figure it out, I ran a regression with all the factors people say are important: [A list, presented in a sub-panel that Miss Lenhart is pointing to:] Outcome variable: • correct scientific results Predictors: • collaboration • skepticism of others' claims • questioning your own beliefs • trying to falsify hypotheses • checking citations • statistical rigor • blinded analysis • financial disclosure • open data [presumably the list goes on, as it runs off the visible part of the panel] [Another Miss Lenhart headshot.] Miss Lenhart: The regression says two ingredients are the most crucial: 1) genuine curiosity about the answer to a question, and 2) ammonium hydroxide [Miss Lenhart is standing and Jill is seated at desk] Jill: Wait, why did ammonia score so high? How did it even get on the list? Miss Lenhart: ...and now you're doing good science!">
@@ -194,8 +194,18 @@ col_est</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>estimate_means(full_model,
   by = c("petal_area_mm", "petal_color", "location")) |&gt;
   plot()</code></pre></div>
-<h3>Getting started with multiple regression</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(car)
+</details>
+</section>
+<section id="pipeline">
+<h2>Multiple Regression in R</h2>
+<div class="warning">
+<p><strong>This is not enough</strong></p>
+<p>Just copying and pasting code from this section will not be a strong analysis. Please read the entire chapter! Rather, this serves as a “first-pass” resource for a more detailed analysis.</p>
+</div>
+<p class="get"><a href="../book_sections/multiple_regression/multiple_regression_R_workflow.html">Read this section in the book</a>, with its results</p>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Getting started with multiple regression
+
+library(car)
 library(ggplot2)
 library(dplyr)
 library(honestlm)
@@ -204,25 +214,63 @@ library(modelbased)
 library(parameters)
 library(broom)
 penguins &lt;- penguins |&gt;
-  filter(!is.na(sex),!is.na(body_mass),!is.na(flipper_len))</code></pre></div>
-<h3>Model building</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>full_model &lt;- lm(flipper_len ~ body_mass  + species +  sex, data = penguins)
-coef(full_model)</code></pre></div>
-<h3>Evaluating assumptions</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>vif(full_model)</code></pre></div>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>plot(full_model)</code></pre></div>
-<h3>Parsing effect sizes</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>partial_r2(full_model)</code></pre></div>
-<h3>Evaluating significance</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>Anova(full_model, type = "II")</code></pre></div>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>emmeans(full_model, ~ species) |&gt;
-  contrast(method = "pairwise", adjust = "tukey")</code></pre></div>
-<h3>Summarizing uncertainty</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>model_parameters(full_model)</code></pre></div>
-<h3>Ignore these p-values</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>estimate_means(full_model, by="sex")</code></pre></div>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>estimate_means(full_model, by="species")</code></pre></div>
-</details>
+  filter(!is.na(sex),!is.na(body_mass),!is.na(flipper_len))
+
+
+# Model building
+
+full_model &lt;- lm(flipper_len ~ body_mass  + species +  sex, data = penguins)
+coef(full_model)
+
+
+# Visualization
+
+penguins                            |&gt;
+  ggplot(aes(x = body_mass, 
+             y = flipper_len, 
+             color = sex))          +
+  facet_wrap(~species)+
+  geom_point(alpha = .3)            +
+  geom_lm_smooth()
+
+penguins                           |&gt;
+  ggplot(aes(x = sex, 
+             y = flipper_len, 
+             color = sex))         +
+  facet_wrap(~species)+
+  geom_jitter(height=0, width = .1)+
+  stat_lm_means(color = "black",
+                geom = "errorbar", 
+                width = .2) 
+
+
+# Evaluating assumptions
+
+vif(full_model)
+
+plot(full_model)
+
+
+# Parsing effect sizes
+
+partial_r2(full_model)
+
+
+# Evaluating significance
+
+Anova(full_model, type = "II")
+
+emmeans(full_model, ~ species) |&gt;
+  contrast(method = "pairwise", adjust = "tukey")
+
+
+# Summarizing uncertainty
+
+model_parameters(full_model)
+
+estimate_means(full_model, by="sex")
+
+estimate_means(full_model, by="species")</code></pre></div>
 </section>
 <section id="try">
 <h2>Try it</h2>

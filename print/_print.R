@@ -36,7 +36,7 @@ qr_name <- function(slug) {
   cat(slug, "\t", id, "\n", sep = "", file = f, append = TRUE); message("QR CHECK: new code ", id, " for ", slug, " (print/qr/names.tsv)"); id
 }
 qr_address <- function(slug) paste0(PRINT_SITE, "q/", qr_name(slug))
-.qr_word <- c(code = "Digital resources", animation = "Watch", video = "Watch", listen = "Listen", app = "Try it", plot = "Try it", demo = "Try it", run = "Run it", try = "Run it", practice = "Practice", lineup = "Answer", form = "Answer", link = "Look")
+.qr_word <- c(code = "Digital resources", animation = "Watch", video = "Watch", listen = "Listen", app = "Try it", plot = "Try it", demo = "Try it", run = "Run it", try = "Run it", practice = "Practice", pipeline = "R code", lineup = "Answer", form = "Answer", link = "Look")
 qr_file <- function(slug, target, label) {
   target <- sub("^https://www\\.youtube\\.com/embed/([A-Za-z0-9_-]+).*", "https://www.youtube.com/watch?v=\\1", target)      # an embed address doesn't always play when opened by itself
   dir.create(file.path(PRINT_ROOT, "print/qr"), showWarnings = FALSE, recursive = TRUE)
@@ -51,10 +51,22 @@ qr_note <- function(slug, target, label) {
   f <- rel_from_here(qr_file(slug, target, label))
   paste0("\n\n::: {.qr-note}\n![](", f, "){width=0.95in}\n\n", label, "\n:::\n\n")
 }
+# A section that gathers a chapter's R code (`pipelines:` in figures.yml): the words that come before the code
+.pipeline <- function(file) { if (is.null(file)) return(); p <- Filter(function(p) p$`in` == sub("\\..*$", "", basename(file)), .figs$pipelines); if (length(p)) p[[1]] }
+.pipeline_words <- function(x, p) {
+  fence <- grepl("^\\s*(```|~~~)", x); x <- x[!(cumsum(fence) %% 2 == 1 | fence)]
+  rule <- which(grepl("^---\\s*$", x)); set <- rule[grepl("^[A-Za-z_-]+:", x[rule + 1])][1]; if (!is.na(set)) x[set:rule[rule > set][1]] <- ""      # settings for the web page
+  if (!is.null(p$from)) { k <- which(startsWith(x, p$from))[1]; if (is.na(k)) message("PRINT CHECK: `pipelines:` in figures.yml, text not found in ", p$`in`, ": ", p$from) else x <- x[seq_len(k - 1)] }
+  open <- grepl("^\\s*:{3,}\\s*[^: ]", x); d <- cumsum(open - grepl("^\\s*:{3,}\\s*$", x)); gone <- rep(FALSE, length(x))
+  for (i in which(open)) { j <- which(seq_along(x) > i & d < d[i])[1]; if (!is.na(j) && any(grepl("\\.motivation|Alternative formats|^:+ *aside", x[i:j]))) gone[i:j] <- TRUE }      # its goals, videos and recordings
+  head <- grepl("^#{1,6} ", x) & d == 0                                                                                              # headings with nothing left under them
+  x[!gone & !head & !grepl("^\\s*(-{3,}|\\*{3,})\\s*$", x)]
+}
 .slug <- function(x) gsub("(^-|-$)", "", gsub("[^a-z0-9]+", "-", tolower(x)))
 
 # Images: animated GIFs become one still frame plus a QR code to the animation.
 include_graphics <- function(path, ...) {
+  if (!is.null(.pipeline(knitr::current_input()))) return(invisible())
   if (length(path) == 1 && grepl("\\.mp4$", path, ignore.case = TRUE)) {              # a video file: a QR code, no picture
     at <- fs::path_rel(normalizePath(path), PRINT_ROOT)
     note <- qr_note(paste0("video-", substr(.slug(tools::file_path_sans_ext(basename(path))), 1, 24)), paste0(PRINT_SITE, utils::URLencode(at)), "Watch the video")
@@ -223,6 +235,7 @@ unhide <- function(...) ""
 .per_chunk <- function(options) {
   .restore_helpers(); .register_tables(); .use_book_plots(); .keep_output()
   if (options$engine %in% c("webr", "webr-r")) { options$engine <- "R"; options$webr <- TRUE }
+  if (!is.null(.pipeline(knitr::current_input()))) { options$include <- FALSE; if (isTRUE(options$webr)) options$eval <- FALSE; return(options) }      # its code is online
   options$code <- gsub("(DT|knitr|gt)::(datatable|kable|gt)\\(", "\\2(", options$code)
   options$code <- sub("^(\\s*)library\\(plotly\\)\\s*$", "\\1", options$code)                       # its ggplotly() would replace the one above
   if (any(grepl("html_tag_audio(", options$code, fixed = TRUE)) && !any(grepl("html_tag_audio <- function", options$code, fixed = TRUE)))
@@ -310,6 +323,11 @@ knitr::knit_hooks$set(document = function(x) {
   for (b in .figs$`leave-out`) if (b$`in` == sub("\\..*$", "", basename(knitr::current_input()))) {                 # a folded box print does without
     k <- which(grepl(b$box, x, fixed = TRUE) & !code)[1]; i <- if (!is.na(k)) max(c(0, which(.open(x) & seq_along(x) < k)))
     if (is.na(k) || !i) message("PRINT CHECK: `leave-out:` in figures.yml, box not found: ", b$box) else gone[i:.end(i)] <- TRUE
+  }
+  if (!is.null(p <- .pipeline(knitr::current_input()))) {                                                      # its code is online: the heading, the words and a QR code
+    top <- which(grepl("^#{1,2} ", x) & !code)[1]; keep <- .pipeline_words(x[-seq_len(top)], p); last <- max(which(nzchar(trimws(keep)) & !grepl("^\\s*:{3,}\\s*$", keep)))
+    keep[last] <- paste0(keep[last], qr_note(p$name, paste0(PRINT_SITE, "code/"), "The R code for this section"))
+    x <- unlist(strsplit(paste(c(x[seq_len(top)], keep), collapse = "\n"), "\n", fixed = TRUE)); gone <- rule <- code <- rep(FALSE, length(x))
   }
   x <- x[!gone]; rule <- rule[!gone]; code <- code[!gone]
   x[rule] <- "\n***\n"; x <- paste(x, collapse = "\n"); me <- sub("\\..*$", "", basename(knitr::current_input()))

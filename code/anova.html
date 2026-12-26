@@ -4,7 +4,7 @@
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
 <header><h1>18. &gt;2 Groups</h1>
 <p class="get"><a href="../book_sections/anova.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/aov1</p>
-<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#pipeline">R ANOVA pipeline</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
 <figure class="lead">
 <img src="../figs/linear_models/F/anova_joke.jpg" alt="A four-panel comic shows a brain talking to a person in bed at night. In panel one, the brain asks, &quot;What is ANOVA?&quot; In panel two, the person replies, &quot;Analysis of Variance.&quot; In panel three, the brain nervously asks, &quot;Then why do we compare means?&quot; In panel four, the person lies awake in the dark, wide-eyed, clearly disturbed by the question." width="480" height="360">
@@ -148,8 +148,17 @@ clarkia_hz |&gt;
 lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
     glht(linfct = mcp(site = "Tukey"))|&gt;
     cld()</code></pre></div>
-<h3>ANOVA calculations by hand</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>SS_iris &lt;- iris |&gt;
+</details>
+</section>
+<section id="pipeline">
+<h2>R ANOVA pipeline</h2>
+<p>Here’s a brief review of how to complete all the bits of an ANOVA in <code>R</code>. To do so, let’s examine differences in <code>Sepal.Width</code> by <code>Species</code> in the <code>iris</code> dataset.</p>
+<p class="get"><a href="../book_sections/anova/Ranova_pipeline.html">Read this section in the book</a>, with its results</p>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
+
+# ANOVA calculations by hand
+
+SS_iris &lt;- iris |&gt;
   mutate(grand_mean = mean(Sepal.Width))|&gt;
   group_by(Species)|&gt;
   mutate(group_mean = mean(Sepal.Width))|&gt;
@@ -158,8 +167,9 @@ lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
             SS_error = sum((Sepal.Width - group_mean)^2) , 
             SS_total = sum((Sepal.Width - grand_mean)^2),
             n_total  = n(),
-            n_groups = n_distinct(Species))</code></pre></div>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>anova_results &lt;- SS_iris |&gt;
+            n_groups = n_distinct(Species))
+
+anova_results &lt;- SS_iris |&gt;
   mutate(df_model = n_groups - 1,
          df_error  = n_total  - n_groups,
          MS_model  = SS_model / df_model,
@@ -167,23 +177,30 @@ lm(admix_proportion ~ site, data = clarkia_hz)|&gt;
          F_stat    = MS_model / MS_error,
          r2        = SS_model / SS_total,
          p_value   = pf(F_stat , df1 = df_model, df2 = df_error, 
-                        lower.tail = FALSE)) </code></pre></div>
-<h3>Or R can do this for you</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(Sepal.Width ~ Species, data = iris) |&gt; 
-  anova()</code></pre></div>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(broom)
+                        lower.tail = FALSE)) 
+
+
+# Or R can do this for you
+
+lm(Sepal.Width ~ Species, data = iris) |&gt; 
+  anova()
+
+library(broom)
 lm(Sepal.Width ~ Species, data = iris) |&gt; 
   anova()|&gt;
-  tidy()</code></pre></div>
-<h3>Posthoc tests and significance groups</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(multcomp)
+  tidy()
+
+
+# Posthoc tests and significance groups
+
+library(multcomp)
 lm(Sepal.Width ~ Species, data = iris)|&gt;
    glht(linfct = mcp(Species = "Tukey"))|&gt; 
-   summary()</code></pre></div>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>lm(Sepal.Width ~ Species, data = iris)|&gt;
+   summary()
+
+lm(Sepal.Width ~ Species, data = iris)|&gt;
    glht(linfct = mcp(Species = "Tukey"))|&gt; 
    cld()</code></pre></div>
-</details>
 </section>
 <section id="try">
 <h2>Try it</h2>

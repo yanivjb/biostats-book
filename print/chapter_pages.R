@@ -7,19 +7,20 @@ if (!exists("read")) read <- function(f) readLines(f, warn = FALSE, encoding = "
 
 # ---- key code pages ----
 esc <- function(x) gsub(">", "&gt;", gsub("<", "&lt;", gsub("&", "&amp;", x, fixed = TRUE), fixed = TRUE), fixed = TRUE)
-# mode "marked": *_script sections and chunks marked key; mode "open": every chunk shown unfolded
+# mode "marked": *_script sections and chunks marked key; mode "open": every chunk shown unfolded; mode "all": every chunk shown, live R boxes too
 key_chunks <- function(f, mode = "marked") {
-  x <- read(f); out <- list(); head <- ""; i <- 1
+  x <- read(f); out <- list(); head <- ""; before <- character(); i <- 1
   script <- grepl("_script\\.qmd$", f)
   while (i <= length(x)) {
+    if (grepl("^\\s*:{3,}\\s*[^: ]", x[i])) before <- c(before, head) else if (grepl("^\\s*:{3,}\\s*$", x[i]) && length(before)) { head <- utils::tail(before, 1); before <- utils::head(before, -1) }      # a box's title is for the code inside it
     if (grepl("^#{1,4} ", x[i])) head <- trimws(sub("\\{[#.].*\\}\\s*$", "", sub("^#+ ", "", x[i])))
-    if (grepl("^```\\{r", x[i]) && !grepl("(echo|include)\\s*=\\s*F", x[i])) {
+    if (grepl(if (mode == "all") "^```\\{(r|webr-r)\\W" else "^```\\{r", x[i]) && !grepl("(echo|include)\\s*=\\s*F", x[i])) {
       j <- i + which(grepl("^```\\s*$", x[(i + 1):length(x)]))[1]
       body <- x[(i + 1):(j - 1)]
       shown <- !any(grepl("^#\\|\\s*(echo|include):\\s*false", body, ignore.case = TRUE))
       open <- mode == "open" && shown && !any(grepl("code-fold", body)) && !any(grepl("datatable", body)) && !any(grepl("^#\\|\\s*(practice|webex)", body))
       planned <- mode == "open" && identical(.plan_for(f, body[!grepl("^#\\|", body)])$print, "excerpt")
-      if (planned || any(grepl("^#\\|\\s*key:\\s*true", body)) || (script && shown) || open)
+      if (planned || any(grepl("^#\\|\\s*key:\\s*true", body)) || (script && shown) || open || (mode == "all" && shown && !any(grepl("^#\\|\\s*context:\\s*setup", body))))
         out[[length(out) + 1]] <- list(file = f, at = i, head = head, code = trimws(paste(body[!grepl("^#\\|", body)], collapse = "\n"), whitespace = "\n"))
       i <- j
     }
@@ -71,6 +72,8 @@ page_data <- function(f) {
     }
   found
 }
+packages_for <- function(used, out = "")
+  c("library(tidyverse)", if (grepl("(?<![\\w.:])(specify|hypothesi[sz]e|generate|calculate|get_confidence_interval|get_ci|get_p_?value|visuali[sz]e|shade_[a-z_]+|rep_(slice_)?sample[a-z_]*|observe|t_test|t_stat|chisq_test)\\(", used, perl = TRUE)) "library(infer)", if (any(grepl("clean_names\\(", out))) "library(janitor)", if (grepl("(?<![\\w.:])(tidy|augment|glance)\\(", used, perl = TRUE)) "library(broom)")
 data_chunk <- function(files, used) {
   found <- unlist(lapply(files, page_data), recursive = FALSE)
   if (!length(found)) return(NULL)
@@ -82,7 +85,7 @@ data_chunk <- function(files, used) {
   }
   if (!length(out)) out <- found[[1]]$whole
   out <- c(out, made_data(files, used, have))
-  pk <- c("library(tidyverse)", if (grepl("(?<![\\w.:])(specify|hypothesi[sz]e|generate|calculate|get_confidence_interval|get_ci|get_p_?value|visuali[sz]e|shade_[a-z_]+|rep_(slice_)?sample[a-z_]*|observe|t_test|t_stat|chisq_test)\\(", used, perl = TRUE)) "library(infer)", if (any(grepl("clean_names\\(", out))) "library(janitor)", if (grepl("(?<![\\w.:])(tidy|augment|glance)\\(", used, perl = TRUE)) "library(broom)")
+  pk <- packages_for(used, out)
   paste(c(pk, "", out), collapse = "\n")
 }
 # its QR code is named after the id of the chapter's heading, which is how print-book.lua finds it
@@ -157,12 +160,26 @@ chapter_code <- function(name, title, files) {
   links <- if (any(keep)) c("<ul>", sprintf("<li><a href=\"%s\">%s</a>%s</li>", esc(url[keep]), esc(txt[keep]), ifelse(nzchar(said[keep]), sprintf("<br><span class=\"said\">%s</span>", esc(said[keep])), "")), "</ul>")
   heads <- vapply(ch, function(k) gsub("`", "", k$head), ""); part <- cumsum(c(TRUE, heads[-1] != heads[-length(heads)]))          # one heading for chunks that follow each other
   block <- function(code) sprintf("<div class=\"code\"><button type=\"button\" aria-label=\"Copy the code\"></button><pre><code>%s</code></pre></div>", esc(gsub("^\n+|\n+$", "", code)))
+  shown_apart <- vapply(split(ch, part), function(g) !is.null(.pipeline(g[[1]]$file)) && nzchar(g[[1]]$file), TRUE)      # the pipeline has a place of its own on the page
   body <- vapply(split(ch, part), function(g) paste0(sprintf("<h3>%s</h3>\n", esc(gsub("`", "", g[[1]]$head))), paste(vapply(g, function(k) block(k$code), ""), collapse = "\n")), "")
   address <- qr_address(code_qr(name)); dir.create("code", showWarnings = FALSE)
   rule <- function(h) paste0("\n# ", h, " ", strrep("-", max(4, 70 - nchar(h))), "\n")                                             # the same code as one R script
   writeLines(c(sprintf("# Applied Biostatistics, Chapter %s: code and data\n# %s", title, address),
     vapply(split(ch, part), function(g) paste0(rule(gsub("`", "", g[[1]]$head)), "\n", paste(vapply(g, function(k) gsub("^\n+|\n+$", "", k$code), ""), collapse = "\n\n")), "")), sprintf("code/%s.R", name))
-  list(load = if (!is.null(load)) block(load), code = if (!is.null(load)) body[-1] else body, links = links)
+  if (!is.null(load)) { body <- body[-1]; shown_apart <- shown_apart[-1] }
+  list(load = if (!is.null(load)) block(load), code = body[!shown_apart], links = links)
+}
+# The section that gathers the chapter's R code (`pipelines:` in figures.yml): its words, and all of its code in one piece that runs by itself
+pipeline <- function(files) {
+  f <- Filter(function(f) !is.null(.pipeline(f)), files); if (!length(f)) return(NULL)
+  p <- .pipeline(f); x <- read(f); top <- grep("^#{1,2} ", x)[1]; k <- key_chunks(f, "all"); heads <- vapply(k, function(z) if (z$at < c(grep("^#{2,4} ", x)[grep("^#{2,4} ", x) > top], length(x))[1]) "Load packages and data" else gsub("[`*]", "", z$head), "")
+  title <- trimws(sub("\\{.*", "", sub("^#+ +([0-9.]+ )?", "", x[top]))); part <- cumsum(c(TRUE, heads[-1] != heads[-length(heads)])); one <- length(unique(part)) == 1
+  code <- paste(vapply(split(k, part), function(g) paste(c(if (!one) paste("#", heads[match(g[[1]]$at, vapply(k, `[[`, 0, "at"))]), vapply(g, function(z) z$code, "")), collapse = "\n\n"), ""), collapse = "\n\n\n")
+  need <- Filter(function(l) { at <- regexpr(l, code, fixed = TRUE); l %in% packages_for(if (at > 0) substr(code, 1, at - 1) else code) }, packages_for(code))      # not loaded before they are used
+  if (grepl("(?m)^library\\((tidyverse|dplyr)\\)", code, perl = TRUE)) need <- setdiff(need, "library(tidyverse)")
+  start <- "# Load packages and data\n\n"; code <- if (startsWith(code, start)) paste0(start, paste(c(need, substring(code, nchar(start) + 1)), collapse = "\n")) else paste(c(need, if (length(need)) "", code), collapse = "\n")
+  code <- strsplit(code, "\n")[[1]]; code <- code[!(grepl("^library\\(", code) & duplicated(sub("\\).*", "", code)))]      # each package once
+  list(name = p$name, file = f, title = title, words = from_here(sub("^#{1,6} +(.*?)\\s*(\\{[^}]*\\})?\\s*$", "**\\1**", .pipeline_words(x[-seq_len(top)], p), perl = TRUE), f), code = gsub("\n{4,}", "\n\n\n", paste(code, collapse = "\n")))
 }
 # a chapter's files in print order, then any script section
 order_files <- function(p) {
@@ -244,7 +261,7 @@ here_link <- function(u) if (startsWith(u, site)) paste0("../", substring(u, nch
 .names <- function() utils::read.delim("print/qr/names.tsv", header = FALSE, colClasses = "character", quote = "", col.names = c("slug", "name"))
 .links <- function() { l <- strsplit(read("print/qr/links.tsv"), "\t"); l <- l[lengths(l) >= 3]; l <- l[!duplicated(vapply(l, `[`, "", 1), fromLast = TRUE)]; stats::setNames(l, vapply(l, `[`, "", 1)) }
 page_items <- function() {
-  n <- .names(); l <- .links(); n <- n[n$slug %in% names(l) & !grepl("^(code|practice)-", n$slug), ]
+  n <- .names(); l <- .links(); n <- n[n$slug %in% names(l) & !grepl("^(code|practice|pipeline)-", n$slug), ]
   run <- yaml::read_yaml("print/run-boxes.yml"); web <- .figs$`web-only`
   lapply(seq_len(nrow(n)), function(i) {
     slug <- n$slug[i]; target <- l[[slug]][2]; kind <- sub("-.*", "", slug); r <- Filter(function(b) b$qr == slug, run); w <- Filter(function(b) b$name == slug, web)
@@ -269,11 +286,12 @@ chapter_pages <- function() {
     if (!is.null(t) && is.null(s) && is.null(t$caption)) message("PAGE CHECK: ", ch$name, " has no ", c(t$picture, t$video)[1], " (print/chapter-pages.yml)")
     x <- paste(unlist(lapply(ch$all, read)), collapse = "\n")
     c(ch, list(top = t, shown = s, cap = if (is.null(t)) "" else paste(c(if (!is.null(t$context)) paste0("**", t$context, "**"), if (!is.null(t$caption)) t$caption else if (!is.null(s)) from_here(s$cap, s$file)), collapse = " "), items = Filter(function(i) i$chapter == ch$name, items),
-      sets = Filter(function(d) any(vapply(c(d$url, unlist(d$also)), grepl, TRUE, x = x, fixed = TRUE)), sets), resources = resources(ch$all), code = chapter_code(ch$name, ch$title, ch$files)))
+      sets = Filter(function(d) any(vapply(c(d$url, unlist(d$also)), grepl, TRUE, x = x, fixed = TRUE)), sets), resources = resources(ch$all), code = chapter_code(ch$name, ch$title, ch$files), pipe = pipeline(ch$files)))
   })
   # everything written in Markdown, turned into HTML together
-  words <- to_html(c(lapply(pages, `[[`, "cap"), lapply(pages, `[[`, "resources"), lapply(items, function(i) from_here(i$text$cap, i$text$file)), lapply(items, function(i) gsub("\\[([^]]*)\\]\\([^)]*\\)", "\\1", i$text$head))))
-  n <- length(pages); k <- length(items); for (i in seq_len(n)) { pages[[i]]$cap <- one_line(words[i]); pages[[i]]$resources <- words[n + i] }
+  words <- to_html(c(lapply(pages, `[[`, "cap"), lapply(pages, `[[`, "resources"), lapply(items, function(i) from_here(i$text$cap, i$text$file)), lapply(items, function(i) gsub("\\[([^]]*)\\]\\([^)]*\\)", "\\1", i$text$head)), lapply(pages, function(p) p$pipe$words)))
+  n <- length(pages); k <- length(items); for (i in seq_len(n)) if (!is.null(pages[[i]]$pipe)) pages[[i]]$pipe$words <- words[2 * n + 2 * k + i]
+  for (i in seq_len(n)) { pages[[i]]$cap <- one_line(words[i]); pages[[i]]$resources <- words[n + i] }
   caps <- stats::setNames(one_line(words[2 * n + seq_len(k)]), vapply(items, `[[`, "", "name")); heads <- stats::setNames(one_line(words[2 * n + k + seq_len(k)]), names(caps))
 
   figure <- function(id, media, cap, class = "") paste0("<figure", if (nzchar(id)) sprintf(" id=\"%s\"", id), if (nzchar(class)) sprintf(" class=\"%s\"", class), ">\n", media, if (nzchar(cap)) sprintf("\n<figcaption>%s</figcaption>", cap), "\n</figure>")
@@ -296,7 +314,9 @@ chapter_pages <- function() {
     practice <- questions(p$all)
     data <- c(vapply(p$sets, function(d) sprintf("<div class=\"set\" data-file=\"%s\"><b>%s</b></div>", d$name, esc(d$title)), ""), p$code$load,
       sprintf("<p class=\"get\"><b>The chapter&rsquo;s R code:</b> <a href=\"%s.R\" download>Download %s.R</a></p>", p$name, p$name), if (length(p$code$code)) c("<details class=\"all-code\"><summary>Look at the code</summary>", p$code$code, "</details>"))
-    part <- list(data = c("Data and code", data), watch = c("Animations and videos", vapply(w[!same], watch, "")), try = c("Try it", vapply(Filter(function(i) !i$kind %in% WATCH, p$items), try, "")),
+    part <- list(data = c("Data and code", data),
+      pipeline = if (!is.null(p$pipe)) c(esc(p$pipe$title), p$pipe$words, sprintf("<p class=\"get\"><a href=\"../%s\">Read this section in the book</a>, with its results</p>", sub("\\.qmd$", ".html", p$pipe$file)), sprintf("<div class=\"code\"><button type=\"button\" aria-label=\"Copy the code\"></button><pre><code>%s</code></pre></div>", esc(p$pipe$code))),
+      watch = c("Animations and videos", vapply(w[!same], watch, "")), try = c("Try it", vapply(Filter(function(i) !i$kind %in% WATCH, p$items), try, "")),
       resources = c("Resources", p$resources[nzchar(p$resources)], if (length(p$code$links)) c("<details><summary>Every link in the chapter</summary>", p$code$links, "</details>")),
       questions = c("Practice questions", if (!is.null(practice)) sprintf("<p><a class=\"button\" href=\"%s\">Answer them in the book</a></p>", practice)))
     part <- part[lengths(part) > 1]
@@ -306,6 +326,7 @@ chapter_pages <- function() {
     html <- template; for (v in list(c("{title}", esc(p$title)), c("{name}", p$name), c("{address}", sub("^https://", "", qr_address(code_qr(p$name)))), c("{jump}", jump), c("{body}", paste(body, collapse = "\n")))) html <- vapply(strsplit(paste0(html, " "), v[1], fixed = TRUE), function(z) sub(" $", "", paste(z, collapse = v[2])), "")
     writeLines(html, sprintf("code/%s.html", p$name), useBytes = TRUE)
     for (i in p$items) where[i$slug] <- sprintf("%scode/%s.html#%s", site, p$name, i$name)
+    if (!is.null(p$pipe)) where[p$pipe$name] <- sprintf("%scode/%s.html#pipeline", site, p$name)
   }
   where                                                          # QR code -> its place on the chapter's page
 }

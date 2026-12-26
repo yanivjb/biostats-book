@@ -65,6 +65,8 @@ glimpse(iris)
 iris <- clean_names(iris)
 glimpse(iris)
 
+# Cleaning column names -------------------------------------------------
+
 library(dplyr)
 library(readr)
 

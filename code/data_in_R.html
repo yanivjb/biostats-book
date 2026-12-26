@@ -4,7 +4,7 @@
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
 <header><h1>4. Data in R</h1>
 <p class="get"><a href="../book_sections/data_in_R.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/dat1</p>
-<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#pipeline">Data in R: Script</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
 <figure class="lead">
 <img src="../figs/intro_to_r/data_in_R/pretty_stressed_clarkia.png" alt="A close-up photograph of a vibrant pink Clarkia xantiana flower with delicate, deeply lobed petals. The petals have a soft gradient, fading from a rich pink at the center to a lighter shade towards the edges. The reproductive structures—dark purple stamens with pollen-covered anthers and a protruding stigma—are prominently visible. The background is softly blurred, showing additional flowers and green stems in what appears to be a greenhouse or controlled growth environment." width="1372" height="1244">
@@ -125,7 +125,16 @@ ril_data |&gt;
 <h3>Pay attention to two choices I made above.</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(conflicted)
 conflicts_prefer(dplyr::filter)</code></pre></div>
-<h3>Reproducible script</h3>
+</details>
+</section>
+<section id="pipeline">
+<h2>Data in R: Script</h2>
+<p><strong>The past two chapters have introduced the basic function and workflow for preparing to analyze your data in R.</strong> Below I provide an example script for this process. Remember that:</p>
+<ul>
+<li><p>Your script should not simply include all the code that you wrote along your journey. Rather, your script is what is needed for someone else to generate your results and understand how you got there. For example, I used the <code>glimpse()</code> function to look into the data. I also had numerous versions of wrong code and false starts etc. While it is useful for you (as learners) to understand that such additional code and false starts are common, it is not needed to recreate my final product.</p></li>
+<li><p>Reproducibility requires a reliable file structure. I cheated by reading data from the web. If your data reside on your computer be sure to include a .zip file with the R script, the data and an R project that will work on a naive computer.</p></li>
+</ul>
+<p class="get"><a href="../book_sections/data_in_R/dealing_w_data_script.html">Read this section in the book</a>, with its results</p>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Yaniv Brandvain
 # Feb 21 2026
 # Goal to load, and clean Clarkia data for analysis
@@ -185,7 +194,6 @@ final_plot &lt;- ggplot(ril_data, aes(x = has_hyb, fill = visited))+
         axis.title.x    = element_blank(),
         # we will learn this later in the book
         legend.title    = element_blank())</code></pre></div>
-</details>
 </section>
 <section id="try">
 <h2>Try it</h2>

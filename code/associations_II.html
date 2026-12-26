@@ -4,7 +4,7 @@
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
 <header><h1>7. Associations: Part II</h1>
 <p class="get"><a href="../book_sections/associations_II.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/asc5</p>
-<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#watch">Animations and videos</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#pipeline">Associations II: Script</a> <a href="#watch">Animations and videos</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
 <figure class="lead">
 <img src="https://imgs.xkcd.com/comics/cohort_and_age_effects_2x.png" alt="An xkcd cartoon shows a person looking at a chart titled &quot;Tonight: Are Millennials Killing the Joint Replacement Industry?&quot; The chart labeled “Operation rate per 100,000” compares knee and hip replacement rates: Baby Boomers have very high rates (720 knee, 390 hip), while Millennials have extremely low rates (1 knee, 3 hip). A caption at the bottom reads, &quot;Stats dept peeve: People mixing up cohort effects and age effects,&quot; highlighting that the difference is likely due to Millennials being younger rather than a generational preference against joint replacement.">
@@ -118,8 +118,15 @@ gc_rils |&gt;
   summarise(r = cov(log10_petal_area_mm, prop_hybrid) /
               ## -- Divide by product of standard deviations -- ##
                    (sd(log10_petal_area_mm) * sd(prop_hybrid)))</code></pre></div>
-<h3>Two categorical variables</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyr) # for "uncount"
+</details>
+</section>
+<section id="pipeline">
+<h2>Associations II: Script</h2>
+<p>Here’s a brief rundown of the key functions and pipelines used in this chapter.</p>
+<p class="get"><a href="../book_sections/associations/associationsII_script.html">Read this section in the book</a>, with its results</p>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Two categorical variables
+
+library(tidyr) # for "uncount"
 library(dplyr)
 library(janitor)
 library(ggplot2)
@@ -129,25 +136,28 @@ titanic_first_class_adults &lt;- Titanic["1st",,,]  |&gt;
     filter(Age == "Adult")                       |&gt; 
     select(-Age)                                 |&gt;
     uncount(weights = Freq)                      |&gt;
-  slice_sample(prop = 1)</code></pre></div>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>titanic_first_class_adults                                      |&gt;
+  slice_sample(prop = 1)
+
+titanic_first_class_adults                                      |&gt;
   # turn sex and survival into new, logical columns
   mutate(   female     = Sex == "Female",
          lived = Survived == "Yes") |&gt;
   summarise(sample_cov = cov(female, lived),
-            sample_cor = cor(female, lived))</code></pre></div>
-<h3>Two continuous variables</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(readr)
+            sample_cor = cor(female, lived))
+
+
+# Two continuous variables
+
+library(readr)
 ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data &lt;- readr::read_csv(ril_link) 
 
 pink_sr_rils &lt;- ril_data |&gt;
     dplyr::filter(location == "SR",  petal_color == "pink", 
                   !is.na(petal_area_mm), !is.na(mean_visits)) |&gt;
-    rename(visits = mean_visits)</code></pre></div>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(effectsize)
-library(ggplot2)
-library(dplyr)
+    rename(visits = mean_visits)
+
+library(effectsize)
 
 # Make a plot
 pink_sr_rils |&gt;
@@ -159,7 +169,6 @@ pink_sr_rils |&gt;
 pink_sr_rils |&gt; 
     summarise(cov_petal_area_visited = cov(petal_area_mm, visits),
               cor_petal_area_visited = cor(petal_area_mm, visits))</code></pre></div>
-</details>
 </section>
 <section id="watch">
 <h2>Animations and videos</h2>

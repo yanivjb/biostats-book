@@ -386,7 +386,7 @@ place_qr = function(blocks)
   local out, next_qr = pandoc.List(), nil
   local function ends_section(k)                       -- nothing but empty cells between here and the next heading
     for j = k + 1, #flat do
-      if flat[j].t == "Header" or (flat[j].t == "RawBlock" and (flat[j].text:match("#heading%(") or flat[j].text:match("^#note") or flat[j].text:match("^#pointer"))) then return true end
+      if flat[j].t == "Header" or (flat[j].t == "RawBlock" and (flat[j].text:match("quarto%-file%-metadata") or flat[j].text:match("#heading%(") or flat[j].text:match("^#note") or flat[j].text:match("^#pointer"))) then return true end
       local empty = flat[j].t == "Div" and pandoc.utils.stringify(flat[j]) == "" and not has_image(flat[j])
       if empty then flat[j]:walk({CodeBlock = function() empty = false end, RawBlock = function() empty = false end, Table = function() empty = false end}) end
       if not empty then return false end
@@ -404,7 +404,7 @@ place_qr = function(blocks)
         out:remove(#out); out:extend({typ("#caption-qr(" .. qr_info(b) .. ")["), prev, typ("]")})
       elseif b.classes:includes("qr-code") then
         out:remove(#out); out:extend({typ("#beside-qr(" .. qr_info(b) .. ")["), prev, typ("]")})
-      elseif prev and (prev.t == "Para" or (prev.t == "BulletList" and ends_section(k))) and not b.classes:includes("qr-next") then
+      elseif prev and (prev.t == "Para" or ((prev.t == "BulletList" or prev.t == "OrderedList") and ends_section(k))) and not b.classes:includes("qr-next") then
         out:remove(#out); out:extend({typ("#beside-qr(" .. qr_info(b) .. ")["), prev, typ("]")})
       elseif prev and prev.t == "Div" and ends_section(k) and #pandoc.utils.stringify(prev) == 0 and not has_image(prev) then
         out:remove(#out); out:extend({typ("#beside-qr(" .. qr_info(b) .. ")["), prev, typ("]")})

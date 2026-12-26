@@ -61,6 +61,8 @@ a page. The print build prints `NUMBER CHECK:` if a web number and a print numbe
 - Diagnostic plots: `.diagnostics(model)` and `.leverage_plot(model)` in `print/_figures.R` stand in for `autoplot(model)` and `plot(model)`.
 - Chapter summaries print without their glossary (the whole one is at the back), R functions and R packages: `SECTION_DROP`
   in `print/print-book.lua`. The website keeps them.
+- `pipelines:` in figures.yml: sections that gather a chapter's R code in one place (seven, in chapters 4 to 7 and 18 to 20). Print keeps
+  the opening words and a QR code. The code opens the chapter's online page at the whole script. The website's chapters keep these sections as they are.
 - `wording:` in figures.yml: phrases that only make sense on the web page ("see margin") and what print says instead.
   The chapters keep their own words.
 - `qr-instead:` in figures.yml: videos used as a figure, which print as a QR code with the figure's number under it. `leave-out:` skips a folded box.
@@ -81,7 +83,7 @@ chapter's opening page counts as 12.0. `assets/label-numbers.lua` works them out
 - The build prints `NUMBER CHECK:` if something has a label but no number.
 
 ## QR codes
-Each code is drawn as a stamp (`print/_stamp_qr.R`) that says what it opens (Digital resources, Run it, Watch, Listen, Try it, Practice, Answer)
+Each code is drawn as a stamp (`print/_stamp_qr.R`) that says what it opens (Digital resources, R code, Run it, Watch, Listen, Try it, Practice, Answer)
 and shows its short name. It points to `q/<name>/` on the book's website, which forwards to the page. So a printed code never goes
 out of date: to change where one leads, change its target and rebuild.
 
@@ -90,7 +92,8 @@ out of date: to change where one leads, change its target and rebuild.
 - `q/`, `code/` and `run/` are published with the web book (`resources:` in `_quarto-web.yml`). Commit them after a build:
   - `q/`: the forwarding pages, made by `print/postrender.R`
   - `code/`: each chapter's online page and its code as one R file, made by `print/chapter_pages.R` from the chapter itself: a picture
-    or video, the data and code, animations and videos, things to try, resources, and a link to the practice questions.
+    or video, the data and code, the section that gathers the R code (if it has one), animations and videos, things to try, resources,
+    and a link to the practice questions.
     `print/chapter-pages.yml` picks the picture or video at the top, and `print/scripts.yml` lists what the R file
     needs to run from top to bottom: code that gets a # in front (an error made on purpose, a pattern to fill in), and pages
     that make a table their own way; nothing else is chosen by hand

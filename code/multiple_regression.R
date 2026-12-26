@@ -286,8 +286,6 @@ emmeans(full_model, ~ species) |>
 
 model_parameters(full_model)
 
-# Ignore these p-values -------------------------------------------------
-
 estimate_means(full_model, by="sex")
 
 estimate_means(full_model, by="species")
