@@ -58,13 +58,13 @@ body.quarto-dark {
 #quarto-document-content hr:is(:first-child, :last-child),
 #quarto-document-content hr:has(+ hr, + section, + h2, + h3, + .motivation),
 #quarto-document-content .motivation + hr,
-#quarto-document-content :is(.motivation, hr) + [style*="0.85em"] + hr,
-#quarto-document-content hr:has(+ [style*="0.85em"]) { display: none; }
+#quarto-document-content :is(.motivation, hr) + div[style*="0.85em"] + hr,
+#quarto-document-content hr:has(+ div[style*="0.85em"]) { display: none; }
 
 /* ---- 3. Watch / Listen ---- */
-#quarto-document-content [style*="0.85em"] { margin: 0 0 1.4rem !important; }
-#quarto-document-content [style*="0.85em"] ~ section:first-of-type > h2 { margin-top: 1.6rem; }
-#quarto-document-content [style*="0.85em"] p { font-family: var(--book-ui); color: var(--book-soft); margin: 0; }
+#quarto-document-content div[style*="0.85em"] { margin: 0 0 1.4rem !important; }
+#quarto-document-content div[style*="0.85em"] ~ section:first-of-type > h2 { margin-top: 1.6rem; }
+#quarto-document-content div[style*="0.85em"] p { font-family: var(--book-ui); color: var(--book-soft); margin: 0; }
 
 /* ---- 4. Boxes: see assets/sticky-notes.css ---- */
 
@@ -115,9 +115,12 @@ body.quarto-dark #quarto-document-content table.dataTable :is(th, td, tr) { colo
 body.quarto-dark .dataTables_wrapper :is(select, input) { color: #e6e9ed; background: #2d3135; }
 .webex-select, input.webex-solveme { color: #22272e; }
 
-/* videos, web apps and long equations never push the page wider than the screen */
+/* videos and web apps never push the page wider than the screen */
 #quarto-document-content iframe { max-width: 100%; }
-#quarto-document-content mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .2em; }
+
+/* ---- Equations ---- typeface, size and line breaks: assets/math.html */
+#quarto-document-content mjx-container[display="true"] { max-width: 100%; margin-block: .35em; padding-block: .2em; overflow-x: auto; overflow-y: hidden; }   /* one that is still too wide scrolls */
+.keep-together, mjx-container.whole[jax] mjx-break { white-space: nowrap; }   /* "(" and the equation after it; a short equation */
 
 /* ---- Quotes ---- */
 body .blockquote, #quarto-document-content blockquote { color: inherit !important; font-family: var(--book-text) !important; font-size: 1.05em !important; border-left: 3px solid var(--book-line); padding-left: 1.1rem; margin-left: .2rem; }

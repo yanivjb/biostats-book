@@ -1,0 +1,15 @@
+<!-- How equations are drawn: in the typeface of the print book, at the size of the words around them, and on two lines when one is too short. -->
+<script>
+window.MathJax = {
+  output: { font: "mathjax-stix2", displayOverflow: "linebreak", linebreaks: { lineleading: 0.4 } },
+  chtml: { matchFontHeight: false },
+  startup: {
+    pageReady: () => MathJax.startup.defaultPageReady().then(() => {
+      // a short equation in a sentence, like "α = 0.05", is not split over two lines
+      document.querySelectorAll("mjx-container:not([display])").forEach((equation) => {
+        if (equation.querySelectorAll("mjx-c").length <= 24 && !equation.closest("td")) equation.classList.add("whole");
+      });
+    })
+  }
+};
+</script>

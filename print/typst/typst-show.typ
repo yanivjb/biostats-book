@@ -20,6 +20,9 @@
 // an equation wider than the page is set smaller
 #show math.equation.where(block: true): it => layout(size => { let w = measure(it).width; if w > size.width { align(center, scale(calc.max(62%, size.width / w * 100%), reflow: true, it)) } else { it } })
 #set math.equation(numbering: none)                       // as on the web: only a labelled equation gets a number
+#show math.attach.where(base: $$Y$$.body): it => {        // Y with its i: the typeface leaves a gap between them
+  if it.fields().at("b", default: none) == $$i$$.body and it.fields().at("t", default: none) == none { math.attach(it.base, b: $$#h(-0.2em) i$$) } else { it }
+}
 #let plain = body => { set par(justify: false, first-line-indent: 0pt); body }
 
 // headings: a section starts under a full-width rule; two quieter levels below it

@@ -224,7 +224,7 @@ $$
 `r coefs[[3]]` \times \text{ASD}
 $$
 
-For example, we can find the predicted proportion of hybrid seed for RILs with a petal area of 50 or 100 mm^2 and an ASD of 1 or 2 mm as follows:
+For example, we can find the predicted proportion of hybrid seed for RILs with a petal area of 50 or 100 mm^2^ and an ASD of 1 or 2 mm as follows:
 
 | | **ASD = 1**<br>add $`r coefs[[3]]` \times 1 = `r coefs[[3]] * 1`$ | **ASD = 2**<br>add $`r coefs[[3]]` \times 2 = `r coefs[[3]] * 2`$ |
 |:----------------------------------------------------------------------------------|:---------------------------------:|:---------------------------------:|
@@ -274,19 +274,21 @@ $$
 In our case:
 
 $$
-\hat{Y}_i =
+\begin{aligned}
+\hat{Y}_i &=
 `r coefs_three[[1]]` +
 `r coefs_three[[2]]` \times \text{petal area}+
-`r coefs_three[[3]]` \times \text{ASD}
-`r pm(coefs_three[[4]])`
+`r coefs_three[[3]]` \times \text{ASD} \\
+&\quad `r pm(coefs_three[[4]])`
 \times
 \begin{cases}
 0, & \text{if petal color is pink} \\
 1, & \text{if petal color is white}
 \end{cases}
+\end{aligned}
 $$
 
-The petal-color term is zero for a pink-petaled RIL and `r coefs_three[[4]]` for a white-petaled RIL. For example, the expected proportion of hybrid seed for a white-petaled RIL with a petal area of 50 mm^2 and an ASD of 1 mm is:
+The petal-color term is zero for a pink-petaled RIL and `r coefs_three[[4]]` for a white-petaled RIL. For example, the expected proportion of hybrid seed for a white-petaled RIL with a petal area of 50 mm^2^ and an ASD of 1 mm is:
 
 $$
 \begin{aligned}

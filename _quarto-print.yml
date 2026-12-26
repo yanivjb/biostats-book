@@ -171,6 +171,7 @@ reference-section-title: References
 execute:
   freeze: auto
 filters:
+  - assets/math.lua           # small fixes to how equations look
   - assets/glossary.lua       # before print-book.lua: it fills in the glossaries
   - print/print-book.lua
 format:

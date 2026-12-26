@@ -60,7 +60,6 @@ Linear models predict (or "model") each response value by starting with an inter
 
 - **In a two-sample t-test,** each individual starts with the reference group mean, represented by the intercept ($a$). We then add the difference between group means ($b_1$) for individuals in the non-reference group. For individuals in the reference group, the indicator variable equals 0, so we add nothing (@eq-indicator-means).
 
-::: aside 
 $$
 \hat{y}_i =
 \begin{cases}
@@ -68,12 +67,9 @@ a + 1 \times b_1 = a + b_1, & \text{if } x_i = 1 \text{ (non-ref. group)} \\
 a + 0 \times b_1 = a, & \text{if } x_i = 0 \text{ (ref. group)}
 \end{cases}
 $$ {#eq-indicator-means}
-:::
 
 
 - **In a one-way ANOVA (with three groups),** each individual starts with the reference group mean, represented by the intercept ($a$). We then add the appropriate difference between group means for individuals in each non-reference group. For individuals in the reference group, all indicator variables equal 0, so we add nothing (@eq-anova-indicator-means).
-
-::: aside 
 
 $$
 \hat{y}_i =
@@ -83,17 +79,13 @@ a + 1 \times b_1 + 0 \times b_2 = a + b_1, & \text{if } x_i = 1 \text{ (group 1)
 a + 0 \times b_1 + 1 \times b_2 = a + b_2, & \text{if } x_i = 2 \text{ ( group 2)}
 \end{cases}
 $$ {#eq-anova-indicator-means}
-:::
 
 - **In a linear regression,** each individual starts with the intercept ($a$), corresponding to the value of $Y$ predicted by the model when $X$ equals zero. We then add the product of the individual's value of the explanatory variable ($X_i$) and the slope ($b$) to find an individual's predicted value for the response variable  (@eq-linear-regression).
 
 
-::: aside 
-
 $$
 \hat{Y}_i = a + X_i \times b
 $$ {#eq-linear-regression}
-:::
 
 In all linear models, the residual ($e_i$) is the difference between an individual's observed and predicted  value. 
 
