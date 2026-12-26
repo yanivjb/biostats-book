@@ -200,7 +200,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 main:has(#glossary-search) :is(h2, section, .glossary-entry) { scroll-margin-top: 5rem; }          /* a link to a word lands below the box */
 @media print { .glossary-word, .glossary-word.first { text-decoration: none; } #glossary-search { display: none; } }
 
-/* ---- 10. Phones ---- */
+/* ---- 10. Phones and tablets ---- */
+/* nothing wider than the screen: long code and web addresses go on to the next line, a wide demo slides inside its own frame */
+@media (max-width: 991px) {
+  #quarto-document-content { overflow-wrap: break-word; }
+  #quarto-document-content :not(pre) > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .attenuation-demo, .yerr2-demo { overflow-x: auto; }
+}
 @media (max-width: 767px) {
   #quarto-document-content h1.title { font-size: 1.8rem; }
   #quarto-document-content h2 { font-size: 1.42rem; margin-top: 2.1rem; }
