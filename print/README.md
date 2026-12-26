@@ -59,6 +59,8 @@ a page. The print build prints `NUMBER CHECK:` if a web number and a print numbe
   The other keys an entry can have are explained at the top of that file.
 - Tables: `print/_tables.R` prints `kable()`, `gt()` and `datatable()` as plain book tables, in both books.
 - Diagnostic plots: `.diagnostics(model)` and `.leverage_plot(model)` in `print/_figures.R` stand in for `autoplot(model)` and `plot(model)`.
+- Chapter summaries print without their glossary (the whole one is at the back), R functions and R packages: `SECTION_DROP`
+  in `print/print-book.lua`. The website keeps them.
 - `wording:` in figures.yml: phrases that only make sense on the web page ("see margin") and what print says instead.
   The chapters keep their own words.
 - `qr-instead:` in figures.yml: videos used as a figure, which print as a QR code with the figure's number under it. `leave-out:` skips a folded box.

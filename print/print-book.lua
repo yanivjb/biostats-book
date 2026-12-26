@@ -1,7 +1,8 @@
 -- Print edition (main book). Runs only with --profile print.
 -- 1. Turns the web "sticky note" boxes into coloured boxes in the PDF.
 -- 2. Removes web-only material: practice questions (they move to the activity
---    book), chatbot tutors, "alternative formats" lines, games embeds.
+--    book), chatbot tutors, "alternative formats" lines, games embeds. Chapter
+--    summaries also lose their glossary (it is at the back), R functions and R packages.
 -- 3. Removes emoji (print fonts lack them) and references to figures that are
 --    dropped from print (listed in print/figures.yml).
 -- 4. Numbers figures, tables and equations as on the website (assets/label-numbers.lua). Where print has
@@ -326,8 +327,9 @@ function main.Cite(el)
   if name and number(id) then return pandoc.RawInline("typst", "#link(<" .. id .. ">)[" .. name .. "~" .. number(id) .. "]") end
 end
 
--- drop whole sections that are web-only: chatbot tutor, games, practice questions
-local SECTION_DROP = {"chatbot", "[_%-]games$", "practice[_%-]questions", "additional[_%-]resources", "^another%-xkcd"}
+-- drop whole sections that are web-only: chatbot tutor, games, practice questions, and the lists that end a chapter summary
+local SECTION_DROP = {"chatbot", "[_%-]games$", "practice[_%-]questions", "additional[_%-]resources", "^another%-xkcd",
+  "glossary[_%-]of[_%-]terms", "key%-r%-functions", "new_r_functions", "r[_%-]packages[_%-]introduced"}
 local function numbered(h, extra)
   local inner = pandoc.write(pandoc.Pandoc({pandoc.Plain(h.content)}), "typst"):gsub("%s+$", "")
   return pandoc.RawBlock("typst", (extra or "") .. "#heading(level: " .. h.level .. ")[" .. inner .. "] <" .. h.identifier .. ">")
@@ -607,6 +609,14 @@ function main.Pandoc(doc)
     end
     if not skipping then blocks:insert(raw or b) end
   end
+  local summary = {}
+  for i, h in ipairs(blocks) do                                              -- "Chapter summary" is no use as a subheading when nothing else is left in the section
+    if h.t == "Header" and pandoc.utils.stringify(h.content) == "Chapter summary" then
+      local j = i + 1
+      while blocks[j] and not (blocks[j].t == "Header" and blocks[j].level <= h.level) and not (blocks[j].t == "RawBlock" and blocks[j].text:match("#heading%(")) do j = j + 1 end
+      if not (blocks[j] and blocks[j].t == "Header" and blocks[j].level == h.level) then blocks[i] = T("#metadata(none) <" .. h.identifier .. ">"); summary[blocks[i].text] = true end
+    end
+  end
   for i, b in ipairs(blocks) do
     if b.t == "Plain" then blocks[i] = pandoc.Para(b.content) end            -- text wrapped in <article> is a paragraph too
     if b.t == "Div" and b.classes:includes("in-place") then blocks[i] = pandoc.Div({typ("#in-place["), b, typ("]")}) end
@@ -614,6 +624,15 @@ function main.Pandoc(doc)
   blocks = blocks:filter(function(b) return not (b.t == "Para" and pandoc.utils.stringify(b):match("^%s*%.?%s*$") and not has(b, "Image")) end)       -- what a "show" button leaves behind
   blocks = place_qr(one_pointer(blocks))
   blocks = keep_together(blocks)
+  for i, b in ipairs(blocks) do                                              -- a chapter's summary stays on one page
+    if b.t == "RawBlock" and summary[b.text] then
+      for j = i + 1, #blocks do
+        local t = blocks[j].t == "RawBlock" and blocks[j].text or ""
+        if t:match("^#pointer%[See the Activity") then blocks[i], blocks[j] = T("#keep[\n" .. b.text), T(t .. "\n]"); break end
+        if t:match("#heading%(") then break end
+      end
+    end
+  end
   blocks:insert(pandoc.RawBlock("typst", "#metadata(none) <chapter-end>\n#title-qr.update(none)"))   -- before the references
   blocks = pandoc.Blocks(blocks):walk({Table = function(t)                                       -- a short table stays on one page
     if not t.classes:includes("captioned") and t.colspecs[1][2] then                              -- column widths that fit the longest word and the amount of text
