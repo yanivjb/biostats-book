@@ -1,0 +1,215 @@
+## 8.3 Minimizing Sampling Error {.unnumbered #minimizing_sampling_error}
+
+
+---
+format: html
+webr:
+  packages: ['dplyr', 'readr' ,'ggplot2','tidyr','knitr']
+  autoload-packages: true
+---
+
+
+
+::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
+
+**Motivating Scenario:**
+
+You know that sampling error is unavoidable, and that the standard error tells you how much of it to expect. What can you do to decrease it, and what goes wrong when samples are small?
+
+**Learning Goals: By the end of this section, you should be able to:**  
+
+1.  **Explain how sample size affects sampling error** and the precision of estimates.
+2.  **Describe the "file drawer problem"** and explain why small sample sizes can lead to misleading or overestimated results.
+
+:::
+
+
+---
+
+
+::: {style="font-size: 0.85em; color: #6b7280; margin-top: 0.8em; margin-bottom: 0em;"}
+
+**Alternative formats** (the recording for 8.2 also covers this page): 🎥 [Watch](https://drive.google.com/file/d/1flSBFQDXNo7xd1-_UcOU39iaHN613tsG/view?usp=sharing) &nbsp;·&nbsp; 🎧 [Listen](../../audio/intro_to_stats/sampling/sampling_error.mp3)
+
+:::
+
+--- 
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+library(knitr)
+library(dplyr)
+library(readr)
+library(tidyr)
+library(ggplot2)
+library(palmerpenguins)
+library(tufte)
+source("../../_common.R") 
+source("../../_plot_style.R")
+set.seed(5)
+```
+
+We cannot eliminate [sampling error](#sampling_error), but we can do things to decrease it. Here are two ways we can reduce sampling error:   
+
+1. **Decrease the standard deviation in a sample**. We only have so much control over this, because nature is variable, but more precise measurements,  more homogeneous experimental conditions, and the like can decrease the variability in a sample. 
+
+2. **Increase the sample size**. As the sample size increases, our sample estimate gets closer and closer to the true population parameter. This is known as the law of large numbers.  Remember that changing the sample size will not decrease the variability in our sample, it will simply decrease the expected difference between the sample estimate and the population mean.    
+  
+
+
+**Run the code below to visualize sampling error as the difference between <span style="color:blue">estimates  from our sample</span>, and  true <span style="color:red">parameters from a population</span>.** To explore how sample size ($n$)  influences the extent of sampling error, simply change `sample_size` to a small (e.g. 3) and large (e.g. 30) number and compare the difference between estimates and parameters. It's probably best to do so a small handful of times.  
+
+```{webr-r}
+#| context: setup
+#| label: shared-session
+
+hz_pheno_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_hz_phenotypes.csv"
+
+saw_hz_pop <- read_csv(hz_pheno_link)|> 
+  filter(site == "SAW") |>
+  select(id,subspecies, 
+         node, 
+         protandry = avg_protandry, 
+         herkogamy = avg_herkogamy, 
+         petal_area = avg_petal_area)|>
+  mutate(petal_area = round(petal_area, digits = 2))
+
+parameters <- saw_hz_pop |>
+  mutate(prop_xan = subspecies != "P")|>
+  select(-(1:2))|>
+  summarise_all(mean, na.rm=TRUE)
+
+
+
+makePlot2 <- function(saw_hz_sample, saw_hz_pop, parameters){
+  to_plot <-saw_hz_sample |> pivot_longer(-(1:2))
+  range_of_data <- saw_hz_pop |> pivot_longer(-(1:2))
+
+  ggplot(to_plot, aes(x = value))+
+  geom_histogram(color = "white", bins = 5)+
+  geom_blank(data = range_of_data)+
+  geom_vline(data = pivot_longer(parameters, 1:4),
+             aes(xintercept = value),
+                 linewidth = 3,color = "red",
+             alpha = .4)+
+  geom_vline(data = to_plot |> 
+               group_by(name)|>
+               summarise(value = mean(value,na.rm=TRUE)),
+             aes(xintercept = value),
+             linewidth = 3,color = "blue" ,
+             alpha = .4)+
+    facet_wrap(~name, scales ="free_x")+
+    scale_y_continuous(limits = c(0,sample_size),breaks = seq(0,sample_size,ceiling(sample_size/5)))
+}
+
+
+makeTable2 <- function(saw_hz_sample,parameters){
+  estimates <- saw_hz_sample            |> # estimate
+  mutate(prop_xan = subspecies != "P")|>
+  select(-(1:2))|>
+  summarise_all(mean, na.rm=TRUE)
+# -------------------------------------------------
+# Compare estimates to parameters
+# (I calculated parameters for you)
+  diffs <- abs((estimates - parameters)/parameters)|> 
+    round(digits = 3)
+# -------------------------------------------------
+# Combine & format
+  bind_rows(estimates, parameters, diffs)           |>
+    mutate(measure = c("estimate","param", "diffs"))|>
+    pivot_longer(cols = -measure)                   |>
+    pivot_wider(id_cols = name,names_from = measure)|>
+    kable(digits = 2)
+}
+```
+
+```{webr-r}
+#| label: shared-session
+#| warning: false
+sample_size <- 10 # change this!
+# -------------------------------------------------
+saw_hz_sample <- saw_hz_pop           |> # sample
+ slice_sample(n=sample_size)
+
+makePlot2(saw_hz_sample, saw_hz_pop, parameters)
+makeTable2(saw_hz_sample, parameters)
+```
+
+
+
+## Be Wary of Exceptional Results from Small Samples
+
+
+---
+
+```{r} 
+#| label: fig-smallN
+#| fig.cap: 'Comparing the sampling distribution of chinstrap penguins in samples of size five, thirty, and one hundred. The true population proportion is 0.198. Bars are colored by whether they are likely to be reported (less than 5% or more than 50%), with unremarkable observations in dark green.'
+#| fig-alt: "Three histograms show the sampling distribution of the proportion of Chinstrap penguins from repeated samples of size 5, 30, and 100. A vertical dashed red line marks the true population proportion (about 0.20). With sample size 5, estimates vary widely, ranging from 0 to over 0.6, with many extreme values. With sample size 30, the estimates cluster more tightly around the population value but still show moderate spread. With sample size 100, the distribution is narrow and centered near 0.20. Bars are colored to indicate values that might be \"worth reporting\" (extreme values below 0.05 or above about 0.5, shown in black) versus more typical estimates (shown in green)."
+#| echo: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| fig-height: 3
+library(palmerpenguins)
+library(infer)
+sample_size <- c(5, 30, 100)
+n_samples <- 10000
+penguin_samples_by_n <- lapply(sample_size, function(N) {
+  penguins %>%
+    rep_sample_n(size = N, reps = n_samples) %>%
+    summarise(prop = sum(species == "Chinstrap") / N) %>%
+    mutate(sample_size = N)
+}) %>%
+  bind_rows() %>%
+  mutate(`Worth reporting` = ifelse(prop < .05 | prop > .5, "Yes", "No"))
+
+ggplot(penguin_samples_by_n, aes(x = prop, fill = `Worth reporting`)) +
+  geom_histogram(binwidth = 1/30, color = "white", size = .1) +
+  facet_wrap(~sample_size, labeller = as_labeller(function(n) paste("Samples of", n))) +
+  labs(x = "Proportion Chinstrap", y = "Samples") +
+  scale_x_continuous(breaks = seq(0,1,1/4), labels = c("0","1/4","1/2","3/4","1"))+
+  geom_vline(xintercept = 68/344, color = "red", lty = 2) +
+  annotate(x = 80/344, y = 3500, geom = "text", hjust = 0,
+           label = "Parameter", color = "red") +
+  scale_fill_manual(values = c("forestgreen", "black"))+
+  theme(legend.position = "bottom")
+
+```
+
+---
+
+Because sampling error is most pronounced in small samples, estimates from small samples can easily mislead us. @fig-smallN compares the sampling distributions for the proportion of Chinstrap penguins in samples of size five, thirty, and one hundred. About one-third of samples of size five have exactly zero Chinstrap penguins. Seeing no Chinstrap penguins in such a sample would be unsurprising but could lead to misinterpretation. Imagine the headlines:
+
+> "Chinstrap penguins have disappeared, and may be extinct!..."   </br>  
+>  
+> `r tufte::quote_footer('--- Some unscrupulous newspaper, probably.')`</br>
+
+The very same sampling procedure from that same population (with a sample size of five) could occasionally result in an extreme case where more than half the penguins are Chinstrap penguins (this happens in about 6% of samples of size five). Such a result would yield a quite different headline:
+
+> "Chinstrap penguins on the rise — could they be replacing other penguin species?"   </br>
+>    
+> `r tufte::quote_footer('--- Some unscrupulous newspaper, probably.')`</br>
+
+A sample of size thirty is much less likely to mislead—it will only result in a sample with zero or a majority of Chinstrap penguins about once in a thousand times.
+
+The numbers I provided above are correct and somewhat alarming. But it gets worse—since unremarkable numbers are hardly worth reporting (illustrated by the dark green coloring of unremarkable values in @fig-smallN), we’ll rarely see accurate headlines like this:
+
+> "A survey of penguins shows an unremarkable proportion of three well-studied penguin species..." </br>
+>   
+> `r tufte::quote_footer('--- A responsible, but quite boring newspaper.')`</br> 
+
+
+**In summary -- whenever you see an exceptional claim, be sure to look at the sample size and measures of uncertainty**. For a deeper dive into this issue, check out this optional reading: [The Most Dangerous Equation](https://www.americanscientist.org/article/the-most-dangerous-equation) [@wainer2007].
+
+## Small Samples, Overestimates, & the "File Drawer"  
+
+Let’s say you have a new and exciting idea—maybe a pharmaceutical intervention to cure a deadly cancer. Before you commit to a large-scale study, you might do a small pilot project with a limited sample size. This is a necessary step before getting the funding, permits, and time needed for a bigger study.
+
+- **What if you found an amazing result?** The drug worked even better than you expected! You would likely shout it from the rooftops—issue a press release, etc.
+- **What if you found something subtle?** The drug might have helped, but the result is inconclusive. You might keep working on it, but more likely, you’d move on to a more promising target.
+
+After reading this section, you know that both of these outcomes could happen for two drugs with the exact same effect (see @fig-smallN). This combination of sampling and human nature has the unfortunate consequence that reported results are often biased toward extreme outcomes. 
+
+This issue, known as the **file drawer problem** (because underwhelming results are kept in a drawer somewhere, waiting for a mythical day when we have time to publish them), means that reported results are often overestimated, modest effects are under-reported, and follow-up studies tend to show weaker effects than the original studies. Importantly, this happens even when experiments are performed without bias, and insisting on statistical significance doesn’t solve the problem. It is therefore exceptionally important to report all results—even boring, negative ones.

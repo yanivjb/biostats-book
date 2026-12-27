@@ -29,7 +29,7 @@
   packages: [dplyr, readr, tidyr, conflicted]
 - page: sampling-error
   qr: run-sampling-error
-  in: sampling/sampling_error
+  in: sampling/minimizing_sampling_error
   from: 'Run the code below to visualize sampling error'
   to: 'makePlot2(saw_hz_sample, saw_hz_pop, parameters)'
   setup: true

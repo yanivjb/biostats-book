@@ -582,14 +582,16 @@
   print: skip
   goal: none
   why: Only the website's figure (assets/sampling/sampling_error.html) uses them.
-- in: sampling_error
+
+# ---- 8.3 Minimizing sampling error ----
+- in: minimizing_sampling_error
   find: 'makePlot2 <- function('
   title: Setup for the live box
   print: nothing
   goal: none
   why: Hidden on the web too. The QR code opens the live version, where students can change the sample size.
   qr: {name: run-sampling-error, to: 'run/sampling-error.html', label: Run it yourself}
-- in: sampling_error
+- in: minimizing_sampling_error
   find: 'makeTable2(saw_hz_sample, parameters)'
   title: Estimates and parameters
   print: result
@@ -604,7 +606,7 @@
   columns: {name: Trait, estimate: Estimate, param: Parameter, diffs: Relative difference}
   digits: 2
 
-# ---- 8.4 Non-independence ----
+# ---- 8.5 Non-independence ----
 - in: nonindependence
   find: 'geom_jitter(aes(fill = petal_color), shape = 21, size = 2.4'
   title: Pink flowers at one site, white at another
