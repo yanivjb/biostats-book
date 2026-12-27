@@ -65,30 +65,33 @@ hillsideFigure("fig-sampdist", ({ data, c, plants, clamp, mix, ease, part, fixed
     line(a, y, b, y, INK, 1.2, alpha); for (const [x, s] of [[a, way], [b, -way]]) for (const side of [-1, 1]) line(x, y, x + s * r, y + side * r, INK, 1.2, alpha);
     ["sampling", "error"].forEach((said, i) => words(said, (a + b) / 2, y + size * (1.25 + 1.1 * i), { size, align: "center", alpha, edge: 3 }));
   }
-  function flags(k, up) {                                                        // when we are in a hurry, we only see the flags
-    if (up <= 0) return; const h = (small ? 16 : 26) * ease(Math.min(1, up)), w = small ? 8 : 13;
+  // When we are in a hurry, we only see the flags. They are always the ten of one sample, and they stay up for a moment, also when the picture has to catch up with the reader
+  let last = { since: 0 };
+  function flags(newest, clock, done) {
+    const time = performance.now(); if (newest?.k !== last.k && (done || time - last.since > 150)) last = { k: newest?.k, since: time };
+    if (!last.k) return; const { k } = last, { at, till } = newest || {}, takes = till - at < .3 ? 1e-6 : Math.min(.2, .2 * (till - at));
+    const up = k === newest?.k ? part(clock, at, at + takes) * (1 - part(clock, till - takes, till)) : 1, h = (small ? 16 : 26) * ease(up), w = small ? 8 : 13;
     for (const { X, Y } of samples[k]) { line(X, Y, X, Y - h, "#3d3d3d", small ? 1 : 1.4, up); fill(X + w > FW ? X - w : X, Y - h, w, w * .75, BLUE, up); }
   }
 
   // ---- What is going on at `where` ----
-  // Samples 4 to 50, faster and faster: when each one starts, and how long it takes, in seconds
-  const rush = []; for (let k = 3, at = 0, wait = 1.7; k < FEW; k++, at += wait, wait = Math.max(.12, wait * .78)) rush.push({ k, at, takes: clamp(wait * 1.25, .8, 2.2) });
-  const seconds = [10, rush.at(-1).at + rush.at(-1).takes, 8];
+  // Samples 4 to 50, faster and faster: when each one starts, when its flags make room for the next one's, and how long it takes until its page is in the pile, in seconds
+  const rush = []; for (let k = 3, at = .45, wait = 1.7; k < FEW; k++, at += wait, wait = Math.max(.2, wait * .74)) rush.push({ k, at, till: k < FEW - 1 ? at + wait : 1e9, takes: clamp(wait * 1.25, .7, 2.2) });
+  const seconds = [10, rush.at(-1).at + rush.at(-1).takes + .1, 8];
   // Then up to 500, when we only show some of them
   const count = t => FEW + Math.round((samples.length - FEW) * ease(part(t, .04, .95))), shown = [];
-  for (let t = .02; t < .88; t += .018) { const k = count(t + .07) - 1; if (k >= FEW && k !== shown.at(-1)?.k) shown.push({ k, at: 8 * t, takes: .56 }); }
+  for (let t = .02; t < .88; t += .028) { const k = count(t + .07) - 1; if (k >= FEW && k !== shown.at(-1)?.k) shown.push({ k, at: 8 * t, till: 8 * (t + .028), takes: .56 }); }
   const when = j => .18 + .048 * j;                                              // when we tape down petal j of sample 3
 
   function draw(where) {
     const [next, more, many] = [0, 1, 2].map(k => part(where, k, k + 1)), one = part(next, .15, 1), start = 1 - ease(part(next, .02, .14)), hello = 1 - part(next, 0, .04);
-    const going = (where > 2 ? shown : rush).map(r => ({ ...r, t: ((where > 2 ? many : more) * seconds[where > 2 ? 2 : 1] - r.at) / r.takes, slow: r.takes > 1 })), now = going.filter(r => r.t > 0 && r.t < 1);
+    const clock = (where > 2 ? many : more) * seconds[where > 2 ? 2 : 1], going = (where > 2 ? shown : rush).map(r => ({ ...r, t: (clock - r.at) / r.takes, slow: r.takes > 1 })), now = going.filter(r => r.t > 0 && r.t < 1);
     const n = where > 2 ? count(many) : 2 + (one >= 1) + (where > 1 ? going.filter(r => r.t >= 1).length : 0), put = (r, j) => part(r.t, .12 + .02 * j, .4 + .02 * j);
 
     // The hillside
     hillside(mix(1, .4, part(next, 0, .1) * (1 - part(many, .9, 1))), () => {
       sampled(samples[2], j => part(one, .012 * j, .06 + .012 * j) * (1 - part(more, 0, .03)), j => part(one, when(j), when(j) + .1) % 1);
-      if (where > 1) now.forEach(r => flags(r.k, part(r.t, 0, .15) * (1 - part(r.t, .8, 1))));
-      if (where === 2) flags(FEW - 1, 1);
+      if (where > 1) flags(going.findLast(r => r.t > 0), clock, where % 1 === 0);
     });
 
     // The histogram

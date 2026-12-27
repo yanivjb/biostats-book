@@ -219,7 +219,7 @@ function hillsideFigure(label, design) {
     }
     ready = true; begin();
   }).catch(() => {                                                               // no pictures: show the text and then the plot, as in print
-    root.classList.remove("live"); root.append(...steps, still); sides.remove(); caption.remove(); root.querySelectorAll(".sampling-still").forEach(e => e.classList.remove("sampling-still"));
+    watch.disconnect(); root.classList.remove("live"); root.append(...steps, still); sides.remove(); caption.remove(); root.querySelectorAll(".sampling-still").forEach(e => e.classList.remove("sampling-still"));
   });
 }
 </script>
