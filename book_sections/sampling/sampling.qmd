@@ -151,7 +151,7 @@ Here we take the mean of each column. For subspecies we want the proportion of p
 ::: {.step}
 **Parameters versus estimates**
 
-We can now compare our estimates from our sample of size ten to our "true" parameters (remember, we made up this census so we can learn this stuff better).
+In this world where we are omniscient, we can now compare our estimates from our sample of size ten to our "true" parameters (of course we couldn't do this in the real world, as we wouldn't have parameter values, just estimates).
 
 While some estimates are close (e.g. node), others are not. We happened to get seven *xantiana* when we would expect about five. They have larger petals and more herkogamy than *parviflora*, so we overestimated both of these.
 :::
@@ -159,9 +159,9 @@ While some estimates are close (e.g. node), others are not. We happened to get s
 ::: {.step}
 **Sample 2** `sample(1:5362, size = 10)`
 
-But we could have ended up with ten other plants, so let's go back to the hillside and do the whole thing over again. This time we only got four *xantiana*, so we underestimated petal area and herkogamy.
+Because this random sample involved chance, we could have gotten different estimates. Imagine a different world where we randomly picked different plants...
 
-Repeating this exercise reveals that sample estimates differ from the population parameters, and from each other.
+In that world we only got four *xantiana*, so we underestimated petal area and herkogamy. Repeating this exercise reveals that sample estimates differ from the population parameters, and from each other.
 :::
 
 ::: {.step}
