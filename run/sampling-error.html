@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Sampling error is unavoidable – Applied Biostatistics</title>
+<title>Minimizing sampling error – Applied Biostatistics</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -357,7 +357,7 @@ globalThis.qwebrCustomizedWebROptions = {
 };
 
 // Store cell data
-globalThis.qwebrCellDetails = [{"code":"hz_pheno_link <- \"https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_hz_phenotypes.csv\"\n\nsaw_hz_pop <- read_csv(hz_pheno_link)|> \n  filter(site == \"SAW\") |>\n  select(id,subspecies, \n         node, \n         protandry = avg_protandry, \n         herkogamy = avg_herkogamy, \n         petal_area = avg_petal_area)|>\n  mutate(petal_area = round(petal_area, digits = 2))\n\nparameters <- saw_hz_pop |>\n  mutate(prop_xan = subspecies != \"P\")|>\n  select(-(1:2))|>\n  summarise_all(mean, na.rm=TRUE)\n\n\n\nmakePlot1 <- function(saw_hz_sample, saw_hz_pop, parameters){\n  to_plot <-saw_hz_sample |> pivot_longer(-(1:2))\n  range_of_data <- saw_hz_pop |> pivot_longer(-(1:2))\n  ggplot(to_plot, aes(x = value))+\n  geom_histogram(color = \"white\", bins = 5)+\n  geom_blank(data = range_of_data)+\n  geom_vline(data = to_plot |> \n               group_by(name)|>\n               summarise(value = mean(value,na.rm=TRUE)),\n             aes(xintercept = value),\n             linewidth = 3,color = \"blue\" ,\n             alpha = .4)+\n    facet_wrap(~name, scales =\"free_x\")+\n    scale_y_continuous(limits = c(0,sample_size),breaks = seq(0,10,2))\n}\n\n\nmakeTable1 <- function(saw_hz_sample,parameters){\n  estimates <- saw_hz_sample            |> # estimate\n  mutate(prop_xan = subspecies != \"P\")|>\n  select(-(1:2))|>\n  summarise_all(mean, na.rm=TRUE)\n# -------------------------------------------------\n# Combine & format\n  bind_rows(estimates, parameters)           |>\n    mutate(measure = c(\"estimate\",\"param\"))|>\n    pivot_longer(cols = -measure)                   |>\n    pivot_wider(id_cols = name,names_from = measure)|>\n    kable(digits = 2)\n}\n\nmakePlot2 <- function(saw_hz_sample, saw_hz_pop, parameters){\n  to_plot <-saw_hz_sample |> pivot_longer(-(1:2))\n  range_of_data <- saw_hz_pop |> pivot_longer(-(1:2))\n\n  ggplot(to_plot, aes(x = value))+\n  geom_histogram(color = \"white\", bins = 5)+\n  geom_blank(data = range_of_data)+\n  geom_vline(data = pivot_longer(parameters, 1:4),\n             aes(xintercept = value),\n                 linewidth = 3,color = \"red\",\n             alpha = .4)+\n  geom_vline(data = to_plot |> \n               group_by(name)|>\n               summarise(value = mean(value,na.rm=TRUE)),\n             aes(xintercept = value),\n             linewidth = 3,color = \"blue\" ,\n             alpha = .4)+\n    facet_wrap(~name, scales =\"free_x\")+\n    scale_y_continuous(limits = c(0,sample_size),breaks = seq(0,10,2))\n}\n\n\nmakeTable2 <- function(saw_hz_sample,parameters){\n  estimates <- saw_hz_sample            |> # estimate\n  mutate(prop_xan = subspecies != \"P\")|>\n  select(-(1:2))|>\n  summarise_all(mean, na.rm=TRUE)\n# -------------------------------------------------\n# Compare estimates to parameters\n# (I calculated parameters for you)\n  diffs <- abs((estimates - parameters)/parameters)|> \n    round(digits = 3)\n# -------------------------------------------------\n# Combine & format\n  bind_rows(estimates, parameters, diffs)           |>\n    mutate(measure = c(\"estimate\",\"param\", \"diffs\"))|>\n    pivot_longer(cols = -measure)                   |>\n    pivot_wider(id_cols = name,names_from = measure)|>\n    kable(digits = 2)\n}","id":1,"options":{"autorun":"true","classes":"","comment":"","context":"setup","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"shared-session","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"sample_size <- 10 # feel free to change this!\n# -------------------------------------------------\nsaw_hz_sample <- saw_hz_pop           |> # sample\n slice_sample(n=sample_size)\n\nkable(saw_hz_sample)","id":2,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"shared-session","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"makePlot1(saw_hz_sample, saw_hz_pop, parameters)\nmakeTable1(saw_hz_sample, parameters)","id":3,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"shared-session","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"false"}},{"code":"makePlot2(saw_hz_sample, saw_hz_pop, parameters)\nmakeTable2(saw_hz_sample, parameters)","id":4,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"shared-session","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"false"}}];
+globalThis.qwebrCellDetails = [{"code":"hz_pheno_link <- \"https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_hz_phenotypes.csv\"\n\nsaw_hz_pop <- read_csv(hz_pheno_link)|> \n  filter(site == \"SAW\") |>\n  select(id,subspecies, \n         node, \n         protandry = avg_protandry, \n         herkogamy = avg_herkogamy, \n         petal_area = avg_petal_area)|>\n  mutate(petal_area = round(petal_area, digits = 2))\n\nparameters <- saw_hz_pop |>\n  mutate(prop_xan = subspecies != \"P\")|>\n  select(-(1:2))|>\n  summarise_all(mean, na.rm=TRUE)\n\n\n\nmakePlot2 <- function(saw_hz_sample, saw_hz_pop, parameters){\n  to_plot <-saw_hz_sample |> pivot_longer(-(1:2))\n  range_of_data <- saw_hz_pop |> pivot_longer(-(1:2))\n\n  ggplot(to_plot, aes(x = value))+\n  geom_histogram(color = \"white\", bins = 5)+\n  geom_blank(data = range_of_data)+\n  geom_vline(data = pivot_longer(parameters, 1:4),\n             aes(xintercept = value),\n                 linewidth = 3,color = \"red\",\n             alpha = .4)+\n  geom_vline(data = to_plot |> \n               group_by(name)|>\n               summarise(value = mean(value,na.rm=TRUE)),\n             aes(xintercept = value),\n             linewidth = 3,color = \"blue\" ,\n             alpha = .4)+\n    facet_wrap(~name, scales =\"free_x\")+\n    scale_y_continuous(limits = c(0,sample_size),breaks = seq(0,sample_size,ceiling(sample_size/5)))\n}\n\n\nmakeTable2 <- function(saw_hz_sample,parameters){\n  estimates <- saw_hz_sample            |> # estimate\n  mutate(prop_xan = subspecies != \"P\")|>\n  select(-(1:2))|>\n  summarise_all(mean, na.rm=TRUE)\n# -------------------------------------------------\n# Compare estimates to parameters\n# (I calculated parameters for you)\n  diffs <- abs((estimates - parameters)/parameters)|> \n    round(digits = 3)\n# -------------------------------------------------\n# Combine & format\n  bind_rows(estimates, parameters, diffs)           |>\n    mutate(measure = c(\"estimate\",\"param\", \"diffs\"))|>\n    pivot_longer(cols = -measure)                   |>\n    pivot_wider(id_cols = name,names_from = measure)|>\n    kable(digits = 2)\n}","id":1,"options":{"autorun":"true","classes":"","comment":"","context":"setup","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"shared-session","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"sample_size <- 10 # change this!\n# -------------------------------------------------\nsaw_hz_sample <- saw_hz_pop           |> # sample\n slice_sample(n=sample_size)\n\nmakePlot2(saw_hz_sample, saw_hz_pop, parameters)\nmakeTable2(saw_hz_sample, parameters)","id":2,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"shared-session","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"false"}}];
 
 </script>
 <script type="module">
@@ -1717,12 +1717,16 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
         enabled: false
       },
       fontSize: qwebrScaledFontSize(editorDiv, qwebrOptions),         
+      fontFamily: 'Inconsolata, Menlo, Consolas, monospace',   // the book's code font (--book-code in assets/reading.css)
       renderLineHighlight: "none",      // Disable current line highlighting
       hideCursorInOverviewRuler: true,  // Remove cursor indictor in right hand side scroll bar
       readOnly: qwebrOptions['read-only'] ?? false,
       quickSuggestions: qwebrOptions['editor-quick-suggestions'] ?? false,
       wordWrap: (qwebrOptions['editor-word-wrap'] == 'true' ? "on" : "off")
     });
+
+    // The font can arrive after the editor is made: measure the letters again, so the cursor sits in the right place
+    document.fonts.load('16px Inconsolata').then(() => monaco.editor.remeasureFonts());
 
     // Store the official counter ID to be used in keyboard shortcuts
     editor.__qwebrCounter = qwebrCounter;
@@ -1914,7 +1918,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Sampling error is unavoidable</h1>
+<h1 class="title">Minimizing sampling error</h1>
 <p class="subtitle lead">Applied Biostatistics, Section 8.2 Sampling Error</p>
 </div>
 
@@ -1934,41 +1938,18 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 
 <div id="qwebr-insertion-location-1"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p><strong>The steps below work us through the idea of sampling and sampling error. Throughout we are pretending that the SR hybrid zone data represents a complete census of a population. We then “sample” for illustrative purposes.</strong></p>
-<hr>
-<section id="step-1-sample-from-a-population" class="level4">
-<h4 data-anchor-id="step-1-sample-from-a-population">Step 1: Sample from a population</h4>
-<p>To consider the process of sampling, let’s take a sample from our population. How big should this sample be? It should be the same size as the sample in your study. Remember we are simulating the process of sampling by taking a sample from our population. This is what we do in statistics!</p>
-<p><strong>The code below takes a random sample of ten plants from our population.</strong></p>
-<p>Run the code to see our sample!</p>
+<p><strong>Run the code below to visualize sampling error as the difference between <span style="color:blue">estimates from our sample</span>, and true <span style="color:red">parameters from a population</span>.</strong> To explore how sample size (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>) influences the extent of sampling error, simply change <code>sample_size</code> to a small (e.g.&nbsp;3) and large (e.g.&nbsp;30) number and compare the difference between estimates and parameters. It’s probably best to do so a small handful of times.</p>
 <div id="qwebr-insertion-location-2"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<hr>
-</section>
-<section id="step-2-estimate" class="level4">
-<h4 data-anchor-id="step-2-estimate">Step 2: Estimate</h4>
-<p>From our sample we make an estimate. <strong>The code below shows a histogram of our sample and estimated means (<span style="color:blue">blue lines</span>).</strong></p>
-<p>Run the code to see our estimates!</p>
-<div id="qwebr-insertion-location-3"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<hr>
-</section>
-<section id="sample-estimates-differ-from-population-parameters" class="level4">
-<h4 data-anchor-id="sample-estimates-differ-from-population-parameters">Sample estimates differ from population parameters</h4>
-<p>We know we sampled randomly and without bias (because we used a computer to sample for us). But still parameter estimates will differ from population parameters by chance because sampling is random. This random difference between parameters and estimates is called sampling error.</p>
-<p><strong>Run the code below to visualize sampling error as the difference between <span style="color:blue">estimates from our sample</span>, and true <span style="color:red">parameters from a population</span>.</strong></p>
-<div id="qwebr-insertion-location-4"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <div data-file="clarkia_hz_phenotypes">
 
 </div>
 <div class="back">
-<p><a href="https://yanivjb.github.io/biostats-book/book_sections/sampling/sampling_error.html#sampling_error_unavoidable">Read this part of the chapter</a></p>
+<p><a href="https://yanivjb.github.io/biostats-book/book_sections/sampling/sampling_error.html#minimizing-sampling-error">Read this part of the chapter</a></p>
 <p>On a computer, type <code>yanivjb.github.io/biostats-book/q/sam2</code></p>
 </div>
 
 
-</section>
 
 </main> <!-- /main -->
 <script>

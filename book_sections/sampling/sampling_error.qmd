@@ -55,7 +55,6 @@ library(tufte)
 library(tidyr)
 source("../../_common.R") 
 source("../../_plot_style.R")
-trait_names <- c(herkogamy = "Herkogamy", node = "Node", petal_area = "Petal area", prop_xan = "Proportion xantiana", protandry = "Protandry")
 set.seed(5)
 ```
 
@@ -64,234 +63,21 @@ set.seed(5)
 
 
 
-```{r}
-#| column: margin
-#| fig-width: 3
-#| fig-height: 6
-#| echo: false
-#| label: fig-paramvEst2
-#| message: false
-#| warning: false
-#| fig-cap: "Comparing parameters from our 'population' to estimates from our 'sample' for numerous traits."
-#| fig-alt: "Five horizontal bar charts compare population parameters with sample estimates for five traits: herkogamy, node, petal area, proportion xantiana (prop_xan), and protandry. In each panel two bars are shown: the lighter bar represents the population parameter and the darker bar represents the sample estimate. The estimates are slightly larger than the parameters for all traits. Approximate values are: herkogamy (parameter ≈2.4, estimate ≈4.0), node (≈22.5 vs ≈22.7), petal area (≈0.8 vs ≈1.3), proportion xantiana (≈0.5 vs ≈0.8), and protandry (≈1.5 vs ≈2.0). The figure illustrates how sample estimates can differ from the underlying population parameters."
-
-hz_pheno_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_hz_phenotypes.csv"
-
-saw_hz_pop <- read_csv(hz_pheno_link)|> 
-  filter(site == "SAW") |>
-  select(id,subspecies, node, protandry = avg_protandry, herkogamy = avg_herkogamy, petal_area = avg_petal_area)|>
-  mutate(petal_area = round(petal_area, digits = 2))
-
-sample_size <- 10
-
-saw_hz_sample <- saw_hz_pop|> 
- slice_sample(n=sample_size)
-
-estimates <- saw_hz_sample |>
-  mutate(prop_xan = subspecies != "P")|>
-  select(-(1:2))|>
-  summarise_all(mean, na.rm=TRUE)
-
-
-saw_hz_sample2 <- saw_hz_pop|> 
- slice_sample(n=sample_size)
-
-estimates2 <- saw_hz_sample2 |>
-  mutate(prop_xan = subspecies != "P")|>
-  select(-(1:2))|>
-  summarise_all(mean, na.rm=TRUE)
-
-parameters <- saw_hz_pop |>
-  mutate(prop_xan = subspecies != "P")|>
-  select(-(1:2))|>
-  summarise_all(mean, na.rm=TRUE)
-
-
-
-long_estimate <- estimates |> mutate(measure = "estimate 1")|>pivot_longer(-measure)
-long_estimate2 <- estimates2 |> mutate(measure = "estimate 2")|>pivot_longer(-measure)
-long_param <- parameters |> mutate(measure = "parameter")|>pivot_longer(-measure)
-
-
-bind_rows(long_estimate, long_estimate2, long_param) |>
-  rename(trait= name)|>
-  ggplot(aes(y = measure, x = value, fill = trait, alpha = measure))+
-  geom_col()+
-  labs(x = NULL, y = NULL)+
-  facet_wrap(~trait, scales = "free_x", ncol = 1, labeller = as_labeller(trait_names))+
-  scale_alpha_manual(values = c(1,1,.5))+
-  theme(legend.position = "none")
-```
-
-
-We concluded the [previous subsection on sampling](#sampling) by taking a sample from what we pretended was an entire population. We then compared the estimates from this sample to the true parameter. Repeating this exercise (@fig-paramvEst2) reveals that sample estimates  differ not just from population parameters, but also from each other.
+We concluded the [previous subsection on sampling](#sampling) by asking what could generate this difference between truth and observation. We know we sampled randomly and without bias (because we used a computer to sample for us), so that leaves chance.
 
 ### Sampling error is unavoidable {#sampling_error_unavoidable}
 
-Estimates from samples (e.g. the opaque bars in @fig-paramvEst2) will differ from population parameters (e.g. the semi-transparent bars in @fig-paramvEst2) due to chance. This chance deviation is called sampling error. **But make no mistake — sampling error cannot be avoided.** 
+Estimates from samples (e.g. the opaque bars in @fig-paramvEst) will differ from population parameters (e.g. the semi-transparent bars in @fig-paramvEst) due to chance. This chance deviation is called sampling error. **But make no mistake — sampling error cannot be avoided.** 
 
 Larger samples and more precise measurements can reduce sampling error, but it will always exist because we take our samples by chance. In fact, I would call it the law of sampling error rather than sampling error.
 
 Much of the material in this chapter — and about half of the content for the rest of this book — focuses on how to handle the law of sampling error. Sampling error is the focus of many statistical methods.
 
-**The steps below work us through the idea of sampling and sampling error. Throughout we are pretending that the SR hybrid zone data represents a complete census of a population. We then "sample" for illustrative purposes.**
-
-```{webr-r}
-#| context: setup
-#| label: shared-session
-
-hz_pheno_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_hz_phenotypes.csv"
-
-saw_hz_pop <- read_csv(hz_pheno_link)|> 
-  filter(site == "SAW") |>
-  select(id,subspecies, 
-         node, 
-         protandry = avg_protandry, 
-         herkogamy = avg_herkogamy, 
-         petal_area = avg_petal_area)|>
-  mutate(petal_area = round(petal_area, digits = 2))
-
-parameters <- saw_hz_pop |>
-  mutate(prop_xan = subspecies != "P")|>
-  select(-(1:2))|>
-  summarise_all(mean, na.rm=TRUE)
-
-
-
-makePlot1 <- function(saw_hz_sample, saw_hz_pop, parameters){
-  to_plot <-saw_hz_sample |> pivot_longer(-(1:2))
-  range_of_data <- saw_hz_pop |> pivot_longer(-(1:2))
-  ggplot(to_plot, aes(x = value))+
-  geom_histogram(color = "white", bins = 5)+
-  geom_blank(data = range_of_data)+
-  geom_vline(data = to_plot |> 
-               group_by(name)|>
-               summarise(value = mean(value,na.rm=TRUE)),
-             aes(xintercept = value),
-             linewidth = 3,color = "blue" ,
-             alpha = .4)+
-    facet_wrap(~name, scales ="free_x")+
-    scale_y_continuous(limits = c(0,sample_size),breaks = seq(0,10,2))
-}
-
-
-makeTable1 <- function(saw_hz_sample,parameters){
-  estimates <- saw_hz_sample            |> # estimate
-  mutate(prop_xan = subspecies != "P")|>
-  select(-(1:2))|>
-  summarise_all(mean, na.rm=TRUE)
-# -------------------------------------------------
-# Combine & format
-  bind_rows(estimates, parameters)           |>
-    mutate(measure = c("estimate","param"))|>
-    pivot_longer(cols = -measure)                   |>
-    pivot_wider(id_cols = name,names_from = measure)|>
-    kable(digits = 2)
-}
-
-makePlot2 <- function(saw_hz_sample, saw_hz_pop, parameters){
-  to_plot <-saw_hz_sample |> pivot_longer(-(1:2))
-  range_of_data <- saw_hz_pop |> pivot_longer(-(1:2))
-
-  ggplot(to_plot, aes(x = value))+
-  geom_histogram(color = "white", bins = 5)+
-  geom_blank(data = range_of_data)+
-  geom_vline(data = pivot_longer(parameters, 1:4),
-             aes(xintercept = value),
-                 linewidth = 3,color = "red",
-             alpha = .4)+
-  geom_vline(data = to_plot |> 
-               group_by(name)|>
-               summarise(value = mean(value,na.rm=TRUE)),
-             aes(xintercept = value),
-             linewidth = 3,color = "blue" ,
-             alpha = .4)+
-    facet_wrap(~name, scales ="free_x")+
-    scale_y_continuous(limits = c(0,sample_size),breaks = seq(0,10,2))
-}
-
-
-makeTable2 <- function(saw_hz_sample,parameters){
-  estimates <- saw_hz_sample            |> # estimate
-  mutate(prop_xan = subspecies != "P")|>
-  select(-(1:2))|>
-  summarise_all(mean, na.rm=TRUE)
-# -------------------------------------------------
-# Compare estimates to parameters
-# (I calculated parameters for you)
-  diffs <- abs((estimates - parameters)/parameters)|> 
-    round(digits = 3)
-# -------------------------------------------------
-# Combine & format
-  bind_rows(estimates, parameters, diffs)           |>
-    mutate(measure = c("estimate","param", "diffs"))|>
-    pivot_longer(cols = -measure)                   |>
-    pivot_wider(id_cols = name,names_from = measure)|>
-    kable(digits = 2)
-}
-```
-
----
-
-####  Step 1: Sample from a population
-
-To consider the process of sampling, let's take a sample from our population.  How big should this sample be? It should be the same size as the sample in your study. Remember we are simulating the process of sampling by taking a sample from our population. This is what we do in statistics! 
-
-**The code below takes a random sample of ten plants from our population.** 
-
-Run the code to see our sample! 
-
-
-```{webr-r}
-#| autorun: false
-#| label: shared-session
-sample_size <- 10 # feel free to change this!
-# -------------------------------------------------
-saw_hz_sample <- saw_hz_pop           |> # sample
- slice_sample(n=sample_size)
-
-kable(saw_hz_sample)
-```
----
-
-####  Step 2: Estimate  
-
-From our sample we make an estimate. **The code below shows a histogram of our sample and estimated means (<span style="color:blue">blue lines</span>).**   
-
-Run the code to see our estimates! 
-
-
-```{webr-r}
-#| label: shared-session
-#| warning: false
-makePlot1(saw_hz_sample, saw_hz_pop, parameters)
-makeTable1(saw_hz_sample, parameters)
-```
-
----
-
-####  Sample estimates differ from population parameters
-
-
-We know we sampled randomly and without bias (because we used a computer to sample for us). But still parameter estimates will differ from population parameters by chance because sampling is random. This random difference between parameters and estimates is called sampling error. 
-
-**Run the code below to visualize sampling error as the difference between <span style="color:blue">estimates  from our sample</span>, and  true <span style="color:red">parameters from a population</span>.**
-
-
-
-
-```{webr-r}
-#| label: shared-session
-#| warning: false
-makePlot2(saw_hz_sample, saw_hz_pop, parameters)
-makeTable2(saw_hz_sample, parameters)
-```
-
 ---
 
 ### The sampling distribution 
 
-Grasping the concept of the sampling distribution is critical to understanding our goals in this book. It requires imagination and creativity because we almost never have or can create an actual sampling distribution (since we don’t have access to the full population). Instead, we have to imagine what it would look like under some model given our single sample. That is, we recognize that we only have one sample and will not take another, but we can imagine what estimates from another round of sampling might look like. Above we took one sample of size ten from a population.  @fig-sampdist builds the distribution of estimates we would get by repeatedly taking many samples of size ten.
+Grasping the concept of the sampling distribution is critical to understanding our goals in this book. It requires imagination and creativity because we almost never have or can create an actual sampling distribution (since we don’t have access to the full population). Instead, we have to imagine what it would look like under some model given our single sample. That is, we recognize that we only have one sample and will not take another, but we can imagine what estimates from another round of sampling might look like. In the [previous subsection](#sampling) we took two samples of size ten from a population.  @fig-sampdist builds the distribution of estimates we would get by repeatedly taking many samples of size ten.
 
 
 ```{r}
@@ -366,8 +152,83 @@ We cannot eliminate sampling error, but we can do things to decrease it. Here ar
   
 
 
-[Return to our sampling exercise](#sampling_error_unavoidable) to explore how sample size ($n$)  influences the extent of sampling error. To do so, simply change `sample_size` to a small (e.g. 3) and large (e.g. 30) number and compare the difference between estimates and parameters. You will need to rerun all three R bits, in sequential order, and it's probably best to do so a small handful of times.  
+**Run the code below to visualize sampling error as the difference between <span style="color:blue">estimates  from our sample</span>, and  true <span style="color:red">parameters from a population</span>.** To explore how sample size ($n$)  influences the extent of sampling error, simply change `sample_size` to a small (e.g. 3) and large (e.g. 30) number and compare the difference between estimates and parameters. It's probably best to do so a small handful of times.  
 
+```{webr-r}
+#| context: setup
+#| label: shared-session
+
+hz_pheno_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_hz_phenotypes.csv"
+
+saw_hz_pop <- read_csv(hz_pheno_link)|> 
+  filter(site == "SAW") |>
+  select(id,subspecies, 
+         node, 
+         protandry = avg_protandry, 
+         herkogamy = avg_herkogamy, 
+         petal_area = avg_petal_area)|>
+  mutate(petal_area = round(petal_area, digits = 2))
+
+parameters <- saw_hz_pop |>
+  mutate(prop_xan = subspecies != "P")|>
+  select(-(1:2))|>
+  summarise_all(mean, na.rm=TRUE)
+
+
+
+makePlot2 <- function(saw_hz_sample, saw_hz_pop, parameters){
+  to_plot <-saw_hz_sample |> pivot_longer(-(1:2))
+  range_of_data <- saw_hz_pop |> pivot_longer(-(1:2))
+
+  ggplot(to_plot, aes(x = value))+
+  geom_histogram(color = "white", bins = 5)+
+  geom_blank(data = range_of_data)+
+  geom_vline(data = pivot_longer(parameters, 1:4),
+             aes(xintercept = value),
+                 linewidth = 3,color = "red",
+             alpha = .4)+
+  geom_vline(data = to_plot |> 
+               group_by(name)|>
+               summarise(value = mean(value,na.rm=TRUE)),
+             aes(xintercept = value),
+             linewidth = 3,color = "blue" ,
+             alpha = .4)+
+    facet_wrap(~name, scales ="free_x")+
+    scale_y_continuous(limits = c(0,sample_size),breaks = seq(0,sample_size,ceiling(sample_size/5)))
+}
+
+
+makeTable2 <- function(saw_hz_sample,parameters){
+  estimates <- saw_hz_sample            |> # estimate
+  mutate(prop_xan = subspecies != "P")|>
+  select(-(1:2))|>
+  summarise_all(mean, na.rm=TRUE)
+# -------------------------------------------------
+# Compare estimates to parameters
+# (I calculated parameters for you)
+  diffs <- abs((estimates - parameters)/parameters)|> 
+    round(digits = 3)
+# -------------------------------------------------
+# Combine & format
+  bind_rows(estimates, parameters, diffs)           |>
+    mutate(measure = c("estimate","param", "diffs"))|>
+    pivot_longer(cols = -measure)                   |>
+    pivot_wider(id_cols = name,names_from = measure)|>
+    kable(digits = 2)
+}
+```
+
+```{webr-r}
+#| label: shared-session
+#| warning: false
+sample_size <- 10 # change this!
+# -------------------------------------------------
+saw_hz_sample <- saw_hz_pop           |> # sample
+ slice_sample(n=sample_size)
+
+makePlot2(saw_hz_sample, saw_hz_pop, parameters)
+makeTable2(saw_hz_sample, parameters)
+```
 
 
 
@@ -456,8 +317,9 @@ library(patchwork)
 set.seed(12)
 shown <- c(1:10, 15, seq(25, 475, 25), 490, 491:500)                     # the samples we show: each one at first, then every 25th
 
-population <- saw_hz_pop |>
-  filter(!is.na(petal_area)) |>
+population <- read_csv("https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_hz_phenotypes.csv") |>
+  filter(site == "SAW", !is.na(avg_petal_area)) |>
+  mutate(petal_area = round(avg_petal_area, digits = 2)) |>
   pull(petal_area)
 samples <- replicate(500, sample(population, size = 10))                 # one column for each sample of ten plants
 estimates <- colMeans(samples)

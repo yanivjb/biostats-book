@@ -17,26 +17,8 @@
 <div class="set" data-file="gene_lengths"><b>Human gene lengths</b></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>library(tidyverse)
 
-hz_pheno_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_hz_phenotypes.csv"
-saw_hz_pop &lt;- read_csv(hz_pheno_link)|&gt;
-  filter(site == "SAW") |&gt;
-  select(id,
-         subspecies,
-         node,
-         protandry = avg_protandry,
-         herkogamy = avg_herkogamy,
-         petal_area = avg_petal_area)|&gt;
-  mutate(petal_area = round(petal_area, digits = 2))</code></pre></div>
+saw_hz_pop &lt;- read_csv("https://yanivjb.github.io/biostats-book/datasets/sr_census.csv")</code></pre></div>
 <p class="get"><b>The chapter&rsquo;s R code:</b> <a href="sampling_intro.R" download>Download sampling_intro.R</a></p>
-<details class="all-code"><summary>Look at the code</summary>
-<h3>Random sampling example</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># set sample size to ten
-sample_size &lt;- 10
-
-# make a sample 
-saw_hz_sample &lt;- saw_hz_pop|&gt; 
- slice_sample(n=sample_size)</code></pre></div>
-</details>
 </section>
 <section id="watch">
 <h2>Animations and videos</h2>

@@ -1,6 +1,16 @@
 ## 8.1 Sampling  {.unnumbered #sampling}
 
 
+---
+format: html
+include-after-body: ../../assets/sampling/sampling.html
+resources:
+  - ../../assets/sampling/petals.webp
+  - ../../assets/sampling/hillside.jpg
+  - ../../assets/sampling/stigma.jpg
+  - ../../assets/sampling/pencil.woff2
+---
+
 
 
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
@@ -47,8 +57,7 @@ library(palmerpenguins)
 library(tidyr)
 source("../../_common.R") 
 source("../../_plot_style.R")
-trait_names <- c(herkogamy = "Herkogamy", node = "Node", petal_area = "Petal area", prop_xan = "Proportion xantiana", protandry = "Protandry")
-set.seed(5)
+trait_names <- c(herkogamy = "Herkogamy", node = "Node", petal_area = "Petal area", prop_xan = "Proportion xantiana")
 ```
 
 
@@ -99,141 +108,106 @@ If you cannot sample randomly, be explicit about your method. For example, our t
 ## Random sampling example  
 
 
-In the real world, taking a random sample from a population can be a challenge (see above). But in R this is very easy. I work through an example to better wrap our heads around sampling.
+In the real world, taking a random sample from a population can be a challenge (see above). I work through an example to better wrap our heads around sampling.
 
-**For this example, let us pretend that our hybrid zone data from Sawmill Road (SR, but called `SAW` in this dataset) is a population (i.e. that we sampled every individual).** I note this is for demonstration purposes only -- if we had information for an entire population we would not sample. But this  should help us think about sampling! We use the [`slice_sample()`](https://dplyr.tidyverse.org/reference/slice.html) function, with the arguments being the tibble of interest, and `n`, the size of our sample. The output is the individuals we sampled! 
-
-
-
-```{r}
-#| code-fold: true
-#| code-summary: "Loading and formatting saw hybrid zone data."
-hz_pheno_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_hz_phenotypes.csv"
-
-saw_hz_pop <- read_csv(hz_pheno_link)|>
-  filter(site == "SAW") |>
-  select(id,
-         subspecies,
-         node,
-         protandry = avg_protandry,
-         herkogamy = avg_herkogamy,
-         petal_area = avg_petal_area)|>
-  mutate(petal_area = round(petal_area, digits = 2))
-```
-
-```{r}
-#| column: margin
-# set sample size to ten
-sample_size <- 10
-
-# make a sample 
-saw_hz_sample <- saw_hz_pop|> 
- slice_sample(n=sample_size)
-```
+**For this example, let us pretend that we have a census of all 5,362 *Clarkia* plants at Sawmill Road (SR), so we know the true parameters.** I made this census up, but each plant in it is modeled on one of the 110 plants we really measured at SR. I note this is for demonstration purposes only -- if we had information for an entire population we would not sample. But this  should help us think about sampling! 
 
 ```{r}
 #| echo: false
-DT::datatable(saw_hz_sample, options = list(pageLength = 10))
+# The made-up census (scripts/make_sr_census.R), our two samples of ten plants, and the means of all three
+saw_hz_pop <- read_csv("../../datasets/sr_census.csv")
+set.seed(215)
+sample_1 <- saw_hz_pop |> slice_sample(n = 10)
+sample_2 <- saw_hz_pop |> slice_sample(n = 10)
+find_means <- function(dat) dat |> summarise(herkogamy = mean(herkogamy), node = mean(node), petal_area = mean(petal_area), prop_xan = mean(subspecies == "X"))
+means <- lapply(list(parameter = saw_hz_pop, "estimate 1" = sample_1, "estimate 2" = sample_2), find_means) |> bind_rows(.id = "measure")
 ```
 
+::::: {.column-page-right}
+:::: {.sampling-steps}
+
+::: {.step}
+**The population**
+
+These are all 5,362 plants on our hillside. A bit more than half of them are *xantiana*, with their big showy flowers, and the rest are *parviflora*, whose flowers are tiny. Because we are pretending that somebody measured every single one, we know the true mean of each trait (i.e. the population **parameters**). Usually we don't get to know these.
+:::
+
+::: {.step}
+**Sample 1** `sample(1:5362, size = 10)`
+
+It would take ages to measure 5,362 plants, so we have R pick ten plant numbers at random. Then we find those ten plants on the hillside and flag them.
+
+We go from flag to flag and write down what we measure on our field sheet. For example, herkogamy is the distance from the anthers to the stigma. We also tape down a petal from each plant, because that is how we get petal area.
+:::
+
+::: {.step}
+**Sample 1 in R**
+
+That night, after a long day in the field, we enter the data in a spreadsheet. We may even load them into R and summarize them.
+
+Here we take the mean of each column. For subspecies we want the proportion of plants that are *xantiana*, which is just the mean of `subspecies == "X"`. These are our **estimates**.
+:::
+
+::: {.step}
+**Parameters versus estimates**
+
+We can now compare our estimates from our sample of size ten to our "true" parameters (remember, we made up this census so we can learn this stuff better).
+
+While some estimates are close (e.g. node), others are not. We happened to get seven *xantiana* when we would expect about five. They have larger petals and more herkogamy than *parviflora*, so we overestimated both of these.
+:::
+
+::: {.step}
+**Sample 2** `sample(1:5362, size = 10)`
+
+But we could have ended up with ten other plants, so let's go back to the hillside and do the whole thing over again. This time we only got four *xantiana*, so we underestimated petal area and herkogamy.
+
+Repeating this exercise reveals that sample estimates differ from the population parameters, and from each other.
+:::
+
+::: {.step}
+**In real life**
+
+In real life we don't know the parameters, and we never get to see the other samples we could have ended up with. This is the fundamental challenge for statisticians: how do we quantify our uncertainty about the true parameter when we only have one sample?
+:::
+
+::::
+:::::
 
 ```{r}
-#| column: margin
-#| fig-width: 3
-#| fig-height: 5
-#| echo: false
 #| label: fig-paramvEst
-#| message: false
+#| echo: false
+#| fig-width: 8
+#| fig-height: 2.7
 #| warning: false
-#| fig-cap: "Comparing parameters from our 'population' to estimates from our 'sample' for numerous traits."
-#| fig-alt: "Five horizontal bar charts compare population parameters with sample estimates for five traits: herkogamy, node, petal area, proportion xantiana (prop_xan), and protandry. In each panel two bars are shown: the lighter bar represents the population parameter and the darker bar represents the sample estimate. The estimates are slightly larger than the parameters for all traits. Approximate values are: herkogamy (parameter ≈2.4, estimate ≈4.0), node (≈22.5 vs ≈22.7), petal area (≈0.8 vs ≈1.3), proportion xantiana (≈0.5 vs ≈0.8), and protandry (≈1.5 vs ≈2.0). The figure illustrates how sample estimates can differ from the underlying population parameters."
-estimates <- saw_hz_sample |>
-  mutate(prop_xan = subspecies != "P")|>
-  select(-(1:2))|>
-  summarise_all(mean, na.rm=TRUE)
-
-parameters <- saw_hz_pop |>
-  mutate(prop_xan = subspecies != "P")|>
-  select(-(1:2))|>
-  summarise_all(mean, na.rm=TRUE)
-long_estimate <- estimates |> mutate(measure = "estimate")|>pivot_longer(-measure)
-long_param <- parameters |> mutate(measure = "parameter")|>pivot_longer(-measure)
-bind_rows(long_estimate, long_param) |>
-  rename(trait= name)|>
-  ggplot(aes(y = measure, x = value, fill = trait, alpha = measure))+
-  geom_col()+
-  labs(x = NULL, y = NULL)+
-  facet_wrap(~trait, scales = "free_x", ncol = 1, labeller = as_labeller(trait_names))+
-  scale_alpha_discrete(range = c(1,.5))+
+#| fig-cap: "Two random samples of ten plants from a made-up census of 5,362 *Clarkia* plants. Parameters (the lighter bars and the dashed red lines) are the means of all of the plants, and estimates are the means of each sample."
+#| fig-alt: "Bar charts of the mean herkogamy, node, and petal area, and the proportion xantiana. Each has three bars: the parameter, the estimate from sample 1, and the estimate from sample 2. A dashed red line runs from the parameter down through the estimates. Herkogamy is 2.39, 2.90, and 1.60 mm. Node is 22.3, 22.0, and 22.9. Petal area is 0.84, 1.01, and 0.59 square centimeters. The proportion xantiana is 0.52, 0.70, and 0.40. On the website, all of the plants are on a hillside. Flags go up by ten of them, their measurements go on a field sheet, into a .csv file, and into R, and their means are added to the plot. Then it happens again with ten other plants."
+# For print, and until the website's version (assets/sampling/sampling.html) has loaded
+means |>
+  pivot_longer(-measure, names_to = "trait") |>
+  mutate(measure = factor(measure, levels = c("estimate 2", "estimate 1", "parameter")),
+         label = ifelse(trait == "node", sprintf("%.1f", value), sprintf("%.2f", value))) |>
+  ggplot(aes(x = value, y = measure)) +
+  geom_col(aes(fill = trait, alpha = measure), width = .7) +
+  geom_vline(aes(xintercept = value), \(d) filter(d, measure == "parameter"), color = "#C03A3A", linetype = "42", linewidth = .7) +
+  geom_label(aes(label = label), hjust = -.05, size = 3.8, fill = "white", label.size = NA, label.padding = unit(.12, "lines")) +
+  facet_wrap(~trait, nrow = 1, scales = "free_x", labeller = as_labeller(trait_names)) +
+  scale_x_continuous(expand = expansion(mult = c(0, .35)), n.breaks = 4) +
+  scale_fill_manual(values = book_colours[[4]]) +
+  scale_alpha_manual(values = c(1, 1, .5)) +
+  labs(x = NULL, y = NULL) +
   theme(legend.position = "none")
 ```
-
-
----
-
-### Parameters versus estimates 
-
-
 
 ```{r}
 #| echo: false
-estimates <- saw_hz_sample |>
-  mutate(prop_xan = subspecies != "P")|>
-  select(-(1:2))|>
-  summarise_all(mean, na.rm=TRUE)
-
-parameters <- saw_hz_pop |>
-  mutate(prop_xan = subspecies != "P")|>
-  select(-(1:2))|>
-  summarise_all(mean, na.rm=TRUE)
+#| results: asis
+# The same plants, samples, and means, for the figure on the website. For every plant: where it stands (x, y), its petal area, and its subspecies
+spots <- read_csv("../../assets/sampling/spots.csv")
+list(plants = jsonlite::unbox(paste(sprintf("%03.0f%03.0f%03.0f%s", spots$x, spots$y, 100 * saw_hz_pop$petal_area, saw_hz_pop$subspecies), collapse = "")),
+     samples = lapply(list(sample_1, sample_2), function(dat) dat |> arrange(id) |> select(id, herkogamy, node, petal_area, subspecies)),
+     means = select(means, -measure)) |>
+  jsonlite::toJSON(dataframe = "values", digits = 4) |>
+  cat('<script type="application/json" id="sampling-data">', x = _, '</script>', sep = "")
 ```
 
-We can now compare our estimates from our sample of size ten to our "true" parameter (remember this is not our true parameter -- we are just pretending that our initial sample is the entire population so we can learn this stuff better).
-
-@fig-paramvEst clearly shows that our sample estimates differ from the true population parameters. This chance deviation is sampling error in action. While some estimates are close, others are not, highlighting the fundamental challenge for statisticians: how do we quantify our uncertainty about the true parameter when we only have one sample?
-
-
-
-
-```{r}
-#| fig-width: 3
-#| fig-height: 5
-#| code-fold: true
-#| eval: false
-estimates <- saw_hz_sample |>
-  mutate(prop_xan = subspecies != "P")|>
-  select(-(1:2))|>
-  summarise_all(mean, na.rm=TRUE)
-
-parameters <- saw_hz_pop |>
-  mutate(prop_xan = subspecies != "P")|>
-  select(-(1:2))|>
-  summarise_all(mean, na.rm=TRUE)
-
-trait_names <- c(herkogamy = "Herkogamy",
-                 node = "Node",
-                 petal_area = "Petal area",
-                 prop_xan = "Proportion xantiana",
-                 protandry = "Protandry")
-
-long_estimate <- estimates |>
-  mutate(measure = "estimate")|>
-  pivot_longer(-measure)
-long_param <- parameters |>
-  mutate(measure = "parameter")|>
-  pivot_longer(-measure)
-bind_rows(long_estimate, long_param) |>
-  rename(trait= name)|>
-  ggplot(aes(y = measure,
-             x = value,
-             fill = trait,
-             alpha = measure))+
-  geom_col()+
-  labs(x = NULL, y = NULL)+
-  facet_wrap(~trait,
-             scales = "free_x",
-             ncol = 1,
-             labeller = as_labeller(trait_names))+
-  scale_alpha_discrete(range = c(1,.5))+
-  theme(legend.position = "none")
-```
+But first, what could generate this difference between truth and observation? [Keep reading](sampling_error.qmd) to find out...

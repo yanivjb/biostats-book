@@ -557,76 +557,37 @@
 
 # ---- 8.1 Sampling ----
 - in: sampling
-  find: 'saw_hz_pop <- read_csv(hz_pheno_link)'
-  title: Loading the hybrid zone data
-  print: nothing
-  goal: none
-  why: Folded on the web, and loading data belongs to an earlier chapter. It is on the code page.
-- in: sampling
-  find: 'saw_hz_sample <- saw_hz_pop|> slice_sample(n=sample_size)'
-  title: Taking a random sample
-  print: code
-  goal: Describe random sampling
-  why: The text says random sampling in R "is very easy" and introduces slice_sample(). Two lines prove it.
-- in: sampling
-  find: 'datatable(saw_hz_sample'
-  title: The sample
-  print: result
-  rows: all
-  goal: Distinguish a population parameter and a sample estimate
-  why: '"The output is the individuals we sampled!" Ten rows are few enough to print them all, and they give the next figure something to be an estimate of.'
-  caption: 'The sample: ten plants chosen at random from the SR hybrid zone. Subspecies is P for *parviflora* and X for *xantiana*.'
-  columns: {id: Plant, subspecies: Subspecies, node: Node, protandry: Protandry, herkogamy: Herkogamy, petal_area: Petal area}
-  digits: 2
-- in: sampling
-  find: 'estimates <- saw_hz_sample |> mutate(prop_xan = subspecies != "P")|> select(-(1:2))|> summarise_all(mean, na.rm=TRUE) parameters <- saw_hz_pop |> mutate(prop_xan = subspecies != "P")|> select(-(1:2))|> summarise_all(mean, na.rm=TRUE) long_estimate'
+  find: 'means |> pivot_longer(-measure, names_to = "trait")'
   title: Parameters and estimates, plotted
   print: result
   goal: Distinguish a population parameter and a sample estimate
   why: Hidden on the web. The figure is the point.
 - in: sampling
-  find: 'long_estimate <- estimates'
-  title: The same plot again, folded and not run
-  print: nothing
+  find: 'id="sampling-data"'
+  title: The plants and numbers for the scrolling figure
+  print: skip
   goal: none
-  why: A repeat of the code for the figure above it.
+  why: Only the website's figure (assets/sampling/sampling.html) uses them.
 
 # ---- 8.2 Sampling error ----
 - in: sampling_error
-  find: 'makePlot1 <- function('
-  title: Setup for the interactive steps
+  find: 'makePlot2 <- function('
+  title: Setup for the live box
   print: nothing
   goal: none
-  why: Hidden on the web too. The QR code beside the introduction opens the live version, where students can change the sample size.
+  why: Hidden on the web too. The QR code opens the live version, where students can change the sample size.
   qr: {name: run-sampling-error, to: 'run/sampling-error.html', label: Run it yourself}
 - in: sampling_error
-  find: 'kable(saw_hz_sample)'
-  title: 'Step 1: a sample of ten'
-  print: code
-  rows: first and last
-  goal: Define sampling error and explain why it is unavoidable
-  why: The step students run themselves. The printed sample is the one R drew for this page.
-  caption: 'One random sample of ten plants (first three and last two rows).'
-  columns: {id: Plant, subspecies: Subspecies, node: Node, protandry: Protandry, herkogamy: Herkogamy, petal_area: Petal area}
-  digits: 2
-- in: sampling_error
-  find: 'makeTable1(saw_hz_sample, parameters)'
-  title: 'Step 2: the estimates'
-  print: result
-  run: 'makePlot1(saw_hz_sample, saw_hz_pop, parameters) + .trait_panels("name") + labs(x = "Value in the sample", y = "Plants")'
-  size: 5.35 x 1.5
-  goal: Define sampling error
-  why: The code only calls two hidden helper functions, so there is nothing to learn from it. Its table comes back in the next step with one more column, so it prints there.
-- in: sampling_error
   find: 'makeTable2(saw_hz_sample, parameters)'
-  title: 'Step 3: estimates and parameters'
+  title: Estimates and parameters
   print: result
   run: |
+    sample_size <- 10; saw_hz_sample <- slice_sample(saw_hz_pop, n = sample_size)
     makePlot2(saw_hz_sample, saw_hz_pop, parameters) + .trait_panels("name") + labs(x = "Value in the sample", y = "Plants")
     makeTable2(saw_hz_sample, parameters)
   size: 5.35 x 1.5
-  goal: Define sampling error and explain why it is unavoidable
-  why: This is the picture of sampling error. The code is again two hidden helpers.
+  goal: Define sampling error; explain how sample size affects it
+  why: This is the picture of sampling error, for one sample of ten. The code is two hidden helpers.
   caption: 'Each trait''s estimate from the sample, its true value in the population, and the difference as a share of the true value.'
   columns: {name: Trait, estimate: Estimate, param: Parameter, diffs: Relative difference}
   digits: 2

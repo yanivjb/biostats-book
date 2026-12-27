@@ -30,7 +30,7 @@
 - page: sampling-error
   qr: run-sampling-error
   in: sampling/sampling_error
-  from: 'The steps below work us through the idea of sampling'
+  from: 'Run the code below to visualize sampling error'
   to: 'makePlot2(saw_hz_sample, saw_hz_pop, parameters)'
   setup: true
   packages: [dplyr, readr, ggplot2, tidyr, knitr]

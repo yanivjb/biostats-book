@@ -45,8 +45,8 @@ a page. The print build prints `NUMBER CHECK:` if a web number and a print numbe
   downloaded, a labeled box prints in its place and the build prints `PICTURE CHECK:`. `drop-pictures-from:` in
   figures.yml leaves out every picture from a site (xkcd now).
 - `inline:` in figures.yml keeps a wide figure where the chapter puts it. `crop-top:` trims a title drawn into a picture.
-- Interactive (webR) chunks print only if `code-and-tables.yml` lists them. Chapter 8 prints the results of its three
-  steps, with a QR code to the live version.
+- Interactive (webR) chunks print only if `code-and-tables.yml` lists them. Chapter 8 prints the result of its live
+  box, with a QR code to the live version.
 - A sound clip (chapter 12) gets a QR code.
 - QR codes: one per chapter (in the title: it opens the chapter's online page), plus animations, web
   apps and videos, each of which opens its own part of that page. `skip-video:` in figures.yml leaves a video out.

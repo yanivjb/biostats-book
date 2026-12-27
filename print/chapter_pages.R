@@ -139,6 +139,7 @@ chapter_code <- function(name, title, files) {
   for (i in seq_along(ch)) ch[[i]]$code <- gsub("\\s*\\|>\\s*tidy\\(\\)[^\n]*format_scientific[^\n]*", "", ch[[i]]$code)      # formatting for the web table
   load <- data_chunk(files, paste(vapply(ch, `[[`, "", "code"), collapse = "\n"))
   if (!length(ch) && is.null(load)) return(NULL)
+  if (!is.null(load)) load <- gsub("\"../../", paste0("\"", site), load, fixed = TRUE)      # a file in the book's own folder: its address on the website
   if (!is.null(load)) ch <- own_data(ch, load)
   for (s in .scripts$`not-run`) if (s$script == name) ch <- switch_off(ch, s)
   if (any(grepl("kable\\(", vapply(ch, `[[`, "", "code")))) load <- sub("library(tidyverse)", "library(tidyverse)\nlibrary(knitr)", load, fixed = TRUE)

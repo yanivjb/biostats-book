@@ -2,7 +2,8 @@
 .print_pending <- c(.print_pending, qr_note("animation-petal-area-sampling-dist-cartoon", paste0(PRINT_SITE, "figs/stats_foundations/sampling/petal_area_sampling_dist_cartoon.gif"), "Watch the animation"))
 library(patchwork)
 set.seed(12)
-pop <- na.omit(saw_hz_pop$petal_area)
+pop <- readr::read_csv("https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_hz_phenotypes.csv", show_col_types = FALSE)
+pop <- na.omit(round(pop$avg_petal_area[pop$site == "SAW"], digits = 2))
 draws <- replicate(500, sample(pop, 10)); means <- colMeans(draws); last <- data.frame(petal_area = draws[, 500])
 truth <- geom_vline(xintercept = mean(pop), colour = "#C03A3A", linetype = "42", linewidth = 0.5)
 A <- ggplot(last, aes(petal_area)) + geom_histogram(binwidth = 0.3, boundary = 0, fill = "grey62", colour = "white", linewidth = 0.25) + truth +
