@@ -310,6 +310,18 @@
   goal: none
   why: Plot code. The figure is what the reader needs.
 - in: bootstrap
+  find: 'plot_boot <- plot_picks + plot_means'
+  title: Four bootstrap replicates, and the two distributions
+  print: result
+  goal: How the bootstrap distribution approximates the sampling distribution
+  why: Hidden on the web. The website picks one plant at a time, and this shows the same replicates on paper.
+- in: bootstrap
+  find: 'id="sampling-data"'
+  title: The plants and replicates for the scrolling figure
+  print: skip
+  goal: none
+  why: Only the website's figure (assets/sampling/bootstrap.html) uses them.
+- in: bootstrap
   find: 'boot_rep1 <- slice_sample('
   title: One bootstrap sample
   print: code

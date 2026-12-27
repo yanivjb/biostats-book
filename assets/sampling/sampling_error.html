@@ -5,7 +5,8 @@
 @container sampling-steps (min-width: 840px) { .sampling-steps.live .step:last-child { min-height: 78svh; } }     /* the picture stays until we have all 500 samples */
 </style>
 <script>
-hillsideFigure("fig-sampdist", ({ data, c, plants, clamp, mix, ease, part, fixed, luck, INK, SOFT, FRAME, BLUE, RED, FONT, blank, words, widthOf, line, fill, box, hillside, sampled, petal, carry, pencil }) => {
+if (!window.hillsideFigure) document.write("This is only a piece of section 8.2 (book_sections/sampling/sampling_error.html). Open that page to see the figure.");
+window.hillsideFigure?.("fig-sampdist", ({ data, c, plants, clamp, mix, ease, part, fixed, luck, INK, SOFT, FRAME, BLUE, RED, FONT, blank, words, widthOf, line, fill, box, hillside, sampled, petal, carry, pencil }) => {
   // The ten plants in each sample, and the mean of their petal areas. `bars` says which bar of the histogram a sample is in (as in ggplot, 0.7 is in the bar from 0.6 to 0.7), and `under` how many earlier ones are below it
   const samples = data.samples.match(/.{40}/g).map(ids => ids.match(/.{4}/g).map(id => plants[id - 1])), means = samples.map(ten => Math.round(ten.reduce((sum, p) => sum + 100 * p.area, 0)) / 1000);
   const bars = means.map(m => Math.ceil(10 * m - 1e-6) - 1), under = bars.map((b, k) => bars.slice(0, k).filter(a => a === b).length);

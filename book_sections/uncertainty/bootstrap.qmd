@@ -1,7 +1,16 @@
 ## 9.1 Bootstrap  {.unnumbered #bootstrap}
 
 
-
+---
+format: html
+include-after-body:
+  - ../../assets/sampling/hillside.html
+  - ../../assets/sampling/bootstrap.html
+resources:
+  - ../../assets/sampling/petals.webp
+  - ../../assets/sampling/hillside.jpg
+  - ../../assets/sampling/pencil.woff2
+---
 
 
 
@@ -147,15 +156,119 @@ include_graphics("../../figs/stats_foundations/uncertainty/hernandez_tweet.png")
 
 When we take a statistical  sample from a population, we do so **without replacement.** That is, we do not select the same individual twice -- rather we sample n distinct individuals. This is how we get our sample.  Conceptually we build sampling distributions by repeating this many times (but of course in the real world we usually only have one sample).
 
-Bootstrapping allows us to approximate the sampling distribution by choosing n individuals from our sample **with replacement** (i.e. we might pick the same sample more than once) as follows: 
+Bootstrapping allows us to approximate the sampling distribution by choosing n individuals from our sample **with replacement** (i.e. we might pick the same sample more than once). To see how this works, let's bootstrap our first sample of ten *Clarkia* plants from the [sampling chapter](#sampling) (@fig-bootdist). Ten plants are easy to follow, but for real data you would want [twenty or more](#boot_gotchas).
 
-1. Pick an observation from your sample at random.  
-2. Note its value.  
-3. Put it back in the pool.  
-4. Go back to (1) until you have as many resampled observations as initial observations.
-5. Calculate an estimate from this collection of observations.
+```{r}
+#| echo: false
+#| message: false
+# Our first sample and the other 499 from the sampling chapter, and 500 bootstrap replicates of the first one. With this seed, the steps below say what is in the first four
+saw_hz_pop <- read_csv("../../datasets/sr_census.csv")
+set.seed(215)
+samples <- lapply(1:500, \(i) slice_sample(saw_hz_pop, n = 10))
+our_sample <- arrange(samples[[1]], id) |> mutate(plant = LETTERS[1:10])
+set.seed(28490)
+replicates <- lapply(1:500, \(i) slice_sample(our_sample, prop = 1, replace = TRUE))
+```
 
-After completing this you have one bootstrap replicate! We simply repeat this a bunch of times to get the bootstrap distribution. 
+::::: {.column-page-right}
+:::: {.sampling-steps}
+
+::: {.step}
+**One sample**
+
+In the real world we usually only have one sample of size *n* (here, *n* = 10). Our estimate of mean petal area is 1.01 cm^2^.
+:::
+
+::: {.step}
+**Sample with replacement** `sample(1:10, replace = TRUE)`
+
+Pick a plant from our sample at random, note its value, and put it back in the pool. Keep going until we have as many plants as in our sample.
+:::
+
+::: {.step}
+***Bootstrap replicate #1***
+
+Now we have three of D and two of B, but zero of A, C and F. Our estimate from this bootstrap replicate is 0.73. It is lower than the 1.01 from our sample because A, C and F have our three biggest petals.
+:::
+
+::: {.step}
+***Bootstrap replicate #2***
+
+Let's do that again. This time we have three of C and zero of E, G, I and J. Our new estimate is 1.25.
+:::
+
+::: {.step}
+***Bootstrap replicate #3***
+
+Now all ten at once. A, B, C and E are missing, and our estimate is 0.91.
+:::
+
+::: {.step}
+***Bootstrap replicate #4***
+
+This time B, F and J are missing, and our estimate is 1.07.
+:::
+
+::: {.step}
+**500 bootstrap replicates**
+
+We simply repeat this a bunch of times to get the bootstrap distribution.
+:::
+
+::: {.step}
+**The two distributions**
+
+On top is the sampling distribution from the [last chapter](#sampling_error), which we would never see in the real world. The bootstrap distribution is about as wide (a standard error of 0.19 compared to 0.22), but it is centered on our estimate, not on the parameter.
+:::
+
+::::
+:::::
+
+```{r}
+#| echo: false
+#| fig-width: 8
+#| fig-height: 3.5
+#| fig-cap: "The creation of a bootstrap distribution. Each bootstrap replicate picks ten plants from our sample with replacement, and adds their mean petal area to a histogram, until we have 500 of them. Our estimate is in blue, and the true population parameter is in red."
+#| fig-alt: "Two plots. The first shows the ten plants in our sample, A to J, as circles as large as their petals, with a mean of 1.01, and below it four bootstrap replicates. Replicate 1 has plant D three times and B twice, but no A, C or F, and a mean of 0.73. The means of the other three are 1.25, 0.91 and 1.07. The second plot has two histograms on the same axis. The 500 samples from the hillside are centered on the population parameter, 0.84. The 500 bootstrap replicates are about as spread out, but centered on our estimate, 1.01. On the website, the page with our sample comes apart into ten cards. We pick a card, trace its petal onto a new page, and put it back, until the page is full. Then the page goes on the pile for its mean, and the piles of pages become the histogram."
+#| label: fig-bootdist
+# For print, and until the website's version (assets/sampling/bootstrap.html) has loaded
+library(patchwork)
+first_four <- bind_rows(c(list(our_sample), replicates[1:4]), .id = "row") |>
+  mutate(row = factor(c("Our sample", paste0("Replicate #", 1:4))[as.numeric(row)], levels = c(paste0("Replicate #", 4:1), "Our sample")), spot = rep(1:10, 5))
+plot_picks <- ggplot(first_four, aes(x = spot, y = row)) +
+  geom_point(aes(size = petal_area), color = "#E3A6CC") +
+  geom_text(aes(label = plant), size = 3.9) +
+  geom_text(data = summarise(first_four, estimate = mean(petal_area), .by = row), aes(x = 11.6, label = sprintf("%.2f", estimate)), color = "#2F62B5", size = 3.9) +
+  annotate("text", x = 11.6, y = 5.65, label = "mean", color = "#2F62B5", size = 3.9) +
+  scale_size_area(max_size = 11, guide = "none") +
+  coord_cartesian(xlim = c(0.7, 12), ylim = c(0.8, 5.5), clip = "off") +
+  theme(axis.title = element_blank(), axis.text.x = element_blank(), axis.ticks = element_blank(), panel.grid = element_blank(), panel.border = element_blank())
+plot_means <- bind_rows("500 samples from the hillside" = tibble(estimate = sapply(samples, \(dat) mean(dat$petal_area)), center = mean(saw_hz_pop$petal_area)),
+                        "500 bootstrap replicates" = tibble(estimate = sapply(replicates, \(dat) mean(dat$petal_area)), center = mean(our_sample$petal_area)), .id = "set") |>
+  mutate(set = factor(set, levels = unique(set))) |>
+  ggplot(aes(x = estimate)) +
+  geom_histogram(binwidth = 0.1, boundary = 0, color = "white") +
+  geom_vline(aes(xintercept = center, color = set), linetype = "42", linewidth = 0.8, show.legend = FALSE) +
+  scale_color_manual(values = c("#C03A3A", "#2F62B5")) +
+  facet_wrap(~set, ncol = 1) +
+  scale_x_continuous(breaks = seq(0.2, 1.6, 0.2)) +
+  labs(x = "Mean petal area (cm\u00b2)", y = "Count")
+plot_boot <- plot_picks + plot_means + plot_layout(widths = c(1.15, 1))
+plot_boot
+```
+
+```{r}
+#| echo: false
+#| results: asis
+# The same plants, samples and replicates for the figure on the website. For every plant: where it stands (x, y), its petal area, and its subspecies. For every sample: ten plant numbers. For every replicate: ten of our plants, A to J
+spots <- read_csv("../../assets/sampling/spots.csv", show_col_types = FALSE)
+list(plants = paste(sprintf("%03.0f%03.0f%03.0f%s", spots$x, spots$y, 100 * saw_hz_pop$petal_area, saw_hz_pop$subspecies), collapse = ""),
+     samples = paste(sprintf("%04d", unlist(lapply(samples, \(dat) sort(as.integer(dat$id))))), collapse = ""),
+     replicates = paste(unlist(lapply(replicates, \(dat) dat$plant)), collapse = ""),
+     parameter = mean(saw_hz_pop$petal_area)) |>
+  jsonlite::toJSON(auto_unbox = TRUE, digits = 4) |>
+  cat('<script type="application/json" id="sampling-data">', x = _, '</script>', sep = "")
+```
 
 **Let's get started by generating one bootstrap replicate from our GC data!** As in the sampling chapter, we use dplyr's slice_sample() function, but this time we set `prop` (`prop = 1` keeps the sample the same size) and we do need to specify `replace = TRUE` to sample with replacement:
 
@@ -218,19 +331,7 @@ plot_count + plot_hist  + plot_annotation(tag_levels = 'A')
 
 ## Building a bootstrap distribution
 
-To build a bootstrap distribution, we (not so) simply repeat this process many times. @fig-bootdist provides an animation of how we build up a bootstrap distribution.
-
-```{r}
-#| message: false
-#| warning: false
-#| column: page-right
-#| fig-width: 12
-#| label: fig-bootdist
-#| echo: false
-#| fig-alt: "An animated two-panel plot that demonstrates the bootstrap process. The left panel rapidly cycles through histograms of different bootstrap samples, with a blue dashed line updating in each frame to show that sample's mean. Simultaneously, the right panel shows a histogram being built. In each frame, the mean from the left panel is added as a blue dot to the right panel's histogram. As the animation progresses, the histogram on the right grows from a single point into a full, bell-shaped distribution, illustrating how the bootstrap distribution is formed from many resamples."
-#| fig-cap: "An animation illustrating the bootstrap procedure for estimating uncertainty. **The left panel**  loops through individual bootstrap samples. The histogram shows the data for the current sample, with colors indicating which 'mom' was selected, the height of which shows how many times the mom was sampled. The blue dashed line marks this bootstrap sample's mean. **The right panel** shows the mean from the left panel added as a single blue dot to the distribution on the right. This panel is cumulative, showing the distribution of all bootstrap sample means calculated so far. **In both panels** the red dashed line represents the mean of the original sample, providing a constant point of reference."
-include_graphics("../../figs/stats_foundations/uncertainty/boot_dist_cartoon.gif")
-```
+To build a bootstrap distribution, we (not so) simply repeat this process many times, as we did in @fig-bootdist.
 
 
 The code to do this is a bit tricky -- in fact I will show you an R package to make this easier in the next subsection -- so there is no need to carefully follow this code. But here's one way to build up a bootstrap distribution:
@@ -310,7 +411,7 @@ The bootstrap standard error of 0.024 means that the average distance between an
 ```{r}
 #| echo: false
 #| eval: false
-# Makes the animation in @fig-bootdist. Not run when the book is built.
+# Makes boot_dist_cartoon.gif, the animation that used to be in @fig-bootdist. Not run when the book is built.
 library(patchwork)
 set.seed(12)
 shown <- c(1:10, 15, seq(25, 475, 25), 490, 491:500)                     # the bootstrap samples we show: each one at first, then every 25th

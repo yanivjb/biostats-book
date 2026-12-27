@@ -140,7 +140,7 @@ skip-video:
 # Plots are drawn at the size they print. Two sizes: the full text width (5.35 in), and small
 # (2.5 in, caption beside it) for plots that sit in the margin on the web. Exceptions, width x height in inches:
 size:
-  fig-bootdist: 5.35 x 2.2
+  fig-bootdist: 5.35 x 2.4
   fig-sampdist: 5.35 x 2.0
   fig-poscause: 5.35 x 1.35
   fig-minimize_ss_a: 5.35 x 3.5
@@ -315,4 +315,3 @@ labels:
 # Which frame of an animation to print (default: 90% of the way through)
 gif-frame:
   petal_area_median: 30     # sorted, with the median marked
-  boot_dist_cartoon: 34

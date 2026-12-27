@@ -1,4 +1,4 @@
-<!-- What the scrolling figures in 8.1 (sampling.html) and 8.2 (sampling_error.html) have in common: how they look on the page, the hillside with all of its plants,
+<!-- What the scrolling figures in 8.1 (sampling.html), 8.2 (sampling_error.html) and 9.1 (bootstrap.html) have in common: how they look on the page, the hillside with all of its plants,
      the flags, the petals, the pencil, and how the picture follows the text. The picture stays in view while the text scrolls, and goes from one step to the next.
      petals.webp:  petals cut out of clarkia_pics/petal_page.png (xantiana) and clarkia_pics/parv_color_poly_1.png (parviflora: a white flower, colored pink here)
      hillside.jpg: clarkia_pics/many_xan_3.png, faded
@@ -91,6 +91,9 @@ function hillsideFigure(label, design) {
   });
 
   const blank = (w, h) => Object.assign(document.createElement("canvas"), { width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(h)) });
+  const halves = pic => {                                                        // the same picture at five sizes, so that small ones stay clean
+    const sizes = [pic]; for (let k = 1; k < 5; k++) { const next = blank(pic.width / 2 ** k, pic.height / 2 ** k), g = next.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(sizes[k - 1], 0, 0, next.width, next.height); sizes.push(next); } return sizes;
+  };
   const picture = name => new Promise((done, fail) => { const i = new Image(); i.onload = () => done(i); i.onerror = fail; i.src = folder + name; });
   let hill, others, W, H, FW, F, small, dpr, fs, photo, crowd, grown, where = 0, then = 0, ready = false;
 
@@ -173,8 +176,8 @@ function hillsideFigure(label, design) {
     inside(0, 0, FW, F, () => { c.imageSmoothingQuality = "high"; c.drawImage(hill, 0, photo.y, FW, photo.h); c.globalAlpha = seen; c.drawImage(crowd, 0, 0, FW, F); c.globalAlpha = 1; front(); });
     box(0, 0, FW, F, FRAME);
   }
-  function petal(p, x, y, cm, turn, alpha = 1, g = c) {                          // one petal with its middle at (x, y), where 1 cm is `cm` pixels long
-    const one = PETALS[p.petal], k = Math.sqrt(p.area / one.area) * cm, pic = one.sizes[clamp(Math.floor(Math.log2(1 / (k * dpr))), 0, 4)];
+  function petal(p, x, y, cm, turn, alpha = 1, g = c, one = PETALS[p.petal]) {   // one petal with its middle at (x, y), where 1 cm is `cm` pixels long
+    const k = Math.sqrt(p.area / one.area) * cm, pic = one.sizes[clamp(Math.floor(Math.log2(1 / (k * dpr))), 0, 4)];
     g.save(); g.globalAlpha = alpha; g.translate(x, y); g.rotate(turn); g.scale(p.flip ? -k : k, k); g.imageSmoothingQuality = "high"; g.drawImage(pic, -one.w / 2, -one.h / 2, one.w, one.h); g.restore();
   }
   function carry(p, t, to, up = 1) {                                             // a petal on its way from the hillside to where we tape it down
@@ -186,9 +189,10 @@ function hillsideFigure(label, design) {
     if (done < 1) { c.beginPath(); c.rect(-3, -size, w * done, size * 1.6); c.clip(); } c.textAlign = "left"; c.fillStyle = c.strokeStyle = color; c.lineWidth = small ? .35 : .3; c.fillText(said, 0, 0); c.strokeText(said, 0, 0); c.restore();
   }
 
-  const figure = design({ data, steps, c, plants, clamp, mix, ease, part, fixed, luck, INK, SOFT, FRAME, BLUE, RED, FONT, blank, words, widthOf, fits, line, fill, box, inside, hillside, sampled, petal, carry, pencil }), { seconds } = figure;
+  const figure = design({ data, steps, c, plants, clamp, mix, ease, part, fixed, luck, INK, SOFT, FRAME, BLUE, RED, FONT, PETALS, blank, halves, words, widthOf, fits, line, fill, box, inside, hillside, sampled, petal, carry, pencil }), { seconds } = figure;
   function draw() {
-    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = "#fff"; c.fillRect(0, 0, W, H); if (ready) figure.draw(where, ...others);
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = "#fff"; c.fillRect(0, 0, W, H); if (!ready) return;
+    c.save(); figure.draw(where, ...others); c.restore();
   }
 
   // ---- Moving. When the text of a step scrolls up into view, the picture moves on to that step (or back), and it always stops on a step
@@ -203,7 +207,7 @@ function hillsideFigure(label, design) {
     if (then) requestAnimationFrame(move);
   }
   let size = "";
-  const begin = () => { build(); where = target(); then = 0; draw(); title(); };
+  const begin = () => { if (!stage.clientWidth) return; build(); where = target(); then = 0; draw(); title(); };      // no width: hidden, as when the page is printed
   addEventListener("scroll", () => { if (ready && !then && target() !== where) requestAnimationFrame(move); }, { passive: true });
   const watch = new ResizeObserver(() => { if (size !== (size = [root.clientWidth, tops.offsetHeight, caption.offsetHeight].join())) begin(); });
   watch.observe(tops); watch.observe(caption);
@@ -213,10 +217,7 @@ function hillsideFigure(label, design) {
   const pencilFont = new FontFace("Nothing You Could Do", `url(${folder}pencil.woff2)`), used = ['400 16px "Source Sans 3"', '600 16px "Source Sans 3"', '700 16px "Source Sans 3"', '400 16px "Source Serif 4"', "400 16px Inconsolata"];
   Promise.all([picture("petals.webp"), picture("hillside.jpg"), pencilFont.load().then(f => document.fonts.add(f)), ...used.map(f => document.fonts.load(f).catch(() => {}))]).then(async ([sheet, back]) => {
     hill = back; others = await Promise.all((figure.pictures || []).map(picture));
-    for (const one of PETALS) {                                                  // each petal at five sizes, so that small ones stay clean
-      one.sizes = [blank(one.w, one.h)]; one.sizes[0].getContext("2d").drawImage(sheet, one.x, one.y, one.w, one.h, 0, 0, one.w, one.h);
-      for (let k = 1; k < 5; k++) { const next = blank(one.w / 2 ** k, one.h / 2 ** k), g = next.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(one.sizes[k - 1], 0, 0, next.width, next.height); one.sizes.push(next); }
-    }
+    for (const one of PETALS) { const pic = blank(one.w, one.h); pic.getContext("2d").drawImage(sheet, one.x, one.y, one.w, one.h, 0, 0, one.w, one.h); one.sizes = halves(pic); }
     ready = true; begin();
   }).catch(() => {                                                               // no pictures: show the text and then the plot, as in print
     watch.disconnect(); root.classList.remove("live"); root.append(...steps, still); sides.remove(); caption.remove(); root.querySelectorAll(".sampling-still").forEach(e => e.classList.remove("sampling-still"));

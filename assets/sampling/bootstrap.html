@@ -1,0 +1,194 @@
+<!-- Section 9.1: we bootstrap the first sample from chapter 8. Its page comes apart into ten cards. We pick a card, trace its petal onto a new page, and put it back, until the page has
+     ten petals: one bootstrap replicate. The page goes on the pile for its mean, and the pages pile up into the bootstrap distribution. In the end the sampling distribution from 8.2 joins it.
+     The words and the caption are in the chapter. Its R code picks the replicates, finds their means, and draws the plot (for print). It also hands over the plants, the samples
+     and the replicates for this picture, which takes the plot's place on the website. The petals, and how the picture follows the text, are in hillside.html -->
+<style>
+@container sampling-steps (min-width: 840px) { .sampling-steps.live .step:last-child { min-height: 78svh; } }     /* the picture stays until we have seen the last step */
+</style>
+<script>
+if (!window.hillsideFigure) document.write("This is only a piece of section 9.1 (book_sections/uncertainty/bootstrap.html). Open that page to see the figure.");
+window.hillsideFigure?.("fig-bootdist", ({ data, c, plants, clamp, mix, ease, part, fixed, luck, INK, SOFT, FRAME, BLUE, RED, FONT, PETALS, blank, halves, words, widthOf, fits, line, fill, box, hillside, petal, pencil }) => {
+  const LETTERS = "ABCDEFGHIJ", PAPER = "#fbfaf5", FROM = .15, TO = 1.65;        // our ten plants, and the ends of the axis
+
+  // The ten plants in each sample or replicate, and the mean of their petal areas. `bars` says which bar of the histogram it is in (as in ggplot, 0.7 is in the bar from 0.6 to 0.7), and `under` how many earlier ones are below it
+  const setOf = tens => {
+    const means = tens.map(ten => Math.round(ten.reduce((sum, p) => sum + 100 * p.area, 0)) / 1000), bars = means.map(m => Math.ceil(10 * m - 1e-6) - 1), high = {};
+    const middle = means.reduce((a, b) => a + b) / means.length, sd = Math.sqrt(means.reduce((sum, m) => sum + (m - middle) ** 2, 0) / (means.length - 1));
+    return { tens, means, bars, sd, under: bars.map(b => (high[b] = (high[b] ?? -1) + 1)) };
+  };
+  const samples = setOf(data.samples.match(/.{40}/g).map(ids => ids.match(/.{4}/g).map(id => plants[id - 1]))), ours = samples.tens[0], estimate = samples.means[0];
+  const boots = setOf(data.replicates.match(/.{10}/g).map(ten => [...ten].map(letter => ours[LETTERS.indexOf(letter)]))), ALL = boots.tens.length;
+  const times = boots.tens.map(ten => ours.map(p => ten.filter(q => q === p).length));                    // how many times each of our plants is in a replicate
+
+  // ---- When everything happens, in seconds ----
+  const inTurn = (at, takes) => takes.map(t => { at += t; return [at - t, t]; });
+  const plans = [                                                                // the first four replicates: when we pick each plant (and how long that takes), note who is missing, write down the mean, and put the page on the pile
+    { picks: inTurn(1.9, [1.7, 1.45, 1.2, 1.05, .95, .9, .85, .8, .8, .8]), zeros: 12.7, mean: 13.3, land: 14 },
+    { picks: inTurn(.6, ours.map(() => .55)), zeros: 6.2, mean: 6.8, land: 7.4 },
+    ...[3, 4].map(() => ({ picks: ours.map((_, j) => [.55 + .04 * j, 1.2]), zeros: 1, mean: 2.2, land: 2.8 }))
+  ];
+  const seconds = [12.6, 3.1, 8.7, 4.2, 4.2, 13, 3];                             // the first replicate takes two steps of the text
+  const rate = Math.log(ALL / 4) / (seconds[5] - 1.2), lands = k => .6 + Math.log((k + 1) / 4) / rate;       // then from 4 to 500, faster and faster
+  const count = time => Math.floor(clamp(4 * Math.exp(rate * (time - .6)), 4, ALL) + 1e-6);
+  const rush = []; for (let k = 4; k < ALL; k++) if (!rush.length || lands(k) - .8 > rush.at(-1).at + .2) rush.push({ k, at: lands(k) - .8 });          // the ones that we show: at most five a second
+
+  // ---- Sizes ----
+  let W, FW, F, x0, small, dpr, beside, card, first, slot, little, low, raised, high, wide, tall, later;
+  const between = (a, b, t) => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t) });
+  const plot = (left, right, top, base) => ({ left, right, top, base, X: v => left + (v - FROM) / (TO - FROM) * (right - left) });
+  function build(sizes) {
+    const { V, L, y0, H } = sizes; ({ W, FW, F, x0, small, dpr } = sizes); beside = x0 > 0;
+    // Our sample as cards, where the hillside was
+    const m = small ? 5 : 12, g = small ? 4 : 8, w = (FW - 2 * m - 4 * g) / 5, h = (F - 2 * m - g) / 2, letter = clamp(h * .16, 11.5, 22), area = clamp(h * .11, 9, 15);
+    const sides = ours.map(p => { const one = PETALS[p.petal], k = Math.sqrt(p.area / one.area), a = Math.abs(lean(p)); return [k * (one.w * Math.cos(a) + one.h * Math.sin(a)), k * (one.h * Math.cos(a) + one.w * Math.sin(a))]; });
+    card = { w, h, letter, area, at: i => ({ x: m + i % 5 * (w + g), y: m + Math.floor(i / 5) * (h + g), w, h }), cm: Math.min((w - letter * 1.2) / Math.max(...sides.map(s => s[0])), (h - area * 1.7 - 4) / Math.max(...sides.map(s => s[1]))) };
+    // The histogram below it (or beside it), and where it goes when the sampling distribution joins it
+    const left = small ? 32 : 50, foot = small ? 32 : 47, ticks = small ? 15 : 21, gap = small ? 8 : 12; low = plot(x0 + left, W - 1, y0, y0 + L - foot);
+    const each = (low.base - ticks - gap) / 2; high = beside ? plot(left, FW - 1, 0, low.base) : plot(left, W - 1, 0, each); raised = beside ? low : { ...low, top: low.base - each };
+    wide = low.X(.1) - low.X(0) - 2; tall = Math.min(wide * .56, (low.base - low.top - (small ? 32 : 44)) / 10);                     // a page in the pile, as long as there are few of them
+    // Pages that we can read: our sample, the replicate we are working on, and that one when we are in a hurry
+    const off = small ? 5 : 8, page = (x, y, w, ratio = .66) => ({ x, y, w, h: w * ratio }), one = Math.min(V * .9, (L - 4) / .7, 380);
+    first = page(x0 + (V - one) / 2, y0 + (L - one * .7) / 2, one, .7);
+    slot = page(low.left + off, low.top + off, Math.min(low.X(estimate) - low.left - off - (small ? 7 : 14), (low.base - low.top - off - tall - (small ? 15 : 24)) / .66, 310));
+    little = page(low.left + off, low.top + (small ? 19 : 32), low.X(.55) - low.left - off);
+    samples.sheet = boots.sheet = null; clearTimeout(later); later = setTimeout(() => PETALS[0].sizes && [boots, samples].forEach(sheet), 300);          // so that nothing has to wait for them later
+  }
+
+  // ---- The pieces of the picture ----
+  const lean = p => (luck(p.id, 7) - .5) * .5, letterOf = p => LETTERS[ours.indexOf(p)];
+  const ring = ({ x, y, w, h }, alpha = 1) => { box(x, y, w, h, BLUE, alpha); if (!small) box(x + 1, y + 1, w - 2, h - 2, BLUE, alpha); };
+  function traced(p) {                                                           // a pencil tracing of a petal, as we only have one of each: its outline, and a little of its color
+    const one = PETALS[p.petal]; if (one.traced) return one.traced;
+    const r = p.kind === "P" ? 7 : 4, pad = r + 2, pic = blank(one.w + 2 * pad, one.h + 2 * pad), g = pic.getContext("2d");
+    const tint = color => { const t = blank(one.w, one.h), f = t.getContext("2d"); f.drawImage(one.sizes[0], 0, 0); f.globalCompositeOperation = "source-in"; f.fillStyle = color; f.fillRect(0, 0, one.w, one.h); return t; }, dark = tint("#5a5a5a");
+    for (let a = 0; a < 16; a++) g.drawImage(dark, pad + r * Math.cos(a * Math.PI / 8), pad + r * Math.sin(a * Math.PI / 8));
+    g.drawImage(tint(PAPER), pad, pad); g.globalAlpha = .3; g.drawImage(one.sizes[0], pad, pad);
+    return (one.traced = { w: pic.width, h: pic.height, area: one.area, sizes: halves(pic) });
+  }
+  // Where petal j goes on a page, and where we write its letter and area. `big` is 1 for a page that we can read, and 0 for one in the pile
+  function spot(p, j, { x, y, w, h }, big) {
+    const head = h * .18 * big, tier = (h - head) / 2, row = y + head + Math.floor(j / 5) * tier;
+    return { x: x + w * (.02 + .96 * (j % 5 + .5) / 5), y: row + tier * mix(.5, .41, big), under: row + tier * .93, cm: w * mix(.115, .096, big), turn: lean(p) };
+  }
+  function label(p, s, w) {                                                      // sizes and places of the letter and the area under a petal
+    const a = w * .074, b = w * .055, l = widthOf(letterOf(p), a, 400, FONT.pencil), gap = w * .012, x = s.x - (l + gap + widthOf(fixed(p.area, 2), b, 400, FONT.pencil)) / 2;
+    return { letter: [x, s.under, a], area: [x + l + gap, s.under, b] };
+  }
+  function page(ten, at, big, { name, mean, trace = true, on = () => 1, wrote = () => 1, known = 1, alpha = 1 }) {
+    if (alpha <= 0) return; const { x, y, w, h } = at, spots = ten.map((p, j) => spot(p, j, at, big));
+    fill(x, y, w, h, PAPER, alpha); box(x, y, w, h, FRAME, alpha); ten.forEach((p, j) => { if (on(j)) petal(p, spots[j].x, spots[j].y, spots[j].cm, spots[j].turn, alpha, c, trace ? traced(p) : undefined); });
+    const seen = alpha * part(big, .6, 1), said = `mean ${fixed(mean, 2)}`, size = Math.min(w * .085, w * 88 / widthOf(name + said, 100, 400, FONT.pencil)); if (seen <= 0) return;
+    c.save(); c.globalAlpha = seen; pencil(name, x + w * .035, y + h * .14, size, 1, 2); pencil(said, x + w * .965 - widthOf(said, size, 400, FONT.pencil), y + h * .14, size, known, 4, BLUE);
+    ten.forEach((p, j) => { const { letter, area } = label(p, spots[j], w); pencil(letterOf(p), ...letter, part(wrote(j), 0, .4), p.id, INK); pencil(fixed(p.area, 2), ...area, part(wrote(j), .4, 1), p.id + 1); }); c.restore();
+  }
+  // One of our plants on its card. We can't pick it up without putting it back: `lit` is how far it is up. `ticks` are the times we picked it, and `gone` is 1 when we know that we didn't
+  const middle = ({ x, y, w, h }) => ({ x: x + w * .52, y: y + (h - card.area * 1.2) / 2 + 2, cm: card.cm });
+  function drawCard(i, { ticks, seen = 1, gone, lit }) {
+    const p = ours[i], at = card.at(i), up = lit * (small ? 3 : 6), { x, w, h } = at, y = at.y - up, here = mix(1, .3, gone), m = middle({ x, y, w, h }), said = fixed(p.area, 2);
+    fill(x, y, w, h, lit ? PAPER : "#fff"); fill(x, y, w, h, PAPER, here); box(x, y, w, h, FRAME, here); petal(p, m.x, m.y, m.cm, lean(p), here);
+    c.save(); c.globalAlpha = here; pencil(LETTERS[i], x + card.letter * .35, y + card.letter * 1.1, card.letter, 1, p.id, INK); pencil(said, x + (w - widthOf(said, card.area, 400, FONT.pencil)) / 2, y + h - card.area * .5, card.area, 1, p.id + 1); c.restore();
+    const long = card.letter * .72, apart = small ? 3.6 : 7, top = y + card.letter * .38, right = x + w - card.letter * .5;
+    ticks.forEach((t, k) => { if (t > 0) { const tx = right - (ticks.length - 1 - k) * apart; c.lineCap = "round"; line(tx + 1.2, top, mix(tx + 1.2, tx - 1.2, t), top + long * t, BLUE, small ? 1.4 : 2.2, seen); c.lineCap = "butt"; } });
+    if (gone > 0) { c.save(); c.globalAlpha = gone; pencil("0", right - card.letter * .5, y + card.letter * 1.1, card.letter, 1, 3, BLUE); c.restore(); } if (lit > 0) ring({ x, y, w, h }, lit);
+  }
+
+  // A histogram that is made out of pages. The more there are, the less we see of each
+  const most = n => 10 + (n > 4 && .18 * (n - 4) + 3 * (1 - Math.exp((4 - n) / 20))), unit = n => tall * 10 / most(n);
+  const block = (set, k, n, { X, base }) => ({ x: X(set.bars[k] / 10) + 1, y: base - (set.under[k] + 1) * unit(n), w: wide, h: unit(n) });
+  function sheet(set) {                                                          // all of its pages, small
+    if (set.sheet) return set.sheet; const PW = Math.ceil(wide * dpr), PH = Math.ceil(tall * dpr), pic = blank(25 * PW, 20 * PH), g = pic.getContext("2d"); g.scale(dpr, dpr); g.fillStyle = PAPER; g.fillRect(0, 0, 25 * PW, 20 * PH);
+    set.tens.forEach((ten, k) => ten.forEach((p, j) => { const s = spot(p, j, { x: k % 25 * PW / dpr, y: Math.floor(k / 25) * PH / dpr, w: wide, h: tall }, 0); petal(p, s.x, s.y, s.cm, s.turn, 1, g, set === boots ? traced(p) : undefined); })); return (set.sheet = pic);
+  }
+  function pile(set, n, at) {
+    const u = unit(n), PW = Math.ceil(wide * dpr), PH = Math.ceil(tall * dpr), from = mix(tall - u, tall * .7 - u / 2, 1 - part(u, 4, 11));              // when they are thin, we look at the middle of the petals
+    for (let k = 0; k < n; k++) { const b = block(set, k, n, at); c.drawImage(sheet(set), k % 25 * PW, Math.floor(k / 25) * PH + from * dpr, PW, u * dpr, b.x, b.y, b.w, b.h); }
+    for (let k = 0; k < n; k++) { const b = block(set, k, n, at); line(b.x, b.y, b.x + b.w, b.y, FRAME, mix(.35, 1, part(u, 4, 11))); }
+    for (let b = 0; b < 17; b++) { const h = set.bars.slice(0, n).filter(a => a === b).length * u; if (h) box(at.X(b / 10) + 1, at.base - h, wide, h + 1, "#8a8a8a"); }
+  }
+  function axes({ left, right, top, base, X }, n, name, title) {
+    const tick = small ? 10 : 13.5, size = small ? 11 : 15, u = unit(n), step = [1, 2, 5, 10, 20, 50].find(s => s * u >= (small ? 22 : 34));
+    for (let v = 0; base - v * u > top + 6; v += step) { line(left, base - v * u, right, base - v * u, "#e5e5e5"); words(String(v), left - (small ? 4 : 7), base - v * u + tick * .35, { size: tick, color: SOFT, align: "right" }); }
+    c.save(); c.translate(left - (small ? 23 : 36), (top + base) / 2); c.rotate(-Math.PI / 2); words(name, 0, 0, { size, align: "center" }); c.restore();
+    for (let v = 2; v <= 16; v += 2) { const x = X(v / 10); line(x, base, x, base + 3, "#737373"); words(fixed(v / 10, 1), x, base + 3 + tick * 1.05, { size: tick, color: SOFT, align: "center" }); }
+    if (title) words("Mean petal area (cm\u00b2)", (left + right) / 2, base + (small ? 28 : 40), { size, align: "center" });
+  }
+  function marker({ X, top, base }, v, color, name) {                            // a dashed line for our estimate or the parameter, with its name
+    const x = X(v); line(x, top + 1, x, base, "#fff", small ? 2.6 : 4, .75); c.save(); c.setLineDash(small ? [5, 2.5] : [8, 4]); line(x, top + 1, x, base, color, small ? 1.4 : 2); c.restore();
+    words(`${name} ${fixed(v, 2)}`, x + (small ? 4 : 7), top + (small ? 13 : 19), { size: small ? 11 : 14.5, weight: 600, color, edge: 4 });
+  }
+  function error({ X, top }, v, { sd }, t) {                                      // one standard error, as an arrow
+    if (t <= 0) return; const y = top + (small ? 25 : 38), size = small ? 11 : 14.5, a = X(v) + 3, end = X(v + sd), b = mix(a + 1, end, ease(part(t, 0, .6))), r = small ? 3 : 4;
+    line(a, y, b, y, INK, 1.4); for (const [x, s] of [[a, 1], [b, -1]]) for (const side of [-1, 1]) line(x, y, x + s * r, y + side * r, INK, 1.4);
+    words(fits(["standard error ", "SE "], low.right - low.X(estimate + boots.sd) - 3 * size, size, 600) + fixed(sd, 2), end + (small ? 4 : 7), y + size * .34, { size, weight: 600, alpha: part(t, .5, 1), edge: 4 });
+  }
+  const heading = ({ left, top }, said, more, seen, moreSeen) => { const x = left + (small ? 5 : 10), y = top + (small ? 13 : 20); words(said, x, y, { size: small ? 12 : 16, weight: 700, alpha: seen, edge: 4 }); words(more, x, y + (small ? 13 : 18), { size: small ? 10.5 : 14.5, color: SOFT, alpha: moreSeen, edge: 4 }); };
+
+  // ---- What is going on at `where` ----
+  const pickAt = (r, j, time) => { const [at, takes] = plans[r].picks[j]; return part(time, at, at + takes); };             // how far along pick j of replicate r is: the card goes up, the petal gets traced, and the card goes back
+  const marks = (r, time) => ours.map((p, i) => {                                // and what that does to our cards
+    const mine = boots.tens[r].map((q, j) => q === p && pickAt(r, j, time)).filter(t => t !== false);
+    return { ticks: mine.map(t => part(t, .08, .26)), gone: mine.length ? 0 : ease(part(time, plans[r].zeros, plans[r].zeros + .5)), lit: Math.max(0, ...mine.map(t => ease(part(t, 0, .14)) * (1 - ease(part(t, .66, .84))))) };
+  });
+  let last = { since: 0 };                                                       // in a hurry, each replicate stays on the cards for a moment, also when the picture has to catch up with the reader
+  const steady = k => { const now = performance.now(); if (k !== last.k && now - last.since > 150) last = { k, since: now }; return last.k; };
+
+  function draw(where) {
+    const r = clamp(Math.ceil(where) - 2, 0, 3), time = where <= 1 ? where * seconds[0] : where <= 2 ? seconds[0] + (where - 1) * seconds[1] : (where - r - 1) * seconds[r + 1], plan = plans[r];
+    const hurry = where > 5, clock = part(where, 5, 6) * seconds[5], end = part(where, 6, 7), landed = time >= plan.land + 1;
+    const old = hurry ? 1 - ease(part(clock, 0, .35)) : r ? 1 - ease(part(time, 0, .4)) : 0;                                 // how much we still see of the replicate before this one
+    const n = hurry ? count(clock) : r + landed, at = end ? { ...low, top: mix(low.top, raised.top, ease(part(end, 0, .45))) } : low, started = where < 1 ? ease(part(time, .9, 1.7)) : 1;
+
+    // The histogram of the replicates
+    if (started) {
+      axes(at, n, "Bootstrap replicates", true); pile(boots, n, at); marker(at, estimate, BLUE, "our estimate"); box(at.left, at.top, at.right - at.left, at.base - at.top, FRAME);
+      if (hurry) heading(at, `${n} bootstrap replicates`, "from our one sample", part(clock, .2, .5), part(end, .4, .6)); error(at, estimate, boots, part(end, .6, 1));
+      const [k, seen] = hurry ? [3, old] : landed ? [r, part(time, plan.land + 1, plan.land + 1.3)] : [r - 1, old];           // the newest page in the pile, and its mean
+      if (seen > 0) { const b = block(boots, k, n, at), size = small ? 11 : 14.5, mid = b.x + b.w / 2, x = Math.abs(mid - at.X(estimate)) < size * 1.4 ? at.X(estimate) + size * 1.35 : mid; ring({ ...b, h: b.h + 1 }, seen); words(fixed(boots.means[k], 2), x, b.y - 5, { size, weight: 700, color: BLUE, align: "center", alpha: seen, edge: 4 }); }
+      fill(x0, low.top, W - x0, low.base - low.top + 60, "#fff", 1 - started);
+    }
+
+    // The pages next to it
+    const named = k => ({ name: `Replicate #${k + 1}`, mean: boots.means[k] });
+    if (hurry) {
+      page(boots.tens[3], slot, 1, { ...named(3), alpha: old });
+      for (const { k, at: from } of rush) { const t = (clock - from) / .8; if (t > 0 && t < 1) { const e = ease(part(t, .3, 1)); page(boots.tens[k], between(little, block(boots, k, Math.max(n, k + 1), at), e), 1 - e, { ...named(k), alpha: part(t, 0, .1) }); } }
+    } else if (where > 0) {
+      if (r) page(boots.tens[r - 1], slot, 1, { ...named(r - 1), alpha: old }); const come = r ? part(time, .2, .55) : part(time, 1.4, 1.9), e = ease(part(time, plan.land, plan.land + 1));
+      page(boots.tens[r], { ...slot, y: slot.y + 20 * (1 - ease(come)) }, 1, { ...named(r), on: j => pickAt(r, j, time) >= .62, wrote: j => part(pickAt(r, j, time), .62, .86), known: part(time, plan.mean, plan.mean + .5), alpha: come });
+      if (e > 0 && !landed) page(boots.tens[r], between(slot, block(boots, r, r + 1, low), e), 1 - e, named(r));
+    }
+
+    // Above it: the hillside that we can't see, our cards, and in the end the sampling distribution
+    if (where < 1 && time < .8) { hillside(.07, () => { const size = F * .33; fill(0, 0, FW, F, "#fff", .6); words("?", FW / 2, F / 2 + size * .36, { size, weight: 600, color: "#808080", align: "center" }); }); fill(0, 0, FW, F, "#fff", ease(part(time, .1, .8))); }
+    const cut = where < 1 ? j => ease(part(time, .15 + .05 * j, 1.1 + .05 * j)) : () => 1, cards = 1 - part(end, .05, .25);
+    if (cards > 0) {
+      const now = hurry ? (clock < rush[0].at ? marks(3, 99) : (k => ours.map((_, i) => ({ ticks: Array(times[k][i]).fill(1), gone: +!times[k][i], lit: +!!times[k][i] })))(steady(rush.findLast(s => s.at <= clock).k))) : marks(r, time);
+      const before = r && !hurry && marks(r - 1, 99), done = hurry ? part(clock, seconds[5] - .5, seconds[5] - .1) : 0;
+      box(0, 0, FW, F, FRAME);
+      const looks = ours.map((_, i) => old > 0 ? { ...(before || now)[i], seen: old, gone: old * (before || now)[i].gone, lit: 0 } : { ...now[i], seen: 1 - done, gone: now[i].gone * (1 - done), lit: now[i].lit * (1 - done) });
+      for (const i of [...ours.keys()].filter(i => cut(i) >= 1).sort((a, b) => looks[a].lit - looks[b].lit)) drawCard(i, looks[i]);
+      if (cards < 1) fill(0, 0, FW, F, "#fff", 1 - cards);
+    }
+    if (where < 1 && cut(9) < 1) {                                               // the page of our sample comes apart
+      page(ours, first, 1, { name: "Our sample", mean: estimate, trace: false, on: j => !cut(j), wrote: j => +!cut(j), alpha: 1 - part(time, .3, .9) });
+      ours.forEach((p, j) => {
+        const e = cut(j); if (e <= 0 || e >= 1) return; const s = spot(p, j, first, 1), from = label(p, s, first.w), to = card.at(j), m = middle(to), tier = first.h * .41, said = fixed(p.area, 2);
+        const b = between({ x: first.x + first.w * (.02 + .192 * (j % 5)), y: first.y + first.h * .18 + Math.floor(j / 5) * tier, w: first.w * .192, h: tier }, to, e), go = (a, b) => a.map((v, k) => mix(v, b[k], e));
+        fill(b.x, b.y, b.w, b.h, PAPER); box(b.x, b.y, b.w, b.h, FRAME, part(e, 0, .1)); petal(p, mix(s.x, m.x, e), mix(s.y, m.y, e), mix(s.cm, m.cm, e), s.turn);
+        pencil(LETTERS[j], ...go(from.letter, [to.x + card.letter * .35, to.y + card.letter * 1.1, card.letter]), 1, p.id, INK); pencil(said, ...go(from.area, [to.x + (to.w - widthOf(said, card.area, 400, FONT.pencil)) / 2, to.y + to.h - card.area * .5, card.area]), 1, p.id + 1);
+      });
+    }
+    if (end > .2) {
+      const seen = ease(part(end, .25, .55)); axes(high, ALL, "Samples", beside); pile(samples, ALL, high); marker(high, data.parameter, RED, "parameter"); box(high.left, high.top, high.right - high.left, high.base - high.top, FRAME);
+      heading(high, `${ALL} samples`, "from the hillside", 1, 1); error(high, data.parameter, samples, part(end, .6, 1)); if (seen < 1) fill(0, 0, beside ? FW : W, high.base + (beside ? 60 : 21), "#fff", 1 - seen);
+    }
+
+    // Tracings on their way from a card to the page
+    if (!hurry && where > 0) boots.tens[r].forEach((p, j) => {
+      const t = part(pickAt(r, j, time), .16, .62); if (t <= 0 || t >= 1) return; const e = ease(t), i = ours.indexOf(p), to = spot(p, j, slot, 1), m = middle(card.at(i));
+      petal(p, mix(m.x, to.x, e), mix(m.y - (small ? 3 : 6), to.y, e), mix(m.cm, to.cm, e), lean(p), 1, c, traced(p));
+    });
+  }
+  return { seconds, flagged: [], build, draw };
+});
+</script>

@@ -209,8 +209,8 @@ gc_rils                                        |&gt;
 <section id="watch">
 <h2>Animations and videos</h2>
 <figure id="unc2">
-<img src="../figs/stats_foundations/uncertainty/boot_dist_cartoon.gif" alt="An animated two-panel plot that demonstrates the bootstrap process. The left panel rapidly cycles through histograms of different bootstrap samples, with a blue dashed line updating in each frame to show that sample's mean. Simultaneously, the right panel shows a histogram being built. In each frame, the mean from the left panel is added as a blue dot to the right panel's histogram. As the animation progresses, the histogram on the right grows from a single point into a full, bell-shaped distribution, illustrating how the bootstrap distribution is formed from many resamples." loading="lazy" width="1280" height="528">
-<figcaption>An animation illustrating the bootstrap procedure for estimating uncertainty. <strong>The left panel</strong> loops through individual bootstrap samples. The histogram shows the data for the current sample, with colors indicating which ‘mom’ was selected, the height of which shows how many times the mom was sampled. The blue dashed line marks this bootstrap sample’s mean. <strong>The right panel</strong> shows the mean from the left panel added as a single blue dot to the distribution on the right. This panel is cumulative, showing the distribution of all bootstrap sample means calculated so far. <strong>In both panels</strong> the red dashed line represents the mean of the original sample, providing a constant point of reference.</figcaption>
+<p><a class="button" href="../book_sections/uncertainty/bootstrap.html#fig-bootdist">Watch the animation</a></p>
+<figcaption>The creation of a bootstrap distribution. Each bootstrap replicate picks ten plants from our sample with replacement, and adds their mean petal area to a histogram, until we have 500 of them. Our estimate is in blue, and the true population parameter is in red.</figcaption>
 </figure>
 </section>
 <section id="try">

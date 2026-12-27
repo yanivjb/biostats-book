@@ -43,13 +43,13 @@ By the end of this subsection, students should be able to:
 * **Description:** A multi-colored histogram showing the distribution of the proportion of hybrid offspring in the original sample.
 * **Tutor Context:** This is the **starting point**. The tutor should refer to this figure to discuss the shape of the **original sample data**. Its strong right skew is a good reason why a method like bootstrapping, which doesn't assume a normal distribution, is so useful.
 
-#### **Figure 2**
-* **Description:** A two-panel plot visualizing a single bootstrap replicate. Panel A shows which individuals were sampled and how many times. Panel B is a histogram of the data in that one bootstrap sample.
-* **Tutor Context:** This figure is key to explaining the **mechanism of bootstrapping**. The tutor can use Panel A to explain **sampling with replacement** (noting that some individuals are missing while others are present multiple times) and Panel B to show what a single bootstrap sample looks like.
+#### **Figure 2 (Scrolling animation)**
+* **Description:** Bootstraps one sample of ten *Clarkia* plants, lettered A to J, for mean petal area. The page with the sample comes apart into ten cards. A card is picked at random, its petal is copied onto a new page, and the card goes back, until the new page has ten petals. The page's mean goes onto a histogram. This is shown one plant at a time for the first two bootstrap replicates, ten at once for the next two, and then sped up to 500. At the end, the bootstrap distribution sits below the sampling distribution from the previous chapter.
+* **Tutor Context:** This figure is key to explaining the **mechanism of bootstrapping**. The tutor can use it to explain **sampling with replacement** (bootstrap replicate #1 has plant D three times and B twice, but no A, C or F), and why each replicate gives a different estimate (1.01 in the sample; 0.73, 1.25, 0.91 and 1.07 in the first four replicates). The final comparison shows that the bootstrap distribution is about as wide as the sampling distribution (a standard error of 0.19 compared to 0.22) but is centered on the estimate (1.01), not on the parameter (0.84).
 
-#### **Figure 3 (Animation)**
-* **Description:** An animated GIF that illustrates how the bootstrap distribution is built by repeatedly taking sample means and adding them to a histogram.
-* **Tutor Context:** The tutor should refer to this animation to explain the **iterative process** of building a bootstrap distribution. It connects the idea of taking one bootstrap sample (Figure 2) to the final result (Figure 4) by showing how thousands of sample means are collected.
+#### **Figure 3**
+* **Description:** A two-panel plot visualizing a single bootstrap replicate of the GC data. Panel A shows which individuals were sampled and how many times. Panel B is a histogram of the data in that one bootstrap sample.
+* **Tutor Context:** This is the same idea as Figure 2 with the chapter's own data. The tutor can use Panel A to explain **sampling with replacement** (noting that some individuals are missing while others are present multiple times) and Panel B to show what a single bootstrap sample looks like.
 
 #### **Figure 4**
 * **Description:** A histogram showing the final, complete bootstrap distribution of the mean. It is unimodal and roughly symmetric.

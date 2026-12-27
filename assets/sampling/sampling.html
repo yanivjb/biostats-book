@@ -3,7 +3,8 @@
      It also hands over the plants and the numbers for this picture, which takes the plot's place on the website. The hillside, and how the picture follows the text, are in hillside.html.
      stigma.jpg: from clarkia_pics/xan_parv_together.png -->
 <script>
-hillsideFigure("fig-paramvEst", ({ data, steps, c, plants, clamp, mix, ease, part, fixed, luck, SOFT, FRAME, RED, FONT, words, widthOf, fits, line, fill, box, inside, hillside, sampled, petal, carry, pencil }) => {
+if (!window.hillsideFigure) document.write("This is only a piece of section 8.1 (book_sections/sampling/sampling.html). Open that page to see the figure.");
+window.hillsideFigure?.("fig-paramvEst", ({ data, steps, c, plants, clamp, mix, ease, part, fixed, luck, SOFT, FRAME, RED, FONT, words, widthOf, fits, line, fill, box, inside, hillside, sampled, petal, carry, pencil }) => {
   // The four traits: colors as in the book's plots, and what they are called on the field sheet, in the .csv, and in our code. Shorter names are for small screens
   const TRAITS = [
     { color: "#B02E30", digits: 2, names: ["Herkogamy"], sheet: ["Herkogamy (mm)", "Herkogamy"], csv: "herkogamy", code: ["mean(herkogamy),"] },
