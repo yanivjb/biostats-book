@@ -1,5 +1,9 @@
 # 2.5 Two continuous variables {.unnumbered #two_continuous}
 
+---
+include-after-body: ../../assets/plot-steps.html
+---
+
 
 ```{r}
 #| echo: false
@@ -14,6 +18,7 @@ library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
 source("../../_plot_style.R")
+plots_that_move()
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link)|>
   dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
@@ -90,12 +95,9 @@ By default ggplot adds uncertainty about its guess of the line with a grey backg
 
 At times transforming the data makes patterns easier to see. We can transform our presentation of the data with the `trans` argument in the [`scale_x_continuous()`](https://ggplot2.tidyverse.org/reference/scale_continuous.html) (or [`scale_y_continuous()`](https://ggplot2.tidyverse.org/reference/scale_continuous.html)) functions.
 
-:::::: panel-tabset
+:::::: {.plot-steps .column-page-right}
 
-## `point()`
-
-::: {style="background-color: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
-
+### `point()` {#two_continuous_point}
 
 We present the data with [`geom_point()`](https://ggplot2.tidyverse.org/reference/geom_point.html). Because some data  points overlapped 
 
@@ -111,15 +113,9 @@ ggplot(ril_data, aes(x = mean_visits, y  = prop_hybrid))+
   geom_point(size = 3, alpha = .4)
 ```
 
-:::  
-
-## transform 
-
-::: {style="background-color: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
+### transform {#two_continuous_transform}
 
 Sometimes nonlinear scales better reveal trends. Transforming the scale on which the data are presented (rather than transforming the data itself) is nice because we retain original values. 
-
-
 
 ```{r}
 #| message: false
@@ -135,16 +131,11 @@ ggplot(ril_data, aes(x = mean_visits, y  = prop_hybrid))+
 
 :::
 
-:::  
-
-## linear trend 
-
-::: {style="background-color: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
+### linear trend {#two_continuous_linear}
 
 The `geom_smooth()` allows us to highlight patterns in our data. There are lots of ways to draw trends through data, and we can specify how we want to do so with the `method` argument. 
 
 Here I present the standard "best-fit" line with `method = "lm"`.  The grey area around that line represents plausible lines that would also have been statistically acceptable (more on that later).  
- 
 
 ```{r}
 #| message: false
@@ -155,12 +146,7 @@ ggplot(ril_data, aes(x = mean_visits, y  = prop_hybrid))+
   scale_x_continuous(trans = "log1p")
 ```
 
-:::  
-
-## smoothed average 
-
-::: {style="background-color: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
-
+### smoothed average {#two_continuous_smoothed}
 
 Sometimes a simple line does not do a great job of highlighting patterns. Specifying  `method = "loess"` presents a smoothed moving average. 
 
@@ -175,10 +161,7 @@ ggplot(ril_data, aes(x = mean_visits, y  = prop_hybrid))+
   scale_x_continuous(trans = "log1p")
 ```
 
-:::  
-
-
-:::::: 
+::::::
 
 
 **Interpretation:**     Returning to our motivating question, we see that the proportion of seeds that are hybrids appears to increase with pollinator visitation. Later in the term we will address this question more rigorously.     

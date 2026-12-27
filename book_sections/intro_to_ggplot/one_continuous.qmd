@@ -1,5 +1,9 @@
 # 2.1 A continuous variable {.unnumbered #one_continuous}
 
+---
+include-after-body: ../../assets/plot-steps.html
+---
+
 
 
 
@@ -16,6 +20,7 @@ library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
 source("../../_plot_style.R")
+plots_that_move()
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link)|>
   dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
@@ -99,11 +104,9 @@ include_graphics("../../figs/intro_to_r/intro_to_ggplot/hist_sketch.png")
 3. **The geometric object (`geom`) that displays the data:** In this case, we use [`geom_histogram()`](https://ggplot2.tidyverse.org/reference/geom_histogram.html) for a histogram or [`geom_density()`](https://ggplot2.tidyverse.org/reference/geom_density.html) for a density plot. These are added to the plot using a `+`, as shown in the examples below.  
 
 
-:::::: panel-tabset
+:::::: {.plot-steps .column-page-right}
 
-## Set up 
-
-::: {style="background-color: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
+### Set up {#one_continuous_setup}
 
 Inside the [`ggplot()`](https://ggplot2.tidyverse.org/reference/ggplot.html) function, we tell R that we are working with the `ril_data`, and we map `mean_visits` onto x inside `aes()`. The result is a boring canvas, but it is the canvas we build on. 
 
@@ -113,12 +116,7 @@ Inside the [`ggplot()`](https://ggplot2.tidyverse.org/reference/ggplot.html) fun
 ggplot(data = ril_data, aes(x = mean_visits))
 ```
 
-:::
-
-
-## Adding a geom
-
-::: {style="background-color: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
+### Adding a geom {#one_continuous_geom}
 
 But now we want to show the data. To do so we need to add our `geom`. In this case we show the data as a histogram. 
 
@@ -131,12 +129,7 @@ ggplot(ril_data,aes(x = mean_visits))+
   geom_histogram()
 ```
 
-
-:::
-
-## Elaborations   
-
-::: {style="background-color: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
+### Elaborations {#one_continuous_elaborations}
 
 To take a bit more control of my histogram, I like to:    
 
@@ -151,12 +144,7 @@ ggplot(ril_data, aes(x = mean_visits))+
   geom_histogram(binwidth = .2, color = "white", fill = "pink")
 ```
 
-
-:::
-
-## Density plot  
-
-::: {style="background-color: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
+### Density plot {#one_continuous_density}
 
 Now you can easily make a density plot if you prefer!
 
@@ -166,9 +154,6 @@ Now you can easily make a density plot if you prefer!
 ggplot(ril_data, aes(x = mean_visits))+
   geom_density(color = "white", fill = "pink")
 ```
-
-
-:::
 
 ::::::
 

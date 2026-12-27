@@ -90,13 +90,9 @@ include_graphics("../../figs/intro_to_r/intro_to_ggplot/multexplain.png")
 
 
 
-:::::: panel-tabset
+:::::: {.plot-list}
 
-## Two explanatory variables  
-
-::: {style="background-color: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
-
-
+### Two explanatory variables {#many_explanatory_two}
 
 ```{r}
 #| message: false
@@ -110,17 +106,12 @@ ril_data |>
   geom_smooth(method = "lm", se = FALSE)
 ```
 
-:::  
-
-## Three explanatory variables  
-
-::: {style="background-color: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
+### Three explanatory variables {#many_explanatory_three}
 
 Here I added anther stigma distance as another explanatory variable by mapping it onto size. Note that:   
 
 - I removed the `size = 3` argument from `geom_point()` otherwise it would not map asd onto size.   
 - In this case, it did not reveal much and was probably not worth doing. 
-
 
 ```{r}
 #| message: false
@@ -135,14 +126,7 @@ ril_data |>
   geom_smooth(method = "lm",show.legend = FALSE, se = FALSE)
 ```
 
-
-
-:::
-
-
-
-
-:::::: 
+::::::
 
 
 **Interpretation:**     Returning to the motivating question, we see that visitation increases with both  petal area (positive slope) and pink petals (the red line is higher than the blue line). Later in the term, we will address this question more rigorously.     
@@ -172,11 +156,9 @@ For our analyses, we may find that adding location as a variable helps us better
 
 
 
-:::::: panel-tabset
+:::::: {.plot-list}
 
-## One explanatory "facet"  
-
-::: {style="background-color: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
+### One explanatory "facet" {#many_explanatory_facet}
 
 We can add a small multiple with a "facet". For a single categorical variable, use the [`facet_wrap()`](https://ggplot2.tidyverse.org/reference/facet_wrap.html) function. Here are some notes and options:   
 
@@ -199,11 +181,7 @@ ril_data |>
   theme(legend.position = "bottom")
 ```
 
-:::  
-
-## Two explanatory "facets"  
-
-::: {style="background-color: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
+### Two explanatory "facets" {#many_explanatory_facets}
 
 For two categorical variables, use the [`facet_grid()`](https://ggplot2.tidyverse.org/reference/facet_grid.html) function. Here are some additional notes and options:   
 
@@ -224,11 +202,5 @@ ril_data |>
   geom_smooth(method = "lm", se = FALSE)
 ```
 
-
-:::
-
-
-
-
-:::::: 
+::::::
 

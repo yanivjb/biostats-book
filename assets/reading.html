@@ -1,8 +1,19 @@
 <script>
+// Quarto leaves headings inside a block out of its "On this page" list, so add the ones for the plots in chapter 2.
+document.querySelectorAll("section :is(.plot-steps, .plot-pair, .plot-list) > section").forEach(plot => {
+  const link = [...document.querySelectorAll("#TOC a")].find(a => a.getAttribute("href") === "#" + plot.parentElement.closest("section").id);
+  if (!link) return;
+  const list = link.parentElement.querySelector("ul") || link.parentElement.appendChild(document.createElement("ul")), a = document.createElement("a");
+  link.closest("nav").dataset.tocExpanded = 2; a.className = "nav-link"; a.href = a.dataset.scrollTarget = "#" + plot.id;
+  a.append(...plot.querySelector("h2, h3, h4").cloneNode(true).childNodes);
+  const next = [...list.children].find(li => plot.compareDocumentPosition(document.getElementById(li.firstElementChild.getAttribute("href").slice(1))) & 4), item = document.createElement("li");
+  item.append(a); list.insertBefore(item, next || null);
+});
+
 // Phones and small tablets hide Quarto's "On this page" list, so put a folded copy under the title.
 document.addEventListener("DOMContentLoaded", () => {
   const list = document.querySelector("#TOC > ul"), title = document.querySelector("#title-block-header");
-  if (!list || !title || list.children.length < 2) return;
+  if (!list || !title || list.querySelectorAll("li").length < 2) return;
   const box = document.createElement("details"), copy = list.cloneNode(true);
   copy.querySelectorAll("ul").forEach(u => u.removeAttribute("class"));
   copy.querySelectorAll("a").forEach(a => { ["id", "class", "data-scroll-target"].forEach(x => a.removeAttribute(x)); a.onclick = () => { box.open = false; }; });

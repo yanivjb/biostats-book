@@ -1,5 +1,9 @@
 # 2.3 Continuous y/categorical x {.unnumbered #cont_cat}
 
+---
+include-after-body: ../../assets/plot-steps.html
+---
+
 
 
 
@@ -16,6 +20,7 @@ library(ggplot2)
 library(tidyr)
 source("../../_common.R") 
 source("../../_plot_style.R")
+plots_that_move()
 ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
 ril_data <- readr::read_csv(ril_link)|>
   dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
@@ -80,14 +85,13 @@ gc_sr_rils <- ril_data |>
 
 ## Visualizing associations between a continuous response and a categorical explanatory variable.  
 
-
-We often want to know more than just the distribution of variables, we want to know which, if any, explanatory variables are associated with this variation. So, for example, we may want to know if pollinator visitation differs by location. In this case we map the categorical variable (location) onto the x-axis and the continuous response (visitation) onto the y-axis. 
-
 ```{r}
 #| echo: false
 #| column: margin
 include_graphics("../../figs/intro_to_r/intro_to_ggplot/jitter_sketch.png")
 ```
+
+We often want to know more than just the distribution of variables, we want to know which, if any, explanatory variables are associated with this variation. So, for example, we may want to know if pollinator visitation differs by location. In this case we map the categorical variable (location) onto the x-axis and the continuous response (visitation) onto the y-axis. 
 
 
 To compare visitation by site, we start with this setup:  
@@ -117,15 +121,11 @@ gc_sr_rils |>
 ```
 
 
-**Continuous response to a categorical explanatory variable: A Step-by-Step Guide:**   In the tabs below I show some options for our geom. 
+**Continuous response to a categorical explanatory variable: A Step-by-Step Guide:**   Below I show some options for our geom. 
 
-:::::: panel-tabset
+:::::: {.plot-steps .column-page-right}
 
-## `point()`
-
-
-
-::: {style="background-color: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
+### `point()` {#cont_cat_point}
 
 **The Simplest Plot**  
 
@@ -147,13 +147,7 @@ However, these figures can be difficult to interpret when many points overlap, m
 
 One way to address over-plotting is to adjust the **transparency** of points using the `alpha` argument. There are several other techniques to handle this, which we’ll explore in the next section.  
 
-
-:::
-
-## `jitter()`
-
-
-::: {style="background-color: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
+### `jitter()` {#cont_cat_jitter}
 
 Jitter plots spread out data along the x-axis. This works well with categorical predictors but can be misleading when used with continuous predictors. To improve clarity, I make a few adjustments in the [`geom_jitter()`](https://ggplot2.tidyverse.org/reference/geom_jitter.html) function:  
 
@@ -161,6 +155,10 @@ Jitter plots spread out data along the x-axis. This works well with categorical 
 - I set `width = 0.3` to prevent points from overlapping too much between categories. You may experiment with this value to find the best fit for your plot.  
 - I make the points larger (`size = 3`) and partially transparent (`alpha = 0.5`) to help visualize overlap more effectively.  
 
+```{r}
+#| include: false
+set.seed(1) # the same jitter in this plot and the next, so the points stay where they are
+```
 
 ```{r}
 #| message: false 
@@ -171,23 +169,17 @@ gc_sr_rils|>
   stat_summary(size = 1.2,color = "red")
 ```
 
-
-:::
-
-
-
-## `boxplot() + jitter()`
-
-
- 
-
-::: {style="background-color: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
-
+### `boxplot() + jitter()` {#cont_cat_boxplot}
 
 We can add multiple `geom` layers to a plot. For example, we can combine a boxplot ([`geom_boxplot()`](https://ggplot2.tidyverse.org/reference/geom_boxplot.html)) with a jitter plot. However, there are a few important things to keep in mind:  
 
 - **Order matters.** `geom_boxplot() + geom_jitter()` places points over the boxplot, making the data visible, while `geom_jitter() + geom_boxplot()` places the boxplot on top, potentially obscuring the points.  
 - **Handling outliers.** `geom_boxplot()` automatically displays outliers as individual points, which is useful when we're not showing the raw data. However, if we add jittered points with `geom_jitter()`, these outliers will appear twice, potentially misleading us. To avoid this, I set `outlier.shape = NA` in the boxplot.  
+
+```{r}
+#| include: false
+set.seed(1) # the same jitter as in the plot before, so the points stay where they are
+```
 
 ```{r}
 #| message: false 
@@ -197,10 +189,6 @@ gc_sr_rils |>
   geom_boxplot(outlier.shape = NA) + 
   geom_jitter(height = 0, width = .3, size = 3, alpha = .5)
 ```
-
-
-:::
-
 
 ::::::
 

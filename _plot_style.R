@@ -26,6 +26,14 @@ use_book_font <- function() try({
 })
 if (knitr::is_html_output()) use_book_font()
 
+# For a page whose plots change as the text scrolls (assets/plot-steps.html, chapter 2): R saves each plot as an .svg file, too, which says where every
+# point is. Put it in the page's first chunk, after this file is loaded.
+plots_that_move <- function() if (knitr::is_html_output() && requireNamespace("svglite", quietly = TRUE)) {
+  folder <- "print/fonts"; while (!dir.exists(folder) && nchar(folder) < 60) folder <- file.path("..", folder)
+  font <- function(style) list(alias = "Source Sans 3", file = normalizePath(file.path(folder, paste0("SourceSans3-", style, ".otf"))))
+  knitr::opts_chunk$set(dev = c("ragg_png", "svglite"), dev.args = list(svglite = list(user_fonts = list(sans = list(plain = font("Regular"), bold = font("Semibold"), italic = font("It"), bolditalic = font("SemiboldIt"))))))
+}
+
 # (inherit.blank: a chapter can still switch things off with element_blank())
 theme_book <- function(size = getOption("book.text", 12.5), font = getOption("book.font", "")) theme_minimal(base_size = size, base_family = font) + theme(
   text = element_text(colour = "grey15"),

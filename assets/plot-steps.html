@@ -1,0 +1,169 @@
+<!-- Chapter 2: a plot that changes as the text scrolls. Used by every block of headings, words and R code in a chapter that starts with
+     :::::: {.plot-steps .column-page-right}
+     Each heading is a step with one chunk of R code. The words go on the left. On the right are the code, with what is new in bold, and R's plot. What two
+     plots have in common (points, axis labels, lines) moves from its old place to its new one, and the rest fades in or out. R saves where everything is in
+     an .svg file next to each .png, if the page's first chunk has plots_that_move() in it (see _plot_style.R). Without that file, one plot fades into the next.
+     In print, on a page without JavaScript, or with "panel-tabset" in place of "plot-steps", it is the same headings, words, code and plots, one after another. -->
+<style>
+#quarto-document-content .plot-steps { container: plot-steps / inline-size; margin-block: 1.6rem 2rem; }
+#quarto-document-content .plot-steps.live .step > :is(h3, h4) { margin-top: 0; padding-top: 0; }
+.plot-steps .stage { background: var(--bs-body-bg); }
+.plot-steps .plot, .plot-steps .codes { display: grid; }
+.plot-steps .plot > *, .plot-steps .codes > * { grid-area: 1 / 1; }
+.plot-steps .plot > img { width: 100%; opacity: 0; transition: opacity .5s; }
+.plot-steps .plot > img.on { opacity: 1; }
+.plot-steps .plot > svg { display: block; width: 100%; height: auto; background: #fff; }
+.plot-steps .codes > * { visibility: hidden; display: grid; }
+.plot-steps .codes > *, .plot-steps .codes .cell-code { margin: 0 !important; }
+.plot-steps .codes > .on { visibility: visible; }
+.plot-steps.live code b { font-weight: 600; }
+.plot-steps.live .step .cell-output-display { display: none; }
+@container plot-steps (min-width: 840px) {              /* words beside the code and the plot */
+  .plot-steps .sides { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 16fr); column-gap: 2rem; }
+  .plot-steps.live .step { min-height: 74svh; scroll-margin-top: 3rem; }
+  .plot-steps.live .step:last-child { min-height: 56svh; }
+  .plot-steps.live .step .cell { display: none; }
+  .plot-steps .stage { position: sticky; top: 2.6rem; align-self: start; }          /* below the "On this page" tab */
+  .plot-steps .codes { margin-bottom: .9rem; }
+}
+@container plot-steps (max-width: 839.9px) {            /* the plot on top, words and code below */
+  .plot-steps .sides { display: flex; flex-direction: column-reverse; }
+  .plot-steps .stage { position: sticky; top: 0; z-index: 4; padding: .5rem 0; border-bottom: 1px solid var(--book-line); transition: top .2s; }
+  body:has(#quarto-header.headroom--pinned:not(.headroom--top)) .plot-steps .stage { top: var(--header); }
+  .plot-steps .codes { display: none; }
+  .plot-steps .plot > * { max-height: 40svh; object-fit: contain; }
+  .plot-steps.live .step { min-height: 52svh; padding-top: 1.2rem; scroll-margin-top: var(--stage); }
+}
+@media (min-width: 768px) { @container plot-steps (max-width: 839.9px) { .plot-steps .stage { padding-top: 2.6rem; } } }
+@media print {
+  #quarto-document-content .plot-steps { container-type: normal; }
+  .plot-steps .stage { display: none; }
+  .plot-steps.live .step .cell, .plot-steps.live .step .cell-output-display { display: revert; }
+}
+</style>
+<script>
+for (const root of document.querySelectorAll(".plot-steps")) (() => {
+  const heads = [...root.querySelectorAll("h2, h3, h4")], make = (className, tag = "div") => Object.assign(document.createElement(tag), { className });
+  const steps = heads.map(head => head.closest("section") || head.parentElement), codes = steps.map(step => step.querySelector(".cell-code")), pictures = steps.map(step => step.querySelector(".cell img"));
+  if (steps.length < 2 || codes.includes(null) || pictures.includes(null)) return;
+
+  // What is new in each step's code, in bold
+  const pieces = code => [...code.textContent.matchAll(/[\w.]+|"[^"]*"|\S/g)].map(m => ({ at: m.index, to: m.index + m[0].length, is: isNaN(m[0]) ? m[0] : String(+m[0]) }));      // .5 is 0.5
+  function bold(code, before) {
+    const a = pieces(before), b = pieces(code), same = [...a, 0].map(() => Array(b.length + 1).fill(0));
+    for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) same[i][j] = a[i].is === b[j].is ? same[i + 1][j + 1] + 1 : Math.max(same[i + 1][j], same[i][j + 1]);
+    let i = 0; const fresh = b.filter((piece, j) => { while (i < a.length && a[i].is !== piece.is && same[i + 1][j] >= same[i][j + 1]) i++; if (i < a.length && a[i].is === piece.is && same[i][j] === same[i + 1][j + 1] + 1) { i++; return false; } return true; });
+    const walk = document.createTreeWalker(code, NodeFilter.SHOW_TEXT), texts = []; let n = 0;
+    while (walk.nextNode()) { texts.push([walk.currentNode, n]); n += walk.currentNode.length; }
+    for (const [node, start] of texts.reverse()) for (const { at, to } of fresh.slice().reverse()) {
+      const from = Math.max(at - start, 0), end = Math.min(to - start, node.length); if (from >= end) continue;
+      const range = document.createRange(); range.setStart(node, from); range.setEnd(node, end); range.surroundContents(document.createElement("b"));
+    }
+  }
+  codes.slice(1).map((code, i) => [code.querySelector("code"), codes[i].querySelector("code").cloneNode(true)]).forEach(pair => bold(...pair));
+
+  // Words on the left. On the right (or, on a small screen, on top): the code and the plot
+  const sides = make("sides"), text = make("steps"), stage = make("stage"), tops = make("codes"), plot = make("plot");
+  steps.forEach((step, i) => {
+    const code = tops.appendChild((codes[i].closest(".code-copy-outer-scaffold") || codes[i]).cloneNode(true));        // with its copy button
+    code.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); code.removeAttribute("id"); code.querySelectorAll("a[href]").forEach(e => e.removeAttribute("href"));
+    plot.append(Object.assign(make("", "img"), { src: pictures[i].src, alt: pictures[i].alt })); step.classList.add("step"); text.append(step);
+  });
+  stage.append(tops, plot); sides.append(text, stage); root.append(sides); root.classList.add("live");
+  const wide = () => root.clientWidth >= 840, images = [...plot.children];
+  const sizes = () => { root.style.setProperty("--header", (document.querySelector("#quarto-header")?.offsetHeight || 0) + "px"); root.style.setProperty("--stage", stage.offsetHeight + "px"); };
+
+  // R's plots, piece by piece. The key says what a piece is, and the numbers say where
+  const mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t), part = (t, from, to) => ease(Math.min(1, Math.max(0, (t - from) / (to - from))));
+  const parts = svg => [...svg.querySelectorAll("rect, line, polyline, polygon, path, circle, text")].filter(e => !e.closest("defs")).map(e => {
+    const numbers = {}, hole = svg.getElementById(e.closest("g[clip-path]")?.getAttribute("clip-path").slice(5, -1))?.firstElementChild, sides = ["x", "y", "width", "height"]; let key = e.tagName + e.textContent;
+    if (e.style.stroke !== "none" && e.tagName === "rect" && hole && sides.every(side => e.getAttribute(side) === hole.getAttribute(side))) {      // R cuts off the outer half of the panel's border
+      const half = parseFloat(e.style.strokeWidth) / 2; e.style.strokeWidth = half + "px"; sides.forEach((side, i) => e.setAttribute(side, +hole.getAttribute(side) + (i < 2 ? half / 2 : -half)));
+    }
+    for (const { name, value } of e.attributes) {
+      const cut = value.split(name === "style" ? /(?<![#\w.])(-?\d+(?:\.\d+)?)(?!\w)/ : /(-?\d+(?:\.\d+)?)/); numbers[name] = cut;
+      key += "|" + name + cut.filter((_, i) => i % 2 === 0).join("~");
+    }
+    return { e, key, numbers };
+  });
+  const set = (e, name, cut, to, t) => e.setAttribute(name, cut.map((v, i) => i % 2 ? mix(+v, +to[i], t).toFixed(2) : v).join(""));
+
+  // The bars of a histogram: colored boxes that all stand on the same line
+  const paint = p => /fill: (#\w+)/.exec(p.e.getAttribute("style"))?.[1], foot = bar => bar ? bar[1] + bar[3] : 0;
+  function bars(list) {
+    const all = list.filter(p => p.e.tagName === "rect" && !/^(#FFFFFF)?$/.test(paint(p) || "")).map(p => Object.assign(["x", "y", "width", "height"].map(name => +p.e.getAttribute(name)), { p }));
+    return all.length > 2 && all.every(bar => Math.abs(foot(bar) - foot(all[0])) < .1) ? all : [];
+  }
+  function sameAxis(A, B) {                             // where a place on the new x-axis was on the old one: from two labels they share
+    const labels = list => new Map(list.filter(p => p.e.getAttribute("text-anchor") === "middle" && !isNaN(p.e.textContent)).map(p => [p.e.textContent, +p.e.getAttribute("x")]));
+    const was = labels(A), now = labels(B), both = [...now.keys()].filter(k => was.has(k)); if (both.length < 2) return x => x;
+    const [a, b] = [both[0], both.at(-1)]; return x => mix(was.get(a), was.get(b), (x - now.get(a)) / (now.get(b) - now.get(a)));
+  }
+
+  // From one plot to the next: what leaves, what stays (and may move) and what arrives, back to front
+  function change(A, B, layer) {
+    const groups = list => Map.groupBy ? Map.groupBy(list, p => p.key) : list.reduce((m, p) => m.set(p.key, [...(m.get(p.key) || []), p]), new Map());
+    const before = groups(A), partner = new Map(), list = []; let i = 0;
+    for (const [key, now] of groups(B)) { const was = before.get(key) || []; if (was.length === now.length || !/^(circle|rect)/.test(key)) now.slice(0, was.length).forEach((p, k) => partner.set(p, was[k])); }
+    const kept = new Set(partner.values()), leave = to => { for (; i < to; i++) if (!kept.has(A[i])) list.push({ a: A[i] }); };
+    for (const b of B) { const a = partner.get(b); if (a) leave(A.indexOf(a)); list.push(a ? { a, b } : { b }); }
+    leave(A.length);
+
+    // Bars grow from the axis. If there already were bars, those are cut into the new bins first, or melt into a smooth curve
+    const old = bars(A), fresh = bars(list.filter(p => !p.a).map(p => p.b)), floor = foot(old[0] || fresh[0]), back = sameAxis(A, B);
+    const top = x => old.reduce((y, [bx, by, w]) => x >= bx && x <= bx + w ? Math.min(y, by) : y, floor);
+    for (const p of list) {
+      const b = p.b, tag = b?.e.tagName, name = b?.numbers.points ? "points" : "d";
+      p.e = layer.appendChild((p.a || b).e.cloneNode(true));
+      p.moves = p.a && b ? Object.keys(p.a.numbers).filter(name => p.a.numbers[name].join() !== b.numbers[name].join()).map(name => [name, p.a.numbers[name], b.numbers[name]]) : [];
+      if (p.a) { p.gone = !b && old.some(bar => bar.p === p.a); continue; }
+      const bar = fresh.find(bar => bar.p === b), curve = b.numbers[name]?.length > 100;
+      if (bar) {                                        // [x, y, width, height] before, and now
+        const [x, y, w, h] = bar, start = old.length ? [back(x), top(back(x + w / 2)), back(x + w) - back(x)] : [x, floor, w]; start.push(floor - start[1]);
+        p.moves = ["x", "y", "width", "height"].map((name, i) => [name, ["", start[i], ""], ["", bar[i], ""]]); if (old.length) p.colors = [paint(old[0].p), paint(b)];
+      } else if (curve && old.length) {
+        const now = b.numbers[name], start = now.map((v, i) => i % 4 === 1 ? back(+v) : i % 4 === 3 && floor - v > .02 ? top(back(+now[i - 2])) : v); p.moves = [[name, start, now]];
+      } else if (curve && tag === "polyline") { p.line = true; p.e.setAttribute("pathLength", 1); }
+    }
+    const cut = old.length && fresh.length;
+    return t => {
+      for (const p of list) {
+        for (const [name, was, now] of p.moves) set(p.e, name, was, now, part(t, cut && !p.a ? .2 : 0, 1));
+        if (p.colors) { p.e.style.fill = `color-mix(in srgb, ${p.colors[1]} ${100 * part(t, .1, .9)}%, ${p.colors[0]})`; p.e.style.strokeOpacity = part(t, 0, .3); p.e.setAttribute("opacity", part(t, 0, .15)); }
+        else if (p.line) { const done = part(t, .1, 1); p.e.setAttribute("stroke-dasharray", done < 1 ? done + " 2" : "none"); p.e.setAttribute("opacity", done ? 1 : 0); }
+        else if (p.gone) p.e.setAttribute("opacity", 1 - part(t, .1, .3));
+        else if (!p.b) p.e.setAttribute("opacity", 1 - part(t, .1, .7));
+        else if (!p.a && !p.moves.length) p.e.setAttribute("opacity", part(t, .3, .9));
+        else if (!p.a) p.e.setAttribute("opacity", +(t > 0));
+      }
+    };
+  }
+  let changes = null, layers = [];
+  const NS = "http://www.w3.org/2000/svg", load = src => fetch(src.replace(/\.png$/, ".svg")).then(r => r.ok ? r.text() : Promise.reject()).then(text => new DOMParser().parseFromString(text, "image/svg+xml").documentElement);
+  Promise.all(pictures.map(p => load(p.src))).then(svgs => {
+    const box = svgs[0].getAttribute("viewBox"); if (svgs.some(svg => svg.getAttribute("viewBox") !== box)) return;
+    const svg = document.createElementNS(NS, "svg"), all = svgs.map(parts); svg.setAttribute("viewBox", box); svg.setAttribute("class", "svglite"); svg.append(svgs[0].querySelector("style").cloneNode(true));
+    changes = all.slice(1).map((B, k) => { const layer = svg.appendChild(document.createElementNS(NS, "g")); layers.push(layer); return change(all[k], B, layer); });
+    svg.setAttribute("role", "img"); images.forEach(image => image.remove()); plot.append(svg); draw(shown);
+  }).catch(() => {});                                   // then the pictures fade into each other
+
+  // Which step we are at. 1 is the second one, and 1.4 is on the way from there to the third
+  let shown = 0, last = 0, at;
+  function draw(where) {
+    if (!changes) return; const k = Math.min(Math.floor(where), changes.length - 1);
+    layers.forEach((layer, i) => layer.style.display = i === k ? "" : "none"); changes[k](where - k);
+  }
+  const target = () => steps.slice(1).filter(step => step.getBoundingClientRect().top < innerHeight * (wide() ? .6 : .82)).length;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  function choose(to) { if (at === (at = to)) return; [images, [...tops.children]].forEach(list => list.forEach((e, i) => e.classList.toggle("on", i === to))); plot.querySelector("svg")?.setAttribute("aria-label", pictures[to].alt); }
+  function move(now) {
+    const to = target(), far = Math.abs(to - shown), by = (last ? Math.min(now - last, 60) : 16) / 1200 * Math.max(1, far); choose(to);
+    shown = calm.matches || far <= by ? to : shown + Math.sign(to - shown) * by; draw(shown);
+    last = shown === to ? 0 : now; if (last) requestAnimationFrame(move);
+  }
+  const start = () => { sizes(); if (!last) { choose(shown = target()); draw(shown); } };
+  addEventListener("scroll", () => { if (!last && target() !== shown) requestAnimationFrame(move); }, { passive: true });
+  addEventListener("resize", start); new ResizeObserver(sizes).observe(stage); start();
+  root.show = where => { choose(Math.round(where)); draw(shown = where); };
+})();
+</script>

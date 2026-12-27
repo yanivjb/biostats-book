@@ -312,10 +312,10 @@ knitr::knit_hooks$set(document = function(x) {
   }
   rule <- rule & c(TRUE, grepl("^\\s*(:::.*|<.*>)?\\s*$", utils::head(x, -1)))                                    # text over dashes is a heading
   x[!code] <- sub("^(:::+) *\\{\\.callout-(note|tip)[^}]*\\}", "\\1 note", sub("^(:::+) *\\{\\.callout-(warning|important|caution)[^}]*\\}", "\\1 warning", x[!code]))
-  # tabs print one after another under small headings; a "Solution" tab stays on the web, where the QR code leads
+  # tabs, and the plots of chapter 2, print one after another under small headings; a "Solution" tab stays on the web, where the QR code leads
   .open <- function(x) grepl("^\\s*:{3,}\\s*[^: ]", x) & !code; .close <- function(x) grepl("^\\s*:{3,}\\s*$", x) & !code; .end <- function(i) { d <- cumsum(.open(x) - .close(x)); j <- which(seq_along(x) > i & d < d[i]); if (length(j)) j[1] else length(x) }
   gone <- rep(FALSE, length(x))
-  for (i in which(.open(x) & grepl("panel-tabset", x))) {
+  for (i in which(.open(x) & grepl("panel-tabset|plot-(steps|pair|list)", x))) {
     j <- .end(i); d <- cumsum(.open(x) - .close(x)); tab <- which(seq_along(x) > i & seq_along(x) < j & !code & d == d[i] & grepl("^#{1,6} ", x))
     for (k in tab) if (grepl("^#+ Solution", x[k])) gone[k:(min(c(tab[tab > k], j)) - 1)] <- TRUE
     x[tab] <- paste0("**", trimws(gsub("^#+ |\\{[^}]*\\}\\s*$", "", x[tab])), "**"); x[c(i, j)] <- ""

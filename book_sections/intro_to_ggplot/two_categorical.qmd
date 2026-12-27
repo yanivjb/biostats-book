@@ -78,6 +78,12 @@ ril_data_binary <- ril_data |>
 
 ## Categorical explanatory and response variables 
 
+```{r}
+#| echo: false
+#| column: margin
+include_graphics("../../figs/intro_to_r/intro_to_ggplot/two_categoricals.png")
+```
+
 We saw that many plants received no visits, so we might prefer to compare the proportion of plants that did and did not receive a visit from a pollinator by some explanatory variable (e.g. petal color or location). 
 
 Removing plants without a known petal color and changing visits from a number to  yes/no (aka boolean) format requires tricks we will learn in the chapter on [dealing with data in R](#data_in_R). In the hidden code below, I used these tricks, to make the object, `ril_data_binary`. Unfold the box below to see how.
@@ -93,12 +99,6 @@ ril_data_binary <- ril_data |>
 
 
 
-```{r}
-#| echo: false
-#| column: margin
-include_graphics("../../figs/intro_to_r/intro_to_ggplot/two_categoricals.png")
-```
-
 **Making  bar plots: A Step-by-Step guide.** There are two main geoms for making bar plots, depending on the structure of our data:  
 
 - If we have raw data (i.e. a huge dataset with values for each observation) use [`geom_bar()`](https://ggplot2.tidyverse.org/reference/geom_bar.html).  
@@ -106,14 +106,9 @@ include_graphics("../../figs/intro_to_r/intro_to_ggplot/two_categoricals.png")
 
 **Note:**  Here we map petal color onto the x-axis, and visited (TRUE / FALSE) onto the `fill` aesthetic. 
 
-:::::: panel-tabset
+:::::: {.plot-pair .column-page-right}
 
-## Stacked barplot 
-
-::: {style="background-color: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
-
-
-
+### Stacked barplot {#two_categorical_stacked}
 
 ```{r}
 #| message: false
@@ -123,14 +118,7 @@ ril_data_binary |>
   geom_bar()
 ```
 
-::: 
-
-## Grouped barplot 
-
-::: {style="background-color: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
-
-
-
+### Grouped barplot {#two_categorical_grouped}
 
 ```{r}
 #| message: false
@@ -140,18 +128,16 @@ ril_data_binary |>
   geom_bar(position = "dodge")
 ```
 
+::::::
 
-:::
+:::::: {.plot-list}
 
-## Aggregated data 
-
-::: {style="background-color: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
+### Aggregated data {#two_categorical_aggregated}
 
 We need to plot these data somewhat differently. There are two key differences: 
 
 1. We map our count (in this case `n`) onto the `y` aesthetic.   
 2. We use `geom_col()` instead of `geom_bar()`.  
-
 
 ```{r}
 #| echo: false
@@ -172,8 +158,6 @@ ggplot(data = aggregated_pollinator_obs,
        aes(x = petal_color, y = n, fill = visited))+
   geom_col()
 ```
-
-::: 
 
 ::::::
 
