@@ -1,0 +1,225 @@
+<!-- What the scrolling figures in 8.1 (sampling.html) and 8.2 (sampling_error.html) have in common: how they look on the page, the hillside with all of its plants,
+     the flags, the petals, the pencil, and how the picture follows the text. The picture stays in view while the text scrolls, and goes from one step to the next.
+     petals.webp:  petals cut out of clarkia_pics/petal_page.png (xantiana) and clarkia_pics/parv_color_poly_1.png (parviflora: a white flower, colored pink here)
+     hillside.jpg: clarkia_pics/many_xan_3.png, faded
+     spots.csv:    where each plant stands in the picture, from scripts/make_sr_census.R
+     pencil.woff2: the font "Nothing You Could Do" by Kimberly Geswein, from Google Fonts (free to use, SIL Open Font License) -->
+<style>
+.sampling-still { display: none; }
+.cell:has(> #sampling-data) { display: none; }
+.tippy-content > .sampling-still { display: block; }                /* links to the figure show the plot when you point at them */
+.tippy-content > .sides, .tippy-content > .sides ~ figcaption { display: none; }
+#quarto-document-content .sampling-steps { margin-block: .6rem 1.6rem; container: sampling-steps / inline-size; }
+#quarto-document-content .sampling-steps .step p { text-align: left; }
+#quarto-document-content .sampling-steps.live .step p:last-child { margin-bottom: 0; }
+.sampling-steps .stage { background: var(--bs-body-bg); container-type: inline-size; }
+.sampling-steps .tops { display: grid; margin-bottom: .5rem; }
+.sampling-steps .top { grid-area: 1 / 1; opacity: 0; transition: opacity .2s; }
+.sampling-steps .top.on { opacity: 1; }
+#quarto-document-content .sampling-steps .top p { text-align: left; margin: 0; }
+.sampling-steps .top strong { font: 700 1.1rem/1.4 var(--book-ui); margin-right: .7rem; }
+.sampling-steps .top code { font-size: clamp(.75rem, 2.65cqw, .92rem) !important; color: inherit; background: none; padding: 0; }
+.sampling-steps canvas { display: block; width: 100%; background: #fff; outline: 8px solid #fff; touch-action: pan-y; }     /* white in the dark theme too, like the other plots */
+#quarto-document-content .sampling-steps.live figcaption { margin: .6rem 0 0; text-align: left; }
+@container sampling-steps (min-width: 840px) {             /* text beside the picture */
+  .sampling-steps .sides { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 16fr); column-gap: 2rem; }
+  .sampling-steps .steps { padding-top: 6rem; }
+  .sampling-steps.live .step { min-height: 78svh; }
+  .sampling-steps.live .step:last-child { min-height: 62svh; }
+  .sampling-steps .stage { position: sticky; top: 2.6rem; align-self: start; }     /* below the "On this page" tab */
+}
+@container sampling-steps (max-width: 839.9px) {           /* text under the picture */
+  .sampling-steps .stage { position: sticky; top: 0; z-index: 2; padding: .5rem 0; border-bottom: 1px solid var(--book-line); transition: top .2s; }
+  body:has(#quarto-header.headroom--pinned:not(.headroom--top)) .sampling-steps .stage { top: var(--header); }
+  .sampling-steps .sides { display: flex; flex-direction: column-reverse; }
+  .sampling-steps.live .step { min-height: 62svh; padding-top: 1.1rem; }
+  .sampling-steps.live .step:last-child { min-height: 42svh; }
+}
+@media (min-width: 768px) { @container sampling-steps (max-width: 839.9px) { .sampling-steps .stage { padding-top: 2.6rem; } } }
+@media (max-width: 575px), (max-height: 480px) { .sampling-steps .top code { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sampling-steps .top { transition: none; } }
+@media print {                                          /* the text, and the plot */
+  #quarto-document-content .sampling-steps { container-type: normal; }
+  .sampling-still { display: revert; }
+  .sampling-steps .stage, .sampling-steps > figcaption { display: none; }
+  #quarto-document-content .sampling-steps.live .step { min-height: 0; padding: 0; }
+  #quarto-document-content .sampling-steps.live .step p:last-child { margin-bottom: 1rem; }
+}
+</style>
+<script>
+// `label` is the figure in the chapter whose place the picture takes. `design` gets the tools below, and returns what is special about its picture:
+//   seconds   how long it takes to get from one step to the next
+//   flagged   the plants that we draw larger, with a flag
+//   pictures  any it needs besides the hillside and the petals
+//   build     works out its sizes, when the figure starts and when the window changes
+//   draw      draws the moment `where`: 0 is the first step, 1 the second, and 1.4 is on the way from the second to the third
+function hillsideFigure(label, design) {
+  const root = document.querySelector(".sampling-steps"), float = document.getElementById(label), given = document.querySelector("#sampling-data");
+  if (!root || !float || !given) return;
+  const data = JSON.parse(given.textContent), folder = "../../assets/sampling/";
+  const steps = [...root.querySelectorAll(".step")], still = float.closest(".cell"), caption = float.querySelector("figcaption").cloneNode(true);
+
+  // Text on the left. On the right: the title of the step, the picture, and the caption
+  const make = className => Object.assign(document.createElement("div"), { className });
+  const sides = make("sides"), text = make("steps"), stage = make("stage"), tops = make("tops"), canvas = document.createElement("canvas"), c = canvas.getContext("2d");
+  for (const step of steps) {
+    const top = make("top"), title = step.querySelector("p");
+    top.append(title.cloneNode(true)); top.querySelectorAll(".glossary-word").forEach(word => word.replaceWith(word.textContent));
+    title.classList.add("sampling-still"); tops.append(top); text.append(step);
+  }
+  canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", float.querySelector("img").alt);
+  stage.append(tops, canvas); sides.append(text, stage); root.append(sides, still);
+  root.classList.add("live"); still.classList.add("sampling-still");
+  float.removeAttribute("id"); caption.removeAttribute("id"); root.id = label;                       // links to the figure lead here
+  const wide = () => root.clientWidth >= 840;
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
+  const part = (t, from, to) => clamp((t - from) / (to - from));                 // how far along something is that runs from `from` to `to`
+  const fixed = (v, digits) => (Math.round(v * 10 ** digits + 1e-6) / 10 ** digits).toFixed(digits);      // rounds as R does
+  const INK = "#262626", SOFT = "#4d4d4d", FRAME = "#a6a6a6", BLUE = "#2F62B5", RED = "#C03A3A", PENCIL = "#474747";
+  const FONT = { ui: '"Source Sans 3", system-ui, sans-serif', book: '"Source Serif 4", Georgia, serif', code: "Inconsolata, Menlo, Consolas, monospace", pencil: '"Nothing You Could Do", cursive' };
+
+  // The plants. For each petal: where it is in petals.webp (x, y, width, height), where it joins the flower, and its area in pixels
+  const PETALS = [[0,0,96,170,51.3,168.5,7529],[100,0,90,170,47.9,168.5,7286],[194,0,114,170,64.0,167.6,8669],[312,0,107,128,38.1,125.0,7157],[423,0,141,155,63.1,153.0,10595],[568,0,134,159,56.3,157.0,10400],[706,0,115,123,60.4,121.0,7347],[825,0,107,133,66.2,131.0,7414],[0,174,116,122,63.3,119.0,7595],[120,174,139,170,60.7,168.2,9087],[263,174,103,122,46.5,120.0,6984],[370,174,109,123,55.0,120.0,6632],[483,174,102,122,48.4,119.0,6792],[589,174,107,126,54.5,123.0,6692],[700,174,137,164,48.7,161.0,9089],[841,174,136,138,72.5,135.0,8820],[0,348,136,143,77.0,141.0,9459],[140,348,149,152,63.8,149.0,9179],[293,348,135,158,68.9,156.0,9466],[432,348,139,138,66.0,135.0,9075],[575,348,129,137,57.7,134.0,8327],[708,348,132,134,59.8,131.0,7691],[844,348,138,135,77.4,132.0,8302],[0,510,119,131,63.4,128.0,6650],[123,510,122,141,52.5,138.0,7690],[249,510,122,119,58.6,116.0,7102],[375,510,127,116,67.8,114.0,7015],[506,510,133,159,59.4,157.0,9360],[643,510,129,155,54.0,152.0,8949],[776,510,118,155,57.5,152.0,9222],[0,673,122,135,56.0,132.0,7217]]
+    .map(([x, y, w, h, bx, by, area]) => ({ x, y, w, h, bx, by, area })), PARV = 3;                          // the first three are parviflora
+  const ANGLES = { X: [-112, 122, -34, 33], P: [-95, 178, -10, 74] }, CM = 16, GROWN = 1.12;               // how the four petals sit, how long 1 cm is on the hillside, and how large the flagged plants get
+  const luck = (id, n) => (Math.imul(id * 31 + n, 2654435761) >>> 0) / 4294967296;                         // varies how plants look, but always in the same way
+  const plants = data.plants.match(/.{10}/g).map((s, i) => {
+    const id = i + 1, kind = s[9], xan = kind === "X";
+    return { id, kind, x: +s.slice(0, 3), y: +s.slice(3, 6), area: +s.slice(6, 9) / 100, petal: xan ? PARV + Math.floor(luck(id, 1) * (PETALS.length - PARV)) : Math.floor(luck(id, 1) * PARV),
+      stem: (xan ? 52 : 38) + 12 * luck(id, 2), lean: 18 * (luck(id, 3) - .5), turn: 26 * (luck(id, 4) - .5), flip: luck(id, 5) > .5, size: .26 * (.4 + .6 * (+s.slice(3, 6) - 125) / 391) };
+  });
+
+  const blank = (w, h) => Object.assign(document.createElement("canvas"), { width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(h)) });
+  const picture = name => new Promise((done, fail) => { const i = new Image(); i.onload = () => done(i); i.onerror = fail; i.src = folder + name; });
+  let hill, others, W, H, FW, F, small, dpr, fs, photo, crowd, grown, where = 0, then = 0, ready = false;
+
+  // ---- Sizes. Everything is drawn to fit the column and the window ----
+  function build() {
+    (wide() ? stage : root).append(caption);            // under the picture, or after the text when that is under the picture
+    root.style.setProperty("--header", (document.querySelector("#quarto-header")?.offsetHeight || 0) + "px");
+    let L, x0, y0;
+    W = stage.clientWidth; small = W < 480 || innerHeight < 480; dpr = Math.min(3, devicePixelRatio || 1);
+    const free = wide() ? innerHeight - tops.offsetHeight - caption.offsetHeight - 78 : innerHeight * (small ? .5 : .56), gap = small ? 8 : 12, beside = small && W > 540;
+    if (beside) { F = L = Math.round(clamp(free, 172, 196)); FW = Math.round((W - gap) * .47); x0 = FW + gap; y0 = 0; H = L; }        // a phone on its side
+    else { H = clamp(free, small ? 304 : 400, small ? 400 : 660); L = Math.round(clamp(H * .47, small ? 172 : 236, small ? 196 : 296)); FW = W; F = Math.round(Math.min(H - gap - L, W * .52)); x0 = 0; y0 = F + gap; H = y0 + L; }
+    canvas.style.height = H + "px"; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+
+    // Where everything is on the hillside. When the picture is short, we cut some of the sky and of the ground in front, and the plants still start at the top of the hill
+    const tall = Math.max(FW * .52, F), up = (tall - F) * 125 / 510, crest = x => 125 + 14 * ((x - 430) / 430) ** 2;             // the top of the hill, as in scripts/make_sr_census.R
+    photo = { y: -up, h: tall }; fs = Math.min(FW / 1000, F / 510 * 1.25);
+    for (const p of plants) { const top = crest(p.x) / 510 * tall - up; p.X = p.x / 1000 * FW; p.Y = top + (p.y - crest(p.x)) / (510 - crest(p.x)) * (F - top); }
+    figure.build({ W, H, FW, F, V: W - x0, L, x0, y0, small, dpr, fs });            // the hillside is FW x F, and below it (or beside it) is room for V x L, from (x0, y0)
+    if (ready) plantAll();
+  }
+
+  // Draws every plant once, from the top of the hill down, and then the plants we flag larger
+  function plantAll() {
+    crowd = blank(FW * dpr, F * dpr); const g = crowd.getContext("2d"); g.scale(dpr, dpr); g.imageSmoothingQuality = "high"; g.lineCap = "round"; g.strokeStyle = "#6b8a45";
+    const flowers = PETALS.map((one, k) => [.42, .2, .1].map(s => {                // each flower at three sizes, with 1 cm2 petals
+      const reach = one.h * CM / Math.sqrt(one.area) + 2, pic = blank(2 * reach * s * fs * dpr, 2 * reach * s * fs * dpr), f = pic.getContext("2d");
+      f.translate(pic.width / 2, pic.height / 2); f.scale(s * fs * dpr, s * fs * dpr); flower(f, k, 1, k < PARV ? "P" : "X", s * fs * dpr); return { pic, reach, s };
+    }));
+    for (const p of [...plants].sort((a, b) => a.y - b.y)) {
+      const s = p.size * fs, k = Math.sqrt(p.area), { X, Y } = p, { pic, reach } = flowers[p.petal].findLast(f => f.s >= p.size * k) || flowers[p.petal][0];
+      g.lineWidth = (p.kind === "X" ? 3.4 : 2.8) * s; g.beginPath(); g.moveTo(X - p.lean * s, Y - p.stem * s); g.quadraticCurveTo(X - p.lean * .8 * s, Y - p.stem * .5 * s, X, Y); g.stroke();
+      g.save(); g.translate(X - p.lean * s, Y - p.stem * s); g.rotate(p.turn * Math.PI / 180); if (p.flip) g.scale(-1, 1); g.drawImage(pic, -reach * k * s, -reach * k * s, 2 * reach * k * s, 2 * reach * k * s); g.restore();
+    }
+    grown = new Map(figure.flagged.map(p => {
+      const s = GROWN * fs * dpr, k = Math.sqrt(p.area), reach = PETALS[p.petal].h * CM / Math.sqrt(PETALS[p.petal].area) * k, r = (reach + 6) * s, pic = blank(2 * r, r + Math.max(r, (p.stem + 6) * s)), g = pic.getContext("2d");
+      g.translate(r, r); g.scale(s, s); g.lineCap = "round"; g.strokeStyle = "#6b8a45"; g.lineWidth = p.kind === "X" ? 3 : 2.3;
+      g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(p.lean * .2, p.stem * .5, p.lean, p.stem); g.stroke(); g.fillStyle = "#8da565";
+      for (const [at, side] of [[.62, -1], [.8, 1]]) { const x = p.lean * at, y = p.stem * at; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + side * 13, y - 3, x + side * 17, y - 14); g.quadraticCurveTo(x + side * 4, y - 13, x, y); g.fill(); }
+      g.save(); g.rotate(p.turn * Math.PI / 180); if (p.flip) g.scale(-1, 1); flower(g, p.petal, k, p.kind, s); g.restore();
+      g.fillStyle = "#a83a68"; g.beginPath(); g.arc(0, 0, p.kind === "X" ? 3 : 2, 0, 7); g.fill();
+      return [p, { pic, r: r / dpr, reach: reach * GROWN * fs }];
+    }));
+  }
+  function flower(g, k, size, kind, scale) {                                     // four petals around a point. `size` is the square root of the petal area
+    const one = PETALS[k], m = CM * size / Math.sqrt(one.area), pic = one.sizes[clamp(Math.floor(Math.log2(1 / (m * scale))), 0, 4)];
+    g.imageSmoothingQuality = "high";
+    ANGLES[kind].forEach((angle, i) => { g.save(); g.rotate(angle * Math.PI / 180); g.scale(i % 2 ? -m : m, m); g.drawImage(pic, -one.bx, -one.by, one.w, one.h); g.restore(); });
+  }
+
+  // ---- The pieces of the picture ----
+  const words = (said, x, y, { size = 15, weight = 400, font = FONT.ui, color = INK, align = "left", alpha = 1, edge = 0 } = {}) => {
+    if (alpha <= 0) return; c.globalAlpha = alpha; c.font = `${weight} ${size}px ${font}`; c.textAlign = align; c.fillStyle = color;
+    if (edge) { c.lineWidth = edge; c.lineJoin = "round"; c.strokeStyle = "#fff"; c.strokeText(said, x, y); } c.fillText(said, x, y); c.globalAlpha = 1;
+  };
+  const widthOf = (said, size, weight, font) => { c.font = `${weight} ${size}px ${font}`; return c.measureText(said).width; };
+  const fits = (names, width, size, weight, font) => names.find(n => widthOf(n, size, weight, font) <= width) || names.at(-1);
+  const line = (x1, y1, x2, y2, color, width = 1, alpha = 1) => { if (alpha <= 0) return; c.globalAlpha = alpha; c.strokeStyle = color; c.lineWidth = width; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.globalAlpha = 1; };
+  const fill = (x, y, w, h, color, alpha = 1) => { if (alpha <= 0) return; c.globalAlpha = alpha; c.fillStyle = color; c.fillRect(x, y, w, h); c.globalAlpha = 1; };
+  const box = (x, y, w, h, color, alpha = 1) => { if (alpha <= 0) return; c.globalAlpha = alpha; c.strokeStyle = color; c.lineWidth = 1; c.strokeRect(x + .5, y + .5, w - 1, h - 1); c.globalAlpha = 1; };
+  const inside = (x, y, w, h, draw) => { if (w <= 0 || h <= 0) return; c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); draw(); c.restore(); };
+
+  // One of the plants we flag, growing out of its spot on the hillside as its flag goes up. `heart` is the middle of its flower
+  const heart = (p, up) => { const k = mix(p.size / GROWN, 1, ease(up)) * GROWN * fs; return [p.X - p.lean * k, p.Y - p.stem * k]; };
+  function plant(p, up, busy) {                                                   // a bit larger while we measure it
+    const { pic, r } = grown.get(p), k = mix(p.size / GROWN, 1, ease(up)) * (1 + .22 * Math.sin(Math.PI * busy) ** .7), S = GROWN * fs; c.globalAlpha = Math.min(1, up * 3);
+    c.drawImage(pic, p.X - (r + p.lean * S) * k, p.Y - (r + p.stem * S) * k, pic.width / dpr * k, pic.height / dpr * k); c.globalAlpha = 1;
+  }
+  function flag(p, up, others, keepOff) {                                        // on the side where it covers the fewest of our other flowers, and isn't behind `keepOff`
+    const { reach } = grown.get(p), [x0, h0] = heart(p, 1), w = small ? 12 : 18, h = small ? 9 : 14, away = reach * .85 + (small ? 2 : 4), foot = p.Y + 2, head = h0 - Math.max(reach * .95, small ? 9 : 14), y = mix(foot, head, ease(up));
+    const covers = side => { const a = x0 + side * away, x = side > 0 ? a : a - w; return (x < 2 || x + w > FW - 2 || (keepOff && x + w > keepOff.x - 4 && head < keepOff.y + keepOff.s + 4) ? 9 : 0) + others.filter(o => { const [ox, oy] = heart(o, 1), r = grown.get(o).reach * .8; return o !== p && ox + r > x && ox - r < x + w && oy + r > head && oy - r < head + h; }).length; };
+    const side = covers(1) > covers(-1) ? -1 : 1, x = x0 + side * away, alpha = Math.min(1, up * 3);
+    line(x, foot, x, y, "#3d3d3d", small ? 1.2 : 1.6, alpha); fill(side > 0 ? x : x - w, y, w, h, BLUE, alpha);
+  }
+  function sampled(ten, up, busy = () => 0, keepOff) {                           // the plants in one sample. up(j) is how far up the flag of plant j is
+    const order = ten.map((_, j) => j).filter(j => up(j) > 0).sort((a, b) => ten[a].y - ten[b].y);
+    order.forEach(j => plant(ten[j], clamp(up(j)), busy(j))); order.forEach(j => flag(ten[j], clamp(up(j)), ten, keepOff));
+  }
+  function hillside(seen, front) {                                               // `seen` is how well we see all the plants we don't flag
+    inside(0, 0, FW, F, () => { c.imageSmoothingQuality = "high"; c.drawImage(hill, 0, photo.y, FW, photo.h); c.globalAlpha = seen; c.drawImage(crowd, 0, 0, FW, F); c.globalAlpha = 1; front(); });
+    box(0, 0, FW, F, FRAME);
+  }
+  function petal(p, x, y, cm, turn, alpha = 1, g = c) {                          // one petal with its middle at (x, y), where 1 cm is `cm` pixels long
+    const one = PETALS[p.petal], k = Math.sqrt(p.area / one.area) * cm, pic = one.sizes[clamp(Math.floor(Math.log2(1 / (k * dpr))), 0, 4)];
+    g.save(); g.globalAlpha = alpha; g.translate(x, y); g.rotate(turn); g.scale(p.flip ? -k : k, k); g.imageSmoothingQuality = "high"; g.drawImage(pic, -one.w / 2, -one.h / 2, one.w, one.h); g.restore();
+  }
+  function carry(p, t, to, up = 1) {                                             // a petal on its way from the hillside to where we tape it down
+    const [x, y] = heart(p, up), e = ease(t);
+    petal(p, mix(x, to.x, e), mix(y, to.y, e) - Math.sin(Math.PI * e) * (small ? 12 : 26), mix(CM * mix(p.size, GROWN, up) * fs, to.cm, e), mix(p.turn * Math.PI / 180, to.turn, e));
+  }
+  function pencil(said, x, y, size, done, seed, color = PENCIL) {                        // writes from left to right
+    if (done <= 0) return; c.save(); c.translate(x, y); c.rotate((luck(Math.round(seed), 30) - .5) * .06); c.font = `400 ${size}px ${FONT.pencil}`; const w = c.measureText(said).width + 6;
+    if (done < 1) { c.beginPath(); c.rect(-3, -size, w * done, size * 1.6); c.clip(); } c.textAlign = "left"; c.fillStyle = c.strokeStyle = color; c.lineWidth = small ? .35 : .3; c.fillText(said, 0, 0); c.strokeText(said, 0, 0); c.restore();
+  }
+
+  const figure = design({ data, steps, c, plants, clamp, mix, ease, part, fixed, luck, INK, SOFT, FRAME, BLUE, RED, FONT, blank, words, widthOf, fits, line, fill, box, inside, hillside, sampled, petal, carry, pencil }), { seconds } = figure;
+  function draw() {
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = "#fff"; c.fillRect(0, 0, W, H); if (ready) figure.draw(where, ...others);
+  }
+
+  // ---- Moving. When the text of a step scrolls up into view, the picture moves on to that step (or back), and it always stops on a step
+  const target = () => steps.slice(1).filter(step => step.getBoundingClientRect().top < innerHeight * (wide() ? .7 : .9)).length;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const title = () => [...tops.children].forEach((top, i) => top.classList.toggle("on", i === Math.max(0, Math.ceil(where - .04))));
+  function move(time) {
+    const to = target(); if (Math.abs(to - where) > 2) where = to - Math.sign(to - where);            // far behind: skip to the last bit
+    const k = clamp(Math.floor(to > where ? where + 1e-9 : where - 1e-9), 0, seconds.length - 1), gone = then ? Math.min(.05, (time - then) / 1000) : .016;
+    const step = gone / seconds[k] * (Math.abs(to - where) > 1.001 ? 4 : to < where ? 3 : 1);        // faster when we are behind, or going back
+    where = calm.matches || Math.abs(to - where) <= step ? to : where + Math.sign(to - where) * step; then = where === to ? 0 : time; draw(); title();
+    if (then) requestAnimationFrame(move);
+  }
+  let size = "";
+  const begin = () => { build(); where = target(); then = 0; draw(); title(); };
+  addEventListener("scroll", () => { if (ready && !then && target() !== where) requestAnimationFrame(move); }, { passive: true });
+  const watch = new ResizeObserver(() => { if (size !== (size = [root.clientWidth, tops.offsetHeight, caption.offsetHeight].join())) begin(); });
+  watch.observe(tops); watch.observe(caption);
+  addEventListener("resize", () => wide() && begin());
+  root.show = v => { build(); where = v; then = 0; draw(); title(); };           // to take a picture of any moment
+
+  const pencilFont = new FontFace("Nothing You Could Do", `url(${folder}pencil.woff2)`), used = ['400 16px "Source Sans 3"', '600 16px "Source Sans 3"', '700 16px "Source Sans 3"', '400 16px "Source Serif 4"', "400 16px Inconsolata"];
+  Promise.all([picture("petals.webp"), picture("hillside.jpg"), pencilFont.load().then(f => document.fonts.add(f)), ...used.map(f => document.fonts.load(f).catch(() => {}))]).then(async ([sheet, back]) => {
+    hill = back; others = await Promise.all((figure.pictures || []).map(picture));
+    for (const one of PETALS) {                                                  // each petal at five sizes, so that small ones stay clean
+      one.sizes = [blank(one.w, one.h)]; one.sizes[0].getContext("2d").drawImage(sheet, one.x, one.y, one.w, one.h, 0, 0, one.w, one.h);
+      for (let k = 1; k < 5; k++) { const next = blank(one.w / 2 ** k, one.h / 2 ** k), g = next.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(one.sizes[k - 1], 0, 0, next.width, next.height); one.sizes.push(next); }
+    }
+    ready = true; begin();
+  }).catch(() => {                                                               // no pictures: show the text and then the plot, as in print
+    root.classList.remove("live"); root.append(...steps, still); sides.remove(); caption.remove(); root.querySelectorAll(".sampling-still").forEach(e => e.classList.remove("sampling-still"));
+  });
+}
+</script>

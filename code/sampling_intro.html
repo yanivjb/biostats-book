@@ -23,8 +23,8 @@ saw_hz_pop &lt;- read_csv("https://yanivjb.github.io/biostats-book/datasets/sr_c
 <section id="watch">
 <h2>Animations and videos</h2>
 <figure id="sam3">
-<img src="../figs/stats_foundations/sampling/petal_area_sampling_dist_cartoon.gif" alt="An animation with two plots that build up over time. The left plot repeatedly shows histograms of new 10-observation samples, each with a blue dashed line for its mean. The right plot accumulates the blue mean from each sample as a single dot. As the animation progresses through 500 samples, the dots on the right form a histogram-like distribution around a fixed, vertical red line, which is present in both plots." loading="lazy" width="1280" height="528">
-<figcaption>An animation illustrating the creation of a sampling distribution. <strong>The left panel</strong> shows a histogram of each new random sample of 10 Clarkia flowers sampled from our SR population. The sample’s mean (the estimate) is shown as a dashed blue line. The true population parameter is in red. <strong>The right panel</strong> builds the sampling distribution by cumulatively building up a histogram, noting a new blue point representing the mean from each new sample. By the end we have 500 samples - a good approximation of the sampling distribution. Note that we did not show every sample, as that would be too slow and boring.</figcaption>
+<p><a class="button" href="../book_sections/sampling/sampling_error.html#fig-sampdist">Watch the animation</a></p>
+<figcaption>The creation of a sampling distribution. Each random sample of ten plants adds its mean petal area (the estimate) to a histogram, until we have 500 of them. The true population parameter is in red.</figcaption>
 </figure>
 <figure id="sam4">
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/uPX0NBrJfRI" title="The sampling distribution " loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
@@ -33,8 +33,8 @@ saw_hz_pop &lt;- read_csv("https://yanivjb.github.io/biostats-book/datasets/sr_c
 </section>
 <section id="try">
 <h2>Try it</h2>
-<details class="rbox" id="sam2"><summary>Run it: Sampling error is unavoidable</summary>
-<iframe data-src="../run/sampling-error.html" title="Sampling error is unavoidable"></iframe></details>
+<details class="rbox" id="sam2"><summary>Run it: Minimizing sampling error</summary>
+<iframe data-src="../run/sampling-error.html" title="Minimizing sampling error"></iframe></details>
 </section>
 <section id="resources">
 <h2>Resources</h2>

@@ -300,6 +300,7 @@ chapter_pages <- function() {
     alt <- plain(i$text$alt); u <- i$target; f <- local_path(u)
     figure(i$name, if (grepl("youtube", u)) youtube(sub(".*[=/]", "", u), plain(i$text$head)) else if (grepl("vimeo", u)) sprintf("<div class=\"video\"><iframe src=\"%s\" title=\"%s\" loading=\"lazy\" allowfullscreen></iframe></div>", u, plain(i$text$head))
       else if (grepl("\\.mp4$", u)) sprintf("<video controls preload=\"metadata\" src=\"%s\"></video>", here_link(u)) else if (grepl("\\.mp3$", u)) sprintf("<audio controls preload=\"metadata\" src=\"%s\"></audio>", here_link(u))
+      else if (grepl("\\.html#", u)) sprintf("<p><a class=\"button\" href=\"%s\">%s</a></p>", here_link(u), esc(i$label))      # it plays in the chapter
       else sprintf("<img src=\"%s\" alt=\"%s\" loading=\"lazy\"%s>", here_link(u), alt, if (file.exists(f)) size(f) else ""), caps[[i$name]])
   }
   try <- function(i) if (!is.null(i$page)) sprintf("<details class=\"rbox\" id=\"%s\"><summary>Run it: %s</summary>\n<iframe data-src=\"../run/%s.html\" title=\"%s\"></iframe></details>", i$name, heads[[i$name]], i$page, plain(i$text$head))

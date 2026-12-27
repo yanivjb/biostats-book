@@ -1,4 +1,4 @@
-# An imagined census of every Clarkia plant at Sawmill Road (SR), for the scrolling figure in Section 8.1.
+# An imagined census of every Clarkia plant at Sawmill Road (SR), for the scrolling figures in Sections 8.1 and 8.2.
 # Nobody has counted or measured all of these plants! We made up 5,362 of them. Each one is modeled on a plant we really measured at SR,
 # with a little variation added, and the means are set to those of the plants we really measured.
 # Run this from the book's folder. It writes datasets/sr_census.csv (the plants) and assets/sampling/spots.csv (where each one stands in the picture).
@@ -56,15 +56,16 @@ census <- census |>
   arrange(x) |>
   mutate(id = row_number(), .before = 1)
 
-# The plants in our two samples trade places with a close neighbor if their flags and flowers would cover each other in the picture.
+# The plants in our first three samples trade places with a close neighbor if their flags and flowers would cover each other in the picture.
 # (Only their spots change, not their traits. A flagged plant is drawn larger than the rest: about 80 wide and 110 tall.)
-set.seed(215); samples <- list(slice_sample(census, n = 10)$id, slice_sample(census, n = 10)$id)      # as in the chapter
+set.seed(215); samples <- lapply(1:3, \(i) slice_sample(census, n = 10)$id)                           # as in the chapter
 set.seed(2)
-for (s in 1:2) {
+for (s in 1:3) {
   ids <- sort(samples[[s]])
+  near <- lapply(ids, \(i) which(abs(census$x - min(915, max(65, census$x[i]))) < 24 & census$y > 215 & census$y < 497 &
+                                 !(s == 1 & census$x > 700 & census$y < 375) & !census$id %in% unlist(samples[1:max(2, s)])))
   repeat {
-    new <- sapply(ids, \(i) { near <- which(abs(census$x - min(915, max(65, census$x[i]))) < 24 & census$y > 215 & census$y < 497 &
-                                            !(s == 1 & census$x > 700 & census$y < 375) & !census$id %in% unlist(samples)); near[sample(length(near), 1)] })
+    new <- sapply(near, \(spots) spots[sample(length(spots), 1)])
     dx <- abs(outer(census$x[new], census$x[new], "-")); dy <- abs(outer(census$y[new], census$y[new], "-"))
     if (all((dx > 92 | dy > 118)[upper.tri(dx)]) && all(diff(census$x[new]) > 0) && diff(range(census$y[new])) > 170) break
   }

@@ -1,79 +1,9 @@
-<!-- Section 8.1: we sample ten plants from a hillside, and then we do it again. The picture stays in view while the text scrolls, and goes from one step to the next.
+<!-- Section 8.1: we sample ten plants from a hillside, and then we do it again.
      The words and the caption are in the chapter. Its R code picks the samples, finds the means, and draws them in one plot (for print).
-     It also hands over the plants and the numbers for this picture, which takes the plot's place on the website.
-     petals.webp:  petals cut out of clarkia_pics/petal_page.png (xantiana) and clarkia_pics/parv_color_poly_1.png (parviflora: a white flower, colored pink here)
-     hillside.jpg: clarkia_pics/many_xan_3.png, faded        stigma.jpg: from clarkia_pics/xan_parv_together.png
-     spots.csv:    where each plant stands in the picture, from scripts/make_sr_census.R
-     pencil.woff2: the font "Nothing You Could Do" by Kimberly Geswein, from Google Fonts (free to use, SIL Open Font License) -->
-<style>
-.sampling-still { display: none; }
-.cell:has(> #sampling-data) { display: none; }
-.tippy-content > .sampling-still { display: block; }                /* links to the figure show the plot when you point at them */
-.tippy-content > .sides, .tippy-content > .sides ~ figcaption { display: none; }
-#quarto-document-content .sampling-steps { margin-block: .6rem 1.6rem; container: sampling-steps / inline-size; }
-#quarto-document-content .sampling-steps .step p { text-align: left; }
-#quarto-document-content .sampling-steps.live .step p:last-child { margin-bottom: 0; }
-.sampling-steps .stage { background: var(--bs-body-bg); container-type: inline-size; }
-.sampling-steps .tops { display: grid; margin-bottom: .5rem; }
-.sampling-steps .top { grid-area: 1 / 1; opacity: 0; transition: opacity .2s; }
-.sampling-steps .top.on { opacity: 1; }
-#quarto-document-content .sampling-steps .top p { text-align: left; margin: 0; }
-.sampling-steps .top strong { font: 700 1.1rem/1.4 var(--book-ui); margin-right: .7rem; }
-.sampling-steps .top code { font-size: clamp(.75rem, 2.65cqw, .92rem) !important; color: inherit; background: none; padding: 0; }
-.sampling-steps canvas { display: block; width: 100%; background: #fff; outline: 8px solid #fff; touch-action: pan-y; }     /* white in the dark theme too, like the other plots */
-#quarto-document-content .sampling-steps.live figcaption { margin: .6rem 0 0; text-align: left; }
-@container sampling-steps (min-width: 840px) {             /* text beside the picture */
-  .sampling-steps .sides { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 16fr); column-gap: 2rem; }
-  .sampling-steps .steps { padding-top: 6rem; }
-  .sampling-steps.live .step { min-height: 78svh; }
-  .sampling-steps.live .step:last-child { min-height: 62svh; }
-  .sampling-steps .stage { position: sticky; top: 2.6rem; align-self: start; }     /* below the "On this page" tab */
-}
-@container sampling-steps (max-width: 839.9px) {           /* text under the picture */
-  .sampling-steps .stage { position: sticky; top: 0; z-index: 2; padding: .5rem 0; border-bottom: 1px solid var(--book-line); transition: top .2s; }
-  body:has(#quarto-header.headroom--pinned:not(.headroom--top)) .sampling-steps .stage { top: var(--header); }
-  .sampling-steps .sides { display: flex; flex-direction: column-reverse; }
-  .sampling-steps.live .step { min-height: 62svh; padding-top: 1.1rem; }
-  .sampling-steps.live .step:last-child { min-height: 42svh; }
-}
-@media (min-width: 768px) { @container sampling-steps (max-width: 839.9px) { .sampling-steps .stage { padding-top: 2.6rem; } } }
-@media (max-width: 575px), (max-height: 480px) { .sampling-steps .top code { display: none; } }
-@media (prefers-reduced-motion: reduce) { .sampling-steps .top { transition: none; } }
-@media print {                                          /* the text, and the plot */
-  #quarto-document-content .sampling-steps { container-type: normal; }
-  .sampling-still { display: revert; }
-  .sampling-steps .stage, .sampling-steps > figcaption { display: none; }
-  #quarto-document-content .sampling-steps.live .step { min-height: 0; padding: 0; }
-  #quarto-document-content .sampling-steps.live .step p:last-child { margin-bottom: 1rem; }
-}
-</style>
+     It also hands over the plants and the numbers for this picture, which takes the plot's place on the website. The hillside, and how the picture follows the text, are in hillside.html.
+     stigma.jpg: from clarkia_pics/xan_parv_together.png -->
 <script>
-(() => {
-  const root = document.querySelector(".sampling-steps"), float = document.querySelector("#fig-paramvEst"), given = document.querySelector("#sampling-data");
-  if (!root || !float || !given) return;
-  const data = JSON.parse(given.textContent), folder = "../../assets/sampling/";
-  const steps = [...root.querySelectorAll(".step")], still = float.closest(".cell"), caption = float.querySelector("figcaption").cloneNode(true);
-
-  // Text on the left. On the right: the title of the step, the picture, and the caption
-  const make = className => Object.assign(document.createElement("div"), { className });
-  const sides = make("sides"), text = make("steps"), stage = make("stage"), tops = make("tops"), canvas = document.createElement("canvas"), c = canvas.getContext("2d");
-  for (const step of steps) {
-    const top = make("top"), title = step.querySelector("p");
-    top.append(title.cloneNode(true)); top.querySelectorAll(".glossary-word").forEach(word => word.replaceWith(word.textContent));
-    title.classList.add("sampling-still"); tops.append(top); text.append(step);
-  }
-  canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", float.querySelector("img").alt);
-  stage.append(tops, canvas); sides.append(text, stage); root.append(sides, still);
-  root.classList.add("live"); still.classList.add("sampling-still");
-  float.removeAttribute("id"); caption.removeAttribute("id"); root.id = "fig-paramvEst";             // links to the figure lead here
-  const wide = () => root.clientWidth >= 840;
-
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
-  const part = (t, from, to) => clamp((t - from) / (to - from));                 // how far along something is that runs from `from` to `to`
-  const fixed = (v, digits) => (Math.round(v * 10 ** digits + 1e-6) / 10 ** digits).toFixed(digits);      // rounds as R does
-  const INK = "#262626", SOFT = "#4d4d4d", FRAME = "#a6a6a6", BLUE = "#2F62B5", RED = "#C03A3A", PENCIL = "#474747";
-  const FONT = { ui: '"Source Sans 3", system-ui, sans-serif', book: '"Source Serif 4", Georgia, serif', code: "Inconsolata, Menlo, Consolas, monospace", pencil: '"Nothing You Could Do", cursive' };
-
+hillsideFigure("fig-paramvEst", ({ data, steps, c, plants, clamp, mix, ease, part, fixed, luck, SOFT, FRAME, RED, FONT, words, widthOf, fits, line, fill, box, inside, hillside, sampled, petal, carry, pencil }) => {
   // The four traits: colors as in the book's plots, and what they are called on the field sheet, in the .csv, and in our code. Shorter names are for small screens
   const TRAITS = [
     { color: "#B02E30", digits: 2, names: ["Herkogamy"], sheet: ["Herkogamy (mm)", "Herkogamy"], csv: "herkogamy", code: ["mean(herkogamy),"] },
@@ -83,37 +13,12 @@
   ];
   const means = data.means.map(row => row.map((v, k) => fixed(v, TRAITS[k].digits)));                      // the parameters, and the estimates from samples 1 and 2
   const samples = data.samples.map(rows => rows.map(([id, herkogamy, node, area, subspecies]) => ({ id, cells: [herkogamy.toFixed(1), String(node), area.toFixed(2), subspecies] })));
-
-  // The plants. For each petal: where it is in petals.webp (x, y, width, height), where it joins the flower, and its area in pixels
-  const PETALS = [[0,0,96,170,51.3,168.5,7529],[100,0,90,170,47.9,168.5,7286],[194,0,114,170,64.0,167.6,8669],[312,0,107,128,38.1,125.0,7157],[423,0,141,155,63.1,153.0,10595],[568,0,134,159,56.3,157.0,10400],[706,0,115,123,60.4,121.0,7347],[825,0,107,133,66.2,131.0,7414],[0,174,116,122,63.3,119.0,7595],[120,174,139,170,60.7,168.2,9087],[263,174,103,122,46.5,120.0,6984],[370,174,109,123,55.0,120.0,6632],[483,174,102,122,48.4,119.0,6792],[589,174,107,126,54.5,123.0,6692],[700,174,137,164,48.7,161.0,9089],[841,174,136,138,72.5,135.0,8820],[0,348,136,143,77.0,141.0,9459],[140,348,149,152,63.8,149.0,9179],[293,348,135,158,68.9,156.0,9466],[432,348,139,138,66.0,135.0,9075],[575,348,129,137,57.7,134.0,8327],[708,348,132,134,59.8,131.0,7691],[844,348,138,135,77.4,132.0,8302],[0,510,119,131,63.4,128.0,6650],[123,510,122,141,52.5,138.0,7690],[249,510,122,119,58.6,116.0,7102],[375,510,127,116,67.8,114.0,7015],[506,510,133,159,59.4,157.0,9360],[643,510,129,155,54.0,152.0,8949],[776,510,118,155,57.5,152.0,9222],[0,673,122,135,56.0,132.0,7217]]
-    .map(([x, y, w, h, bx, by, area]) => ({ x, y, w, h, bx, by, area })), PARV = 3;                          // the first three are parviflora
-  const ANGLES = { X: [-112, 122, -34, 33], P: [-95, 178, -10, 74] }, CM = 16, GROWN = 1.12;               // how the four petals sit, how long 1 cm is on the hillside, and how large the flagged plants get
-  const luck = (id, n) => (Math.imul(id * 31 + n, 2654435761) >>> 0) / 4294967296;                         // varies how plants look, but always in the same way
-  const plants = data.plants.match(/.{10}/g).map((s, i) => {
-    const id = i + 1, kind = s[9], xan = kind === "X";
-    return { id, kind, x: +s.slice(0, 3), y: +s.slice(3, 6), area: +s.slice(6, 9) / 100, petal: xan ? PARV + Math.floor(luck(id, 1) * (PETALS.length - PARV)) : Math.floor(luck(id, 1) * PARV),
-      stem: (xan ? 52 : 38) + 12 * luck(id, 2), lean: 18 * (luck(id, 3) - .5), turn: 26 * (luck(id, 4) - .5), flip: luck(id, 5) > .5, size: .26 * (.4 + .6 * (+s.slice(3, 6) - 125) / 391) };
-  });
   const ours = samples.map(rows => rows.map(r => plants[r.id - 1]));
+  let FW, F, V, L, x0, y0, small, close, cols, row, axes;
 
-  const sheetOf = (w, h) => Object.assign(document.createElement("canvas"), { width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(h)) });
-  const picture = name => new Promise((done, fail) => { const i = new Image(); i.onload = () => done(i); i.onerror = fail; i.src = folder + name; });
-  let hill, stigma, W, H, FW, F, V, L, x0, y0, small, dpr, fs, photo, close, cols, row, crowd, grown, axes, where = 0, then = 0, ready = false;
-
-  // ---- Sizes. Everything is drawn to fit the column and the window ----
-  function build() {
-    (wide() ? stage : root).append(caption);            // under the picture, or after the text when that is under the picture
-    root.style.setProperty("--header", (document.querySelector("#quarto-header")?.offsetHeight || 0) + "px");
-    W = stage.clientWidth; small = W < 480 || innerHeight < 480; dpr = Math.min(3, devicePixelRatio || 1);
-    const free = wide() ? innerHeight - tops.offsetHeight - caption.offsetHeight - 78 : innerHeight * (small ? .5 : .56), gap = small ? 8 : 12, beside = small && W > 540;
-    if (beside) { F = L = Math.round(clamp(free, 172, 196)); FW = Math.round((W - gap) * .47); x0 = FW + gap; y0 = 0; H = L; }        // a phone on its side
-    else { H = clamp(free, small ? 304 : 400, small ? 400 : 660); L = Math.round(clamp(H * .47, small ? 172 : 236, small ? 196 : 296)); FW = W; F = Math.round(Math.min(H - gap - L, W * .52)); x0 = 0; y0 = F + gap; H = y0 + L; }
-    V = W - x0; canvas.style.height = H + "px"; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-
-    // Where everything is on the hillside. When the picture is short, we cut some of the sky and of the ground in front, and the plants still start at the top of the hill
-    const tall = Math.max(FW * .52, F), up = (tall - F) * 125 / 510, crest = x => 125 + 14 * ((x - 430) / 430) ** 2;             // the top of the hill, as in scripts/make_sr_census.R
-    photo = { y: -up, h: tall }; fs = Math.min(FW / 1000, F / 510 * 1.25);
-    for (const p of plants) { const top = crest(p.x) / 510 * tall - up; p.X = p.x / 1000 * FW; p.Y = top + (p.y - crest(p.x)) / (510 - crest(p.x)) * (F - top); }
+  // ---- Sizes ----
+  function build(sizes) {
+    ({ FW, F, V, L, x0, y0, small } = sizes);
     const s = Math.round(small ? Math.min(94, F * .55, FW * .27) : clamp(F * .5, 84, Math.min(152, FW * .215))); close = { s, x: FW - s - (small ? 5 : 10), y: small ? 5 : 10 };
 
     // The columns of the field sheet, the .csv, and the plot are the same four columns
@@ -125,71 +30,15 @@
     // The plot: one axis for each trait, long enough for all of its bars. It never changes
     const strip = small ? 16 : 26, top = y0 + strip, bottom = y0 + L - (small ? 15 : 24), pitch = (bottom - top) / 3;
     axes = TRAITS.map((_, k) => {
-      const room = wide_(means[2][k], barLabel(), 400, FONT.ui) + (small ? 6 : 12), most = Math.max(...data.means.map(m => m[k])) * w / (w - room);
+      const room = widthOf(means[2][k], barLabel(), 400, FONT.ui) + (small ? 6 : 12), most = Math.max(...data.means.map(m => m[k])) * w / (w - room);
       const step = [.1, .2, .5, 1, 2, 5, 10, 20].find(s => most / s <= w / (small ? 26 : 25));
       return { x: v => cols[k].x + v / most * cols[k].w, most, step, digits: step < 1 ? 1 : 0 };
     });
     Object.assign(axes, { strip, top, bottom, bar: pitch * .58, y: i => top + (i + .5) * pitch });
-    if (ready) plantAll();
-  }
-
-  // Draws every plant once, from the top of the hill down, and then our own plants larger
-  function plantAll() {
-    crowd = sheetOf(FW * dpr, F * dpr); const g = crowd.getContext("2d"); g.scale(dpr, dpr); g.imageSmoothingQuality = "high"; g.lineCap = "round"; g.strokeStyle = "#6b8a45";
-    const flowers = PETALS.map((one, k) => [.42, .2, .1].map(s => {                // each flower at three sizes, with 1 cm2 petals
-      const reach = one.h * CM / Math.sqrt(one.area) + 2, pic = sheetOf(2 * reach * s * fs * dpr, 2 * reach * s * fs * dpr), f = pic.getContext("2d");
-      f.translate(pic.width / 2, pic.height / 2); f.scale(s * fs * dpr, s * fs * dpr); flower(f, k, 1, k < PARV ? "P" : "X", s * fs * dpr); return { pic, reach, s };
-    }));
-    for (const p of [...plants].sort((a, b) => a.y - b.y)) {
-      const s = p.size * fs, k = Math.sqrt(p.area), { X, Y } = p, { pic, reach } = flowers[p.petal].findLast(f => f.s >= p.size * k) || flowers[p.petal][0];
-      g.lineWidth = (p.kind === "X" ? 3.4 : 2.8) * s; g.beginPath(); g.moveTo(X - p.lean * s, Y - p.stem * s); g.quadraticCurveTo(X - p.lean * .8 * s, Y - p.stem * .5 * s, X, Y); g.stroke();
-      g.save(); g.translate(X - p.lean * s, Y - p.stem * s); g.rotate(p.turn * Math.PI / 180); if (p.flip) g.scale(-1, 1); g.drawImage(pic, -reach * k * s, -reach * k * s, 2 * reach * k * s, 2 * reach * k * s); g.restore();
-    }
-    grown = new Map(ours.flat().map(p => {
-      const s = GROWN * fs * dpr, k = Math.sqrt(p.area), reach = PETALS[p.petal].h * CM / Math.sqrt(PETALS[p.petal].area) * k, r = (reach + 6) * s, pic = sheetOf(2 * r, r + Math.max(r, (p.stem + 6) * s)), g = pic.getContext("2d");
-      g.translate(r, r); g.scale(s, s); g.lineCap = "round"; g.strokeStyle = "#6b8a45"; g.lineWidth = p.kind === "X" ? 3 : 2.3;
-      g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(p.lean * .2, p.stem * .5, p.lean, p.stem); g.stroke(); g.fillStyle = "#8da565";
-      for (const [at, side] of [[.62, -1], [.8, 1]]) { const x = p.lean * at, y = p.stem * at; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + side * 13, y - 3, x + side * 17, y - 14); g.quadraticCurveTo(x + side * 4, y - 13, x, y); g.fill(); }
-      g.save(); g.rotate(p.turn * Math.PI / 180); if (p.flip) g.scale(-1, 1); flower(g, p.petal, k, p.kind, s); g.restore();
-      g.fillStyle = "#a83a68"; g.beginPath(); g.arc(0, 0, p.kind === "X" ? 3 : 2, 0, 7); g.fill();
-      return [p, { pic, r: r / dpr, reach: reach * GROWN * fs }];
-    }));
-  }
-  function flower(g, k, size, kind, scale) {                                     // four petals around a point. `size` is the square root of the petal area
-    const one = PETALS[k], m = CM * size / Math.sqrt(one.area), pic = one.sizes[clamp(Math.floor(Math.log2(1 / (m * scale))), 0, 4)];
-    g.imageSmoothingQuality = "high";
-    ANGLES[kind].forEach((angle, i) => { g.save(); g.rotate(angle * Math.PI / 180); g.scale(i % 2 ? -m : m, m); g.drawImage(pic, -one.bx, -one.by, one.w, one.h); g.restore(); });
   }
 
   // ---- The pieces of the picture ----
-  const words = (said, x, y, { size = 15, weight = 400, font = FONT.ui, color = INK, align = "left", alpha = 1, edge = 0 } = {}) => {
-    if (alpha <= 0) return; c.globalAlpha = alpha; c.font = `${weight} ${size}px ${font}`; c.textAlign = align; c.fillStyle = color;
-    if (edge) { c.lineWidth = edge; c.lineJoin = "round"; c.strokeStyle = "#fff"; c.strokeText(said, x, y); } c.fillText(said, x, y); c.globalAlpha = 1;
-  };
-  const wide_ = (said, size, weight, font) => { c.font = `${weight} ${size}px ${font}`; return c.measureText(said).width; };
-  const fits = (names, width, size, weight, font) => names.find(n => wide_(n, size, weight, font) <= width) || names.at(-1);
-  const line = (x1, y1, x2, y2, color, width = 1, alpha = 1) => { if (alpha <= 0) return; c.globalAlpha = alpha; c.strokeStyle = color; c.lineWidth = width; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.globalAlpha = 1; };
-  const fill = (x, y, w, h, color, alpha = 1) => { if (alpha <= 0) return; c.globalAlpha = alpha; c.fillStyle = color; c.fillRect(x, y, w, h); c.globalAlpha = 1; };
-  const box = (x, y, w, h, color, alpha = 1) => { if (alpha <= 0) return; c.globalAlpha = alpha; c.strokeStyle = color; c.lineWidth = 1; c.strokeRect(x + .5, y + .5, w - 1, h - 1); c.globalAlpha = 1; };
-  const inside = (x, y, w, h, draw) => { if (w <= 0 || h <= 0) return; c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); draw(); c.restore(); };
-
-  // One of our plants, growing out of its spot on the hillside as its flag goes up. `heart` is the middle of its flower
-  const heart = (p, up) => { const k = mix(p.size / GROWN, 1, ease(up)) * GROWN * fs; return [p.X - p.lean * k, p.Y - p.stem * k]; };
-  function plant(p, up, busy) {                                                   // a bit larger while we measure it
-    const { pic, r } = grown.get(p), k = mix(p.size / GROWN, 1, ease(up)) * (1 + .22 * Math.sin(Math.PI * busy) ** .7), S = GROWN * fs; c.globalAlpha = Math.min(1, up * 3);
-    c.drawImage(pic, p.X - (r + p.lean * S) * k, p.Y - (r + p.stem * S) * k, pic.width / dpr * k, pic.height / dpr * k); c.globalAlpha = 1;
-  }
-  function flag(p, up, others) {                                                 // on the side where it covers the fewest of our other flowers, and isn't behind the close-up
-    const { reach } = grown.get(p), [x0, h0] = heart(p, 1), w = small ? 12 : 18, h = small ? 9 : 14, away = reach * .85 + (small ? 2 : 4), foot = p.Y + 2, head = h0 - Math.max(reach * .95, small ? 9 : 14), y = mix(foot, head, ease(up));
-    const covers = side => { const a = x0 + side * away, x = side > 0 ? a : a - w; return (x < 2 || x + w > FW - 2 || (others === ours[0] && x + w > close.x - 4 && head < close.y + close.s + 4) ? 9 : 0) + others.filter(o => { const [ox, oy] = heart(o, 1), r = grown.get(o).reach * .8; return o !== p && ox + r > x && ox - r < x + w && oy + r > head && oy - r < head + h; }).length; };
-    const side = covers(1) > covers(-1) ? -1 : 1, x = x0 + side * away, alpha = Math.min(1, up * 3);
-    line(x, foot, x, y, "#3d3d3d", small ? 1.2 : 1.6, alpha); fill(side > 0 ? x : x - w, y, w, h, BLUE, alpha);
-  }
-  function petal(p, x, y, cm, turn, alpha = 1) {                                 // one petal with its middle at (x, y), where 1 cm is `cm` pixels long
-    const one = PETALS[p.petal], k = Math.sqrt(p.area / one.area) * cm, pic = one.sizes[clamp(Math.floor(Math.log2(1 / (k * dpr))), 0, 4)];
-    c.save(); c.globalAlpha = alpha; c.translate(x, y); c.rotate(turn); c.scale(p.flip ? -k : k, k); c.imageSmoothingQuality = "high"; c.drawImage(pic, -one.w / 2, -one.h / 2, one.w, one.h); c.restore();
-  }
-  function closeUp(alpha, drawn) {                                               // what herkogamy is: from the closest anther to the stigma
+  function closeUp(stigma, alpha, drawn) {                                       // what herkogamy is: from the closest anther to the stigma
     if (alpha <= 0) return; const { s, x, y } = close, size = clamp(s * .105, 9, 13.5), thin = s < 110;
     c.globalAlpha = alpha; c.fillStyle = "#fff"; c.fillRect(x - 3, y - 3, s + 6, s + 6); c.drawImage(stigma, x, y, s, s); c.globalAlpha = 1; box(x - 3, y - 3, s + 6, s + 6, FRAME, alpha);
     const [ax, ay, bx, by] = [x + .385 * s, y + .54 * s, x + .495 * s, y + .25 * s], [ex, ey] = [mix(ax, bx, drawn), mix(ay, by, drawn)], n = Math.hypot(bx - ax, by - ay), [ux, uy] = [(by - ay) / n * 4, (ax - bx) / n * 4];
@@ -205,7 +54,7 @@
     const down = (1 - ease(sheet)) * (L + 6), edge = y0 + typed * L, rows = samples[s], lines = 10 + Math.floor((row.tail - 5) / row.h), size = small ? 9.5 : 13, [from, to] = [small ? 4 : 8, V - (small ? 4 : 8)], end = row.top + lines * row.h;
     inside(0, Math.max(y0, edge), V, y0 + L - Math.max(y0, edge), () => {
       c.save(); c.translate(0, down); fill(0, y0, V, L, "#fbfaf5"); box(0, y0, V, L, FRAME);
-      const ask = (name, answer, x, width) => { const w = wide_(name, size, 400, FONT.book), y = y0 + row.strip - (small ? 4 : 7); words(name, x, y, { size, font: FONT.book }); line(x + w + 4, y + 2, x + w + 4 + width, y + 2, "#777", .7); pencil(answer, x + w + (small ? 7 : 12), y - (small ? 0 : 1), row.h * .92, 1, s * 7 + x); };
+      const ask = (name, answer, x, width) => { const w = widthOf(name, size, 400, FONT.book), y = y0 + row.strip - (small ? 4 : 7); words(name, x, y, { size, font: FONT.book }); line(x + w + 4, y + 2, x + w + 4 + width, y + 2, "#777", .7); pencil(answer, x + w + (small ? 7 : 12), y - (small ? 0 : 1), row.h * .92, 1, s * 7 + x); };
       ask("Site name", small ? "SR" : "Sawmill Road", from + 2, small ? 48 : 150); ask("Date", s ? "May 19" : "May 18", V * .42, small ? 58 : 96);
       for (let j = -1; j <= lines; j++) { const y = j < 0 ? y0 + row.strip : row.top + j * row.h; line(from, y, to, y, "#6a6a6a", j < 1 ? 1 : .7); }
       for (const x of [from, ...cols.map(q => q.x - cols.gutter / 2), to]) line(x, y0 + row.strip, x, end, "#6a6a6a", x === from || x === to ? 1 : .7);
@@ -219,10 +68,6 @@
       c.restore();
     });
   }
-  function pencil(said, x, y, size, done, seed) {                                // writes from left to right
-    if (done <= 0) return; c.save(); c.translate(x, y); c.rotate((luck(Math.round(seed), 30) - .5) * .06); c.font = `400 ${size}px ${FONT.pencil}`; const w = c.measureText(said).width + 6;
-    if (done < 1) { c.beginPath(); c.rect(-3, -size, w * done, size * 1.6); c.clip(); } c.textAlign = "left"; c.fillStyle = c.strokeStyle = PENCIL; c.lineWidth = small ? .35 : .3; c.fillText(said, 0, 0); c.strokeText(said, 0, 0); c.restore();
-  }
 
   // ---- The same ten rows, typed: first as a .csv, then in R, where every column becomes one number
   function table(s, { sheet, typed, load, code, gather, gone }) {
@@ -231,13 +76,13 @@
     const id = small ? 4 : 12, comma = 1 - load, file = `sample_${s + 1}.csv`;
     inside(0, from, V, to - from, () => {
       fill(0, y0, V, L, "#fff");
-      if (comma > 0) { const tab = wide_(file, small ? 10.5 : 14, 600, FONT.ui) + (small ? 12 : 22); fill(0, y0, tab, row.strip, "#e5e5e5", comma); box(0, y0, tab, row.strip + 1, FRAME, comma); words(file, small ? 6 : 11, y0 + row.strip * .5 + (small ? 3.5 : 5), { size: small ? 10.5 : 14, weight: 600, alpha: comma }); }
+      if (comma > 0) { const tab = widthOf(file, small ? 10.5 : 14, 600, FONT.ui) + (small ? 12 : 22); fill(0, y0, tab, row.strip, "#e5e5e5", comma); box(0, y0, tab, row.strip + 1, FRAME, comma); words(file, small ? 6 : 11, y0 + row.strip * .5 + (small ? 3.5 : 5), { size: small ? 10.5 : 14, weight: 600, alpha: comma }); }
       if (load > 0) { fill(0, y0, V, row.strip, pink, load); words(`read_csv("${file}")` + (code > 0 ? " |>" : ""), id, line1, { ...small_, alpha: load }); }
       box(0, y0 + row.strip, V, L - row.strip, FRAME);
-      const cell = (said, x, y, align, a, last) => { words(said, x, y, { ...look, align, alpha: a }); if (comma > 0 && !last) words(",", align === "left" ? x + wide_(said, size, 400, FONT.code) : x + wide_(said, size, 400, FONT.code) / 2, y, { ...look, alpha: a * comma }); };
+      const cell = (said, x, y, align, a, last) => { words(said, x, y, { ...look, align, alpha: a }); if (comma > 0 && !last) words(",", align === "left" ? x + widthOf(said, size, 400, FONT.code) : x + widthOf(said, size, 400, FONT.code) / 2, y, { ...look, alpha: a * comma }); };
       const pale = mix(1, .38, code), head = row.top - row.head * .5 + base; cell("id", id, head, "left", 1); cols.forEach((q, k) => cell(TRAITS[k].csv, q.mid, head, "center", 1, k === 3));
       samples[s].forEach((r, j) => { const y = row.y(j) + base; cell(String(r.id), id, y, "left", pale); r.cells.forEach((v, k) => cell(v, cols[k].mid, y, "center", pale, k === 3)); });
-      if (code > 0) { const y = row.top + 10 * row.h + 2; if (small) line(cols.left - 3, y, V - 6, y, "#8a8a8a", 1, code); else { fill(1, y, V - 2, 32, pink, code); words("  summarise(", id, y + 13, { ...small_, alpha: code }); cols.forEach((q, k) => { const from = q.mid - wide_(TRAITS[k].code[0], small_.size, 400, FONT.code) / 2; TRAITS[k].code.forEach((said, i) => words(said, from, y + 13 + 14 * i, { ...small_, alpha: code })); }); } }
+      if (code > 0) { const y = row.top + 10 * row.h + 2; if (small) line(cols.left - 3, y, V - 6, y, "#8a8a8a", 1, code); else { fill(1, y, V - 2, 32, pink, code); words("  summarise(", id, y + 13, { ...small_, alpha: code }); cols.forEach((q, k) => { const from = q.mid - widthOf(TRAITS[k].code[0], small_.size, 400, FONT.code) / 2; TRAITS[k].code.forEach((said, i) => words(said, from, y + 13 + 14 * i, { ...small_, alpha: code })); }); } }
       cols.forEach((q, k) => { const t = gather(k); if (t > 0 && t < 1) samples[s].forEach((r, j) => words(r.cells[k], q.mid, mix(row.y(j), row.into, ease(part(t, 0, .7))) + base, { ...look, align: "center", alpha: 1 - part(t, .5, .72) })); });
     });
   }
@@ -246,9 +91,9 @@
   const ROWS = ["parameter", "estimate 1", "estimate 2"], barLabel = () => small ? 11 : 15;
   function plot(grow, show, unknown) {
     const { strip, top, bottom, bar, y } = axes, size = small ? 11.5 : 15, tick = small ? 10 : 13.5;
-    axes.forEach(({ x, most, step, digits }, k) => {
+    axes.forEach(({ x, step, digits }, k) => {
       const { x: left, w, mid } = cols[k]; fill(left, y0, w, strip, "#e5e5e5"); box(left, y0, w, strip + 1, FRAME); words(fits(TRAITS[k].names, w - 4, size, 700, FONT.ui), mid, y0 + strip * .5 + size * .34, { size, weight: 700, align: "center" });
-      for (let v = 0; x(v) + wide_(fixed(v, digits), tick, 400, FONT.ui) / 2 < left + w; v += step) { line(x(v), bottom, x(v), bottom + 3, "#737373"); words(fixed(v, digits), v ? x(v) : x(0) + (small ? 3 : 4), bottom + tick * 1.18, { size: tick, color: SOFT, align: "center" }); }
+      for (let v = 0; x(v) + widthOf(fixed(v, digits), tick, 400, FONT.ui) / 2 < left + w; v += step) { line(x(v), bottom, x(v), bottom + 3, "#737373"); words(fixed(v, digits), v ? x(v) : x(0) + (small ? 3 : 4), bottom + tick * 1.18, { size: tick, color: SOFT, align: "center" }); }
       means.forEach((m, i) => { if (grow[i] > 0) fill(left, y(i) - bar / 2, (x(data.means[i][k]) - left) * grow[i], bar, TRAITS[k].color, show[i] * (i ? 1 : .5)); });
       const truth = x(data.means[0][k]), from = y(0) + bar / 2 + 1, seen = grow[1] * show[0];                // the parameter, down through the estimates
       if (seen > 0) { c.save(); line(truth, from, truth, bottom, "#fff", small ? 2.6 : 4, seen * .75); c.setLineDash(small ? [5, 2.5] : [8, 4]); line(truth, from, truth, bottom, RED, small ? 1.4 : 2, seen); c.restore(); }
@@ -259,14 +104,14 @@
   }
   function numbers(s, { gather, ride, bars }, alpha) {                           // our four means: out of the table, over to the plot, and along with their bars
     cols.forEach((q, k) => {
-      const out = part(gather(k), .66, 1), seen = Math.min(1, out * 2) * alpha; if (seen <= 0) return; const said = means[s + 1][k], t = ease(ride), size = mix(small ? 12.5 : 17, barLabel(), t), w = wide_(said, size, mix(700, 400, t) > 550 ? 700 : 400, FONT.ui);
+      const out = part(gather(k), .66, 1), seen = Math.min(1, out * 2) * alpha; if (seen <= 0) return; const said = means[s + 1][k], t = ease(ride), size = mix(small ? 12.5 : 17, barLabel(), t), w = widthOf(said, size, mix(700, 400, t) > 550 ? 700 : 400, FONT.ui);
       const x = mix(q.mid, mix(q.x, axes[k].x(data.means[s + 1][k]), ease(bars)) + (small ? 3 : 6) + w / 2, t); words(said, x, mix(mix(row.into, row.means, ease(out)), axes.y(s + 1), t) + size * .34, { size, weight: mix(700, 400, t) > 550 ? 700 : 400, align: "center", alpha: seen, edge: t > 0 ? (t < 1 ? 7 : small ? 4 : 6) : 0 });
     });
   }
 
   // ---- What is going on at `where`. 0 is the first step, 1 the second, and 1.4 is on the way from the second to the third. Everything runs from 0 to 1
   const seconds = [9, 5.5, 2.8, 8, 2.2];                                         // how long it takes to get from one step to the next
-  function timeline() {
+  function timeline(where) {
     const [, field, inR, toPlot, again, real] = steps.map((_, k) => part(where, k - 1, k));
     const start = j => j ? .47 + .053 * (j - 1) : .3, long = j => j ? .1 : .19;   // we take our time with the first plant
     return { field, inR, again, real, runs: [
@@ -275,17 +120,14 @@
       { flag: j => part(again, .06 + .009 * j, .11 + .009 * j) * (1 - part(real, 0, .2)), sheet: part(again, .16, .22), row: j => part(again, .23 + .02 * j, .28 + .02 * j),
         typed: part(again, .5, .57), load: part(again, .6, .63), code: part(again, .63, .66), gather: k => part(again, .67 + .015 * k, .75 + .015 * k), gone: part(again, .82, .88), ride: part(again, .87, .93), bars: part(again, .92, 1) }] };
   }
-  function draw() {
-    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = "#fff"; c.fillRect(0, 0, W, H); if (!ready) return;
-    const { field, inR, real, runs } = timeline();
+  function draw(where, stigma) {
+    const { field, inR, real, runs } = timeline(where);
 
     // The hillside. The other plants fade a little when we have our sample, and almost completely when that is all we know
-    inside(0, 0, FW, F, () => {
-      c.imageSmoothingQuality = "high"; c.drawImage(hill, 0, photo.y, FW, photo.h); c.globalAlpha = mix(mix(1, .4, part(field, .02, .16)), .07, ease(part(real, 0, .6))); c.drawImage(crowd, 0, 0, FW, F); c.globalAlpha = 1;
-      runs.forEach((run, s) => { const up = ours[s].map((_, j) => clamp(run.flag(j))), order = ours[s].map((_, j) => j).filter(j => up[j] > 0).sort((a, b) => ours[s][a].y - ours[s][b].y); order.forEach(j => plant(ours[s][j], up[j], run.row(j) % 1)); order.forEach(j => flag(ours[s][j], up[j], ours[s])); });
-      closeUp(part(field, .3, .34) * (1 - part(inR, 0, .06)), part(field, .345, .39));
+    hillside(mix(mix(1, .4, part(field, .02, .16)), .07, ease(part(real, 0, .6))), () => {
+      runs.forEach((run, s) => sampled(ours[s], run.flag, j => run.row(j) % 1, s ? null : close));
+      closeUp(stigma, part(field, .3, .34) * (1 - part(inR, 0, .06)), part(field, .345, .39));
     });
-    box(0, 0, FW, F, FRAME);
 
     // Below it, the plot. The field sheet and the table go over it
     c.save(); c.translate(x0, 0); const last = ease(part(real, .1, .7)); plot([1, ease(runs[0].bars), ease(runs[1].bars)], [1 - last, 1, 1 - last], last);
@@ -293,40 +135,9 @@
 
     // Petals on their way from the hillside to the field sheet
     runs.forEach((run, s) => ours[s].forEach((p, j) => {
-      const t = part(run.row(j), .3, .7); if (t <= 0 || t >= 1 || run.sheet < 1) return; const [x, y] = heart(p, 1), at = slot(j, s), e = ease(t);
-      petal(p, mix(x, x0 + at.x, e), mix(y, at.y, e) - Math.sin(Math.PI * e) * (small ? 12 : 26), mix(CM * GROWN * fs, at.cm, e), mix(p.turn * Math.PI / 180, at.turn, e));
+      const t = part(run.row(j), .3, .7), at = slot(j, s); if (t > 0 && t < 1 && run.sheet === 1) carry(p, t, { ...at, x: x0 + at.x });
     }));
   }
-
-  // ---- Moving. When the text of a step scrolls up into view, the picture moves on to that step (or back), and it always stops on a step
-  const target = () => steps.slice(1).filter(step => step.getBoundingClientRect().top < innerHeight * (wide() ? .7 : .9)).length;
-  const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  const title = () => [...tops.children].forEach((top, i) => top.classList.toggle("on", i === Math.max(0, Math.ceil(where - .04))));
-  function move(time) {
-    const to = target(); if (Math.abs(to - where) > 2) where = to - Math.sign(to - where);            // far behind: skip to the last bit
-    const k = clamp(Math.floor(to > where ? where + 1e-9 : where - 1e-9), 0, seconds.length - 1), gone = then ? Math.min(.05, (time - then) / 1000) : .016;
-    const step = gone / seconds[k] * (Math.abs(to - where) > 1.001 ? 4 : to < where ? 3 : 1);        // faster when we are behind, or going back
-    where = calm.matches || Math.abs(to - where) <= step ? to : where + Math.sign(to - where) * step; then = where === to ? 0 : time; draw(); title();
-    if (then) requestAnimationFrame(move);
-  }
-  let size = "";
-  const begin = () => { build(); where = target(); then = 0; draw(); title(); };
-  addEventListener("scroll", () => { if (ready && !then && target() !== where) requestAnimationFrame(move); }, { passive: true });
-  const watch = new ResizeObserver(() => { if (size !== (size = [root.clientWidth, tops.offsetHeight, caption.offsetHeight].join())) begin(); });
-  watch.observe(tops); watch.observe(caption);
-  addEventListener("resize", () => wide() && begin());
-  root.show = v => { build(); where = v; then = 0; draw(); title(); };           // to take a picture of any moment
-
-  const pencilFont = new FontFace("Nothing You Could Do", `url(${folder}pencil.woff2)`), used = ['400 16px "Source Sans 3"', '600 16px "Source Sans 3"', '700 16px "Source Sans 3"', '400 16px "Source Serif 4"', "400 16px Inconsolata"];
-  Promise.all([picture("petals.webp"), picture("hillside.jpg"), picture("stigma.jpg"), pencilFont.load().then(f => document.fonts.add(f)), ...used.map(f => document.fonts.load(f).catch(() => {}))]).then(([sheet, ...others]) => {
-    [hill, stigma] = others;
-    for (const one of PETALS) {                                                  // each petal at five sizes, so that small ones stay clean
-      one.sizes = [sheetOf(one.w, one.h)]; one.sizes[0].getContext("2d").drawImage(sheet, one.x, one.y, one.w, one.h, 0, 0, one.w, one.h);
-      for (let k = 1; k < 5; k++) { const next = sheetOf(one.w / 2 ** k, one.h / 2 ** k), g = next.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(one.sizes[k - 1], 0, 0, next.width, next.height); one.sizes.push(next); }
-    }
-    ready = true; begin();
-  }).catch(() => {                                                               // no pictures: show the text and then the plot, as in print
-    root.classList.remove("live"); root.append(...steps, still); sides.remove(); caption.remove(); root.querySelectorAll(".sampling-still").forEach(e => e.classList.remove("sampling-still"));
-  });
-})();
+  return { seconds, flagged: ours.flat(), pictures: ["stigma.jpg"], build, draw };
+});
 </script>

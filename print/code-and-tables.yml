@@ -571,6 +571,18 @@
 
 # ---- 8.2 Sampling error ----
 - in: sampling_error
+  find: 'lapply(c(3, 50, 500),'
+  title: The sampling distribution after 3, 50 and 500 samples
+  print: result
+  goal: Describe the sampling distribution
+  why: Hidden on the web. The website adds one sample at a time, and these three moments show the same thing on paper.
+- in: sampling_error
+  find: 'id="sampling-data"'
+  title: The plants and samples for the scrolling figure
+  print: skip
+  goal: none
+  why: Only the website's figure (assets/sampling/sampling_error.html) uses them.
+- in: sampling_error
   find: 'makePlot2 <- function('
   title: Setup for the live box
   print: nothing

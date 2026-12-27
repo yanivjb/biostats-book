@@ -3,6 +3,13 @@
 
 ---
 format: html
+include-after-body:
+  - ../../assets/sampling/hillside.html
+  - ../../assets/sampling/sampling_error.html
+resources:
+  - ../../assets/sampling/petals.webp
+  - ../../assets/sampling/hillside.jpg
+  - ../../assets/sampling/pencil.woff2
 webr:
   packages: ['dplyr', 'readr' ,'ggplot2','tidyr','knitr']
   autoload-packages: true
@@ -77,16 +84,90 @@ Much of the material in this chapter — and about half of the content for the r
 
 ### The sampling distribution 
 
-Grasping the concept of the sampling distribution is critical to understanding our goals in this book. It requires imagination and creativity because we almost never have or can create an actual sampling distribution (since we don’t have access to the full population). Instead, we have to imagine what it would look like under some model given our single sample. That is, we recognize that we only have one sample and will not take another, but we can imagine what estimates from another round of sampling might look like. In the [previous subsection](#sampling) we took two samples of size ten from a population.  @fig-sampdist builds the distribution of estimates we would get by repeatedly taking many samples of size ten.
-
+Grasping the concept of the sampling distribution is critical to understanding our goals in this book. It requires imagination and creativity because we almost never have or can create an actual sampling distribution (since we don’t have access to the full population). @fig-sampdist builds the distribution of estimates we would get by repeatedly taking many samples of size ten from our made-up census.
 
 ```{r}
 #| echo: false
-#| out-width: "100%"
+#| message: false
+# The made-up census from the previous subsection, 500 samples of ten plants, and their mean petal areas. With this seed, the first two are the samples we took there
+saw_hz_pop <- read_csv("../../datasets/sr_census.csv")
+set.seed(215)
+samples <- lapply(1:500, \(i) slice_sample(saw_hz_pop, n = 10))
+my_sampling_dist <- sapply(samples, \(dat) mean(dat$petal_area))
+set.seed(5)
+```
+
+::::: {.column-page-right}
+:::: {.sampling-steps}
+
+::: {.step}
+**Samples 1 and 2**
+
+In the [previous subsection](#sampling) we took two samples of size ten from a population. We overestimated mean petal area in sample 1, and underestimated it in sample 2.
+:::
+
+::: {.step}
+**Sample 3** `sample(1:5362, size = 10)`
+
+Now imagine another round of sampling. We flag ten new plants, tape a petal from each of them to a page, and find their mean petal area.
+
+This time we got only three *xantiana*, so our estimate is even lower.
+:::
+
+::: {.step}
+**Samples 4 to 50**
+
+We keep doing the same thing over and over. Each new page goes on the pile for its mean, and this builds up a histogram of our estimates.
+
+Samples with few *xantiana* end up on the left, and samples with many end up on the right.
+:::
+
+::: {.step}
+**500 samples**
+
+By the end we have 500 samples -- a good approximation of the sampling distribution. Most of our estimates are close to the parameter, but some are way off.
+
+Note that we did not show every sample, as that would be too slow and boring.
+:::
+
+::: {.step}
+**In real life**
+
+In real life we have to imagine what the sampling distribution would look like under some model given our single sample. That is, we recognize that we only have one sample and will not take another, but we can imagine what estimates from another round of sampling might look like.
+:::
+
+::::
+:::::
+
+```{r}
+#| echo: false
+#| fig-width: 8
+#| fig-height: 2.7
+#| fig-cap: "The creation of a sampling distribution. Each random sample of ten plants adds its mean petal area (the estimate) to a histogram, until we have 500 of them. The true population parameter is in red."
+#| fig-alt: "Three histograms of the mean petal area in random samples of ten plants, after 3, 50, and 500 samples. A dashed red line marks the population parameter, 0.84 square centimeters. The first three estimates are 1.01, 0.59, and 0.53. By 500 samples the estimates make a bell-shaped histogram around the red line, from about 0.3 to 1.5. On the website, flags go up by ten plants on a hillside, a petal from each is taped to a page, and the page goes on the pile for its mean. This repeats, faster and faster, and the piles of pages become the histogram. In the end only the first page is left."
 #| label: fig-sampdist
-#| fig-cap: "An animation illustrating the creation of a sampling distribution. **The left panel** shows a histogram of each new random sample of 10 Clarkia flowers sampled from our SR population. The sample's mean (the estimate) is shown as a dashed blue line. The true population parameter is in red. **The right panel** builds the sampling distribution by cumulatively building up a histogram, noting a new blue point representing the mean from each new sample. By the end we have 500 samples - a good approximation of the sampling distribution. Note that we did not show every sample, as that would be too slow and boring."
-#| fig-alt: "An animation with two plots that build up over time. The left plot repeatedly shows histograms of new 10-observation samples, each with a blue dashed line for its mean. The right plot accumulates the blue mean from each sample as a single dot. As the animation progresses through 500 samples, the dots on the right form a histogram-like distribution around a fixed, vertical red line, which is present in both plots."
-include_graphics("../../figs/stats_foundations/sampling/petal_area_sampling_dist_cartoon.gif")
+# For print, and until the website's version (assets/sampling/sampling_error.html) has loaded
+lapply(c(3, 50, 500), \(n) tibble(n = n, estimate = my_sampling_dist[1:n])) |>
+  bind_rows() |>
+  ggplot(aes(x = estimate)) +
+  geom_histogram(binwidth = 0.1, boundary = 0, color = "white") +
+  true_line(mean(saw_hz_pop$petal_area)) +
+  facet_wrap(~n, scales = "free_y", labeller = as_labeller(\(n) paste(n, "samples"))) +
+  scale_x_continuous(breaks = seq(0.2, 1.4, 0.4)) +
+  scale_y_continuous(breaks = \(range) unique(round(pretty(range, 4)))) +
+  labs(x = "Mean petal area in a sample of ten (cm\u00b2)", y = "Samples")
+```
+
+```{r}
+#| echo: false
+#| results: asis
+# The same plants and samples for the figure on the website. For every plant: where it stands (x, y), its petal area, and its subspecies. For every sample: ten plant numbers
+spots <- read_csv("../../assets/sampling/spots.csv", show_col_types = FALSE)
+list(plants = paste(sprintf("%03.0f%03.0f%03.0f%s", spots$x, spots$y, 100 * saw_hz_pop$petal_area, saw_hz_pop$subspecies), collapse = ""),
+     samples = paste(sprintf("%04d", unlist(lapply(samples, \(dat) sort(as.integer(dat$id))))), collapse = ""),
+     parameter = mean(saw_hz_pop$petal_area)) |>
+  jsonlite::toJSON(auto_unbox = TRUE, digits = 4) |>
+  cat('<script type="application/json" id="sampling-data">', x = _, '</script>', sep = "")
 ```
 
 :::aside
@@ -130,7 +211,7 @@ include_url("https://www.youtube.com/embed/uPX0NBrJfRI?end=307" )
 
 The most common summary of uncertainty is the **standard error**. 
 
-- **The standard error** quantifies the expected variability in estimates as the standard deviation of the sampling distribution.  If we had a sampling distribution in hand we could find this in R as `sd(my_sampling_dist)`.   
+- **The standard error** quantifies the expected variability in estimates as the standard deviation of the sampling distribution.  If we had a sampling distribution in hand we could find this in R as `sd(my_sampling_dist)`. (For the 500 estimates in @fig-sampdist this is `r round(sd(my_sampling_dist), 2)` cm^2^.)
 
 
 
@@ -312,7 +393,7 @@ This issue, known as the **file drawer problem** (because underwhelming results 
 ```{r}
 #| echo: false
 #| eval: false
-# Makes the animation in @fig-sampdist. Not run when the book is built.
+# Makes petal_area_sampling_dist_cartoon.gif, the animation that used to be in @fig-sampdist. Not run when the book is built.
 library(patchwork)
 set.seed(12)
 shown <- c(1:10, 15, seq(25, 475, 25), 490, 491:500)                     # the samples we show: each one at first, then every 25th

@@ -1,0 +1,113 @@
+<!-- Section 8.2: we keep sampling ten plants from the hillside in 8.1. The petals of each sample go on a page, and the pages pile up into the sampling distribution.
+     The words and the caption are in the chapter. Its R code picks the samples, finds their means, and draws the sampling distribution (for print).
+     It also hands over the plants and the samples for this picture, which takes the plot's place on the website. The hillside, and how the picture follows the text, are in hillside.html -->
+<script>
+hillsideFigure("fig-sampdist", ({ data, c, plants, clamp, mix, ease, part, fixed, luck, INK, SOFT, FRAME, BLUE, RED, FONT, blank, words, widthOf, line, fill, box, hillside, sampled, petal, carry, pencil }) => {
+  // The ten plants in each sample, and the mean of their petal areas. `bars` says which bar of the histogram a sample is in (as in ggplot, 0.7 is in the bar from 0.6 to 0.7), and `under` how many earlier ones are below it
+  const samples = data.samples.match(/.{40}/g).map(ids => ids.match(/.{4}/g).map(id => plants[id - 1])), means = samples.map(ten => Math.round(ten.reduce((sum, p) => sum + 100 * p.area, 0)) / 1000);
+  const bars = means.map(m => Math.ceil(10 * m - 1e-6) - 1), under = bars.map((b, k) => bars.slice(0, k).filter(a => a === b).length);
+  const FROM = .15, TO = 1.55, FEW = 50;                                         // the ends of the axis, and how many pages we can still tell apart
+  let FW, x0, small, dpr, left, right, top, base, X, wide, tall, slot, first, pages;
+
+  // ---- Sizes ----
+  function build(sizes) {
+    const { V, L, y0 } = sizes; ({ FW, x0, small, dpr } = sizes);
+    left = small ? 32 : 50; right = V - 1; top = y0; base = y0 + L - (small ? 32 : 47); X = v => left + (v - FROM) / (TO - FROM) * (right - left);
+    wide = X(.1) - X(0) - 2; tall = Math.min(wide * .56, (base - top - (small ? 32 : 44)) / most(0));                 // a page in the pile, as long as there are few of them
+    const w = Math.round(Math.min(X(means[1]) - left - (small ? 10 : 16), 190)), h = Math.round(w * (small ? .66 : .7)), y = base - h - (small ? 8 : 13), off = small ? 5 : 8;
+    slot = { x: right - w - off, y: top + off, w, h };                           // where we fill in a new page
+    first = [{ x: X(means[0]) + off, y, w, h }, { x: X(means[1]) - w - off, y, w, h }];                   // samples 1 and 2 at the start, next to their means
+    pages = null;
+  }
+
+  // ---- The pieces of the picture ----
+  // A page with the petals of sample k. `big` is 1 for a page that we can read, and 0 for one in the pile. filled(j) is 1 when petal j is on it, and `wrote` when the mean is
+  function page(k, at, big, { filled = () => 1, wrote = 1, alpha = 1 } = {}) {
+    const { x, y, w, h } = at, name = `Sample ${k + 1}`, mean = `mean ${fixed(means[k], 2)}`, size = Math.min(w * (small ? .1 : .092), w * 86 / widthOf(name + mean, 100, 400, FONT.pencil));
+    fill(x, y, w, h, "#fbfaf5", alpha); box(x, y, w, h, FRAME, alpha); samples[k].forEach((p, j) => { if (filled(j) >= 1) { const s = spot(k, j, at, big); petal(p, s.x, s.y, s.cm, s.turn); } });
+    c.save(); c.globalAlpha = alpha * part(big, .6, 1); pencil(name, x + w * .035, y + h * .14, size, 1, k); pencil(mean, x + w * .965 - widthOf(mean, size, 400, FONT.pencil), y + h * .14, size, wrote, k + 9, BLUE);
+    if (!small) samples[k].forEach((p, j) => { const said = fixed(p.area, 2), s = spot(k, j, at, big); if (filled(j) >= 1) pencil(said, s.x - widthOf(said, w * .066, 400, FONT.pencil) / 2, s.under, w * .066, 1, p.id); });
+    c.restore();
+  }
+  function spot(k, j, { x, y, w, h }, big) {                                     // where petal j goes on that page, and where we write its area
+    const head = h * .18 * big, tier = (h - head) / 2, row = y + head + Math.floor(j / 5) * tier;
+    return { x: x + w * (.02 + .96 * (j % 5 + .5) / 5), y: row + tier * (small ? .5 : mix(.5, .41, big)), under: row + tier * .93, cm: w * mix(.115, small ? .108 : .096, big), turn: (luck(samples[k][j].id, 7) - .5) * .5 };
+  }
+  const most = n => 9.6 + (n > FEW && .19 * (n - FEW) + 2.5 * (1 - Math.exp((FEW - n) / 10)));      // how many pages fit on top of each other when there are n in the pile
+  const unit = n => tall * most(0) / most(n);                                        // and how much we see of each
+  const block = (k, n) => ({ x: X(bars[k] / 10) + 1, y: base - (under[k] + 1) * unit(n), w: wide, h: unit(n) });
+  const between = (a, b, t) => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t) });
+  function pile(n, seen, newest) {                                               // the first n samples: a histogram that is made out of pages
+    const u = unit(n), W = Math.ceil(wide * dpr), H = Math.ceil(tall * dpr), from = mix(tall - u, tall * .7 - u / 2, 1 - part(u, 4, 11));         // when they are thin, we look at the middle of the petals
+    if (!pages) { pages = blank(25 * W, 20 * H); const g = pages.getContext("2d"); g.scale(dpr, dpr); g.fillStyle = "#fbfaf5"; g.fillRect(0, 0, 25 * W, 20 * H); samples.forEach((ten, k) => ten.forEach((p, j) => { const s = spot(k, j, { x: k % 25 * W / dpr, y: Math.floor(k / 25) * H / dpr, w: wide, h: tall }, 0); petal(p, s.x, s.y, s.cm, s.turn, 1, g); })); }
+    for (let k = 0; k < n; k++) { const b = block(k, n); c.globalAlpha = seen; c.drawImage(pages, k % 25 * W, Math.floor(k / 25) * H + from * dpr, W, u * dpr, b.x, b.y, b.w, b.h); }
+    for (let k = 0; k < n; k++) { const b = block(k, n); line(b.x, b.y, b.x + b.w, b.y, FRAME, mix(.35, 1, part(u, 4, 11)), seen); }
+    for (let b = 0; b < 16; b++) { const h = bars.slice(0, n).filter(a => a === b).length * u; if (h) box(X(b / 10) + 1, base - h, wide, h + 1, "#8a8a8a", seen); }
+    if (newest) { const b = block(n - 1, n); box(b.x, b.y, b.w, b.h, BLUE); if (!small) box(b.x + 1, b.y + 1, b.w - 2, b.h - 2, BLUE); }
+  }
+  function axes(n, counts) {
+    const tick = small ? 10 : 13.5, size = small ? 11 : 15, u = unit(n), step = [1, 2, 5, 10, 20, 50].find(s => s * u >= (small ? 22 : 34));
+    for (let v = 0; base - v * u > top + 6; v += step) { line(left, base - v * u, right, base - v * u, "#e5e5e5", 1, counts); words(String(v), left - (small ? 4 : 7), base - v * u + tick * .35, { size: tick, color: SOFT, align: "right", alpha: counts }); }
+    c.save(); c.translate(small ? 9 : 14, (top + base) / 2); c.rotate(-Math.PI / 2); words("Samples", 0, 0, { size, align: "center", alpha: counts }); c.restore();
+    for (let v = 2; v <= 14; v += 2) { const x = X(v / 10); line(x, base, x, base + 3, "#737373"); words(fixed(v / 10, 1), x, base + 3 + tick * 1.05, { size: tick, color: SOFT, align: "center" }); }
+    words("Mean petal area in a sample of ten (cm\u00b2)", (left + right) / 2, base + (small ? 28 : 40), { size, align: "center" });
+  }
+  function marker(v, color, name, align, alpha, foot = base) {                   // a dashed line for the parameter or an estimate, with its name
+    if (alpha <= 0) return; const x = X(v), size = small ? 11 : 14, head = top + (small ? 25 : 37), look = { size, color, align, alpha, edge: 4 };
+    c.save(); line(x, head, x, foot, "#fff", small ? 2.6 : 4, alpha * .75); c.setLineDash(small ? [5, 2.5] : [8, 4]); line(x, head, x, foot, color, small ? 1.4 : 2, alpha); c.restore();
+    words(name, x, top + (small ? 11 : 16), look); words(fixed(v, 2), x, top + (small ? 22 : 32), { ...look, weight: 700 });
+  }
+  function off(v, alpha) {                                                       // how far off an estimate is
+    if (alpha <= 0) return; const y = top + (small ? 44 : 74), way = Math.sign(v - data.parameter), a = X(data.parameter) + 3 * way, b = X(v) - 3 * way, size = small ? 9.5 : 13, r = small ? 3 : 4;
+    line(a, y, b, y, INK, 1.2, alpha); for (const [x, s] of [[a, way], [b, -way]]) for (const side of [-1, 1]) line(x, y, x + s * r, y + side * r, INK, 1.2, alpha);
+    ["sampling", "error"].forEach((said, i) => words(said, (a + b) / 2, y + size * (1.25 + 1.1 * i), { size, align: "center", alpha, edge: 3 }));
+  }
+  function flags(k, up) {                                                        // when we are in a hurry, we only see the flags
+    if (up <= 0) return; const h = (small ? 16 : 26) * ease(Math.min(1, up)), w = small ? 8 : 13;
+    for (const { X, Y } of samples[k]) { line(X, Y, X, Y - h, "#3d3d3d", small ? 1 : 1.4, up); fill(X + w > FW ? X - w : X, Y - h, w, w * .75, BLUE, up); }
+  }
+
+  // ---- What is going on at `where` ----
+  // Samples 4 to 50, faster and faster: when each one starts, and how long it takes, in seconds
+  const rush = []; for (let k = 3, at = 0, wait = 1.7; k < FEW; k++, at += wait, wait = Math.max(.12, wait * .78)) rush.push({ k, at, takes: clamp(wait * 1.25, .8, 2.2) });
+  const seconds = [10, rush.at(-1).at + rush.at(-1).takes, 8, 3];
+  // Then up to 500, when we only show some of them
+  const count = t => FEW + Math.round((samples.length - FEW) * ease(part(t, .04, .95))), shown = [];
+  for (let t = .02; t < .88; t += .018) { const k = count(t + .07) - 1; if (k >= FEW && k !== shown.at(-1)?.k) shown.push({ k, at: 8 * t, takes: .56 }); }
+  const when = j => .18 + .048 * j;                                              // when we tape down petal j of sample 3
+
+  function draw(where) {
+    const [next, more, many, real] = [0, 1, 2, 3].map(k => part(where, k, k + 1)), one = part(next, .15, 1), start = 1 - ease(part(next, .02, .14)), alone = ease(part(real, .1, .8)), hello = 1 - part(next, 0, .04);
+    const going = (where > 2 ? shown : rush).map(r => ({ ...r, t: ((where > 2 ? many : more) * seconds[where > 2 ? 2 : 1] - r.at) / r.takes, slow: r.takes > 1 })), now = going.filter(r => r.t > 0 && r.t < 1);
+    const n = where > 2 ? count(many) : 2 + (one >= 1) + (where > 1 ? going.filter(r => r.t >= 1).length : 0), put = (r, j) => part(r.t, .12 + .02 * j, .4 + .02 * j);
+
+    // The hillside
+    hillside(mix(mix(1, .4, part(next, 0, .1) * (1 - part(many, .9, 1))), .07, ease(part(real, 0, .6))), () => {
+      sampled(samples[2], j => part(one, .012 * j, .06 + .012 * j) * (1 - part(more, 0, .03)), j => part(one, when(j), when(j) + .1) % 1);
+      if (where > 1) now.forEach(r => flags(r.k, part(r.t, 0, .15) * (1 - part(r.t, .8, 1))));
+      if (where === 2) flags(FEW - 1, 1);
+      sampled(samples[0], j => part(real, .3 + .03 * j, .45 + .03 * j));
+    });
+
+    // The histogram
+    c.save(); c.translate(x0, 0); axes(n, (1 - start) * (1 - alone));
+    if (!start) pile(n, mix(1, .12, alone), n > 2 && n <= FEW);
+    marker(data.parameter, RED, "parameter", "center", 1 - alone);
+    marker(means[0], BLUE, "estimate 1", "left", Math.max(hello, part(alone, .6, 1))); marker(means[1], BLUE, "estimate 2", "right", hello); marker(means[2], BLUE, "estimate 3", "right", part(one, .8, .86) * (1 - part(more, 0, .04)), base - 2 * tall);
+    off(means[0], hello); off(means[1], hello); box(left, top, right - left, base - top, FRAME);
+    words(`${n} samples`, left + (small ? 5 : 10), top + (small ? 13 : 20), { size: small ? 12 : 16, weight: 700, alpha: part(more, .02, .06) * (1 - alone) });
+
+    // Pages that aren't in the pile
+    if (start) for (const k of [1, 0]) page(k, between(block(k, 2), first[k], start), start);
+    if (alone) page(0, between(block(0, n), first[0], alone), alone);
+    if (one > 0 && one < 1) { const t = ease(part(one, .89, 1)), y = slot.y + 30 * (1 - ease(part(one, .06, .14))); page(2, between({ ...slot, y }, block(2, 3), t), 1 - t, { filled: j => part(one, when(j), when(j) + .1), wrote: part(one, .76, .84), alpha: part(one, .06, .12) }); }
+    if (where > 1) for (const r of now) { const t = ease(part(r.t, r.slow ? .68 : .35, 1)); page(r.k, between(slot, block(r.k, Math.max(n, r.k + 1)), t), 1 - t, r.slow ? { filled: j => put(r, j), wrote: part(r.t, .56, .66) } : {}); }
+    c.restore();
+
+    // Petals on their way from the hillside to the page
+    const fly = (k, j, t) => { if (t > 0 && t < 1) { const s = spot(k, j, slot, 1); carry(samples[k][j], t, { ...s, x: x0 + s.x }, k === 2 ? 1 : 0); } };
+    samples[2].forEach((p, j) => { fly(2, j, part(one, when(j), when(j) + .1)); }); if (where > 1) now.filter(r => r.slow).forEach(r => samples[r.k].forEach((p, j) => fly(r.k, j, put(r, j))));
+  }
+  return { seconds, flagged: [...samples[0], ...samples[2]], build, draw };
+});
+</script>
