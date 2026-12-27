@@ -84,7 +84,9 @@ Much of the material in this chapter — and about half of the content for the r
 
 ### The sampling distribution 
 
-Grasping the concept of the sampling distribution is critical to understanding our goals in this book. It requires imagination and creativity because we almost never have or can create an actual sampling distribution (since we don’t have access to the full population). @fig-sampdist builds the distribution of estimates we would get by repeatedly taking many samples of size ten from our made-up census.
+So how do we incorporate the law of sampling error into our description of a sample? The answer is to imagine what would happen if we had many samples. That is, we build a world in which we took not one or two, but many samples. For each sample, we take an estimate (e.g. a mean), and then build a histogram of the distribution of estimates from these samples.
+
+This histogram, known as the sampling distribution, is key to understanding sampling error. The wider the sampling distribution, the more sampling error. To work through this idea a bit more, let's build off of our two samples from the [previous subsection](#sampling) (@fig-sampdist).
 
 ```{r}
 #| echo: false
@@ -103,7 +105,7 @@ set.seed(5)
 ::: {.step}
 **Samples 1 and 2**
 
-In the [previous subsection](#sampling) we took two samples of size ten from a population. We overestimated mean petal area in sample 1, and underestimated it in sample 2.
+We overestimated mean petal area in sample 1, and underestimated it in sample 2.
 :::
 
 ::: {.step}
@@ -130,12 +132,6 @@ By the end we have 500 samples -- a good approximation of the sampling distribut
 Note that we did not show every sample, as that would be too slow and boring.
 :::
 
-::: {.step}
-**In real life**
-
-In real life we have to imagine what the sampling distribution would look like under some model given our single sample. That is, we recognize that we only have one sample and will not take another, but we can imagine what estimates from another round of sampling might look like.
-:::
-
 ::::
 :::::
 
@@ -144,7 +140,7 @@ In real life we have to imagine what the sampling distribution would look like u
 #| fig-width: 8
 #| fig-height: 2.7
 #| fig-cap: "The creation of a sampling distribution. Each random sample of ten plants adds its mean petal area (the estimate) to a histogram, until we have 500 of them. The true population parameter is in red."
-#| fig-alt: "Three histograms of the mean petal area in random samples of ten plants, after 3, 50, and 500 samples. A dashed red line marks the population parameter, 0.84 square centimeters. The first three estimates are 1.01, 0.59, and 0.53. By 500 samples the estimates make a bell-shaped histogram around the red line, from about 0.3 to 1.5. On the website, flags go up by ten plants on a hillside, a petal from each is taped to a page, and the page goes on the pile for its mean. This repeats, faster and faster, and the piles of pages become the histogram. In the end only the first page is left."
+#| fig-alt: "Three histograms of the mean petal area in random samples of ten plants, after 3, 50, and 500 samples. A dashed red line marks the population parameter, 0.84 square centimeters. The first three estimates are 1.01, 0.59, and 0.53. By 500 samples the estimates make a bell-shaped histogram around the red line, from about 0.3 to 1.5. On the website, flags go up by ten plants on a hillside, a petal from each is taped to a page, and the page goes on the pile for its mean. This repeats, faster and faster, and the piles of pages become the histogram."
 #| label: fig-sampdist
 # For print, and until the website's version (assets/sampling/sampling_error.html) has loaded
 lapply(c(3, 50, 500), \(n) tibble(n = n, estimate = my_sampling_dist[1:n])) |>
@@ -185,6 +181,8 @@ list(plants = paste(sprintf("%03.0f%03.0f%03.0f%s", spots$x, spots$y, 100 * saw_
 > `r tufte::quote_footer('— Me')`
 
 :::
+
+Grasping the concept of the sampling distribution is critical to understanding our goals in this book. It requires imagination and creativity because we almost never have or can create an actual sampling distribution (since we don’t have access to the full population). Instead, we have to imagine what it would look like under some model given our single sample. That is, we recognize that we only have one sample and will not take another, but we can imagine what estimates from another round of sampling might look like.
 
 ---
 
