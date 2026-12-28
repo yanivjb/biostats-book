@@ -135,7 +135,7 @@ These are all 5,362 plants on our hillside. A bit more than half of them are *xa
 :::
 
 ::: {.step}
-**Sample 1** `sample(1:5362, size = 10)`
+**Sample 1**
 
 It would take ages to measure 5,362 plants, so we have R pick ten plant numbers at random. Then we find those ten plants on the hillside and flag them.
 
@@ -159,7 +159,7 @@ While some estimates are close (e.g. node), others are not. We happened to get s
 :::
 
 ::: {.step}
-**Sample 2** `sample(1:5362, size = 10)`
+**Sample 2**
 
 Because this random sample involved chance, we could have gotten different estimates. Imagine a different world where we randomly picked different plants...
 

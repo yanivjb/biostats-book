@@ -180,7 +180,7 @@ In the real world we usually only have one sample of size *n* (here, *n* = 10). 
 :::
 
 ::: {.step}
-**Sample with replacement** `sample(1:10, replace = TRUE)`
+**Sample with replacement**
 
 Pick a plant from our sample at random, note its value, and put it back in the pool. Keep going until we have as many plants as in our sample.
 :::

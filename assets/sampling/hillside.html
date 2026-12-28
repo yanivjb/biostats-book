@@ -17,8 +17,7 @@
 .sampling-steps .top { grid-area: 1 / 1; opacity: 0; transition: opacity .2s; }
 .sampling-steps .top.on { opacity: 1; }
 #quarto-document-content .sampling-steps .top p { text-align: left; margin: 0; }
-.sampling-steps .top strong { font: 700 1.1rem/1.4 var(--book-ui); margin-right: .7rem; }
-.sampling-steps .top code { font-size: clamp(.75rem, 2.65cqw, .92rem) !important; color: inherit; background: none; padding: 0; }
+.sampling-steps .top strong { font: 700 1.1rem/1.4 var(--book-ui); }
 .sampling-steps canvas { display: block; width: 100%; background: #fff; outline: 8px solid #fff; touch-action: pan-y; }     /* white in the dark theme too, like the other plots */
 #quarto-document-content .sampling-steps.live figcaption { margin: .6rem 0 0; text-align: left; }
 @container sampling-steps (min-width: 840px) {             /* text beside the picture */
@@ -36,7 +35,6 @@
   .sampling-steps.live .step:last-child { min-height: 42svh; }
 }
 @media (min-width: 768px) { @container sampling-steps (max-width: 839.9px) { .sampling-steps .stage { padding-top: 2.6rem; } } }
-@media (max-width: 575px), (max-height: 480px) { .sampling-steps .top code { display: none; } }
 @media (prefers-reduced-motion: reduce) { .sampling-steps .top { transition: none; } }
 @media print {                                          /* the text, and the plot */
   #quarto-document-content .sampling-steps { container-type: normal; }
@@ -215,7 +213,7 @@ function hillsideFigure(label, design) {
   root.show = v => { build(); where = v; then = 0; draw(); title(); };           // to take a picture of any moment
 
   const pencilFont = new FontFace("Nothing You Could Do", `url(${folder}pencil.woff2)`), used = ['400 16px "Source Sans 3"', '600 16px "Source Sans 3"', '700 16px "Source Sans 3"', '400 16px "Source Serif 4"', "400 16px Inconsolata"];
-  Promise.all([picture("petals.webp"), picture("hillside.jpg"), pencilFont.load().then(f => document.fonts.add(f)), ...used.map(f => document.fonts.load(f).catch(() => {}))]).then(async ([sheet, back]) => {
+  Promise.all([picture("petals.webp"), picture("hillside.jpg"), pencilFont.load().then(f => document.fonts.add(f)).catch(() => {}), ...used.map(f => document.fonts.load(f).catch(() => {}))]).then(async ([sheet, back]) => {
     hill = back; others = await Promise.all((figure.pictures || []).map(picture));
     for (const one of PETALS) { const pic = blank(one.w, one.h); pic.getContext("2d").drawImage(sheet, one.x, one.y, one.w, one.h, 0, 0, one.w, one.h); one.sizes = halves(pic); }
     ready = true; begin();
