@@ -5,34 +5,43 @@
      In print, a picture of all nine settings takes its place (`web-only:` in print/figures.yml) -->
 <style>
 /* ---- The three screens. We see one at a time ---- */
-#take-samples { container-name: intervals; scroll-margin-top: 1rem; }                /* (its own name, so that it doesn't get the layouts of 8.3 in take_samples.html) */
-@media (max-width: 991px) { #take-samples { scroll-margin-top: 6.5rem; } }           /* below the bar on top of the page */
+#take-samples { container-name: intervals; --side: 20px; padding-bottom: 0; overflow-anchor: none; } #take-samples, #take-samples + .after-app { scroll-margin-top: 1rem; }        /* (its own name, so that it doesn't get the layouts of 8.3 in take_samples.html) */
+@media (max-width: 991px) { #take-samples, #take-samples + .after-app { scroll-margin-top: 6.5rem; } } @media (max-width: 767px) { #take-samples { --side: 14px; } }        /* below the bar on top of the page */
 #take-samples:not([data-screen=guess]) > .guess, #take-samples:not([data-screen=play]) > .all, #take-samples:not([data-screen=back]) > .back { display: none; }
 #take-samples .big { font-size: 18px; font-weight: 600; } #take-samples .big:focus { outline: none; box-shadow: none; } #take-samples .big small { font-size: inherit; font-weight: 400; color: inherit; }
-#take-samples button { flex: none; white-space: nowrap; } #take-samples .main { padding: 7px 16px; font-size: 16px; color: #fff; background: var(--green); } #take-samples .main:hover { background: #2b4708; }
 #take-samples .link { padding: 0; font: 400 15px/1.4 var(--book-ui); color: var(--soft); background: none; border: 0; text-decoration: underline; text-underline-offset: 2px; } #take-samples .link:hover { color: var(--green); }
-#take-samples button:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
-#take-samples .go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 18px; } #take-samples .hint { flex-basis: 100%; font-weight: 600; color: var(--red); } #take-samples .hint:empty { position: absolute; }
-#take-samples .exit { margin-top: 14px; font-size: 15px; color: var(--soft); } #take-samples:not(.waiting) .exit { display: none; }
-@media screen { body:has(#take-samples.waiting) .after-app:not(#quarto-back-to-top) { visibility: hidden; height: 0; min-height: 0; margin: 0 !important; padding: 0 !important; border: 0; overflow: hidden; } }          /* until then, the page ends here */
-@media print { #take-samples { print-color-adjust: exact; -webkit-print-color-adjust: exact; } #take-samples :is(.guess, .all, .pair, .typed, .chance) { break-inside: avoid; } .hist { contain: size; } }     /* (contain: or Chrome prints the bars on another page) */
+#take-samples button { flex: none; } #take-samples button:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
 
-/* The buttons for guesses, and for the last question */
-#take-samples .ask fieldset { gap: 0; margin: 0; } #take-samples .ask label { flex: 1 1 0; margin-left: -1px; } #take-samples .ask label:first-of-type { margin-left: 0; } #take-samples .ask span { font-size: 15px; } #take-samples .ask input:checked + span { position: relative; font-weight: 600; } #take-samples .ask input:focus-visible + span { position: relative; z-index: 1; }
+/* ---- The bar at the end of every screen, always in view when we have boxes to click or questions to answer. Its button takes us on: gray as long as something is left to do, and then green ---- */
+#take-samples .onward { position: sticky; z-index: 3; bottom: 0; display: flex; align-items: center; gap: 14px; margin: 16px calc(-1 * var(--side)) 0; padding: 9px var(--side); font-size: 15px; line-height: 1.3; background: #e4ecd6; border-top: 1px solid #c2ccb1; }
+#take-samples[data-screen=guess] .onward { position: relative; }                       /* (on a phone, it would be on top of the first question) */
+#take-samples .onward .link { display: inline; font: inherit; text-align: left; color: var(--ink); } #take-samples .onward.done p { visibility: hidden; } #take-samples .left { font-weight: 600; } #take-samples .left.early { color: #b53434; }
+#take-samples .main { min-width: 172px; margin-left: auto; padding: 8px 16px; font-size: 16px; white-space: nowrap; } #take-samples .main:not(.ready) { color: #5c6451; background: none; border-color: #98a386; cursor: default; }        /* (also under the mouse, which is often there: the button before it was in the same place) */
+#take-samples .main.ready { color: #fff; background: var(--green); border-color: var(--green); } #take-samples .main.ready:hover { background: #2b4708; }
+@keyframes ring { from { box-shadow: 0 0 0 0 rgb(58 95 11 / .6); } to { box-shadow: 0 0 0 12px rgb(58 95 11 / 0); } } @media (prefers-reduced-motion: no-preference) { #take-samples :is(.main.ready, .lit) { animation: ring .9s ease-out 2; } }
+.bar-in-view #quarto-back-to-top { display: none !important; }                        /* (it would be on top of the bar) */
+#take-samples .exit { padding: 10px 0 14px; font-size: 15px; color: var(--soft); } #take-samples:not(.waiting) .exit { display: none; }
+@media screen { body:has(#take-samples.waiting) .after-app:not(#quarto-back-to-top) { visibility: hidden; height: 0; min-height: 0; margin: 0 !important; padding: 0 !important; border: 0; overflow: hidden; } }          /* until then, the page ends here */
+@media print { #take-samples { print-color-adjust: exact; -webkit-print-color-adjust: exact; } #take-samples :is(.onward, .exit) { display: none; } #take-samples :is(.guess, .all, .pair, .typed, .chance) { break-inside: avoid; } #take-samples .lead { break-after: avoid; } #take-samples { padding-bottom: 20px; } .hist { contain: size; } }     /* (contain: or Chrome prints the bars on another page) */
+
+/* The buttons for guesses, and for the last question. What they picked is light green, as solid green is for what to click next */
+#take-samples .ask fieldset { gap: 0; margin: 0; } #take-samples .ask label { flex: 1 1 0; margin-left: -1px; } #take-samples .ask label:first-of-type { margin-left: 0; } #take-samples .ask span { font-size: 15px; } #take-samples .ask input:checked + span { position: relative; font-weight: 600; color: var(--ink); background: #d3e2ba; border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); } #take-samples .ask input:not(:checked) + span:hover { position: relative; z-index: 1; background: #fff; border-color: var(--green); } #take-samples .ask input:focus-visible + span { position: relative; z-index: 1; }
 #take-samples .guesses { display: grid; grid-template-columns: 132px 1fr 1fr; gap: 10px 20px; align-items: center; margin-top: 12px; } #take-samples .guesses b { align-self: end; font-size: 15px; font-weight: 600; line-height: 1.25; }
 #take-samples .guesses legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }                                  /* (for screen readers: the names of the columns say it) */
 
 /* ---- The boxes ---- */
 #take-samples .cells p { margin-bottom: 2px; font-size: 15px; } #take-samples .cells table { font-size: 14px; } #take-samples .cells table tr > * { padding: 2px 0 2px 4px; } #take-samples .cells table tr > :first-child { width: 92px; line-height: 15px; }
 #take-samples .cells small { display: block; font-size: 12.5px; color: var(--soft); }
-#take-samples td button { display: block; box-sizing: border-box; width: 100%; height: 31px; padding: 0; font: 400 15px/1 var(--book-ui); color: var(--ink); border-color: var(--box); } #take-samples td button:hover { color: var(--ink); background: #dfe8d0; border-color: var(--green); } #take-samples td button.now { background: #dfe8d0; border-color: var(--green); }
+#take-samples td button { display: block; box-sizing: border-box; width: 100%; height: 31px; padding: 0; font: 400 15px/1 var(--book-ui); color: var(--ink); border-color: var(--box); } #take-samples td button:hover { color: var(--ink); background: #fff; border-color: var(--green); } #take-samples td button.now { background: #d3e2ba; border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+#take-samples td button.lit { position: relative; font-size: 14px; font-weight: 600; color: #fff; background: var(--green); border-color: var(--green); } #take-samples td button.lit:hover { background: #2b4708; }             /* the next one to click */
+@keyframes filled { from { background: #a5c47c; } } @media (prefers-reduced-motion: no-preference) { #take-samples td button.now:not(:empty) { animation: filled 1.3s ease-out; } }
 
 /* ---- The second screen: the boxes, the sheet and the plot ---- */
 #take-samples .all { grid: 'lead lead' auto 'widths title' auto 'widths hist' auto 'shares hist' auto 'sheet hist' 1fr 'sheet axis' auto / 240px minmax(0, 1fr); column-gap: 14px; } #take-samples .all::before { content: none; }
-#take-samples .lead { grid-area: lead; display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; min-height: 39px; margin-bottom: 6px; } #take-samples.full .all .link, #take-samples:not(.full) .all .main { display: none; }
+#take-samples .lead { grid-area: lead; display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; margin-bottom: 9px; }
 #take-samples .title { min-height: 23px; } #take-samples .widths { grid-area: widths; } #take-samples .all .shares { grid-area: shares; margin-top: 10px; }
 #take-samples .sheet { min-height: 0; margin-top: 12px; padding: 5px 9px; font-size: 14px; } .petals.n10 { --cm: 20.5; } .petals.n30 { --cm: 13; grid-template-columns: repeat(10, 1fr); font-size: 0; } .petals.n90 { --cm: 9.6; }
-#take-samples:not(.begun) :is(.title, .hist > *) { visibility: hidden; }
+#take-samples:not(.begun) :is(.title, .sheet, .hist, .axis) { visibility: hidden; }          /* (or they look like big boxes to click) */
 
 /* The plot, from top to bottom: room for the names of the lines, the bootstrap distribution of the newest sample, its confidence interval, what all samples so far tell us, and their intervals */
 .hist { --down: -24px; display: grid; grid-template-rows: 74px minmax(90px, 5fr) 37px auto minmax(130px, 8fr); height: 400px; }
@@ -44,7 +53,7 @@
 
 .net { grid-row: 3 / 4; position: absolute; inset: 0; color: var(--blue); } .net.missed { color: var(--ink); }
 .net i, .falling, .one-net i { position: absolute; top: 18px; border-top: 2.5px solid; transition: none; } :is(.net i, .falling, .one-net i)::before, :is(.net i, .falling, .one-net i)::after { content: ''; position: absolute; top: -7.5px; left: 0; height: 12px; border-left: 2.5px solid; } :is(.net i, .falling, .one-net i)::after { left: auto; right: 0; }
-.net b, .one-net b { position: absolute; top: -6px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: currentColor; } .net span { position: absolute; z-index: 1; top: 8px; padding-inline: 3px; margin-inline: 5px; white-space: nowrap; font-weight: 600; background: #fff; }
+.net b, .one-net b { --wide: 9px; position: absolute; top: calc(-1.5px - var(--wide) / 2); width: var(--wide); height: var(--wide); margin-left: calc(var(--wide) / -2); border-radius: 50%; background: currentColor; } .net span { position: absolute; z-index: 1; top: 8px; padding-inline: 3px; margin-inline: 5px; white-space: nowrap; font-weight: 600; background: #fff; }
 .hist .falling { z-index: 2; color: var(--blue); } .hist .falling.missed { color: var(--ink); }
 .hist:not(.cut) .net { visibility: hidden; }
 
@@ -52,16 +61,17 @@
 .so-far i { display: inline-block; width: 18px; margin-right: 6px; vertical-align: 4px; border-top: 1.6px solid; } .so-far .caught { color: var(--blue); } .so-far .missed i { border-width: 3px; vertical-align: 3px; }
 .pile { grid-row: 5 / 6; } .pile path { fill: none; stroke: var(--blue); stroke-width: var(--thick); } .pile .dots { stroke-width: var(--dot); stroke-linecap: round; } .pile .missed { stroke: var(--ink); stroke-width: calc(var(--thick) + 1.2px); } .pile .missed.dots { stroke-width: calc(var(--dot) + 1px); }
 @container hist (max-width: 370px) { .how-many span, .so-far .the { display: none; } }
-@container hist (max-width: 265px) { .so-far { font-size: 13px; column-gap: 0; } .so-many { font-size: 14px; } .so-far i, .right .how-many { display: none; } }
+@container hist (max-width: 280px) { .right .how-many { display: none; } }
+@container hist (max-width: 265px) { .so-far { font-size: 13px; column-gap: 0; } .so-many { font-size: 14px; } .so-far i { display: none; } }
 
 /* ---- The last screen: what they guessed, what they found, and the questions ---- */
-#take-samples .back { display: grid; gap: 16px; } #take-samples .back .lead { min-height: 0; margin: 0; } #take-samples .guessed { margin: 4px 0 0; padding: 0; list-style: none; } #take-samples .guessed li { margin: 0 0 3px; padding: 0; font: inherit; } #take-samples:not(.locked) .if-locked { display: none; }
+#take-samples .back { display: grid; gap: 16px; } #take-samples .back .lead { margin: 0; } #take-samples .guessed { margin: 4px 0 0; padding: 0; list-style: none; } #take-samples .guessed li { margin: 0 0 3px; padding: 0; font: inherit; } #take-samples:not(.locked) .if-locked { display: none; }
 #take-samples .pair { display: grid; grid-template-columns: 1fr 1fr; column-gap: 26px; margin-top: 6px; } #take-samples .pair .cells { grid-area: auto; } #take-samples .pair .cells table tr > * { padding: 4px 0; } #take-samples .pair tr:not(:first-child) > * { border-top: 1px solid #cdd4c0; } #take-samples .pair td { font-size: 16px; font-weight: 600; } #take-samples .pair td :empty::before { content: '…'; font-weight: 400; color: var(--soft); }     /* (we are still taking those samples) */
-#take-samples .typed { display: block; } #take-samples .back [hidden] { display: none; } #take-samples .chance { display: block; margin: 0; } #take-samples .chance legend { margin-bottom: 6px; font-weight: 400; } #take-samples .chance .ask { display: flex; margin-top: 6px; }
+#take-samples .typed { display: block; } #take-samples :is(textarea, .ask input) { scroll-margin-block: 7rem 6rem; } #take-samples .back [hidden] { display: none; } #take-samples .chance { display: block; margin: 0; } #take-samples .chance legend { margin-bottom: 6px; font-weight: 400; } #take-samples .chance .ask { display: flex; margin-top: 6px; }
 .one-net { position: relative; height: 58px; background: #fff; border: 1px solid var(--frame); font-size: 14px; } .one-net i { top: 24px; } .one-net > span { position: absolute; top: 34px; transform: translateX(-50%); font-weight: 600; white-space: nowrap; } .one-net > u { position: absolute; top: 0; bottom: 0; border-left: 2px dashed var(--red); }
 #take-samples .one-net .red { top: 14px; padding-inline: 8px; transform: none; font-weight: 400; } #take-samples .one-net .red.before { transform: translateX(-100%); }
-#take-samples.told .back .go, #take-samples:not(.told) :is(.app-answers, .restart) { display: none; } #take-samples .app-answers { padding-top: 14px; border-top: 1px solid var(--frame); } #take-samples .app-answers p { margin-bottom: 9px; } #take-samples .app-answers a { color: #157172; }
-#take-samples.told .chance label:last-child span { color: var(--ink); background: var(--correct_alpha); border-color: var(--correct); } #take-samples.told .chance label:not(:last-child) input:checked + span { color: var(--ink); background: var(--incorrect_alpha); border-color: var(--incorrect); }       /* as in the other questions of the book (webex.css) */
+#take-samples:not(.told) .app-answers { display: none; } #take-samples .app-answers:focus { outline: none; box-shadow: none; } #take-samples .app-answers { padding-top: 14px; border-top: 1px solid var(--frame); } #take-samples .app-answers p { margin-bottom: 9px; } #take-samples .app-answers a { color: #157172; }
+#take-samples.told .chance label:last-child span { background: var(--correct_alpha); border-color: var(--correct); box-shadow: none; } #take-samples.told .chance label:not(:last-child) input:checked + span { background: var(--incorrect_alpha); border-color: var(--incorrect); box-shadow: none; }       /* as in the other questions of the book (webex.css) */
 
 /* ---- More room, and less ---- */
 @container intervals (min-width: 700px) { #take-samples .all { grid-template-columns: 262px minmax(0, 1fr); } #take-samples .guesses { grid-template-columns: 172px 1fr 1fr; } .petals.n30 { --cm: 14.5; } .petals.n90 { --cm: 10.5; } }
@@ -72,10 +82,11 @@
 }
 @container intervals (max-width: 439.9px) {                                 /* a phone: the names of the rows are above the boxes, and the sheet is a strip */
   #take-samples .guesses { grid-template-columns: 1fr; gap: 8px; margin-top: 8px; } #take-samples .guesses b { display: none; } #take-samples .guesses legend { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 2px; font-size: 15px; font-weight: 400; } #take-samples .guesses > p:not(:first-of-type) { margin-top: 10px; }
-  #take-samples .all { grid: 'lead lead' auto 'widths shares' auto 'title title' auto 'sheet sheet' auto 'hist hist' auto 'axis axis' auto / 1fr 1fr; column-gap: 16px; } #take-samples .lead { flex-wrap: wrap; } #take-samples .lead .big { font-size: 18px; text-wrap: balance; } #take-samples .all .lead .big, #take-samples .all .lead .main { flex: 1 0 100%; }
-  #take-samples .pair { column-gap: 16px; } #take-samples .cells { align-self: end; } #take-samples .cells p { text-wrap: balance; } #take-samples .cells :is(table, tbody) { display: block; } #take-samples .cells tr { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 4px; } #take-samples .cells table tr > * { padding: 0 0 4px; } #take-samples .cells table tr > :first-child { grid-column: 1 / -1; width: auto; padding: 3px 0 1px; } #take-samples .cells tr:first-child > :first-child { display: none; } #take-samples .cells small { display: inline; } #take-samples .shares th[scope=row] { visibility: hidden; } #take-samples .pair tr:not(:first-child) > * { border: 0; } #take-samples .pair tr:not(:first-child) { border-top: 1px solid #cdd4c0; }
-  #take-samples .sheet { height: 68px; margin: 0 0 8px; padding: 4px 9px; } #take-samples .sheet p { display: flex; } #take-samples .found { gap: 14px; } .petals.n10 { --cm: 15.5; grid-template-columns: repeat(10, 1fr); font-size: 0; } .n10 .petal { top: 50%; } .petals.n30 { --cm: 10; grid-template-columns: repeat(15, 1fr); } .petals.n90 { --cm: 6.5; grid-template-columns: repeat(30, 1fr); }
-  .hist { height: 316px; grid-template-rows: 70px minmax(60px, 5fr) 37px auto minmax(80px, 7fr); margin-left: 40px; } .axis { margin-left: 40px; } #take-samples .title { margin-left: 0; } .side { left: -31px; } .side.net-name { margin-right: 4px; font-size: 12px; }
+  #take-samples .all { grid: 'lead lead' auto 'title title' auto 'sheet sheet' auto 'hist hist' auto 'axis axis' auto 'widths shares' auto / 1fr 1fr; column-gap: 16px; } #take-samples .lead { flex-wrap: wrap; } #take-samples .lead .big { font-size: 18px; text-wrap: balance; } #take-samples .all .lead { min-height: 51px; } #take-samples .onward { gap: 10px; } #take-samples .or { display: block; } #take-samples .or i { display: none; } #take-samples .or .link::first-letter { text-transform: uppercase; } #take-samples .main { min-width: 150px; padding-inline: 10px; }
+  #take-samples:not(.begun) :is(.title, .sheet, .hist, .axis) { display: none; } #take-samples.begun .all .cells { margin-top: 8px; }                 /* the plot opens above the boxes, so that both stay in view */
+  #take-samples .pair { column-gap: 16px; } #take-samples .cells { align-self: end; } #take-samples .cells p { text-wrap: balance; } #take-samples .cells :is(table, tbody) { display: block; } #take-samples .cells tr { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 4px; } #take-samples .cells table tr > * { padding: 0 0 3px; } #take-samples .all td button { height: 30px; } #take-samples .cells table tr:first-child > * { padding: 0; } #take-samples .cells table tr > :first-child { grid-column: 1 / -1; width: auto; padding: 1px 0; } #take-samples .cells tr:first-child > :first-child { display: none; } #take-samples .cells small { display: inline; } #take-samples .shares th[scope=row] { visibility: hidden; } #take-samples .pair tr:not(:first-child) > * { border: 0; } #take-samples .pair tr:not(:first-child) { border-top: 1px solid #cdd4c0; }
+  #take-samples .sheet { height: 64px; margin: 0 0 6px; padding: 2px 9px; } #take-samples .sheet p { display: flex; } #take-samples .found { gap: 14px; } .petals.n10 { --cm: 15.5; grid-template-columns: repeat(10, 1fr); font-size: 0; } .n10 .petal { top: 50%; } .petals.n30 { --cm: 10; grid-template-columns: repeat(15, 1fr); } .petals.n90 { --cm: 6.5; grid-template-columns: repeat(30, 1fr); }
+  .hist { height: clamp(248px, 100svh - 442px, 340px); grid-template-rows: 70px minmax(45px, 5fr) 37px auto minmax(55px, 7fr); margin-left: 40px; } .axis { margin-left: 40px; } #take-samples .title { margin-left: 0; } .side { left: -31px; } .side.net-name { margin-right: 4px; font-size: 12px; }
   #take-samples .one-net .red { top: 6px; padding-inline: 6px; line-height: 16px; text-align: left; } #take-samples .one-net .red.before { text-align: right; } .one-net .red strong { display: block; }
 }
 </style>
@@ -93,6 +104,7 @@ window.takeSamples?.({
   // ---- The settings: change these first ----
   const COUNT = 1000, SEEN = 100;                                         // how many samples we take for a box, and how many of them we see one by one
   const REPLICATES = 1000, LEVEL = .95;                                   // how many bootstrap replicates of each sample we make, and the confidence level
+  const PACE = [[1100, 35], [750, 25], [450, 12]];                        // how long the first sample of the first box takes, and its fastest one (in milliseconds), and the same for the second box, and for all others
   const ENOUGH = 30, FEW = 12;                                            // how many samples we need before we show how many percent of them caught the true mean, and how many intervals fit in the plot before we have to move them closer together
 
   // ---- The words ----
@@ -108,11 +120,17 @@ window.takeSamples?.({
     why: 'Small samples give worse estimates. So why do their 95% CIs catch the true mean almost as often as those of big samples?',
     tells: 'So what does the 95% tell us?'
   };
+  const ONWARD = {                                                        // the bar at the bottom of every screen: its button, what is left to do until then, and how to go on without it
+    guess: { button: ['lock', 'Lock in my guesses'], left: ['guess', 'guesses'], or: ['play', 'just let me play around'] },
+    play: { button: ['look', 'Revisit my guesses'], left: ['click', 'clicks'], or: ['look', 'just show me'] },
+    back: { button: ['tell', 'Check my answers'], left: ['answer', 'answers'], or: ['tell', 'just tell me'] },
+    told: { button: ['read', 'Keep reading'], or: ['restart', 'start over'] }
+  };
 
   // ---- The screens ----
   const plain = words => words.replace(/<.*?>/g, ''), radios = (name, words) => words.map(word => `<label><input type="radio" name="${name}" value="${word}" autocomplete="off"><span>${word}</span></label>`).join('');
   const table = (what, cell) => `<div class="cells ${what}"><p><strong>${BOXES[what]}</strong></p><${TABLE}>
-      <tr><td></td>${SIZES.map(n => `<th scope="col"><em>n</em> = ${n}</th>`).join('')}</tr>
+      <tr><th scope="col">Subspecies</th>${SIZES.map(n => `<th scope="col"><em>n</em> = ${n}</th>`).join('')}</tr>
       ${kinds.map(([kind, name]) => `<tr><th scope="row">${name.replace('Only ', '')} <small>${VARIABLE[kind]}</small></th>${SIZES.map(n => `<td>${cell(kind + n)}</td>`).join('')}</tr>`).join('')}
     </${TABLE}></div>`;
   const typed = name => `<label class="typed" data-asks="${name}">${QUESTIONS[name]}<textarea name="${name}" rows="2" placeholder="Type your thoughts here"></textarea></label>`;
@@ -121,10 +139,8 @@ window.takeSamples?.({
       <div class="guesses"><b></b>${Object.values(WHAT).map(([what]) => `<b aria-hidden="true">${what}</b>`).join('')}
         ${Object.entries(WHEN).map(([row, when]) => `<p>${when}</p>${Object.entries(WHAT).map(([column, [what, words]]) => `<fieldset><legend><i class="in-words">${plain(when)}, what happens to </i>${what}</legend>${radios(`${row}-${column}`, Object.keys(words))}</fieldset>`).join('')}`).join('')}
       </div>
-      <p class="go"><i class="hint" role="status"></i><button type="button" class="main" data-do="lock">Lock in my guesses</button><button type="button" class="link" data-do="play">Just let me play around</button></p>
     </div>`);
-  all.insertAdjacentHTML('afterbegin', `<div class="lead"><p class="big" tabindex="-1">Click a box <small></small></p>
-      <button type="button" class="link" data-do="look">Just let me keep going</button><button type="button" class="main" data-do="look"></button></div>
+  all.insertAdjacentHTML('afterbegin', `<div class="lead"><p class="big" tabindex="-1"></p></div>
     ${Object.keys(BOXES).map(what => table(what, name => `<button type="button" data-box="${name}"></button>`)).join('')}`);
   all.insertAdjacentHTML('afterend', `<div class="back">
       <div class="if-locked"><p class="big" tabindex="-1">You previously guessed</p><ul class="guessed"></ul></div>
@@ -132,11 +148,11 @@ window.takeSamples?.({
       ${typed('again')}${typed('width')}${typed('why')}
       <fieldset class="chance"><legend></legend><div class="one-net" aria-hidden="true"></div><div class="ask">${radios('chance', ['95%', '5%', '0%'])}</div></fieldset>
       ${typed('tells')}
-      <p class="go"><i class="hint" role="status"></i><button type="button" class="main" data-do="check">Check my answers</button><button type="button" class="link" data-do="tell">Just tell me</button></p>
     </div>
+    <div class="onward"><p><span class="left" role="status"></span> <span class="or"><i>Or </i><button type="button" class="link"></button><i>.</i></span></p><button type="button" class="main"></button></div>
     <p class="exit">The rest of this page opens when you are done. Or <button type="button" class="link" data-do="skip">skip this whole app</button>.</p>`);
-  const back = find('.back'), answers = document.querySelector('.app-answers'), names = kinds.flatMap(([kind]) => SIZES.map(n => kind + n));
-  if (answers) back.append(answers); back.insertAdjacentHTML('beforeend', '<p class="restart"><button type="button" class="link" data-do="restart">Start over</button></p>');
+  const back = find('.back'), bar = find('.onward'), answers = document.querySelector('.app-answers'), names = kinds.flatMap(([kind]) => SIZES.map(n => kind + n));
+  if (answers) { back.append(answers); answers.tabIndex = -1; }
 
   // ---- What students guess, find and type stays in their own browser ----
   const KEY = 'confidence-intervals', fresh = () => ({ screen: 'guess', guesses: {}, boxes: {}, typed: {} }); let saved = fresh();
@@ -145,7 +161,7 @@ window.takeSamples?.({
   function enter() {                                                      // what they typed and picked before
     back.querySelectorAll('textarea').forEach(room => { room.value = saved.typed[room.name] || ''; }); app.querySelectorAll('input').forEach(choice => { choice.checked = { ...saved.guesses, ...saved.typed }[choice.name] === choice.value; });
   }
-  app.addEventListener('input', ({ target }) => { (target.closest('.guess') ? saved.guesses : saved.typed)[target.name] = target.value; keep(); app.querySelectorAll('.hint').forEach(hint => { hint.textContent = ''; }); });
+  app.addEventListener('input', ({ target }) => { (target.closest('.guess') ? saved.guesses : saved.typed)[target.name] = target.value; keep(); draw(); });
 
   // ---- The rest of the page waits until they are done or skip the app. Links to it (as in "On this page") always work. As in 9.1 (bootstrap.html) ----
   let open = saved.open;
@@ -174,9 +190,9 @@ window.takeSamples?.({
     find('.boots .middle').setAttribute('d', middle); find('.boots .ends').setAttribute('d', tails);
   }
   function net(one, { parameter, kind }) {                                // its interval
-    const say = digits(one, parameter, kind), said = find('.net span'); find('.net').classList.toggle('missed', !caught(one, parameter));
-    Object.assign(find('.net i').style, { left: at(one.low), width: at(one.high - one.low) }); find('.net b').style.left = `${100 * (one.mean - one.low) / (one.high - one.low)}%`;
-    said.textContent = `${say(one.low)} to ${say(one.high)}`; const needs = said.offsetWidth + 14, share = area => parseFloat(at(area)) / 100 * hist.clientWidth, before = share(one.low) > needs && (one.high < parameter || hist.clientWidth - share(one.high) < needs);
+    const say = digits(one, parameter, kind), said = find('.net span'), dot = find('.net b'), share = area => parseFloat(at(area)) / 100 * hist.clientWidth; find('.net').classList.toggle('missed', !caught(one, parameter));
+    Object.assign(find('.net i').style, { left: at(one.low), width: at(one.high - one.low) }); dot.style.left = `${100 * (one.mean - one.low) / (one.high - one.low)}%`; dot.style.setProperty('--wide', `${Math.min(9, share(one.high - one.low) / 2)}px`);      // (never wider than a narrow interval)
+    said.textContent = `${say(one.low)} to ${say(one.high)}`; const needs = said.offsetWidth + 14, before = share(one.low) > needs && (one.high < parameter || hist.clientWidth - share(one.high) < needs);
     Object.assign(said.style, before ? { left: 'auto', right: `calc(100% - ${at(one.low)})` } : { left: at(one.high), right: 'auto' });      // away from the red line, if there is room
     find('.red.name strong').textContent = say(parameter); find('.blue.name strong').textContent = say(one.mean);
   }
@@ -196,7 +212,6 @@ window.takeSamples?.({
   }
 
   // ---- One sample, slowly: first its petals, then more and more replicates, then we cut off the ends, and then the interval falls onto the others ----
-  let copy;
   async function slowly(one, earlier, box, time, whole, late) {
     hist.classList.remove('cut'); distribute(one, 0); if (whole) { await wait(1000); if (late()) return; time -= 1000; } hist.classList.add('estimated');
     const start = performance.now(), grows = time * .4;
@@ -204,12 +219,12 @@ window.takeSamples?.({
     hist.classList.add('cut'); await wait(time * .36); if (late()) return;
     const count = earlier.length + 1, rows = rowsFor(count), line = find('.net i'); pile(earlier, box, rows);
     const from = line.getBoundingClientRect(), home = hist.getBoundingClientRect(), room = find('.pile').getBoundingClientRect(), down = room.bottom - (Math.min(count, rows) - .5) * room.height / rows - from.top - 1;
-    copy = document.createElement('i'); copy.className = `falling${caught(one, box.parameter) ? '' : ' missed'}`; hist.append(copy); Object.assign(copy.style, { left: line.style.left, width: line.style.width, top: `${from.top - home.top - hist.clientTop}px` });
-    copy.animate([{}, { transform: `translateY(${down}px)` }], { duration: time * .24, easing: 'cubic-bezier(.5, 0, .9, .6)', fill: 'forwards' }); await wait(time * .24); if (!late()) copy.remove();
+    const copy = document.createElement('i'); copy.className = `falling${caught(one, box.parameter) ? '' : ' missed'}`; hist.append(copy); Object.assign(copy.style, { left: line.style.left, width: line.style.width, top: `${from.top - home.top - hist.clientTop}px` });
+    copy.animate([{}, { transform: `translateY(${down}px)` }], { duration: time * .24, easing: 'cubic-bezier(.5, 0, .9, .6)', fill: 'forwards' }); await wait(time * .24); copy.remove();
   }
 
   // ---- A box. We work out its samples a few at a time, so that the page never freezes ----
-  const boxes = {}; let turn = 0, current, running;
+  const boxes = {}; let turn = 0, runs = 0, current, running;
   function fill(name) {
     if (boxes[name]) return boxes[name];
     const kind = name.replace(/\d+/, ''), n = +name.slice(kind.length), parameter = mean(hillside[kind].map(plant => plant.area)), samples = Array.from({ length: COUNT }, () => sample(hillside[kind], n)), box = boxes[name] = { name, kind, n, parameter, samples };
@@ -225,17 +240,20 @@ window.takeSamples?.({
     keep(); draw(); if (name === current) all.querySelector('.in-words').textContent = `${plain(long(kind))}, n = ${n}. From ${COUNT} samples, ${hits} of the 95% confidence intervals caught the true mean, and ${COUNT - hits} missed it. Their mean width is ${three(width)}.`;
   }
   function show(box, k) {                                                 // the sheet and the plot, after k samples
-    const { samples, parameter } = box, one = samples[Math.min(k, SEEN) - 1]; copy?.remove();
+    const { samples, parameter } = box, one = samples[Math.min(k, SEEN) - 1];
     if (one) { lay(one, Math.min(k, SEEN), false); mark(one, parameter); distribute(one); net(one, box); } hist.classList.toggle('cut', !!one); hist.classList.toggle('estimated', !!one); pile(samples.slice(0, Math.min(k, SEEN)), box); sumUp(samples.slice(0, k), box);
   }
-  function stop() { turn++; if (running) { running = false; reveal(current); } }        // when they go on before we are done, the box is filled in anyway
+  function stop() { turn++; find('.falling')?.remove(); if (running) { running = false; reveal(current); } }        // when they go on before we are done, the box is filled in anyway
   async function run(name) {
-    const same = name === current, at_once = calm.matches || (same ? running : !!boxes[name] && !!saved.boxes[name]), first = !app.classList.contains('begun'); stop();
-    const mine = turn, late = () => mine !== turn, box = fill(name), { samples, parameter } = box; current = name; app.classList.add('begun'); draw(); frame(box); glide(find('.axis'), 'nearest'); let looked = -Infinity;
+    const same = name === current, at_once = calm.matches || (same ? running : !!boxes[name] && !!saved.boxes[name]), first = !app.classList.contains('begun'); stop(); running = !at_once;
+    const mine = turn, late = () => mine !== turn, box = fill(name), { samples, parameter } = box, spot = () => find('.widths').getBoundingClientRect().top, was = spot(); let looked = -Infinity;
+    current = name; app.classList.add('begun'); draw(); frame(box);
+    const { top, bottom } = all.getBoundingClientRect(), opens = spot() !== was; if (top < 0 || bottom + bar.offsetHeight > innerHeight) fit(opens);
+    if (opens && !calm.matches) { const from = `translateY(${was - spot()}px)`; for (const part of all.children) part.animate([part.matches('.cells') ? { transform: from } : { opacity: 0 }, {}], { duration: 500, easing: 'ease-out' }); }      // on a phone, the plot opens above the boxes, and they slide down
     if (at_once) { await box.ready; if (late()) return; show(box, COUNT); reveal(name); return; }
-    running = true; find('.boots .middle').setAttribute('d', ''); find('.boots .ends').setAttribute('d', ''); hist.classList.remove('cut'); pile([], box); sumUp([], box);
+    const [slowest, fastest] = PACE[Math.min(runs++, PACE.length - 1)]; find('.boots .middle').setAttribute('d', ''); find('.boots .ends').setAttribute('d', ''); hist.classList.remove('cut'); pile([], box); sumUp([], box);
     for (let k = 1; k <= SEEN; k++) {                                     // the first ones take their time, then we are faster and faster
-      const one = samples[k - 1], whole = first && k === 1, time = whole ? 3600 : Math.max(first ? 35 : 25, (first ? 1100 : 750) * .7 ** (k - 1)), look = (slow = false) => { lay(one, k, slow); mark(one, parameter); distribute(one, slow ? 0 : REPLICATES); net(one, box); hist.classList.add('cut'); looked = performance.now(); };
+      const one = samples[k - 1], whole = first && k === 1, time = whole ? 3600 : Math.max(fastest, slowest * .7 ** (k - 1)), look = (slow = false) => { lay(one, k, slow); mark(one, parameter); distribute(one, slow ? 0 : REPLICATES); net(one, box); hist.classList.add('cut'); looked = performance.now(); };
       if (time > 300) { hist.classList.remove('estimated'); look(whole); await slowly(one, samples.slice(0, k - 1), box, time, whole, late); }
       else { await wait(time); if (!late() && (k === SEEN || performance.now() - looked > 250)) look(); }      // when we are in a hurry, we don't see every sheet
       if (late()) return; pile(samples.slice(0, k), box); sumUp(samples.slice(0, k), box); hist.classList.add('estimated');
@@ -247,36 +265,56 @@ window.takeSamples?.({
 
   // ---- Everything that we see follows from what is saved ----
   function draw() {
-    const done = name => saved.boxes[name], { missed } = saved; app.dataset.screen = saved.screen;
-    for (const [state, on] of Object.entries({ waiting: !open, locked: saved.locked, told: saved.told, full: names.every(done) })) app.classList.toggle(state, !!on);
-    find('.lead small').textContent = app.classList.contains('full') ? 'to see it again.' : `to take ${COUNT.toLocaleString('en')} samples and fill it in.`; find('.lead .main').textContent = saved.locked ? 'Show my guesses and a summary' : 'Show me a summary';
+    const done = name => saved.boxes[name], full = names.every(done), { missed } = saved; app.dataset.screen = saved.screen;
+    for (const [state, on] of Object.entries({ waiting: !open, locked: saved.locked, told: saved.told, full })) app.classList.toggle(state, !!on);
+    const { button: [does, words], left: things, or } = ONWARD[place()], count = todo().length, label = does === 'look' && !saved.locked ? 'See the summary' : words, busy = running && !done(current), lit = busy ? '' : empty()[0];
+    const many = `${COUNT.toLocaleString('en')} samples`; find('.lead .big').innerHTML = busy ? `Taking ${many}<small>, slowly at first&hellip;</small>` : full ? `Now ${label.toLowerCase().replace('my', 'your')}. <small>Or click a box to see it again.</small>` : `Click a box<small>, and we take ${many} to fill it.</small>`;
     find('.guessed').innerHTML = saved.locked ? Object.entries(WHEN).map(([row, when]) => { const [width, share] = Object.entries(WHAT).map(([column, [, words]]) => `<strong>${words[saved.guesses[`${row}-${column}`]]}</strong>`); return `<li>${plain(when)}, the 95% CIs would ${width}, and ${share} of them would catch the true mean.</li>`; }).join('') : '';
     app.querySelectorAll('[data-box]').forEach(box => {
-      const name = box.dataset.box, k = box.closest('.widths') ? 0 : 1, value = done(name)?.[k] || ''; if (box.textContent !== value) box.textContent = value; box.classList.toggle('now', name === current);
+      const name = box.dataset.box, k = box.closest('.widths') ? 0 : 1, value = done(name)?.[k] || '', next = name === lit && !k && box.matches('button'), words = next ? 'Click' : value || (boxes[name] && box.matches('button') ? '\u2026' : ''); if (box.textContent !== words) box.textContent = words; box.classList.toggle('now', name === current); box.classList.toggle('lit', next);
       const kind = name.replace(/\d+/, ''); if (box.matches('button')) box.setAttribute('aria-label', `${plain(long(kind))}, n = ${name.slice(kind.length)}, ${Object.values(BOXES)[k]}: ${value || 'empty'}`);
     });
     back.querySelector('[data-asks=again]').hidden = !saved.locked; back.querySelector('[data-asks=width]').hidden = !!saved.locked; back.querySelector('.chance').hidden = !missed;
     if (missed) {
-      const { k, kind, n, low, high, mean, parameter } = missed, say = digits(missed, parameter, kind), wide = high - low, from = Math.min(low, parameter) - wide, to = Math.max(high, parameter) + wide, x = area => `${100 * (area - from) / (to - from)}%`;
+      const { k, kind, n, low, high, mean, parameter } = missed, say = digits(missed, parameter, kind), wide = high - low, from = Math.min(low, parameter) - 1.2 * wide, to = Math.max(high, parameter) + 1.2 * wide, x = area => `${100 * (area - from) / (to - from)}%`, left_of = parameter < low ? parameter - from >= low - parameter : to - parameter < parameter - high;      // (the name of the red line goes where there is more room)
       back.querySelector('.chance legend').innerHTML = `This is the 95% CI from sample ${k} (${long(kind).replace(/^./, letter => letter.toLowerCase())}, <em>n</em>&nbsp;=&nbsp;${n}). What is the chance that it has the true mean in it?`;
-      back.querySelector('.one-net').innerHTML = `<i style="left:${x(low)};width:${100 * wide / (to - from)}%"><b style="left:${100 * (mean - low) / wide}%"></b></i><span style="left:${x((low + high) / 2)}">${say(low)} to ${say(high)}</span><u style="left:${x(parameter)}"></u><span class="red${parameter < low ? ' before' : ''}" style="left:${x(parameter)}">true mean <strong>${say(parameter)}</strong></span>`;
+      back.querySelector('.one-net').innerHTML = `<i style="left:${x(low)};width:${100 * wide / (to - from)}%"><b style="left:${100 * (mean - low) / wide}%"></b></i><span style="left:${x((low + high) / 2)}">${say(low)} to ${say(high)}</span><u style="left:${x(parameter)}"></u><span class="red${left_of ? ' before' : ''}" style="left:${x(parameter)}">true mean <strong>${say(parameter)}</strong></span>`;
     }
+    const main = bar.querySelector('.main'), left = bar.querySelector('.left'), link = bar.querySelector('.link');
+    if (main.textContent !== label) { main.textContent = label; main.classList.remove('ready'); void main.offsetWidth; }             // (so that a new button lights up again)
+    const last = !count && place() === 'play' && !full; main.dataset.do = does; main.classList.toggle('ready', !count && !last); bar.classList.toggle('done', !count && !!things && !last); left.textContent = last ? 'Last one\u2026' : things ? `${count} ${things[count === 1 ? 0 : 1]} to go.` : 'All done!'; left.classList.remove('early');
+    [link.dataset.do, link.textContent] = or;
   }
+  const place = () => saved.screen === 'back' && saved.told ? 'told' : saved.screen;
+  const empty = () => names.filter(name => !saved.boxes[name] && !boxes[name]);        // the boxes that nobody clicked yet
+  const todo = () => ({                                                   // what is left to do on this screen
+    guess: () => [...find('.guess').querySelectorAll('fieldset')].filter(row => !row.querySelector(':checked')),
+    play: () => empty().map(name => find(`.widths [data-box=${name}]`)),
+    back: () => [...back.querySelectorAll('.typed, .chance')].filter(row => (!row.hidden || (row.matches('.chance') && !names.every(name => saved.boxes[name]))) && !row.querySelector('textarea')?.value.trim() && !row.querySelector(':checked')),       // (until the boxes are full, we may still be looking for an interval that missed)
+    told: () => []
+  })[place()]();
+  new IntersectionObserver(([{ isIntersecting }]) => document.body.classList.toggle('bar-in-view', isIntersecting)).observe(bar);
 
   // ---- The buttons ----
-  const glide = (e, block) => e?.scrollIntoView({ block, behavior: calm.matches ? 'auto' : 'smooth' });
+  const glide = (e, block, at_once = calm.matches) => e?.scrollIntoView({ block, behavior: at_once ? 'instant' : 'smooth' });
+  const fit = at_once => { all.style.scrollMarginBottom = `${bar.offsetHeight + 16}px`; glide(all, 'end', at_once); };                      // the boxes and the plot, right above the bar
   function go(screen) { saved.screen = screen; keep(); draw(); const title = [...app.querySelectorAll('.big')].find(title => title.offsetHeight); title?.focus({ preventScroll: true }); glide(app, 'start'); }
-  function missing(where, asked, hint) { const first = asked.find(e => e.offsetHeight && !(e.matches('textarea') ? e.value.trim() : e.querySelector(':checked'))); if (first) { where.querySelector('.hint').textContent = hint; (first.querySelector('input') ?? first).focus(); } return first; }
+  function early() {                                                      // a click on the gray button: we show what is left to do
+    const [first] = todo(); if (!first) return false; bar.querySelector('.left').classList.add('early'); (first.querySelector('input, textarea') ?? first).focus(); return true;
+  }
   const DO = {
-    lock() { if (missing(find('.guess'), [...find('.guess').querySelectorAll('fieldset')], 'Make all four guesses first, or just play around.')) return; saved.locked = true; go('play'); },
-    play() { go('play'); if (current) { frame(boxes[current]); show(boxes[current], COUNT); } },
+    lock() { saved.locked = true; go('play'); },
+    play() { go('play'); if (current) { frame(boxes[current]); show(boxes[current], COUNT); if (app.offsetHeight > innerHeight) fit(); } },
     async look() { stop(); go('back'); const mine = saved; for (const name of names) if (saved === mine && !saved.boxes[name]) { fill(name); await reveal(name); } },       // and we fill the boxes that are still empty
-    check() { if (missing(back, [...back.querySelectorAll('textarea, .chance')], 'Answer everything first, or click \u201cJust tell me.\u201d')) return; DO.tell(); },
-    tell() { saved.told = saved.open = open = true; keep(); draw(); glide(answers, 'center'); },
-    skip() { saved.open = open = true; keep(); draw(); glide(app.nextElementSibling, 'center'); },
-    restart() { turn++; running = false; current = undefined; names.forEach(name => delete boxes[name]); saved = { ...fresh(), open: true }; app.classList.remove('begun'); enter(); go('guess'); }
+    tell() { saved.told = saved.open = open = true; keep(); draw(); answers?.focus({ preventScroll: true }); glide(answers, 'center'); },
+    read() { const next = app.nextElementSibling; if (next) { next.tabIndex = -1; next.focus({ preventScroll: true }); glide(next, 'start'); addEventListener('click', e => { if (e.detail > 1) e.preventDefault(); }, { capture: true, once: true }); } },      // (or the second click could be on a link)
+    skip() { saved.open = open = true; keep(); draw(); DO.read(); },
+    restart() { running = false; stop(); runs = 0; current = undefined; names.forEach(name => delete boxes[name]); saved = { ...fresh(), open: true }; app.classList.remove('begun'); enter(); go('guess'); }
   };
-  app.addEventListener('click', ({ target }) => { const button = target.closest('button'); if (button?.dataset.box) run(button.dataset.box); else DO[button?.dataset.do]?.(); });
+  app.addEventListener('click', ({ target, detail }) => {
+    const button = target.closest('button'); if (!button || detail > 1) return;             // (the second click of a double click would be on the next screen)
+    if (button.dataset.box) run(button.dataset.box); else if (!button.matches('.main') || !early()) DO[button.dataset.do]();
+  });
   enter(); draw();
 });
 </script>
