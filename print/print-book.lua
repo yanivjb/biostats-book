@@ -192,6 +192,7 @@ function main.Div(div)
     return pointer("Practice questions for this section are in the Activity Book.")
   end
   for _, c in ipairs(cls) do if c:match("^column%-") and #cls == 1 then return div.content end end                                   -- wider than the text on the web
+  if cls:includes("app-answers") then return div.content end                                                                       -- the answers of the app in 9.3
   if cls:includes("cell-output-stdout") then return {} end  -- raw console output
   if cls:includes("console") then                            -- unless the plan asks for it
     div = div:walk({CodeBlock = function(c) return pandoc.RawBlock("typst", '#raw(block: true, "' .. c.text:gsub("\\", "\\\\"):gsub('"', '\\"'):gsub("\n", "\\n") .. '")') end})

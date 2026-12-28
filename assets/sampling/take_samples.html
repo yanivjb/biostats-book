@@ -1,6 +1,6 @@
-<!-- What the apps in 8.3 (minimizing_sampling_error.html) and 9.3 (confidence_intervals.html) have in common. Students pick the subspecies and how many plants, take samples from our
-     hillside, and type what they find. The choices, the sampling, the sheet with the petals of a sample, the table, and the boxes to type in are here. The plot and all other words are in the
-     files of the apps. The chapter's R code hands over all of the plants. The apps need no R in the browser, so they start right away.
+<!-- What the apps in 8.3 (minimizing_sampling_error.html) and 9.3 (confidence_intervals.html) have in common: sampling from our hillside, the sheet with the petals of a sample, the frame of
+     the plot, and the looks. What students do in 8.3 is here, too: they pick the subspecies and how many plants, take samples, and type what they find. What they do in 9.3 is in its own file.
+     The plots and all words are in the files of the apps. The chapter's R code hands over all of the plants. The apps need no R in the browser, so they start right away.
      Change the settings first (below, after the styles). They are for both apps.
      petals.webp: see hillside.html -->
 <style>
@@ -15,7 +15,6 @@
 #take-samples .ask { grid-area: ask; } #take-samples fieldset { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; border: 0; } #take-samples legend { float: none; width: auto; margin: 0 0 3px; padding: 0; font-size: 16px; line-height: 1.4; }
 #take-samples .ask label { flex: 1 1 60px; position: relative; } #take-samples .ask input { position: absolute; opacity: 0; } #take-samples .ask span { display: block; padding: 6px 2px; text-align: center; white-space: nowrap; background: #fff; border: 1px solid var(--box); cursor: pointer; }
 #take-samples .ask span:hover { background: #dfe8d0; } #take-samples .ask input:checked + span { background: var(--green); border-color: var(--green); color: #fff; } #take-samples .ask input:focus-visible + span { outline: 3px solid #e0a100; outline-offset: 2px; }
-#take-samples .noted label { flex-basis: 100%; } #take-samples .ask .noted span { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 8px; padding-inline: 9px; } #take-samples small { font-size: 14px; color: var(--soft); } #take-samples input:checked + span small { color: inherit; }       /* with a note on each answer */
 #take-samples .buttons { display: flex; gap: 6px; } #take-samples button { flex: 1; padding: 7px 2px; font: 600 15px/1.4 var(--book-ui); color: var(--green); background: #fff; border: 1px solid var(--green); } #take-samples button:is(:hover, :active) { color: #fff; background: var(--green); }
 
 /* ---- One sample: its petals on a sheet, and their areas if there is room for them ---- */
@@ -66,19 +65,20 @@
   #take-samples .title { margin: 12px 0 3px 47px; } .hist { height: 280px; margin-left: 47px; } .axis { margin-left: 47px; } .side { left: -39px; font-size: 14px; } .name { font-size: 13px; }
 }
 @container take-samples (min-width: 480px) and (max-width: 639.9px) {
-  #take-samples fieldset:not(.noted) { position: relative; justify-content: end; margin-bottom: 8px; } #take-samples fieldset:not(.noted) legend { position: absolute; left: 0; top: 50%; transform: translateY(-50%); } #take-samples fieldset:not(.noted) label { flex: 0 0 92px; } #take-samples .sheet { min-height: 146px; }
+  #take-samples fieldset { position: relative; justify-content: end; margin-bottom: 8px; } #take-samples legend { position: absolute; left: 0; top: 50%; transform: translateY(-50%); } #take-samples .ask label { flex: 0 0 92px; } #take-samples .sheet { min-height: 146px; }
   .petals { --cm: 22; grid-template-columns: repeat(10, 1fr); } .petals.n30 { --cm: 13; grid-template-columns: repeat(15, 1fr); } .petals.n90 { --cm: 9.4; grid-template-columns: repeat(18, 1fr); }
 }
 @container take-samples (max-width: 319.9px) { #take-samples .axis b { left: -47px; font-size: 14px; } }                                  /* the narrowest phones */
 </style>
 <script>
 // `say` has the words of an app:
-//   saved      under which name we keep what students type, in their own browser
-//   who        the question about the subspecies, and `notes` about the three answers, if there are any
+//   plot, axis what is in the plot, and what is on its x-axis
+//   truth      what the red line is called, if it is not "parameter"
+//   who        the question about the subspecies. Without it, the app gets the tools below and does everything else on its own (9.3)
 //   turn       what students do for each combination, and what they type into the table (for screen readers)
 //   thoughts   the questions below it
-//   plot, axis what is in the plot, and what is on its x-axis
-// `design` gets the tools below, and returns what is special about the app:
+//   saved      under which name we keep what students type, in their own browser
+// `design` gets the tools below, and returns what is special about the app in 8.3:
 //   time       how long it takes to show a sample when we only take one, in milliseconds
 //   clear      shows all samples that we already have, when we pick something else
 //   look       gets ready for the next sample, and slowly shows how we get from its petals to our estimate, if we have the time
@@ -95,19 +95,19 @@ function takeSamples(say, design) {
   const app = document.getElementById('take-samples'), kinds = Object.entries(KINDS), TABLE = 'table';     // (written as <table>, Quarto would try to read it)
   const choose = (name, choices) => choices.map(([value, words], i) => `<label><input type="radio" name="${name}" value="${value}" autocomplete="off"${i ? '' : ' checked'}><span>${words}</span></label>`).join('');
   const long = kind => kind === 'both' ? 'Both subspecies' : KINDS[kind];
-  app.innerHTML = `<div class="all">
+  app.innerHTML = `<div class="all">${say.who ? `
     <div class="ask">
-      <fieldset${say.notes ? ' class="noted"' : ''}><legend>${say.who}</legend>${choose('who', say.notes ? kinds.map(([kind], i) => [kind, `<i>${long(kind)}</i> <small>${say.notes[i]}</small>`]) : kinds)}</fieldset>
+      <fieldset><legend>${say.who}</legend>${choose('who', kinds)}</fieldset>
       <fieldset><legend>How many plants in each sample?</legend>${choose('n', SIZES.map(n => [n, n]))}</fieldset>
       <div class="buttons"><button type="button" class="one">Take one sample</button><button type="button" class="many-more">Take ${MANY} samples</button></div>
-    </div>
+    </div>` : ''}
     <div class="sheet" aria-hidden="true"></div>
     <div class="title" aria-hidden="true"></div>
     <div class="hist" aria-hidden="true">${say.plot}
-      <i class="red line"></i><span class="red name">parameter <strong></strong></span>
+      <i class="red line"></i><span class="red name">${say.truth || 'parameter'} <strong></strong></span>
       <i class="blue line"></i><span class="blue name">estimate<sub><em>i</em></sub> <strong></strong></span>
     </div>
-    <div class="axis" aria-hidden="true"><b>${say.axis}</b></div>
+    <div class="axis" aria-hidden="true"><b>${say.axis}</b></div>${say.who ? `
     <div class="cells">
       <p><strong>Your turn.</strong> For each combination, ${say.turn[0]}</p>
       <${TABLE}>
@@ -117,7 +117,7 @@ function takeSamples(say, design) {
     </div>
     <div class="thoughts">${say.thoughts.map(question => `
       <label>${question}<textarea rows="2" placeholder="Type your thoughts here"></textarea></label>`).join('')}
-    </div>
+    </div>` : ''}
     <p class="in-words" aria-live="polite"></p>
   </div>`;
   const find = what => app.querySelector(what), all = find('.all'), sheet = find('.sheet'), hist = find('.hist');
@@ -151,16 +151,20 @@ function takeSamples(say, design) {
     name.style.left = at(parameter < .4 ? Math.max(one.mean, parameter) : one.mean); name.classList.toggle('before', one.mean < parameter && one.mean > .4);       // its name stays away from the red line
   }
 
+  function frame({ kind, n, parameter }) {                                // the title of the plot, and the red line
+    find('.title').innerHTML = `${long(kind)}, <em>n</em> = ${n}`; find('.red.name strong').textContent = two(parameter);
+    hist.style.setProperty('--parameter', at(parameter)); hist.classList.toggle('right', parameter > WIDEST / 2); hist.classList.remove('estimated');
+  }
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), wait = time => new Promise(done => setTimeout(done, time));
+  const plot = design({ app, find, all, sheet, hist, at, two, three, mean, sd, wait, calm, WIDEST, SIZES, TABLE, kinds, long, hillside, sample, lay, mark, frame }); if (!say.who) return;
+
   // ---- One sample after the other. The first ones take their time ----
-  const calm = matchMedia('(prefers-reduced-motion: reduce)'), picked = name => find(`[name=${name}]:checked`).value, wait = time => new Promise(done => setTimeout(done, time));
-  const plot = design({ find, all, sheet, hist, at, two, three, mean, sd, wait, WIDEST });
+  const picked = name => find(`[name=${name}]:checked`).value;
   let turn = 0;
   function setting() {                                                    // what is picked, and what we have for it
     const kind = picked('who'), n = +picked('n'), parameter = mean(hillside[kind].map(plant => plant.area)), samples = taken[kind + n] ??= [], now = { kind, n, parameter, samples };
-    find('.title').innerHTML = `${long(kind)}, <em>n</em> = ${n}`; app.querySelectorAll('.axis .n').forEach(size => { size.textContent = n; }); find('.red.name strong').textContent = two(parameter);
-    hist.style.setProperty('--parameter', at(parameter)); hist.classList.toggle('right', parameter > WIDEST / 2);
-    app.querySelectorAll('[data-cell]').forEach(cell => cell.classList.toggle('now', cell.dataset.cell === kind + n));
-    hist.classList.remove('estimated'); plot.clear(samples, now); return now;
+    app.querySelectorAll('.axis .n').forEach(size => { size.textContent = n; }); app.querySelectorAll('[data-cell]').forEach(cell => cell.classList.toggle('now', cell.dataset.cell === kind + n));
+    frame(now); plot.clear(samples, now); return now;
   }
   async function take(times) {
     const mine = ++turn, late = () => mine !== turn, now = setting(), { kind, n, parameter, samples } = now, start = samples.length; let looked = -Infinity;

@@ -201,6 +201,10 @@ size:
 wording:
   - {in: minimizing_sampling_error, from: 'Use the app below to visualize', to: 'Use the app online to visualize'}
   - {in: ci, from: '**The app below helps', to: '**The app online helps'}
+  - {in: ci, from: ' But first, lock in your guesses!', to: ''}
+  - {in: ci, from: ', so if you answered that it stays the same, you were right!', to: '.'}
+  - {in: ci, from: '[Here is why](boot_gotchas.qmd#bootstrapping-is-unreliable-when-n-is-small)', to: 'We will see why later in this chapter'}
+  - {in: ci, from: '**The one that missed:** The chance that it has the true mean in it is 0%. A 95% CI either', to: '**Any one 95% CI** either'}
   - {in: normal_properties, from: '(see the margin)', to: '(see the footnote)'}
   - {in: noRmal, from: '(see simulated data in the margin)', to: '(see simulated data above)'}
   - {in: noRmal, from: 'as shown in the margin', to: 'as shown below'}
