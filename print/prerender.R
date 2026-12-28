@@ -29,7 +29,7 @@ source("print/web-pictures.R")
 writeLines(vapply(.figs$`web-only`, function(w) {
   label <- if (is.null(w$label)) "Try the web app" else w$label; or <- function(v) if (is.null(v)) "" else v
   invisible(qr_file(w$name, if (grepl("^https?:", w$to)) w$to else paste0(site, w$to), label))
-  paste(w$find, paste0("print/qr/", w$name, ".svg"), label, or(w$picture), or(w$width), or(w$caption), sep = "\t")
+  paste(w$find, paste0("print/qr/", w$name, ".svg"), label, or(w$picture), paste0(or(w$width), if (isTRUE(w$float)) ", float: true"), or(w$caption), sep = "\t")
 }, ""), "print/web-only.tsv")
 # Check the plan: every entry should still match a chunk (code changes over time)
 for (e in .plan) if (!is.null(e$find)) {

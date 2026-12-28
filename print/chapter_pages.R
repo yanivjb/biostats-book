@@ -205,7 +205,7 @@ shown <- function(files, find) {
     a <- at[1]; open <- max(c(0, grep("^```\\{", x[1:a]))); shut <- max(c(0, grep("^```\\s*$", x[1:a]))); h <- which(grepl("^#{1,5} ", x[1:a]) & cumsum(grepl("^ *```", x[1:a])) %% 2 == 0); h <- if (length(h)) x[max(h)] else x[grep("^# ", x)[1]]
     b <- if (open > shut) x[open:a] else character(); cap <- field(b, "fig-cap")
     if (!nzchar(cap) && length(z <- grep("<figcaption>", x[a:min(length(x), a + 12)]))) cap <- trimws(paste(x[(a + z[1]):(a + grep("</figcaption>", x[a:min(length(x), a + 20)])[1] - 2)], collapse = " "))
-    it <- list(file = f, cap = gsub("\U0001F33F", "", cap), alt = field(b, "fig-alt"), head = gsub("\\s*\\{[^}]*\\}\\s*$|^#+ *|[*`]", "", h))
+    it <- list(file = f, cap = gsub("\U0001F33F", "", cap), alt = field(b, "fig-alt"), head = gsub("\\s*\\{[^}]*\\}\\s*$|^#+ *([0-9]+[.][0-9]+ +)?|[*`]", "", h))
     if (nzchar(cap)) return(it); if (is.null(first)) first <- it
   }
   first

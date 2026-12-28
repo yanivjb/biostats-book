@@ -3,9 +3,12 @@
 
 ---
 format: html
-webr:
-  packages: ['dplyr', 'readr' ,'ggplot2','tidyr','knitr']
-  autoload-packages: true
+resources:
+  - ../../assets/sampling/petals.webp
+  - ../../assets/sampling/hillside.jpg
+  - ../../assets/sampling/pencil.woff2
+  - ../../assets/sampling/plants_X.webp
+  - ../../assets/sampling/plants_P.webp
 ---
 
 
@@ -59,83 +62,28 @@ We cannot eliminate [sampling error](#sampling_error), but we can do things to d
   
 
 
-**Run the code below to visualize sampling error as the difference between <span style="color:blue">estimates  from our sample</span>, and  true <span style="color:red">parameters from a population</span>.** To explore how sample size ($n$)  influences the extent of sampling error, simply change `sample_size` to a small (e.g. 3) and large (e.g. 30) number and compare the difference between estimates and parameters. It's probably best to do so a small handful of times.  
+**Use the app below to visualize sampling error as the difference between <span style="color:#2F62B5">estimates  from our samples</span>, and  the true <span style="color:#C03A3A">parameter from a population</span>.** Again, we want to know the mean petal area of the plants on our hillside. To explore how sample size ($n$)  influences the extent of sampling error, change it from 10 to 30 or 90 plants and compare the difference between estimates and the parameter. To explore how the standard deviation influences the extent of sampling error, sample only *xantiana* or only *parviflora*, rather than both subspecies. It's probably best to look at a small handful of samples each time.  
 
-```{webr-r}
-#| context: setup
-#| label: shared-session
+<style>
+/* the app sits in the text like a figure */
+main .shinylive-wrapper, main .shinylive-wrapper :is(.shinylive-container, .shinylive-viewer, .app-frame) { border: 0; border-radius: 0; box-shadow: none; }
+body.quarto-dark main .shinylive-wrapper { padding: 14px; background: #fff; }
+</style>
 
-hz_pheno_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_hz_phenotypes.csv"
+```{shinylive-r}
+#| column: page-right
+#| standalone: true
+#| viewerHeight: 640
+{{< include ../../assets/sampling/minimizing_sampling_error/app.R >}}
 
-saw_hz_pop <- read_csv(hz_pheno_link)|> 
-  filter(site == "SAW") |>
-  select(id,subspecies, 
-         node, 
-         protandry = avg_protandry, 
-         herkogamy = avg_herkogamy, 
-         petal_area = avg_petal_area)|>
-  mutate(petal_area = round(petal_area, digits = 2))
+## file: style.css
+{{< include ../../assets/sampling/minimizing_sampling_error/style.css >}}
 
-parameters <- saw_hz_pop |>
-  mutate(prop_xan = subspecies != "P")|>
-  select(-(1:2))|>
-  summarise_all(mean, na.rm=TRUE)
-
-
-
-makePlot2 <- function(saw_hz_sample, saw_hz_pop, parameters){
-  to_plot <-saw_hz_sample |> pivot_longer(-(1:2))
-  range_of_data <- saw_hz_pop |> pivot_longer(-(1:2))
-
-  ggplot(to_plot, aes(x = value))+
-  geom_histogram(color = "white", bins = 5)+
-  geom_blank(data = range_of_data)+
-  geom_vline(data = pivot_longer(parameters, 1:4),
-             aes(xintercept = value),
-                 linewidth = 3,color = "red",
-             alpha = .4)+
-  geom_vline(data = to_plot |> 
-               group_by(name)|>
-               summarise(value = mean(value,na.rm=TRUE)),
-             aes(xintercept = value),
-             linewidth = 3,color = "blue" ,
-             alpha = .4)+
-    facet_wrap(~name, scales ="free_x")+
-    scale_y_continuous(limits = c(0,sample_size),breaks = seq(0,sample_size,ceiling(sample_size/5)))
-}
-
-
-makeTable2 <- function(saw_hz_sample,parameters){
-  estimates <- saw_hz_sample            |> # estimate
-  mutate(prop_xan = subspecies != "P")|>
-  select(-(1:2))|>
-  summarise_all(mean, na.rm=TRUE)
-# -------------------------------------------------
-# Compare estimates to parameters
-# (I calculated parameters for you)
-  diffs <- abs((estimates - parameters)/parameters)|> 
-    round(digits = 3)
-# -------------------------------------------------
-# Combine & format
-  bind_rows(estimates, parameters, diffs)           |>
-    mutate(measure = c("estimate","param", "diffs"))|>
-    pivot_longer(cols = -measure)                   |>
-    pivot_wider(id_cols = name,names_from = measure)|>
-    kable(digits = 2)
-}
+## file: plants.csv
+{{< include ../../assets/sampling/minimizing_sampling_error/plants.csv >}}
 ```
 
-```{webr-r}
-#| label: shared-session
-#| warning: false
-sample_size <- 10 # change this!
-# -------------------------------------------------
-saw_hz_sample <- saw_hz_pop           |> # sample
- slice_sample(n=sample_size)
-
-makePlot2(saw_hz_sample, saw_hz_pop, parameters)
-makeTable2(saw_hz_sample, parameters)
-```
+Notice that as the sample size increases the standard error decreases, but the standard deviation in our sample hardly changes. When we sample only one subspecies, both of them decrease. However, sampling only one subspecies also changes the parameter -- the mean petal area of *xantiana* is not the mean petal area of all plants on our hillside. So this only helps if *xantiana* is what we want to know about.
 
 
 

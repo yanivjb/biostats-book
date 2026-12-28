@@ -1,0 +1,67 @@
+/* The look of the app in "Minimizing Sampling Error": the colours and fonts of the book, and the same hillside, flags and petals as in 8.1 and 8.2 */
+@font-face { font-family: 'Nothing You Could Do'; src: url(../../../assets/sampling/pencil.woff2); }
+:root { --green: #3a5f0b; --red: #C03A3A; --blue: #2F62B5; --ink: #262626; --soft: #4d4d4d; --frame: #a6a6a6; --grid: #e5e5e5; --paper: #fbfaf5; --pencil: 'Nothing You Could Do', cursive; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 16px/1.4 'Source Sans 3', system-ui, sans-serif; }
+.app { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 28px; padding-bottom: 1px; }
+.app :is(b, i) { font-weight: inherit; font-style: normal; } .app strong { font-weight: 600; } .recalculating { opacity: 1 !important; }
+
+/* ---- What you pick ---- */
+.shiny-input-radiogroup { width: 100%; margin: 0 0 18px; } .shiny-input-radiogroup > .control-label { display: block; font-weight: 600; margin-bottom: 3px; }
+.shiny-options-group { display: flex; gap: 6px; margin: 0 !important; } .shiny-options-group .radio-inline { flex: 1 1 60px; margin: 0; padding: 0; position: relative; } .radio-inline input { position: absolute; opacity: 0; }
+.radio-inline span { display: block; padding: 6px 2px; text-align: center; white-space: nowrap; border: 1px solid #b9bfae; cursor: pointer; } .radio-inline em { font-style: italic; }
+.radio-inline span:hover { background: #3a5f0b1f; } .radio-inline input:checked + span { background: var(--green); border-color: var(--green); color: #fff; }
+.buttons { display: flex; gap: 6px; } .btn { flex: 1; font: 600 14px/1.4 'Source Sans 3', system-ui, sans-serif; padding: 7px 2px; color: var(--green); background: #fff; border: 1px solid var(--green); border-radius: 0; }
+.btn:is(:hover, :active, :focus):not(:disabled) { color: #fff; background: var(--green); border-color: var(--green); box-shadow: none; } .btn:focus:not(:hover, :active) { color: var(--green); background: #fff; }
+:is(.radio-inline input:focus-visible + span, .btn:focus-visible) { outline: 3px solid #9dbf6e; outline-offset: 1px; }
+.notes { margin-top: 18px; padding: 8px 12px 10px; background: var(--paper); border: 1px solid var(--frame); } .notes table { width: 100%; table-layout: fixed; font: 400 15px/1.5 var(--pencil); -webkit-text-stroke: .3px; color: #474747; }
+.notes caption { padding: 0; font-size: 17px; color: inherit; } .notes tr > * { font-weight: 400; text-align: center; vertical-align: bottom; padding: 7px 5px 2px; } .notes tr > :first-child { width: 31%; text-align: left; padding-left: 0; }
+.notes th { white-space: nowrap; border-bottom: 1px solid #c9c9c4; } .notes td:not(:first-child) { height: 78px; } .notes .now { background: #3a5f0b26; }
+.notes td:not(:first-child):empty::before { content: ''; display: inline-block; width: 60%; margin-bottom: 7px; border-bottom: 1px dotted #a9a9a2; }
+.notes svg { display: block; width: 100%; height: 44px; margin-bottom: 3px; overflow: visible; } .notes path { fill: none; stroke: #474747; stroke-width: 1.3px; stroke-linejoin: round; vector-effect: non-scaling-stroke; } .notes path.red { stroke: var(--red); stroke-dasharray: 4 3; }
+#in_words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }                          /* for screen readers */
+
+/* ---- The hillside. The plants that we don't sample fade away ---- */
+.hill { position: relative; aspect-ratio: 1000 / 380; background: url(../../../assets/sampling/hillside.jpg) 50% 24.5% / cover; border: 1px solid var(--frame); overflow: hidden; }
+.hill > img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .6s; }
+.app:has(input[value=X]:checked) .hill .P, .app:has(input[value=P]:checked) .hill .X { opacity: .06; }
+.flag { --tall: 24px; position: absolute; height: var(--tall); margin-top: calc(-1 * var(--tall)); border-left: 1.4px solid #3d3d3d; } .flag::before { content: ''; position: absolute; width: calc(.54 * var(--tall)); height: calc(.42 * var(--tall)); background: var(--blue); } .flag.turned::before { right: 0; }
+.app:has(input[value='90']:checked) .flag { --tall: 17px; }
+
+/* ---- One sample, and below it the estimates from all samples ---- */
+.plots { position: relative; margin: 10px 0 0 58px; font-size: 14px; }
+.page, .hist { position: relative; box-sizing: border-box; border: 1px solid var(--frame); } .page { height: 134px; background: var(--paper); } .petals { position: absolute; inset: 0; overflow: hidden; } .hist { height: 226px; margin-top: 10px; }
+.title { position: absolute; z-index: 1; right: 10px; top: 4px; line-height: 1.3; text-align: right; color: var(--soft); } .title strong { display: block; color: var(--ink); font-size: 16px; }
+.side { position: absolute; left: -45px; top: 50%; transform: translate(-50%, -50%) rotate(-90deg); font-size: 16px; }
+.petal { position: absolute; background: url(../../../assets/sampling/petals.webp); transform: translate(-50%, -50%) rotate(var(--turned)) scale(var(--size)); }
+.P1 { width: 92px; height: 170px; background-position: -2px 0; } .P2 { width: 88px; height: 170px; background-position: -101px 0; } .P3 { width: 112px; height: 170px; background-position: -195px 0; }
+.X1 { width: 141px; height: 155px; background-position: -423px 0; } .X2 { width: 139px; height: 170px; background-position: -120px -174px; } .X3 { width: 136px; height: 143px; background-position: 0 -348px; }
+.X4 { width: 135px; height: 158px; background-position: -293px -348px; } .X5 { width: 139px; height: 138px; background-position: -432px -348px; }
+.bar { position: absolute; bottom: -1px; width: 1.695%; box-sizing: border-box; background: #ead0e0; background-clip: padding-box; border: solid #8a8a8a; border-width: 1px 1px 0; transition: height 1.6s cubic-bezier(.4, 0, .2, 1); }
+.count { position: absolute; left: 0; right: 0; border-top: 1px solid var(--grid); } .count span { position: absolute; right: 100%; margin-right: 7px; transform: translateY(-50%); color: var(--soft); }
+.lines { position: absolute; inset: 0 0 46px; pointer-events: none; } .line { position: absolute; top: 0; bottom: 0; border-left: 2px dashed; margin-left: -1px; }
+.line > span { position: absolute; left: 4px; white-space: nowrap; } .blue { color: var(--blue); } .blue > span { top: 3px; } .red { color: var(--red); left: var(--parameter); transition: left 1s; } .red > span { top: 147px; }
+.arrow { position: absolute; top: 33px; border-top: 1.4px solid var(--ink); } .arrow::before, .arrow::after { content: ''; position: absolute; top: -5.7px; left: 0; height: 10px; border-left: 1.4px solid var(--ink); } .arrow::after { left: auto; right: 0; }
+.said { position: absolute; top: 23px; margin-left: 4px; white-space: nowrap; } :is(.said, .line > span) { z-index: 1; padding: 0 2px; background: #fff; } .petals .said, .blue > span { background: var(--paper); }      /* no line runs through a name */
+.hist .arrow { left: var(--centre); width: var(--se); transition: 1.6s; } .hist .said { left: calc(var(--centre) + var(--se) * (1 - var(--flip-se))); transform: translateX(calc(-100% * var(--flip-se))); margin-left: calc(4px - 10px * var(--flip-se)); transition: left 1.6s; }
+.red > span { transform: translateX(calc(-100% * var(--flip-parameter))); margin-left: calc(-10px * var(--flip-parameter)); } :is(.said, .line > span).before { transform: translateX(-100%); } .said.before { margin-left: -6px; } .line > span.before { margin-left: -10px; }      /* large petals: the names go to the left */
+.axis { position: relative; height: 46px; } .axis span { position: absolute; top: 3px; transform: translateX(-50%); color: var(--soft); } .axis b { position: absolute; top: 22px; left: 0; right: 0; text-align: center; font-size: 16px; }
+.short { display: none; }
+
+/* ---- Eight samples, one after the other. The last one stays ---- */
+@keyframes look { from, to { visibility: hidden; } 1%, 99% { visibility: visible; } } @keyframes stay { from { visibility: hidden; } to { visibility: visible; } }
+.turn { animation: look .24s calc(var(--turn) * .24s) both linear; } .turn:last-child { animation-name: stay; }
+@media (prefers-reduced-motion: reduce) { .picture * { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; } }
+
+/* ---- Smaller windows: shorter names ---- */
+@media (max-width: 799px) {
+  .long { display: none; } .short { display: inline; }
+  .app { grid-template-columns: 264px minmax(0, 1fr); column-gap: 20px; } .radio-inline span { font-size: 15px; } .btn { font-size: 13px; } .notes { padding-inline: 9px; } .notes table { font-size: 14px; }
+}
+
+/* ---- Tablets and phones: the picture comes right below what you pick, and the notebook comes last ---- */
+@media (max-width: 619px) {
+  .app { grid-template-columns: minmax(0, 1fr); } .ask { display: contents; } .notes { order: 3; } .shiny-input-radiogroup { margin-bottom: 11px; } .buttons { margin-bottom: 10px; } .btn { font-size: 14px; } .notes table { font-size: 15px; }
+  .plots { margin: 28px 0 0 48px; } .page { height: 114px; } .hist { height: 186px; margin-top: 28px; } .side { left: -40px; font-size: 14px; } .flag { --tall: 17px; } .app:has(input[value='90']:checked) .flag { --tall: 12px; }
+  .title { left: 0; right: auto; top: -25px; padding-right: 8px; background: #fff; } .title strong { display: inline; } .red > span { top: 145px; }
+}
+@media (min-width: 480px) and (max-width: 619px) { .shiny-input-radiogroup { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; } .shiny-input-radiogroup > .control-label { margin: 0; } .shiny-options-group { flex: 0 0 278px; } }

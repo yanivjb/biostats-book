@@ -164,11 +164,14 @@
   body
 }
 // a still picture of something interactive on the web, with its QR code beside the caption
-#let web-picture(path, width, qr, label, body) = block(width: 100%, above: 1.35em, below: 1.45em, breakable: false, {
-  align(center, image(path, width: width))
-  v(0.1em)
-  grid(columns: (1fr, 0.95in), gutter: 13pt, align: (left + top, center + top), { set par(justify: false, first-line-indent: 0pt, leading: 0.56em); text(font: sans, size: 8.5pt, fill: luma(45), body) }, qr-mark(qr, label))
-})
+#let web-picture(path, width, float: false, qr, label, body) = {
+  let it = block(width: 100%, above: 1.35em, below: 1.45em, breakable: false, {
+    align(center, image(path, width: width))
+    v(0.1em)
+    grid(columns: (1fr, 0.95in), gutter: 13pt, align: (left + top, center + top), { set par(justify: false, first-line-indent: 0pt, leading: 0.56em); text(font: sans, size: 8.5pt, fill: luma(45), body) }, qr-mark(qr, label))
+  })
+  if float { place(top, float: true, it) } else { it }
+}
 #let display-line(body) = block(width: 100%, above: 0.9em, below: 0.9em, sticky: true, align(center, text(font: sans, size: 21pt, fill: pink, body)))
 #show quote.where(block: true): it => block(above: 1.15em, below: 1.15em, breakable: false, inset: (left: 1.5em, right: 1.5em), { set par(first-line-indent: 0pt); it.body })
 #show <refs>: it => { set text(size: 9pt); set par(justify: false, hanging-indent: 1.4em, first-line-indent: 0pt); set block(spacing: 0.95em); it }

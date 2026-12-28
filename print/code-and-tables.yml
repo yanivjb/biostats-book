@@ -597,29 +597,6 @@
   goal: none
   why: Only the website's figure (assets/sampling/sampling_error.html) uses them.
 
-# ---- 8.3 Minimizing sampling error ----
-- in: minimizing_sampling_error
-  find: 'makePlot2 <- function('
-  title: Setup for the live box
-  print: nothing
-  goal: none
-  why: Hidden on the web too. The QR code opens the live version, where students can change the sample size.
-  qr: {name: run-sampling-error, to: 'run/sampling-error.html', label: Run it yourself}
-- in: minimizing_sampling_error
-  find: 'makeTable2(saw_hz_sample, parameters)'
-  title: Estimates and parameters
-  print: result
-  run: |
-    sample_size <- 10; saw_hz_sample <- slice_sample(saw_hz_pop, n = sample_size)
-    makePlot2(saw_hz_sample, saw_hz_pop, parameters) + .trait_panels("name") + labs(x = "Value in the sample", y = "Plants")
-    makeTable2(saw_hz_sample, parameters)
-  size: 5.35 x 1.5
-  goal: Define sampling error; explain how sample size affects it
-  why: This is the picture of sampling error, for one sample of ten. The code is two hidden helpers.
-  caption: 'Each trait''s estimate from the sample, its true value in the population, and the difference as a share of the true value.'
-  columns: {name: Trait, estimate: Estimate, param: Parameter, diffs: Relative difference}
-  digits: 2
-
 # ---- 8.5 Non-independence ----
 - in: nonindependence
   find: 'geom_jitter(aes(fill = petal_color), shape = 21, size = 2.4'

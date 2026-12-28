@@ -1,4 +1,4 @@
-# Still versions of the clickable plots in chapters 15 and 19, drawn in the book's style (see `web-only:` in figures.yml).
+# Still versions of the app in chapter 8 and the clickable plots in chapters 15 and 19, drawn in the book's style (see `web-only:` in figures.yml).
 # Each file is made once; delete it from print/pictures/ to draw it again.
 .web_picture <- function(name, width, height, draw) {
   f <- file.path("print/pictures", paste0(name, ".svg"))
@@ -27,3 +27,19 @@
 }
 .web_picture("noisy-x", 5.35, 2.1, .noisy("x"))
 .web_picture("noisy-y", 5.35, 2.1, .noisy("y"))
+# ch 8: what the app in "Minimizing Sampling Error" shows for each of its nine settings (assets/sampling/minimizing_sampling_error/app.R)
+.web_picture("sample-size", 5.35, 3.2, function() {
+  hillside <- utils::read.csv("assets/sampling/minimizing_sampling_error/plants.csv"); set.seed(215)      # so the first plot has the 500 samples of 8.2
+  kinds <- list('bold("Both")' = c("X", "P"), 'bolditalic("xantiana")' = "X", 'bolditalic("parviflora")' = "P"); sizes <- c(10, 30, 90)
+  setting <- function(kind, n) {
+    area <- hillside$petal_area[hillside$subspecies %in% kinds[[kind]]]; estimate <- replicate(500, mean(sample(area, n)))
+    data.frame(kind = sprintf("atop(%s, \"SD %.2f\")", kind, stats::sd(area)), n = n, estimate = estimate, parameter = mean(area), se = sprintf("SE %.3f", stats::sd(estimate)))
+  }
+  d <- do.call(rbind, lapply(names(kinds), function(kind) do.call(rbind, lapply(sizes, function(n) setting(kind, n))))); d$kind <- factor(d$kind, unique(d$kind))
+  ggplot(d, aes(estimate)) + geom_histogram(binwidth = 0.05, colour = "white", linewidth = 0.15) +
+    geom_vline(aes(xintercept = parameter), unique(d[c("kind", "n", "parameter")]), colour = "#C03A3A", linetype = "42", linewidth = 0.5) +
+    geom_text(aes(ifelse(parameter > 1, 0.1, 2.5), Inf, label = se, hjust = ifelse(parameter > 1, 0, 1)), unique(d[c("kind", "n", "parameter", "se")]), vjust = 1.8, size = 2.75, family = BOOK_FONT) +
+    facet_grid(kind ~ n, scales = "free_y", labeller = labeller(kind = label_parsed, n = function(n) paste("Samples of", n))) +
+    scale_x_continuous(limits = c(0, 2.6), breaks = seq(0, 2.5, 0.5), expand = c(0, 0), oob = scales::oob_keep) + scale_y_continuous(breaks = scales::breaks_extended(3), expand = expansion(mult = c(0, 0.08))) +
+    labs(x = "Mean petal area in a sample (cm\u00b2)", y = "Samples") + theme_book() + theme(strip.text.y = element_text(angle = 0, margin = margin(l = 6, r = 6)))
+})

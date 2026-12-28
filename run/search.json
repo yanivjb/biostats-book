@@ -49,13 +49,6 @@
     "text": "Applied Biostatistics\n\n\n\n\n\n\n\n\n\n\n\n\n\ni\npetal_area_mm\npetal_color\nprop_hybrid\n\n\n\n\n1\n43.9522\nwhite\n0.000\n\n\n2\n55.7863\npink\n0.125\n\n\n3\n51.7031\npink\n0.250\n\n\n4\n57.2810\nwhite\n0.000\n\n\n\n\n\nThe table above shows values of the explanatory and response variables for the first four samples in the gc_rils dataset. Individuals i=1i = 1 and i=3i = 3 are shown in black and red x’s in the figure in the chapter, and I provide R code for calculating the prediction and residual for individual i=1i=1 below.\n\n# prediction for i = 1\n# prediction = intercept + slope * petal area + effect of white * white (1) or pink(0)\ny_1_pred &lt;- -0.0914 + 0.00576 * 44 - 0.2392 * 1       \n\n### The prediction for individual 1 is\ny_1_pred\n\n[1] -0.07716\n\n# Residual equals observation minus prediction \n# So the residual for individual 1 is (the observed value is 0, from the table above)\n0 - y_1_pred \n\n[1] 0.07716\n\n\nIn the webR session below:\n\nFind the predicted proportion of hybrid seed for individual i=3i=3 .\nFind the residual proportion of hybrid seed for individual i=3i=3 .\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\nRead this part of the chapter\nOn a computer, type yanivjb.github.io/biostats-book/q/lin6"
   },
   {
-    "objectID": "sampling-error.html",
-    "href": "sampling-error.html",
-    "title": "Minimizing Sampling Error",
-    "section": "",
-    "text": "Applied Biostatistics\n\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nRun the code below to visualize sampling error as the difference between estimates from our sample, and true parameters from a population. To explore how sample size (nn) influences the extent of sampling error, simply change sample_size to a small (e.g. 3) and large (e.g. 30) number and compare the difference between estimates and parameters. It’s probably best to do so a small handful of times.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\nRead this part of the chapter\nOn a computer, type yanivjb.github.io/biostats-book/q/sam2"
-  },
-  {
     "objectID": "histograms.html",
     "href": "histograms.html",
     "title": "Histogram Practice",
