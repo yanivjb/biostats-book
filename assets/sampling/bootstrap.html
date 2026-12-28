@@ -1,5 +1,5 @@
 <!-- Section 9.1: we bootstrap the first sample from chapter 8. Its page comes apart into ten cards. We pick a card, trace its petal onto a new page, and put it back, until the page has
-     ten petals: one bootstrap replicate. The page goes on the pile for its mean, and the pages pile up into the bootstrap distribution. In the end the sampling distribution from 8.2 joins it.
+     ten petals: one bootstrap replicate. The page goes on the pile for its mean, and the pages pile up into the bootstrap distribution. In the end it moves up, and the sampling distribution from 8.2 joins it.
      The words and the caption are in the chapter. Its R code picks the replicates, finds their means, and draws the plot (for print). It also hands over the plants, the samples
      and the replicates for this picture, which takes the plot's place on the website. The petals, and how the picture follows the text, are in hillside.html -->
 <style>
@@ -27,15 +27,15 @@ window.hillsideFigure?.("fig-bootdist", ({ data, c, plants, clamp, mix, ease, pa
     { picks: inTurn(.6, ours.map(() => .55)), zeros: 6.2, mean: 6.8, land: 7.4 },
     ...[3, 4].map(() => ({ picks: ours.map((_, j) => [.55 + .04 * j, 1.2]), zeros: 1, mean: 2.2, land: 2.8 }))
   ];
-  const seconds = [12.6, 3.1, 8.7, 4.2, 4.2, 13, 3];                             // the first replicate takes two steps of the text
+  const seconds = [12.6, 3.1, 8.7, 4.2, 4.2, 13, 4];                             // the first replicate takes two steps of the text
   const rate = Math.log(ALL / 4) / (seconds[5] - 1.2), lands = k => .6 + Math.log((k + 1) / 4) / rate;       // then from 4 to 500, faster and faster
   const count = time => Math.floor(clamp(4 * Math.exp(rate * (time - .6)), 4, ALL) + 1e-6);
   const rush = []; for (let k = 4; k < ALL; k++) if (!rush.length || lands(k) - .8 > rush.at(-1).at + .2) rush.push({ k, at: lands(k) - .8 });          // the ones that we show: at most five a second
 
   // ---- Sizes ----
-  let W, FW, F, x0, small, dpr, beside, card, first, slot, little, low, raised, high, wide, tall, later;
+  let W, FW, F, x0, small, dpr, beside, card, first, slot, little, low, above, below, veil, wide, tall, later;
   const between = (a, b, t) => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t) });
-  const plot = (left, right, top, base) => ({ left, right, top, base, X: v => left + (v - FROM) / (TO - FROM) * (right - left) });
+  const plot = (left, right, top, base, k = 1) => ({ left, right, top, base, k, X: v => left + (v - FROM) / (TO - FROM) * (right - left) });
   function build(sizes) {
     const { V, L, y0, H } = sizes; ({ W, FW, F, x0, small, dpr } = sizes); beside = x0 > 0;
     // Our sample as cards, where the hillside was
@@ -44,8 +44,10 @@ window.hillsideFigure?.("fig-bootdist", ({ data, c, plants, clamp, mix, ease, pa
     card = { w, h, letter, area, at: i => ({ x: m + i % 5 * (w + g), y: m + Math.floor(i / 5) * (h + g), w, h }), cm: Math.min((w - letter * 1.2) / Math.max(...sides.map(s => s[0])), (h - area * 1.7 - 4) / Math.max(...sides.map(s => s[1]))) };
     // The histogram below it (or beside it), and where it goes when the sampling distribution joins it
     const left = small ? 32 : 50, foot = small ? 32 : 47, ticks = small ? 15 : 21, gap = small ? 8 : 12; low = plot(x0 + left, W - 1, y0, y0 + L - foot);
-    const each = (low.base - ticks - gap) / 2; high = beside ? plot(left, FW - 1, 0, low.base) : plot(left, W - 1, 0, each); raised = beside ? low : { ...low, top: low.base - each };
     wide = low.X(.1) - low.X(0) - 2; tall = Math.min(wide * .56, (low.base - low.top - (small ? 32 : 44)) / 10);                     // a page in the pile, as long as there are few of them
+    const each = (low.base - ticks - gap) / 2; k = beside ? 1 : Math.min(1, (each - (small ? 33 : 52)) / (unit(ALL) * (1 + Math.max(...boots.under, ...samples.under))));             // both a bit lower if the names of the lines don't fit above them
+    above = beside ? plot(left, FW - 1, 0, low.base) : plot(left, W - 1, 0, each, k); below = beside ? low : { ...low, top: low.base - each, k };
+    veil = beside ? [x0, 0, W - x0, H] : [0, each + ticks + gap / 2, W, H];
     // Pages that we can read: our sample, the replicate we are working on, and that one when we are in a hurry
     const off = small ? 5 : 8, page = (x, y, w, ratio = .66) => ({ x, y, w, h: w * ratio }), one = Math.min(V * .9, (L - 4) / .7, 380);
     first = page(x0 + (V - one) / 2, y0 + (L - one * .7) / 2, one, .7);
@@ -93,24 +95,24 @@ window.hillsideFigure?.("fig-bootdist", ({ data, c, plants, clamp, mix, ease, pa
   }
 
   // A histogram that is made out of pages. The more there are, the less we see of each
-  const most = n => 10 + (n > 4 && .18 * (n - 4) + 3 * (1 - Math.exp((4 - n) / 20))), unit = n => tall * 10 / most(n);
-  const block = (set, k, n, { X, base }) => ({ x: X(set.bars[k] / 10) + 1, y: base - (set.under[k] + 1) * unit(n), w: wide, h: unit(n) });
+  const most = n => 10 + (n > 4 && .18 * (n - 4) + 3 * (1 - Math.exp((4 - n) / 20))), unit = (n, k = 1) => k * tall * 10 / most(n);
+  const block = (set, i, n, { X, base, k }) => ({ x: X(set.bars[i] / 10) + 1, y: base - (set.under[i] + 1) * unit(n, k), w: X(.1) - X(0) - 2, h: unit(n, k) });
   function sheet(set) {                                                          // all of its pages, small
     if (set.sheet) return set.sheet; const PW = Math.ceil(wide * dpr), PH = Math.ceil(tall * dpr), pic = blank(25 * PW, 20 * PH), g = pic.getContext("2d"); g.scale(dpr, dpr); g.fillStyle = PAPER; g.fillRect(0, 0, 25 * PW, 20 * PH);
     set.tens.forEach((ten, k) => ten.forEach((p, j) => { const s = spot(p, j, { x: k % 25 * PW / dpr, y: Math.floor(k / 25) * PH / dpr, w: wide, h: tall }, 0); petal(p, s.x, s.y, s.cm, s.turn, 1, g, set === boots ? traced(p) : undefined); })); return (set.sheet = pic);
   }
   function pile(set, n, at) {
-    const u = unit(n), PW = Math.ceil(wide * dpr), PH = Math.ceil(tall * dpr), from = mix(tall - u, tall * .7 - u / 2, 1 - part(u, 4, 11));              // when they are thin, we look at the middle of the petals
+    const u = unit(n, at.k), PW = Math.ceil(wide * dpr), PH = Math.ceil(tall * dpr), from = mix(tall - u, tall * .7 - u / 2, 1 - part(u, 4, 11));              // when they are thin, we look at the middle of the petals
     for (let k = 0; k < n; k++) { const b = block(set, k, n, at); c.drawImage(sheet(set), k % 25 * PW, Math.floor(k / 25) * PH + from * dpr, PW, u * dpr, b.x, b.y, b.w, b.h); }
     for (let k = 0; k < n; k++) { const b = block(set, k, n, at); line(b.x, b.y, b.x + b.w, b.y, FRAME, mix(.35, 1, part(u, 4, 11))); }
-    for (let b = 0; b < 17; b++) { const h = set.bars.slice(0, n).filter(a => a === b).length * u; if (h) box(at.X(b / 10) + 1, at.base - h, wide, h + 1, "#8a8a8a"); }
+    for (let b = 0; b < 17; b++) { const h = set.bars.slice(0, n).filter(a => a === b).length * u; if (h) box(at.X(b / 10) + 1, at.base - h, at.X(.1) - at.X(0) - 2, h + 1, "#8a8a8a"); }
   }
-  function axes({ left, right, top, base, X }, n, name, title) {
-    const tick = small ? 10 : 13.5, size = small ? 11 : 15, u = unit(n), step = [1, 2, 5, 10, 20, 50].find(s => s * u >= (small ? 22 : 34));
+  function axes({ left, right, top, base, k, X }, n, name, title) {
+    const tick = small ? 10 : 13.5, size = small ? 11 : 15, u = unit(n, k), step = [1, 2, 5, 10, 20, 50].find(s => s * u >= (small ? 22 : 34));
     for (let v = 0; base - v * u > top + 6; v += step) { line(left, base - v * u, right, base - v * u, "#e5e5e5"); words(String(v), left - (small ? 4 : 7), base - v * u + tick * .35, { size: tick, color: SOFT, align: "right" }); }
     c.save(); c.translate(left - (small ? 23 : 36), (top + base) / 2); c.rotate(-Math.PI / 2); words(name, 0, 0, { size, align: "center" }); c.restore();
     for (let v = 2; v <= 16; v += 2) { const x = X(v / 10); line(x, base, x, base + 3, "#737373"); words(fixed(v / 10, 1), x, base + 3 + tick * 1.05, { size: tick, color: SOFT, align: "center" }); }
-    if (title) words("Mean petal area (cm\u00b2)", (left + right) / 2, base + (small ? 28 : 40), { size, align: "center" });
+    if (title > 0) words("Mean petal area (cm\u00b2)", (left + right) / 2, base + (small ? 28 : 40), { size, align: "center", alpha: title });
   }
   function marker({ X, top, base }, v, color, name) {                            // a dashed line for our estimate or the parameter, with its name
     const x = X(v); line(x, top + 1, x, base, "#fff", small ? 2.6 : 4, .75); c.save(); c.setLineDash(small ? [5, 2.5] : [8, 4]); line(x, top + 1, x, base, color, small ? 1.4 : 2); c.restore();
@@ -119,7 +121,7 @@ window.hillsideFigure?.("fig-bootdist", ({ data, c, plants, clamp, mix, ease, pa
   function error({ X, top }, v, { sd }, t) {                                      // one standard error, as an arrow
     if (t <= 0) return; const y = top + (small ? 25 : 38), size = small ? 11 : 14.5, a = X(v) + 3, end = X(v + sd), b = mix(a + 1, end, ease(part(t, 0, .6))), r = small ? 3 : 4;
     line(a, y, b, y, INK, 1.4); for (const [x, s] of [[a, 1], [b, -1]]) for (const side of [-1, 1]) line(x, y, x + s * r, y + side * r, INK, 1.4);
-    words(fits(["standard error ", "SE "], low.right - low.X(estimate + boots.sd) - 3 * size, size, 600) + fixed(sd, 2), end + (small ? 4 : 7), y + size * .34, { size, weight: 600, alpha: part(t, .5, 1), edge: 4 });
+    words(fits(["standard error ", "SE "], above.right - above.X(estimate + boots.sd) - 3 * size, size, 600) + fixed(sd, 2), end + (small ? 4 : 7), y + size * .34, { size, weight: 600, alpha: part(t, .5, 1), edge: 4 });
   }
   const heading = ({ left, top }, said, more, seen, moreSeen) => { const x = left + (small ? 5 : 10), y = top + (small ? 13 : 20); words(said, x, y, { size: small ? 12 : 16, weight: 700, alpha: seen, edge: 4 }); words(more, x, y + (small ? 13 : 18), { size: small ? 10.5 : 14.5, color: SOFT, alpha: moreSeen, edge: 4 }); };
 
@@ -136,12 +138,12 @@ window.hillsideFigure?.("fig-bootdist", ({ data, c, plants, clamp, mix, ease, pa
     const r = clamp(Math.ceil(where) - 2, 0, 3), time = where <= 1 ? where * seconds[0] : where <= 2 ? seconds[0] + (where - 1) * seconds[1] : (where - r - 1) * seconds[r + 1], plan = plans[r];
     const hurry = where > 5, clock = part(where, 5, 6) * seconds[5], end = part(where, 6, 7), landed = time >= plan.land + 1;
     const old = hurry ? 1 - ease(part(clock, 0, .35)) : r ? 1 - ease(part(time, 0, .4)) : 0;                                 // how much we still see of the replicate before this one
-    const n = hurry ? count(clock) : r + landed, at = end ? { ...low, top: mix(low.top, raised.top, ease(part(end, 0, .45))) } : low, started = where < 1 ? ease(part(time, .9, 1.7)) : 1;
+    const n = hurry ? count(clock) : r + landed, up = ease(part(end, .25, .55)), at = up ? plot(...["left", "right", "top", "base", "k"].map(side => mix(low[side], above[side], up))) : low, started = where < 1 ? ease(part(time, .9, 1.7)) : 1;
 
     // The histogram of the replicates
     if (started) {
-      axes(at, n, "Bootstrap replicates", true); pile(boots, n, at); marker(at, estimate, BLUE, "our estimate"); box(at.left, at.top, at.right - at.left, at.base - at.top, FRAME);
-      if (hurry) heading(at, `${n} bootstrap replicates`, "from our one sample", part(clock, .2, .5), part(end, .4, .6)); error(at, estimate, boots, part(end, .6, 1));
+      axes(at, n, "Bootstrap replicates", beside ? 1 : 1 - part(end, .25, .35)); pile(boots, n, at); marker(at, estimate, BLUE, "our estimate"); box(at.left, at.top, at.right - at.left, at.base - at.top, FRAME);
+      if (hurry) heading(at, `${n} bootstrap replicates`, "from our one sample", part(clock, .2, .5), part(end, .5, .7)); error(at, estimate, boots, part(end, .75, 1));
       const [k, seen] = hurry ? [3, old] : landed ? [r, part(time, plan.land + 1, plan.land + 1.3)] : [r - 1, old];           // the newest page in the pile, and its mean
       if (seen > 0) { const b = block(boots, k, n, at), size = small ? 11 : 14.5, mid = b.x + b.w / 2, x = Math.abs(mid - at.X(estimate)) < size * 1.4 ? at.X(estimate) + size * 1.35 : mid; ring({ ...b, h: b.h + 1 }, seen); words(fixed(boots.means[k], 2), x, b.y - 5, { size, weight: 700, color: BLUE, align: "center", alpha: seen, edge: 4 }); }
       fill(x0, low.top, W - x0, low.base - low.top + 60, "#fff", 1 - started);
@@ -158,7 +160,7 @@ window.hillsideFigure?.("fig-bootdist", ({ data, c, plants, clamp, mix, ease, pa
       if (e > 0 && !landed) page(boots.tens[r], between(slot, block(boots, r, r + 1, low), e), 1 - e, named(r));
     }
 
-    // Above it: the hillside that we can't see, our cards, and in the end the sampling distribution
+    // Above it: the hillside that we can't see, and then our cards
     if (where < 1 && time < .8) { hillside(.07, () => { const size = F * .33; fill(0, 0, FW, F, "#fff", .6); words("?", FW / 2, F / 2 + size * .36, { size, weight: 600, color: "#808080", align: "center" }); }); fill(0, 0, FW, F, "#fff", ease(part(time, .1, .8))); }
     const cut = where < 1 ? j => ease(part(time, .15 + .05 * j, 1.1 + .05 * j)) : () => 1, cards = 1 - part(end, .05, .25);
     if (cards > 0) {
@@ -178,9 +180,9 @@ window.hillsideFigure?.("fig-bootdist", ({ data, c, plants, clamp, mix, ease, pa
         pencil(LETTERS[j], ...go(from.letter, [to.x + card.letter * .35, to.y + card.letter * 1.1, card.letter]), 1, p.id, INK); pencil(said, ...go(from.area, [to.x + (to.w - widthOf(said, card.area, 400, FONT.pencil)) / 2, to.y + to.h - card.area * .5, card.area]), 1, p.id + 1);
       });
     }
-    if (end > .2) {
-      const seen = ease(part(end, .25, .55)); axes(high, ALL, "Samples", beside); pile(samples, ALL, high); marker(high, data.parameter, RED, "parameter"); box(high.left, high.top, high.right - high.left, high.base - high.top, FRAME);
-      heading(high, `${ALL} samples`, "from the hillside", 1, 1); error(high, data.parameter, samples, part(end, .6, 1)); if (seen < 1) fill(0, 0, beside ? FW : W, high.base + (beside ? 60 : 21), "#fff", 1 - seen);
+    if (end > .5) {                                                              // in the end the replicates are up there, and the sampling distribution joins them
+      const seen = ease(part(end, .55, .75)); axes(below, ALL, "Samples", 1); pile(samples, ALL, below); marker(below, data.parameter, RED, "parameter"); box(below.left, below.top, below.right - below.left, below.base - below.top, FRAME);
+      heading(below, `${ALL} samples`, "from the hillside", 1, 1); error(below, data.parameter, samples, part(end, .75, 1)); if (seen < 1) fill(...veil, "#fff", 1 - seen);
     }
 
     // Tracings on their way from a card to the page

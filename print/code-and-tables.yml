@@ -298,18 +298,6 @@
 
 # ---- 9.1 Bootstrap ----
 - in: bootstrap
-  find: 'gc_rils |> filter(!is.na(prop_hybrid)) |> summarise(mean(prop_hybrid)'
-  title: Mean of the original sample
-  print: code
-  goal: How the bootstrap distribution approximates the sampling distribution
-  why: The same calculation runs on the real sample here and on a bootstrap sample a page later. Seeing them match is what makes the comparison clear.
-- in: bootstrap
-  find: 'fill = id'
-  title: Histogram of the raw data
-  print: result
-  goal: none
-  why: Plot code. The figure is what the reader needs.
-- in: bootstrap
   find: 'plot_boot <- plot_picks + plot_means'
   title: Four bootstrap replicates, and the two distributions
   print: result
@@ -321,25 +309,39 @@
   print: skip
   goal: none
   why: Only the website's figure (assets/sampling/bootstrap.html) uses them.
-- in: bootstrap
+
+# ---- 9.2 Bootstrapping in R ----
+- in: boot_in_r
+  find: 'gc_rils |> filter(!is.na(prop_hybrid)) |> summarise(mean(prop_hybrid)'
+  title: Mean of the original sample
+  print: code
+  goal: How the bootstrap distribution approximates the sampling distribution
+  why: The same calculation runs on the real sample here and on a bootstrap sample a page later. Seeing them match is what makes the comparison clear.
+- in: boot_in_r
+  find: 'fill = id'
+  title: Histogram of the raw data
+  print: result
+  goal: none
+  why: Plot code. The figure is what the reader needs.
+- in: boot_in_r
   find: 'boot_rep1 <- slice_sample('
   title: One bootstrap sample
   print: code
   goal: Generate a single bootstrap sample with slice_sample(); sampling with replacement
   why: The goal names this function, and "replace = TRUE" is the idea of the whole chapter in one argument.
-- in: bootstrap
+- in: boot_in_r
   find: 'boot_rep1 |> summarise('
   title: Mean of the bootstrap sample
   print: code
   goal: Generate a single bootstrap sample
   why: Pairs with the first chunk. Same calculation, resampled data.
-- in: bootstrap
+- in: boot_in_r
   find: 'boot_dist <- lapply('
   title: 5,000 bootstrap samples by hand
   print: code
   goal: Understand how lapply() can generate the bootstrap distribution
   why: The goal names lapply(). The text already tells students not to sweat the details.
-- in: bootstrap
+- in: boot_in_r
   find: 'boot_dist |> ggplot(aes(x = est_prop_hybrid))'
   title: Histogram of the bootstrap distribution
   print: excerpt
@@ -347,14 +349,14 @@
   to: 'geom_histogram'
   goal: Visualize the bootstrap distribution as a histogram
   why: This is a stated goal, but its code is folded on the web, so print showed no way to do it. Three lines do the job; the other eight set labels, font sizes and the red line.
-- in: bootstrap
+- in: boot_in_r
   find: 'summarise(se = sd(est_prop_hybrid))'
   title: Bootstrap standard error
   print: code
   goal: Use the bootstrap distribution to quantify uncertainty, for example as the standard error
   why: One short line shows that the standard error is just the standard deviation of the bootstrap distribution.
 
-# ---- 9.2 Confidence intervals ----
+# ---- 9.3 Confidence intervals ----
 - in: ci
   find: 'summarise(lower_cl = quantile(est_prop_hybrid'
   title: Confidence interval from quantiles
@@ -374,7 +376,7 @@
   goal: Visualize uncertainty by adding confidence intervals to your plots
   why: The goal itself. One line does the work, and the comments point to it.
 
-# ---- 9.3 Bootstrapping with infer ----
+# ---- 9.4 Bootstrapping with infer ----
 - in: boot_infer
   find: 'boot_phyb <- gc_rils |> specify('
   title: specify() and generate()
@@ -451,7 +453,7 @@
   goal: Apply the procedure to several statistics
   why: The third use of the pattern, now for two numeric variables.
 
-# ---- 9.4 Gotchas ----
+# ---- 9.5 Gotchas ----
 - in: boot_gotchas
   find: 'reps = 100,'
   title: Five bootstraps with 100 replicates

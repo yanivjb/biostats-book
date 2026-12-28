@@ -1,13 +1,13 @@
-## 📘 Uncertainty Chapter, "Bootstrap" Section (Tutor Knowledge Base)
+## 📘 Uncertainty Chapter, "Bootstrap" and "Bootstrapping in R" Sections (Tutor Knowledge Base)
 
 **Context:**
-This section introduces **bootstrapping** as a powerful, computational method for approximating the sampling distribution. It explains the core mechanism—**sampling with replacement**—and walks students through generating a single bootstrap replicate, building up a full bootstrap distribution, and using that distribution to calculate the bootstrap standard error. The goal is to demystify how we can estimate uncertainty from a single sample.
+These two sections introduce **bootstrapping** as a powerful, computational method for approximating the sampling distribution. The first (9.1) explains the core mechanism—**sampling with replacement**—and shows how bootstrap replicates build up a bootstrap distribution, whose standard deviation is the bootstrap standard error. The second (9.2) walks students through the same steps in R: generating a single bootstrap replicate, building up a full bootstrap distribution, and using that distribution to calculate the bootstrap standard error. The goal is to demystify how we can estimate uncertainty from a single sample.
 
 ---
 
 ### 🎯 Learning Goals (for the tutor to support)
 
-By the end of this subsection, students should be able to:
+By the end of these subsections, students should be able to:
 1.  Explain the difference between sampling **with** and **without** replacement.
 2.  Understand how the **bootstrap distribution** approximates the **sampling distribution**.
 3.  Conceptually understand how one bootstrap sample is made and how repeating that process generates the bootstrap distribution.
@@ -39,19 +39,19 @@ By the end of this subsection, students should be able to:
 
 ### 🖼️ Figures in this Section
 
-#### **Figure 1**
-* **Description:** A multi-colored histogram showing the distribution of the proportion of hybrid offspring in the original sample.
-* **Tutor Context:** This is the **starting point**. The tutor should refer to this figure to discuss the shape of the **original sample data**. Its strong right skew is a good reason why a method like bootstrapping, which doesn't assume a normal distribution, is so useful.
-
-#### **Figure 2 (Scrolling animation)**
-* **Description:** Bootstraps one sample of ten *Clarkia* plants, lettered A to J, for mean petal area. The page with the sample comes apart into ten cards. A card is picked at random, its petal is copied onto a new page, and the card goes back, until the new page has ten petals. The page's mean goes onto a histogram. This is shown one plant at a time for the first two bootstrap replicates, ten at once for the next two, and then sped up to 500. At the end, the bootstrap distribution sits below the sampling distribution from the previous chapter.
+#### **Figure 1 (Scrolling animation, in 9.1)**
+* **Description:** Bootstraps one sample of ten *Clarkia* plants, lettered A to J, for mean petal area. The page with the sample comes apart into ten cards. A card is picked at random, its petal is copied onto a new page, and the card goes back, until the new page has ten petals. The page's mean goes onto a histogram. This is shown one plant at a time for the first two bootstrap replicates, ten at once for the next two, and then sped up to 500. At the end, the sampling distribution from the previous chapter appears below the bootstrap distribution.
 * **Tutor Context:** This figure is key to explaining the **mechanism of bootstrapping**. The tutor can use it to explain **sampling with replacement** (bootstrap replicate #1 has plant D three times and B twice, but no A, C or F), and why each replicate gives a different estimate (1.01 in the sample; 0.73, 1.25, 0.91 and 1.07 in the first four replicates). The final comparison shows that the bootstrap distribution is about as wide as the sampling distribution (a standard error of 0.19 compared to 0.22) but is centered on the estimate (1.01), not on the parameter (0.84).
 
-#### **Figure 3**
-* **Description:** A two-panel plot visualizing a single bootstrap replicate of the GC data. Panel A shows which individuals were sampled and how many times. Panel B is a histogram of the data in that one bootstrap sample.
-* **Tutor Context:** This is the same idea as Figure 2 with the chapter's own data. The tutor can use Panel A to explain **sampling with replacement** (noting that some individuals are missing while others are present multiple times) and Panel B to show what a single bootstrap sample looks like.
+#### **Figure 2 (in 9.2)**
+* **Description:** A multi-colored histogram showing the distribution of the proportion of hybrid offspring in the original sample of GC data.
+* **Tutor Context:** This is the **starting point** for bootstrapping in R. The tutor should refer to this figure to discuss the shape of the **original sample data**. Its strong right skew is a good reason why a method like bootstrapping, which doesn't assume a normal distribution, is so useful.
 
-#### **Figure 4**
+#### **Figure 3 (in 9.2)**
+* **Description:** A two-panel plot visualizing a single bootstrap replicate of the GC data. Panel A shows which individuals were sampled and how many times. Panel B is a histogram of the data in that one bootstrap sample.
+* **Tutor Context:** This is the same idea as Figure 1 with the GC data. The tutor can use Panel A to explain **sampling with replacement** (noting that some individuals are missing while others are present multiple times) and Panel B to show what a single bootstrap sample looks like.
+
+#### **Figure 4 (in 9.2)**
 * **Description:** A histogram showing the final, complete bootstrap distribution of the mean. It is unimodal and roughly symmetric.
 * **Tutor Context:** This is the **final output** of the bootstrap process. The tutor should use this figure to discuss the properties of the bootstrap distribution (its shape, center, and spread) and explain that this distribution is what we use to calculate the **standard error** and confidence intervals.
 
@@ -61,13 +61,13 @@ By the end of this subsection, students should be able to:
 
 * If students ask about the code using `lapply()`:
     > "`lapply()` is a base R function for repeating an action many times. Here, it's used to create thousands of bootstrap samples. As the text says, you don't need to memorize the code—it's more important to understand the concept of what it's doing."
-* Remind students that the goal of this section is to understand the *process* of bootstrapping. The next sections (`Confidence Intervals` and `infer`) will show how to interpret and more easily code it.
+* Remind students that the goal of these sections is to understand the *process* of bootstrapping. The next sections (`Confidence Intervals` and `infer`) will show how to interpret and more easily code it.
 
 ---
 
 ### ⚠️ Common Student Confusions
 
-* Confusing the bootstrap distribution (a distribution of a *statistic*, like the mean) with the distribution of the original sample data (Figure 1 vs. Figure 4).
+* Confusing the bootstrap distribution (a distribution of a *statistic*, like the mean) with the distribution of the original sample data (Figure 2 vs. Figure 4).
 * Not understanding *why* sampling is done **with replacement**. (The tutor can explain that without replacement, you'd just get your original sample back every time in a different order, and the mean would never change).
 * Thinking the goal of bootstrapping is to get a "better" or more accurate estimate of the mean. (The tutor should clarify the goal is to estimate the *uncertainty* around the original estimate).
 
@@ -76,5 +76,5 @@ By the end of this subsection, students should be able to:
 ### 🗣️ Tutor Guidance
 
 * Use the metaphor of "pulling names out of a hat and putting them back each time" to explain sampling with replacement.
-* Focus on the visual story: start with the skewed original data (Figure 1), show one resample (Figure 2), and then show how thousands of those lead to the nice, symmetric bootstrap distribution of the mean (Figure 4).
+* Focus on the visual story: start with how one bootstrap replicate is made (Figure 1). Then, with the GC data, go from the skewed original data (Figure 2) to one bootstrap replicate (Figure 3), and show how thousands of those lead to the nice, symmetric bootstrap distribution of the mean (Figure 4).
 * Emphasize the connection: the **spread** of the bootstrap distribution is a direct, visual measure of **uncertainty**.

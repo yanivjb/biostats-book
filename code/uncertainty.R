@@ -26,14 +26,14 @@ gc_rils <- ril_data |>
          asd_mm )|>
   mutate(id = factor(1:n()))
 
-# Bootstrap -------------------------------------------------------------
+# Bootstrapping in R ----------------------------------------------------
 
 gc_rils                          |> 
     filter(!is.na(prop_hybrid))  |>
     summarise(mean(prop_hybrid),
               sample_size = n())
 
-# Introducing the bootstrap ---------------------------------------------
+# Generating one bootstrap replicate ------------------------------------
 
 set.seed(10) # so you get the same "random" sample as me
 boot_rep1 <- slice_sample(gc_rils, prop = 1, replace = TRUE)
@@ -60,7 +60,7 @@ boot_dist |>
         axis.text.y = element_blank())+
   geom_vline(xintercept = 0.151, color = "red", lty = 2)
 
-# Quantifying uncertainty: The bootstrap standard error -----------------
+# Calculating the bootstrap standard error ------------------------------
 
 boot_dist |>
   summarise(se = sd(est_prop_hybrid))

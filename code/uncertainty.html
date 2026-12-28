@@ -38,12 +38,12 @@ gc_rils &lt;- ril_data |&gt;
   mutate(id = factor(1:n()))</code></pre></div>
 <p class="get"><b>The chapter&rsquo;s R code:</b> <a href="uncertainty.R" download>Download uncertainty.R</a></p>
 <details class="all-code"><summary>Look at the code</summary>
-<h3>Bootstrap</h3>
+<h3>Bootstrapping in R</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>gc_rils                          |&gt; 
     filter(!is.na(prop_hybrid))  |&gt;
     summarise(mean(prop_hybrid),
               sample_size = n())</code></pre></div>
-<h3>Introducing the bootstrap</h3>
+<h3>Generating one bootstrap replicate</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>set.seed(10) # so you get the same "random" sample as me
 boot_rep1 &lt;- slice_sample(gc_rils, prop = 1, replace = TRUE)</code></pre></div>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>boot_rep1 |&gt;
@@ -64,7 +64,7 @@ boot_rep1 &lt;- slice_sample(gc_rils, prop = 1, replace = TRUE)</code></pre></di
   theme(axis.title.y = element_blank(),
         axis.text.y = element_blank())+
   geom_vline(xintercept = 0.151, color = "red", lty = 2)</code></pre></div>
-<h3>Quantifying uncertainty: The bootstrap standard error</h3>
+<h3>Calculating the bootstrap standard error</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>boot_dist |&gt;
   summarise(se = sd(est_prop_hybrid))</code></pre></div>
 <h3>Calculating Bootstrap Confidence Intervals</h3>

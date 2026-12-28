@@ -46,44 +46,9 @@ source("../../_plot_style.R")
     * Explain this conceptually.     
     
     
-3. **Generate a single bootstrap sample** with [`slice_sample()`](https://dplyr.tidyverse.org/reference/slice.html), and understand how [`lapply()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/lapply.html) can  **generate the bootstrap distribution.**  
-    * It is important to understand this conceptually but don't sweat the coding!    
-    
-
-4. **Visualize the bootstrap distribution** as a histogram.     
-
-
-5. **Use the bootstrap distribution to quantify uncertainty** for example, as the standard error.
+3. **Use the bootstrap distribution to quantify uncertainty** for example, as the standard error.
 
 :::
-
----
-
-```{r}
-#| code-fold: true
-#| message: false
-#| warning: false
-#| code-summary: "Code for selecting data from a few columns from RILs planted at GC"
-ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
-ril_data <- readr::read_csv(ril_link) |>
-  dplyr::mutate(growth_rate =
-                  case_when(growth_rate =="1.8O" ~ "1.80",
-                            .default = growth_rate),
-                growth_rate = as.numeric(growth_rate),
-                visited = mean_visits > 0)
-gc_rils <- ril_data |>
-  filter(location == "GC",
-         !is.na(prop_hybrid),
-         ! is.na(mean_visits))|>
-  select(petal_color,
-         petal_area_mm,
-         num_hybrid,
-         offspring_genotyped,
-         prop_hybrid,
-         mean_visits ,
-         asd_mm )|>
-  mutate(id = factor(1:n()))
-```
 
 ---
 
@@ -95,46 +60,6 @@ gc_rils <- ril_data |>
 :::
 
 ---
-
-
-A major question in evolution is how often two recently diverged species hybridize. If they almost never hybridize we don't need to consider how gene flow impacts the process of speciation. If hybridization is frequent, we must ask how populations maintain divergence despite ongoing gene flow. 
-
-How frequent is hybridization? It differs by species-pair, field site, individual phenotypes etc. For example $\approx 15\%$ of seeds on *Clarkia xantiana* ssp. *parviflora* RILs planted at site GC were actually hybrids. This estimate comes from averaging across all individuals in our sample. We know by now that we could have sampled other individuals from the population, and we must quantify uncertainty in this estimate.
-
-```{r}
-#| column: margin
-gc_rils                          |> 
-    filter(!is.na(prop_hybrid))  |>
-    summarise(mean(prop_hybrid),
-              sample_size = n())
-
-```
-
-
-```{r}
-#| eval: false
-#| code-fold: true
-#| code-summary: "Code for making the histogram below"
-ggplot(gc_rils, aes(x = prop_hybrid, fill = id))+
-  geom_histogram(breaks = seq(0,1,length.out=10),
-                 color = "white",
-                 show.legend = FALSE)
-```
-
-```{r}
-#| echo: false
-#| message: false
-#| warning: false
-#| label: fig-hist
-#| fig-cap: "A histogram showing the distribution of the proportion of hybrid offspring for each parviflora mother at site GC. Each individual mom is represented once and is shown by color.  This allows us to track which individuals are selected when we create a bootstrap sample in the next step."
-#| fig-alt: "A histogram of proportion hybrid for each mom in the raw data. The x-axis shows Proportion hybrid from 0.0 to 1.0. The chart is heavily skewed to the right, with a very tall bar at the far left (near 0.0) and subsequent bars that rapidly decrease in height as they move to the right. This shows most observations are clustered at a low proportion. Each individual mom is represented by a color."
-ggplot(gc_rils, aes(x = prop_hybrid,fill = id))+
-  geom_histogram(breaks = seq(0,1,length.out=10), 
-                 color = "white",show.legend = FALSE)+
-  labs(title = "Histogram of proportion hybrid for each mom in the raw data",x = "Proportion hybrid")+
-  theme(axis.title.y = element_blank(),
-        axis.text.y = element_blank())
-```
 
 
 ## Introducing the bootstrap
@@ -200,13 +125,13 @@ Let's do that again. This time we have three of C and zero of E, G, I and J. Our
 ::: {.step}
 ***Bootstrap replicate #3***
 
-Now all ten at once. A, B, C and E are missing, and our estimate is 0.91.
+Now all ten at once. A, B, C and E are missing, we have two each of D, F, G and J, and our estimate is 0.91.
 :::
 
 ::: {.step}
 ***Bootstrap replicate #4***
 
-This time B, F and J are missing, and our estimate is 1.07.
+This time B, F and J are missing, we have two each of C, E and G, and our estimate is 1.07.
 :::
 
 ::: {.step}
@@ -216,9 +141,9 @@ We simply repeat this a bunch of times to get the bootstrap distribution.
 :::
 
 ::: {.step}
-**The two distributions**
+**Compare to the sampling distribution**
 
-On top is the sampling distribution from the [last chapter](#sampling_error), which we would never see in the real world. The bootstrap distribution is about as wide (a standard error of 0.19 compared to 0.22), but it is centered on our estimate, not on the parameter.
+Here is the sampling distribution from the [last chapter](#sampling_error), which we would never see in the real world. The bootstrap distribution is centered on our estimate, while the sampling distribution is centered on the truth. But they are about equally wide: the standard error is 0.19 from the bootstrap, and 0.22 from the sampling distribution.
 :::
 
 ::::
@@ -229,7 +154,7 @@ On top is the sampling distribution from the [last chapter](#sampling_error), wh
 #| fig-width: 8
 #| fig-height: 3.5
 #| fig-cap: "The creation of a bootstrap distribution. Each bootstrap replicate picks ten plants from our sample with replacement, and adds their mean petal area to a histogram, until we have 500 of them. Our estimate is in blue, and the true population parameter is in red."
-#| fig-alt: "Two plots. The first shows the ten plants in our sample, A to J, as circles as large as their petals, with a mean of 1.01, and below it four bootstrap replicates. Replicate 1 has plant D three times and B twice, but no A, C or F, and a mean of 0.73. The means of the other three are 1.25, 0.91 and 1.07. The second plot has two histograms on the same axis. The 500 samples from the hillside are centered on the population parameter, 0.84. The 500 bootstrap replicates are about as spread out, but centered on our estimate, 1.01. On the website, the page with our sample comes apart into ten cards. We pick a card, trace its petal onto a new page, and put it back, until the page is full. Then the page goes on the pile for its mean, and the piles of pages become the histogram."
+#| fig-alt: "Two plots. The first shows the ten plants in our sample, A to J, as circles as large as their petals, with a mean of 1.01, and below it four bootstrap replicates. Replicate 1 has plant D three times and B twice, but no A, C or F, and a mean of 0.73. The means of the other three are 1.25, 0.91 and 1.07. The second plot has two histograms on the same axis. The 500 bootstrap replicates are centered on our estimate, 1.01. Below them, the 500 samples from the hillside are about as spread out, but centered on the population parameter, 0.84. On the website, the page with our sample comes apart into ten cards. We pick a card, trace its petal onto a new page, and put it back, until the page is full. Then the page goes on the pile for its mean, and the piles of pages become the histogram. In the end, the sampling distribution joins it."
 #| label: fig-bootdist
 # For print, and until the website's version (assets/sampling/bootstrap.html) has loaded
 library(patchwork)
@@ -243,13 +168,13 @@ plot_picks <- ggplot(first_four, aes(x = spot, y = row)) +
   scale_size_area(max_size = 11, guide = "none") +
   coord_cartesian(xlim = c(0.7, 12), ylim = c(0.8, 5.5), clip = "off") +
   theme(axis.title = element_blank(), axis.text.x = element_blank(), axis.ticks = element_blank(), panel.grid = element_blank(), panel.border = element_blank())
-plot_means <- bind_rows("500 samples from the hillside" = tibble(estimate = sapply(samples, \(dat) mean(dat$petal_area)), center = mean(saw_hz_pop$petal_area)),
-                        "500 bootstrap replicates" = tibble(estimate = sapply(replicates, \(dat) mean(dat$petal_area)), center = mean(our_sample$petal_area)), .id = "set") |>
+plot_means <- bind_rows("500 bootstrap replicates" = tibble(estimate = sapply(replicates, \(dat) mean(dat$petal_area)), center = mean(our_sample$petal_area)),
+                        "500 samples from the hillside" = tibble(estimate = sapply(samples, \(dat) mean(dat$petal_area)), center = mean(saw_hz_pop$petal_area)), .id = "set") |>
   mutate(set = factor(set, levels = unique(set))) |>
   ggplot(aes(x = estimate)) +
   geom_histogram(binwidth = 0.1, boundary = 0, color = "white") +
   geom_vline(aes(xintercept = center, color = set), linetype = "42", linewidth = 0.8, show.legend = FALSE) +
-  scale_color_manual(values = c("#C03A3A", "#2F62B5")) +
+  scale_color_manual(values = c("#2F62B5", "#C03A3A")) +
   facet_wrap(~set, ncol = 1) +
   scale_x_continuous(breaks = seq(0.2, 1.6, 0.2)) +
   labs(x = "Mean petal area (cm\u00b2)", y = "Count")
@@ -270,176 +195,8 @@ list(plants = paste(sprintf("%03.0f%03.0f%03.0f%s", spots$x, spots$y, 100 * saw_
   cat('<script type="application/json" id="sampling-data">', x = _, '</script>', sep = "")
 ```
 
-**Let's get started by generating one bootstrap replicate from our GC data!** As in the sampling chapter, we use dplyr's slice_sample() function, but this time we set `prop` (`prop = 1` keeps the sample the same size) and we do need to specify `replace = TRUE` to sample with replacement:
+## Quantifying uncertainty: The bootstrap standard error
 
-```{r}
-set.seed(10) # so you get the same "random" sample as me
-boot_rep1 <- slice_sample(gc_rils, prop = 1, replace = TRUE)
-```
+We can simply calculate the bootstrap standard error as the standard deviation of the bootstrap distribution. For our ten plants (@fig-bootdist) it is 0.19 cm^2^. This means that the average distance between an estimate from the bootstrap distribution and the actual sample estimate is roughly 0.19 cm^2^.
 
-We can now estimate the mean proportion hybrid from this first bootstrap replicate: 
-
-```{r}
-boot_rep1 |>
-    summarise(mean(prop_hybrid),
-              sample_size = n())
-```
-
-
-This new mean of 0.138 is different from our original 0.151. @fig-boot1 shows that in this bootstrap replicate we happened to only select one of the three moms with the greatest proportion hybrid seed. This difference is the essence of sampling variability. The bootstrap allows us to recreate this variability computationally to see how much our estimate might have changed by chance.
-
-By repeating this process thousands of times, we can see the full range of estimates we might have gotten, which is the key to measuring our uncertainty.
-
-
-```{r}
-#| eval: false
-#| code-fold: true
-#| code-summary: "Code for making the histogram below"
-ggplot(boot_rep1, aes(x = as.numeric(id), fill = id))+
-  geom_bar(show.legend = FALSE)
-
-ggplot(boot_rep1, aes(x = prop_hybrid, fill = id))+
-  geom_histogram(breaks = seq(0,1,length.out=10),
-                 color = "white",
-                 show.legend = FALSE)
-```
-
-```{r}
-#| echo: false
-#| message: false
-#| warning: false
-#| column: page-right
-#| fig-width: 8
-#| label: fig-boot1
-#| fig-cap: "A visualization of a single bootstrap replicate derived from the original sample. **(A)** The result of sampling with replacement --  The y-axis represents the number of times each original mother (identified by mom id and a unique color) was selected for the bootstrap sample. Many mothers from the original data were not selected, while others were selected two or more times. **(B)**  A histogram of the proportion hybrid variable for this new bootstrap sample. The colors correspond to the individuals in Panel A, illustrating the composition of the new sample. If a single color is taller, it's because that specific mother was selected multiple times. This visualizes how some mothers (colors) contribute multiple times to the overall bootstrap sample, which is the key feature of sampling with replacement. "
-#| fig-alt: "A two-panel plot, labeled A and B, that visualizes one bootstrap sample. Panel A is a bar chart showing how many times each individual was sampled. The  number of occurrences (y-axis), ranges from 0 to 4, indicating that some individuals were not chosen while others were chosen multiple times. Panel B is a histogram of proportion hybrid in the first bootstrap. Within each histogram bar, the colors show the individual mothers that fall into that bin's range."
-#| fig-height: 3.4
-library(patchwork)
-plot_count <- ggplot(boot_rep1, aes(x = as.numeric(id), fill = id))+
-  geom_bar(show.legend = FALSE)+
-  labs(title = "Representation of moms in bootstrap",x = "mom id", y = "# of occurrences")
-
-plot_hist <- ggplot(boot_rep1 , aes(x = prop_hybrid,fill = id))+
-  geom_histogram(breaks = seq(0,1,length.out=10), 
-                 color = "white",show.legend = FALSE)+
-  labs(title = "Histogram of proportion hybrid\nin the first bootstrap",x = "Proportion hybrid (by mom)")+
-  theme(axis.title.y = element_blank(),
-        axis.text.y = element_blank())
-
-plot_count + plot_hist  + plot_annotation(tag_levels = 'A')
-```
-
-## Building a bootstrap distribution
-
-To build a bootstrap distribution, we (not so) simply repeat this process many times, as we did in @fig-bootdist.
-
-
-The code to do this is a bit tricky -- in fact I will show you an R package to make this easier in the next subsection -- so there is no need to carefully follow this code. But here's one way to build up a bootstrap distribution:
-
-
-
-```{r}
-#| eval: false
-boot_dist <- lapply(1:5000,function(i){
-    gc_rils |>
-        select(prop_hybrid)|>
-        slice_sample(replace = TRUE, prop = 1) |>
-        summarize(est_prop_hybrid = mean(prop_hybrid))})|>
-    bind_rows()
-```
-
-```{r}
-#| echo: false
-#| eval: false
-write_csv(boot_dist, file = "data/gc_hyb_prop_boot.csv")
-```
-
-```{r}
-#| echo: false
-#| eval: true
-#| message: false
-#| warning: false
-boot_dist <- read_csv("https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/gc_hyb_prop_boot.csv")
-```
-
-:::aside
-`lapply()` is one of R's ways of just doing the same thing a lot of times.
-:::
-
-**Now that we have the bootstrap distribution we can visualize it!** @fig-boot_dist shows the bootstrap distribution as a histogram. We can see that estimates are centered around our sample mean of 0.15, but that by chance, some bootstrap replicates are as low as 0.07 or as high as 0.25. This spread is the uncertainty we were looking for, made visible. Now we can move from visualizing it to summarizing it with a single number: the standard error.
-
-```{r}
-#| eval: false
-#| code-fold: true
-#| code-summary: "Code for making a histogram of the bootstrap distribution"
-ggplot(boot_dist, aes(x = est_prop_hybrid))+
-  geom_histogram(bins = 50, color = "white")+
-  geom_vline(xintercept = 0.151, color = "red", lty = 2)
-```
-
-```{r}
-#| echo: false
-#| message: false
-#| warning: false
-#| label: fig-boot_dist
-#| fig-cap: "The bootstrap distribution for the mean proportion of hybrids. This histogram was generated by repeatedly resampling from the original data, calculating the mean of each new bootstrap sample, and plotting those means. The resulting distribution is approximately normal and is centered on the mean from the original sample (indicated by the red dashed line at 0.151). The spread of this distribution is a measure of the uncertainty in that original estimate."
-#| fig-alt: "A histogram of the bootstrap distribution of proportion hybrids at GC. The data forms a roughly symmetrical, bell-shaped curve centered at approximately 0.15 on the x-axis. A vertical red dashed line is drawn through the peak of the distribution, marking the point estimate from the original sample."
-boot_dist |>
-  ggplot(aes(x = est_prop_hybrid))+
-  geom_histogram(bins = 50, color= "white")+
-  labs(title = "The bootstrap distribution of proportion hybrids at GC",
-       x = "Mean proportion hybrid (sample estimate)")+
-  theme(axis.title.y = element_blank(),
-        axis.text.y = element_blank())+
-  geom_vline(xintercept = 0.151, color = "red", lty = 2)
-```
-
-### Quantifying uncertainty: The bootstrap standard error
-
-We can simply calculate the bootstrap standard error as the standard deviation of the bootstrap distribution. 
-
-```{r}
-boot_dist |>
-  summarise(se = sd(est_prop_hybrid))
-```
-
-The bootstrap standard error of 0.024 means that the average distance between an estimate from the bootstrap distribution and the actual sample estimate is roughly 0.024.
-
-
-
-
-```{r}
-#| echo: false
-#| eval: false
-# Makes boot_dist_cartoon.gif, the animation that used to be in @fig-bootdist. Not run when the book is built.
-library(patchwork)
-set.seed(12)
-shown <- c(1:10, 15, seq(25, 475, 25), 490, 491:500)                     # the bootstrap samples we show: each one at first, then every 25th
-
-boots <- lapply(1:500, function(i) slice_sample(gc_rils, prop = 1, replace = TRUE))
-estimates <- sapply(boots, function(boot) mean(boot$prop_hybrid))
-original <- mean(gc_rils$prop_hybrid)
-
-draw_boot <- function(i) {
-  this_boot <- ggplot(boots[[i]], aes(x = prop_hybrid, fill = id)) +
-    geom_histogram(breaks = seq(0, 1, length.out = 10), color = "white", linewidth = 0.2, show.legend = FALSE) +
-    true_line(original) +
-    estimate_line(estimates[i]) +
-    annotate("text", x = 0.62, y = 45, label = paste0("Estimated proportion\nhybrid = ", format(round(estimates[i], 3), nsmall = 3)), size = 4.2) +
-    coord_cartesian(ylim = c(0, 74)) +
-    labs(title = paste("Bootstrap sample", i), x = "Proportion hybrid (individual)") +
-    no_y_axis()
-
-  so_far <- ggplot(tibble(estimate = estimates[1:i]), aes(x = estimate)) +
-    geom_histogram(binwidth = 0.005, boundary = 0, color = "white") +
-    true_line(original) +
-    annotate("point", x = estimates[i], y = 0, color = "#2F62B5", size = 3.5) +
-    coord_cartesian(xlim = range(estimates), ylim = c(0, 60)) +
-    labs(title = "Cumulative bootstrap distribution", x = "Mean proportion hybrid (sample estimate)") +
-    no_y_axis()
-
-  this_boot + so_far
-}
-save_animation(draw_boot, frames = shown, seconds = c(rep(0.7, length(shown) - 1), 3.5), height = 3.3,
-               file = "../../figs/stats_foundations/uncertainty/boot_dist_cartoon.gif")
-```
+The [next subsection](#boot_in_r) shows how to do all of this in R.
