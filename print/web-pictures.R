@@ -1,4 +1,4 @@
-# Still versions of the app in chapter 8 and the clickable plots in chapters 15 and 19, drawn in the book's style (see `web-only:` in figures.yml).
+# Still versions of the apps in chapters 8 and 9 and the clickable plots in chapters 15 and 19, drawn in the book's style (see `web-only:` in figures.yml).
 # Each file is made once; delete it from print/pictures/ to draw it again.
 .web_picture <- function(name, width, height, draw) {
   f <- file.path("print/pictures", paste0(name, ".svg"))
@@ -42,4 +42,22 @@
     facet_grid(kind ~ n, scales = "free_y", labeller = labeller(kind = label_parsed, n = function(n) paste("Samples of", n))) +
     scale_x_continuous(limits = c(0, 2.6), breaks = seq(0, 2.5, 0.5), expand = c(0, 0), oob = scales::oob_keep) + scale_y_continuous(breaks = scales::breaks_extended(3), expand = expansion(mult = c(0, 0.08))) +
     labs(x = "Mean petal area in a sample (cm\u00b2)", y = "Samples") + theme_book() + theme(strip.text.y = element_text(angle = 0, margin = margin(l = 6, r = 6)))
+})
+# ch 9: the same for the app in "Confidence Intervals" (assets/sampling/confidence_intervals.html)
+.web_picture("confidence-intervals", 5.35, 4.3, function() {
+  hillside <- utils::read.csv("datasets/sr_census.csv"); set.seed(53)      # close to what we expect in the long run
+  kinds <- list('bold("Both")' = c("X", "P"), 'bolditalic("xantiana")' = "X", 'bolditalic("parviflora")' = "P"); sizes <- c(10, 30, 90)
+  setting <- function(kind, n) {
+    area <- hillside$petal_area[hillside$subspecies %in% kinds[[kind]]]; ends <- replicate(100, { one <- sample(area, n); stats::quantile(colMeans(matrix(sample(one, 1000 * n, replace = TRUE), n)), c(0.025, 0.975)) })
+    d <- data.frame(kind = sprintf("atop(%s, \"SD %.2f\")", kind, stats::sd(area)), n = n, sample = 1:100, low = ends[1, ], high = ends[2, ], parameter = mean(area)); d$caught <- d$low <= d$parameter & d$parameter <= d$high
+    d$said <- sprintf("%d caught it, width %.2f", sum(d$caught), mean(d$high - d$low)); d
+  }
+  d <- do.call(rbind, lapply(names(kinds), function(kind) do.call(rbind, lapply(sizes, function(n) setting(kind, n))))); d$kind <- factor(d$kind, unique(d$kind)); one <- d[d$sample == 1, ]
+  ggplot(d, aes(y = sample)) + geom_segment(aes(x = low, xend = high, yend = sample, colour = caught, linewidth = caught)) +
+    geom_segment(aes(x = parameter, xend = parameter, y = 0, yend = 102), one, colour = "#C03A3A", linetype = "42", linewidth = 0.5) +
+    geom_text(aes(1.3, 111, label = said), one, size = 2.75, family = BOOK_FONT) +
+    facet_grid(kind ~ n, labeller = labeller(kind = label_parsed, n = function(n) paste("Samples of", n))) +
+    scale_colour_manual(values = c("TRUE" = "#2F62B5", "FALSE" = "black"), guide = "none") + scale_linewidth_manual(values = c("TRUE" = 0.2, "FALSE" = 0.5), guide = "none") +
+    scale_x_continuous(limits = c(0, 2.6), breaks = seq(0, 2.5, 0.5), expand = c(0, 0)) + scale_y_continuous(breaks = NULL, limits = c(0, 121), expand = c(0, 0)) +
+    labs(x = "Mean petal area (cm\u00b2)", y = "100 samples") + theme_book() + theme(strip.text.y = element_text(angle = 0, margin = margin(l = 6, r = 6)))
 })

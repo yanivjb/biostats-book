@@ -299,7 +299,7 @@ range_shift_boot_summary <-  range_shift                  |>
 
 ## Interpreting Confidence Intervals
 
-We have already [considered the interpretation of confidence intervals](#ci). But it is worth revisiting, because the confidence interval is a weird concept. If we repeatedly sampled from a population and built a $1-\alpha$ confidence interval from each sample, then about $1-\alpha$ of those intervals would contain the true mean. Feel free to revisit the [confidence interval webapp](https://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm) from before.
+We have already [considered the interpretation of confidence intervals](#ci). But it is worth revisiting, because the confidence interval is a weird concept. If we repeatedly sampled from a population and built a $1-\alpha$ confidence interval from each sample, then about $1-\alpha$ of those intervals would contain the true mean. Feel free to revisit the [confidence interval app](#explore_ci) from before.
 
 The tricky thing is that we don't have a population, we have a sample, so we do not know the probability that a confidence interval contains the true parameter value. In fact, in a frequentist perspective (which we take on for most of this book), the question "*What is the probability that a confidence interval contains the true parameter*" is somewhat incoherent and cannot be answered. **The true parameter is either inside or outside the confidence interval—there is no probability about it.**
 

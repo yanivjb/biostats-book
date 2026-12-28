@@ -1,7 +1,14 @@
 ## 9.3 Confidence Intervals  {.unnumbered #ci}
 
 
-
+---
+format: html
+include-after-body:
+  - ../../assets/sampling/take_samples.html
+  - ../../assets/sampling/confidence_intervals.html
+resources:
+  - ../../assets/sampling/petals.webp
+---
 
 
 
@@ -68,16 +75,34 @@ Confidence intervals can be tricky to interpret and explain. I think about a con
 
 ---
 
-**The [webapp](https://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm) from @whitlock2020** helps make this idea of a confidence interval more concrete. Here they produce a sample of size $n$ from a population with a true mean of $\mu$,  and population standard deviation of $\sigma$.  Play with this app to see how these variables change our expected confidence intervals.
+### Explore Confidence Intervals {#explore_ci}
 
+**The app below helps make this idea of a confidence interval more concrete.** Here we take a sample of size $n$ from our hillside, where we know the true mean petal area (the <span style="color:#C03A3A">parameter</span>). We then bootstrap this sample, and the middle 95% of the bootstrap distribution is our <span style="color:#2F62B5">95% confidence interval</span>. Play with this app to see how the variability and the sample size change our expected confidence intervals. It's probably best to first take a small handful of samples, one at a time, and then 100 more.
 
 ```{r}
-#| fig-cap: 'Webapp from Whitlock and Schluter (2020) showing the distribution of confidence intervals. Find it on [their website](https://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm).'
-#| label: fig-webapp
-#| echo: FALSE
-#| out-width: "100%"
-include_app("https://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm")
-```  
+#| echo: false
+#| results: asis
+# All plants of our made-up census, for the app: the petal area (in 0.01 square cm) and the subspecies of each
+hillside <- read_csv("../../datasets/sr_census.csv", show_col_types = FALSE)
+cat('<script type="application/json" id="hillside-plants">"',
+    paste(sprintf("%03.0f%s", 100 * hillside$petal_area, hillside$subspecies), collapse = ""),
+    '"</script>', sep = "")
+```
+
+::: {.column-page-right}
+```{=html}
+<div class="with-intervals" id="take-samples"></div>
+```
+:::
+
+::: {.callout-tip collapse="true"}
+## Check your understanding... Did you notice...
+
+... that the confidence intervals get narrower with a bigger sample, and when we sample only one (less variable) subspecies? But whatever we pick, about 95 of 100 intervals catch the parameter. A small sample gives us a more uncertain estimate, and a wider net to make up for that. (With only ten plants it is closer to 90 of 100, because the bootstrap [does not work so well for small samples](#boot_gotchas).)
+
+:::
+
+This app is based on [a webapp](https://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm) from @whitlock2020, which uses math rather than the bootstrap.
 
 ---
 

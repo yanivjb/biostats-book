@@ -1,0 +1,122 @@
+<!-- Section 9.3, "Confidence Intervals": take samples from our hillside, bootstrap each of them to get a 95% confidence interval, and see how many of these intervals catch the parameter.
+     This has the plot and the words of the app. Everything else (what you can pick, the sampling, the sheet of petals, and the boxes to type in) is in take_samples.html.
+     The idea is from a web app by Whitlock and Schluter: https://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm
+     In print, a picture of all nine settings takes its place (`web-only:` in print/figures.yml) -->
+<style>
+/* From top to bottom: room for the names of the lines, the bootstrap distribution of the newest sample, its confidence interval, what all samples so far tell us, and their intervals */
+.hist { --down: -24px; display: grid; grid-template-rows: 74px minmax(90px, 5fr) 37px auto minmax(130px, 8fr); }
+.hist > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .hist path { vector-effect: non-scaling-stroke; }
+.boots { grid-row: 2 / 3; } .boots path { stroke: #8a8a8a; stroke-width: .8px; } .boots .middle, .boots .ends { fill: #cbd8ed; } .boots .ends { transition: fill .3s; } .cut .boots .ends { fill: #7d7d7d; }
+.side.up { grid-row: 2 / 3; font-size: 14px; } .side.up::first-letter { text-transform: uppercase; } .side.net-name { grid-row: 3 / 4; left: auto; right: 100%; margin-right: 6px; transform: translateY(-50%); font-size: 14px; white-space: nowrap; } .side.down { grid-row: 5 / 6; }
+.how-many { position: absolute; top: 4px; right: 10px; line-height: 16px; } .right .how-many { right: auto; left: 10px; }
+.hist .blue.line { grid-row: 1 / 4; bottom: 19px; } .blue.name strong { display: block; }
+
+.net { grid-row: 3 / 4; position: absolute; inset: 0; color: var(--blue); } .net.missed { color: var(--ink); }
+.net i, .falling { position: absolute; top: 18px; border-top: 2.5px solid; transition: none; } .net i::before, .net i::after, .falling::before, .falling::after { content: ''; position: absolute; top: -7.5px; left: 0; height: 12px; border-left: 2.5px solid; } .net i::after, .falling::after { left: auto; right: 0; }
+.net b { position: absolute; top: -6px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: currentColor; } .net span { position: absolute; z-index: 1; top: 8px; padding-inline: 3px; margin-inline: 5px; white-space: nowrap; font-weight: 600; background: #fff; }
+.hist .falling { z-index: 2; color: var(--blue); } .hist .falling.missed { color: var(--ink); }
+.hist:not(.cut) .net { visibility: hidden; }
+
+.so-far { grid-row: 4; z-index: 1; position: relative; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 5px 10px 6px; line-height: 19px; white-space: nowrap; background: #fff; border-block: 1px solid var(--grid); } .so-far > :nth-child(even) { text-align: right; } .so-many { font-size: 16px; }
+.so-far i { display: inline-block; width: 18px; margin-right: 6px; vertical-align: 4px; border-top: 1.6px solid; } .so-far .caught { color: var(--blue); } .so-far .missed i { border-width: 3px; vertical-align: 3px; }
+.pile { grid-row: 5 / 6; } .pile path { fill: none; stroke: var(--blue); stroke-width: var(--thick); } .pile .dots { stroke-width: var(--dot); stroke-linecap: round; } .pile .missed { stroke: var(--ink); stroke-width: calc(var(--thick) + 1.2px); } .pile .missed.dots { stroke-width: calc(var(--dot) + 1px); }
+
+@container take-samples (min-width: 640px) { .hist { min-height: 440px; } }
+@container take-samples (max-width: 639.9px) { .hist { height: 430px; } }
+@container take-samples (max-width: 479.9px) {                             /* a phone: the buttons, the sheet and the plot fit on the screen */
+  .hist { height: 392px; } #take-samples .sheet { min-height: 162px; } .petals.n10 { --cm: 20; } .petals.n30 { --cm: 14; } .side.up span { display: none; }
+}
+@container hist (max-width: 370px) { .how-many span, .so-far .the { display: none; } }
+@container hist (max-width: 265px) { .so-far { font-size: 13px; column-gap: 0; } .so-many { font-size: 14px; } .so-far i, .right .how-many { display: none; } }
+</style>
+<script>
+if (!window.takeSamples) document.write('This is only a piece of section 9.3 (book_sections/uncertainty/ci.html). Open that page to see the app.');
+window.takeSamples?.({
+  saved: 'confidence-intervals',
+  who: 'Variability &amp; mean', notes: ['most variable', 'greatest mean', 'least variable, smallest mean'],
+  turn: ['take a bunch of samples and type the mean width of the confidence intervals in this table.', 'Mean width of the confidence intervals'],
+  thoughts: ['What happens to the width of the confidence intervals as you go from left (smaller sample) to right (bigger sample)? And from more variable (both subspecies) to less variable (one subspecies)?',
+             'About how many of 100 intervals catch the parameter? Does this change as you change the sample size or the variability?'],
+  axis: 'Mean petal area (cm\u00b2)',
+  plot: `
+      <svg class="boots" viewBox="0 0 2.2 1" preserveAspectRatio="none"><path class="ends"/><path class="middle"/></svg><span class="how-many"><strong>1000</strong> <span>bootstrap </span>replicates</span>
+      <div class="net"><i><b></b></i><span></span></div>
+      <div class="so-far"><strong class="so-many"></strong><span>Mean width <strong class="width"></strong></span><span class="caught"><i></i><strong></strong> caught <span class="the">the parameter </span><span class="share"></span></span><span class="missed"><i></i><strong></strong> missed<span class="the"> it</span></span></div>
+      <svg class="pile" viewBox="0 0 2.2 1" preserveAspectRatio="none"><path class="caught"/><path class="caught dots"/><path class="missed"/><path class="missed dots"/></svg>
+      <span class="side up"><span>bootstrap </span>replicates</span><span class="side net-name">95% CI</span><span class="side down">Samples</span>`
+}, ({ find, hist, at, two, three, mean, sd, wait }) => {
+  // ---- The settings: change these first ----
+  const REPLICATES = 1000, LEVEL = .95;                                   // how many bootstrap replicates of each sample we make, and the confidence level
+  const ENOUGH = 30;                                                      // how many samples we need before we show how many percent of them caught the parameter
+  const SHOWN = 100, FEW = 12;                                            // how many intervals fit in the plot (when there are more, we see the newest ones), and how many before we have to move them closer together
+
+  // ---- Bootstrapping ----
+  function bootstrap(one) {                                               // the mean of every replicate, and the ends of the interval, as quantile() in R finds them
+    const areas = one.plants.map(plant => plant.area), n = areas.length;
+    one.boots = Float64Array.from({ length: REPLICATES }, () => { let sum = 0; for (let i = 0; i < n; i++) sum += areas[Math.floor(Math.random() * n)]; return sum / n; });
+    const sorted = one.boots.slice().sort(), quantile = p => { const h = (REPLICATES - 1) * p, i = Math.floor(h); return sorted[i] + (h - i) * ((sorted[i + 1] ?? sorted[i]) - sorted[i]); };
+    one.low = quantile((1 - LEVEL) / 2); one.high = quantile((1 + LEVEL) / 2);
+  }
+  const ends = one => { if (!one.boots) bootstrap(one); return one; };
+  const caught = (one, parameter) => ends(one).low <= parameter && parameter <= one.high;
+  const digits = (one, parameter, kind) => kind === 'P' || caught(one, parameter) !== (+two(one.low) <= +two(parameter) && +two(parameter) <= +two(one.high)) ? three : two;      // three if we need them to see if it caught the parameter
+
+  // ---- The bootstrap distribution of the sample on the sheet. The highest bar always fills the plot ----
+  function distribute(one, many = REPLICATES) {
+    const { boots, low, high } = ends(one), bin = Math.max(.01, sd([...boots]) / Math.min(3, Math.sqrt(one.plants.length) / 2)), counts = new Map(), all = new Map(), bar = v => Math.floor(v / bin);
+    boots.forEach((v, i) => { const b = bar(v); all.set(b, (all.get(b) || 0) + 1); if (i < many) counts.set(b, (counts.get(b) || 0) + 1); });
+    const most = Math.max(...all.values()), piece = (from, to, h) => to > from ? `M${from} 1V${1 - h}H${to}V1Z` : ''; let middle = '', tails = '';
+    for (const [b, count] of counts) { const from = b * bin, to = from + bin, h = count / most; middle += piece(Math.max(from, low), Math.min(to, high), h); tails += piece(from, Math.min(to, low), h) + piece(Math.max(from, high), to, h); }
+    find('.boots .middle').setAttribute('d', middle); find('.boots .ends').setAttribute('d', tails);
+  }
+  function net(one, parameter, kind) {                                    // its interval
+    const say = digits(one, parameter, kind), said = find('.net span'); find('.net').classList.toggle('missed', !caught(one, parameter));
+    Object.assign(find('.net i').style, { left: at(one.low), width: at(one.high - one.low) }); find('.net b').style.left = `${100 * (one.mean - one.low) / (one.high - one.low)}%`;
+    said.textContent = `${say(one.low)} to ${say(one.high)}`; const needs = said.offsetWidth + 14, share = area => parseFloat(at(area)) / 100 * hist.clientWidth, before = share(one.low) > needs && (one.high < parameter || hist.clientWidth - share(one.high) < needs);
+    Object.assign(said.style, before ? { left: 'auto', right: `calc(100% - ${at(one.low)})` } : { left: at(one.high), right: 'auto' });      // away from the red line, if there is room
+    find('.red.name strong').textContent = say(parameter); find('.blue.name strong').textContent = say(one.mean);
+  }
+
+  // ---- The intervals of all samples, the newest on top ----
+  const rowsFor = count => Math.min(SHOWN, Math.max(FEW, count));
+  function pile(samples, parameter, rows = rowsFor(samples.length)) {
+    const paths = { caught: '', missed: '' }, dots = { caught: '', missed: '' }, high = find('.pile').clientHeight / rows;
+    samples.slice(-rows).forEach((one, i) => { const y = 1 - (i + .5) / rows, which = caught(one, parameter) ? 'caught' : 'missed'; paths[which] += `M${one.low} ${y}H${one.high}`; dots[which] += `M${one.mean} ${y}h.00001`; });
+    for (const which of ['caught', 'missed']) { find(`.pile .${which}`).setAttribute('d', paths[which]); find(`.pile .${which}.dots`).setAttribute('d', high > 5 ? dots[which] : ''); }
+    find('.pile').style.setProperty('--thick', `${Math.min(2.2, Math.max(1.1, high * .5))}px`); find('.pile').style.setProperty('--dot', `${Math.min(7, high * .7)}px`);
+  }
+  const summary = (samples, parameter) => ({ hits: samples.filter(one => caught(one, parameter)).length, width: mean(samples.map(one => one.high - one.low)) });
+  function sumUp(samples, parameter) {
+    const { hits, width } = summary(samples, parameter), count = samples.length;
+    find('.so-many').textContent = `${count} sample${count === 1 ? '' : 's'}`; find('.width').textContent = count ? three(width) : ''; find('.so-far .caught strong').textContent = hits; find('.so-far .missed strong').textContent = count - hits; find('.share').textContent = count < ENOUGH ? '' : `(${Math.round(100 * hits / count)}%)`;
+  }
+
+  let copy;
+  async function fall(one, count, parameter, time) {                      // the interval drops onto the others
+    const line = find('.net i'), rows = rowsFor(count), from = line.getBoundingClientRect(), home = hist.getBoundingClientRect(), room = find('.pile').getBoundingClientRect();
+    copy = document.createElement('i'); copy.className = `falling${caught(one, parameter) ? '' : ' missed'}`; hist.append(copy); Object.assign(copy.style, { left: line.style.left, width: line.style.width, top: `${from.top - home.top - hist.clientTop}px` });
+    const down = room.bottom - (Math.min(count, rows) - .5) * room.height / rows - from.top - 1;
+    copy.animate([{}, { transform: `translateY(${down}px)` }], { duration: time, easing: 'cubic-bezier(.5, 0, .9, .6)', fill: 'forwards' }); await wait(time);
+  }
+
+  return {
+    time: 3600,
+    clear(samples, { parameter, kind }) { copy?.remove(); hist.classList.remove('cut'); find('.boots .middle').setAttribute('d', ''); find('.boots .ends').setAttribute('d', ''); pile(samples, parameter); sumUp(samples, parameter); find('.red.name strong').textContent = (kind === 'P' ? three : two)(parameter); },
+    look(one, earlier, { parameter, kind }) { earlier.forEach(old => { if (old.boots) old.boots = []; }); distribute(one); net(one, parameter, kind); hist.classList.add('cut'); this.earlier = earlier; this.parameter = parameter; },
+    async slowly(one, time, late) {                                       // first its petals, then more and more replicates, then we cut off the ends, and then the interval falls
+      const { earlier, parameter } = this, whole = time === this.time; hist.classList.remove('cut'); distribute(one, 0);
+      if (whole) { await wait(1000); if (late()) return; time -= 1000; } hist.classList.add('estimated');
+      const start = performance.now(), grows = time * .4;
+      for (let t = 0; t < 1;) { await new Promise(requestAnimationFrame); if (late()) return; t = Math.min(1, (performance.now() - start) / grows); distribute(one, Math.round(REPLICATES * t * t)); }
+      hist.classList.add('cut'); await wait(time * .36); if (late()) return;
+      pile(earlier, parameter, rowsFor(earlier.length + 1)); await fall(one, earlier.length + 1, parameter, time * .24); if (!late()) copy.remove();
+    },
+    add(samples, { parameter }) { pile(samples, parameter); sumUp(samples, parameter); },
+    words(samples, { n, parameter, kind }) {
+      const one = samples.at(-1), { hits, width } = summary(samples, parameter), say = digits(one, parameter, kind), count = samples.length;
+      return `Sample ${count}, ${n} plants: mean ${say(one.mean)}, standard deviation ${two(one.sd)}. Its 95% confidence interval, from ${say(one.low)} to ${say(one.high)}, ${caught(one, parameter) ? 'caught' : 'missed'} the parameter, ${say(parameter)}.`
+        + (count === 1 ? '' : ` From ${count} samples so far: ${hits} intervals caught the parameter, ${count - hits} missed it, and their mean width is ${three(width)}.`);
+    }
+  };
+});
+</script>
