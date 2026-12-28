@@ -5,10 +5,6 @@
 format: html
 resources:
   - ../../assets/sampling/petals.webp
-  - ../../assets/sampling/hillside.jpg
-  - ../../assets/sampling/pencil.woff2
-  - ../../assets/sampling/plants_X.webp
-  - ../../assets/sampling/plants_P.webp
 ---
 
 
@@ -62,7 +58,7 @@ We cannot eliminate [sampling error](#sampling_error), but we can do things to d
   
 
 
-**Use the app below to visualize sampling error as the difference between <span style="color:#2F62B5">estimates  from our samples</span>, and  the true <span style="color:#C03A3A">parameter from a population</span>.** Again, we want to know the mean petal area of the plants on our hillside. To explore how sample size ($n$)  influences the extent of sampling error, change it from 10 to 30 or 90 plants and compare the difference between estimates and the parameter. To explore how the standard deviation influences the extent of sampling error, sample only *xantiana* or only *parviflora*, rather than both subspecies. It's probably best to look at a small handful of samples each time.  
+**Use the app below to visualize sampling error as the difference between <span style="color:#2F62B5">estimates  from our samples</span>, and  the true <span style="color:#C03A3A">parameter from a population</span>.** Again, we want to know the mean petal area of the plants on our hillside. To explore how sample size ($n$)  influences the extent of sampling error, change it from 10 to 30 or 90 plants and compare the difference between estimates and the parameter. To explore how the standard deviation influences the extent of sampling error, sample only *xantiana* or only *parviflora*, rather than both subspecies. It's probably best to first take a small handful of samples, one at a time, and then 100 more.  
 
 <style>
 /* the app sits in the text like a figure */
@@ -73,17 +69,25 @@ body.quarto-dark main .shinylive-wrapper { padding: 14px; background: #fff; }
 ```{shinylive-r}
 #| column: page-right
 #| standalone: true
-#| viewerHeight: 640
+#| viewerHeight: 760
 {{< include ../../assets/sampling/minimizing_sampling_error/app.R >}}
 
 ## file: style.css
 {{< include ../../assets/sampling/minimizing_sampling_error/style.css >}}
 
+## file: draw.js
+{{< include ../../assets/sampling/minimizing_sampling_error/draw.js >}}
+
 ## file: plants.csv
 {{< include ../../assets/sampling/minimizing_sampling_error/plants.csv >}}
 ```
 
-Notice that as the sample size increases the standard error decreases, but the standard deviation in our sample hardly changes. When we sample only one subspecies, both of them decrease. However, sampling only one subspecies also changes the parameter -- the mean petal area of *xantiana* is not the mean petal area of all plants on our hillside. So this only helps if *xantiana* is what we want to know about.
+::: {.callout-tip collapse="true"}
+## What did you notice? (click to expand)
+
+As the sample size increases the standard error decreases, but the standard deviation in our sample hardly changes. When we sample only one subspecies, both of them decrease. However, sampling only one subspecies also changes the parameter -- the mean petal area of *xantiana* is not the mean petal area of all plants on our hillside. So this only helps if *xantiana* is what we want to know about.
+
+:::
 
 
 
