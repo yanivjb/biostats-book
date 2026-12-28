@@ -9,6 +9,7 @@ enough <- 30                # how many samples we need before we show the standa
 # Every plant on the hillside: our census from 8.1 (subspecies and petal area)
 hillside <- read.csv("plants.csv")
 kinds <- c(both = "both", xantiana = "X", parviflora = "P")
+names_of <- list(both = "Both", X = HTML("Only <em>xantiana</em>"), P = HTML("Only <em>parviflora</em>"))
 
 server <- function(input, output, session) {
   means <- sds <- list()    # the mean and sd of every sample so far, for each of the nine combinations
@@ -32,6 +33,7 @@ server <- function(input, output, session) {
     # draw.js shows the new samples, one after the other
     session$sendCustomMessage("samples", list(
       combination = combination, n = n, parameter = mean(plants$petal_area),
+      title = paste0(if (input$who == "both") "Both subspecies" else names_of[[input$who]], ", <em>n</em> = ", n),
       so_far = as.list(head(means[[combination]], earlier)), before = if (earlier > 0) after(earlier),
       new = lapply(seq_along(samples), \(i) {
         sample <- samples[[i]]; k <- earlier + i
@@ -46,7 +48,6 @@ server <- function(input, output, session) {
   observeEvent(input$many, take_samples(many))
 }
 
-names_of <- list(both = "Both", X = HTML("Only <em>xantiana</em>"), P = HTML("Only <em>parviflora</em>"))
 ui <- bootstrapPage(
   tags$head(tags$link(rel = "stylesheet", href = "https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap")),
   includeCSS("style.css"),
@@ -58,8 +59,9 @@ ui <- bootstrapPage(
       div(class = "sheet", `aria-hidden` = "true")
     ),
     div(class = "picture", `aria-hidden` = "true",
+      div(class = "title"),
       div(class = "hist", span(class = "side", "Samples"),
-        div(class = "so-far", strong(class = "title"), span("Mean of means", strong()), span("Mean of sds", strong())),
+        div(class = "so-far", strong(class = "so-many"), span("Mean of means", strong()), span("Mean of sds", strong())),
         tags$i(class = "red line"), span(class = "red name", "parameter", strong()),
         tags$i(class = "blue line"), span(class = "blue name", HTML("estimate<sub><em>i</em></sub>"), strong()),
         tags$i(class = "arrow"), span(class = "se", "standard error", strong())

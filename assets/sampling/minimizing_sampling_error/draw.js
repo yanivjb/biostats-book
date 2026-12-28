@@ -31,7 +31,7 @@
     bars.forEach((bar, b) => { bar.style.height = `${counts[b] * block}%`; bar.style.setProperty('--blocks', counts[b]); });
     blocks.classList.toggle('many', most > 40);                          // then the blocks are too thin to tell them apart
     find('.counts').innerHTML = Array.from({ length: Math.floor(most / step) + 1 }, (_, i) => `<div style="bottom:${i * step * block}%"><span>${i * step}</span></div>`).join('');
-    find('.title').textContent = `${estimates.length} sample${estimates.length === 1 ? '' : 's'}`;
+    find('.so-many').textContent = `${estimates.length} sample${estimates.length === 1 ? '' : 's'}`;
     if (marked) Object.assign(newest.style, { left: at((marked.bar - .5) * BIN), bottom: `${marked.below * block}%`, height: `${block}%` });
   }
   function mark(mean, earlier, parameter) {                              // the estimate from the sample on the sheet
@@ -59,10 +59,10 @@
     return wait(time);
   }
 
-  async function show({ combination, n, parameter, so_far, before, new: samples }) {
+  async function show({ combination, title, n, parameter, so_far, before, new: samples }) {
     const mine = ++turn, estimates = [...so_far], alone = samples.length === 1; let looked = -Infinity;
     copy?.remove(); marked = null; pile(estimates); sum_up(before); hist.classList.remove('estimated');
-    hist.style.setProperty('--parameter', at(parameter)); hist.classList.toggle('right', parameter > WIDEST / 2); find('.red.name strong').textContent = two(parameter); find('.axis .n').textContent = n;
+    hist.style.setProperty('--parameter', at(parameter)); hist.classList.toggle('right', parameter > WIDEST / 2); find('.red.name strong').textContent = two(parameter); find('.axis .n').textContent = n; find('.title').innerHTML = title;
     app.querySelectorAll('[data-cell]').forEach(cell => cell.classList.toggle('now', cell.dataset.cell === combination));
 
     for (const [i, sample] of samples.entries()) {
