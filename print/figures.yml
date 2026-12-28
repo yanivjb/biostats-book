@@ -108,7 +108,7 @@ web-only:
     picture: print/pictures/confidence-intervals.svg
     width: 5.35in
     float: true
-    caption: '**95% confidence intervals for mean petal area,** from 100 random samples of 10, 30, or 90 plants, from both subspecies or only one of them. Intervals that caught the parameter (red) are in blue, and those that missed it are in black. Width is the mean width of the 100 intervals, and SD is the standard deviation of petal area.'
+    caption: '**95% confidence intervals for mean petal area,** from 100 random samples of 10 or 90 plants, from both subspecies or only *xantiana*. Intervals that caught the parameter (red) are in blue, and those that missed it are in black. Width is the mean width of the 100 intervals, and SD is the standard deviation of petal area.'
   - find: 'id="take-samples"'
     name: app-sampling-error
     to: 'book_sections/sampling/minimizing_sampling_error.html#minimizing_sampling_error'

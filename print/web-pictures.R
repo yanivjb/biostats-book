@@ -43,10 +43,10 @@
     scale_x_continuous(limits = c(0, 2.6), breaks = seq(0, 2.5, 0.5), expand = c(0, 0), oob = scales::oob_keep) + scale_y_continuous(breaks = scales::breaks_extended(3), expand = expansion(mult = c(0, 0.08))) +
     labs(x = "Mean petal area in a sample (cm\u00b2)", y = "Samples") + theme_book() + theme(strip.text.y = element_text(angle = 0, margin = margin(l = 6, r = 6)))
 })
-# ch 9: the same for the app in "Confidence Intervals" (assets/sampling/confidence_intervals.html)
-.web_picture("confidence-intervals", 5.35, 4.3, function() {
-  hillside <- utils::read.csv("datasets/sr_census.csv"); set.seed(53)      # close to what we expect in the long run
-  kinds <- list('bold("Both")' = c("X", "P"), 'bolditalic("xantiana")' = "X", 'bolditalic("parviflora")' = "P"); sizes <- c(10, 30, 90)
+# ch 9: the same for each of the four settings of the app in "Confidence Intervals" (assets/sampling/confidence_intervals.html)
+.web_picture("confidence-intervals", 5.35, 3.2, function() {
+  hillside <- utils::read.csv("datasets/sr_census.csv"); set.seed(239)      # close to what we expect in the long run
+  kinds <- list('bold("Both")' = c("X", "P"), 'bolditalic("xantiana")' = "X"); sizes <- c(10, 90)
   setting <- function(kind, n) {
     area <- hillside$petal_area[hillside$subspecies %in% kinds[[kind]]]; ends <- replicate(100, { one <- sample(area, n); stats::quantile(colMeans(matrix(sample(one, 1000 * n, replace = TRUE), n)), c(0.025, 0.975)) })
     d <- data.frame(kind = sprintf("atop(%s, \"SD %.2f\")", kind, stats::sd(area)), n = n, sample = 1:100, low = ends[1, ], high = ends[2, ], parameter = mean(area)); d$caught <- d$low <= d$parameter & d$parameter <= d$high

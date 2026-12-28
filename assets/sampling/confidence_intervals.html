@@ -2,7 +2,7 @@
      For every box we take 1,000 samples from our hillside, and bootstrap each of them to get a 95% confidence interval. This has the screens, the plot, and the words of the app.
      The sampling, the sheet of petals, and the frame of the plot are in take_samples.html. The answers that students see in the end are in the chapter (::: {.app-answers} in ci.qmd).
      The idea is from a web app by Whitlock and Schluter: https://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm
-     In print, a picture of all nine settings takes its place (`web-only:` in print/figures.yml) -->
+     In print, a picture of all four settings takes its place (`web-only:` in print/figures.yml) -->
 <style>
 /* ---- The three screens. We see one at a time ---- */
 #take-samples { container-name: intervals; --side: 20px; padding-bottom: 0; overflow-anchor: none; } #take-samples, #take-samples + .after-app { scroll-margin-top: 1rem; }        /* (its own name, so that it doesn't get the layouts of 8.3 in take_samples.html) */
@@ -32,7 +32,7 @@
 /* ---- The boxes ---- */
 #take-samples .cells p { margin-bottom: 2px; font-size: 15px; } #take-samples .cells table { font-size: 14px; } #take-samples .cells table tr > * { padding: 2px 0 2px 4px; } #take-samples .cells table tr > :first-child { width: 92px; line-height: 15px; }
 #take-samples .cells small { display: block; font-size: 12.5px; color: var(--soft); }
-#take-samples td button { display: block; box-sizing: border-box; width: 100%; height: 31px; padding: 0; font: 400 15px/1 var(--book-ui); color: var(--ink); border-color: var(--box); } #take-samples td button:hover { color: var(--ink); background: #fff; border-color: var(--green); } #take-samples td button.now { background: #d3e2ba; border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+#take-samples td button { display: block; box-sizing: border-box; width: 100%; height: 34px; padding: 0; font: 400 15px/1 var(--book-ui); color: var(--ink); border-color: var(--box); } #take-samples td button:hover { color: var(--ink); background: #fff; border-color: var(--green); } #take-samples td button.now { background: #d3e2ba; border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
 #take-samples td button.lit { position: relative; font-size: 14px; font-weight: 600; color: #fff; background: var(--green); border-color: var(--green); } #take-samples td button.lit:hover { background: #2b4708; }             /* the next one to click */
 @keyframes filled { from { background: #a5c47c; } } @media (prefers-reduced-motion: no-preference) { #take-samples td button.now:not(:empty) { animation: filled 1.3s ease-out; } }
 
@@ -40,7 +40,7 @@
 #take-samples .all { grid: 'lead lead' auto 'widths title' auto 'widths hist' auto 'shares hist' auto 'sheet hist' 1fr 'sheet axis' auto / 240px minmax(0, 1fr); column-gap: 14px; } #take-samples .all::before { content: none; }
 #take-samples .lead { grid-area: lead; display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; margin-bottom: 9px; }
 #take-samples .title { min-height: 23px; } #take-samples .widths { grid-area: widths; } #take-samples .all .shares { grid-area: shares; margin-top: 10px; }
-#take-samples .sheet { min-height: 0; margin-top: 12px; padding: 5px 9px; font-size: 14px; } .petals.n10 { --cm: 20.5; } .petals.n30 { --cm: 13; grid-template-columns: repeat(10, 1fr); font-size: 0; } .petals.n90 { --cm: 9.6; }
+#take-samples .sheet { min-height: 0; margin-top: 12px; padding: 5px 9px; font-size: 14px; } .petals.n10 { --cm: 20.5; } .petals.n90 { --cm: 9.6; }
 #take-samples:not(.begun) :is(.title, .sheet, .hist, .axis) { visibility: hidden; }          /* (or they look like big boxes to click) */
 
 /* The plot, from top to bottom: room for the names of the lines, the bootstrap distribution of the newest sample, its confidence interval, what all samples so far tell us, and their intervals */
@@ -53,7 +53,7 @@
 
 .net { grid-row: 3 / 4; position: absolute; inset: 0; color: var(--blue); } .net.missed { color: var(--ink); }
 .net i, .falling, .one-net i { position: absolute; top: 18px; border-top: 2.5px solid; transition: none; } :is(.net i, .falling, .one-net i)::before, :is(.net i, .falling, .one-net i)::after { content: ''; position: absolute; top: -7.5px; left: 0; height: 12px; border-left: 2.5px solid; } :is(.net i, .falling, .one-net i)::after { left: auto; right: 0; }
-.net b, .one-net b { --wide: 9px; position: absolute; top: calc(-1.5px - var(--wide) / 2); width: var(--wide); height: var(--wide); margin-left: calc(var(--wide) / -2); border-radius: 50%; background: currentColor; } .net span { position: absolute; z-index: 1; top: 8px; padding-inline: 3px; margin-inline: 5px; white-space: nowrap; font-weight: 600; background: #fff; }
+.net b, .one-net b { position: absolute; top: -6px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: currentColor; } .net span { position: absolute; z-index: 1; top: 8px; padding-inline: 3px; margin-inline: 5px; white-space: nowrap; font-weight: 600; background: #fff; }
 .hist .falling { z-index: 2; color: var(--blue); } .hist .falling.missed { color: var(--ink); }
 .hist:not(.cut) .net { visibility: hidden; }
 
@@ -74,19 +74,19 @@
 #take-samples.told .chance label:last-child span { background: var(--correct_alpha); border-color: var(--correct); box-shadow: none; } #take-samples.told .chance label:not(:last-child) input:checked + span { background: var(--incorrect_alpha); border-color: var(--incorrect); box-shadow: none; }       /* as in the other questions of the book (webex.css) */
 
 /* ---- More room, and less ---- */
-@container intervals (min-width: 700px) { #take-samples .all { grid-template-columns: 262px minmax(0, 1fr); } #take-samples .guesses { grid-template-columns: 172px 1fr 1fr; } .petals.n30 { --cm: 14.5; } .petals.n90 { --cm: 10.5; } }
+@container intervals (min-width: 700px) { #take-samples .all { grid-template-columns: 262px minmax(0, 1fr); } #take-samples .guesses { grid-template-columns: 172px 1fr 1fr; } .petals.n90 { --cm: 10.5; } }
 @container intervals (max-width: 569.9px) {                                 /* the tables side by side, and the sheet next to the plot */
   #take-samples .all { grid: 'lead lead lead' auto 'widths widths shares' auto 'sheet title title' auto 'sheet hist hist' auto 'sheet axis axis' auto / 130px calc(50% - 151px) 1fr; } #take-samples .all .shares { margin-top: 0; } #take-samples .title { margin-top: 12px; } .hist { height: 360px; grid-template-rows: 74px minmax(80px, 5fr) 37px auto minmax(95px, 6fr); }
-  #take-samples .sheet { padding-inline: 7px; font-size: 13px; } #take-samples .sheet p { display: block; } #take-samples .found { justify-content: space-between; gap: 0; } .petals.n10 { grid-template-columns: 1fr 1fr; } .petals.n30 { grid-template-columns: repeat(4, 1fr); } .petals.n90 { grid-template-columns: repeat(7, 1fr); }
+  #take-samples .sheet { padding-inline: 7px; font-size: 13px; } #take-samples .sheet p { display: block; } #take-samples .found { justify-content: space-between; gap: 0; } .petals.n10 { grid-template-columns: 1fr 1fr; } .petals.n90 { grid-template-columns: repeat(7, 1fr); }
   #take-samples .cells table tr > :first-child { width: 84px; } #take-samples .guesses { grid-template-columns: 96px 1fr 1fr; column-gap: 14px; } #take-samples .lead .big { font-size: 16px; }
 }
 @container intervals (max-width: 439.9px) {                                 /* a phone: the names of the rows are above the boxes, and the sheet is a strip */
   #take-samples .guesses { grid-template-columns: 1fr; gap: 8px; margin-top: 8px; } #take-samples .guesses b { display: none; } #take-samples .guesses legend { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 2px; font-size: 15px; font-weight: 400; } #take-samples .guesses > p:not(:first-of-type) { margin-top: 10px; }
   #take-samples .all { grid: 'lead lead' auto 'title title' auto 'sheet sheet' auto 'hist hist' auto 'axis axis' auto 'widths shares' auto / 1fr 1fr; column-gap: 16px; } #take-samples .lead { flex-wrap: wrap; } #take-samples .lead .big { font-size: 18px; text-wrap: balance; } #take-samples .all .lead { min-height: 51px; } #take-samples .onward { gap: 10px; } #take-samples .or { display: block; } #take-samples .or i { display: none; } #take-samples .or .link::first-letter { text-transform: uppercase; } #take-samples .main { min-width: 150px; padding-inline: 10px; }
   #take-samples:not(.begun) :is(.title, .sheet, .hist, .axis) { display: none; } #take-samples.begun .all .cells { margin-top: 8px; }                 /* the plot opens above the boxes, so that both stay in view */
-  #take-samples .pair { column-gap: 16px; } #take-samples .cells { align-self: end; } #take-samples .cells p { text-wrap: balance; } #take-samples .cells :is(table, tbody) { display: block; } #take-samples .cells tr { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 4px; } #take-samples .cells table tr > * { padding: 0 0 3px; } #take-samples .all td button { height: 30px; } #take-samples .cells table tr:first-child > * { padding: 0; } #take-samples .cells table tr > :first-child { grid-column: 1 / -1; width: auto; padding: 1px 0; } #take-samples .cells tr:first-child > :first-child { display: none; } #take-samples .cells small { display: inline; } #take-samples .shares th[scope=row] { visibility: hidden; } #take-samples .pair tr:not(:first-child) > * { border: 0; } #take-samples .pair tr:not(:first-child) { border-top: 1px solid #cdd4c0; }
-  #take-samples .sheet { height: 64px; margin: 0 0 6px; padding: 2px 9px; } #take-samples .sheet p { display: flex; } #take-samples .found { gap: 14px; } .petals.n10 { --cm: 15.5; grid-template-columns: repeat(10, 1fr); font-size: 0; } .n10 .petal { top: 50%; } .petals.n30 { --cm: 10; grid-template-columns: repeat(15, 1fr); } .petals.n90 { --cm: 6.5; grid-template-columns: repeat(30, 1fr); }
-  .hist { height: clamp(248px, 100svh - 442px, 340px); grid-template-rows: 70px minmax(45px, 5fr) 37px auto minmax(55px, 7fr); margin-left: 40px; } .axis { margin-left: 40px; } #take-samples .title { margin-left: 0; } .side { left: -31px; } .side.net-name { margin-right: 4px; font-size: 12px; }
+  #take-samples .pair { column-gap: 16px; } #take-samples .cells { align-self: end; } #take-samples .cells p { text-wrap: balance; } #take-samples .cells :is(table, tbody) { display: block; } #take-samples .cells tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4px; } #take-samples .cells table tr > * { padding: 0 0 3px; } #take-samples .cells table tr:first-child > * { padding: 0; } #take-samples .cells table tr > :first-child { grid-column: 1 / -1; width: auto; padding: 1px 0; } #take-samples .cells tr:first-child > :first-child { display: none; } #take-samples .cells small { display: inline; } #take-samples .shares th[scope=row] { visibility: hidden; } #take-samples .pair tr:not(:first-child) > * { border: 0; } #take-samples .pair tr:not(:first-child) { border-top: 1px solid #cdd4c0; }
+  #take-samples .sheet { height: 64px; margin: 0 0 6px; padding: 2px 9px; } #take-samples .sheet p { display: flex; } #take-samples .found { gap: 14px; } .petals.n10 { --cm: 15.5; grid-template-columns: repeat(10, 1fr); font-size: 0; } .n10 .petal { top: 50%; } .petals.n90 { --cm: 6.5; grid-template-columns: repeat(30, 1fr); }
+  .hist { height: clamp(260px, 100svh - 400px, 340px); grid-template-rows: 70px minmax(45px, 5fr) 37px auto minmax(55px, 7fr); margin-left: 40px; } .axis { margin-left: 40px; } #take-samples .title { margin-left: 0; } .side { left: -31px; } .side.net-name { margin-right: 4px; font-size: 12px; }
   #take-samples .one-net .red { top: 6px; padding-inline: 6px; line-height: 16px; text-align: left; } #take-samples .one-net .red.before { text-align: right; } .one-net .red strong { display: block; }
 }
 </style>
@@ -100,11 +100,12 @@ window.takeSamples?.({
       <div class="so-far"><strong class="so-many"></strong><span>Mean width <strong class="width"></strong></span><span class="caught"><i></i><strong></strong> caught <span class="the">the true mean </span><span class="share"></span></span><span class="missed"><i></i><strong></strong> missed<span class="the"> it</span></span></div>
       <svg class="pile" viewBox="0 0 2.2 1" preserveAspectRatio="none"><path class="caught"/><path class="caught dots"/><path class="missed"/><path class="missed dots"/></svg>
       <span class="side up">Replicates</span><span class="side net-name">95% CI</span><span class="side down">Samples</span>`
-}, ({ app, all, find, hist, at, two, three, mean, sd, wait, calm, SIZES, TABLE, kinds, long, hillside, sample, lay, mark, frame }) => {
+}, ({ app, all, find, hist, at, two, three, mean, sd, wait, calm, TABLE, long, hillside, sample, lay, mark, frame }) => {
   // ---- The settings: change these first ----
+  const SIZES = [10, 90], KINDS = { both: ['Both', 'more variable'], X: ['<em>xantiana</em>', 'less variable'] };      // how many plants are in a sample, and which ones: a box for each combination (8.3 has more of them)
   const COUNT = 1000, SEEN = 100;                                         // how many samples we take for a box, and how many of them we see one by one
   const REPLICATES = 1000, LEVEL = .95;                                   // how many bootstrap replicates of each sample we make, and the confidence level
-  const PACE = [[1100, 35], [750, 25], [450, 12]];                        // how long the first sample of the first box takes, and its fastest one (in milliseconds), and the same for the second box, and for all others
+  const PACE = [[1100, 35], [750, 25]];                                   // how long the first sample of the first box takes, and its fastest one (in milliseconds), and the same for all other boxes
   const ENOUGH = 30, FEW = 12;                                            // how many samples we need before we show how many percent of them caught the true mean, and how many intervals fit in the plot before we have to move them closer together
 
   // ---- The words ----
@@ -113,7 +114,7 @@ window.takeSamples?.({
     width: ['the width of our 95% CIs', { Wider: 'get wider', Same: 'stay the same', Narrower: 'get narrower' }],
     share: ['how many 95% CIs catch the true mean', { More: 'more', Same: 'the same number', Fewer: 'fewer' }]
   };
-  const BOXES = { widths: 'Mean width of the 95% CIs', shares: '% that caught the true mean' }, VARIABLE = { both: 'most variable', X: 'in between', P: 'least variable' };
+  const BOXES = { widths: 'Mean width of the 95% CIs', shares: '% that caught the true mean' };
   const QUESTIONS = {
     again: 'Were you right? What would you say now?',
     width: 'What happens to the width of the confidence intervals as you go from left (smaller sample) to right (bigger sample)? And from more variable (both subspecies) to less variable (one subspecies)?',       // for those who made no guesses
@@ -131,7 +132,7 @@ window.takeSamples?.({
   const plain = words => words.replace(/<.*?>/g, ''), radios = (name, words) => words.map(word => `<label><input type="radio" name="${name}" value="${word}" autocomplete="off"><span>${word}</span></label>`).join('');
   const table = (what, cell) => `<div class="cells ${what}"><p><strong>${BOXES[what]}</strong></p><${TABLE}>
       <tr><th scope="col">Subspecies</th>${SIZES.map(n => `<th scope="col"><em>n</em> = ${n}</th>`).join('')}</tr>
-      ${kinds.map(([kind, name]) => `<tr><th scope="row">${name.replace('Only ', '')} <small>${VARIABLE[kind]}</small></th>${SIZES.map(n => `<td>${cell(kind + n)}</td>`).join('')}</tr>`).join('')}
+      ${Object.entries(KINDS).map(([kind, [name, variable]]) => `<tr><th scope="row">${name} <small>${variable}</small></th>${SIZES.map(n => `<td>${cell(kind + n)}</td>`).join('')}</tr>`).join('')}
     </${TABLE}></div>`;
   const typed = name => `<label class="typed" data-asks="${name}">${QUESTIONS[name]}<textarea name="${name}" rows="2" placeholder="Type your thoughts here"></textarea></label>`;
   all.insertAdjacentHTML('beforebegin', `<div class="guess ask">
@@ -151,12 +152,12 @@ window.takeSamples?.({
     </div>
     <div class="onward"><p><span class="left" role="status"></span> <span class="or"><i>Or </i><button type="button" class="link"></button><i>.</i></span></p><button type="button" class="main"></button></div>
     <p class="exit">The rest of this page opens when you are done. Or <button type="button" class="link" data-do="skip">skip this whole app</button>.</p>`);
-  const back = find('.back'), bar = find('.onward'), answers = document.querySelector('.app-answers'), names = kinds.flatMap(([kind]) => SIZES.map(n => kind + n));
+  const back = find('.back'), bar = find('.onward'), answers = document.querySelector('.app-answers'), names = Object.keys(KINDS).flatMap(kind => SIZES.map(n => kind + n));
   if (answers) { back.append(answers); answers.tabIndex = -1; }
 
   // ---- What students guess, find and type stays in their own browser ----
-  const KEY = 'confidence-intervals', fresh = () => ({ screen: 'guess', guesses: {}, boxes: {}, typed: {} }); let saved = fresh();
-  try { const kept = JSON.parse(localStorage.getItem(KEY)); if (kept?.screen) saved = { ...saved, ...kept }; } catch {}
+  const KEY = 'confidence-intervals-in-four', fresh = () => ({ screen: 'guess', guesses: {}, boxes: {}, typed: {} }); let saved = fresh();
+  try { const kept = JSON.parse(localStorage.getItem(KEY)); if (kept) saved = { ...saved, ...kept }; } catch {}
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} };
   function enter() {                                                      // what they typed and picked before
     back.querySelectorAll('textarea').forEach(room => { room.value = saved.typed[room.name] || ''; }); app.querySelectorAll('input').forEach(choice => { choice.checked = { ...saved.guesses, ...saved.typed }[choice.name] === choice.value; });
@@ -179,7 +180,7 @@ window.takeSamples?.({
   }
   const ends = one => { if (one.low === undefined) bootstrap(one); return one; };
   const caught = (one, parameter) => ends(one).low <= parameter && parameter <= one.high;
-  const digits = (one, parameter, kind) => kind === 'P' || caught(one, parameter) !== (+two(one.low) <= +two(parameter) && +two(parameter) <= +two(one.high)) ? three : two;      // three if we need them to see if it caught the true mean
+  const digits = (one, parameter) => caught(one, parameter) !== (+two(one.low) <= +two(parameter) && +two(parameter) <= +two(one.high)) ? three : two;      // three if we need them to see if it caught the true mean
 
   // ---- The bootstrap distribution of the sample on the sheet. The highest bar always fills the plot ----
   function distribute(one, many = REPLICATES) {
@@ -189,9 +190,9 @@ window.takeSamples?.({
     for (const [b, count] of counts) { const from = b * bin, to = from + bin, h = count / most; middle += piece(Math.max(from, low), Math.min(to, high), h); tails += piece(from, Math.min(to, low), h) + piece(Math.max(from, high), to, h); }
     find('.boots .middle').setAttribute('d', middle); find('.boots .ends').setAttribute('d', tails);
   }
-  function net(one, { parameter, kind }) {                                // its interval
-    const say = digits(one, parameter, kind), said = find('.net span'), dot = find('.net b'), share = area => parseFloat(at(area)) / 100 * hist.clientWidth; find('.net').classList.toggle('missed', !caught(one, parameter));
-    Object.assign(find('.net i').style, { left: at(one.low), width: at(one.high - one.low) }); dot.style.left = `${100 * (one.mean - one.low) / (one.high - one.low)}%`; dot.style.setProperty('--wide', `${Math.min(9, share(one.high - one.low) / 2)}px`);      // (never wider than a narrow interval)
+  function net(one, { parameter }) {                                      // its interval
+    const say = digits(one, parameter), said = find('.net span'), share = area => parseFloat(at(area)) / 100 * hist.clientWidth; find('.net').classList.toggle('missed', !caught(one, parameter));
+    Object.assign(find('.net i').style, { left: at(one.low), width: at(one.high - one.low) }); find('.net b').style.left = `${100 * (one.mean - one.low) / (one.high - one.low)}%`;
     said.textContent = `${say(one.low)} to ${say(one.high)}`; const needs = said.offsetWidth + 14, before = share(one.low) > needs && (one.high < parameter || hist.clientWidth - share(one.high) < needs);
     Object.assign(said.style, before ? { left: 'auto', right: `calc(100% - ${at(one.low)})` } : { left: at(one.high), right: 'auto' });      // away from the red line, if there is room
     find('.red.name strong').textContent = say(parameter); find('.blue.name strong').textContent = say(one.mean);
@@ -276,7 +277,7 @@ window.takeSamples?.({
     });
     back.querySelector('[data-asks=again]').hidden = !saved.locked; back.querySelector('[data-asks=width]').hidden = !!saved.locked; back.querySelector('.chance').hidden = !missed;
     if (missed) {
-      const { k, kind, n, low, high, mean, parameter } = missed, say = digits(missed, parameter, kind), wide = high - low, from = Math.min(low, parameter) - 1.2 * wide, to = Math.max(high, parameter) + 1.2 * wide, x = area => `${100 * (area - from) / (to - from)}%`, left_of = parameter < low ? parameter - from >= low - parameter : to - parameter < parameter - high;      // (the name of the red line goes where there is more room)
+      const { k, kind, n, low, high, mean, parameter } = missed, say = digits(missed, parameter), wide = high - low, from = Math.min(low, parameter) - 1.2 * wide, to = Math.max(high, parameter) + 1.2 * wide, x = area => `${100 * (area - from) / (to - from)}%`, left_of = parameter < low ? parameter - from >= low - parameter : to - parameter < parameter - high;      // (the name of the red line goes where there is more room)
       back.querySelector('.chance legend').innerHTML = `This is the 95% CI from sample ${k} (${long(kind).replace(/^./, letter => letter.toLowerCase())}, <em>n</em>&nbsp;=&nbsp;${n}). What is the chance that it has the true mean in it?`;
       back.querySelector('.one-net').innerHTML = `<i style="left:${x(low)};width:${100 * wide / (to - from)}%"><b style="left:${100 * (mean - low) / wide}%"></b></i><span style="left:${x((low + high) / 2)}">${say(low)} to ${say(high)}</span><u style="left:${x(parameter)}"></u><span class="red${left_of ? ' before' : ''}" style="left:${x(parameter)}">true mean <strong>${say(parameter)}</strong></span>`;
     }
