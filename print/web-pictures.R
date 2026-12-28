@@ -27,9 +27,9 @@
 }
 .web_picture("noisy-x", 5.35, 2.1, .noisy("x"))
 .web_picture("noisy-y", 5.35, 2.1, .noisy("y"))
-# ch 8: what the app in "Minimizing Sampling Error" shows for each of its nine settings (assets/sampling/minimizing_sampling_error/app.R)
+# ch 8: what the app in "Minimizing Sampling Error" shows for each of its nine settings (assets/sampling/minimizing_sampling_error.html)
 .web_picture("sample-size", 5.35, 3.2, function() {
-  hillside <- utils::read.csv("assets/sampling/minimizing_sampling_error/plants.csv"); set.seed(215)      # so the first plot has the 500 samples of 8.2
+  hillside <- utils::read.csv("datasets/sr_census.csv"); set.seed(215)      # so the first plot has the 500 samples of 8.2
   kinds <- list('bold("Both")' = c("X", "P"), 'bolditalic("xantiana")' = "X", 'bolditalic("parviflora")' = "P"); sizes <- c(10, 30, 90)
   setting <- function(kind, n) {
     area <- hillside$petal_area[hillside$subspecies %in% kinds[[kind]]]; estimate <- replicate(500, mean(sample(area, n)))

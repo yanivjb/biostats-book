@@ -102,7 +102,7 @@ drop-pictures-from:
 # Web apps, games and clickable pictures inside a chapter. `find` is some of their code. In print each becomes a
 # QR code to the live one (to), or a still picture (picture) with a caption and, if there is a `to`, a QR code.
 web-only:
-  - find: 'sampling/minimizing_sampling_error/app.R'
+  - find: 'id="take-samples"'
     name: app-sampling-error
     to: 'book_sections/sampling/minimizing_sampling_error.html#minimizing_sampling_error'
     picture: print/pictures/sample-size.svg
