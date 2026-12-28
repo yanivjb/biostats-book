@@ -1,0 +1,87 @@
+<!-- The figures that change as the text scrolls (chapters 2, 8, 9 and 21) stop at every step. Once the words of a step are next to the picture (or right below it, on a small
+     screen), words and picture stay where they are, and that uses up the rest of a quick flick. The next time we scroll, the page goes on.
+     STAY, below, is for how long the page stops, at least. Without this file (see include-after-body in _quarto-web.yml) the figures still work, but don't stop. -->
+<style>
+/* --stop is how far from the top of the window the words stop: at --beside, in a figure with its words beside the picture, or else right below the picture.
+   --length is how much scrolling a stop uses up: nothing, if there is no room for the words. --menu: on a small screen, the menu moves everything down */
+.steps { --stop: var(--beside, var(--stage, 60svh)); --length: clamp(0px, 1000 * (100svh - var(--stop) - 5rem), 2400px); --menu: 0px; }
+body:has(#quarto-header.headroom--pinned:not(.headroom--top)) .steps { --menu: var(--header, 0px); }
+.hold::after { content: ""; display: block; height: calc(var(--length) + var(--more, 0px)); }
+#quarto-document-content .hold > * {        /* a step, as tall as the rest of the window: the next one is out of sight until we go on */
+  position: sticky; top: calc(var(--stop) + var(--menu)); min-height: max(100lvh - var(--stop), var(--stage, 0px) + 2.6rem - var(--stop));
+  margin-block: 0; padding-bottom: var(--beside, 0px); scroll-margin-top: var(--stop); transition: top .2s;
+}
+@media print { .hold::after { display: none; } #quarto-document-content .hold > * { position: static; min-height: 0; padding-bottom: 0; } }
+</style>
+<script>
+(() => {
+  const STAY = 800;               // milliseconds
+  if (!document.querySelector(".sampling-steps, .plot-steps, .four-models")) return;
+
+  const holds = [], now = () => performance.now();
+  let y = scrollY, down = true, timer;                                            // where the page is, and which way it went
+  let inside, since = 0, free = false;                                            // the stop we are at, since when, and if we may go on
+  let wheeled = -1e4, swiped = -1e4, pressed = -1e4, touched = false;             // when we last scrolled with a wheel or trackpad, a finger or a key, and if there is a finger on the screen
+  let pushes = [], slowest = 0;
+
+  // `text` has the steps of a figure. Each gets a box that is taller than the step, so that the step can stay where it is for a while
+  window.stopAtSteps = text => {
+    const stage = text.parentElement.querySelector(".stage"), size = () => text.style.setProperty("--stage", stage.offsetHeight + "px");
+    for (const step of [...text.children]) {
+      const hold = document.createElement("div"); hold.className = "hold"; step.replaceWith(hold); hold.append(step); holds.push(hold);
+    }
+    size(); new ResizeObserver(size).observe(stage);
+  };
+  document.querySelectorAll(".live .sides > .steps").forEach(window.stopAtSteps);                       // the figures that are ready. The others come by themselves
+
+  // When a page is loaded again, it goes back to where we were. At once, not past all the steps
+  const page = document.documentElement; page.style.scrollBehavior = "auto";
+  addEventListener("load", () => setTimeout(() => page.style.scrollBehavior = "", 1000));
+
+  // The stop we are at (or almost), and how far it is to its start and to its end
+  function here() {
+    for (const hold of holds) {
+      const step = hold.firstElementChild, { top, bottom } = hold.getBoundingClientRect(), near = innerHeight / 10; if (!step || top === bottom) continue;
+      const at = parseFloat(getComputedStyle(step).top), start = Math.max(top - at, hold.closest(".sides").getBoundingClientRect().top), end = bottom - step.offsetHeight - at;
+      if (start < near && end > -near) return { hold, start, end };
+    }
+  }
+  function look() {
+    const stop = here(); if (stop?.hold !== inside) { inside = stop?.hold; since = now(); free = false; }
+    return stop;
+  }
+  // Going on: we jump to the end of the stop or, on the way up, to its start. Nobody can see that, because nothing moves during a stop
+  function go({ start, end }) {
+    const by = down ? end - 1 : start + 1; if (start <= 0 && end >= 0 && by > 0 === down) scrollBy({ top: by, behavior: "instant" });
+  }
+  // The page has come to rest, so we may go on. With a wheel or trackpad, not before we have been here for a while
+  function rested() {
+    const stop = look(), left = now() - wheeled < STAY ? since + STAY - now() : 0; if (!stop || touched) return;
+    if (left > 0) rest(left); else { free = true; go(stop); }
+  }
+  function rest(time) { clearTimeout(timer); timer = setTimeout(rested, time); }
+
+  addEventListener("scroll", () => {
+    const by = scrollY - y, before = inside, stop = look(), wheel = now() - wheeled < 300; if (!by) return;
+    if (inside === before && by > 0 !== down) free = true;                        // turning around is always possible
+    y += by; down = by > 0; rest(wheel ? Math.max(50, wheeled + 120 - now()) : 150);
+    if (stop && free && !touched && now() - Math.max(wheeled, swiped, pressed) < 300) go(stop);         // (not when it is a link that moves the page)
+    if (stop && !free && down && stop.end < 1200 && now() - since < 1500 && (wheel || now() - swiped < 3000)) {         // a very strong flick: the stop gets longer
+      const { style } = stop.hold; style.setProperty("--more", (parseFloat(style.getPropertyValue("--more")) || 0) + 2400 + "px");
+    }
+  }, { passive: true });
+
+  // A new push while the page is still moving: there was a pause, or it gets faster again after it had slowed down
+  addEventListener("wheel", e => {
+    if (e.ctrlKey || !e.deltaY) return;
+    const time = wheeled = e.timeStamp, size = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1), stop = look();
+    pushes = [...pushes.filter(push => time - push.time < 100), { time, size }];
+    const pace = pushes.reduce((sum, push) => sum + push.size, 0); slowest = time - since < 300 ? pace : Math.min(slowest, pace);
+    if (stop && time - since > STAY && (pushes.length === 1 ? size > 3 : pace > 2.5 * slowest + 15)) { down = e.deltaY > 0; free = true; go(stop); }
+  }, { passive: true });
+
+  for (const what of ["touchstart", "touchend", "touchcancel"]) addEventListener(what, e => { touched = e.touches.length > 0; if (!touched) rest(150); }, { passive: true });
+  addEventListener("touchmove", () => swiped = now(), { passive: true });
+  addEventListener("keydown", e => { if (/^( |Page.*|Arrow(Up|Down))$/.test(e.key)) pressed = now(); });
+})();
+</script>

@@ -20,6 +20,7 @@
 .plot-steps.live .step .cell-output-display { display: none; }
 @container plot-steps (min-width: 840px) {              /* words beside the code and the plot */
   .plot-steps .sides { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 16fr); column-gap: 2rem; }
+  .plot-steps .steps { --beside: 2.6rem; }                /* how far down the words stop (scroll-stops.html) */
   .plot-steps.live .step { min-height: 74svh; scroll-margin-top: 3rem; }
   .plot-steps.live .step:last-child { min-height: 56svh; }
   .plot-steps.live .step .cell { display: none; }
@@ -69,7 +70,7 @@ for (const root of document.querySelectorAll(".plot-steps")) (() => {
     code.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); code.removeAttribute("id"); code.querySelectorAll("a[href]").forEach(e => e.removeAttribute("href"));
     plot.append(Object.assign(make("", "img"), { src: pictures[i].src, alt: pictures[i].alt })); step.classList.add("step"); text.append(step);
   });
-  stage.append(tops, plot); sides.append(text, stage); root.append(sides); root.classList.add("live");
+  stage.append(tops, plot); sides.append(text, stage); root.append(sides); root.classList.add("live"); window.stopAtSteps?.(text);
   const wide = () => root.clientWidth >= 840, images = [...plot.children];
   const sizes = () => { root.style.setProperty("--header", (document.querySelector("#quarto-header")?.offsetHeight || 0) + "px"); root.style.setProperty("--stage", stage.offsetHeight + "px"); };
 

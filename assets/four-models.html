@@ -23,7 +23,7 @@
 #quarto-document-content .four-models.live figcaption { margin: .5rem 0 0; text-align: left; }
 @container four-models (min-width: 840px) {             /* text beside the plot */
   .four-models .sides { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 16fr); column-gap: 2rem; }
-  .four-models .steps { padding-top: 8.5rem; }
+  .four-models .steps { padding-top: 8.5rem; --beside: 11.1rem; }               /* --beside: how far down the words stop (scroll-stops.html) */
   .four-models.live .model { min-height: 66svh; }
   .four-models .stage { position: sticky; top: 2.6rem; align-self: start; }     /* below the "On this page" tab */
 }
@@ -66,7 +66,7 @@
     tops.append(top); text.append(step);
   });
   svg.setAttribute("role", "img"); svg.setAttribute("aria-label", float.querySelector("img").alt);
-  stage.append(tops, svg); sides.append(text, stage); root.append(sides, picture);
+  stage.append(tops, svg); sides.append(text, stage); root.append(sides, picture); window.stopAtSteps?.(text);
   root.classList.add("live"); picture.classList.add("four-models-still");
   float.removeAttribute("id"); caption.removeAttribute("id"); root.id = "fig-fourmodels";             // links to the figure lead here
   const wide = () => root.clientWidth >= 840;
