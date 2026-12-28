@@ -11,7 +11,7 @@ hillside <- read.csv("plants.csv")
 kinds <- c(both = "both", xantiana = "X", parviflora = "P")
 
 server <- function(input, output, session) {
-  estimates <- list()       # the mean of every sample so far, for each of the nine combinations
+  means <- sds <- list()    # the mean and sd of every sample so far, for each of the nine combinations
 
   take_samples <- function(times) {
     plants <- if (input$who == "both") hillside else hillside[hillside$subspecies == input$who, ]
@@ -19,17 +19,24 @@ server <- function(input, output, session) {
     samples <- replicate(times, plants[sample(nrow(plants), n), ], simplify = FALSE)
 
     combination <- paste0(input$who, n)
-    so_far <- estimates[[combination]]
-    all <- c(so_far, sapply(samples, \(sample) mean(sample$petal_area)))
-    estimates[[combination]] <<- all
+    earlier <- length(means[[combination]])
+    means[[combination]] <<- c(means[[combination]], sapply(samples, \(sample) mean(sample$petal_area)))
+    sds[[combination]] <<- c(sds[[combination]], sapply(samples, \(sample) sd(sample$petal_area)))
+
+    # What the first k samples tell us
+    after <- function(k) {
+      m <- means[[combination]][1:k]; s <- sds[[combination]][1:k]
+      list(mean_of_means = mean(m), mean_of_sds = mean(s), se = if (k >= enough) sd(m))
+    }
 
     # draw.js shows the new samples, one after the other
     session$sendCustomMessage("samples", list(
-      combination = combination, n = n, parameter = mean(plants$petal_area), so_far = as.list(so_far),
+      combination = combination, n = n, parameter = mean(plants$petal_area),
+      so_far = as.list(head(means[[combination]], earlier)), before = if (earlier > 0) after(earlier),
       new = lapply(seq_along(samples), \(i) {
-        sample <- samples[[i]]; k <- length(so_far) + i
+        sample <- samples[[i]]; k <- earlier + i
         list(k = k, kinds = paste(sample$subspecies, collapse = ""), areas = sample$petal_area,
-             mean = all[k], sd = sd(sample$petal_area), se = if (k >= enough) sd(all[1:k]))
+             mean = means[[combination]][k], sd = sds[[combination]][k], after = after(k))
       })
     ))
   }
@@ -51,9 +58,10 @@ ui <- bootstrapPage(
       div(class = "sheet", `aria-hidden` = "true")
     ),
     div(class = "picture", `aria-hidden` = "true",
-      div(class = "hist", strong(class = "title"), span(class = "side", "Samples"),
+      div(class = "hist", span(class = "side", "Samples"),
+        div(class = "so-far", strong(class = "title"), span("Mean of means", strong()), span("Mean of sds", strong())),
         tags$i(class = "red line"), span(class = "red name", "parameter", strong()),
-        tags$i(class = "blue line"), span(class = "blue name", "estimate", strong()),
+        tags$i(class = "blue line"), span(class = "blue name", HTML("estimate<sub><em>i</em></sub>"), strong()),
         tags$i(class = "arrow"), span(class = "se", "standard error", strong())
       ),
       div(class = "axis", tags$b("Mean petal area in a sample of", span(class = "n"), "(cm\u00b2)"))

@@ -12,9 +12,8 @@
   }
   function lay({ k, kinds, areas, mean, sd }, slowly) {
     sheet.classList.toggle('slowly', slowly); sheet.style.setProperty('--n', areas.length);
-    sheet.innerHTML = `<p><strong>Sample ${k}</strong> <span class="found blue">mean <strong>${two(mean)}</strong></span></p>
-      <div class="petals n${areas.length}">${areas.map((area, i) => petal(kinds[i], area, i, k)).join('')}</div>
-      <p class="found">standard deviation <strong>${two(sd)}</strong></p>`;
+    sheet.innerHTML = `<p><strong>Sample ${k}</strong> <span class="found"><span class="blue">mean <strong>${two(mean)}</strong></span> <span>sd <strong>${two(sd)}</strong></span></span></p>
+      <div class="petals n${areas.length}">${areas.map((area, i) => petal(kinds[i], area, i, k)).join('')}</div>`;
   }
 
   // ---- The histogram: every sample is a block. The newest one is blue ----
@@ -41,14 +40,16 @@
     find('.blue.line').style.left = at(mean); find('.blue.name strong').textContent = two(mean);
     name.style.left = at(parameter < .4 ? Math.max(mean, parameter) : mean); name.classList.toggle('before', mean < parameter && mean > .4);         // its name stays away from the red line
   }
-  function error(se) {                                                   // the standard error, from all samples so far
+  function sum_up(after) {                                               // what all samples so far tell us
+    const { mean_of_means, mean_of_sds, se = null } = after ?? {};
+    app.querySelectorAll('.so-far span strong').forEach((number, i) => { number.textContent = after ? two([mean_of_means, mean_of_sds][i]) : ''; });
     hist.classList.toggle('repeated', se !== null); if (se === null) return;
     hist.style.setProperty('--se', at(se)); find('.se strong').textContent = se.toFixed(3);
   }
 
   // ---- One sample after the other. The first ones take their time ----
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  let turn = 0, copy, current;
+  let turn = 0, copy;
   const wait = time => new Promise(done => setTimeout(done, time));
   function shrink(time) {                                                // the sheet becomes a block, as in 8.2
     const from = sheet.getBoundingClientRect(), to = newest.getBoundingClientRect(), home = app.getBoundingClientRect();
@@ -58,9 +59,9 @@
     return wait(time);
   }
 
-  async function show({ combination, n, parameter, so_far, new: samples }) {
+  async function show({ combination, n, parameter, so_far, before, new: samples }) {
     const mine = ++turn, estimates = [...so_far], alone = samples.length === 1; let looked = -Infinity;
-    copy?.remove(); marked = null; pile(estimates); hist.classList.remove('estimated'); if (combination !== current) error(null); current = combination;
+    copy?.remove(); marked = null; pile(estimates); sum_up(before); hist.classList.remove('estimated');
     hist.style.setProperty('--parameter', at(parameter)); hist.classList.toggle('right', parameter > WIDEST / 2); find('.red.name strong').textContent = two(parameter); find('.axis .n').textContent = n;
     app.querySelectorAll('[data-cell]').forEach(cell => cell.classList.toggle('now', cell.dataset.cell === combination));
 
@@ -75,11 +76,12 @@
         if (time) await wait(time); if (mine !== turn) return;
         if (last || performance.now() - looked > 250) look();            // when we are in a hurry, we don't see every sheet
       }
-      estimates.push(sample.mean); pile(estimates); error(sample.se); hist.classList.add('estimated');
+      estimates.push(sample.mean); pile(estimates); sum_up(sample.after); hist.classList.add('estimated');
       if (time > 300 && !last) await wait(time * .3); if (mine !== turn) return;
     }
-    const { k, mean, sd, se } = samples.at(-1);
-    find('.in-words').textContent = `Sample ${k}, ${n} plants: mean ${two(mean)}, standard deviation ${two(sd)}. Parameter ${two(parameter)}.` + (se === null ? '' : ` Standard error, from ${k} samples: ${se.toFixed(3)}.`);
+    const { k, mean, sd, after: { mean_of_means, mean_of_sds, se } } = samples.at(-1);
+    find('.in-words').textContent = `Sample ${k}, ${n} plants: mean ${two(mean)}, standard deviation ${two(sd)}. Parameter ${two(parameter)}.`
+      + (k === 1 ? '' : ` From all ${k} samples: mean of means ${two(mean_of_means)}, mean of sds ${two(mean_of_sds)}` + (se === null ? '.' : `, standard error ${se.toFixed(3)}.`));
   }
   Shiny.addCustomMessageHandler('samples', show);
 
