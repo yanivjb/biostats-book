@@ -72,9 +72,9 @@ ui <- bootstrapPage(
         )
       ),
       div(
-        tags$label("What happens to the standard error as you go from left to right? How about the standard deviation in a sample?",
+        tags$label("What happens to the standard error as you go from left (smaller sample) to right (bigger sample)? How about the standard deviation in a sample?",
                    tags$textarea(rows = 2, placeholder = "Type your thoughts here")),
-        tags$label("What happens as you go from top to bottom? What else changes?",
+        tags$label("What happens as you go from more variable (both taxa) to less variable (one taxon)? What else changes?",
                    tags$textarea(rows = 2, placeholder = "Type your thoughts here"))
       )
     ),
