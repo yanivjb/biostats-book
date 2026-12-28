@@ -99,9 +99,32 @@ replicates <- lapply(1:500, \(i) slice_sample(our_sample, prop = 1, replace = TR
 :::: {.sampling-steps}
 
 ::: {.step}
+**Remember the sampling distribution**
+
+In the [last chapter](#sampling_error) we knew the truth: the mean petal area of all 5,362 plants on our hillside is 0.84 cm^2^. We took 500 samples of ten plants, and their means made up the sampling distribution. Its standard deviation, the standard error, is 0.22 cm^2^.
+:::
+
+::: {.step}
+**Make a prediction**
+
+Next, we bootstrap only one of these samples: our first, with an estimate of 1.01 cm^2^.
+
+::: {.your-turn}
+How do you think the bootstrap distribution will compare to the sampling distribution?
+
+- It will be much wider
+- It will be much narrower
+- It will be centered on a different mean
+- It will be the same
+
+Why do you think so?
+:::
+:::
+
+::: {.step}
 **One sample**
 
-In the real world we usually only have one sample of size *n* (here, *n* = 10). Our estimate of mean petal area is 1.01 cm^2^.
+Of course, in the real world we (usually) have access to only a single sample -- not numerous samples, let alone the entire population. Here is our sample of size *n* = 10. Our estimate of mean petal area is 1.01 cm^2^.
 :::
 
 ::: {.step}
@@ -144,6 +167,21 @@ We simply repeat this a bunch of times to get the bootstrap distribution.
 **Compare to the sampling distribution**
 
 Here is the sampling distribution from the [last chapter](#sampling_error), which we would never see in the real world. The bootstrap distribution is centered on our estimate, while the sampling distribution is centered on the truth. But they are about equally wide: the standard error is 0.19 from the bootstrap, and 0.22 from the sampling distribution.
+:::
+
+::: {.step}
+**Revisit your prediction**
+
+Now that you have seen both, look back at your prediction.
+
+::: {.your-turn}
+Was your prediction right or wrong?
+
+- Right
+- Wrong
+
+Now revisit your explanation. What would you say now?
+:::
 :::
 
 ::::

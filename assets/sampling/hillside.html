@@ -194,7 +194,7 @@ function hillsideFigure(label, design) {
   }
 
   // ---- Moving. When the text of a step scrolls up into view, the picture moves on to that step (or back), and it always stops on a step
-  const target = () => steps.slice(1).filter(step => step.getBoundingClientRect().top < innerHeight * (wide() ? .7 : .9)).length;
+  const target = () => steps.slice(1).filter(step => step.offsetHeight && step.getBoundingClientRect().top < innerHeight * (wide() ? .7 : .9)).length;      // (no height: a step that waits for an answer, in 9.1)
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const title = () => [...tops.children].forEach((top, i) => top.classList.toggle("on", i === Math.max(0, Math.ceil(where - .04))));
   function move(time) {
