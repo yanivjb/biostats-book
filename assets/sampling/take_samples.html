@@ -1,0 +1,194 @@
+<!-- What the apps in 8.3 (minimizing_sampling_error.html) and 9.3 (confidence_intervals.html) have in common. Students pick the subspecies and how many plants, take samples from our
+     hillside, and type what they find. The choices, the sampling, the sheet with the petals of a sample, the table, and the boxes to type in are here. The plot and all other words are in the
+     files of the apps. The chapter's R code hands over all of the plants. The apps need no R in the browser, so they start right away.
+     Change the settings first (below, after the styles). They are for both apps.
+     petals.webp: see hillside.html -->
+<style>
+.cell:has(> #hillside-plants) { display: none; }
+#take-samples { --green: #3a5f0b; --red: #C03A3A; --blue: #2F62B5; --ink: #262626; --soft: #4d4d4d; --frame: #a6a6a6; --grid: #e5e5e5; --box: #b9bfae;
+  container: take-samples / inline-size; margin-block: .7rem .2rem; padding: 18px 20px 20px; font: 400 16px/1.4 var(--book-ui); color: var(--ink); background: #f0f5e8; }      /* the green of the practice boxes (sticky-notes.css) */
+@media (max-width: 767px) { #take-samples { margin-inline: -14px; padding: 14px; } }
+#take-samples .all { position: relative; display: grid; column-gap: 28px; } #take-samples .all::before { content: ''; grid-area: line; margin-block: 20px 14px; border-top: 1px solid var(--frame); }
+#take-samples i { font-style: normal; } #take-samples :is(strong, legend) { font-weight: 600; } #take-samples p { font: inherit; margin: 0; } .blue { color: var(--blue); } .red { color: var(--red); }
+
+/* ---- What you pick ---- */
+#take-samples .ask { grid-area: ask; } #take-samples fieldset { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; border: 0; } #take-samples legend { float: none; width: auto; margin: 0 0 3px; padding: 0; font-size: 16px; line-height: 1.4; }
+#take-samples .ask label { flex: 1 1 60px; position: relative; } #take-samples .ask input { position: absolute; opacity: 0; } #take-samples .ask span { display: block; padding: 6px 2px; text-align: center; white-space: nowrap; background: #fff; border: 1px solid var(--box); cursor: pointer; }
+#take-samples .ask span:hover { background: #dfe8d0; } #take-samples .ask input:checked + span { background: var(--green); border-color: var(--green); color: #fff; } #take-samples .ask input:focus-visible + span { outline: 3px solid #e0a100; outline-offset: 2px; }
+#take-samples .noted label { flex-basis: 100%; } #take-samples .ask .noted span { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 8px; padding-inline: 9px; } #take-samples small { font-size: 14px; color: var(--soft); } #take-samples input:checked + span small { color: inherit; }       /* with a note on each answer */
+#take-samples .buttons { display: flex; gap: 6px; } #take-samples button { flex: 1; padding: 7px 2px; font: 600 15px/1.4 var(--book-ui); color: var(--green); background: #fff; border: 1px solid var(--green); } #take-samples button:is(:hover, :active) { color: #fff; background: var(--green); }
+
+/* ---- One sample: its petals on a sheet, and their areas if there is room for them ---- */
+#take-samples .sheet { grid-area: sheet; display: flex; flex-direction: column; box-sizing: border-box; min-height: 240px; margin-top: 16px; padding: 7px 12px 6px; background: #fbfaf5; border: 1px solid var(--frame); overflow: hidden; }
+#take-samples .sheet p { display: flex; justify-content: space-between; } #take-samples .found { display: flex; gap: 14px; }
+.petals { --cm: 30; flex: 1; display: grid; grid: auto-flow 1fr / repeat(5, 1fr); font-size: 13px; line-height: 1.2; } .petals i { position: relative; display: flex; justify-content: center; align-items: end; }
+.petals.n30 { --cm: 16.5; grid-template-columns: repeat(10, 1fr); font-size: 11px; } .petals.n90 { --cm: 12; grid-template-columns: repeat(15, 1fr); font-size: 0; margin-top: 3px; }
+.petal { position: absolute; left: 50%; top: 42%; background: url(../../assets/sampling/petals.webp); transform: translate(-50%, -50%) rotate(var(--turned)) scale(calc(var(--size) * var(--cm))); } .n90 .petal { top: 50%; }
+.P1 { width: 92px; height: 170px; background-position: -2px 0; } .P2 { width: 88px; height: 170px; background-position: -101px 0; } .P3 { width: 112px; height: 170px; background-position: -195px 0; }
+.X1 { width: 141px; height: 155px; background-position: -423px 0; } .X2 { width: 139px; height: 170px; background-position: -120px -174px; } .X3 { width: 136px; height: 143px; background-position: 0 -348px; }
+.X4 { width: 135px; height: 158px; background-position: -293px -348px; } .X5 { width: 139px; height: 138px; background-position: -432px -348px; }
+@keyframes appear { from { visibility: hidden; } }
+.slowly .petals i { animation: appear calc(var(--i) / var(--n) * .9s) step-end; } .slowly .found { animation: appear 1s step-end; }
+#take-samples .flying { position: absolute; margin: 0; transform-origin: 0 0; z-index: 1; pointer-events: none; }
+
+/* ---- The plot: its title, its axis, and the lines for the parameter and our estimate ---- */
+#take-samples .title { grid-area: title; margin: 0 0 3px 54px; font-weight: 600; }
+.hist { --down: 15px; grid-area: hist; container: hist / inline-size; position: relative; min-height: 250px; margin-left: 54px; background: #fff; border: 1px solid var(--frame); font-size: 14px; line-height: 1.4; }
+.side { position: absolute; left: -42px; top: 50%; transform: translate(-50%, -50%) rotate(-90deg); font-size: 15px; }
+.hist .line { position: absolute; bottom: 0; border-left: 2px dashed; margin-left: -1px; } .hist .name { position: absolute; white-space: nowrap; } .name sub { font-size: 88%; }
+.hist .red { left: var(--parameter); } .red.line { top: 38px; } .hist .red.name { left: max(var(--parameter), 32px); top: 4px; line-height: 16px; text-align: center; transform: translateX(-50%); } .red.name strong { display: block; }
+.blue.line { top: calc(66px + var(--down)); } .blue.name { top: calc(64px + var(--down)); margin-left: 5px; line-height: 16px; } .blue.name.before { transform: translateX(-100%); margin-left: -5px; text-align: right; }
+.right .red.name { text-align: right; transform: translateX(-100%); margin-left: 1px; }
+.hist:not(.estimated) .blue { visibility: hidden; }
+.axis { grid-area: axis; position: relative; height: 46px; margin-left: 54px; font-size: 14px; color: var(--soft); } .axis > span { position: absolute; top: 3px; transform: translateX(-50%); } #take-samples .axis b { position: absolute; top: 22px; left: 0; right: 0; text-align: center; font-size: 15px; font-weight: 400; color: var(--ink); }
+@container hist (max-width: 420px) { .blue.name strong { display: block; } .right .red.name { margin-left: -8px; } }                    /* a narrow plot */
+
+/* ---- The part for students ---- */
+#take-samples .cells { grid-area: cells; } #take-samples .cells p { margin-bottom: 8px; } #take-samples .cells table { width: 100%; margin: 0; table-layout: fixed; font-size: 16px; }
+#take-samples .cells table tr > * { padding: 3px 0 3px 6px; font-weight: 400; text-align: center; vertical-align: middle; white-space: nowrap; border: 0; } #take-samples .cells table tr > :first-child { width: 104px; padding-left: 0; text-align: left; }
+#take-samples :is(td input, textarea) { box-sizing: border-box; display: block; width: 100%; margin: 0; font: 400 16px/1.4 var(--book-ui); color: var(--ink); background: #fff; border: 1px solid var(--box); border-radius: 0; } #take-samples :is(td input, textarea):focus { outline: 2px solid var(--green); outline-offset: -2px; }
+#take-samples td input { height: 38px; text-align: center; padding: 0 4px; } #take-samples td input.now { border-color: var(--green); background: #dfe8d0; }
+#take-samples .thoughts { grid-area: thoughts; display: grid; gap: 12px 28px; align-content: start; } #take-samples .thoughts label { display: flex; flex-direction: column; justify-content: space-between; }
+#take-samples textarea { margin-top: 5px; padding: 6px 9px; min-height: 59px; resize: vertical; field-sizing: content; } #take-samples textarea::placeholder { color: #6b6b6b; opacity: 1; }
+#take-samples .in-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }                  /* for screen readers */
+
+/* ---- Where everything goes: all of it on one screen if there is room, then in two columns, then in one ---- */
+@container take-samples (min-width: 900px) {
+  #take-samples .all { grid: 'ask . title' auto 'ask sheet hist' auto 'cells sheet hist' 1fr 'cells . axis' auto 'line line line' auto 'thoughts thoughts thoughts' auto / 296px 264px minmax(0, 1fr); }
+  #take-samples .cells { margin-top: 22px; } #take-samples .sheet { margin-top: 0; } #take-samples .thoughts { grid-template-columns: subgrid; column-gap: inherit; } #take-samples .thoughts label:first-child { grid-column: span 2; } #take-samples .thoughts label:last-child { margin-left: 54px; }
+  .petals.n10 { grid-template-columns: 1fr 1fr; } .n10 i { justify-content: end; align-items: center; padding-right: 8px; } .n10 .petal { left: 40%; top: 50%; } .petals.n30 { --cm: 18; grid-template-columns: repeat(5, 1fr); font-size: 12px; } .n30 .petal { top: 40%; } .petals.n90 { --cm: 14.5; grid-template-columns: repeat(9, 1fr); }
+}
+@container take-samples (min-width: 900px) and (max-width: 1019.9px) { #take-samples .all { grid-template-columns: 264px 228px minmax(0, 1fr); column-gap: 18px; } #take-samples .ask span { font-size: 15px; } #take-samples button { font-size: 14px; } #take-samples .sheet { padding-inline: 9px; font-size: 15px; } .petals.n30 { --cm: 16.5; } }
+@container take-samples (max-width: 899.9px) { #take-samples .all { grid: 'ask title' auto 'ask hist' auto 'sheet hist' 1fr 'sheet axis' auto 'line line' auto 'cells thoughts' auto / 300px minmax(0, 1fr); } #take-samples .thoughts { margin-left: 54px; } }
+@container take-samples (max-width: 799.9px) { #take-samples .all { grid-template-columns: 276px minmax(0, 1fr); column-gap: 20px; } #take-samples .ask span { font-size: 15px; } #take-samples button { font-size: 14px; } .petals { --cm: 26; } .petals.n30 { --cm: 14.5; font-size: 9.5px; } .petals.n90 { --cm: 11; } }
+@container take-samples (max-width: 639.9px) {
+  #take-samples .all { grid: 'ask' 'sheet' 'title' 'hist' 'axis' 'line' 'cells' 'thoughts' / minmax(0, 1fr); } #take-samples fieldset { margin-bottom: 11px; } #take-samples button { font-size: 15px; } #take-samples .sheet { min-height: 196px; margin-top: 10px; } #take-samples .thoughts { margin: 14px 0 0; }
+  #take-samples .title { margin: 12px 0 3px 47px; } .hist { height: 280px; margin-left: 47px; } .axis { margin-left: 47px; } .side { left: -39px; font-size: 14px; } .name { font-size: 13px; }
+}
+@container take-samples (min-width: 480px) and (max-width: 639.9px) {
+  #take-samples fieldset:not(.noted) { position: relative; justify-content: end; margin-bottom: 8px; } #take-samples fieldset:not(.noted) legend { position: absolute; left: 0; top: 50%; transform: translateY(-50%); } #take-samples fieldset:not(.noted) label { flex: 0 0 92px; } #take-samples .sheet { min-height: 146px; }
+  .petals { --cm: 22; grid-template-columns: repeat(10, 1fr); } .petals.n30 { --cm: 13; grid-template-columns: repeat(15, 1fr); } .petals.n90 { --cm: 9.4; grid-template-columns: repeat(18, 1fr); }
+}
+@container take-samples (max-width: 319.9px) { #take-samples .axis b { left: -47px; font-size: 14px; } }                                  /* the narrowest phones */
+</style>
+<script>
+// `say` has the words of an app:
+//   saved      under which name we keep what students type, in their own browser
+//   who        the question about the subspecies, and `notes` about the three answers, if there are any
+//   turn       what students do for each combination, and what they type into the table (for screen readers)
+//   thoughts   the questions below it
+//   plot, axis what is in the plot, and what is on its x-axis
+// `design` gets the tools below, and returns what is special about the app:
+//   time       how long it takes to show a sample when we only take one, in milliseconds
+//   clear      shows all samples that we already have, when we pick something else
+//   look       gets ready for the next sample, and slowly shows how we get from its petals to our estimate, if we have the time
+//   add        adds it to the plot
+//   words      says it all in words, for screen readers
+function takeSamples(say, design) {
+  // ---- The settings: change these first ----
+  const SIZES = [10, 30, 90];                                             // how many plants can be in a sample
+  const MANY = 100;                                                       // how many samples the second button takes
+  const KINDS = { both: 'Both', X: 'Only <em>xantiana</em>', P: 'Only <em>parviflora</em>' };
+  const WIDEST = 2.2;                                                     // where the x-axis ends
+
+  // ---- What is on the page ----
+  const app = document.getElementById('take-samples'), kinds = Object.entries(KINDS), TABLE = 'table';     // (written as <table>, Quarto would try to read it)
+  const choose = (name, choices) => choices.map(([value, words], i) => `<label><input type="radio" name="${name}" value="${value}" autocomplete="off"${i ? '' : ' checked'}><span>${words}</span></label>`).join('');
+  const long = kind => kind === 'both' ? 'Both subspecies' : KINDS[kind];
+  app.innerHTML = `<div class="all">
+    <div class="ask">
+      <fieldset${say.notes ? ' class="noted"' : ''}><legend>${say.who}</legend>${choose('who', say.notes ? kinds.map(([kind], i) => [kind, `<i>${long(kind)}</i> <small>${say.notes[i]}</small>`]) : kinds)}</fieldset>
+      <fieldset><legend>How many plants in each sample?</legend>${choose('n', SIZES.map(n => [n, n]))}</fieldset>
+      <div class="buttons"><button type="button" class="one">Take one sample</button><button type="button" class="many-more">Take ${MANY} samples</button></div>
+    </div>
+    <div class="sheet" aria-hidden="true"></div>
+    <div class="title" aria-hidden="true"></div>
+    <div class="hist" aria-hidden="true">${say.plot}
+      <i class="red line"></i><span class="red name">parameter <strong></strong></span>
+      <i class="blue line"></i><span class="blue name">estimate<sub><em>i</em></sub> <strong></strong></span>
+    </div>
+    <div class="axis" aria-hidden="true"><b>${say.axis}</b></div>
+    <div class="cells">
+      <p><strong>Your turn.</strong> For each combination, ${say.turn[0]}</p>
+      <${TABLE}>
+        <tr><td></td>${SIZES.map(n => `<th scope="col"><em>n</em> = ${n}</th>`).join('')}</tr>
+        ${kinds.map(([kind, name]) => `<tr><th scope="row">${name}</th>${SIZES.map(n => `<td><input type="text" data-cell="${kind}${n}" autocomplete="off" aria-label="${say.turn[1]}: ${name.replace(/<.*?>/g, '')}, n = ${n}"></td>`).join('')}</tr>`).join('')}
+      </${TABLE}>
+    </div>
+    <div class="thoughts">${say.thoughts.map(question => `
+      <label>${question}<textarea rows="2" placeholder="Type your thoughts here"></textarea></label>`).join('')}
+    </div>
+    <p class="in-words" aria-live="polite"></p>
+  </div>`;
+  const find = what => app.querySelector(what), all = find('.all'), sheet = find('.sheet'), hist = find('.hist');
+  const at = area => `${100 * area / WIDEST}%`, two = number => (Math.round(number * 100 + 1e-6) / 100).toFixed(2), three = number => (Math.round(number * 1000 + 1e-6) / 1000).toFixed(3);          // round as R does
+  for (let area = 0; area <= 2; area += .5) find('.axis').insertAdjacentHTML('beforeend', `<span style="left:${at(area)}">${area.toFixed(1)}</span>`);
+
+  // ---- Sampling. A sample is n different plants, and every plant is as likely as any other ----
+  const census = JSON.parse(document.getElementById('hillside-plants').textContent).match(/.{4}/g).map(plant => ({ area: plant.slice(0, 3) / 100, kind: plant[3] }));
+  const hillside = { both: census, X: census.filter(plant => plant.kind === 'X'), P: census.filter(plant => plant.kind === 'P') };
+  const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
+  const sd = values => { const middle = mean(values); return Math.sqrt(values.reduce((sum, value) => sum + (value - middle) ** 2, 0) / (values.length - 1)); };
+  function sample(plants, n) {
+    for (let i = 0; i < n; i++) { const j = i + Math.floor(Math.random() * (plants.length - i)); [plants[i], plants[j]] = [plants[j], plants[i]]; }
+    const picked = plants.slice(0, n), areas = picked.map(plant => plant.area); return { plants: picked, mean: mean(areas), sd: sd(areas) };
+  }
+  const taken = {};                                                       // every sample so far, for each of the nine combinations
+
+  // ---- The sheet: each petal is as large as its area says ----
+  const PIXELS = { P: [7529, 7286, 8669], X: [10595, 9087, 9459, 9466, 9075] };      // how large the petals in petals.webp are (the styles cut them out)
+  function petal({ kind, area }, i, k) {
+    const any = (31 * k + 17 * i) % 97, which = any % PIXELS[kind].length;
+    return `<i style="--i:${i};--size:${Math.sqrt(area / PIXELS[kind][which])};--turned:${any * 7 % 30 - 15}deg"><b class="petal ${kind}${which + 1}"></b>${two(area)}</i>`;
+  }
+  function lay({ plants, mean, sd }, k, slowly) {
+    sheet.classList.toggle('slowly', slowly); sheet.style.setProperty('--n', plants.length);
+    sheet.innerHTML = `<p><strong>Sample ${k}</strong> <span class="found"><span class="blue">mean <strong>${two(mean)}</strong></span> <span>sd <strong>${two(sd)}</strong></span></span></p>
+      <div class="petals n${plants.length}">${plants.map((plant, i) => petal(plant, i, k)).join('')}</div>`;
+  }
+  function mark(one, parameter) {                                         // the estimate from the sample on the sheet
+    const name = find('.blue.name'); find('.blue.line').style.left = at(one.mean); find('.blue.name strong').textContent = two(one.mean);
+    name.style.left = at(parameter < .4 ? Math.max(one.mean, parameter) : one.mean); name.classList.toggle('before', one.mean < parameter && one.mean > .4);       // its name stays away from the red line
+  }
+
+  // ---- One sample after the other. The first ones take their time ----
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), picked = name => find(`[name=${name}]:checked`).value, wait = time => new Promise(done => setTimeout(done, time));
+  const plot = design({ find, all, sheet, hist, at, two, three, mean, sd, wait, WIDEST });
+  let turn = 0;
+  function setting() {                                                    // what is picked, and what we have for it
+    const kind = picked('who'), n = +picked('n'), parameter = mean(hillside[kind].map(plant => plant.area)), samples = taken[kind + n] ??= [], now = { kind, n, parameter, samples };
+    find('.title').innerHTML = `${long(kind)}, <em>n</em> = ${n}`; app.querySelectorAll('.axis .n').forEach(size => { size.textContent = n; }); find('.red.name strong').textContent = two(parameter);
+    hist.style.setProperty('--parameter', at(parameter)); hist.classList.toggle('right', parameter > WIDEST / 2);
+    app.querySelectorAll('[data-cell]').forEach(cell => cell.classList.toggle('now', cell.dataset.cell === kind + n));
+    hist.classList.remove('estimated'); plot.clear(samples, now); return now;
+  }
+  async function take(times) {
+    const mine = ++turn, late = () => mine !== turn, now = setting(), { kind, n, parameter, samples } = now, start = samples.length; let looked = -Infinity;
+    for (let i = 0; i < times; i++) samples.push(sample(hillside[kind], n));
+
+    for (let i = 0; i < times; i++) {
+      const k = start + i + 1, one = samples[k - 1], last = i === times - 1, time = calm.matches ? 0 : times === 1 ? plot.time : Math.max(35, 1100 * .7 ** i);
+      const look = () => { lay(one, k, times === 1 && time > 0); mark(one, parameter); plot.look(one, samples.slice(0, k - 1), now); looked = performance.now(); };
+      if (time > 300) {
+        hist.classList.remove('estimated'); look(); await plot.slowly(one, time, late); if (late()) return;
+      } else {
+        if (time) await wait(time); if (late()) return;
+        if (last || performance.now() - looked > 250) look();             // when we are in a hurry, we don't see every sheet
+      }
+      plot.add(samples.slice(0, k), now); hist.classList.add('estimated');
+      if (time > 300 && !last) await wait(time * .3); if (late()) return;
+    }
+    find('.in-words').textContent = plot.words(samples, now);
+  }
+  app.querySelectorAll('.ask input').forEach(choice => choice.addEventListener('change', () => take(1)));
+  find('.one').addEventListener('click', () => take(1)); find('.many-more').addEventListener('click', () => take(MANY));
+
+  // The first sample waits until we can see it
+  setting(); new IntersectionObserver((seen, watch) => { if (seen.at(-1).isIntersecting) { watch.disconnect(); if (!turn) take(1); } }, { threshold: .4 }).observe(hist);
+
+  // ---- What students type stays in their own browser ----
+  const boxes = [...app.querySelectorAll('td input, textarea')];
+  try { JSON.parse(localStorage.getItem(say.saved) || '[]').forEach((text, i) => boxes[i].value = text); } catch {}
+  all.addEventListener('input', () => { try { localStorage.setItem(say.saved, JSON.stringify(boxes.map(box => box.value))); } catch {} });
+}
+</script>
