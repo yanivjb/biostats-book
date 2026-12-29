@@ -1,0 +1,126 @@
+<!-- A GIF that waits for us (11.4). The page stops at every step, and there we only see the part of the GIF that the words are about, again and again, until we scroll on.
+     In the chapter, :::: {.gif-steps figure="fig-..."} says which figure is the GIF. Its R chunk comes after the steps. The words of each step are in ::: {.step until="9.8"}, and at
+     9.8 seconds its part of the GIF ends.
+     How the page stops is in scroll-stops.html. In print, without JavaScript, or if the GIF can't be read, we get the words and then the whole GIF. -->
+<style>
+.whole-gif { display: none; }
+.tippy-content > .whole-gif { display: block; }                     /* links to the figure show the whole GIF when you point at them */
+.tippy-content > .sides, .tippy-content > .sides ~ figcaption { display: none; }
+#quarto-document-content .gif-steps { margin-block: .6rem 1.6rem; }
+#quarto-document-content .gif-steps .step p { text-align: left; }
+#quarto-document-content .gif-steps.live .step p:last-child { margin-bottom: 0; }
+.gif-steps .stage { background: var(--bs-body-bg); }
+.gif-steps .stage > :is(img, canvas) { display: block; width: 100%; height: auto; object-fit: contain; object-position: 0 0; background: #fff; outline: 8px solid #fff; }     /* white in the dark theme too, like the other plots */
+#quarto-document-content .gif-steps.live figcaption { margin: .6rem 0 0; text-align: left; }
+@media screen {
+  /* .beside: words beside the GIF */
+  .gif-steps.beside .sides { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 16fr); column-gap: 2rem; }
+  .gif-steps.beside .steps { padding-top: 2.4rem; --beside: 5rem; }                     /* --beside: how far down the words stop (scroll-stops.html) */
+  .gif-steps.beside .step { min-height: 78svh; }
+  .gif-steps.beside .stage { position: sticky; top: 2.6rem; align-self: start; }        /* below the "On this page" tab */
+  .gif-steps.beside .stage > :is(img, canvas) { max-height: calc(100svh - var(--caption, 6rem) - 4.4rem); }
+  /* .low: a phone on its side */
+  .gif-steps.low .sides { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .gif-steps.low .steps { padding-top: 0; --beside: 2.2rem; }
+  .gif-steps.low .stage { top: 2.4rem; }
+  .gif-steps.low .stage > :is(img, canvas) { max-height: calc(100svh - 3rem); }
+  /* a small screen: words under the GIF */
+  .gif-steps:not(.beside) .stage { position: sticky; top: 0; z-index: 2; padding: .5rem 0; border-bottom: 1px solid var(--book-line); transition: top .2s; }
+  body:has(#quarto-header.headroom--pinned:not(.headroom--top)) .gif-steps:not(.beside) .stage { top: var(--header); }
+  .gif-steps:not(.beside) .sides { display: flex; flex-direction: column-reverse; }
+  .gif-steps:not(.beside) .step { min-height: 62svh; padding-top: 1.1rem; }
+  .gif-steps:not(.beside) .stage > :is(img, canvas) { max-height: 56svh; }
+}
+@media screen and (min-width: 768px) { .gif-steps:not(.beside) .stage { padding-top: 2.6rem; } }
+@media print {
+  .whole-gif { display: revert; }
+  .gif-steps .stage, .gif-steps > figcaption { display: none; }
+  #quarto-document-content .gif-steps.live .step p:last-child { margin-bottom: 1rem; }
+}
+</style>
+<script>
+for (const root of document.querySelectorAll(".gif-steps")) (async () => {
+  const steps = [...root.querySelectorAll(".step")], float = document.getElementById(root.dataset.figure), whole = float?.closest(".cell"), given = float?.querySelector("img[src$='.gif']");
+  if (!given || !steps.length) return;
+
+  // Words on the left. On the right (or, on a small screen, on top): the GIF and its caption
+  const make = (tag, className = "") => Object.assign(document.createElement(tag), { className });
+  const sides = make("div", "sides"), text = make("div", "steps"), stage = make("div", "stage"), caption = float.querySelector("figcaption").cloneNode(true), gif = stage.appendChild(given.cloneNode());
+  text.append(...steps); sides.append(text, stage); root.append(sides, whole); sizes(); window.stopAtSteps?.(text);
+  root.classList.add("live"); whole.classList.add("whole-gif"); root.id = float.id; float.removeAttribute("id"); caption.removeAttribute("id");      // links to the figure lead here
+  function sizes() {
+    const width = root.clientWidth, low = innerHeight < 500 && width >= 560, beside = low || width >= 840; if (!width) return;
+    root.classList.toggle("beside", beside); root.classList.toggle("low", low);
+    const home = beside && !low ? stage : root; if (caption.parentElement !== home) home.append(caption);      // under the GIF or, if there is no room, after the words
+    root.style.setProperty("--caption", caption.offsetHeight + "px"); root.style.setProperty("--header", (document.querySelector("#quarto-header")?.offsetHeight || 0) + "px");
+  }
+  const watch = new ResizeObserver(sizes); watch.observe(root); watch.observe(caption);
+
+  // ---- The GIF, picture by picture ----
+  const wait = time => new Promise(done => setTimeout(done, time)), pictures = [];
+  await gif.decode(); const file = new Uint8Array(await (await fetch(gif.src, { cache: "force-cache" })).arrayBuffer());
+  const two = at => file[at] | file[at + 1] << 8, W = two(6), H = two(8), screen = new ImageData(W, H), pixels = new Uint32Array(screen.data.buffer);
+  const palette = (at, flags) => flags & 128 ? Uint32Array.from({ length: 2 << (flags & 7) }, (_, k) => (255 << 24 | file[at + 3 * k + 2] << 16 | file[at + 3 * k + 1] << 8 | file[at + 3 * k]) >>> 0) : null;
+  const shared = palette(13, file[10]); let at = 13 + 3 * (shared?.length || 0), about = {}, time = 0;
+  const skip = () => { while (file[at]) at += file[at] + 1; at++; };
+  while (at < file.length && file[at] !== 0x3B) {
+    if (file[at] === 0x21) {                            // how long the next picture stays, and which of its colors is see-through
+      if (file[at + 1] === 0xF9) about = { stays: two(at + 4) * 10, clear: file[at + 3] & 1 ? file[at + 6] : -1, leaves: (file[at + 3] >> 2 & 7) === 2 };
+      at += 2; skip();
+    } else {
+      const flags = file[at + 9], own = palette(at + 10, flags), picture = { x: two(at + 1), y: two(at + 3), w: two(at + 5), h: two(at + 7), colors: own || shared, starts: time, ...about };
+      if (flags & 64) return;                           // its lines are not in order
+      at += 10 + 3 * (own?.length || 0); picture.codes = at++; skip(); pictures.push(picture); time += picture.stays;
+    }
+  }
+
+  // Draws a picture over the one before it. A GIF only has what is new, as codes (LZW): each stands for some pixels in a row that we have seen before, and one more
+  function add({ x, y, w, h, colors, clear, codes }) {
+    const least = file[codes], CLEAR = 1 << least, before = new Uint16Array(4096), color = new Uint8Array(4096), row = new Uint8Array(4097);
+    let at = codes + 1, left = 0, bits = 0, have = 0, size = least + 1, next = CLEAR + 2, last = -1, first = 0, to = y * W + x, end = to + w;
+    for (;;) {
+      while (have < size) { if (!left && !(left = file[at++])) return; bits |= file[at++] << have; have += 8; left--; }
+      const code = bits & (1 << size) - 1; bits >>>= size; have -= size;
+      if (code === CLEAR) { size = least + 1; next = CLEAR + 2; last = -1; continue; }
+      if (code === CLEAR + 1) return;
+      let k = code, n = 0; if (code >= next) { row[n++] = first; k = last; }
+      while (k > CLEAR) { row[n++] = color[k]; k = before[k]; }
+      row[n++] = first = k;
+      if (last >= 0 && next < 4096) { before[next] = last; color[next++] = first; if (next === 1 << size && size < 12) size++; }
+      last = code;
+      while (n) { const c = row[--n]; if (c !== clear) pixels[to] = colors[c]; if (++to === end) { to += W - w; end += W; } }
+    }
+  }
+  function draw(k) {
+    const old = pictures[k - 1]; if (old?.leaves) for (let y = old.y; y < old.y + old.h; y++) pixels.fill(0, y * W + old.x, y * W + old.x + old.w);
+    add(pictures[k]);
+  }
+
+  // ---- The part of the GIF for each step, and what we see at the end of it ----
+  const ends = steps.map(step => 1000 * (step.dataset.until || Infinity)), parts = steps.map(() => []), canvas = make("canvas"), c = canvas.getContext("2d"), after = [];
+  pictures.forEach((picture, k) => parts[ends.findIndex(end => picture.starts < end - 1)]?.push(k));
+  let pause = performance.now();
+  for (const [i, part] of parts.entries()) {
+    for (const k of part) { draw(k); if (performance.now() - pause > 12) { await wait(0); pause = performance.now(); } }
+    after[i] = pixels.slice();
+  }
+  const show = () => c.putImageData(screen, 0, 0);
+  Object.assign(canvas, { width: W, height: H }); canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", gif.alt);
+
+  // Plays the part of a step, waits a bit, and starts again, until we are at another step or the GIF is out of sight
+  const calm = matchMedia("(prefers-reduced-motion: reduce)"); let now = -1, seen = false, plays = 0;
+  async function play(i) {
+    const mine = ++plays, still = calm.matches || parts[i].length < 2;
+    for (;;) {
+      pixels.set(after[still ? i : Math.max(i - 1, 0)]); show(); if (still) return;
+      await wait(600);
+      for (const k of parts[i]) { if (mine !== plays) return; draw(k); show(); await wait(pictures[k].stays); }
+      await wait(3000); if (mine !== plays) return;
+    }
+  }
+  const target = () => steps.slice(1).filter(step => step.getBoundingClientRect().top < innerHeight * (root.classList.contains("beside") ? .7 : .9)).length;
+  function follow() { const to = target(); if (to !== now && seen) play(now = to); }
+  addEventListener("scroll", follow, { passive: true }); now = target(); play(now); gif.replaceWith(canvas);
+  new IntersectionObserver(([{ isIntersecting }]) => { seen = isIntersecting; if (seen) play(now = target()); else plays++; }).observe(canvas);
+})().catch(() => {});                                   // then the whole GIF stays next to the words
+</script>

@@ -1,4 +1,4 @@
-<!-- The figures that change as the text scrolls (chapters 2, 8, 9 and 21) stop at every step. Once the words of a step are next to the picture (or right below it, on a small
+<!-- The figures that change as the text scrolls (chapters 2, 8, 9, 11 and 21) stop at every step. Once the words of a step are next to the picture (or right below it, on a small
      screen), words and picture stay where they are, and that uses up the rest of a quick flick. The next time we scroll, the page goes on.
      STAY, below, is for how long the page stops, at least. Without this file (see include-after-body in _quarto-web.yml) the figures still work, but don't stop. -->
 <style>
@@ -16,7 +16,7 @@ body:has(#quarto-header.headroom--pinned:not(.headroom--top)) .steps { --menu: v
 <script>
 (() => {
   const STAY = 800;               // milliseconds
-  if (!document.querySelector(".sampling-steps, .plot-steps, .four-models")) return;
+  if (!document.querySelector(".sampling-steps, .plot-steps, .four-models, .gif-steps")) return;
 
   const holds = [], now = () => performance.now();
   let y = scrollY, down = true, timer;                                            // where the page is, and which way it went

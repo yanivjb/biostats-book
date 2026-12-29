@@ -102,7 +102,7 @@ library(janitor)
 frogs |>
   tabyl(year, treatment)
 
-# Permuting with structure ----------------------------------------------
+# Structured permutation in R -------------------------------------------
 
 library(dplyr)
 library(tidyr)
