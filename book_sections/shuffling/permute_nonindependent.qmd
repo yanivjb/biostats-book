@@ -131,33 +131,29 @@ frog_spots <- frogs |>
   mutate(row = row_number(), .by = left)
 tag_x <- function(set) frog_spots$left + if_else(set == "preferred", 0.49, 0.6)
 
-# Who gets each label: always a frog from the same year. On their way there, the labels are in two heaps, one for each year
-new_rows <- function(perm) {
-  to <- integer(56); to[order(frogs$year, label_sets[, perm])] <- order(frogs$year, label_sets[, perm + 1], runif(56)); to
+# The labels move three times: to permutation 1, to permutation 2, and then to permutation 1,000, with a long shuffle for all the ones
+# in between. On their way they are in two heaps, one for each year, and they always end at a frog from the same year
+shuffle_tags <- function(from, to, n_heaps) {
+  old <- label_sets[, from + 1]; new <- label_sets[, to + 1]
+  goes_to <- integer(56); goes_to[order(frogs$year, old)] <- order(frogs$year, new, runif(56))
+  heaps <- replicate(n_heaps, simplify = FALSE, cbind(if_else(frogs$year == 2010, 1.38, 4.62) + runif(56, -0.75, 0.75), runif(56, 4, 12), runif(56, -28, 28)))
+  list(label = old, late = runif(56), stops = c(list(cbind(tag_x(old), frog_spots$row, 0)), heaps, list(cbind(tag_x(new), frog_spots$row, 0)[goes_to, ])))
 }
-tag_goes_to <- list(new_rows(1), new_rows(2)); tag_late <- runif(56)
-tag_heaps <- replicate(4, simplify = FALSE, tibble(
-  x = if_else(frogs$year == 2010, 1.38, 4.62) + runif(56, -0.88, 0.88), y = runif(56, 3, 13), turn = runif(56, -28, 28)))
-
-# One frame: the table, and the plot below it. While the labels move, the time goes from 0 (all are in their old rows) to 1 (all are in
-# their new rows). At 2 we also see the difference in means within each year, and at 3 their average. It falls into the plot until 4.
-# At 5 we see the p-value
-draw_perm <- function(i) {
-  perm <- gif_steps$perm[i]; time <- gif_steps$time[i]; new <- label_sets[, perm + 1]; moving <- time < 1
-  tags <- tibble(treatment = new, x = tag_x(new), y = frog_spots$row, turn = 0)
-  if (moving) {
-    old <- label_sets[, perm]; to <- tag_goes_to[[perm]]; one <- tag_heaps[[2 * perm - 1]]; two <- tag_heaps[[2 * perm]]
-    trip <- function(...) {                                              # from the old row to one spot in the heap, to another, and to the new row
-      stops <- list(...); at <- c(0, 0.35, 0.6, 1); now <- stops[[1]]
-      for (leg in 1:3) {
-        done <- pmin(pmax(((time - at[leg]) / (at[leg + 1] - at[leg]) - 0.4 * tag_late) / 0.6, 0), 1)
-        now <- now + (3 * done^2 - 2 * done^3) * (stops[[leg + 1]] - stops[[leg]])
-      }
-      now
-    }
-    tags <- tibble(treatment = old, x = trip(tag_x(old), one$x, two$x, tag_x(new)[to]),
-                   y = trip(frog_spots$row, one$y, two$y, frog_spots$row[to]), turn = trip(0, one$turn, two$turn, 0))
+tag_trips <- list(shuffle_tags(0, 1, 2), shuffle_tags(1, 2, 2), shuffle_tags(2, 1000, 5))
+tags_at <- function(trip, time) {                                        # where the labels are. The time goes from 0 (in their old rows) to 1 (in their new rows)
+  legs <- length(trip$stops) - 1; now <- trip$stops[[1]]
+  for (leg in seq_len(legs)) {                                           # each label has its own moments to move, so some are always moving
+    done <- pmin(pmax(2 * (time * (legs + 1) - trip$late - (leg - 1)), 0), 1)
+    now <- now + (3 * done^2 - 2 * done^3) * (trip$stops[[leg + 1]] - trip$stops[[leg]])
   }
+  tibble(treatment = trip$label, x = now[, 1], y = now[, 2], turn = now[, 3])
+}
+
+# One frame: the table, and the plot below it. Before time 1 the labels move. At 2 we also see the difference in means within each year,
+# and at 3 their average. It falls into the plot until 4. At 5 we see the p-value
+draw_perm <- function(i) {
+  perm <- gif_steps$perm[i]; time <- gif_steps$time[i]; moving <- time < 1; new <- label_sets[, perm + 1]
+  tags <- if (moving) tags_at(tag_trips[[min(perm, 3)]], time) else tibble(treatment = new, x = tag_x(new), y = frog_spots$row, turn = 0)
   the_table <- ggplot(frog_spots, aes(y = row)) +
     geom_segment(aes(x = left, xend = left + 1.3, y = row + 0.5), color = "#dedede", linewidth = 0.3) +
     geom_segment(aes(x = left, xend = left + 1.3, y = 0.5), data = distinct(frog_spots, left), color = "#8c8c8c", linewidth = 0.4) +
@@ -180,7 +176,7 @@ draw_perm <- function(i) {
     theme_void() +
     theme(legend.position = "none", plot.title = element_text(face = if (perm == 0) "bold" else "bold.italic", size = 13, margin = margin(b = 5)))
 
-  in_plot <- mean_diffs[-1][seq_len(if (time >= 4) perm else perm - 1)]; observed <- mean_diffs[1]
+  in_plot <- mean_diffs[-1][seq_len(if (perm > 2 || time >= 4) perm else perm - 1)]; observed <- mean_diffs[1]
   bars <- count(tibble(x = bar_middle(in_plot)), x); top <- max(8, 1.4 * bars$n)
   the_plot <- ggplot(bars, aes(x = x, y = n)) +
     geom_col(width = bar_width, fill = if_else(time == 5 & abs(bars$x) > abs(observed), "#333333", "#adadad"), color = "white", linewidth = 0.3) +
@@ -208,14 +204,14 @@ draw_perm <- function(i) {
 }
 
 # The actual data, two slow permutations, more and more at a time up to 1,000, and the p-value
-slow_perm <- function(perm, n, seconds) tibble(perm = perm, time = c(1:n / n, 2, 3, 3.25, 3.5, 3.75, 4), seconds = c(rep(0.09, n - 1), seconds[1:3], rep(0.09, 3), seconds[4]))
+slow_perm <- function(perm, n, seconds) tibble(perm = perm, time = c(1:n / n, 2, 3, 3.25, 3.5, 3.75, 4), seconds = c(rep(0.1, n - 1), seconds[1:3], rep(0.1, 3), seconds[4]))
 gif_steps <- bind_rows(
-  tibble(perm = 0, time = 4, seconds = 3.6),
-  slow_perm(1, 23, seconds = c(0.72, 0.99, 0.99, 1.35)),
-  slow_perm(2, 14, seconds = c(0.36, 0.72, 0.72, 0.99)),
-  tibble(perm = c(3:10, round(10 * 100^(1:20 / 20))), time = 4, seconds = rep(c(0.18, 0.09), c(18, 10))),
-  tibble(perm = 1000, time = 4:5, seconds = c(0.9, 6.3)))
-save_animation(draw_perm, frames = seq_len(nrow(gif_steps)), seconds = gif_steps$seconds, width = 6, height = 4.95, dpi = 170,
+  tibble(perm = 0, time = 4, seconds = 3.5),
+  slow_perm(1, 20, seconds = c(0.7, 1, 1, 1.4)),
+  slow_perm(2, 12, seconds = c(0.4, 0.7, 0.7, 1)),
+  tibble(perm = c(round(3 * (1000 / 3)^(0:29 / 29)), rep(1000, 9)), time = 1:39 / 40, seconds = 0.1),
+  tibble(perm = 1000, time = c(1, 4, 5), seconds = c(0.4, 1, 6)))
+save_animation(draw_perm, frames = seq_len(nrow(gif_steps)), seconds = gif_steps$seconds, width = 6, height = 4.95,
                file = "../../figs/stats_foundations/shuffling/shuffle_within_years.gif")
 ```
 
@@ -223,7 +219,7 @@ save_animation(draw_perm, frames = seq_len(nrow(gif_steps)), seconds = gif_steps
 #| echo: false
 #| label: fig-within-years
 #| fig-cap: "Shuffling the treatment labels within each year. No label ever crosses the line between the years, and the color of an id shows the actual treatment. The test statistic is the average of the two within-year differences in means. Permuted averages that are as or more extreme than our observed statistic are in dark gray."
-#| fig-alt: "An animation of a table above a plot. The table has the id, treatment and number of hatched eggs of all 56 frogs, with the frogs from 2010 to the left of a vertical line and the frogs from 2013 to the right. The treatment labels leave their rows, get mixed up, and land in new rows, but always on their own side of the line. The difference in means is then −19.2 in 2010 and −3.0 in 2013, and the average of the two, −11.1, falls into the plot. The average of a second permutation is 58.2. Then the permutations go faster and faster, up to 1,000, and their averages build a histogram that is centered near zero. A dotted line marks the observed average, −58.2. At the end, 104 averages at or below −58.2 and 107 at or above 58.2 are in dark gray, so 211 of 1,000 are as or more extreme, and the p-value is 0.211."
+#| fig-alt: "An animation of a table above a plot. The table has the id, treatment and number of hatched eggs of all 56 frogs, with the frogs from 2010 to the left of a vertical line and the frogs from 2013 to the right. The treatment labels leave their rows, get mixed up, and land in new rows, but always on their own side of the line. The difference in means is then −19.2 in 2010 and −3.0 in 2013, and the average of the two, −11.1, falls into the plot. The average of a second permutation is 58.2. Then the labels keep getting mixed up, each on its own side of the line, while the number of permutations goes up to 1,000 and their averages build a histogram that is centered near zero. A dotted line marks the observed average, −58.2. At the end, 104 averages at or below −58.2 and 107 at or above 58.2 are in dark gray, so 211 of 1,000 are as or more extreme, and the p-value is 0.211."
 include_graphics("../../figs/stats_foundations/shuffling/shuffle_within_years.gif")
 ```
 
