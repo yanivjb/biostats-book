@@ -514,31 +514,45 @@
 
 # ---- 11.2 Permute ----
 - in: permute
+  find: 'plot_shuffles <- plot_cards / plot_perms'
+  title: The actual data, one permutation, and 5,000 permutations
+  print: result
+  goal: Explain the logic of a permutation test and why shuffling simulates the null
+  why: Hidden on the web. The website shuffles the labels as the text scrolls, and this shows the same data and permutations on paper.
+- in: permute
+  find: 'id="sampling-data"'
+  title: The data and permutations for the scrolling figure
+  print: skip
+  goal: none
+  why: Only the website's figure (assets/sampling/permute.html) uses them.
+
+# ---- 11.3 Permuting in R ----
+- in: permute_in_r
   find: 'one_perm <- frogs |> specify('
   title: One permutation
   print: code
   goal: Implement a permutation test with infer; explain why shuffling simulates the null
   why: The key change from bootstrapping, type = "permute", is visible in the code.
-- in: permute
+- in: permute_in_r
   find: 'one_perm |> calculate('
   title: Test statistic for one permutation
   print: code
   goal: Implement a permutation test with infer
   why: Step 5 of the test, in two lines.
-- in: permute
+- in: permute_in_r
   find: 'many_perms <- frogs'
   title: 5,000 permutations
   print: code
   goal: Implement a permutation test with infer
   why: The complete recipe. Students will copy this one.
-- in: permute
+- in: permute_in_r
   find: 'get_p_value(x = many_perms'
   title: The p-value
   print: code
   goal: Calculate and interpret a p-value
   why: The three arguments explained in the text are right there in the call.
 
-# ---- 11.3 Structured permutation ----
+# ---- 11.4 Structured permutation ----
 - in: permute_nonindependent
   find: 'tabyl(year, treatment)'
   title: Couples by year and treatment

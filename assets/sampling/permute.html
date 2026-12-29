@@ -1,0 +1,317 @@
+<!-- Section 11.2: a permutation test, as the text scrolls. Every frog is a card with its id and its number of hatched eggs, tinted by its actual treatment. The strip on top of a card is its label.
+     We shuffle the labels, put the cards into their new groups, and the whole permuted dataset becomes one block in the plot of permuted differences in means. After two of these, students
+     lock in a prediction, and only then can they scroll on. We do many at a time, they look back at their prediction, and then they shade the p-value themselves.
+     The words and the caption are in the chapter (permute.qmd). Its R code shuffles the labels, finds the differences, and draws the plot (for print). How the picture follows the text is in hillside.html -->
+<style>
+@container sampling-steps (min-width: 840px) { .sampling-steps.live .step:last-child { min-height: 78svh; } }     /* the picture stays until we have seen the last step */
+
+.quarto-dark .sampling-steps .step span[style*="#0e6d89"] { color: #74bdd1 !important; } .quarto-dark .sampling-steps .step span[style*="#B02E30"] { color: #e99c99 !important; }     /* "preferred" and "nonpreferred", in the dark theme */
+
+/* The questions (::: {.your-turn} in the chapter), as in 9.1 (bootstrap.html). Solid green is for what to click next */
+.sampling-steps .your-turn:has(textarea) { --box: #b9bfae; --green: #3a5f0b; margin-top: 1rem; padding: 14px 14px 15px; color: #262626; background: #f0f5e8; }
+.sampling-steps .your-turn fieldset { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 14px; padding: 0; border: 0; }
+.sampling-steps .your-turn:has(textarea) :is(legend, label, p) { font: 400 16px/1.4 var(--book-ui) !important; }
+.sampling-steps .your-turn:has(textarea) :is(legend, .words) { float: none; width: auto; margin: 0 0 5px; padding: 0; font-weight: 600 !important; }
+.your-turn > label { display: block; } .your-turn fieldset label { flex: 1 1 90px; display: flex; align-items: baseline; gap: 9px; padding: 5px 10px 6px; background: #fff; border: 1px solid var(--box); cursor: pointer; } .your-turn .long label { flex-basis: 100%; }
+.your-turn input { flex: none; position: relative; top: 1px; margin: 0; accent-color: var(--green); } .your-turn fieldset label:is(:hover, :has(:checked)) { background: #dfe8d0; } .your-turn label:has(:checked) { border-color: var(--green); } .your-turn fieldset label:has(:focus-visible) { outline: 3px solid #e0a100; outline-offset: 1px; }
+.your-turn textarea { display: block; box-sizing: border-box; width: 100%; min-height: 58px; max-height: 30svh; margin-top: 3px; padding: 6px 9px; font: 400 16px/1.4 var(--book-ui); color: inherit; background: #fff; border: 1px solid var(--box); border-radius: 0; resize: vertical; field-sizing: content; }
+.your-turn textarea::placeholder { color: #6b6b6b; opacity: 1; } .your-turn textarea:focus { outline: 2px solid var(--green); outline-offset: -2px; }
+#quarto-document-content .sampling-steps .your-turn:has(textarea) p { margin: 0 0 13px; overflow-wrap: anywhere; }
+.your-turn :is([hidden], .answers) { display: none !important; }
+.your-turn :disabled { opacity: 1; } .your-turn fieldset:disabled label { cursor: default; } .your-turn fieldset:disabled label:not(:has(:checked)) { background: none; } .your-turn textarea:read-only { background: none; resize: none; }
+
+#quarto-document-content .sampling-steps .your-turn .go { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 11px 0 0; font-size: 15px !important; }
+.your-turn .main { padding: 7px 15px; font: 400 16px/1.4 var(--book-ui); white-space: nowrap; color: #5c6451; background: none; border: 1px solid #98a386; border-radius: 0; } .your-turn .main.ready { color: #fff; background: var(--green); border-color: var(--green); } .your-turn .main.ready:hover { background: #2b4708; }
+.your-turn .link { padding: 0; font: inherit; color: inherit; background: none; border: 0; text-decoration: underline; text-underline-offset: 2px; } .your-turn .link:hover { color: var(--green); } .your-turn button:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
+#quarto-document-content .sampling-steps .your-turn .told { margin: 11px 0 0; } #quarto-document-content .sampling-steps .your-turn .told:empty { margin: 0; } #quarto-document-content .sampling-steps .your-turn .told.done { color: var(--green); font-weight: 600 !important; }
+.your-turn .by-key:not(:focus-within) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }                    /* to shade without a mouse or finger: we see it as soon as someone gets there with the keyboard */
+.sampling-steps:not(.live) .your-turn:has(textarea) { margin-bottom: 1rem; } .sampling-steps:not(.live) .go { display: none !important; }
+@media print { #quarto-document-content .sampling-steps .your-turn :is(.go, .told) { display: none; } }
+
+/* Until they have answered, the page ends there. (Not in print, and not without the picture) */
+@media screen {
+  .live.waiting .later, .live.waiting .hold:has(> .later) { display: none; }
+  body:has(.live.waiting) .after-figure:not(#quarto-back-to-top) { visibility: hidden; height: 0; min-height: 0; margin: 0 !important; padding: 0 !important; border: 0; overflow: hidden; }
+}
+</style>
+<script>
+if (!window.hillsideFigure) document.write("This is only a piece of section 11.2 (book_sections/shuffling/permute.html). Open that page to see the figure.");
+window.hillsideFigure?.("fig-shuffles", ({ data, steps, c, clamp, mix, ease, part, fixed, INK, SOFT, FRAME, FONT, blank, words, widthOf, fits, line, fill, box }) => {
+  // The two groups: 0 is preferred, 1 is nonpreferred. The strip on a card is its label, and its tint is what really happened
+  const GROUPS = [{ name: "preferred", strip: "#1391B5", ink: "#0e6d89", tint: "#dceff5", cell: "#74bdd1" }, { name: "nonpreferred", strip: "#B02E30", ink: "#B02E30", tint: "#f7e2e0", cell: "#d08886" }];
+  const PAPER = "#fbfaf5", BAR = "#a9a9a9", TAIL = "#B22222", GREEN = "#3a5f0b";
+  const luck = (a, b = 0) => { let t = Math.imul(a * 97 + b * 7919 + 13, 0x6D2B79F5); t = Math.imul(t ^ t >>> 15, 1 | t); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 4294967296; };        // looks random, but is always the same
+
+  // ---- The data: the eggs of every frog, its label in the actual data (0) and in the first permutations (1, 2, ...), and the differences in means of all of them ----
+  const { eggs, differences } = data, labels = [data.treatment, ...data.shuffles].map(letters => [...letters].map(letter => letter === "p" ? 0 : 1)), DRAWN = data.shuffles.length, ALL = differences.length;
+  const meanOf = (label, g) => { const mine = eggs.filter((_, i) => label[i] === g); return mine.reduce((a, b) => a + b, 0) / mine.length; };
+  const means = labels.slice(0, 3).map(label => [0, 1].map(g => meanOf(label, g))), observed = means[0][0] - means[0][1], line_at = Math.abs(observed);
+  const number = v => fixed(v, 2).replace("-", "\u2212"), count = v => v.toLocaleString("en-US");
+
+  // Where the cards are: in which group, and in which place there. After a shuffle, frogs with another label than before change places with frogs from the other group
+  const places = [labels[0].map((g, i) => ({ g, k: labels[0].slice(0, i).filter(other => other === g).length }))];
+  for (const label of labels.slice(1, 3)) {
+    const was = places.at(-1), movers = [0, 1].map(g => was.map((place, i) => ({ ...place, i })).filter(({ i, g: from }) => from === g && label[i] !== g).sort((a, b) => a.k - b.k));
+    places.push(was.map(({ g, k }, i) => { const j = movers[g].findIndex(mover => mover.i === i); return j < 0 ? { g, k } : { g: 1 - g, k: movers[1 - g][j].k }; }));
+  }
+  // Where every label goes in a shuffle: off its card, onto a heap, and then to some card
+  const trips = labels.slice(1, 3).map((label, r) => {
+    const to = [0, 1].map(g => label.map((l, i) => l === g ? i : -1).filter(i => i >= 0).sort((a, b) => luck(a, r + 1) - luck(b, r + 1)));
+    return labels[r].map((g, i) => ({ g, i, to: to[g].pop(), heap: [0, 1].map(n => ({ x: luck(i, 10 * r + n + 20) - .5, y: luck(i, 10 * r + n + 40) - .5, turn: (luck(i, 10 * r + n + 60) - .5) * 1.7 })), late: luck(i, r + 80) }));
+  });
+
+  // The bars of the plot. Our observed difference is three bars away from zero, so that no bar is partly as or more extreme
+  const PER = 3, WIDE = line_at / PER, SIDE = Math.ceil(Math.max(...differences.map(Math.abs)) / WIDE), BARS = 2 * SIDE;
+  const barOf = v => v < 0 && v > -1e-9 ? SIDE : v < 0 ? SIDE - 1 - Math.floor((-v + .006) / WIDE) : SIDE + Math.floor((v + .006) / WIDE);                    // (.006: the differences are rounded)
+  const bars = differences.map(barOf), high = Array(BARS).fill(0), under = bars.map(b => high[b]++), share = Math.max(...high) / ALL;
+  const extreme = b => b < SIDE - PER || b >= SIDE + PER, low_tail = high.slice(0, SIDE - PER).reduce((a, b) => a + b, 0), high_tail = high.slice(SIDE + PER).reduce((a, b) => a + b, 0);
+
+  // ---- The questions. What students pick, type and shade stays in their own browser ----
+  const KEY = "permutation-test", root = document.querySelector(".sampling-steps"), kept = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch {} };
+  const [ask, back, find] = steps.map(step => step.querySelector(".your-turn")).filter(box => box), stepOf = box => steps.indexOf(box.closest(".step"));
+  const shaded = Array.from({ length: BARS }, (_, b) => kept.shaded?.[b] === "1");
+  function questions(box, name) {                                                // a list becomes a multiple choice question, and the last line gets room to type
+    const list = box.querySelector("ul");
+    if (list) {
+      const row = document.createElement("fieldset"), asked = document.createElement("legend"), answers = [...list.children].map(answer => answer.textContent.trim());
+      asked.textContent = list.previousElementSibling.textContent; list.previousElementSibling.remove(); row.append(asked); row.classList.toggle("long", answers.some(answer => answer.length > 15));
+      answers.forEach((answer, k) => row.insertAdjacentHTML("beforeend", `<label><input type="radio" name="${name}" value="${k}" autocomplete="off"${kept[name] === String(k) ? " checked" : ""}><span>${answer}</span></label>`)); list.replaceWith(row);
+    }
+    const label = document.createElement("label"), room = document.createElement("textarea"), title = document.createElement("span"); title.className = "words"; title.textContent = box.lastElementChild.textContent;
+    Object.assign(room, { rows: 2, placeholder: "Type your thoughts here", name: name + "words", value: kept[name + "words"] || "" }); label.append(title, room); box.lastElementChild.replaceWith(label);
+    box.addEventListener("input", e => { if (e.target.name) { kept[e.target.name] = e.target.value; keep(); changed(); } });
+  }
+  function buttons(box, main, onMain, onShow) {                                  // the button to go on, and a way around it
+    box.insertAdjacentHTML("beforeend", `<p class="go"><button type="button" class="main">${main}</button><span class="or">or <button type="button" class="link">just show me</button></span></p><p class="told" role="status"></p>`);
+    box.querySelector(".main").addEventListener("click", onMain); box.querySelector(".link").addEventListener("click", onShow);
+  }
+  const answers = [...find.querySelectorAll(".answers li")].map(li => li.innerHTML); find.querySelector(".answers").remove();                                  // what we say when they check their shading
+  questions(ask, "predict"); questions(back, "back"); questions(find, "shade");
+  const typed = name => (kept[name + "words"] || "").trim(), picked = () => kept.predict !== undefined;
+  const earlier = document.createElement("p"), said = document.createElement("p"), again = back.querySelector(".words"), asked = again.textContent; back.prepend(earlier); back.lastElementChild.before(said);
+  buttons(ask, "Lock in my answer", () => {
+    if (picked() && typed("predict")) { kept.locked = true; keep(); changed(); } else tell(ask, "Answer both questions first.");
+  }, () => { kept.skipped = true; keep(); changed(); });
+  buttons(find, "Check my shading", check, () => { shaded.forEach((_, b) => shaded[b] = extreme(b)); kept.found = "shown"; shade(); });
+
+  // Everything after an open question waits, but links to it (as in "On this page") always work
+  for (let e = root; e.parentElement && e.id !== "quarto-document-content"; e = e.parentElement) for (let next = e.nextElementSibling; next; next = next.nextElementSibling) next.classList.add("after-figure");
+  const waits = hash => hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)))?.closest(".later, .after-figure");
+  const last = () => open ? Infinity : !kept.locked && !kept.skipped ? stepOf(ask) : !kept.found ? stepOf(find) : Infinity;
+  let open = !!waits(location.hash);
+  document.addEventListener("click", e => { const link = e.target.closest?.("a[href]"); if (link && link.pathname === location.pathname && waits(link.hash)) { open = true; changed(); } }, true);
+  const tell = (box, said, done) => { const told = box.querySelector(".told"); told.innerHTML = said; told.classList.toggle("done", !!done); };
+  function changed() {
+    const until = last(), locked = !!kept.locked, pick = picked() ? ask.querySelectorAll("input")[kept.predict].nextElementSibling.textContent : "";
+    steps.forEach((step, i) => step.classList.toggle("later", i > until)); root.classList.toggle("waiting", until < steps.length);
+    ask.querySelector("fieldset").disabled = ask.querySelector("textarea").readOnly = locked; ask.querySelector(".go").hidden = locked; ask.querySelector(".main").classList.toggle("ready", !!(picked() && typed("predict")));
+    if (locked) tell(ask, "Locked in. Now scroll on to find out.", true); else tell(ask, kept.skipped ? "OK! Scroll on." : "", true);
+    earlier.hidden = !locked; earlier.innerHTML = `You predicted: <strong>${pick}</strong>.`; said.hidden = !locked; said.textContent = `You said: \u201c${typed("predict")}\u201d`; back.querySelector("fieldset").hidden = !locked; again.textContent = locked ? asked : "Why do you think that is?";
+    find.querySelector(".main").classList.toggle("ready", !kept.found && shaded.includes(true) && !!typed("shade")); find.querySelector(".go").hidden = !!kept.found;
+    if (kept.found) tell(find, kept.found === "shown" ? "Here it is." : answers[3], true);
+    figure.redraw?.();
+  }
+
+  // ---- Shading the p-value ----
+  function shade() { kept.shaded = shaded.map(Number).join(""); keep(); changed(); parts(); }
+  function check() {                                                             // one bar too many or too few next to where a tail starts is fine, and so are the bars that are almost empty
+    if (!shaded.includes(true)) return tell(find, "Shade some bars first."); if (!typed("shade")) return tell(find, "Say why, too.");
+    const covers = tail => tail.slice(1).every(b => shaded[b] || high[b] < ALL / 200), tails = [[...Array(SIDE - PER).keys()].reverse(), [...Array(SIDE - PER).keys()].map(b => b + SIDE + PER)];
+    const middle = shaded.some((on, b) => on && !extreme(b) && b > SIDE - PER && b < SIDE + PER - 1), [left, right] = tails.map(covers), none = tails.map(tail => !tail.some(b => shaded[b]));
+    if (left && right && !middle) { shaded.forEach((_, b) => shaded[b] = extreme(b)); kept.found = "right"; return shade(); }
+    tell(find, middle ? answers[1] : left && none[1] || right && none[0] ? answers[0] : answers[2]);
+  }
+  const canvas = c.canvas; let brush, over = -1, at = 0;
+  const shading = () => Math.abs(at - stepOf(find)) < .4 && !kept.found;
+  const under_pointer = e => { const { left, width } = canvas.getBoundingClientRect(), b = Math.floor(((e.clientX - left) / width * W - full.left) / (full.right - full.left) * BARS); return b >= 0 && b < BARS ? b : -1; };
+  const paint = (from, to) => { for (let b = Math.min(from, to); b <= Math.max(from, to); b++) shaded[b] = brush.on; shade(); };
+  canvas.addEventListener("pointerdown", e => {
+    if (!shading() || e.button) return; const b = under_pointer(e); if (b < 0) return;
+    brush = { on: !shaded[b], last: b, x: e.clientX, waits: e.pointerType === "touch" }; canvas.setPointerCapture(e.pointerId); if (!brush.waits) { paint(b, b); e.preventDefault(); }            // a finger may also want to scroll
+  });
+  canvas.addEventListener("pointermove", e => {
+    const b = shading() ? under_pointer(e) : -1; canvas.style.cursor = b >= 0 ? "crosshair" : "";
+    if (brush?.waits && Math.abs(e.clientX - brush.x) > 6) { brush.waits = false; paint(brush.last, brush.last); }
+    if (brush && !brush.waits && b >= 0 && b !== brush.last) { paint(brush.last, b); brush.last = b; } if (b !== over) { over = b; figure.redraw(); }
+  });
+  canvas.addEventListener("pointerup", () => { if (brush?.waits) paint(brush.last, brush.last); brush = null; });
+  for (const what of ["pointercancel", "lostpointercapture"]) canvas.addEventListener(what, () => { brush = null; }); canvas.addEventListener("pointerleave", () => { if (over >= 0) { over = -1; figure.redraw(); } });
+  const PARTS = [[`${number(-line_at)} or lower`, b => b < SIDE - PER], [`between ${number(-line_at)} and ${number(line_at)}`, b => !extreme(b)], [`${number(line_at)} or higher`, b => b >= SIDE + PER]];
+  find.querySelector("p").insertAdjacentHTML("afterend", `<fieldset class="by-key long"><legend>Parts to shade</legend>${PARTS.map(([name], k) => `<label><input type="checkbox" value="${k}"><span>${name}</span></label>`).join("")}</fieldset>`);
+  const boxes = [...find.querySelectorAll("[type=checkbox]")], parts = () => boxes.forEach((one, k) => { one.checked = shaded.every((on, b) => !PARTS[k][1](b) || on); one.disabled = !!kept.found; });
+  boxes.forEach((one, k) => one.addEventListener("change", () => { shaded.forEach((_, b) => { if (PARTS[k][1](b)) shaded[b] = one.checked; }); shade(); }));
+
+  // ---- When everything happens, in seconds ----
+  const plans = [                                                                // the first two permutations: the labels come off, get mixed up and go to other cards, frogs change groups, and we find the means, their difference, and its place in the plot
+    { off: [.2, 1.4], mixed: [1.4, 2.3], deal: [2.3, 4.1], swap: [4.7, 6.3], means: [6.5, 7.1], sum: [7.2, 7.7], land: [8, 9.1] },             // (the first one takes two steps of the text)
+    { off: [.1, .8], mixed: [.8, 1.4], deal: [1.4, 2.5], swap: [2.7, 3.7], means: [3.8, 4.2], sum: [4.2, 4.6], land: [4.8, 5.7] }
+  ];
+  const seconds = [4.4, 4.3, 5, 5.9, .3, 6.3, 5, .8, .6, 1.2];
+  const fly = k => 2 + .02 * (k - 2), FLIGHT = .8, landed = time => clamp(Math.floor((time - 2 - FLIGHT) / .02) + 3, 2, DRAWN);                    // the ones we do at the same time: when number k takes off, and how many have landed
+  const rushed = time => Math.floor(clamp(DRAWN * Math.exp(Math.log(ALL / DRAWN) * time / (seconds[6] - .5)), DRAWN, ALL) + 1e-6);                     // and then faster and faster
+
+  // ---- Sizes ----
+  let W, H, small, beside, dpr, area, spread, near, low, full, tall, grid, tiles;
+  const between = (a, b, t) => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t) });
+  const plot = (left, right, top, base) => ({ left, right, top, base, X: v => mix(left, right, (v / WIDE + SIDE) / BARS) });
+  const shape = (a, b, t) => plot(...["left", "right", "top", "base"].map(side => mix(a[side], b[side], t)));
+  function layout(w, h, foot) {                                                  // as many cards next to each other as makes them easiest to read
+    const middle = small ? 10 : 24, head = small ? 17 : 27, gap = small ? 2 : 4, half = (w - middle) / 2, most = Math.max(...[0, 1].map(g => labels[0].filter(l => l === g).length));
+    const [best] = [3, 4, 5, 6, 7, 8, 10].map(cols => { const rows = Math.ceil(most / cols), cw = (half - (cols - 1) * gap) / cols, ch = (h - head - foot - (rows - 1) * gap) / rows; return { cols, rows, cw, ch, fit: Math.min(cw / (small ? .8 : .95), ch) }; }).sort((a, b) => b.fit - a.fit);
+    return { ...best, half, middle, foot: h - foot, at: ({ g, k }) => ({ x: g * (half + middle) + k % best.cols * (best.cw + gap), y: head + Math.floor(k / best.cols) * (best.ch + gap), w: best.cw, h: best.ch }) };
+  }
+  function build(sizes) {
+    ({ W, H, small, dpr } = sizes); beside = sizes.x0 > 0;
+    const left = small ? 34 : 54, foot = small ? 32 : 47, L = beside ? H : Math.round(clamp(H * .42, small ? 130 : 200, small ? 180 : 262)), x0 = beside ? sizes.x0 : 0, y0 = H - L;
+    area = { x: 0, y: 0, w: beside ? sizes.FW : W, h: beside ? H : H - L - (small ? 6 : 10) };
+    spread = layout(W, H, small ? 0 : 4); near = layout(area.w, area.h, small ? 17 : 28);
+    low = plot(x0 + left, W - 1, y0 + 1, y0 + L - foot); full = plot(left, W - 1, 1, H - foot); tall = (low.right - low.left) / BARS * .8;
+    const cols = 14, rows = Math.ceil((DRAWN - 2) / cols), cw = area.w / cols, ch = area.h / rows, named = !small && ch > 38, w = Math.min(cw - (small ? 3 : 7), (ch - (named ? 18 : 4)) / .72), h = w * .72;
+    grid = { named, at: k => { const j = k - 2, row = rows - 1 - Math.floor(j / cols); return { x: (j % cols + .5) * cw - w / 2, y: (row + .5) * ch - h / 2 - (named ? 6 : 0), w, h }; } };       // the first to fly are at the bottom
+    tiles = null;
+  }
+
+  // ---- The pieces of the picture ----
+  const wideAs = (said, size, weight) => widthOf(said, size, weight, FONT.ui), fitting = (names, width, size, weight) => fits(names, width, size, weight, FONT.ui), strip = h => clamp(h * .17, 3.5, 9);
+  function card(i, { x, y, w, h }, { label, big = 0, seen = 1 }) {               // `big` is 1 when there is room to say what the numbers are
+    const group = GROUPS[labels[0][i]], s = strip(h), id = clamp(Math.min(h * .27, w * .27), 7.5, 14), size = clamp(Math.min(h * .4, w * .43), 10, 21), pad = Math.max(2.5, w * .09);
+    fill(x, y, w, h, "#fff"); fill(x, y, w, h, group.tint, seen); box(x, y, w, h, "#b9b9b9", seen); if (label !== undefined) fill(x, y, w, s, GROUPS[label].strip);
+    const long = !small && big > 0 && wideAs("888", size, 600) + wideAs(" eggs", size * .72, 400) < w - 6, prefix = long ? wideAs("id ", id, 400) : 0; if (long) words("id", x + pad, y + s + id * 1.12, { size: id, color: group.ink, alpha: seen * big });
+    words(String(i + 1), x + pad + prefix * big, y + s + id * 1.12, { size: id, weight: 700, color: group.ink, alpha: seen });
+    const said = String(eggs[i]), after = long ? wideAs(" eggs", size * .72, 400) : 0, wide = wideAs(said, size, 600), from = x + w / 2 - (wide + after * big) / 2, base = y + h - Math.max(3, (h - s - id * 1.12 - size * .7) * .42);
+    words(said, from, base, { size, weight: 600, alpha: seen }); if (long) words("eggs", from + wide + size * .2, base, { size: size * .72, color: SOFT, alpha: seen * big });
+  }
+  function heads(at, names, seen, value, known) {                                // the name of each group, and its mean
+    const size = small ? 11.5 : 16, y = small ? 12 : 18, both = GROUPS.map(({ name }) => names(name)), room = at.half - wideAs(both[1].at(-1), size, 700) - 8;
+    const said = value.map(v => fitting([`mean ${number(v)}`, number(v)], room, size, 600)), short = both[0].findIndex((_, n) => both.every((name, g) => wideAs(name[n], size, 700) + 8 + wideAs(said[g], size, 600) <= at.half));      // when one name is too long, we shorten both
+    [0, 1].forEach(g => {
+      const x = g * (at.half + at.middle); words(both[g].at(short), x, y, { size, weight: 700, color: GROUPS[g].ink, alpha: seen }); words(said[g], x + at.half, y, { size, weight: 600, align: "right", alpha: known });
+    });
+  }
+  const plain = name => [name], permuted = name => [`permuted \u201c${name}\u201d`, `\u201c${name}\u201d`];
+  function sum([a, b], seen) {                                                   // mean - mean = difference, below the cards
+    if (seen <= 0) return; const size = small ? 12 : 16.5, y = near.foot + (small ? 13 : 21), space = size * .3, said = [[number(a), GROUPS[0].ink, 600], ["\u2212", INK, 400], [number(b), GROUPS[1].ink, 600], ["=", INK, 400], [number(a - b), INK, 700]]; if (!small) said.unshift(["difference in means:", SOFT, 400]);
+    let x = (area.w - said.reduce((all, [one, , weight]) => all + wideAs(one, size, weight) + space, -space)) / 2;
+    for (const [one, color, weight] of said) { words(one, x, y, { size, weight, color, alpha: seen }); x += wideAs(one, size, weight) + space; }
+    return { x: x - space, y };
+  }
+  // A whole permuted dataset, as small as we want it: the frogs in their permuted groups, in the colors of their actual treatments
+  function mosaic(k, { x, y, w, h }, g = c) {
+    const label = labels[k + 1], apart = Math.max(w * .05, .7), half = (w - apart) / 2, { cols, rows } = near, top = h * .13, n = [0, 0];
+    g.fillStyle = PAPER; g.fillRect(x, y, w, h);
+    label.forEach((l, i) => { const m = n[l]++, x0 = x + l * (half + apart); g.fillStyle = GROUPS[labels[0][i]].cell; g.fillRect(x0 + m % cols * half / cols, y + top + Math.floor(m / cols) * (h - top) / rows, half / cols * .9, (h - top) / rows * .9); });
+    [0, 1].forEach(l => { g.fillStyle = GROUPS[l].strip; g.fillRect(x + l * (half + apart), y, half, top * .75); });
+  }
+  function sheet() {                                                             // all of them, drawn once
+    if (tiles) return tiles; const { w, h } = grid.at(2), PW = Math.ceil(w * dpr), PH = Math.ceil(h * dpr), pic = blank(PW * DRAWN, PH), g = pic.getContext("2d"); g.scale(dpr, dpr);
+    for (let k = 0; k < DRAWN; k++) mosaic(k, { x: k * PW / dpr, y: 0, w, h }, g); return (tiles = { pic, PW, PH });
+  }
+  function tile(k, { x, y, w, h }, seen = 1) { if (seen <= 0) return; const { pic, PW, PH } = sheet(); c.globalAlpha = seen; c.imageSmoothingQuality = "high"; c.drawImage(pic, k * PW, 0, PW, PH, x, y, w, h); c.globalAlpha = 1; }
+
+  // The plot: every block is one permuted dataset. The more there are, the lower they get, and the less we see of each
+  const limit = n => share * n + 1.6 * Math.sqrt(share * n) + 1, unit = (n, { top, base }) => Math.min(tall, (base - top - (small ? 32 : 50)) / limit(n)), gray = n => part(Math.log(n), Math.log(DRAWN), Math.log(6 * DRAWN));
+  const block = (k, n, at) => { const u = unit(n, at), a = at.X((bars[k] - SIDE) * WIDE), b = at.X((bars[k] - SIDE + 1) * WIDE); return { x: a + .5, y: at.base - (under[k] + 1) * u, w: b - a - 1, h: u }; };
+  function pile(n, at, colors = 0, on = b => shaded[b]) {                        // `colors` is 1 when we shade the p-value
+    const u = unit(n, at), wash = gray(n), heights = Array(BARS).fill(0); for (let k = 0; k < n; k++) heights[bars[k]]++;
+    heights.forEach((many, b) => { if (many) { const x = at.X((b - SIDE) * WIDE) + .5, w = at.X(WIDE) - at.X(0) - 1; fill(x, at.base - many * u, w, many * u, BAR); if (on(b) && colors) fill(x, at.base - many * u, w, many * u, TAIL, colors); } });
+    if (wash < 1) for (let k = 0; k < Math.min(n, DRAWN); k++) tile(k, block(k, n, at), 1 - wash);
+    if (u > 2.2) for (let k = 0; k < n; k++) { const b = block(k, n, at); line(b.x, b.y + .5, b.x + b.w, b.y + .5, "#fff", 1, part(u, 2.2, 6)); }
+  }
+  function axes(at, n) {
+    const { left, right, top, base, X } = at, tick = small ? 10 : 13.5, size = small ? 11 : 15, u = unit(n, at), step = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(s => s * u >= (small ? 22 : 34));
+    for (let v = 0; base - v * u > top + 6; v += step) { line(left, base - v * u, right, base - v * u, "#e5e5e5"); words(count(v), left - (small ? 4 : 7), base - v * u + tick * .35, { size: tick, color: SOFT, align: "right" }); }
+    c.save(); c.translate(left - (small ? 25 : 40), (top + base) / 2); c.rotate(-Math.PI / 2); words("Permutations", 0, 0, { size, align: "center" }); c.restore();
+    for (let v = -200; v <= 200; v += 100) { line(X(v), base, X(v), base + 3, "#737373"); words(String(v).replace("-", "\u2212"), X(v), base + 3 + tick * 1.05, { size: tick, color: SOFT, align: "center" }); }
+    words(fitting(["Difference in means (preferred \u2212 nonpreferred)", "Difference in means"], right - left, size), (left + right) / 2, base + (small ? 28 : 40), { size, align: "center" });
+  }
+  const frame = ({ left, right, top, base }) => box(left, top, right - left, base - top, FRAME);
+  function dotted({ X, top, base }, v, color, seen = 1) {
+    if (seen <= 0) return; const x = X(v); c.save(); c.globalAlpha = seen; c.lineCap = "round"; line(x, top + 2, x, base, "#fff", small ? 3.6 : 5.5, .8 * seen); c.setLineDash(small ? [.1, 4] : [.1, 6]); line(x, top + 4, x, base, color, small ? 2 : 3, seen); c.restore();
+  }
+  function ours(at, seen = 1) {                                                  // our observed difference, as a dotted line with its name
+    dotted(at, observed, INK, seen); const size = small ? 11 : 15; words(`observed ${number(observed)}`, at.X(observed) - (small ? 5 : 9), at.top + (small ? 13 : 20), { size, weight: 700, align: "right", alpha: seen, edge: 4 });
+  }
+  const heading = ({ right, top }, said, seen, y = 0) => words(said, right - (small ? 6 : 12), top + (small ? 13 : 20) + y, { size: small ? 11.5 : 16, weight: 700, align: "right", alpha: seen, edge: 4 });
+  const ring = ({ x, y, w, h }, seen) => { if (seen > 0) { c.globalAlpha = seen; c.strokeStyle = INK; c.lineWidth = small ? 1.2 : 1.8; c.strokeRect(x - .5, y - .5, w + 1, h + 1); c.globalAlpha = 1; } };
+  function newest(k, n, at, seen) {                                              // the newest block, and its difference
+    if (seen <= 0) return; const b = block(k, n, at), size = small ? 11 : 15, said = number(differences[k]), room = wideAs(said, size, 700) / 2 + (small ? 4 : 6), near_line = Math.abs(b.x + b.w / 2 - at.X(observed)) < room;
+    ring(b, seen); words(said, near_line ? at.X(observed) + room : b.x + b.w / 2, b.y - (small ? 4 : 6), { size, weight: 700, align: "center", alpha: seen, edge: 4 });
+  }
+  function guess(at, seen, next) {                                               // where they thought the center would be. `next` is where the label of the mean ends, once we show it
+    if (seen <= 0 || !kept.locked) return; const said = "you predicted", size = small ? 10.5 : 14, r = small ? 3.5 : 5, y = next ? next.y : at.top + (small ? 27 : 42), m = y - size * .33, x = at.X(+kept.predict ? 0 : observed);
+    const [from, align, corners] = next ? [next.x + 4.4 * r, "left", [[next.x + 3.4 * r, m - r], [next.x + 3.4 * r, m + r], [next.x + 1.7 * r, m]]]
+      : +kept.predict ? [Math.max(x, at.X(observed) + wideAs(said, size, 600) / 2 + 6), "center", [[x - r, y + r], [x + r, y + r], [x, y + 2.4 * r]]] : [x - 3.6 * r, "right", [[x - 3 * r, m - r], [x - 3 * r, m + r], [x - 1.3 * r, m]]];
+    words(said, from, y, { size, weight: 600, color: GREEN, align, alpha: seen, edge: 4 }); c.globalAlpha = seen; c.fillStyle = GREEN; c.beginPath(); corners.forEach(corner => c.lineTo(...corner)); c.fill(); c.globalAlpha = 1;
+  }
+
+  // ---- What is going on at `where` ----
+  function draw(where) {
+    at = where;
+    if (where <= 1) start(where * seconds[0]);
+    else if (where <= 3) permute(0, where <= 2 ? (where - 1) * seconds[1] : seconds[1] + (where - 2) * seconds[2]);
+    else if (where <= 5) permute(1, Math.min(where - 3, 1) * seconds[3]);
+    else if (where <= 6) many((where - 5) * seconds[5]);
+    else distribution(where - 6);
+  }
+  function start(time) {                                                         // the actual data: the cards make room for the plot, and we find both means and their difference
+    const go = ease(part(time, 0, 1.1)), at = { ...near, half: mix(spread.half, near.half, go), middle: mix(spread.middle, near.middle, go) };
+    const seen = ease(part(time, 2.7, 3.3)); if (seen > 0) { axes(low, 1); frame(low); fill(low.left - 60, low.top - 2, W, H, "#fff", 1 - seen); }
+    places[0].forEach((place, i) => card(i, between(spread.at(place), near.at(place), go), { label: place.g, big: 1 - part(go, 0, .5) }));
+    heads(at, plain, 1, means[0], part(time, 1.2, 1.7)); const end = sum(means[0], part(time, 2, 2.5)), move = ease(part(time, 3.1, 4)), size = small ? 11 : 15;
+    if (move >= 1) ours(low); else if (move > 0) {                              // the difference moves to its place in the plot
+      const said = `observed ${number(observed)}`, to = [low.X(observed) - (small ? 5 : 9), low.top + (small ? 13 : 20)]; dotted(low, observed, INK, part(move, .7, 1)); words(said, mix(end.x, to[0], move), mix(end.y, to[1], move), { size, weight: 700, align: "right", alpha: part(move, 0, .3), edge: 4 });
+    }
+  }
+  function permute(r, time) {                                                    // permutation r + 1
+    const plan = plans[r], from = places[r], to = places[r + 1], swap = part(time, ...plan.swap), gone = 1 - part(time, 0, .35), land = part(time, ...plan.land), loose = time > plan.off[0] && time < plan.deal[1];
+    axes(low, r + 1); pile(r + (land >= 1), low); ours(low); frame(low); if (r) newest(0, 1, low, gone); newest(r, r + 1, low, part(time, plan.land[1], plan.land[1] + .25));
+    // The cards. Those that change places go last, on top of the others
+    const step = (place, i) => { const other = to[i]; return other === place ? 0 : ease(part(swap, .3 * luck(i, 5), .7 + .3 * luck(i, 5))); }, rect = i => between(near.at(from[i]), near.at(to[i]), step(from[i], i));
+    const faded = loose ? 1 - .45 * Math.min(part(time, ...plan.off), 1 - part(time, ...plan.deal)) : 1;
+    [...from.keys()].sort((a, b) => (from[a] !== to[a]) - (from[b] !== to[b])).forEach(i => card(i, rect(i), { label: loose ? undefined : labels[time >= plan.deal[1] ? r + 1 : r][i], seen: faded }));
+    heads(near, r ? permuted : plain, gone, means[r], gone); heads(near, permuted, part(time, ...plan.swap), means[r + 1], part(time, ...plan.means)); sum(means[r], gone); sum(means[r + 1], part(time, ...plan.sum));
+    // The labels, when they are not on a card
+    if (loose) for (const trip of trips[r]) {
+      const legs = ["off", "mixed", "deal"].map((leg, n) => { const [a, b] = plan[leg], late = n === 2 ? trip.to / eggs.length : trip.late; return ease(part(time, mix(a, b, late * .5), mix(a, b, .5 + late * .5))); });
+      const s = near.at(from[trip.i]), e = near.at(from[trip.to]), w = s.w, h = strip(s.h), heap = trip.heap.map(({ x, y, turn }) => [area.w * (.5 + x * .52), near.at({ g: 0, k: 0 }).y + (near.foot - 27) * (.48 + y * .6), turn]);
+      let spot = [s.x + w / 2, s.y + h / 2, 0]; [heap[0], heap[1], [e.x + w / 2, e.y + h / 2, 0]].forEach((next, n) => { spot = spot.map((v, j) => mix(v, next[j], legs[n])); });
+      const up = Math.min(legs[0], 1 - legs[2]), thick = h * (1 + .5 * up); c.save(); c.translate(spot[0], spot[1]); c.rotate(spot[2]); fill(-w / 2 - 1, -thick / 2 - 1, w + 2, thick + 2, "#fff", up); fill(-w / 2, -thick / 2, w, thick, GROUPS[trip.g].strip); c.restore();
+    }
+    // The whole dataset becomes a block
+    if (land > 0 && land < 1) { const e = ease(land), b = between({ x: 0, y: near.at({ g: 0, k: 0 }).y, w: area.w, h: near.foot - near.at({ g: 0, k: 0 }).y }, block(r, r + 1, low), e); c.globalAlpha = part(land, 0, .3); mosaic(r, b); c.globalAlpha = 1; ring(b, part(land, .1, .4)); }
+  }
+  function many(time) {                                                          // number 3 to 100, all at once
+    const n = landed(time), grow = ease(part(time, 4.9, 5.9)), at = grow ? shape(low, full, grow) : low, gone = 1 - part(time, 0, .5);
+    if (gone > 0) { places[2].forEach((place, i) => card(i, near.at(place), { label: place.g })); heads(near, permuted, 1, means[2], 1); sum(means[2], 1); fill(area.x, area.y, area.w, area.h, "#fff", 1 - gone); }
+    axes(at, n); pile(n, at); ours(at); guess(at, part(time, 5.6, 6.1)); newest(1, 2, low, gone); frame(at); heading(at, `${n} permutations`, part(time, .4, .8));
+    for (let k = 2; k < DRAWN; k++) {
+      const t = part(time, fly(k), fly(k) + FLIGHT), come = part(time, .4 + .009 * k, .75 + .009 * k); if (t >= 1 || come <= 0) continue;
+      const home = grid.at(k), e = ease(t), b = between(home, block(k, Math.max(n, k + 1), at), e); tile(k, b, come); if (grid.named) words(number(differences[k]), home.x + home.w / 2, home.y + home.h + 13, { size: 11.5, align: "center", alpha: come * (1 - part(t, 0, .2)) });
+    }
+  }
+  function distribution(where) {                                                 // 0 is 100 permutations, 1 all of them, 2 the center, 3 where they shade it, and 4 the p-value
+    const n = rushed(clamp(where) * seconds[6]), ask = part(where, 2, 3), end = part(where, 3, 4), centered = part(where, 1, 2) * (1 - ask), at = full, on = end > 0 ? extreme : b => shaded[b];
+    const band = (from, to, color, seen) => fill(at.X((from - SIDE) * WIDE), at.top, at.X(to * WIDE) - at.X(from * WIDE), at.base - at.top, color, seen * ask);
+    if (over >= 0 && !shaded[over]) band(over, over + 1, "#000", .05); for (let b = 0, from; b < BARS; b++) if (on(b)) { from = b; while (b < BARS && on(b)) b++; band(from, b, TAIL, .13); }
+    axes(at, n); pile(n, at, ask, on); ours(at); dotted(at, -observed, INK, .55 * end); frame(at);
+    guess(at, +kept.predict ? 1 - part(where, 1, 1.4) : 1 - ask); heading(at, `${count(n)} permutations`, 1);
+    const size = small ? 11 : 15, middle = differences.reduce((a, b) => a + b, 0) / ALL;
+    if (centered > 0) {
+      const y = at.base - Math.max(...high) * unit(ALL, at), known = part(where, 1.4, 2) * (1 - ask), mean = `mean ${number(middle)}`, label = { x: at.X(middle) + wideAs(mean, size, 700) / 2, y: y - (small ? 9 : 15) };
+      line(at.X(middle), y - (small ? 6 : 10), at.X(middle), at.base, INK, small ? 1.4 : 2, centered); words(mean, at.X(middle), label.y, { size, weight: 700, align: "center", alpha: known, edge: 4 }); if (+kept.predict) guess(at, known, label);
+    }
+    if (ask > 0) {
+      const many = high.reduce((sum, h, b) => sum + (shaded[b] ? h : 0), 0), y = small ? 15 : 22;
+      if (many) heading(at, `shaded: ${count(many)} / ${count(ALL)} = ${fixed(many / ALL, 2)}`, ask * (1 - end), y);
+      else if (!kept.found) words(fitting(["drag across the bars to shade them", "drag across to shade"], at.right - at.X(observed) - 12, size, 600), (at.X(observed) + at.right) / 2, at.top + (small ? 30 : 48), { size, weight: 600, color: GREEN, align: "center", alpha: ask * (1 - end), edge: 4 });
+    }
+    if (end > 0) {
+      const y = at.base - high[SIDE - PER - 1] * unit(ALL, at) - (small ? 10 : 18); [[-1, low_tail], [1, high_tail]].forEach(([side, many]) => words(count(many), at.X(side * line_at * 1.9), y, { size: size * 1.15, weight: 700, color: TAIL, align: "center", alpha: end, edge: 4 }));
+      heading(at, `p-value = ${fixed((low_tail + high_tail) / ALL, 2)}`, end, small ? 15 : 22);
+    }
+  }
+
+  const figure = { seconds, flagged: [], build, draw }; changed(); parts(); return figure;
+});
+</script>

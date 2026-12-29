@@ -1,5 +1,6 @@
 <!-- What the scrolling figures in 8.1 (sampling.html), 8.2 (sampling_error.html) and 9.1 (bootstrap.html) have in common: how they look on the page, the hillside with all of its plants,
      the flags, the petals, the pencil, and how the picture follows the text. The picture stays in view while the text scrolls, and goes from one step to the next.
+     The frogs in 11.2 (permute.html) follow the text in the same way, without the hillside.
      petals.webp:  petals cut out of clarkia_pics/petal_page.png (xantiana) and clarkia_pics/parv_color_poly_1.png (parviflora: a white flower, colored pink here)
      hillside.jpg: clarkia_pics/many_xan_3.png, faded
      spots.csv:    where each plant stands in the picture, from scripts/make_sr_census.R
@@ -37,6 +38,7 @@
 @media (min-width: 768px) { @container sampling-steps (max-width: 839.9px) { .sampling-steps .stage { padding-top: 2.6rem; } } }
 @media (prefers-reduced-motion: reduce) { .sampling-steps .top { transition: none; } }
 @media print {                                          /* the text, and the plot */
+  main.page-columns, main .page-columns { display: block !important; } main.page-columns { padding: 0 1.5em; } main .no-row-height { height: auto !important; }      /* in one column, or the text can end up on top of a plot that starts on a new page */
   #quarto-document-content .sampling-steps { container-type: normal; }
   .sampling-still { display: revert; }
   .sampling-steps .stage, .sampling-steps > figcaption { display: none; }
@@ -82,7 +84,7 @@ function hillsideFigure(label, design) {
     .map(([x, y, w, h, bx, by, area]) => ({ x, y, w, h, bx, by, area })), PARV = 3;                          // the first three are parviflora
   const ANGLES = { X: [-112, 122, -34, 33], P: [-95, 178, -10, 74] }, CM = 16, GROWN = 1.12;               // how the four petals sit, how long 1 cm is on the hillside, and how large the flagged plants get
   const luck = (id, n) => (Math.imul(id * 31 + n, 2654435761) >>> 0) / 4294967296;                         // varies how plants look, but always in the same way
-  const plants = data.plants.match(/.{10}/g).map((s, i) => {
+  const plants = (data.plants?.match(/.{10}/g) || []).map((s, i) => {
     const id = i + 1, kind = s[9], xan = kind === "X";
     return { id, kind, x: +s.slice(0, 3), y: +s.slice(3, 6), area: +s.slice(6, 9) / 100, petal: xan ? PARV + Math.floor(luck(id, 1) * (PETALS.length - PARV)) : Math.floor(luck(id, 1) * PARV),
       stem: (xan ? 52 : 38) + 12 * luck(id, 2), lean: 18 * (luck(id, 3) - .5), turn: 26 * (luck(id, 4) - .5), flip: luck(id, 5) > .5, size: .26 * (.4 + .6 * (+s.slice(3, 6) - 125) / 391) };
@@ -111,7 +113,7 @@ function hillsideFigure(label, design) {
     photo = { y: -up, h: tall }; fs = Math.min(FW / 1000, F / 510 * 1.25);
     for (const p of plants) { const top = crest(p.x) / 510 * tall - up; p.X = p.x / 1000 * FW; p.Y = top + (p.y - crest(p.x)) / (510 - crest(p.x)) * (F - top); }
     figure.build({ W, H, FW, F, V: W - x0, L, x0, y0, small, dpr, fs });            // the hillside is FW x F, and below it (or beside it) is room for V x L, from (x0, y0)
-    if (ready) plantAll();
+    if (ready && hill) plantAll();
   }
 
   // Draws every plant once, from the top of the hill down, and then the plants we flag larger
@@ -188,6 +190,7 @@ function hillsideFigure(label, design) {
   }
 
   const figure = design({ data, steps, c, plants, clamp, mix, ease, part, fixed, luck, INK, SOFT, FRAME, BLUE, RED, FONT, PETALS, blank, halves, words, widthOf, fits, line, fill, box, inside, hillside, sampled, petal, carry, pencil }), { seconds } = figure;
+  figure.redraw = draw;                                                          // for a picture that also changes when we touch it
   function draw() {
     c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = "#fff"; c.fillRect(0, 0, W, H); if (!ready) return;
     c.save(); figure.draw(where, ...others); c.restore();
@@ -212,10 +215,10 @@ function hillsideFigure(label, design) {
   addEventListener("resize", () => wide() && begin());
   root.show = v => { build(); where = v; then = 0; draw(); title(); };           // to take a picture of any moment
 
-  const pencilFont = new FontFace("Nothing You Could Do", `url(${folder}pencil.woff2)`), used = ['400 16px "Source Sans 3"', '600 16px "Source Sans 3"', '700 16px "Source Sans 3"', '400 16px "Source Serif 4"', "400 16px Inconsolata"];
-  Promise.all([picture("petals.webp"), picture("hillside.jpg"), pencilFont.load().then(f => document.fonts.add(f)).catch(() => {}), ...used.map(f => document.fonts.load(f).catch(() => {}))]).then(async ([sheet, back]) => {
+  const green = plants.length > 0, pencilFont = new FontFace("Nothing You Could Do", `url(${folder}pencil.woff2)`), used = ['400 16px "Source Sans 3"', '600 16px "Source Sans 3"', '700 16px "Source Sans 3"', '400 16px "Source Serif 4"', "400 16px Inconsolata"];
+  Promise.all([green && picture("petals.webp"), green && picture("hillside.jpg"), green && pencilFont.load().then(f => document.fonts.add(f)).catch(() => {}), ...used.map(f => document.fonts.load(f).catch(() => {}))]).then(async ([sheet, back]) => {
     hill = back; others = await Promise.all((figure.pictures || []).map(picture));
-    for (const one of PETALS) { const pic = blank(one.w, one.h); pic.getContext("2d").drawImage(sheet, one.x, one.y, one.w, one.h, 0, 0, one.w, one.h); one.sizes = halves(pic); }
+    if (green) for (const one of PETALS) { const pic = blank(one.w, one.h); pic.getContext("2d").drawImage(sheet, one.x, one.y, one.w, one.h, 0, 0, one.w, one.h); one.sizes = halves(pic); }
     ready = true; begin();
   }).catch(() => {                                                               // no pictures: show the text and then the plot, as in print
     watch.disconnect(); root.classList.remove("live"); root.append(...steps, still); sides.remove(); caption.remove(); root.querySelectorAll(".sampling-still").forEach(e => e.classList.remove("sampling-still"));

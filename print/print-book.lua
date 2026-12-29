@@ -13,7 +13,7 @@
 -- web boxes -> print components (defined in print/typst/typst-show.typ)
 local NOTES = {note = "#note[", fyi = "#note[", protip = "#note[", learnmore = "#note[", warning = "#note(warning: true)["}
 local DEFS = {glossary = true, functions = true, packages = true}
-local DROP_DIVS = {tutor = true, games = true}
+local DROP_DIVS = {tutor = true, games = true, answers = true}
 
 local dropped, skip_video, by_video, online = {}, {}, {}, {}
 local function load_drops()
@@ -209,7 +209,7 @@ function main.Div(div)
   if big then local out = pandoc.List({T("#display-line[")}); out:extend(div.content); out:insert(T("]")); return out end
   for c, open in pairs(NOTES) do if cls:includes(c) then return note(div, open) end end
   for c, _ in pairs(DEFS) do if cls:includes(c) then return defs(div) end end
-  if cls:includes("model") or cls:includes("step") then     -- the scrolling figures (21.1 and chapters 8 and 9): the title of a step, and its code, are a small heading
+  if cls:includes("model") or cls:includes("step") then     -- the scrolling figures (21.1 and chapters 8, 9 and 11): the title of a step, and its code, are a small heading
     local title = div.content:remove(1).content:map(function(x) return x.t == "Code" and pandoc.Span({pandoc.RawInline("typst", "#text(weight: 400)["), x, pandoc.RawInline("typst", "]")}) or x end)
     local out = pandoc.List({T("#subhead["), pandoc.Plain(title), T("]")}); out:extend(div.content); return out
   end

@@ -4,7 +4,7 @@
 <nav class="book-bar"><a href="../index.html"><img src="../datasets/stamp-small.png" alt="" width="42" height="55"> Applied Biostatistics</a></nav>
 <header><h1>11. Shuffling</h1>
 <p class="get"><a href="../book_sections/shuffling.html">Read the chapter</a> &middot; On a computer, type yanivjb.github.io/biostats-book/q/shu1</p>
-<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#watch">Animations and videos</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
 <figure class="lead">
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/KQ6zr6kCPj8" title="Every day I’m shuffling: the permutation theme song. LMFAO - Party Rock Anthem ft. Lauren Bennett, GoonRock" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
@@ -153,6 +153,13 @@ observed_diff</code></pre></div>
            abs(diff_in_means) &gt;= abs(observed_diff)) |&gt;
   summarise(p_value = mean(as_or_more_extreme))</code></pre></div>
 </details>
+</section>
+<section id="watch">
+<h2>Animations and videos</h2>
+<figure id="shu2">
+<p><a class="button" href="../book_sections/shuffling/permute.html#fig-shuffles">Watch the animation</a></p>
+<figcaption>A permutation test. The cards are colored by the frogs’ actual treatment, and the strips on top are the labels that we shuffle. The dotted line is our observed difference in means. Permuted differences that are as or more extreme are in red.</figcaption>
+</figure>
 </section>
 <section id="resources">
 <h2>Resources</h2>

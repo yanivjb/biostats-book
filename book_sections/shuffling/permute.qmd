@@ -1,17 +1,21 @@
 ## 11.2 Permute {.unnumbered #permute}
 
+---
+format: html
+include-after-body:
+  - ../../assets/sampling/hillside.html
+  - ../../assets/sampling/permute.html
+---
 
 ::: {.motivation style="background-color: #ffe6f7; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"}
 
 
-**Motivating Scenario:** You want to run a permutation test in R. 
+**Motivating Scenario:** You have a test statistic, and want to know how surprising it would be if the null hypothesis were true. Here, we shuffle our data to find out.
 
 **Learning Goals: By the end of this section, you should be able to:**  
 
 1.  **Explain** the logic of a permutation test and why shuffling data simulates a null hypothesis.  
-2.  **Implement** a permutation test for the difference in means using the `infer` package.
-3.  **Calculate and interpret** a p-value in the context of the data and the null hypothesis.
-4.  **Write** a concise, formal summary of the results of a permutation test.
+2.  **Calculate and interpret** a p-value in the context of the data and the null hypothesis.
 :::
 
 ```{r}
@@ -72,166 +76,176 @@ include_graphics("https://media.giphy.com/media/pRHkn0CC08Wn6/giphy.gif")
 
 <span style="color: Black; font-size:46px;">**PERMUTE THE FROG**</span>
 
+## Shuffling the labels
 
-
-## Permuting once
-
-*Step 4: Permute the data by shuffling values of the explanatory variables across observations.*   
-
-Now we permute the data by randomly shuffling the `treatment` onto our observed response variable, `hatched.eggs`. We can again use the [`infer` package](https://infer.netlify.app/r) to do this! But now when we [`generate()`](https://infer.netlify.app/reference/generate.html) we set `type = "permute"` instead of `type = "bootstrap"`. We also [`specify()`](https://infer.tidymodels.org/reference/specify.html) the model! 
-
-```{r}
-set.seed(1) # so you get the same shuffle as me
-one_perm <- frogs |>
-  specify(hatched.eggs ~ treatment)   |>
-  hypothesize(null = "independence")  |>
-  generate(reps = 1, type = "permute")
-```
-
-@fig-oneperm illustrates a single permutation. The colors show the frogs' actual treatment group, while the x-axis shows their new, randomly permuted "treatment" group. As a result of the shuffle, each permuted group is now a mix of frogs from both original treatments. 
+Now we permute the data by randomly shuffling the treatment labels across our 56 frogs, over and over again (@fig-shuffles).
 
 ```{r}
 #| echo: false
 #| message: false
 #| warning: false
-#| fig-height: 3.5
-#| label: fig-oneperm
-#| fig-cap: "A single permutation of the frog mating data. The colors indicate the actual experimental treatment each frog received ('preferred' or 'nonpreferred'). The x-axis shows the new, randomly assigned labels after one shuffle. This process of breaking the link between the treatment and the outcome (hatched eggs) is repeated many times to create a null distribution."
-#| fig-alt: "A violin plot showing the result of one data permutation. The x-axis shows two 'Permuted Treatment' groups, 'nonpreferred' and 'preferred'. The y-axis shows the number of hatched eggs. Within each permuted group, jittered data points are colored to show their original treatment: red for 'nonpreferred' and blue for 'preferred'. Both permuted groups on the x-axis contain a mix of red and blue points, demonstrating the shuffle."
-
-one_perm|>ungroup()|>rename(perm_treatment= treatment)|> select(-replicate)|>
-    full_join(frogs|>select(hatched.eggs ,  treatment))|>
-  ggplot(aes(x = perm_treatment, y= hatched.eggs))+
-  geom_violin(show.legend = FALSE)+
-  geom_jitter(aes(color = treatment), size = 2.2, alpha = .6,  width= .2) +  
-  stat_summary(fun.data = mean_cl_boot, geom = "pointrange", color = "black", show.legend = FALSE,linewidth = 1.2)+
-  labs(color = "Actual\ntreatment", x = "Permuted \"Treatment\"" , y="# Eggs hatched")
-
-```
-
-
-*Step 5: Calculate the test statistic on this permuted dataset.*      
-
-In this permuted dataset we see a test statistic of:  
-
-```{r}
-one_perm |>
-  calculate(stat = "diff in means",
-            order = c("preferred","nonpreferred"))
-```
-
-This represents one draw from the permuted (null) distribution. Now we do this a bunch to find the sampling distribution and calculate a p-value!
-
-:::warning
-I permuted once (showing steps 4 and 5) for illustrative purposes. When we actually permute we just do them all at once. I only say this because I sometimes see students repeat this step in their analyses, and that is fully unnecessary!
-:::
-
-## The permuted (null) distribution   
-
-*Step 6: Repeat steps 4 and 5 many times to generate the sampling distribution under the null.*   
-
-We generate the permuted distribution (to approximate the null sampling distribution) by increasing the number of permuted reps from 1 to a large number. In the example below, we generate 5000 permuted datasets. 
-
-
-:::aside
-**How many permutations?** There's no strict rule for the number of permutations. It's a trade-off between computational time and the precision of your p-value. A good starting point is five thousand permutations, but one thousand permutations are usually enough if the permutation is taking a while.
-:::
-
-```{r}
-set.seed(1) # so you get the same shuffles as me
-many_perms <- frogs |>
+# 5,000 permutations, and their differences in means. With this seed they are the same as in the next section, and the steps below say what is in the first two
+set.seed(1)
+shuffled_frogs <- frogs |>
   specify(hatched.eggs ~ treatment)   |>
   hypothesize(null = "independence")  |>
-  generate(reps = 5000, type = "permute")|>
-  calculate(stat = "diff in means",
-            order = c("preferred","nonpreferred"))
+  generate(reps = 5000, type = "permute")
+many_perms <- shuffled_frogs |>
+  calculate(stat = "diff in means", order = c("preferred", "nonpreferred"))
 ```
 
+::::: {.column-page-right}
+:::: {.sampling-steps}
 
-## The p-value
+::: {.step}
+**The actual data**
 
-*Step 7: Calculate a p-value as the proportion of permuted values that are as or more extreme than what was observed in the actual data.*   
-
-Now we can find the p-value with infer's [`get_p_value()`](https://infer.tidymodels.org/reference/get_p_value.html) function. This function requires three arguments: 
-
-- `x`: The permuted distribution.  
-- `obs_stat`: The observed test statistic. Note that I just pasted in our value of -68.82. This isn't the best practice. I usually assign the observed value directly to a variable in R (to avoid rounding issues induced by copying and pasting).   
-- `direction`: Use `"two-sided"` for a two-tailed test. 
-
-
-
-
-
-```{r}
-#| eval: false
-#| code-fold: true
-#| code-summary: "Code to visualize the permuted distribution and our test stat."
-many_perms |>
-  mutate(as_or_more_extreme = abs(stat) >= 68.8)|>
-  ggplot(aes(x = stat, fill = as_or_more_extreme))+
-  geom_histogram()+
-  geom_vline(xintercept = c(68.8,-68.8), color = "red", lty = 2)
-```
-
-```{r}
-#| echo: false
-#| column: margin
-#| message: false
-#| warning: false
-#| label: fig-permdist
-#| fig-alt: "A histogram titled \"Permuted distribution\" shows a bell-shaped distribution for the \"Difference in means,\" centered at zero. Two dashed red vertical lines mark the observed test statistic (-68.8) and its positive counterpart (+68.8). The bars in the tails beyond these lines are colored dark red, while the bars between the lines are gray, visually representing the p-value."
-#| fig-cap: "The null distribution generated from 5,000 permutations of the frog data. This histogram shows the difference in means we would expect to see if there were no true effect of mate preference. Our observed difference of -68.8 (marked by the dashed line) falls well within the typical range of results expected under the null hypothesis. The p-value is the proportion of permuted results (the red tails) that are as or more extreme than our observed statistic."
-#| fig-width: 3
-#| fig-height: 3
-many_perms |>
-  mutate(as_or_more_extreme = abs(stat) >= 68.8)|>
-  ggplot(aes(x = stat, fill = as_or_more_extreme))+
-  geom_histogram()+
-  scale_fill_manual(values = c("darkgrey","firebrick"))+
-  geom_vline(xintercept = c(68.8,-68.8), color = "red",lty = 2, linewidth = 0.9)+
-  labs(x = "Difference in means", fill = "As or more extreme", title = "Permuted distribution")+
-  theme(axis.text.y = element_blank(),
-        axis.title.y = element_blank(),
-        legend.position = "bottom",
-        legend.title.position = "top")
-```
-
-
-
-
-```{r}
-get_p_value(x = many_perms,
-            obs_stat = -68.82,
-            direction = "two-sided")
-```    
-
-
-
-:::fyi
-[`infer`](https://infer.tidymodels.org/)'s [`get_p_value()`](https://infer.tidymodels.org/reference/get_p_value.html) function calculates the two-tailed p-value by multiplying the tail we're looking at by two, rather than summing each side on its own. For symmetric distributions this is fine. For asymmetric sampling distributions, this requires more thought, and it is probably more correct to add up both sides. But this is probably close enough... we're not trying to land a rocket ship here. 
+Here are all 56 frogs. Each card shows a male's id and his number of hatched eggs. The colors show his actual treatment: he mated with his [**preferred**]{style="color:#0e6d89"} or his [**nonpreferred**]{style="color:#B02E30"} female.
 :::
 
-## Interpret the p-value
+::: {.step}
+**The observed difference**
 
+We found 345.11 eggs hatching for preferred matings and 413.93 for nonpreferred matings. So our test statistic is 345.11\ −\ 413.93\ =\ −68.82. It is the dotted line in the plot.
+:::
 
-*Step 8: Interpret the p-value*.    
+::: {.step}
+***Permutation #1***
 
-**Our p-value  is roughly 0.30** (@fig-permdist). This means that roughly three out of every ten permuted datasets, in which the association between mating treatment and egg number was randomly shuffled, generate a difference in means as or more extreme than the one we observed. 
+If the null hypothesis is true, the treatment does not matter, and any frog could have had any label. So we randomly shuffle the labels (the strips on top of the cards) across frogs. Every frog keeps his id and his eggs.
+:::
 
+::: {.step}
+**The permuted difference**
 
-Therefore, we **fail to reject the null hypothesis**, as we do not have enough evidence to support the alternative hypothesis that the number of eggs hatched differs between preferred and nonpreferred matings.  
+As a result of the shuffle, each permuted group is now a mix of frogs from both original treatments. (The color of a card still shows the actual one.) In this permuted dataset, the difference in means is 387.15\ −\ 374.79\ =\ 12.36.
+:::
 
-## A write up
+::: {.step}
+***Permutation #2***
+
+Let's do that again. This time our permuted difference in means is 350.15\ −\ 409.24\ =\ −59.09.
+:::
+
+::: {.step}
+**Make a prediction**
+
+Next, we do this many times to build up the distribution of permuted differences.
+
+::: {.your-turn}
+Will this distribution be centered around our observed difference or around zero?
+
+- Around our observed difference (−68.82)
+- Around zero
+
+Why do you think so?
+:::
+:::
+
+::: {.step}
+**100 permutations**
+
+Now many shuffles at a time. Every box in the plot is the difference in means from one permuted dataset.
+:::
+
+::: {.step}
+**5,000 permutations**
+
+And many more. This is the permuted (null) distribution: the differences in means that we expect under chance alone.
+:::
+
+::: {.step}
+**Revisit the question**
+
+Was the distribution centered around our observed difference or around zero?
+
+::: {.your-turn}
+Was your prediction right or wrong?
+
+- Right
+- Wrong
+
+Now revisit your explanation. What would you say now?
+:::
+:::
+
+::: {.step}
+**Find the p-value**
+
+Shuffling breaks any true relationship between treatment and eggs, so the permuted differences are centered around zero. The p-value is the proportion of them that are as or more extreme than what we observed in the actual data.
+
+::: {.your-turn}
+Drag across the plot to shade the p-value.
+
+Why did you shade this part?
+
+::: {.answers}
+- That is one tail. But we would be equally surprised by a difference of 68.82 in the other direction, so shade the other tail, too.
+- The middle does not count: these differences are closer to zero, so they are less extreme than ours.
+- Almost! Shade every difference that is at least as far from zero as ours, all the way out, on both sides.
+- Right! Now scroll on.
+:::
+:::
+:::
+
+::: {.step}
+**The p-value**
+
+Of our 5,000 permuted differences, 746\ +\ 755\ =\ 1,501 are as or more extreme than the one we observed. So **our p-value is roughly 0.30**. This means that roughly three out of every ten permuted datasets, in which the association between mating treatment and egg number was randomly shuffled, generate a difference in means as or more extreme than the one we observed. Therefore, we **fail to reject the null hypothesis**.
+:::
+
+::::
+:::::
 
 ```{r}
 #| echo: false
-pval <-get_p_value(x = many_perms, obs_stat = -68.82, direction = "two-sided")
-```    
+#| fig-width: 8
+#| fig-height: 6.2
+#| fig-cap: "A permutation test. The cards are colored by the frogs' actual treatment, and the strips on top are the labels that we shuffle. The dotted line is our observed difference in means. Permuted differences that are as or more extreme are in red."
+#| fig-alt: "Three plots. The first shows the actual data: 56 cards with the id and the number of hatched eggs of every frog. The 27 preferred ones are blue, with a mean of 345.11, and the 29 nonpreferred ones are red, with a mean of 413.93. The second is one permutation: the same cards after we shuffled the labels, so that both groups are now a mix of blue and red cards, with means of 387.15 and 374.79. The third is a histogram of the differences in means from 5,000 permutations. It is centered around zero, and a dotted line marks our observed difference, −68.82. The 746 differences at or below it and the 755 at or above 68.82 are red, and make up a p-value of 0.30. On the website, the labels come off the cards, get mixed up, and go to other frogs. Then the whole permuted dataset becomes a box in the plot of permuted differences. After two of these, we do many at a time, until the boxes become the histogram."
+#| label: fig-shuffles
+# For print, and until the website's version (assets/sampling/permute.html) has loaded
+library(patchwork)
+two_sets <- bind_rows("The actual data: difference in means = \u221268.82" = select(frogs, eggs = hatched.eggs, label = treatment),
+                      "Permutation #1: difference in means = 12.36" = shuffled_frogs |> ungroup() |> filter(replicate == 1) |> select(eggs = hatched.eggs, label = treatment), .id = "set") |>
+  left_join(transmute(frogs, eggs = hatched.eggs, id = row_number(), actual = treatment), by = "eggs") |>
+  arrange(id) |>
+  mutate(set = factor(set, levels = unique(set)), left = if_else(label == "preferred", 0, 10.5)) |>
+  mutate(x = left + (row_number() - 1) %% 10, y = -((row_number() - 1) %/% 10), .by = c(set, label))
+two_means <- summarise(two_sets, mean = mean(eggs), .by = c(set, label, left))
+plot_cards <- ggplot(two_sets, aes(x = x, y = y)) +
+  geom_tile(aes(fill = actual), alpha = 0.15, color = "grey70", width = 0.94, height = 0.92, show.legend = FALSE) +
+  geom_tile(aes(y = y + 0.4, fill = label), width = 0.94, height = 0.12, show.legend = FALSE) +
+  geom_text(aes(label = eggs), nudge_y = -0.24, size = 3.4) +
+  geom_text(aes(label = id, color = actual), nudge_x = -0.41, nudge_y = 0.18, hjust = 0, size = 2.5, show.legend = FALSE) +
+  geom_text(data = two_means, aes(x = left - 0.47, y = 0.82, label = label, color = label), hjust = 0, fontface = "bold", size = 3.9, show.legend = FALSE) +
+  geom_text(data = two_means, aes(x = left + 9.47, y = 0.82, label = sprintf("mean %.2f", mean)), hjust = 1, size = 3.9) +
+  facet_wrap(~set, ncol = 1) +
+  coord_cartesian(ylim = c(-2.5, 1.15), expand = FALSE, clip = "off") +
+  theme(axis.title = element_blank(), axis.text = element_blank(), axis.ticks = element_blank(), panel.grid = element_blank(), panel.border = element_blank())
+plot_perms <- ggplot(many_perms, aes(x = stat, fill = round(abs(stat), 2) >= 68.82)) +
+  geom_histogram(breaks = 68.82 / 3 * (-10:11), color = "white", show.legend = FALSE) +
+  geom_vline(xintercept = -68.82, linetype = "dotted", linewidth = 0.9) +
+  annotate("text", x = c(-73, -125, 125), y = c(650, 260, 260), hjust = c(1, 0.5, 0.5), label = c("observed \u221268.82", "746", "755"), color = c("black", "firebrick", "firebrick"), size = 3.9) +
+  scale_fill_manual(values = c("darkgrey", "firebrick")) +
+  facet_wrap(~"5,000 permutations: p-value = 0.30") +
+  labs(x = "Difference in means (preferred \u2212 nonpreferred)", y = "Permutations")
+plot_shuffles <- plot_cards / plot_perms + plot_layout(heights = c(1.6, 1))
+plot_shuffles
+```
 
-*Step 9: Write up the results.*   The final step is to write up our results: 
+```{r}
+#| echo: false
+#| results: asis
+# The same data and permutations for the figure on the website: how many eggs every frog has and its treatment (p or n), the label that every frog gets in the first 100 permutations, and all differences in means
+letters_of <- \(labels) paste(substr(labels, 1, 1), collapse = "")
+list(eggs = frogs$hatched.eggs,
+     treatment = letters_of(frogs$treatment),
+     shuffles = shuffled_frogs |> ungroup() |> filter(replicate <= 100) |>
+       summarise(labels = letters_of(treatment[match(frogs$hatched.eggs, hatched.eggs)]), .by = replicate) |> pull(labels),
+     differences = many_perms$stat) |>
+  jsonlite::toJSON(auto_unbox = TRUE, digits = 2) |>
+  cat('<script type="application/json" id="sampling-data">', x = _, '</script>', sep = "")
+```
 
-*In this study, we tested whether the number of hatched eggs differed between wood frogs that mated with preferred versus nonpreferred females. Using a permutation test, we evaluated the null hypothesis that the number of eggs hatched does not differ between these two groups.*     
-
-*On average, frogs that mated with their preferred partner hatched 345.11 eggs, while those that mated with their nonpreferred partner hatched 413.93 eggs. The observed difference in the number of eggs hatched between the two groups was -68.82 eggs.*   
-
-*To assess the significance of this observed difference, we generated a null distribution of the differences in egg counts by permuting the treatment labels (preferred vs. nonpreferred). After running 5,000 permutations, we calculated a two-tailed p-value of `r pull(pval)`. This indicates that in a world where there is no true association between mating treatment and the number of eggs hatched, we would expect to see a difference as extreme as the observed one in about one in three cases due to random chance alone. We therefore fail to reject the null hypothesis. This suggests that there is insufficient evidence to support the claim that the number of hatched eggs is influenced by whether the male mated with a preferred or nonpreferred female.* 
+The [next subsection](#permute_in_r) shows how to do all of this in R.

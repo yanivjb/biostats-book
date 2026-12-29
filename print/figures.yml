@@ -155,6 +155,7 @@ skip-video:
 # (2.5 in, caption beside it) for plots that sit in the margin on the web. Exceptions, width x height in inches:
 size:
   fig-bootdist: 5.35 x 2.4
+  fig-shuffles: 5.35 x 4.4
   fig-sampdist: 5.35 x 2.0
   fig-poscause: 5.35 x 1.35
   fig-minimize_ss_a: 5.35 x 3.5
@@ -205,6 +206,8 @@ wording:
   - {in: ci, from: ', so if you answered that it stays the same, you were right!', to: '.'}
   - {in: ci, from: '[Here is why](boot_gotchas.qmd#bootstrapping-is-unreliable-when-n-is-small)', to: 'We will see why later in this chapter'}
   - {in: ci, from: '**The one that missed:** The chance that it has the true mean in it is 0%. A 95% CI either', to: '**Any one 95% CI** either'}
+  - {in: permute, from: 'Drag across the plot to shade the p-value.', to: 'Which part of the plot of 5,000 permutations is the p-value?'}
+  - {in: permute, from: 'Why did you shade this part?', to: 'Why this part?'}
   - {in: normal_properties, from: '(see the margin)', to: '(see the footnote)'}
   - {in: noRmal, from: '(see simulated data in the margin)', to: '(see simulated data above)'}
   - {in: noRmal, from: 'as shown in the margin', to: 'as shown below'}
