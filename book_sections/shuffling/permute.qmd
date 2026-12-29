@@ -100,7 +100,7 @@ many_perms <- shuffled_frogs |>
 ::: {.step}
 **The actual data**
 
-Here are all 56 frogs. Each card shows a male's id and his number of hatched eggs. The colors show his actual treatment: he mated with his [**preferred**]{style="color:#0e6d89"} or his [**nonpreferred**]{style="color:#B02E30"} female.
+Here are all 56 frogs. Each row shows a male's id, his treatment, and his number of hatched eggs. He mated with his [**preferred**]{style="color:#0e6d89"} or his [**nonpreferred**]{style="color:#B02E30"} female.
 :::
 
 ::: {.step}
@@ -112,13 +112,13 @@ We found 345.11 eggs hatching for preferred matings and 413.93 for nonpreferred 
 ::: {.step}
 ***Permutation #1***
 
-If the null hypothesis is true, the treatment does not matter, and any frog could have had any label. So we randomly shuffle the labels (the strips on top of the cards) across frogs. Every frog keeps his id and his eggs.
+If the null hypothesis is true, the treatment does not matter, and any frog could have had any label. So we randomly shuffle the treatment labels across frogs. Every frog keeps his id and his eggs.
 :::
 
 ::: {.step}
 **The permuted difference**
 
-As a result of the shuffle, each permuted group is now a mix of frogs from both original treatments. (The color of a card still shows the actual one.) In this permuted dataset, the difference in means is 387.15\ −\ 374.79\ =\ 12.36.
+As a result of the shuffle, each permuted group is now a mix of frogs from both original treatments. (The color of an id still shows the actual one.) In this permuted dataset, the difference in means is 387.15\ −\ 374.79\ =\ 12.36.
 :::
 
 ::: {.step}
@@ -200,9 +200,9 @@ Of our 5,000 permuted differences, 746\ +\ 755\ =\ 1,501 are as or more extreme 
 ```{r}
 #| echo: false
 #| fig-width: 8
-#| fig-height: 6.2
-#| fig-cap: "A permutation test. The cards are colored by the frogs' actual treatment, and the strips on top are the labels that we shuffle. The dotted line is our observed difference in means. Permuted differences that are as or more extreme are in red."
-#| fig-alt: "Three plots. The first shows the actual data: 56 cards with the id and the number of hatched eggs of every frog. The 27 preferred ones are blue, with a mean of 345.11, and the 29 nonpreferred ones are red, with a mean of 413.93. The second is one permutation: the same cards after we shuffled the labels, so that both groups are now a mix of blue and red cards, with means of 387.15 and 374.79. The third is a histogram of the differences in means from 5,000 permutations. It is centered around zero, and a dotted line marks our observed difference, −68.82. The 746 differences at or below it and the 755 at or above 68.82 are red, and make up a p-value of 0.30. On the website, the labels come off the cards, get mixed up, and go to other frogs. Then the whole permuted dataset becomes a box in the plot of permuted differences. After two of these, we do many at a time, until the boxes become the histogram."
+#| fig-height: 6.6
+#| fig-cap: "A permutation test. We shuffle the treatment labels across frogs, and the color of an id still shows the actual treatment. The dotted line is our observed difference in means. Permuted differences that are as or more extreme are in dark gray."
+#| fig-alt: "Three plots. The first is a table of the actual data, with the id, treatment and number of hatched eggs of all 56 frogs. The 27 preferred ones are blue, with a mean of 345.11, and the 29 nonpreferred ones are red, with a mean of 413.93. The second is one permutation: the same table after we shuffled the treatment labels, so that both groups are now a mix of blue and red ids, with means of 387.15 and 374.79. The third is a histogram of the differences in means from 5,000 permutations. It is centered around zero, and a dotted line marks our observed difference, −68.82. The 746 differences at or below it and the 755 at or above 68.82 are dark gray, and make up a p-value of 0.30. On the website, the labels leave their rows, get mixed up, and go to other frogs. Then the whole permuted dataset becomes a box in the plot of permuted differences. After two of these, we do many at a time, until the boxes become the histogram."
 #| label: fig-shuffles
 # For print, and until the website's version (assets/sampling/permute.html) has loaded
 library(patchwork)
@@ -210,27 +210,29 @@ two_sets <- bind_rows("The actual data: difference in means = \u221268.82" = sel
                       "Permutation #1: difference in means = 12.36" = shuffled_frogs |> ungroup() |> filter(replicate == 1) |> select(eggs = hatched.eggs, label = treatment), .id = "set") |>
   left_join(transmute(frogs, eggs = hatched.eggs, id = row_number(), actual = treatment), by = "eggs") |>
   arrange(id) |>
-  mutate(set = factor(set, levels = unique(set)), left = if_else(label == "preferred", 0, 10.5)) |>
-  mutate(x = left + (row_number() - 1) %% 10, y = -((row_number() - 1) %/% 10), .by = c(set, label))
+  mutate(set = factor(set, levels = unique(set)), left = if_else(label == "preferred", 0, 5.4)) |>
+  mutate(x = left + (row_number() - 1) %/% 6, y = -((row_number() - 1) %% 6), .by = c(set, label))
 two_means <- summarise(two_sets, mean = mean(eggs), .by = c(set, label, left))
-plot_cards <- ggplot(two_sets, aes(x = x, y = y)) +
-  geom_tile(aes(fill = actual), alpha = 0.15, color = "grey70", width = 0.94, height = 0.92, show.legend = FALSE) +
-  geom_tile(aes(y = y + 0.4, fill = label), width = 0.94, height = 0.12, show.legend = FALSE) +
-  geom_text(aes(label = eggs), nudge_y = -0.24, size = 3.4) +
-  geom_text(aes(label = id, color = actual), nudge_x = -0.41, nudge_y = 0.18, hjust = 0, size = 2.5, show.legend = FALSE) +
-  geom_text(data = two_means, aes(x = left - 0.47, y = 0.82, label = label, color = label), hjust = 0, fontface = "bold", size = 3.9, show.legend = FALSE) +
-  geom_text(data = two_means, aes(x = left + 9.47, y = 0.82, label = sprintf("mean %.2f", mean)), hjust = 1, size = 3.9) +
+plot_table <- ggplot(two_sets, aes(x = x, y = y)) +
+  geom_segment(aes(xend = x + 0.78, y = y - 0.5, yend = y - 0.5), color = "grey85", linewidth = 0.3) +
+  geom_text(aes(x = x + 0.24, label = id, color = actual), hjust = 1, size = 3.9, fontface = "bold", show.legend = FALSE) +
+  geom_text(aes(x = x + 0.77, label = eggs), hjust = 1, size = 3.9) +
+  geom_segment(data = distinct(two_sets, set, x), aes(xend = x + 0.78, y = 0.5, yend = 0.5), color = "grey55", linewidth = 0.3) +
+  geom_text(data = distinct(two_sets, set, x), aes(x = x + 0.24, y = 0.95, label = "id"), hjust = 1, size = 3.4, color = "grey30") +
+  geom_text(data = distinct(two_sets, set, x), aes(x = x + 0.77, y = 0.95, label = "eggs"), hjust = 1, size = 3.4, color = "grey30") +
+  geom_text(data = two_means, aes(x = left, y = 2.1, label = label, color = label), hjust = 0, fontface = "bold", size = 4.2, show.legend = FALSE) +
+  geom_text(data = two_means, aes(x = left + 4.78, y = 2.1, label = sprintf("mean %.2f", mean)), hjust = 1, size = 4.2) +
   facet_wrap(~set, ncol = 1) +
-  coord_cartesian(ylim = c(-2.5, 1.15), expand = FALSE, clip = "off") +
+  coord_cartesian(xlim = c(-0.05, 10.23), ylim = c(-5.7, 2.8), expand = FALSE, clip = "off") +
   theme(axis.title = element_blank(), axis.text = element_blank(), axis.ticks = element_blank(), panel.grid = element_blank(), panel.border = element_blank())
 plot_perms <- ggplot(many_perms, aes(x = stat, fill = round(abs(stat), 2) >= 68.82)) +
   geom_histogram(breaks = 68.82 / 3 * (-10:11), color = "white", show.legend = FALSE) +
   geom_vline(xintercept = -68.82, linetype = "dotted", linewidth = 0.9) +
-  annotate("text", x = c(-73, -125, 125), y = c(650, 260, 260), hjust = c(1, 0.5, 0.5), label = c("observed \u221268.82", "746", "755"), color = c("black", "firebrick", "firebrick"), size = 3.9) +
-  scale_fill_manual(values = c("darkgrey", "firebrick")) +
+  annotate("text", x = c(-73, -125, 125), y = c(650, 260, 260), hjust = c(1, 0.5, 0.5), label = c("observed \u221268.82", "746", "755"), size = 3.9) +
+  scale_fill_manual(values = c("grey68", "grey20")) +
   facet_wrap(~"5,000 permutations: p-value = 0.30") +
   labs(x = "Difference in means (preferred \u2212 nonpreferred)", y = "Permutations")
-plot_shuffles <- plot_cards / plot_perms + plot_layout(heights = c(1.6, 1))
+plot_shuffles <- plot_table / plot_perms + plot_layout(heights = c(1.7, 1))
 plot_shuffles
 ```
 

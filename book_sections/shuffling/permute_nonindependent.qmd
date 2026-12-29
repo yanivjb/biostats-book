@@ -101,7 +101,7 @@ This plot reveals a classic statistical problem. It’s possible that one treatm
 
 ## Permuting with structure
 
-To address this non-independence, we need to shuffle treatment labels **within each year** rather than across the entire dataset. This ensures that any differences we detect are not confounded by the year of data collection. With more complex datasets, this issue can become even trickier, but the same principle applies: you need to preserve the structure of the data by permuting within appropriate groups.
+To address this non-independence, we need to shuffle treatment labels **within each year** rather than across the entire dataset (@fig-within-years). This ensures that any differences we detect are not confounded by the year of data collection. With more complex datasets, this issue can become even trickier, but the same principle applies: you need to preserve the structure of the data by permuting within appropriate groups.
 
 Our test statistic should respect this structure too. So instead of the overall difference in means, we find the difference in means within each year, and then take the average of these two differences.
 
@@ -109,7 +109,76 @@ Our test statistic should respect this structure too. So instead of the overall 
 Comparing preferred and nonpreferred matings within each year is **blocking**, with year as the block (see [Chapter 12](#sec-power-precision)). It does the same job as adding year to a [linear model](#multiple_regression).
 :::
 
+```{r}
+#| echo: false
+#| eval: false
+# Makes shuffle_within_years.gif, the animation in @fig-within-years. Not run when the book is built.
+set.seed(197)
+twelve_frogs <- frogs |>                                                 # the first six frogs of each year
+  mutate(id = row_number()) |>
+  slice_head(n = 6, by = year) |>
+  mutate(row = row_number(), .by = year)
+table_head <- tibble(name = c("id", "treatment", "eggs"), x = c(0.1, 0.38, 0.93), hjust = c(1, 0.5, 1))
 
+# In which row each label is, at first and after every permutation. It is always the row of a frog from the same year.
+# On their way there, the labels are in two heaps, one for each year
+n_perms <- 2
+label_rows <- Reduce(function(row, i) ave(row, twelve_frogs$year, FUN = sample), seq_len(n_perms), accumulate = TRUE, init = twelve_frogs$row)
+heaps <- replicate(2 * n_perms, simplify = FALSE, tibble(x = runif(12, 0.3, 0.7), y = runif(12, 2.4, 4.6), turn = runif(12, -35, 35)))
+late <- runif(12)
+
+# One frame. The time is 0 when all labels are in their old rows, and 1 when they are in their new ones.
+# At 2 we also see the difference in means within each year, and at 3 the average of these differences
+draw_shuffle <- function(i) {
+  perm <- steps$perm[i]; time <- steps$time[i]
+  trip <- function(...) {                                                # from the old row to one spot in the heap, to another, and to the new row
+    stops <- list(...); at <- c(0, 0.35, 0.6, 1); now <- stops[[1]]
+    for (leg in 1:3) {
+      done <- pmin(pmax(((time - at[leg]) / (at[leg + 1] - at[leg]) - 0.4 * late) / 0.6, 0), 1)
+      now <- now + (3 * done^2 - 2 * done^3) * (stops[[leg + 1]] - stops[[leg]])
+    }
+    now
+  }
+  one <- heaps[[2 * perm - 1]]; two <- heaps[[2 * perm]]
+  labels <- twelve_frogs |>
+    mutate(y = trip(label_rows[[perm]], one$y, two$y, label_rows[[perm + 1]]),
+           x = trip(rep(0.38, 12), one$x, two$x, rep(0.38, 12)),
+           turn = trip(rep(0, 12), one$turn, two$turn, rep(0, 12)))
+  in_row <- labels$turn == 0
+  differences <- twelve_frogs |>
+    mutate(label = treatment[order(year, label_rows[[perm + 1]])]) |>
+    summarise(difference = mean(hatched.eggs[label == "preferred"]) - mean(hatched.eggs[label == "nonpreferred"]), .by = year)
+  number <- function(x) sub("-", "\u2212", sprintf("%.1f", x))
+
+  ggplot(twelve_frogs, aes(y = row)) +
+    geom_hline(yintercept = 0:6 + 0.5, color = "grey85", linewidth = 0.3) +
+    geom_text(aes(x = x, y = -0.1, label = name, hjust = hjust), data = table_head, size = 4, color = "grey30") +
+    geom_text(aes(x = 0.1, label = id, color = treatment), hjust = 1, size = 4.4, fontface = "bold") +
+    geom_text(aes(x = 0.93, label = hatched.eggs), hjust = 1, size = 4.4) +
+    geom_text(aes(x = x, y = y, label = treatment, color = treatment), data = labels[in_row, ], size = 4.4, fontface = "bold") +
+    geom_label(aes(x = x, y = y, label = treatment, color = treatment, angle = turn), data = labels[!in_row, ], size = 4.4, fontface = "bold", label.r = unit(0, "pt")) +
+    geom_text(aes(x = 0.93, y = 7.1, label = paste("difference in means:", number(difference))), data = differences, hjust = 1, size = 4.4, alpha = as.numeric(time >= 2)) +
+    facet_wrap(~year) +
+    scale_y_reverse(limits = c(7.6, -0.6), expand = c(0, 0)) +
+    scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) +
+    labs(title = if (time == 0) "The actual data" else paste0("Permutation #", perm),
+         x = if (time < 3) " " else paste("average of the two differences:", number(mean(differences$difference)))) +
+    theme(axis.text = element_blank(), axis.ticks = element_blank(), axis.title.y = element_blank(), axis.title.x = element_text(face = "bold"),
+          panel.grid = element_blank(), legend.position = "none")
+}
+one_shuffle <- function(perm, n) tibble(perm = perm, time = c(seq(0, 1, length.out = n)[-1], 2, 3), seconds = c(rep(0.08, n - 2), 0.8, 1.36, 2.4))
+steps <- bind_rows(tibble(perm = 1, time = 0, seconds = 2), one_shuffle(1, 36), one_shuffle(2, 30))
+save_animation(draw_shuffle, frames = seq_len(nrow(steps)), seconds = steps$seconds, width = 6, height = 3.4, dpi = 200,
+               file = "../../figs/stats_foundations/shuffling/shuffle_within_years.gif")
+```
+
+```{r}
+#| echo: false
+#| label: fig-within-years
+#| fig-cap: "Shuffling the treatment labels within each year, for the first six frogs from each year. The color of an id shows the actual treatment. After each shuffle, we find the difference in means (preferred − nonpreferred) within each year, and then the average of these two differences."
+#| fig-alt: "An animation with two tables next to each other, one for 2010 and one for 2013. Each has the id, treatment and number of hatched eggs of six frogs. The treatment labels leave their rows, get mixed up, and land in new rows. They always stay in the table of their own year. The differences in means are then 6.7 in 2010 and −275.7 in 2013, and the average of the two is −134.5. A second shuffle results in differences of −74.7 and 128.3, and an average of 26.8."
+include_graphics("../../figs/stats_foundations/shuffling/shuffle_within_years.gif")
+```
 
 To do this, we will split our data into different years, permute within each year, and then combine the permuted data to build a null sampling distribution reflecting the structure in the data. Unfortunately `infer` can only get us so far. So instead, we'll take matters into our own hands!
 

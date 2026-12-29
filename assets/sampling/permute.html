@@ -1,5 +1,5 @@
-<!-- Section 11.2: a permutation test, as the text scrolls. Every frog is a card with its id and its number of hatched eggs, tinted by its actual treatment. The strip on top of a card is its label.
-     We shuffle the labels, put the cards into their new groups, and the whole permuted dataset becomes one block in the plot of permuted differences in means. After two of these, students
+<!-- Section 11.2: a permutation test, as the text scrolls. The data are a table: the id of every frog (in the color of its actual treatment), its label, and its number of hatched eggs.
+     We shuffle the labels, put the frogs into their new groups, and the whole permuted dataset becomes one block in the plot of permuted differences in means. After two of these, students
      lock in a prediction, and only then can they scroll on. We do many at a time, they look back at their prediction, and then they shade the p-value themselves.
      The words and the caption are in the chapter (permute.qmd). Its R code shuffles the labels, finds the differences, and draws the plot (for print). How the picture follows the text is in hillside.html -->
 <style>
@@ -37,9 +37,9 @@
 <script>
 if (!window.hillsideFigure) document.write("This is only a piece of section 11.2 (book_sections/shuffling/permute.html). Open that page to see the figure.");
 window.hillsideFigure?.("fig-shuffles", ({ data, steps, c, clamp, mix, ease, part, fixed, INK, SOFT, FRAME, FONT, blank, words, widthOf, fits, line, fill, box }) => {
-  // The two groups: 0 is preferred, 1 is nonpreferred. The strip on a card is its label, and its tint is what really happened
-  const GROUPS = [{ name: "preferred", strip: "#1391B5", ink: "#0e6d89", tint: "#dceff5", cell: "#74bdd1" }, { name: "nonpreferred", strip: "#B02E30", ink: "#B02E30", tint: "#f7e2e0", cell: "#d08886" }];
-  const PAPER = "#fbfaf5", BAR = "#a9a9a9", TAIL = "#B22222", GREEN = "#3a5f0b";
+  // The two groups: 0 is preferred, 1 is nonpreferred. Their dark colors are for words, and the others for the slips around the labels and for tiny pictures of the table
+  const GROUPS = [{ name: "preferred", short: "pref", ink: "#0e6d89", slip: "#1391B5", cell: "#74bdd1" }, { name: "nonpreferred", short: "nonpref", ink: "#B02E30", slip: "#B02E30", cell: "#d08886" }];
+  const PAPER = "#fbfaf5", RULE = "#dedede", BAR = "#adadad", TAIL = "#333333", GREEN = "#3a5f0b";                       // (dark tails: red already means nonpreferred)
   const luck = (a, b = 0) => { let t = Math.imul(a * 97 + b * 7919 + 13, 0x6D2B79F5); t = Math.imul(t ^ t >>> 15, 1 | t); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 4294967296; };        // looks random, but is always the same
 
   // ---- The data: the eggs of every frog, its label in the actual data (0) and in the first permutations (1, 2, ...), and the differences in means of all of them ----
@@ -48,13 +48,13 @@ window.hillsideFigure?.("fig-shuffles", ({ data, steps, c, clamp, mix, ease, par
   const means = labels.slice(0, 3).map(label => [0, 1].map(g => meanOf(label, g))), observed = means[0][0] - means[0][1], line_at = Math.abs(observed);
   const number = v => fixed(v, 2).replace("-", "\u2212"), count = v => v.toLocaleString("en-US");
 
-  // Where the cards are: in which group, and in which place there. After a shuffle, frogs with another label than before change places with frogs from the other group
+  // Where the frogs are: in which group, and in which place there. After a shuffle, frogs with another label than before change places with frogs from the other group
   const places = [labels[0].map((g, i) => ({ g, k: labels[0].slice(0, i).filter(other => other === g).length }))];
   for (const label of labels.slice(1, 3)) {
     const was = places.at(-1), movers = [0, 1].map(g => was.map((place, i) => ({ ...place, i })).filter(({ i, g: from }) => from === g && label[i] !== g).sort((a, b) => a.k - b.k));
     places.push(was.map(({ g, k }, i) => { const j = movers[g].findIndex(mover => mover.i === i); return j < 0 ? { g, k } : { g: 1 - g, k: movers[1 - g][j].k }; }));
   }
-  // Where every label goes in a shuffle: off its card, onto a heap, and then to some card
+  // Where every label goes in a shuffle: out of its row, onto a heap, and then to some row
   const trips = labels.slice(1, 3).map((label, r) => {
     const to = [0, 1].map(g => label.map((l, i) => l === g ? i : -1).filter(i => i >= 0).sort((a, b) => luck(a, r + 1) - luck(b, r + 1)));
     return labels[r].map((g, i) => ({ g, i, to: to[g].pop(), heap: [0, 1].map(n => ({ x: luck(i, 10 * r + n + 20) - .5, y: luck(i, 10 * r + n + 40) - .5, turn: (luck(i, 10 * r + n + 60) - .5) * 1.7 })), late: luck(i, r + 80) }));
@@ -143,7 +143,7 @@ window.hillsideFigure?.("fig-shuffles", ({ data, steps, c, clamp, mix, ease, par
   boxes.forEach((one, k) => one.addEventListener("change", () => { shaded.forEach((_, b) => { if (PARTS[k][1](b)) shaded[b] = one.checked; }); shade(); }));
 
   // ---- When everything happens, in seconds ----
-  const plans = [                                                                // the first two permutations: the labels come off, get mixed up and go to other cards, frogs change groups, and we find the means, their difference, and its place in the plot
+  const plans = [                                                                // the first two permutations: the labels come off, get mixed up and go to other frogs, frogs change groups, and we find the means, their difference, and its place in the plot
     { off: [.2, 1.4], mixed: [1.4, 2.3], deal: [2.3, 4.1], swap: [4.7, 6.3], means: [6.5, 7.1], sum: [7.2, 7.7], land: [8, 9.1] },             // (the first one takes two steps of the text)
     { off: [.1, .8], mixed: [.8, 1.4], deal: [1.4, 2.5], swap: [2.7, 3.7], means: [3.8, 4.2], sum: [4.2, 4.6], land: [4.8, 5.7] }
   ];
@@ -152,20 +152,21 @@ window.hillsideFigure?.("fig-shuffles", ({ data, steps, c, clamp, mix, ease, par
   const rushed = time => Math.floor(clamp(DRAWN * Math.exp(Math.log(ALL / DRAWN) * time / (seconds[6] - .5)), DRAWN, ALL) + 1e-6);                     // and then faster and faster
 
   // ---- Sizes ----
-  let W, H, small, beside, dpr, area, spread, near, low, full, tall, grid, tiles;
+  let W, H, small, beside, dpr, area, spread, near, low, full, tall, grid, tiles, called, across;
   const between = (a, b, t) => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t) });
   const plot = (left, right, top, base) => ({ left, right, top, base, X: v => mix(left, right, (v / WIDE + SIDE) / BARS) });
   const shape = (a, b, t) => plot(...["left", "right", "top", "base"].map(side => mix(a[side], b[side], t)));
-  function layout(w, h, foot) {                                                  // as many cards next to each other as makes them easiest to read
-    const middle = small ? 10 : 24, head = small ? 17 : 27, gap = small ? 2 : 4, half = (w - middle) / 2, most = Math.max(...[0, 1].map(g => labels[0].filter(l => l === g).length));
-    const [best] = [3, 4, 5, 6, 7, 8, 10].map(cols => { const rows = Math.ceil(most / cols), cw = (half - (cols - 1) * gap) / cols, ch = (h - head - foot - (rows - 1) * gap) / rows; return { cols, rows, cw, ch, fit: Math.min(cw / (small ? .8 : .95), ch) }; }).sort((a, b) => b.fit - a.fit);
-    return { ...best, half, middle, foot: h - foot, at: ({ g, k }) => ({ x: g * (half + middle) + k % best.cols * (best.cw + gap), y: head + Math.floor(k / best.cols) * (best.ch + gap), w: best.cw, h: best.ch }) };
+  const table = sizes => ({ ...sizes, foot: sizes.head + sizes.rows * sizes.ch, at: ({ g, k }) => ({ x: 1 + g * (sizes.half + sizes.middle) + Math.floor(k / sizes.rows) * (sizes.cw + sizes.gap), y: sizes.head + k % sizes.rows * sizes.ch, w: sizes.cw, h: sizes.ch }) });
+  function layout(w, h, foot) {                                                  // the table of each group has two columns next to each other
+    const middle = small ? 13 : clamp(w * .045, 22, 40), gap = small ? 9 : clamp(w * .032, 15, 30), head = small ? 32 : 51, half = (w - 3 - middle) / 2, rows = Math.ceil(Math.max(...[0, 1].map(g => labels[0].filter(l => l === g).length)) / 2);
+    return table({ half, middle, gap, head, rows, cw: (half - gap) / 2, ch: Math.min((h - head - foot) / rows, small ? 15 : 25) });
   }
   function build(sizes) {
     ({ W, H, small, dpr } = sizes); beside = sizes.x0 > 0;
     const left = small ? 34 : 54, foot = small ? 32 : 47, L = beside ? H : Math.round(clamp(H * .42, small ? 130 : 200, small ? 180 : 262)), x0 = beside ? sizes.x0 : 0, y0 = H - L;
     area = { x: 0, y: 0, w: beside ? sizes.FW : W, h: beside ? H : H - L - (small ? 6 : 10) };
     spread = layout(W, H, small ? 0 : 4); near = layout(area.w, area.h, small ? 17 : 28);
+    called = GROUPS.map(({ name }) => name); measure(); if (sizeOf({ w: near.cw, h: 99 }) < (small ? 10.5 : 12)) { called = GROUPS.map(({ short }) => short); measure(); }                    // how we write the labels
     low = plot(x0 + left, W - 1, y0 + 1, y0 + L - foot); full = plot(left, W - 1, 1, H - foot); tall = (low.right - low.left) / BARS * .8;
     const cols = 14, rows = Math.ceil((DRAWN - 2) / cols), cw = area.w / cols, ch = area.h / rows, named = !small && ch > 38, w = Math.min(cw - (small ? 3 : 7), (ch - (named ? 18 : 4)) / .72), h = w * .72;
     grid = { named, at: k => { const j = k - 2, row = rows - 1 - Math.floor(j / cols); return { x: (j % cols + .5) * cw - w / 2, y: (row + .5) * ch - h / 2 - (named ? 6 : 0), w, h }; } };       // the first to fly are at the bottom
@@ -173,14 +174,22 @@ window.hillsideFigure?.("fig-shuffles", ({ data, steps, c, clamp, mix, ease, par
   }
 
   // ---- The pieces of the picture ----
-  const wideAs = (said, size, weight) => widthOf(said, size, weight, FONT.ui), fitting = (names, width, size, weight) => fits(names, width, size, weight, FONT.ui), strip = h => clamp(h * .17, 3.5, 9);
-  function card(i, { x, y, w, h }, { label, big = 0, seen = 1 }) {               // `big` is 1 when there is room to say what the numbers are
-    const group = GROUPS[labels[0][i]], s = strip(h), id = clamp(Math.min(h * .27, w * .27), 7.5, 14), size = clamp(Math.min(h * .4, w * .43), 10, 21), pad = Math.max(2.5, w * .09);
-    fill(x, y, w, h, "#fff"); fill(x, y, w, h, group.tint, seen); box(x, y, w, h, "#b9b9b9", seen); if (label !== undefined) fill(x, y, w, s, GROUPS[label].strip);
-    const long = !small && big > 0 && wideAs("888", size, 600) + wideAs(" eggs", size * .72, 400) < w - 6, prefix = long ? wideAs("id ", id, 400) : 0; if (long) words("id", x + pad, y + s + id * 1.12, { size: id, color: group.ink, alpha: seen * big });
-    words(String(i + 1), x + pad + prefix * big, y + s + id * 1.12, { size: id, weight: 700, color: group.ink, alpha: seen });
-    const said = String(eggs[i]), after = long ? wideAs(" eggs", size * .72, 400) : 0, wide = wideAs(said, size, 600), from = x + w / 2 - (wide + after * big) / 2, base = y + h - Math.max(3, (h - s - id * 1.12 - size * .7) * .42);
-    words(said, from, base, { size, weight: 600, alpha: seen }); if (long) words("eggs", from + wide + size * .2, base, { size: size * .72, color: SOFT, alpha: seen * big });
+  const wideAs = (said, size, weight) => widthOf(said, size, weight, FONT.ui), fitting = (names, width, size, weight) => fits(names, width, size, weight, FONT.ui);
+  const measure = () => { across = [["56", 700], [called[1], 600], ["888", 400]].map(([said, weight]) => wideAs(said, 100, weight) / 100); };                          // how wide an id, the longest label, and the eggs are when the words are 1 px large
+  const sizeOf = ({ w, h }) => Math.min(Math.max(h * .8, Math.min(h * 1.04, small ? 9.6 : 12)), w / (across[0] + across[1] + across[2] + 1.5), small ? 13 : 15.5);
+  const labelAt = at => { const size = sizeOf(at); return { size, x: at.x + (across[0] + .6) * size, y: at.y + at.h * .5 + size * .34 }; };
+  function lines(at) {                                                           // the names of the columns, and a line below every row
+    const size = small ? 9.5 : 13, flat = y => Math.round(y * dpr) / dpr - .5, { x: indent } = labelAt(at.at({ g: 0, k: 0 }));
+    places[0].forEach(place => { const { x, y, w, h } = at.at(place); line(x, flat(y + h), x + w, flat(y + h), RULE, 1, part(h, 8, 12)); });
+    [0, 1].forEach(g => [0, at.rows].forEach(k => {
+      const { x, w } = at.at({ g, k }), y = at.head - (small ? 4 : 7); words("id", x + indent - labelAt(at.at({ g, k })).size * .6, y, { size, color: SOFT, align: "right" }); words("eggs", x + w, y, { size, color: SOFT, align: "right" });
+      words(fitting(["treatment", "treat."], w - indent - wideAs("eggs", size, 400) - 3, size), x + indent, y, { size, color: SOFT }); line(x, flat(at.head), x + w, flat(at.head), "#8c8c8c");
+    }));
+  }
+  function row(i, at, { label, seen = 1, lifted = 0 }) {                         // a frog. `lifted` is 1 when it is on its way to another row
+    const { x, y, w, h } = at, spot = labelAt(at), { size } = spot; if (lifted) { fill(x - 4, y, w + 8, h, "#fff", lifted); box(x - 4, y, w + 8, h, "#adadad", lifted); }
+    words(String(i + 1), spot.x - size * .6, spot.y, { size, weight: 700, color: GROUPS[labels[0][i]].ink, align: "right", alpha: seen }); words(String(eggs[i]), x + w, spot.y, { size, align: "right", alpha: seen });
+    if (label !== undefined) words(called[label], spot.x, spot.y, { size, weight: 600, color: GROUPS[label].ink });
   }
   function heads(at, names, seen, value, known) {                                // the name of each group, and its mean
     const size = small ? 11.5 : 16, y = small ? 12 : 18, both = GROUPS.map(({ name }) => names(name)), room = at.half - wideAs(both[1].at(-1), size, 700) - 8;
@@ -190,7 +199,7 @@ window.hillsideFigure?.("fig-shuffles", ({ data, steps, c, clamp, mix, ease, par
     });
   }
   const plain = name => [name], permuted = name => [`permuted \u201c${name}\u201d`, `\u201c${name}\u201d`];
-  function sum([a, b], seen) {                                                   // mean - mean = difference, below the cards
+  function sum([a, b], seen) {                                                   // mean - mean = difference, below the table
     if (seen <= 0) return; const size = small ? 12 : 16.5, y = near.foot + (small ? 13 : 21), space = size * .3, said = [[number(a), GROUPS[0].ink, 600], ["\u2212", INK, 400], [number(b), GROUPS[1].ink, 600], ["=", INK, 400], [number(a - b), INK, 700]]; if (!small) said.unshift(["difference in means:", SOFT, 400]);
     let x = (area.w - said.reduce((all, [one, , weight]) => all + wideAs(one, size, weight) + space, -space)) / 2;
     for (const [one, color, weight] of said) { words(one, x, y, { size, weight, color, alpha: seen }); x += wideAs(one, size, weight) + space; }
@@ -198,10 +207,10 @@ window.hillsideFigure?.("fig-shuffles", ({ data, steps, c, clamp, mix, ease, par
   }
   // A whole permuted dataset, as small as we want it: the frogs in their permuted groups, in the colors of their actual treatments
   function mosaic(k, { x, y, w, h }, g = c) {
-    const label = labels[k + 1], apart = Math.max(w * .05, .7), half = (w - apart) / 2, { cols, rows } = near, top = h * .13, n = [0, 0];
+    const label = labels[k + 1], { half, middle, cw, gap, rows } = near, wide = w / area.w, top = h * .12, high = (h - top) / rows, n = [0, 0];
     g.fillStyle = PAPER; g.fillRect(x, y, w, h);
-    label.forEach((l, i) => { const m = n[l]++, x0 = x + l * (half + apart); g.fillStyle = GROUPS[labels[0][i]].cell; g.fillRect(x0 + m % cols * half / cols, y + top + Math.floor(m / cols) * (h - top) / rows, half / cols * .9, (h - top) / rows * .9); });
-    [0, 1].forEach(l => { g.fillStyle = GROUPS[l].strip; g.fillRect(x + l * (half + apart), y, half, top * .75); });
+    label.forEach((l, i) => { const m = n[l]++; g.fillStyle = GROUPS[labels[0][i]].cell; g.fillRect(x + (l * (half + middle) + Math.floor(m / rows) * (cw + gap)) * wide, y + top + m % rows * high, cw * wide, high * .75); });
+    [0, 1].forEach(l => { g.fillStyle = GROUPS[l].slip; g.fillRect(x + l * (half + middle) * wide, y, half * wide, top * .7); });
   }
   function sheet() {                                                             // all of them, drawn once
     if (tiles) return tiles; const { w, h } = grid.at(2), PW = Math.ceil(w * dpr), PH = Math.ceil(h * dpr), pic = blank(PW * DRAWN, PH), g = pic.getContext("2d"); g.scale(dpr, dpr);
@@ -254,10 +263,10 @@ window.hillsideFigure?.("fig-shuffles", ({ data, steps, c, clamp, mix, ease, par
     else if (where <= 6) many((where - 5) * seconds[5]);
     else distribution(where - 6);
   }
-  function start(time) {                                                         // the actual data: the cards make room for the plot, and we find both means and their difference
-    const go = ease(part(time, 0, 1.1)), at = { ...near, half: mix(spread.half, near.half, go), middle: mix(spread.middle, near.middle, go) };
+  function start(time) {                                                         // the actual data: the table makes room for the plot, and we find both means and their difference
+    const go = ease(part(time, 0, 1.1)), at = go < 1 ? table({ ...near, ...Object.fromEntries(["half", "middle", "gap", "cw", "ch"].map(size => [size, mix(spread[size], near[size], go)])) }) : near;
     const seen = ease(part(time, 2.7, 3.3)); if (seen > 0) { axes(low, 1); frame(low); fill(low.left - 60, low.top - 2, W, H, "#fff", 1 - seen); }
-    places[0].forEach((place, i) => card(i, between(spread.at(place), near.at(place), go), { label: place.g, big: 1 - part(go, 0, .5) }));
+    lines(at); places[0].forEach((place, i) => row(i, at.at(place), { label: place.g }));
     heads(at, plain, 1, means[0], part(time, 1.2, 1.7)); const end = sum(means[0], part(time, 2, 2.5)), move = ease(part(time, 3.1, 4)), size = small ? 11 : 15;
     if (move >= 1) ours(low); else if (move > 0) {                              // the difference moves to its place in the plot
       const said = `observed ${number(observed)}`, to = [low.X(observed) - (small ? 5 : 9), low.top + (small ? 13 : 20)]; dotted(low, observed, INK, part(move, .7, 1)); words(said, mix(end.x, to[0], move), mix(end.y, to[1], move), { size, weight: 700, align: "right", alpha: part(move, 0, .3), edge: 4 });
@@ -266,24 +275,27 @@ window.hillsideFigure?.("fig-shuffles", ({ data, steps, c, clamp, mix, ease, par
   function permute(r, time) {                                                    // permutation r + 1
     const plan = plans[r], from = places[r], to = places[r + 1], swap = part(time, ...plan.swap), gone = 1 - part(time, 0, .35), land = part(time, ...plan.land), loose = time > plan.off[0] && time < plan.deal[1];
     axes(low, r + 1); pile(r + (land >= 1), low); ours(low); frame(low); if (r) newest(0, 1, low, gone); newest(r, r + 1, low, part(time, plan.land[1], plan.land[1] + .25));
-    // The cards. Those that change places go last, on top of the others
-    const step = (place, i) => { const other = to[i]; return other === place ? 0 : ease(part(swap, .3 * luck(i, 5), .7 + .3 * luck(i, 5))); }, rect = i => between(near.at(from[i]), near.at(to[i]), step(from[i], i));
-    const faded = loose ? 1 - .45 * Math.min(part(time, ...plan.off), 1 - part(time, ...plan.deal)) : 1;
-    [...from.keys()].sort((a, b) => (from[a] !== to[a]) - (from[b] !== to[b])).forEach(i => card(i, rect(i), { label: loose ? undefined : labels[time >= plan.deal[1] ? r + 1 : r][i], seen: faded }));
+    // The table. Frogs that change groups go last, on top of the others
+    const moves = i => from[i].g !== to[i].g, step = i => moves(i) ? ease(part(swap, .3 * luck(i, 5), .7 + .3 * luck(i, 5))) : 0;
+    const faded = loose ? 1 - .4 * Math.min(part(time, ...plan.off), 1 - part(time, ...plan.deal)) : 1; lines(near);
+    [...from.keys()].sort((a, b) => moves(a) - moves(b)).forEach(i => {
+      const go = step(i); row(i, between(near.at(from[i]), near.at(to[i]), go), { label: loose ? undefined : labels[time >= plan.deal[1] ? r + 1 : r][i], seen: faded, lifted: clamp(8 * go) * clamp(8 * (1 - go)) });
+    });
     heads(near, r ? permuted : plain, gone, means[r], gone); heads(near, permuted, part(time, ...plan.swap), means[r + 1], part(time, ...plan.means)); sum(means[r], gone); sum(means[r + 1], part(time, ...plan.sum));
-    // The labels, when they are not on a card
+    // The labels, when they are not in a row: we write them on slips of paper
     if (loose) for (const trip of trips[r]) {
       const legs = ["off", "mixed", "deal"].map((leg, n) => { const [a, b] = plan[leg], late = n === 2 ? trip.to / eggs.length : trip.late; return ease(part(time, mix(a, b, late * .5), mix(a, b, .5 + late * .5))); });
-      const s = near.at(from[trip.i]), e = near.at(from[trip.to]), w = s.w, h = strip(s.h), heap = trip.heap.map(({ x, y, turn }) => [area.w * (.5 + x * .52), near.at({ g: 0, k: 0 }).y + (near.foot - 27) * (.48 + y * .6), turn]);
-      let spot = [s.x + w / 2, s.y + h / 2, 0]; [heap[0], heap[1], [e.x + w / 2, e.y + h / 2, 0]].forEach((next, n) => { spot = spot.map((v, j) => mix(v, next[j], legs[n])); });
-      const up = Math.min(legs[0], 1 - legs[2]), thick = h * (1 + .5 * up); c.save(); c.translate(spot[0], spot[1]); c.rotate(spot[2]); fill(-w / 2 - 1, -thick / 2 - 1, w + 2, thick + 2, "#fff", up); fill(-w / 2, -thick / 2, w, thick, GROUPS[trip.g].strip); c.restore();
+      const s = labelAt(near.at(from[trip.i])), e = labelAt(near.at(from[trip.to])), { size } = s, w = wideAs(called[trip.g], size, 600), pad = size * .4, heap = trip.heap.map(({ x, y, turn }) => [area.w * (.5 + x * .54), near.head + (near.foot - near.head) * (.5 + y * .64), turn * .6]);
+      let spot = [s.x + w / 2, s.y - size * .34, 0]; [heap[0], heap[1], [e.x + w / 2, e.y - size * .34, 0]].forEach((next, n) => { spot = spot.map((v, j) => mix(v, next[j], legs[n])); });
+      const up = clamp(6 * Math.min(legs[0], 1 - legs[2])), slip = [-w / 2 - pad, -size * .72, w + 2 * pad, size * 1.44]; c.save(); c.translate(spot[0], spot[1]); c.rotate(spot[2]);
+      fill(...slip, "#fff", up); box(...slip, GROUPS[trip.g].slip, up); words(called[trip.g], -w / 2, size * .34, { size, weight: 600, color: GROUPS[trip.g].ink }); c.restore();
     }
     // The whole dataset becomes a block
-    if (land > 0 && land < 1) { const e = ease(land), b = between({ x: 0, y: near.at({ g: 0, k: 0 }).y, w: area.w, h: near.foot - near.at({ g: 0, k: 0 }).y }, block(r, r + 1, low), e); c.globalAlpha = part(land, 0, .3); mosaic(r, b); c.globalAlpha = 1; ring(b, part(land, .1, .4)); }
+    if (land > 0 && land < 1) { const e = ease(land), b = between({ x: 0, y: near.head * .6, w: area.w, h: near.foot - near.head * .6 }, block(r, r + 1, low), e); c.globalAlpha = part(land, 0, .3); mosaic(r, b); c.globalAlpha = 1; ring(b, part(land, .1, .4)); }
   }
   function many(time) {                                                          // number 3 to 100, all at once
     const n = landed(time), grow = ease(part(time, 4.9, 5.9)), at = grow ? shape(low, full, grow) : low, gone = 1 - part(time, 0, .5);
-    if (gone > 0) { places[2].forEach((place, i) => card(i, near.at(place), { label: place.g })); heads(near, permuted, 1, means[2], 1); sum(means[2], 1); fill(area.x, area.y, area.w, area.h, "#fff", 1 - gone); }
+    if (gone > 0) { lines(near); places[2].forEach((place, i) => row(i, near.at(place), { label: place.g })); heads(near, permuted, 1, means[2], 1); sum(means[2], 1); fill(area.x, area.y, area.w, area.h, "#fff", 1 - gone); }
     axes(at, n); pile(n, at); ours(at); guess(at, part(time, 5.6, 6.1)); newest(1, 2, low, gone); frame(at); heading(at, `${n} permutations`, part(time, .4, .8));
     for (let k = 2; k < DRAWN; k++) {
       const t = part(time, fly(k), fly(k) + FLIGHT), come = part(time, .4 + .009 * k, .75 + .009 * k); if (t >= 1 || come <= 0) continue;

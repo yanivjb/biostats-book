@@ -1,5 +1,6 @@
-# The chapter's plot with smaller ids on the cards, and a QR code to the website, where the labels get shuffled
+# The chapter's plot with text that fits in the tables, and a QR code to the website, where the labels get shuffled
 .print_pending <- c(.print_pending, qr_note("animation-shuffles", paste0(PRINT_SITE, "book_sections/shuffling/permute.html#fig-shuffles"), "Watch the animation"))
 .original()
-plot_cards <- .book_plot(plot_cards, FALSE); plot_cards$layers[[4]]$aes_params$size <- 2
-plot_cards / .book_plot(plot_perms, FALSE) + plot_layout(heights = c(1.6, 1))
+plot_table <- .book_plot(plot_table, FALSE)
+plot_table$layers <- lapply(plot_table$layers, function(l) { if (inherits(l$geom, "GeomText")) l$aes_params$size <- 2.6; l })
+plot_table / .book_plot(plot_perms, FALSE) + plot_layout(heights = c(1.7, 1))

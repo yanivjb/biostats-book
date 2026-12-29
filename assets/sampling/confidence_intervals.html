@@ -44,12 +44,12 @@
 #take-samples:not(.begun) :is(.title, .sheet, .hist, .axis) { visibility: hidden; }          /* (or they look like big boxes to click) */
 
 /* The plot, from top to bottom: room for the names of the lines, the bootstrap distribution of the newest sample, its confidence interval, what all samples so far tell us, and their intervals */
-.hist { --down: -24px; display: grid; grid-template-rows: 74px minmax(90px, 5fr) 37px auto minmax(130px, 8fr); height: 400px; }
+.hist { --down: -24px; display: grid; grid-template-rows: 58px minmax(90px, 5fr) 37px auto minmax(130px, 8fr); height: 400px; }
 .hist > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .hist path { vector-effect: non-scaling-stroke; }
 .boots { grid-row: 2 / 3; } .boots path { stroke: #8a8a8a; stroke-width: .8px; } .boots .middle, .boots .ends { fill: #cbd8ed; } .boots .ends { transition: fill .3s; } .cut .boots .ends { fill: #7d7d7d; }
 .side.up { grid-row: 2 / 3; font-size: 14px; } .side.net-name { grid-row: 3 / 4; left: auto; right: 100%; margin-right: 6px; transform: translateY(-50%); font-size: 14px; white-space: nowrap; } .side.down { grid-row: 5 / 6; font-size: 14px; white-space: nowrap; }
 .how-many { position: absolute; top: 4px; right: 10px; line-height: 16px; } .right .how-many { right: auto; left: 10px; }
-.hist .blue.line { grid-row: 1 / 4; bottom: 19px; } .blue.name strong { display: block; }
+.hist .blue.line { grid-row: 1 / 4; bottom: 19px; } #take-samples .blue.name strong { display: none; }                /* (it is on the sheet) */
 
 .net { grid-row: 3 / 4; position: absolute; inset: 0; color: var(--blue); } .net.missed { color: var(--ink); }
 .net i, .falling, .one-net i { position: absolute; top: 18px; border-top: 2.5px solid; transition: none; } :is(.net i, .falling, .one-net i)::before, :is(.net i, .falling, .one-net i)::after { content: ''; position: absolute; top: -7.5px; left: 0; height: 12px; border-left: 2.5px solid; } :is(.net i, .falling, .one-net i)::after { left: auto; right: 0; }
@@ -57,12 +57,13 @@
 .hist .falling { z-index: 2; color: var(--blue); } .hist .falling.missed { color: var(--ink); }
 .hist:not(.cut) .net { visibility: hidden; }
 
-.so-far { grid-row: 4; z-index: 1; position: relative; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 5px 10px 6px; line-height: 19px; white-space: nowrap; background: #fff; border-block: 1px solid var(--grid); } .so-far > :nth-child(even) { text-align: right; } .so-many { font-size: 16px; }
+.so-far { grid-row: 4; z-index: 1; position: relative; display: grid; grid-template-columns: 1fr auto auto; column-gap: 17px; padding: 5px 10px 6px; line-height: 19px; white-space: nowrap; background: #fff; border-block: 1px solid var(--grid); } .so-many { font-size: 16px; } .so-far span strong { display: inline-block; min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums; }
 .so-far i { display: inline-block; width: 18px; margin-right: 6px; vertical-align: 4px; border-top: 1.6px solid; } .so-far .caught { color: var(--blue); } .so-far .missed i { border-width: 3px; vertical-align: 3px; }
 .pile { grid-row: 5 / 6; } .pile path { fill: none; stroke: var(--blue); stroke-width: var(--thick); } .pile .dots { stroke-width: var(--dot); stroke-linecap: round; } .pile .missed { stroke: var(--ink); stroke-width: calc(var(--thick) + 1.2px); } .pile .missed.dots { stroke-width: calc(var(--dot) + 1px); }
-@container hist (max-width: 370px) { .how-many span, .so-far .the { display: none; } }
+@container hist (max-width: 440px) { .so-far .the { display: none; } } @container hist (max-width: 370px) { .how-many span { display: none; } }
 @container hist (max-width: 280px) { .right .how-many { display: none; } }
-@container hist (max-width: 265px) { .so-far { font-size: 13px; column-gap: 0; } .so-many { font-size: 14px; } .so-far i { display: none; } }
+@container hist (max-width: 335px) { .so-far { font-size: 13px; column-gap: 14px; } .so-many { font-size: 14px; } .so-far i { width: 12px; margin-right: 4px; } }
+@container hist (max-width: 288px) { .so-far i { display: none; } } @container hist (max-width: 254px) { .so-far { font-size: 12px; column-gap: 6px; padding-inline: 6px; } .so-many { font-size: 12px; } }
 
 /* ---- The last screen: what they guessed, what they found, and the questions ---- */
 #take-samples .back { display: grid; gap: 16px; } #take-samples .back .lead { margin: 0; } #take-samples .guessed { margin: 4px 0 0; padding: 0; list-style: none; } #take-samples .guessed li { margin: 0 0 3px; padding: 0; font: inherit; } #take-samples:not(.locked) .if-locked { display: none; }
@@ -76,7 +77,7 @@
 /* ---- More room, and less ---- */
 @container intervals (min-width: 700px) { #take-samples .all { grid-template-columns: 262px minmax(0, 1fr); } #take-samples .guesses { grid-template-columns: 172px 1fr 1fr; } .petals.n90 { --cm: 10.5; } }
 @container intervals (max-width: 569.9px) {                                 /* the tables side by side, and the sheet next to the plot */
-  #take-samples .all { grid: 'lead lead lead' auto 'widths widths shares' auto 'sheet title title' auto 'sheet hist hist' auto 'sheet axis axis' auto / 130px calc(50% - 151px) 1fr; } #take-samples .all .shares { margin-top: 0; } #take-samples .title { margin-top: 12px; } .hist { height: 360px; grid-template-rows: 74px minmax(80px, 5fr) 37px auto minmax(95px, 6fr); }
+  #take-samples .all { grid: 'lead lead lead' auto 'widths widths shares' auto 'sheet title title' auto 'sheet hist hist' auto 'sheet axis axis' auto / 130px calc(50% - 151px) 1fr; } #take-samples .all .shares { margin-top: 0; } #take-samples .title { margin-top: 12px; } .hist { height: 360px; grid-template-rows: 58px minmax(80px, 5fr) 37px auto minmax(95px, 6fr); }
   #take-samples .sheet { padding-inline: 7px; font-size: 13px; } #take-samples .sheet p { display: block; } #take-samples .found { justify-content: space-between; gap: 0; } .petals.n10 { grid-template-columns: 1fr 1fr; } .petals.n90 { grid-template-columns: repeat(7, 1fr); }
   #take-samples .cells table tr > :first-child { width: 84px; } #take-samples .guesses { grid-template-columns: 96px 1fr 1fr; column-gap: 14px; } #take-samples .lead .big { font-size: 16px; }
 }
@@ -86,7 +87,7 @@
   #take-samples:not(.begun) :is(.title, .sheet, .hist, .axis) { display: none; } #take-samples.begun .all .cells { margin-top: 8px; }                 /* the plot opens above the boxes, so that both stay in view */
   #take-samples .pair { column-gap: 16px; } #take-samples .cells { align-self: end; } #take-samples .cells p { text-wrap: balance; } #take-samples .cells :is(table, tbody) { display: block; } #take-samples .cells tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4px; } #take-samples .cells table tr > * { padding: 0 0 3px; } #take-samples .cells table tr:first-child > * { padding: 0; } #take-samples .cells table tr > :first-child { grid-column: 1 / -1; width: auto; padding: 1px 0; } #take-samples .cells tr:first-child > :first-child { display: none; } #take-samples .cells small { display: inline; } #take-samples .shares th[scope=row] { visibility: hidden; } #take-samples .pair tr:not(:first-child) > * { border: 0; } #take-samples .pair tr:not(:first-child) { border-top: 1px solid #cdd4c0; }
   #take-samples .sheet { height: 64px; margin: 0 0 6px; padding: 2px 9px; } #take-samples .sheet p { display: flex; } #take-samples .found { gap: 14px; } .petals.n10 { --cm: 15.5; grid-template-columns: repeat(10, 1fr); font-size: 0; } .n10 .petal { top: 50%; } .petals.n90 { --cm: 6.5; grid-template-columns: repeat(30, 1fr); }
-  .hist { height: clamp(260px, 100svh - 400px, 340px); grid-template-rows: 70px minmax(45px, 5fr) 37px auto minmax(55px, 7fr); margin-left: 40px; } .axis { margin-left: 40px; } #take-samples .title { margin-left: 0; } .side { left: -31px; } .side.net-name { margin-right: 4px; font-size: 12px; }
+  .hist { height: clamp(260px, 100svh - 400px, 340px); grid-template-rows: 58px minmax(45px, 5fr) 37px auto minmax(55px, 7fr); margin-left: 40px; } .axis { margin-left: 40px; } #take-samples .title { margin-left: 0; } .side { left: -31px; } .side.net-name { margin-right: 4px; font-size: 12px; }
   #take-samples .one-net .red { top: 6px; padding-inline: 6px; line-height: 16px; text-align: left; } #take-samples .one-net .red.before { text-align: right; } .one-net .red strong { display: block; }
 }
 </style>
@@ -97,7 +98,7 @@ window.takeSamples?.({
   plot: `
       <svg class="boots" viewBox="0 0 2.2 1" preserveAspectRatio="none"><path class="ends"/><path class="middle"/></svg><span class="how-many"><strong>1,000</strong> <span>bootstrap </span>replicates</span>
       <div class="net"><i><b></b></i><span></span></div>
-      <div class="so-far"><strong class="so-many"></strong><span>Mean width <strong class="width"></strong></span><span class="caught"><i></i><strong></strong> caught <span class="the">the true mean </span><span class="share"></span></span><span class="missed"><i></i><strong></strong> missed<span class="the"> it</span></span></div>
+      <div class="so-far"><strong class="so-many"></strong><span class="caught"><i></i><strong></strong> caught<span class="the"> the true mean</span></span><span class="missed"><i></i><strong></strong> missed<span class="the"> it</span></span></div>
       <svg class="pile" viewBox="0 0 2.2 1" preserveAspectRatio="none"><path class="caught"/><path class="caught dots"/><path class="missed"/><path class="missed dots"/></svg>
       <span class="side up">Replicates</span><span class="side net-name">95% CI</span><span class="side down">Samples</span>`
 }, ({ app, all, find, hist, at, two, three, mean, sd, wait, calm, TABLE, long, hillside, sample, lay, mark, frame }) => {
@@ -151,7 +152,7 @@ window.takeSamples?.({
       ${typed('tells')}
     </div>
     <div class="onward"><p><span class="left" role="status"></span> <span class="or"><i>Or </i><button type="button" class="link"></button><i>.</i></span></p><button type="button" class="main"></button></div>
-    <p class="exit">The rest of this page opens when you are done. Or <button type="button" class="link" data-do="skip">skip this whole app</button>.</p>`);
+    <p class="exit"><button type="button" class="link" data-do="skip">Skip this whole app and keep reading</button></p>`);
   const back = find('.back'), bar = find('.onward'), answers = document.querySelector('.app-answers'), names = Object.keys(KINDS).flatMap(kind => SIZES.map(n => kind + n));
   if (answers) { back.append(answers); answers.tabIndex = -1; }
 
@@ -195,10 +196,10 @@ window.takeSamples?.({
     Object.assign(find('.net i').style, { left: at(one.low), width: at(one.high - one.low) }); find('.net b').style.left = `${100 * (one.mean - one.low) / (one.high - one.low)}%`;
     said.textContent = `${say(one.low)} to ${say(one.high)}`; const needs = said.offsetWidth + 14, before = share(one.low) > needs && (one.high < parameter || hist.clientWidth - share(one.high) < needs);
     Object.assign(said.style, before ? { left: 'auto', right: `calc(100% - ${at(one.low)})` } : { left: at(one.high), right: 'auto' });      // away from the red line, if there is room
-    find('.red.name strong').textContent = say(parameter); find('.blue.name strong').textContent = say(one.mean);
+    find('.red.name strong').textContent = say(parameter);
   }
 
-  // ---- The intervals of the first samples, the newest on top, and what all samples so far tell us ----
+  // ---- The intervals of the first samples, the newest on top, and what all samples so far tell us. The boxes count along ----
   const rowsFor = count => Math.min(SEEN, Math.max(FEW, count));
   function pile(samples, { parameter }, rows = rowsFor(samples.length)) {
     const paths = { caught: '', missed: '' }, dots = { caught: '', missed: '' }, high = find('.pile').clientHeight / rows;
@@ -207,9 +208,11 @@ window.takeSamples?.({
     find('.pile').style.setProperty('--thick', `${Math.min(2.2, Math.max(1.1, high * .5))}px`); find('.pile').style.setProperty('--dot', `${Math.min(7, high * .7)}px`);
   }
   const summary = (samples, parameter) => ({ hits: samples.filter(one => caught(one, parameter)).length, width: mean(samples.map(one => one.high - one.low)) });
-  function sumUp(samples, { parameter }) {
-    const { hits, width } = summary(samples, parameter), count = samples.length; find('.side.down').textContent = count > SEEN ? `First ${SEEN} samples` : 'Samples';
-    find('.so-many').textContent = `${count.toLocaleString('en')} sample${count === 1 ? '' : 's'}`; find('.width').textContent = count ? three(width) : ''; find('.so-far .caught strong').textContent = hits; find('.so-far .missed strong').textContent = count - hits; find('.share').textContent = count < ENOUGH ? '' : `(${Math.round(100 * hits / count)}%)`;
+  const results = ({ hits, width }, count) => [count ? two(width) : '', count < ENOUGH ? '' : `${Math.round(100 * hits / count)}%`];
+  function sumUp(samples, box) {
+    const sums = summary(samples, box.parameter), count = samples.length; find('.side.down').textContent = count > SEEN ? `First ${SEEN} samples` : 'Samples';
+    find('.so-many').textContent = `${count.toLocaleString('en')} sample${count === 1 ? '' : 's'}`; find('.so-far .caught strong').textContent = sums.hits; find('.so-far .missed strong').textContent = count - sums.hits;
+    box.so_far = results(sums, count); if (!saved.boxes[box.name]) all.querySelectorAll(`[data-box=${box.name}]`).forEach((cell, k) => { cell.textContent = box.so_far[k] || '\u2026'; });
   }
 
   // ---- One sample, slowly: first its petals, then more and more replicates, then we cut off the ends, and then the interval falls onto the others ----
@@ -234,7 +237,7 @@ window.takeSamples?.({
   }
   async function reveal(name) {                                           // now we see its numbers
     const box = boxes[name], { samples, parameter, kind, n } = box; await box.ready; if (boxes[name] !== box) return;
-    const { hits, width } = summary(samples, parameter); saved.boxes[name] = [two(width), `${Math.round(100 * hits / COUNT)}%`];
+    const { hits, width } = summary(samples, parameter); saved.boxes[name] = results({ hits, width }, COUNT);
     if (!saved.missed) {                                                  // an interval that clearly missed, for the last screen
       const k = samples.findIndex(one => Math.max(parameter - one.high, one.low - parameter) > .1 * (one.high - one.low)), one = samples[k]; if (one) saved.missed = { k: k + 1, kind, n, parameter, mean: one.mean, low: one.low, high: one.high };
     }
@@ -251,7 +254,7 @@ window.takeSamples?.({
     current = name; app.classList.add('begun'); draw(); frame(box);
     const { top, bottom } = all.getBoundingClientRect(), opens = spot() !== was; if (top < 0 || bottom + bar.offsetHeight > innerHeight) fit(opens);
     if (opens && !calm.matches) { const from = `translateY(${was - spot()}px)`; for (const part of all.children) part.animate([part.matches('.cells') ? { transform: from } : { opacity: 0 }, {}], { duration: 500, easing: 'ease-out' }); }      // on a phone, the plot opens above the boxes, and they slide down
-    if (at_once) { await box.ready; if (late()) return; show(box, COUNT); reveal(name); return; }
+    if (at_once) { await box.ready; if (boxes[name] !== box) return; if (!late()) show(box, COUNT); reveal(name); return; }      // (it is filled in also when they have clicked another box by now)
     const [slowest, fastest] = PACE[Math.min(runs++, PACE.length - 1)]; find('.boots .middle').setAttribute('d', ''); find('.boots .ends').setAttribute('d', ''); hist.classList.remove('cut'); pile([], box); sumUp([], box);
     for (let k = 1; k <= SEEN; k++) {                                     // the first ones take their time, then we are faster and faster
       const one = samples[k - 1], whole = first && k === 1, time = whole ? 3600 : Math.max(fastest, slowest * .7 ** (k - 1)), look = (slow = false) => { lay(one, k, slow); mark(one, parameter); distribute(one, slow ? 0 : REPLICATES); net(one, box); hist.classList.add('cut'); looked = performance.now(); };
@@ -272,7 +275,7 @@ window.takeSamples?.({
     const many = `${COUNT.toLocaleString('en')} samples`; find('.lead .big').innerHTML = busy ? `Taking ${many}<small>, slowly at first&hellip;</small>` : full ? `Now ${label.toLowerCase().replace('my', 'your')}. <small>Or click a box to see it again.</small>` : `Click a box<small>, and we take ${many} to fill it.</small>`;
     find('.guessed').innerHTML = saved.locked ? Object.entries(WHEN).map(([row, when]) => { const [width, share] = Object.entries(WHAT).map(([column, [, words]]) => `<strong>${words[saved.guesses[`${row}-${column}`]]}</strong>`); return `<li>${plain(when)}, the 95% CIs would ${width}, and ${share} of them would catch the true mean.</li>`; }).join('') : '';
     app.querySelectorAll('[data-box]').forEach(box => {
-      const name = box.dataset.box, k = box.closest('.widths') ? 0 : 1, value = done(name)?.[k] || '', next = name === lit && !k && box.matches('button'), words = next ? 'Click' : value || (boxes[name] && box.matches('button') ? '\u2026' : ''); if (box.textContent !== words) box.textContent = words; box.classList.toggle('now', name === current); box.classList.toggle('lit', next);
+      const name = box.dataset.box, k = box.closest('.widths') ? 0 : 1, value = done(name)?.[k] || '', next = name === lit && !k && box.matches('button'), words = next ? 'Click' : value || (boxes[name] && box.matches('button') ? boxes[name].so_far?.[k] || '\u2026' : ''); if (box.textContent !== words) box.textContent = words; box.classList.toggle('now', name === current); box.classList.toggle('lit', next);
       const kind = name.replace(/\d+/, ''); if (box.matches('button')) box.setAttribute('aria-label', `${plain(long(kind))}, n = ${name.slice(kind.length)}, ${Object.values(BOXES)[k]}: ${value || 'empty'}`);
     });
     back.querySelector('[data-asks=again]').hidden = !saved.locked; back.querySelector('[data-asks=width]').hidden = !!saved.locked; back.querySelector('.chance').hidden = !missed;
