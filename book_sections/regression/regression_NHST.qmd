@@ -132,6 +132,7 @@ hybrid_lm                                                     |>
 
 ```{r}
 #| echo: false 
+#| tbl-cap: "Testing the null that the slope is zero, step by step."
 hybrid_lm <- lm(prop_hybrid ~ petal_area_mm, data = gc_rils)
 slope     <- coef(hybrid_lm)["petal_area_mm"]
 
@@ -160,6 +161,7 @@ tidy(hybrid_lm)
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Model coefficients from `tidy()`. Each p-value tests the null that the estimate is zero."
 tidy(hybrid_lm)|> mutate_at(2:5, round, digits = 5)|>kable()
 ```
 
@@ -277,6 +279,7 @@ hybrid_anova <- hybrid_lm                                     |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "ANOVA for the regression, calculated by hand."
 hybrid_anova |>
   mutate_all(round, digits = 5)|> kable()
 ```
@@ -322,6 +325,7 @@ anova(hybrid_lm) |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "The ANOVA table from `tidy()`."
 anova(hybrid_lm) |>
     tidy()|>
     mutate_at(-1,round,digits = 5)|>

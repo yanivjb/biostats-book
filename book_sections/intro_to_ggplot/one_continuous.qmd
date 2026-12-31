@@ -31,6 +31,7 @@ ril_data <- readr::read_csv(ril_link)|>
 
 ```{r}
 #| echo: false
+#| fig-alt: "The sketch of five possible plots, with the first one circled: a histogram of visitation."
 include_graphics("../../figs/intro_to_r/intro_to_ggplot/clarkia_sketch_hist.png")
 ```
 
@@ -91,6 +92,7 @@ As we will see throughout the term, understanding the shape of our data helps gu
 ```{r}
 #| echo: false
 #| column: margin
+#| fig-alt: "Hand-drawn histogram of visitation. Most plants have zero visits, and counts fall as visits increase."
 include_graphics("../../figs/intro_to_r/intro_to_ggplot/hist_sketch.png")
 ```
 
@@ -113,6 +115,7 @@ Inside the [`ggplot()`](https://ggplot2.tidyverse.org/reference/ggplot.html) fun
 ```{r}
 #| message: false
 #| warning: false
+#| fig-alt: "An empty plot with mean_visits, from 0 to about 7, on the x-axis and no data drawn."
 ggplot(data = ril_data, aes(x = mean_visits))
 ```
 
@@ -125,6 +128,7 @@ The resulting plot shows that most plants get zero visits, but some get more tha
 ```{r}
 #| message: false
 #| warning: false
+#| fig-alt: "Histogram of mean_visits in dark grey. The tallest bar, more than 100 plants, is at zero, and a long tail stretches to about 7 visits."
 ggplot(ril_data,aes(x = mean_visits))+
   geom_histogram()
 ```
@@ -140,6 +144,7 @@ To take a bit more control of my histogram, I like to:
 ```{r}
 #| message: false
 #| warning: false
+#| fig-alt: "The same histogram of mean_visits with more, narrower pink bars outlined in white."
 ggplot(ril_data, aes(x = mean_visits))+
   geom_histogram(binwidth = .2, color = "white", fill = "pink")
 ```
@@ -151,6 +156,7 @@ Now you can easily make a density plot if you prefer!
 ```{r}
 #| message: false
 #| warning: false
+#| fig-alt: "Density plot of mean_visits filled in pink. It peaks near zero and has a long tail to the right."
 ggplot(ril_data, aes(x = mean_visits))+
   geom_density(color = "white", fill = "pink")
 ```

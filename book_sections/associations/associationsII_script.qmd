@@ -93,6 +93,7 @@ titanic_first_class_adults                                      |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Covariance and correlation between sex and survival for first-class adults on the Titanic."
 titanic_first_class_adults                                      |>
   # turn sex and survival into new, logical columns
   mutate(   female     = Sex == "Female", lived = Survived == "Yes") |>
@@ -169,6 +170,7 @@ pink_sr_rils |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Covariance and correlation between petal area and visits, for pink-flowered plants at SR."
 pink_sr_rils |> 
     summarise(cov_petal_area_visited = cov(petal_area_mm, visits),
               cor_petal_area_visited = cor(petal_area_mm, visits))|>

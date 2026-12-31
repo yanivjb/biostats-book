@@ -121,6 +121,8 @@ Understanding linear regression is easier if you have the basic notation down. H
 | $a$ (sometimes $b_0$)  | Intercept                            |
 | $b$   (sometimes $b_1$)   | Slope                                |
 
+: Standard notation in a linear model.
+
 :::
 
 ---         
@@ -218,6 +220,7 @@ lm(prop_hybrid ~ petal_area_mm, data = gc_rils) |>
 
 ```{r}
 #| echo: false 
+#| tbl-cap: "Part of what `augment()` returns for the regression."
 library(broom)
 
 lm(prop_hybrid ~ petal_area_mm, data = gc_rils) |>

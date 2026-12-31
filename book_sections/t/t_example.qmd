@@ -36,7 +36,7 @@ gc_rils <- ril_data |>
 #| label: fig-greenmountiains
 #| fig-cap: "The Green Mountains of Vermont, a location for one of the studies on plant range shifts included in the Chen et al. (2011) meta-analysis. (Photo by Jared C. Benedict, shared on [wikimedia commons](https://commons.wikimedia.org/wiki/File:South_from_Mount_Mansfield.jpg), under a CC BY-SA 4.0 license)." 
 #| fig-alt: "A scenic landscape photo looking south from a mountain summit. Rolling green mountains stretch into the distance under a partly cloudy blue sky."
-include_graphics("https://upload.wikimedia.org/wikipedia/commons/8/8b/South_from_Mount_Mansfield.jpg")
+include_graphics("../../figs/from_other_sites/mount_mansfield.jpg")
 ```
 
 ---
@@ -74,6 +74,7 @@ range_shift <- read_csv(range_shift_file) |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Elevational range shifts (meters per decade) for 31 taxonomic groups."
 library(DT)
 datatable(range_shift)
 ```

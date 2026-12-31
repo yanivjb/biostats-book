@@ -87,6 +87,7 @@ The [`aov()`](https://stat.ethz.ch/R-manual/R-devel/RHOME/library/stats/html/aov
 ```{r}
 #| echo: false
 #| column: margin
+#| fig-alt: "Output of aov(). Sum of squares: 0.001831220 for petal_color and 0.001052719 for residuals. Degrees of freedom: 1 and 44. Residual standard error: 0.004891364."
 include_graphics("../../figs/linear_models/F/aov.png")
 ```
 
@@ -152,5 +153,7 @@ lm(admix_proportion ~ petal_color, data= clarkia_hz ) |>
 | Run via linear model | [`lm()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html) `|>` [`anova()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/anova.html)   | same ANOVA table, but model object is `lm` |
 | Tidy results         | [`broom::tidy()`](https://broom.tidymodels.org/reference/tidy.lm.html)       | tidy table of terms                        |
 | Model summary        | [`broom::glance()`](https://broom.tidymodels.org/reference/glance.lm.html)     | includes R², df, etc.                      |
+
+: Functions for running an ANOVA and reading its output.
 
 :::

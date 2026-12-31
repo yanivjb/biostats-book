@@ -96,6 +96,7 @@ We can summarize within group means, and variances (or even 95% CIs, if we want)
 ```{r}
 #| echo: false
 #| column: margin
+#| tbl-cap: "Mean, variance and sample size for each petal color."
 SR_visits |>
   group_by(petal_color)|>
   summarise(MEAN       = mean(visits),
@@ -148,6 +149,9 @@ We can calculate these global summaries from the calculations of each petal colo
 | Large             | 0.80 – 1.20           |
 | Very large        | 1.20 – 2.00           |
 | Huge              | > 2.00                |
+
+: Rough guide to the size of Cohen's d.
+
 :::
 
 
@@ -164,6 +168,7 @@ color_visit_summaries|>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Difference in means, pooled variance, pooled standard deviation and Cohen's d."
 color_visit_summaries|>
   mutate(DF = N-1)|>
   summarise(mean_diff  = diff(MEAN) |> abs(), 

@@ -91,6 +91,7 @@ Try these questions!
 
 
 ```{r, echo=FALSE}
+#| tbl-cap: "Data for Q1."
 head(ril_data)|> select(location, ril, mean_visits) |> t()|>kable()
 ```
 
@@ -108,6 +109,7 @@ Here the data are transposed, so the data are not tidy. Remember in tidy data ea
 
 
 ```{r, echo=FALSE}
+#| tbl-cap: "Data for Q2."
 head(ril_data)|> select(location, ril, mean_visits) |> mutate(`location-ril` = paste(location,ril, sep = "-"))|> dplyr::select(`location-ril`, mean_visits) |>kable()
 ```
 
@@ -127,6 +129,7 @@ Here location and ril are combined in a single column, so the data are not tidy.
 
 
 ```{r, echo=FALSE}
+#| tbl-cap: "Data for Q3."
 (bind_rows(head(ril_data), head(ril_data|> filter(location=="SR"), n=6) ))|> 
   filter(location =="SR"|location == "GC")|>
   select(location, ril, mean_visits) |> pivot_wider(id_cols = ril, names_from = location, values_from = mean_visits)|>kable()
@@ -152,6 +155,7 @@ This is known as "wide format" and is not tidy. Here the variable, location,  is
 
 ```{r}
 #| echo: false
+#| tbl-cap: "The first four rows of `iris`."
 head(iris, n=4)|> kable()
 ```
 

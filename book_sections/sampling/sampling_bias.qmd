@@ -64,7 +64,7 @@ Below, we look into potential issues in sampling bias, largely building off of a
 #| eval: false
 #| fig-cap: 'Example of sampling bias from [xkcd](https://xkcd.com/1999/). Accompanying text: *fMRI testing showed that subjects who dont agree to participate are much more likely to escape from the machine mid-scan.*'
 #| fig-alt: "A researcher is standing on a stage, pointing to a presentation slide with a graph. The researcher says, *Our research shows that, compared to the overall population, people who agree to participate in scientific studies are significantly less likely to call the police to rescue them from our lab.*"
-include_graphics("https://imgs.xkcd.com/comics/selection_effect.png")
+include_graphics("../../figs/xkcd/selection_effect.png")
 ```
 
 ```{r} 
@@ -73,7 +73,7 @@ include_graphics("https://imgs.xkcd.com/comics/selection_effect.png")
 #| out-width: "100%"
 #| fig-cap: 'A [cartoon](https://sketchplanations.com/sampling-bias) by Jono Hey from [sketchplanations](https://sketchplanations.com/) illustrating sampling bias (response bias). The survey results show that people overwhelmingly love responding to surveys, but the sample only includes those who were willing to respond in the first place. Licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.'
 #| fig-alt: "A cartoon titled \"Sampling Bias.\" A presenter points to a bar chart showing survey results: 99.8% responded \"Yes, I love responding to surveys,\" while 0.2% responded \"No, I toss them in the bin.\" The presenter says, \"We received 500 responses and found that people love responding to surveys,\" while the audience looks on, puzzled."
-include_graphics("https://images.prismic.io/sketchplanations/f2fdb7cb-f126-4897-ad78-4fd11c743172_SP+723+-+Sampling+bias.png?auto=compress%2Cformat&fit=max&w=1920")
+include_graphics("../../figs/from_other_sites/sketchplanations_sampling_bias.jpg")
 ```
 
 ## (Avoiding) Sampling Bias
@@ -132,7 +132,7 @@ Sometimes, bias is introduced because the individuals we sample are only the "su
 #| echo: false
 #| fig-cap: "Hypothetical damage pattern on a WW2 bomber. Loosely based on data from an unillustrated report by Abraham Wald (1943), showing that a similar plane survived a single hit to the engine 60% of the time, but a hit to the fuselage or fuel system closer to 95% of the time. Picture is from wikipedia, uploaded by Martin Grandjean and shared under a [Creative Commons Attribution-Share Alike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/deed.en) license."
 #| fig-alt: "A diagram of a WWII airplane showing red dots to mark where returning planes had been hit by bullets. The red dots are clustered heavily on the wings, the main body (fuselage), and the tail stabilizers. There are noticeably no red dots on the engines, the cockpit, or the core of the tail section, illustrating that planes hit in these areas did not survive to be analyzed."
-include_graphics("https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Survivorship-bias.svg/1920px-Survivorship-bias.svg.png")
+include_graphics("../../figs/from_other_sites/survivorship_plane.png")
 ```
 
 

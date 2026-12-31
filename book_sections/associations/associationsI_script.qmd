@@ -85,6 +85,7 @@ titanic_first_class_adults                     |>
 ```{r}
 #| echo: false
 #| column: margin
+#| tbl-cap: "Proportion of first-class adults on the Titanic who survived, by sex."
 titanic_first_class_adults                     |>
   tabyl(Sex, Survived)                         |> 
   mutate(n_tot =  No + Yes)                    |>

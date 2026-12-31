@@ -80,6 +80,7 @@ lm(admix_proportion ~ site, data = clarkia_hz)|>
 
 ```{r}
 #| echo: false
+#| fig-alt: "Coefficients from summary(lm()) for each site, with estimates, standard errors, t values and p-values. The t and p-value columns are crossed out in red and labeled \"Wrong\"."
 include_graphics("../../figs/linear_models/anova/bad.png")  
 ```
  
@@ -144,6 +145,7 @@ aov(admix_proportion ~ site, data = clarkia_hz)|>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Tukey's test for every pair of sites: the difference in means (`diff`), its 95% confidence interval (`lwr` to `upr`) and the adjusted p-value."
 library(tibble)
 (aov(admix_proportion ~ site, data = clarkia_hz)|> TukeyHSD())[["site"]]|>data.frame()|> rownames_to_column(var = "comparison")|> mutate_at(2:5, round, digits =4)|>kable()
 ```
@@ -198,6 +200,7 @@ games_howell_test(admix_proportion ~ site, data = clarkia_hz)
 #| warning: false
 #| echo: false
 #| column: page-right
+#| tbl-cap: "The Games-Howell test for every pair of sites."
 library(rstatix)
 games_howell_test(admix_proportion ~ site, data = clarkia_hz)|>
   mutate_at(4:7, round, digits =4)|>

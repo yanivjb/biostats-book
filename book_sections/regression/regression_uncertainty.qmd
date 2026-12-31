@@ -180,6 +180,7 @@ augmented_hybrid_lm |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "The slope with its standard error and 95% confidence interval."
 augmented_hybrid_lm |>
     summarise(slope    = (hybrid_lm |> coef())[[2]],
               n        = n(),
@@ -225,6 +226,7 @@ augmented_hybrid_lm |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "The intercept with its standard error and 95% confidence interval."
 augmented_hybrid_lm |>
     summarise(intercept= (hybrid_lm |> coef())[[1]],
               n       = n(),
@@ -260,6 +262,7 @@ To avoid distracting you, I did not show you the p-value (`select(-p.value)`). W
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Estimates, standard errors and 95% confidence intervals from `tidy()`."
 tidy(hybrid_lm, conf.int = TRUE, conf.level = 0.95)|>
   dplyr::select(-p.value)|>
   mutate_at(-1,round, digits = 4)|>
@@ -297,6 +300,7 @@ boot_regression <- gc_rils |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Bootstrap estimates: an intercept and a slope from each resampled data set."
 boot_regression |>
   mutate(estimate =round(estimate, digits = 4)) |>
   ungroup()|>
@@ -318,6 +322,7 @@ boot_regression |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Bootstrap standard errors and 95% confidence intervals."
 boot_regression |>
   group_by(term)|>
   summarise(se = sd(estimate), 

@@ -252,6 +252,7 @@ lm(prop_hybrid ~ petal_color, data = gc_rils)         |>
 #| echo: false
 #| message: false
 #| warning: false
+#| tbl-cap: "What `augment()` returns with petal color in the model. Pink flowers share one predicted value and white flowers share another."
 library(DT)
 library(broom)
 lm(prop_hybrid ~ petal_color, data = gc_rils)         |>

@@ -146,6 +146,7 @@ $$Y_i=\hat{Y_i}+e_i$$
 #| label: fig-resid
 #| fig-cap: "Residuals are the lengths of the lines connecting individual observations to group means."
 #| echo: false
+#| fig-alt: "Admixture proportion for every plant, sorted and colored by site, with a vertical line from each point to its site mean. The lines are short at SR and longest for a few plants at S22 and S6."
 clarkia_hz |>
   arrange(as.numeric(as.factor(site)) + admix_proportion)|>
   filter(!is.na(admix_proportion))|>
@@ -171,6 +172,7 @@ augment(hybrid_anova)
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Part of what `augment()` returns, first six plants."
 augment(hybrid_anova)|> 
 select(1:4)|>head()|>
 mutate_at(c(1,3,4), round, digits = 4)|>kable()

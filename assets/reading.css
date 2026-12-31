@@ -243,3 +243,6 @@ main:has(#glossary-search) :is(h2, section, .glossary-entry) { scroll-margin-top
 
 /* Answer boxes never run off a phone screen */
 textarea { max-width: 100%; box-sizing: border-box; }
+
+/* On a phone, the caption of a wide table stays in view */
+@media (max-width: 767px) { #quarto-document-content table > caption { box-sizing: border-box; width: min(100%, 100vw - 3.6rem); text-align: left; } }

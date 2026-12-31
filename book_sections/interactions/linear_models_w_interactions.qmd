@@ -108,6 +108,7 @@ lm(prop_hybrid ~ petal_color + petal_area_mm, data = rils)
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Coefficients of the model without an interaction."
 lm(prop_hybrid ~ petal_color + petal_area_mm, data = rils)$coef|> round(digits = 4) |> enframe() |> kable()
 ```
 
@@ -161,6 +162,7 @@ lm(prop_hybrid ~ petal_color + petal_area_mm + petal_color:petal_area_mm, data =
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Coefficients of the model with an interaction."
 a <- lm(prop_hybrid ~ petal_color + petal_area_mm + petal_color:petal_area_mm, data = rils)$coef|> round(digits = 4)
 enframe(a) |> kable()
 ```
@@ -433,6 +435,7 @@ lm(prop_hybrid ~ location * petal_color, data = rils)
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Coefficients of the model with an interaction between location and petal color."
 ab <- lm(prop_hybrid ~ location + petal_color + location:petal_color, data = rils) |>
   coef()|> 
   round(digits = 3)
@@ -500,6 +503,7 @@ lm(prop_hybrid ~ petal_area_mm * asd_mm, data = rils)
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Coefficients of the model with an interaction between petal area and ASD."
 ab <- lm(prop_hybrid ~ petal_area_mm * asd_mm, data = rils) |>
   coef()|> 
   round(digits = 4)
@@ -518,13 +522,13 @@ $$\hat{Y_i} =  .1872 -.0021 \times \text{PETAL AREA}  -.2684 \times \text{ASD} +
 
 We can find predicted values for combinations of continuous explanatory variables by plugging the relevant values  into the model. 
 
-For example, we find the expected proportion of hybrid seeds for a RIL with a petal area of $30 mm^2$ and an anther stigma distance of 0.5 mm as: 
+For example, we find the expected proportion of hybrid seeds for a RIL with a petal area of $45 mm^2$ and an anther stigma distance of 0.5 mm as: 
 
 \begin{aligned}
 \hat{Y}
-&= 0.187 - (0.0021 \times 30) - (0.2684 \times 0.5) + (0.0057 \times 30 \times 0.5)  \\
-&= 0.187 - 0.063 - 0.134 + 0.086 \\
-&= 0.076
+&= 0.1872 - (0.0021 \times 45) - (0.2684 \times 0.5) + (0.0057 \times 45 \times 0.5)  \\
+&= 0.1872 - 0.0945 - 0.1342 + 0.1283 \\
+&= 0.0868
 \end{aligned}
 
 ---
@@ -553,16 +557,16 @@ For example, we find the expected proportion of hybrid seeds for a RIL with a pe
 `r unhide()`
 
 
-**Q2)** The predicted proportion of hybrid seeds for a RIL with a petal area of $30\ \text{mm}^2$ and an ASD of $2.0\ \text{mm}$ is `r fitb(-0.071, tol = 0.028, width = 6)`.
+**Q2)** The predicted proportion of hybrid seeds for a RIL with a petal area of $45\ \text{mm}^2$ and an ASD of $2.0\ \text{mm}$ is `r fitb(0.069, tol = 0.028, width = 6)`.
 
 `r hide("Click for answer")`
 
 
 \begin{aligned}
 \hat{Y}
-&= .1872 - (.0021\times 30) - (.2684 \times 2.0) + (.0057 \times 30 \times 2.0) \\
-&= 0.1872 - 0.0630 - 0.5368 + 0.3420 \\
-&= -0.0706
+&= .1872 - (.0021\times 45) - (.2684 \times 2.0) + (.0057 \times 45 \times 2.0) \\
+&= 0.1872 - 0.0945 - 0.5368 + 0.5130 \\
+&= 0.0689
 \end{aligned}
 
 

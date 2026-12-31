@@ -202,6 +202,7 @@ cold.fish.summary <- cold.fish %>%
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Number and proportion of fish that survived, for each time."
 cold.fish.summary %>% kable(digits = 3)
 ```
 
@@ -427,6 +428,7 @@ expected_leaves <- tibble(n_leaves = 0:6,
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Probability of each number of leaves in a quadrat, and the number of quadrats expected to have that many."
 expected_leaves %>% kable(digits = 7)
 ```
 
@@ -634,6 +636,7 @@ So the log likelihood of a perfect model is `summarise(oversaturated_elephants, 
 We find the log likelihood of our model is
 
 ```{r}
+#| tbl-cap: "Predicted value and log likelihood for each elephant."
 logLik_elephant_glm <- broom::augment(elephant.glm) %>%
    dplyr::select(mates,   age, .fitted)%>%
     mutate(lambda = exp(.fitted),
@@ -819,6 +822,7 @@ models_logLiks <- models %>%
 - Find the MLE as the proposed parameters with the greatest log likelihood
 
 ```{r}
+#| tbl-cap: "The proposed intercept and slope with the greatest log likelihood."
 slice_max(models_logLiks, log_lik, n = 1) %>% kable()
 ```
 

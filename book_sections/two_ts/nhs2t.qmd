@@ -101,6 +101,7 @@ t.test(visits ~ petal_color, data = SR_visits, var.equal = TRUE)|>
 ```{r}
 #| echo: false
 #| column: page-right
+#| tbl-cap: "The two-sample *t*-test, from `tidy()`."
 
 library(broom)
 t.test(visits ~ petal_color, data = SR_visits, var.equal = TRUE)|>
@@ -123,6 +124,7 @@ We already have a bootstrap 95% confidence interval. Now we can see if our t-tes
 ```{r}
 #| echo: false
 #| column: margin
+#| tbl-cap: "Summary statistics for the difference between petal colors."
 SR_visits |>
   group_by(petal_color)|>
   summarise(MEAN = mean(visits),
@@ -176,6 +178,7 @@ bind_rows(
 ```{r}
 #| echo: false
 #| column: page-right
+#| tbl-cap: "The two *t*-tests side by side. `parameter` is the degrees of freedom."
 bind_rows(
   t.test(visits ~ petal_color, data = SR_visits, var.equal = TRUE)|> tidy(),
   t.test(visits ~ petal_color, data = SR_visits, var.equal = FALSE)|> tidy()

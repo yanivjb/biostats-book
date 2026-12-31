@@ -104,6 +104,7 @@ summary_stats <- datasaurus_dozen                      |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Summary statistics for each data set."
 library(DT)
 
 summary_stats |> 
@@ -215,6 +216,7 @@ Listen to a [podcast for the curious](https://www.npr.org/2020/09/11/911898347/t
 #| echo: FALSE
 #| column: page-right
 #| fig-width: 12
+#| fig-alt: "Panel A maps the 25 most common shot locations for NBA teams in 2006-07 and 2019-20. Panel B is a line plot of the percent of shots that were three-pointers, which rises from under 5% in 1979 to about 34% in 2017-18."
 include_graphics("../figs/summarizing_data/data_viz/threes.jpeg")
 ```
 
@@ -249,6 +251,7 @@ But before moving along, let's take a break from *Clarkia* and focus on the dist
 #| label: fig-verybad
 #| fig-cap: 'It is hard to make a plot this bad.'
 #| echo: FALSE 
+#| fig-alt: "Two bar charts of student to teacher ratio by region, with dark bars, thin colored outlines and a legend that repeats the x-axis. In panel a the region names overlap. In panel b they are cut to two letters."
 include_graphics("../figs/summarizing_data/data_viz/verybad-1.png")
 ```
 
@@ -259,6 +262,7 @@ Note that improving a figure is an iterative process, so we slowly get better, a
 #| label: fig-evo
 #| fig-cap:  "Making a plot is an iterative process. gif taken from Cedric Scherer's [blogpost on The evolution of a ggplot](https://cedricscherer.netlify.app/2019/05/17/the-evolution-of-a-ggplot/)."
 #| echo: false
+#| fig-alt: "Animation in which one plot is built up and improved step by step, from a basic ggplot to a polished figure."
 include_graphics("https://cedricscherer.netlify.app/img/evol-ggplot/evol-ggplot-1.gif")
 ```
 

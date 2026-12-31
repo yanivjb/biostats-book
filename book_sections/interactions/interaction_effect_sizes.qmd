@@ -144,6 +144,7 @@ We realized that this was because the coefficient of `0.2373` for `petal_colorwh
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Coefficients of the model with an interaction."
 a <- lm(prop_hybrid ~ petal_color + petal_area_mm + petal_color:petal_area_mm, data = rils)$coef|> round(digits = 4)
 enframe(a) |> kable()
 ```
@@ -211,6 +212,7 @@ model_additive
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Predicted proportion hybrid seed for small and large petals, from the models with and without an interaction."
 prediction_data <- tidyr::expand_grid(
   petal_area_mm = c(45, 85),
   petal_color = c("pink", "white")
@@ -319,6 +321,7 @@ estimate_means(
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Predicted proportion hybrid seed with 95% confidence intervals."
 library(modelbased)
 estimate_means(
     lm(prop_hybrid ~ petal_color * petal_area_mm, data= rils),
@@ -345,6 +348,7 @@ estimate_slopes(
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Slope of proportion hybrid seed on petal area for each petal color, with 95% confidence intervals."
 estimate_slopes(
     lm(prop_hybrid ~ petal_color * petal_area_mm, data= rils),
     slope = "petal_area_mm",

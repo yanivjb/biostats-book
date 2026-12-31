@@ -99,6 +99,7 @@ To see what this looks like in practice, let’s compare our flower data to a no
 ```{r}
 #| echo: false
 #| column: margin
+#| tbl-cap: "Mean and standard deviation of log₁₀ petal area at GC."
 gc_rils  |> 
  summarise(mean = mean(log10_petal_area_mm, na.rm=TRUE),
            sd   = sd(log10_petal_area_mm, na.rm = TRUE))|>

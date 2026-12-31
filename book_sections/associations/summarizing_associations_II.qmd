@@ -25,7 +25,7 @@ Links to: [Summary](#summarizing_associations_chapter-summary_II). [Chatbot tuto
 #| fig-cap: "[A cartoon on correlation from xkcd](https://xkcd.com/2080/). The original rollover text says: \"*Younger people get very few joint replacements, yet they're also getting more than older people did at the same age. This means you can choose between 'Why are millennials getting so (many/few) joint replacements?' depending on which trend fits your current argument better*.\" See [this link](https://www.explainxkcd.com/wiki/index.php/2080:_Cohort_and_Age_Effects) for a more detailed explanation." 
 library(knitr)
 library(webexercises)
-include_graphics("https://imgs.xkcd.com/comics/cohort_and_age_effects_2x.png")
+include_graphics("../../figs/xkcd/cohort_and_age_effects_2x.png")
 ```
 
 Associations describe how variables relate to one another. Here we introduced covariance as a quantitative summary of how two variables vary together relative to what we would expect if they were unrelated. The covariance can be quantified as the mean of the products minus the product of the means ($\overline{XY} - \bar{X}\bar{Y}$) or the mean of the shared deviation from each mean ($\overline{(X_i-\bar{X})(Y_i-\bar{Y})}$). The correlation standardizes this to a unitless scale between -1 and 1. The strength of an association is just that, and in itself does not imply causation.
@@ -218,6 +218,7 @@ source("../../_plot_style.R")
 #| echo: false
 #| message: false
 #| warning: false
+#| fig-alt: "Four scatterplots of y against x, labeled a to d, each with a straight trend line. In a, the points follow a smooth upward curve. In b, they are scattered around a line that slopes up. In c, they sit close to a line that slopes down. In d, they are spread widely around a nearly flat line."
 set.seed(2501) # with these numbers the answers to Q7-Q10 are right
 bind_rows(
   tibble(x = rnorm(50, mean = 12, sd = 4))|>

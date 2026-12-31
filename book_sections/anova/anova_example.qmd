@@ -209,6 +209,7 @@ ss_site_model <- clarkia_hz |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Sums of squares, *R*², sample size and number of groups."
 ss_site_model |>
   mutate_at(1:4, round, digits = 4)|> kable()
 ```
@@ -234,6 +235,7 @@ anova_results <- ss_site_model |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Mean squares, *F* and the p-value."
 anova_results |> 
   mutate_at(1:4, round, digits = 4) |>
   select(ms_model,

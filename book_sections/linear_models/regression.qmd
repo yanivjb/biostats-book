@@ -283,6 +283,7 @@ lm(prop_hybrid ~ petal_area_mm, data = gc_rils)         |>
 #| echo: false
 #| message: false
 #| warning: false
+#| tbl-cap: "What `augment()` returns for the regression."
 library(DT)
 library(broom)
 lm(prop_hybrid ~ petal_area_mm, data = gc_rils)         |>

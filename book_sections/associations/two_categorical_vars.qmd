@@ -165,6 +165,7 @@ gc_rils |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Counts and proportions of pink-flowered plants and of visited plants at GC."
 gc_rils |>
   summarise(n_pink       = sum(petal_color == "pink"),
             n_visits     = sum(visited == "some_visits"),
@@ -243,6 +244,7 @@ conditional_table <- gc_rils                                |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Visits by petal color, with the proportion of each color that was visited."
 kable(conditional_table, digits = 3)
 ```
 

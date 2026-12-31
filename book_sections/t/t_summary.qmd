@@ -197,6 +197,7 @@ include_url("https://www.youtube.com/embed/FQaSRKP8Dho?si=iUzw0axcFnCypJkQ")
 #| column: margin
 #| message: false
 #| warning: false
+#| tbl-cap: "Giggle variation in pairs of dominant and subordinate hyenas, and the difference within each pair."
 library(stringr);  library(dplyr); library(readr); library(ggplot2)
 link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/chap12q23HyenaGiggles.csv"
 hyenas<-read_csv(link) |>
@@ -235,6 +236,7 @@ hyenas<-read_csv(link) |>
 `r hide("Click here for code if you're stuck")`
 
 ```{r}
+#| fig-alt: "QQ plot of the nine differences. Most points are close to the line, and the two smallest values fall below it."
 ggplot(hyenas, aes(sample = diffs))+
   geom_qq() +
   geom_qq_line()

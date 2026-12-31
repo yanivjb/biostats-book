@@ -109,6 +109,7 @@ gc_rils |>
 ```{r}
 #| echo: false
 #| column: page-right
+#| tbl-cap: "Proportions of plants that are pink, visited, and both."
 tmp_pink <- gc_rils |>
   summarise(n_pink             = sum(petal_color == "pink"),
             n_visited          = sum(visited == "some_visits"),
@@ -143,6 +144,7 @@ gc_rils |>
 ```{r}
 #| echo: false
 #| column: page-right
+#| tbl-cap: "Proportions of plants that are white, visited, and both."
 tmp_white <- gc_rils |>
   summarise(n_white       = sum(petal_color == "white"),
             n_visited    = sum(visited == "some_visits"),
@@ -179,6 +181,7 @@ gc_rils |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Proportion of pink and of white plants that were visited."
 gc_rils |>
   summarise(n_pink   = sum(petal_color == "pink"),
         n_white      = sum(petal_color == "white"),
@@ -253,6 +256,7 @@ gc_rils |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Covariance between being pink and being visited, from proportions."
 gc_rils |>
   summarise(p_pink_and_visited   = mean(petal_color == "pink" & visited  == "some_visits"),
             p_pink               = mean(petal_color == "pink"),
@@ -278,6 +282,7 @@ gc_rils |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Covariance between being pink and being visited, from `cov()`."
 gc_rils |>
   summarise(cov_pink_visited = cov(petal_color == "pink", visited  == "some_visits")) |>
   kable(digits = 4)
@@ -371,6 +376,7 @@ gc_rils |>
 ```{r}
 #| echo: false
 #| column: page-right
+#| tbl-cap: "From the covariance to the correlation."
 gc_rils |>
   summarise(var_pink = mean(petal_color == "pink") * (1 - mean(petal_color == "pink")),
             var_visited = mean(visited == "some_visits") * (1 -  mean(visited == "some_visits")),
@@ -392,6 +398,7 @@ gc_rils |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Correlation between being pink and being visited, from `cor()`."
 gc_rils |>
   summarise(cor_pink_visited = cor(petal_color == "pink", visited  == "some_visits")) |> kable(digits = 4)
 ```
@@ -413,6 +420,8 @@ As in Cohen's d, what is a "large" or "small" correlation coefficient depends on
 | **Large**             | **0.35 – 0.50**           |
 | Very large        | 0.50 – 0.75          |
 | Huge              | $> 0.75$                |
+
+: Rough guide to the size of *r*.
 
 
 

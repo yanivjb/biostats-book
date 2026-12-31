@@ -125,6 +125,7 @@ gc_rils |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Covariance, correlation and slope for petal area and proportion hybrid seed."
 gc_rils |> 
   summarise(covariance  = cov(petal_area_mm,  prop_hybrid),
             correlation = cor(petal_area_mm,  prop_hybrid),
@@ -163,6 +164,7 @@ gc_rils |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Covariance, correlation and slope after standardizing both variables."
 gc_rils |> 
   mutate(Z_petal  = (petal_area_mm - mean(petal_area_mm))/ sd(petal_area_mm),
          Z_hybrid = (prop_hybrid - mean(prop_hybrid))/ sd(prop_hybrid))|>

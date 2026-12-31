@@ -147,6 +147,7 @@ While the untransformed data has a noticeable difference in variance in pollinat
 ```{r}
 #| echo: false
 #| column: margin
+#| tbl-cap: "Variance in pollinator visits for each petal color, raw and log-transformed."
 # Transform data
 SR_visits  <- SR_visits                      |> 
   mutate(log_visits = log(.2 + visits))
@@ -199,6 +200,7 @@ SR_visits |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Visits, predicted values and residuals for each RIL."
 petal_color_details |>
     dplyr::select(visits, petal_color, .fitted, .resid ) |>
     mutate(.fitted = round(.fitted, digits = 2),

@@ -24,6 +24,7 @@ ril_data <- readr::read_csv(ril_link)|>
 
 ```{r}
 #| echo: false
+#| fig-alt: "The sketch of five possible plots, with the fifth one circled: visitation by petal area and petal color."
 include_graphics("../../figs/intro_to_r/intro_to_ggplot/clarkia_sketch_multexplain.png")
 ```
 
@@ -85,6 +86,7 @@ We saw that the number of pollinator visits increased with petal size and was gr
 ```{r}
 #| echo: false
 #| column: margin
+#| fig-alt: "Hand-drawn scatterplot of visits against petal area with two trend lines that go up. The pink line is higher and steeper than the black line."
 include_graphics("../../figs/intro_to_r/intro_to_ggplot/multexplain.png")
 ```
 
@@ -97,6 +99,7 @@ include_graphics("../../figs/intro_to_r/intro_to_ggplot/multexplain.png")
 ```{r}
 #| message: false
 #| warning: false
+#| fig-alt: "Scatterplot of mean_visits against petal area, colored by petal color, with a trend line for each color. Both lines slope up, and the pink line is higher and steeper."
 ril_data |>
   filter(!is.na(petal_color))|>
   ggplot(aes(x = petal_area_mm, 
@@ -116,6 +119,7 @@ Here I added anther stigma distance as another explanatory variable by mapping i
 ```{r}
 #| message: false
 #| warning: false
+#| fig-alt: "The same scatterplot of mean_visits against petal area by petal color, with larger points for plants with a larger anther-stigma distance."
 
 ril_data |>
   filter(!is.na(petal_color))|>
@@ -138,6 +142,7 @@ ril_data |>
 #| echo: false
 #| label: "fig-themoon"
 #| fig-cap: "Using *small multiples* to show the phases of the moon over a month. From [this link](https://medium.com/@blakewilliford/information-design-9-29-ee995efb584e)"
+#| fig-alt: "Many small pictures of the moon, one for each night of a month, showing its phases."
 include_graphics("https://miro.medium.com/v2/resize:fit:1204/format:webp/0*TYxvPE_R0PYPLtYY.jpg")
 ```
 
@@ -170,6 +175,7 @@ We can add a small multiple with a "facet". For a single categorical variable, u
 ```{r}
 #| message: false
 #| warning: false
+#| fig-alt: "Scatterplots of prop_hybrid against petal area in four side by side panels, one per location, with trend lines for pink and white flowers. The pink lines slope up at every location, and the white lines are nearly flat."
 ril_data |>
   filter(!is.na(petal_color))|>
   ggplot(aes(x = petal_area_mm, 
@@ -193,6 +199,7 @@ For two categorical variables, use the [`facet_grid()`](https://ggplot2.tidyvers
 #| fig-height: 4.6
 #| message: false
 #| warning: false
+#| fig-alt: "Scatterplots of prop_hybrid against petal area in a grid, with a column for each of four locations and a row for each petal color. Trend lines slope up for pink flowers and are nearly flat for white flowers."
 ril_data |>
   filter(!is.na(petal_color))|>
   ggplot(aes(x = petal_area_mm, 

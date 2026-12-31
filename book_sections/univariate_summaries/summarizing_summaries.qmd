@@ -215,6 +215,7 @@ adelie  |>
 #| echo: false
 #| message: false
 #| warning: false
+#| fig-alt: "Boxplot of the level of Lake Huron in feet. The box runs from about 578.1 to 579.9 with a line at about 579.1, and the whiskers run from about 576 to 581.9."
 library(ggplot2)
 library(dplyr) 
 ggplot(tibble(LakeHuron), aes(x =LakeHuron))+
@@ -250,6 +251,7 @@ ggplot(tibble(LakeHuron), aes(x =LakeHuron))+
 #| message: false
 #| fig-height: 2.75
 #| label: fig-ss
+#| fig-alt: "Four panels, one per location, showing the squared difference between that location's proportion hybrid and the grand mean of 0.15 as the area of a square. The values are 0.15 at GC, 0.23 at LB, 0.18 at SR, and 0.03 at US."
 library(ggplot2)
 library(dplyr)
 source("../../_common.R") 

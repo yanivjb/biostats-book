@@ -73,7 +73,7 @@ convert <- function(x, prefix, n = 0) {          # x: lines; n: concept checks s
       if (off) code <- c("```r", body[!grepl("^#\\|", body)], "```")                                # code to read, not to run
       if (web || hidden > 0) code <- c("```r", body[!grepl("^#\\|", body)], "```")
       if (web && !any(nzchar(trimws(code[-c(1, length(code))])))) code <- c("```r", "# your R code", "```")
-      code <- code[!grepl("^#\\|\\s*(column|fig-column|cap-location|fig-cap-location):", code)]
+      code <- code[!grepl("^#\\|\\s*(column|fig-column|cap-location|fig-cap-location|tbl-cap):", code)]
       if (any(grepl("emmeans\\(", code)) && grepl("^```\\{r", code[1])) code <- append(code, "#| message: true", 1)      # its warning is part of the question
       if (hidden > 0) { if (length(ans)) ans[[length(ans)]]$text <- c(ans[[length(ans)]]$text, "", code, "") } else ask <- c(ask, if (web) c("", "<<web-r>>"), if (web) code else plot_chunk(code))
       next

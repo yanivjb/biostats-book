@@ -126,6 +126,7 @@ lm(bill_length_mm~species, penguins)
 
 ```{r}
 #| echo: false
+#| tbl-cap: ["Means, covariance, and standard deviations of bill depth and length (mm) in female Chinstrap penguins.", "Ranges of bill depth and length (mm) in female Chinstrap penguins, and the sample size."]
 filter(penguins,sex == "female",species == "Chinstrap")|>
     na.omit()|>
     summarise(mean_depth = mean(bill_depth_mm),

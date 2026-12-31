@@ -76,7 +76,7 @@ But here's where things get weird. We use this probability as a measure of our d
 #| echo: false
 #| column: margin
 #| fig-alt: "The comic titled *p-value Interpretation* humorously depicts various p-value ranges and their subjective interpretations, showing how researchers often adjust their conclusions based on how close the values are to common significance thresholds. For p-values of 0.001, 0.01, 0.02, 0.03, 0.04, and 0.049, the interpretation is *highly significant* or *significant,* but when the p-value is exactly 0.050, there's a sense of uncertainty with a need to *redo calculations.* At 0.051 and 0.06, the result is on the *edge of significance.* When p-values range from 0.07 to 0.099, they are labeled as *highly suggestive* or significant at a more lenient level like p<0.10, while p-values greater than or equal to 0.1 are dismissed with an emphasis on subgroup analysis."
-include_graphics("https://imgs.xkcd.com/comics/p_values.png")
+include_graphics("../../figs/xkcd/p_values.png")
 ```
 
 
@@ -91,6 +91,7 @@ These customary rituals are taken quite seriously by some scientists. For certai
 
 
 <table>
+  <caption>The four possible outcomes of a null hypothesis significance test. Green cells are correct decisions; red cells are errors.</caption>
   <thead>
     <tr>
       <th></th>

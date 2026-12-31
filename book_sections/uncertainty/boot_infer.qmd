@@ -110,6 +110,7 @@ boot_phyb <-  gc_rils |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Some rows of `boot_phyb`. The whole table has 505,000 rows: 5,000 bootstrap samples of 101 plants each. The `replicate` column says which bootstrap sample a row belongs to."
 (boot_phyb|> ungroup()|>
    slice(c(1:500,504800:505000)))|>
   datatable(options = list(pageLength = 5, lengthMenu = c(5, 10, 15, 20)))

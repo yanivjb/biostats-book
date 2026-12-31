@@ -106,6 +106,7 @@ Multiple regression -- the focus of this chapter -- addresses the first two of t
 #| warning: false
 #| label: fig-asd
 #| fig-cap: "An image of a Clarkia flower to illustrate what \"anther stigma distance\" means. This is an image of a Clarkia xantiana subspecies xantiana flower, as the large anther stigma distance of this species makes this trait easier to see. Figure adapted from [Moeller and Geber 2005](https://pubmed.ncbi.nlm.nih.gov/15926689/)." 
+#| fig-alt: "Black and white photo of a Clarkia flower from the side. Arrows point to the stigma and the anthers, and a dotted line between them is labeled \"Anther-stigma distance\"."
 library(knitr)
 include_graphics("../figs/linear_models/multiple_regression/asd.png")
 ```
@@ -136,6 +137,7 @@ With multiple regression, we ask, "Which trait(s) remain associated with proport
 #| fig-cap: "Proportion of hybrid seed set in parviflora RILs as a function of petal color, petal area, and anther-stigma distance (A-C), as well as relationships among the explanatory variables (D-F). In individual pairwise comparisons, all explanatory variables are associated with proportion hybrid seed. Petal color and petal area are also associated with anther-stigma distance, but are not associated with one another." 
 #| label: fig-pairwise
 #| fig-width: 10
+#| fig-alt: "Six plots of pairs of variables, each with its R squared and P-value. A) to C) show proportion hybrid seed against petal color, petal area, and anther-stigma distance. D) and E) show anther-stigma distance against petal color and petal area. F) shows petal area against petal color. All are associated except petal area and petal color."
 library(ggplot2)
 library(ggforce)
 library(patchwork)

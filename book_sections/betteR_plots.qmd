@@ -91,6 +91,9 @@ We've already gotten familiar with the basics of [ggplot](#intro_to_ggplot) and 
 | Two numeric variables                  | Scatterplot                         |    [`geom_point`](https://ggplot2.tidyverse.org/reference/geom_point.html) + [`geom_smooth`](https://ggplot2.tidyverse.org/reference/geom_smooth.html)| Trends, clusters, correlation, outliers    |
 | Categorical counts or proportions      | Bar plot, Stacked bar plot, Mosaic plot| [`geom_bar`](https://ggplot2.tidyverse.org/reference/geom_bar.html), [`geom_col`](https://ggplot2.tidyverse.org/reference/geom_bar.html), [`geom_mosaic`](https://haleyjeppson.github.io/ggmosaic/reference/geom_mosaic.html)| Frequencies, relative proportions          |
 | Time series (numeric over time)        | Line plot                              |[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_line.html) | Trends over time                           |
+
+: Plots and geoms for each kind of data.
+
 :::
 
 

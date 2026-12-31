@@ -651,6 +651,7 @@ coef(full_model)
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Coefficients of the full model."
 full_model |>
   coef() |>
   signif(digits = 3) |>
@@ -745,6 +746,7 @@ plot(full_model)
 #| fig-width: 12
 #| fig-height: 3
 #| echo: false
+#| fig-alt: "Four diagnostic plots in a row: residuals vs fitted, Q-Q residuals, scale-location, and residuals vs leverage."
 par(mfrow = c(1, 4))
 plot(full_model)
 par(mfrow = c(1, 1))
@@ -803,6 +805,7 @@ model_parameters(full_model)
 
 ```{r}
 #| echo: false
+#| tbl-cap: "What `model_parameters()` returns."
 
 # Format values using three significant figures
 fmt_sig <- function(x, digits = 3) {
@@ -959,6 +962,7 @@ estimate_means(full_model, by="sex")
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Adjusted mean flipper length (mm) for each sex."
 
 format_means_table(
   full_model,
@@ -974,6 +978,7 @@ estimate_means(full_model, by="species")
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Adjusted mean flipper length (mm) for each species."
 
 format_means_table(
   full_model,

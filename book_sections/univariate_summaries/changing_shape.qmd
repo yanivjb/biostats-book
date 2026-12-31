@@ -85,6 +85,7 @@ gc_rils <- ril_data |>
 #| column: margin
 #| fig-cap: "Different biological traits follow different natural distributions. Panel A shows the distribution of stem diameter (mm) in a recombinant inbred line (Clarkia RIL) dataset, which is approximately symmetric and normally distributed. In contrast, panel B displays the distribution of petal area (mm²), which exhibits a right-skewed, exponential-like distribution."
 #| fig-width: 3
+#| fig-alt: "Two histograms. A) Stem diameter is roughly symmetric around 2 mm. B) Petal area peaks near 60 square mm and has a longer tail to the right."
 library(patchwork)
 
 
@@ -171,6 +172,7 @@ gc_rils  <- gc_rils |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Petal area before and after a log base 10 transformation."
 dplyr::select(gc_rils ,   petal_color, prop_hybrid ,petal_area_mm, log10_petal_area) |> 
   mutate(petal_area_mm =  round(petal_area_mm, 3), 
          log10_petal_area = round(log10_petal_area, 3))|>
@@ -198,5 +200,7 @@ table td:nth-child(6), table th:nth-child(6) {
 | Cube              | $x^3$             | Further increases spread                             | Left-skewed data                          | Tree volume, growth rates                      | `x^3`                                                     | Strongly affects scale              |
 | Inverse               | $1/x$            | Emphasizes small values, compresses large ones       | Right-skewed data                         | Reaction times, waiting times                  | `1/x`                                                 | Values = 0 cause errors             |
 | Arcsin Square Root| $\arcsin(\sqrt{x})$    | Normalizes proportions                               | Proportions (e.g., survival, germination rates)| Allele frequencies, % cover | [`asin(sqrt())`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Trig.html)                                            | Works poorly near 0 and 1           |
+
+: Common transformations.
 
 :::

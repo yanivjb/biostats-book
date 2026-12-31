@@ -26,6 +26,7 @@ ril_data <- readr::read_csv(ril_link)|>
 
 ```{r}
 #| echo: false
+#| fig-alt: "The sketch of five possible plots, with the third one circled: whether a plant was visited, by petal color."
 include_graphics("../../figs/intro_to_r/intro_to_ggplot/clarkia_sketch_twocat.png")
 ```
 
@@ -81,6 +82,7 @@ ril_data_binary <- ril_data |>
 ```{r}
 #| echo: false
 #| column: margin
+#| fig-alt: "Hand-drawn stacked bars showing the share of plants that were visited. The share is small for white petals and large for pink petals."
 include_graphics("../../figs/intro_to_r/intro_to_ggplot/two_categoricals.png")
 ```
 
@@ -113,6 +115,7 @@ ril_data_binary <- ril_data |>
 ```{r}
 #| message: false
 #| warning: false
+#| fig-alt: "Stacked bar plot of the number of pink and white plants, colored by whether they were visited. About 80 of 112 pink plants and 40 of 98 white plants were visited."
 ril_data_binary |>
   ggplot(aes(x = petal_color, fill = visited))+
   geom_bar()
@@ -123,6 +126,7 @@ ril_data_binary |>
 ```{r}
 #| message: false
 #| warning: false
+#| fig-alt: "Side by side bar plot of visited and unvisited plants for each petal color. More pink plants were visited than not, and more white plants were not visited than visited."
 ril_data_binary |>
   ggplot(aes(x = petal_color, fill = visited))+
   geom_bar(position = "dodge")
@@ -150,10 +154,12 @@ aggregated_pollinator_obs <- ril_data_binary |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Aggregated data: one row for each combination of location, petal color, and whether plants were visited. *n* is the number of plants."
 kable(aggregated_pollinator_obs )
 ```
 
 ```{r}
+#| fig-alt: "Stacked bar plot of the number of pink and white plants, colored by whether they were visited. It looks the same as the first stacked bar plot."
 ggplot(data = aggregated_pollinator_obs, 
        aes(x = petal_color, y = n, fill = visited))+
   geom_col()

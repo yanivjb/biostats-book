@@ -76,6 +76,7 @@ broom::tidy(full_model, conf.int = TRUE)|>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Estimates, standard errors and 95% confidence intervals for the full model."
 broom::tidy(full_model, conf.int = TRUE)|> 
   dplyr::select(-p.value)|>
   rename(t.value = statistic)|>

@@ -161,6 +161,7 @@ We discuss changing the shape of distributions by transformation in the [next se
 #| echo: false
 #| message: false
 #| warning: false
+#| fig-alt: "Histogram of petal area at GC. It peaks near 60 square mm and has a longer tail to the right."
 gc_rils|>
     ggplot(aes(x = petal_area_mm ))+
     geom_histogram(bins = 7, color = "white")

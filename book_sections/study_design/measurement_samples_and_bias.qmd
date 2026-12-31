@@ -98,7 +98,7 @@ We decided to measure pollinator visitation and the proportion of hybrid seeds o
 #|   Cueball says: "Is it correlated with the other variable?" Hairy replies:
 #|   "Look, we don't have the funding to answer every little question."
 library(knitr)
-include_graphics("https://imgs.xkcd.com/comics/proxy_variable_2x.png")
+include_graphics("../../figs/xkcd/proxy_variable_2x.png")
 ```
 
 - *Measurement validity* (aka Construct validity) describes how well the thing we measure connects to the thing we care about. In this case, for example, we care about hybridization. So pollinator visitation may be an ok proxy. But it is not the thing we care about. Similar challenges occur across biology. For example, we may want to measure "organismal fitness" or "health" or "understanding", but we cannot always directly access these concepts. In such cases we need to think hard about the relationship between the thing we can measure and the thing we want to know.
@@ -202,7 +202,7 @@ a <- ggplot(rils, aes(x = petal_area_mm, y = prop_hybrid)) +
 #|   Cueball in a lab coat stands on a chair next to a desk, pointing a gun at a petri dish. There is a microscope on the desk.
 #|   Caption below the panel: "So does a handgun."
 library(knitr)
-include_graphics("https://imgs.xkcd.com/comics/cells.png")
+include_graphics("../../figs/xkcd/cells.png")
 ```
 
 

@@ -172,6 +172,7 @@ To help us focus, the table below excludes columns: `.sigma`, `.cooksd`, and `.h
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Part of `augmented_hybrid_lm`. `.std.resid` is the standardized residual."
 augmented_hybrid_lm  |> 
   dplyr::select(-.sigma, -.cooksd, -.hat)|>
   mutate_all(round, digits =3)    |>

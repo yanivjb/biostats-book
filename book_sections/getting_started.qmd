@@ -53,6 +53,7 @@ The [chapter summary](#getting_started_summary) has a chatbot tutor, games and p
 #| label: fig-pnas
 #| fig-cap: "Our R-generated figures concerning differentiation between *Clarkia xantiana* subspecies (from @sianta2024)."
 #| column: margin
+#| fig-alt: "Five panels: maps of the sampling sites in California, photos of the large outcrossing xantiana and the small selfing parviflora, a genetic PCA in which the two subspecies separate, and a heatmap of genetic diversity for each subspecies."
 library(knitr)
 library(webexercises)
 library(DT)
@@ -167,6 +168,8 @@ The table below  introduces the standard ways we can ask such logical questions.
 | Is *a* less than *b*?                | *a < b*  |
 | Is *a* greater than or equal to *b*? | *a >= b* |
 | Is *a* less than or equal to *b*?    | *a <= b* |
+
+: Logical questions and how to ask them in R.
 
 
 

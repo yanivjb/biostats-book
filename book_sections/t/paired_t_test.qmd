@@ -225,6 +225,7 @@ diffs_summaries <- wide_LB_SR  |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Summary of the differences."
 diffs_summaries  |>
   mutate_all(round, digits = 3)|>
   gt()

@@ -56,6 +56,7 @@ SS_iris <- iris |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Sums of squares for sepal width by species."
 SS_iris |> mutate_at(1:3, round , digits = 3)|>kable()
 ```
 
@@ -80,6 +81,7 @@ anova_results <- SS_iris |>
 ```{r}
 #| echo: false
 #| column: page-right
+#| tbl-cap: "The full ANOVA, calculated by hand."
 anova_results |> mutate_at(c(1:3, 8:11), round , digits =2)|> select(-p_value,-n_groups,-n_total)|>mutate(p_value = "4.49e-17")|>kable()
 ```
 

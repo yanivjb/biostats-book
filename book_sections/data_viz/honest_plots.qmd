@@ -249,6 +249,7 @@ babies <- tibble(month = c("January", "February", "March", "April", "May", "June
 ```
 
 ```{r}
+#| fig-alt: "Births per day in each month. They rise from about 904 in January to about 1018 in September, then fall to about 928 in December."
 babies |>
   mutate(days_per_month = (c(31,28,31,30,31,30,31,31,30,31,30,31)),
   births_per_day  = births /days_per_month)|>

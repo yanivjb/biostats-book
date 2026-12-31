@@ -120,7 +120,7 @@ range_shift_summary <- range_shift |>
 # Find the p-value ------------------------------------------------------
 
 # Our p-value
-2 * pt(7.14, df= 30, lower.tail = FALSE) 
+2 * pt(7.1413, df= 30, lower.tail = FALSE) 
 
 # t.test() --------------------------------------------------------------
 

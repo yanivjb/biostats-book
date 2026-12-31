@@ -152,6 +152,7 @@ $$R^2 = \frac{\text{SS}_\text{model}}{\text{SS}_\text{total}}$$
 We can find $R^2$ from the output of our linear model: 
 
 ```{r}
+#| tbl-cap: "What `glance()` returns for the ANOVA."
 library(broom)
 aov(admix_proportion ~ petal_color, data = clarkia_hz) |>
     glance()|> 

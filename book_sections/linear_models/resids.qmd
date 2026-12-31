@@ -100,7 +100,7 @@ In a simple linear model with no predictors, the model predicts the same value f
 #| fig-cap: "The residual $e_i$ is the difference between a data point and its value predicted from a model."
 #| fig-alt: "A cartoon illustration of a green dragon standing on a weighing scale. A sign next to the dragon reads: \"Hi, I’m a 5.1 ft tall striped dragon and my predicted weight (ŷ) is 3.9 tons.\" A speech bubble from the dragon says: \"…but my actual weight (y) is 4.2 tons!\" At the bottom, the calculation shows: \"Residual = y − ŷ = 4.2 − 3.9 = 0.3 tons.\" The figure illustrates that a residual is the difference between the observed value and the model’s predicted value."
 #| column: margin
-include_graphics("https://raw.githubusercontent.com/allisonhorst/stats-illustrations/master/other-stats-artwork/dragon_residual.png")
+include_graphics("../../figs/from_other_sites/dragon_residual.png")
 ```
 
 
@@ -208,6 +208,7 @@ lm(prop_hybrid ~ 1, data = gc_rils)     |>
 #| echo: false
 #| message: false
 #| warning: false
+#| tbl-cap: "What `augment()` returns: the observed value, the value the model predicts (`.fitted`) and the residual (`.resid`)."
 library(DT)
 library(broom)
 lm(prop_hybrid ~ 1, data = gc_rils)     |>

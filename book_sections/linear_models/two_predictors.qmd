@@ -192,6 +192,7 @@ With the estimates above, we can  return to our general linear model equation to
 
 ```{r}
 #| echo: false
+#| tbl-cap: "The first four plants in `gc_rils`."
 gc_rils |> mutate(i=1:n()) |> slice(1:4)|>mutate(prop_hybrid = round(prop_hybrid, digits =4), petal_area_mm= round(petal_area_mm, digits = 4))|> select(i, petal_area_mm, petal_color, prop_hybrid)|>kable()
 ```
 

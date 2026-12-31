@@ -241,5 +241,6 @@ ril_data |>
 ```{r}
 #| echo: false
 #| column: page-right 
+#| tbl-cap: "The RIL data with the new columns."
 datatable(ril_data |> select(-location)|>rename(prop_hyb = prop_hybrid)|> mutate(rel_asd = round(rel_asd, digits = 4), petal_area = round(petal_area, digits = 4)))
 ```

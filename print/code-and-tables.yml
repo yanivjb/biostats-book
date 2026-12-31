@@ -984,9 +984,9 @@
   title: The p-value
   print: result
   output: true
-  run: 'noquote(formatC(2 * pt(7.14, df = 30, lower.tail = FALSE), digits = 2, format = "e"))'
+  run: 'noquote(formatC(2 * pt(7.1413, df = 30, lower.tail = FALSE), digits = 2, format = "e"))'
 - in: one_sample_t_test
-  find: '2 * pt(7.14, df= 30, lower.tail = FALSE)'
+  find: '2 * pt(7.1413, df= 30, lower.tail = FALSE)'
   title: The p-value with pt()
   print: code
   goal: Find the p-value using the pt() function in R

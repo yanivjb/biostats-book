@@ -43,8 +43,9 @@ After installing `R` download/update the RStudio IDE from [Posit's download site
 
 ```{r}
 #| echo: false
+#| fig-alt: "RStudio when it first opens: the console on the left, the environment at the top right, and the files pane at the bottom right."
 library(knitr)
-include_graphics("https://yanivjb.github.io/biostats-book/figs/intro_to_r/getting_started/RStudio_blank.png")
+include_graphics("../figs/intro_to_r/getting_started/RStudio_blank.png")
 ```
 
 

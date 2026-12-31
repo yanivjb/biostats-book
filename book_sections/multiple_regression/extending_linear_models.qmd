@@ -80,6 +80,7 @@ lm(prop_hybrid ~ asd_mm,
 ```{r}
 #| column: margin
 #| echo: false
+#| tbl-cap: "Coefficients of the model that predicts proportion hybrid seed from ASD."
 lm(prop_hybrid ~ asd_mm, 
    data = rils) |> 
   coef() |> 
@@ -113,6 +114,7 @@ lm(asd_mm ~ petal_color,
 ```{r}
 #| column: margin
 #| echo: false
+#| tbl-cap: "Coefficients of the model that predicts ASD from petal color."
 lm(asd_mm ~ petal_color, 
    data = rils) |> 
   coef() |> 
@@ -153,6 +155,7 @@ lm(asd_mm ~ petal_area_mm,
 ```{r}
 #| column: margin
 #| echo: false
+#| tbl-cap: "Coefficients of the model that predicts ASD from petal area."
 lm(asd_mm ~ petal_area_mm,
    data = rils) |> 
   coef() |> 
@@ -190,6 +193,8 @@ We can use the coefficients to find the expected proportion of hybrid seed, $\ha
 |:-----------------|:---------------------------------:|:---------------------------------:|
 | **Pink**<br>add 0 | $\hat{Y} = `r coefs[[1]]` + `r coefs[[3]] * 1`$<br>$= `r coefs[[1]] + coefs[[3]] * 1`$ | $\hat{Y} = `r coefs[[1]]` + `r coefs[[3]] * 2`$<br>$= `r coefs[[1]] + coefs[[3]] * 2`$ |
 | **White**<br>subtract `r abs(coefs[[2]])` | $\hat{Y} = `r coefs[[1]]` `r pm(coefs[[2]])` + `r coefs[[3]] * 1`$<br>$= `r coefs[[1]] + coefs[[2]] + coefs[[3]] * 1`$ | $\hat{Y} = `r coefs[[1]]` `r pm(coefs[[2]])` + `r coefs[[3]] * 2`$<br>$= `r coefs[[1]] + coefs[[2]] + coefs[[3]] * 2`$ |
+
+: Predicted proportion hybrid seed by petal color and ASD.
 
 ---
 
@@ -230,6 +235,8 @@ For example, we can find the predicted proportion of hybrid seed for RILs with a
 |:----------------------------------------------------------------------------------|:---------------------------------:|:---------------------------------:|
 | **Petal area = 50**<br>add $`r coefs[[2]]` \times 50 = `r coefs[[2]] * 50`$ | $\hat{Y} = `r coefs[[1]]` + `r coefs[[2]] * 50` + `r coefs[[3]] * 1`$<br>$= `r coefs[[1]] + coefs[[2]] * 50 + coefs[[3]] * 1`$ | $\hat{Y} = `r coefs[[1]]` + `r coefs[[2]] * 50` + `r coefs[[3]] * 2`$<br>$= `r coefs[[1]] + coefs[[2]] * 50 + coefs[[3]] * 2`$ |
 | **Petal area = 100**<br>add $`r coefs[[2]]` \times 100 = `r coefs[[2]] * 100`$ | $\hat{Y} = `r coefs[[1]]` + `r coefs[[2]] * 100` + `r coefs[[3]] * 1`$<br>$= `r coefs[[1]] + coefs[[2]] * 100 + coefs[[3]] * 1`$ | $\hat{Y} = `r coefs[[1]]` + `r coefs[[2]] * 100` + `r coefs[[3]] * 2`$<br>$= `r coefs[[1]] + coefs[[2]] * 100 + coefs[[3]] * 2`$ |
+
+: Predicted proportion hybrid seed by petal area and ASD.
 
 ### More than two predictors  
 
@@ -312,6 +319,7 @@ So our predictions now look like this:
 #| echo: false
 #| message: false
 #| warning: false
+#| tbl-cap: "Predicted proportion hybrid seed for eight combinations of petal color, petal area and ASD, built up one term at a time."
 table_fmt <- function(x) trimws(fmt(x))
 prediction_examples <- tidyr::expand_grid(
   petal_color = c("pink", "white"),

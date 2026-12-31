@@ -67,6 +67,7 @@ Use this table to answer the first two questions:
 #| echo: false
 #| message: false
 #| warning: false
+#| tbl-cap: "Data for the first two questions."
 library(lubridate)
 tibble(
   ID             = c("1-A1","1-1B","3-7","2-B","1-A5"),

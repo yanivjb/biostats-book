@@ -53,6 +53,7 @@ normal_sim <- tibble(x = rnorm(mean = 1.78, sd = 0.1, n = 1000) )
 ```{r}
 #| column: margin
 #| echo: false
+#| tbl-cap: "1,000 values simulated with `rnorm()`."
 datatable(normal_sim |> mutate(x = round(x, digits = 4)))
 ```
 
@@ -97,6 +98,7 @@ normal_sampling_sim <- tibble(
 ```{r}
 #| column: margin
 #| echo: false
+#| tbl-cap: "Many samples in one table: `group` says which sample each value belongs to."
 datatable(normal_sampling_sim |> mutate(x = round(x, digits = 4)))
 ```
 

@@ -84,6 +84,8 @@ We planted the RILs at four field sites. We also sampled wild plants from natura
 | S6 | Site 6 | Wild plants |
 | S22 | Site 22 | Wild plants |
 
+: The field sites.
+
 ### **RIL Data**  
 
 Below is the RIL dataset. You can learn about the columns (in the *Data dictionary* tab) and browse the data (in the *Data set* tab).  The full  data are available at  
@@ -105,6 +107,7 @@ Below is the RIL dataset. You can learn about the columns (in the *Data dictiona
 #| label: fig-rilcollage
 #| echo: false
 #| fig-cap: "An illustration of the variability in the recombinant inbred lines. Pictures by [Taz Mueller](https://www.bellmuseum.umn.edu/grad-awards/2022-graduate-award-and-fellowship-recipients/taz-mueller/) and arranged by [Brooke Kern](https://www.bellmuseum.umn.edu/grad-awards/2021-graduate-award-and-fellowship-recipients/brooke-kern/)."
+#| fig-alt: "Photos of fifteen flowers on a black background, in three rows of five. Petals range from dark pink to white, and flowers range from small with narrow petals to large with broad petals."
 include_graphics("../../figs/clarkia_and_its_data/ril_collage3.png")
 ```
 
@@ -116,6 +119,7 @@ include_graphics("../../figs/clarkia_and_its_data/ril_collage3.png")
 
 ```{r}
 #| echo: false
+#| tbl-cap: "What each column of the RIL data holds."
 library(kableExtra)
 library(knitr)
 
@@ -172,6 +176,7 @@ kable(data_dict, format = "html", escape = FALSE) %>%
 #| echo: false
 #| message: false
 #| warnings: false
+#| tbl-cap: "The RIL data. Each row is one plant."
 library(DT)
 library(readr)
 datatable(read_csv("https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"))

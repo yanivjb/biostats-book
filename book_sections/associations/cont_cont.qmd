@@ -142,6 +142,7 @@ gc_rils |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Covariance as the mean of the products minus the product of the means."
 gc_rils |>
   filter(!is.na(log10_petal_area_mm), !is.na(prop_hybrid))|>
   summarise(mean_product        = mean(log10_petal_area_mm * prop_hybrid),
@@ -200,6 +201,7 @@ You can compute this yourself with the R code below or look at this [flipbook](h
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Covariance from cross products, and from `cov()`."
 gc_rils                                                        |>
   filter(!is.na(log10_petal_area_mm),   !is.na(prop_hybrid))   |>
   rename(x      = log10_petal_area_mm,  y = prop_hybrid )      |> 
@@ -262,6 +264,7 @@ gc_rils |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Correlation between log₁₀ petal area and proportion hybrid seed."
 
 gc_rils |>
   dplyr::filter(!is.na(log10_petal_area_mm))  |>
@@ -278,19 +281,8 @@ gc_rils |>
 
 ### $r$: effect size guide
 
-As in Cohen's d, what is a "large" or "small" correlation coefficient depends on the study, the question and the  field of study, but there are rough guides (see below). So our observed correlation between $log_{10}$ petal area and  proportion hybrid of 0.317  is worth paying attention to, but not massive. 
+As in Cohen's d, what is a "large" or "small" correlation coefficient depends on the study, the question and the  field of study, but there are rough guides (see [the guide in 7.1](two_categorical_vars_II.qmd#r-effect-size-guide)). So our observed correlation between $log_{10}$ petal area and  proportion hybrid of 0.317  is worth paying attention to, but not massive. 
 
-
-
-| Size              | Range of $\lvert r \rvert$    |
-|------------------|------------------------|
-| Not worth reporting | < 0.005               |
-| Tiny              | 0.005 – 0.10           |
-| Small             | 0.10 – 0.20         |
-| **Medium**            | **0.2 – 0.35**           |
-| Large             | 0.35 – 0.50           |
-| Very large        | 0.50 – 0.75          |
-| Huge              | $> 0.75$                |
 
 
 

@@ -113,6 +113,7 @@ ss <- tibble(ss_model_full  , ss_model_reduced  ) |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Model sums of squares with and without ASD, and the difference between them."
 kable(ss,digits = 3)
 ```
 ---
@@ -141,6 +142,7 @@ tibble(ss_asd, df_asd, ms_asd, ss_error, df_error, ms_error, f_val, p_val)
 ```{r}
 #| echo: false
 #| column: page-right
+#| tbl-cap: "Mean squares, *F* and the p-value for ASD."
 tibble(ss_asd, df_asd, ms_asd, ss_error, df_error, ms_error, f_val, p_val) |>
   kable(digits = 3)
 ```

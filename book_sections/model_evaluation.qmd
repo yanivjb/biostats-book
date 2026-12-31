@@ -135,6 +135,7 @@ lm(Petal.Length ~ Sepal.Width, data = iris) %>%
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Coefficients of the model that predicts petal length from sepal width."
 lm(Petal.Length ~ Sepal.Width, data = iris) %>%
   tidy() %>%
   mutate_at(2:4, round,digits=3)%>%
@@ -154,6 +155,7 @@ However, looking at the data reveals that this model is pretty bad. As you can s
 #| message: false 
 #| warning: false 
 #| fig-width: 8
+#| fig-alt: "Two panels of petal length against sepal width in the iris data. A) shows only a trend line that slopes down. B) adds the data, which fall in two separate clouds that the line does not follow."
 a <- ggplot(iris , aes(x = Sepal.Width, y = Petal.Length))+
   geom_smooth(method = "lm")+
   geom_point(color = NA)
@@ -192,6 +194,7 @@ sim_data <- lm(Petal.Length ~ Sepal.Width, data = iris) |>
 #| warning: false
 #| column: page-right
 #| code-fold: true
+#| fig-alt: "Three panels of petal length against sepal width, one per simulation, with observed points in black and simulated points in red. The simulated points fill the gap between the two groups of observed points."
 
 sim_data |>pivot_longer(
     cols = starts_with("Simulation"),
@@ -223,6 +226,7 @@ By contrast, the data and simulations look more similar when we include species 
 #| warning: false
 #| echo: false
 #| 
+#| fig-alt: "Petal length against sepal width in three panels, one per iris species, with observed points in black, simulated points in red and pink, and a trend line. The simulated points overlap the observed points."
 set.seed(1)
 lm(Petal.Length ~ Species + Sepal.Width, data = iris) %>% 
   augment() %>%
@@ -253,6 +257,7 @@ For example @fig-residplot clearly shows the difference in variance across speci
 #| message: false
 #| warning: false
 #| fig-width: 8
+#| fig-alt: "Residuals from the model, plotted against A) sepal width and B) species. They are centered on zero, and are more spread out for virginica than for setosa."
 a <- lm(Petal.Length ~ Species + Sepal.Width, data = iris) %>% 
   augment()%>%
   ggplot(aes(x = Sepal.Width, y = .resid))+
@@ -304,6 +309,7 @@ While heteroscedasticity (non-constant variance) can be observed in the Residual
 #| message: false
 #| warning: false
 #| fig-width: 8
+#| fig-alt: "Two diagnostic plots for the model without species. The residuals form separate clusters, and the trend lines curve up and down."
 autoplot(lm(Petal.Length ~ Sepal.Width, data = iris),
          which = c(1,3)) +
   labs(title = "Petal.Length ~ Sepal.Width")
@@ -316,6 +322,7 @@ autoplot(lm(Petal.Length ~ Sepal.Width, data = iris),
 #| message: false 
 #| warning: false
 #| fig-width: 8
+#| fig-alt: "Two diagnostic plots for the model with species. The residual trend line is nearly flat, and the scale-location line slopes up."
 autoplot(lm(Petal.Length ~ Sepal.Width+Species, data = iris),
          which = c(1,3)) +
   labs(title = "Petal.Length ~ Sepal.Width + Species")
@@ -333,6 +340,7 @@ We have already seen QQ (Quantile-Quantile) plots. QQ plots compare the quantile
 #| warning: false 
 #| echo: false
 #| fig-width: 8
+#| fig-alt: "QQ plot of standardized residuals. Most points follow the line, and points 119 and 123 are above it at the high end."
 autoplot(lm(Petal.Length ~ Sepal.Width+Species, data = iris), which = c(2))                                                                                                  +labs(title = "Petal.Length ~ Sepal.Width + Species")
 ```
 
@@ -349,6 +357,7 @@ We may be concerned that our model works too hard to explain a few extreme obser
 #| warning: false
 #| echo: false
 #| fig-width: 8
+#| fig-alt: "Cook's distance plotted against leverage. Most values are close to zero, and points 119, 118, and 123 are labeled as the largest."
 
 autoplot(lm(Petal.Length ~ Sepal.Width+Species, data = iris), which = c(6))                                                                                                  +labs(title = "Petal.Length ~ Sepal.Width + Species")
 ```
@@ -377,6 +386,7 @@ Importantly, there are no universal "rules of thumb" for what makes a good or ba
 #| fig-height: 3.4
 #| message: false
 #| fig-width: 8
+#| fig-alt: "Two plots of petal length. The first shows it by species, with r squared 0.941. The second shows it against sepal width with a line for each species, with r squared 0.950."
 a <- ggplot(iris , aes(x = Species, y = Petal.Length, color= Species))+
   geom_sina(show.legend = FALSE)+
   stat_summary(fun.data = mean_cl_normal,show.legend = FALSE, color = "black")+
@@ -412,6 +422,7 @@ glance(species_only_model)
 
 ```{r}
 #| echo: false
+#| tbl-cap: "What `glance()` returns for the model with species only."
 species_only_model   <- lm(Petal.Length ~ Species,data = iris)
 glance(species_only_model) %>%
   kbl()
@@ -426,6 +437,7 @@ glance(species_and_SW_model)
 
 ```{r}
 #| echo: false
+#| tbl-cap: "What `glance()` returns for the model with species and sepal width."
 species_and_SW_model <- lm(Petal.Length ~ Species + Sepal.Width ,
                            data = iris)
 glance(species_and_SW_model) %>%
@@ -506,6 +518,7 @@ lm(admixture_prop ~ northing + precip_spring_var,
 #| warning: false
 #| fig-height: 3
 #| fig-width: 8
+#| fig-alt: "Three scatterplots with trend lines that slope up: admixture proportion against northing, admixture proportion against variance in spring precipitation, and variance in spring precipitation against northing."
 a <- ggplot(admixture, aes(x = northing, y= admixture_prop))+
   geom_point(size= 2.2)+
   geom_smooth(method = "lm")
@@ -609,6 +622,7 @@ Our leave-one-out cross validation (illustrated in @fig-loocv) shows that a mode
 #| fig-cap: "Leave one out model validation."
 #| echo: false
 #| fig-height: 2.7
+#| fig-alt: "Bar plot of RMSE for four models. The model with only spring precipitation variance has the lowest, about 0.05. The other three are between 0.13 and 0.16."
 tibble(predictor = c("intercept","precip_spring_var","northing","precip_spring_var + northing"),
        RMSE = c(0.1504829, 0.04943208, 0.1508915,0.1359965))%>%
     ggplot(aes(x = RMSE, y = predictor ))+geom_col()

@@ -126,6 +126,7 @@ gc_rils |>
 #| fig-cap: "A bar plot showing the number of pink and white flowered plants, experimentally planted at location GC."
 #| fig-width: 3
 #| fig-height: 2.6
+#| fig-alt: "Bar plot of petal color at GC, with 49 pink plants and 42 white plants."
 library(ggplot2)
 gc_rils |> 
   filter(!is.na(petal_color))|>
@@ -194,6 +195,7 @@ ril_data      |>
 ```{r}
 #| echo: false
 #| fig-cap: "A visual explanation of the summarize() function from [R for the rest of us](https://rfortherestofus.com/2024/07/dplyr-functions-animated)." 
+#| fig-alt: "Animation of summarize(): the rows of a table are combined into one row that holds a summary."
 include_graphics("https://rfortherestofus.com/images/summarize.gif")
 ```
 
@@ -218,6 +220,7 @@ Unfortunately, @fig-num_hyb is somewhat misleading -- we aimed to genotype eight
 ```{r}
 #| label: fig-num_hyb
 #| fig-cap: "A bar plot showing the number of genotyped seeds of each mom shown to be hybrid."
+#| fig-alt: "Bar plot of the number of hybrid seeds per mom. More than half of the moms had none, and the counts drop off steadily up to eight."
 gc_rils |> 
   ggplot(aes(x = num_hybrid))+
   geom_bar()+
@@ -233,6 +236,7 @@ gc_rils |>
 ```{r}
 #| label: fig-prop_hyb
 #| fig-cap: "A bar plot showing the proportion of genotyped plants shown to be hybrid. Most of the time, we genotyped eight seeds per mom."
+#| fig-alt: "Bar plot of the proportion of hybrid seeds per mom. The bars are narrow and unevenly spaced, with the tallest at zero."
 gc_rils |> 
   ggplot(aes(x = prop_hybrid))+
   geom_bar()
@@ -248,6 +252,7 @@ gc_rils |>
 ```{r}
 #| label: fig-prop_hyb_hist
 #| fig-cap: "A histogram showing the proportion of genotyped plants shown to be hybrid. Most of the time, we genotyped eight seeds per mom."
+#| fig-alt: "Histogram of the proportion of hybrid seeds per mom with bins 0.125 wide. The tallest bar is at zero, and counts drop off toward one."
 gc_rils |> 
   ggplot(aes(x = prop_hybrid))+
   geom_histogram(binwidth = 1/8, color = "white")+
@@ -265,6 +270,7 @@ It helps to remember that in contrast to a bar plot, where the value on the x ax
 #| echo: false
 #| label: fig-prop_hyb_hist2
 #| fig-cap: "A histogram showing the proportion of genotyped plants shown to be hybrid. Most of the time, we genotyped eight seeds per mom. This is identical to @fig-prop_hyb_hist, except, the x-label shows the range of x values rather than the center of the bins."
+#| fig-alt: "The same histogram of the proportion of hybrid seeds per mom, with the x-axis showing the range of values in each bin."
 gc_rils |> 
     ggplot(aes(x = prop_hybrid))+
     geom_histogram(binwidth = 1/8, color = "white")+

@@ -152,6 +152,7 @@ sr_rils|>
 ```{r}
 #| echo: false
 #| column: page-right
+#| tbl-cap: "Observed number of plants of each petal color, with and without visits."
 sr_rils|>
     filter(!is.na(petal_color), !is.na(visited))|>
     summarise(n_pink_visit     = sum(petal_color== "pink"  & visited),
@@ -186,6 +187,7 @@ sr_rils|>
 ```{r}
 #| echo: false
 #| column: page-right
+#| tbl-cap: "Expected number of plants of each petal color, with and without visits, if the two are not associated."
 sr_rils|>
     filter(!is.na(petal_color), !is.na(visited))|>
     summarise(n            = n(),

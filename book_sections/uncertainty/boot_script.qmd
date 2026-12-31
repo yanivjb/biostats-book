@@ -84,6 +84,7 @@ n_boots <- 5000
 ```{r}
 #| echo: false
 #| column: margin
+#| tbl-cap: "Bootstrap standard error and 95% confidence interval for the mean."
 
  tibble(se = 0.024, lower_ci = 0.107, upper_ci = 0.2)|>kable()
 ```
@@ -113,6 +114,7 @@ gc_rils |>
 ```{r}
 #| echo: false
 #| column: margin
+#| tbl-cap: "Bootstrap standard error and 95% confidence interval for the difference in means (pink minus white)."
  tibble(se = 0.042, lower_ci = 0.149, upper_ci = 0.313)|>kable()
 ```
 
@@ -136,6 +138,7 @@ gc_rils                                                          |>
 ```{r}
 #| echo: false
 #| column: margin
+#| tbl-cap: "Bootstrap standard error and 95% confidence interval for the slope."
  tibble(se = 0.00176, lower_ci = 0.0021, upper_ci = 0.00894)|>kable()
 ```
 

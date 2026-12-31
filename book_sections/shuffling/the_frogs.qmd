@@ -57,7 +57,7 @@ To evaluate this idea @swierk2019 identified a male's top choice out of two fema
 #| column: margin
 #| fig-alt: "A wood frog with a brown and tan patterned body, sitting on a white background. The frog has a distinctive dark eye mask and slightly raised ridges along its back."
 #| fig-cap: "A picture of the woodfrog. Image contributed to [wikipedia](https://en.wikipedia.org/wiki/Wood_frog) under a [CC BY 2.0 license](https://creativecommons.org/licenses/by/2.0) by [Brian Gratwicke](https://profiles.si.edu/display/ngratwickeb7162008)."
-include_graphics("https://upload.wikimedia.org/wikipedia/commons/7/76/Lithobates_sylvaticus_%28Woodfrog%29.jpg")
+include_graphics("../../figs/from_other_sites/woodfrog.jpg")
 ```
 
 
@@ -181,6 +181,7 @@ frog_summary <- frogs       |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Number of eggs hatched when males mated with their preferred or non-preferred female."
 kable(frog_summary )
 ```
 
@@ -206,6 +207,7 @@ We can separately bootstrap to estimate the uncertainty in each mean, and then b
 ```{r}
 #| code-fold: true
 #| code-summary: "Bootstrapping the data"
+#| tbl-cap: "Bootstrapped 95% confidence intervals for the mean number of eggs hatched with each kind of female, and for the difference in means (preferred minus non-preferred)."
 library(infer)
 set.seed(1) # so you get the same resamples as me
 ci_preferred <- frogs |>

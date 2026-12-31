@@ -77,6 +77,7 @@ To start, let's create a basic plot from the `palmerpenguins` dataset. It shows 
 #| fig-cap: "Our starting point: a messy plot with overlapping points."
 #| message: false
 #| warning: false
+#| fig-alt: "Flipper length for three penguin species, with the points for each species stacked in one vertical line so that many overlap."
 library(ggplot2)
 library(palmerpenguins)
 
@@ -144,6 +145,7 @@ Add a `.na_rm =TRUE` to ignore NA values and  `.desc = TRUE` to go from greatest
 ```{r}
 #| message: false
 #| warning: false
+#| fig-alt: "Flipper length for three penguin species, ordered Gentoo, Chinstrap, Adelie from longest to shortest, with the points spread sideways so they overlap less."
 library(forcats)
 
 penguins |>

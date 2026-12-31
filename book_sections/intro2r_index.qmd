@@ -26,6 +26,7 @@ source("../_plot_style.R")
 #| fig-width: 7
 #| fig-height: 5
 #| fig-cap: "Most of you have very little programming experience, but some of you have a lot of experience."
+#| fig-alt: "Histogram of previous programming experience for 18 students, from 1 (low) to 10 (high). Most answers are between 1 and 5, and one student each chose 7 and 8."
 par(mar = c(6, 8, 4, 1))
 hist(c(1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 7, 8), 
      breaks = 1:11 - 0.5,

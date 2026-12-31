@@ -29,6 +29,7 @@ ril_data <- readr::read_csv(ril_link)|>
 
 ```{r}
 #| echo: false
+#| fig-alt: "The sketch of five possible plots, with the fourth one circled: hybrid seed set by visitation."
 include_graphics("../../figs/intro_to_r/intro_to_ggplot/clarkia_sketch_twoconts.png")
 ```
 
@@ -83,6 +84,7 @@ When Brooke watched pollinators visit *parviflora* recombinant inbred lines (RIL
 ```{r}
 #| echo: false
 #| column: margin
+#| fig-alt: "Hand-drawn scatterplot of the proportion of hybrid seed against visits, with a trend line that goes up."
 include_graphics("../../figs/intro_to_r/intro_to_ggplot/clarkia_sketch_twocont.png")
 ```
 
@@ -109,6 +111,7 @@ A small jitter could have been ok, but jittering continuous values gives me the 
 ```{r}
 #| message: false
 #| warning: false
+#| fig-alt: "Scatterplot of prop_hybrid against mean_visits. Most points are crowded near zero visits."
 ggplot(ril_data, aes(x = mean_visits, y  = prop_hybrid))+
   geom_point(size = 3, alpha = .4)
 ```
@@ -120,6 +123,7 @@ Sometimes nonlinear scales better reveal trends. Transforming the scale on which
 ```{r}
 #| message: false
 #| warning: false
+#| fig-alt: "The same scatterplot of prop_hybrid against mean_visits with a square root scale on the x-axis, which spreads out the points near zero."
 ggplot(ril_data, aes(x = mean_visits, y  = prop_hybrid))+
   geom_point(size = 3, alpha = .4)+
   scale_x_continuous(trans = "log1p")
@@ -140,6 +144,7 @@ Here I present the standard "best-fit" line with `method = "lm"`.  The grey area
 ```{r}
 #| message: false
 #| warning: false
+#| fig-alt: "The scatterplot of prop_hybrid against mean_visits (square root scale) with a straight trend line that slopes up and a grey band around it."
 ggplot(ril_data, aes(x = mean_visits, y  = prop_hybrid))+
   geom_point(size = 3, alpha = .4)+
   geom_smooth(method = "lm")+
@@ -155,6 +160,7 @@ In addition to showing that moving average, I show you how to suppress that grey
 ```{r}
 #| message: false
 #| warning: false
+#| fig-alt: "The scatterplot of prop_hybrid against mean_visits (square root scale) with a wiggly trend line that rises, dips, and rises again."
 ggplot(ril_data, aes(x = mean_visits, y  = prop_hybrid))+
   geom_point(size = 3, alpha = .4)+
   geom_smooth(method = "loess", se = FALSE)+

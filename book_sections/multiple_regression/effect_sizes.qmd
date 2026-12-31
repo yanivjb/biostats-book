@@ -66,6 +66,7 @@ Our model coefficients are:
 ```{r}
 #| echo: false
 #| column: margin
+#| tbl-cap: "Coefficients of the model with three predictors."
 lm(prop_hybrid ~ petal_area_mm + petal_color+ asd_mm, data = rils) |> coef() |>data.frame()|>kable(col.names = c("term", "coefficient"), digits = 4)
 ```
 
@@ -136,6 +137,7 @@ Effect sizes are great, but don't let the name fool you.
 ```{r}
 #| echo: false
 #| column: margin
+#| tbl-cap: "Coefficients after standardizing the response and the two continuous predictors."
 lm(scale(prop_hybrid) ~ scale(petal_area_mm) + scale(asd_mm) + petal_color, data = rils) |> coef() |>data.frame()|>kable(col.names = c("term", "coefficient"), digits = 3)
 ```
 

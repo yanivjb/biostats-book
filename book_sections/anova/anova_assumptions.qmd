@@ -90,6 +90,7 @@ clarkia_hz|>
 ```{r}
 #| column: margin
 #| echo: false 
+#| tbl-cap: "Variance in admixture proportion at each site."
 clarkia_hz|>
     group_by(site)|>
     summarise(var_admix = var(admix_proportion) * 10000)|>

@@ -119,6 +119,7 @@ This chapter provides us with the tools to bring causal thinking into statistica
 #| fig-cap: "R.A. Fisher—a pipe enthusiast, notorious asshole, eugenicist, and widely regarded as the father of modern statistics and population genetics."
 #| echo: FALSE
 #| label: fig-fisher
+#| fig-alt: "Old photo of R.A. Fisher sitting outdoors with his arms around his knees, smoking a pipe."
 include_graphics("../figs/old/fisherSMOKE.png")
 ```
 
@@ -232,6 +233,7 @@ Now, suppose we are studying a species of fish and want to determine if being la
 #| label: fig-fishconfound
 #| echo: false 
 #| column: margin
+#| fig-alt: "Diagram titled \"A confound\". One arrow goes from environment to egg number, and another from environment to length."
 dag.fish <- dagitty("dag{eggs <- env. -> length}")
 gag_plot <- ggdag_canonical(dag.fish, layout = "circle", node_size = 12, label_size = 10, text_size = 2.5) +
   theme_tufte() +
@@ -286,6 +288,7 @@ Wrong model 1: Omitting the confound
 #| fig-cap: "Confounds are confounding: Length and eggs are associated only because environment affects both."  
 #| fig-width: 3
 #| fig-height: 2.6
+#| fig-alt: "Scatterplot of the number of eggs against fish length, with a trend line that slopes up."
 confound_plot <- ggplot(confounded_fish, aes(x = fish_length, y = fish_eggs)) +
   geom_smooth(method = "lm")+ 
   labs(title = "Confound", subtitle = "# eggs increases with length\nwithout a causal relationship.")
@@ -368,6 +371,7 @@ First let's look at all the relationships in our data.
 #| message: false
 #| warning: false
 #| column: page-right
+#| fig-alt: "Three scatterplots with trend lines that slope up. A) Eggs against fish length. B) Eggs against environmental quality. C) Fish length against environmental quality, which is the tightest association."
 causal_plot <- ggplot(confounded_fish, aes(x = env_quality, y = fish_eggs)) +
   geom_point()+
   geom_smooth(method = "lm")+ 
@@ -412,6 +416,7 @@ lm(fish_eggs ~ env_quality , confounded_fish)  %>% tidy()%>% mutate_at(-1,round,
 #| label: fig-fishpipe1
 #| echo: false 
 #| column: margin
+#| fig-alt: "Diagram titled \"A pipe (mediator)\". An arrow goes from environment to length, and another from length to eggs."
 dag.fish.pipe <- dagitty("dag{env. -> length -> eggs}")
 x<- ggdag_canonical(dag.fish.pipe, layout = "circle", node_size = 12, label_size = 10, text_size = 2.5) +
   theme_tufte() +
@@ -465,6 +470,7 @@ pipe_fish <- tibble(
 #| fig-cap: "In a pipe, environment is associated with egg number because it makes fish longer."
 #| fig-width: 3
 #| fig-height: 2.6
+#| fig-alt: "Scatterplot of the number of eggs against environmental quality, with a trend line that slopes up."
 pipe_plot <- ggplot(pipe_fish, aes(x = env_quality, y = fish_eggs)) +
   geom_smooth(method = "lm") +
   labs(title = "Pipe (mediator)",
@@ -552,6 +558,7 @@ First let's look at all the relationships in our data
 #| echo: false 
 #| message: false
 #| warning: false
+#| fig-alt: "Three scatterplots with trend lines that slope up. A) Eggs against environmental quality. B) Eggs against fish length. C) Fish length against environmental quality, which is the tightest association."
 direct_causal_plot <- ggplot(pipe_fish, aes(x = fish_length, y = fish_eggs)) +
   geom_point() + geom_smooth(method = "lm") +
   labs(title = "Truth", subtitle = "Longer fish\nlay more eggs")
@@ -619,6 +626,7 @@ Let's check out our data:
 ```{r, echo=FALSE, message=FALSE, warning=FALSE}
 #| fig-height: 3.2
 #| fig-width: 8
+#| fig-alt: "Three scatterplots. A) Eggs increase with fish length. B) Eggs increase with environmental quality. C) Fish length and environmental quality are unrelated."
 collider_plotA <- ggplot(collider_fish, aes(x = fish_length, y = fish_eggs)) +
   geom_point()+
   geom_smooth(method = "lm")+ 
@@ -684,6 +692,7 @@ Here the correct model is to include both causes. Excluding one will likely lead
 Suppose we're interested in fish that lay a large number of eggs, and we want to explore factors that might help them lay even more. If we focus only on fish that laid more than the average number of eggs (e.g., 30), we might observe an unexpected pattern:
 
 ```{r, message=FALSE, warning=FALSE}
+#| fig-alt: "Scatterplot of fish length against environmental quality. All fish are in grey and show no association. Fish with 30 or more eggs are in black, with a trend line that slopes down."
 high_egg_fish <- filter(collider_fish, fish_eggs >= 30)
 ggplot(collider_fish, aes(x = env_quality, y = fish_length)) +
   geom_point(color = "grey80") +

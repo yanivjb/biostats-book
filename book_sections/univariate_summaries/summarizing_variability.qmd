@@ -88,7 +88,7 @@ library(ggthemes)
 #| eval: false
 #| label: fig-xkcd 
 #| fig-cap: "From [xkcd](https://xkcd.com/1798/), where the rollover text said *You have to be careful doing this. Sometimes, when you push the whisker down, dynamite explodes.*"
-include_graphics("https://imgs.xkcd.com/comics/box_plot_2x.png")
+include_graphics("../../figs/xkcd/box_plot_2x.png")
 ```
 
 
@@ -259,6 +259,7 @@ gc_rils |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Variability in petal area at GC, calculated from the equations."
 gc_rils |>
   filter(!is.na(petal_area_mm))|>
   summarise(mean_petal_area = mean(petal_area_mm),
@@ -301,6 +302,7 @@ gc_rils |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Variability in petal area at GC, calculated with R functions."
 gc_rils |>
   filter(!is.na(petal_area_mm))|>
   summarise(mean_petal_area = mean(petal_area_mm),

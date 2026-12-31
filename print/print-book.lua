@@ -751,6 +751,10 @@ do
   if f then for line in f:lines() do local a, b = line:match("^(.-)\t(.+)$"); if a then html_captions[a] = b end end; f:close() end
 end
 local tables = {}
+-- a caption typed under a table with no label is for the website: print numbers its captions, and takes them from code-and-tables.yml
+function tables.Table(t)
+  if #t.caption.long > 0 then t.caption = {long = {}}; return t end
+end
 -- side-by-side columns on the web stay side by side; tables inside them carry the caption on top
 function tables.Div(d)
   if d.classes:includes("grid") then
@@ -779,6 +783,7 @@ function tables.Blocks(blocks)
       html = html .. (b.t == "RawBlock" and b.text or pandoc.write(pandoc.Pandoc({b}), "html"))
       if b.t == "RawBlock" and b.text:match("</table>") then
         html = html:gsub("#d3f8d3", "#e4ecd8"):gsub("#f8d3d3", "#f6dfe3")          -- print palette
+        html = html:gsub("<caption>.-</caption>", "")                                -- the website's
         local blocks_in, cap = pandoc.read(html, "html").blocks, nil
         for find, text in pairs(html_captions) do if html:find(find, 1, true) then cap = text end end
         if cap then

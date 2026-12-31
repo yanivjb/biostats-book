@@ -269,6 +269,7 @@ unhide <- function(...) ""
   if (grepl("^tbl-", options$label) && !is.null(e$caption)) {                         # a numbered table with a caption written for print: only that one is used
     .cur$label <<- options$label; options$label <- paste0("print-", options$label); options$tbl.cap <- options$`tbl-cap` <- NULL
   }
+  if (!grepl("^tbl-", options$label)) options$tbl.cap <- options$`tbl-cap` <- NULL       # a caption for the website: print has its own, in code-and-tables.yml
   if (!is.null(e$qr)) .print_pending <<- c(.print_pending, qr_note(e$qr$name, paste0(PRINT_SITE, e$qr$to), e$qr$label))
   options$excerpt <- if (identical(e$print, "excerpt")) .fit_code(.excerpt(e, options$code))
   if (options$echo) options$code <- .fit_code(options$code)

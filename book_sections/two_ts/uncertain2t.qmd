@@ -109,6 +109,7 @@ $$ {#eq-df-total}
 ```{r}
 #| column: margin
 #| echo: false
+#| tbl-cap: "Difference in means with its standard error and 95% confidence interval."
 color_visit_summaries|>
   mutate(DF = N-1)|>
   summarise(mean_diff   = diff(MEAN) |> abs(),

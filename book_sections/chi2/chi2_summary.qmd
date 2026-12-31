@@ -49,6 +49,7 @@ Links to: [Summary](#chi2_summary_chapter-summary). [Chatbot tutor](#chi2_summar
 ```{r}
 #| echo: false
 #| column: margin
+#| fig-alt: "A meme about the chi-squared test."
 include_graphics("https://media.makeameme.org/created/when-the-chi-30af13d4f4.jpg")  
 ```
 
@@ -89,7 +90,9 @@ I have these data:
 ```{r}
 #| column: page-right
 #| echo: false
-include_graphics("https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Latrodectus_hasselti_close.jpg/500px-Latrodectus_hasselti_close.jpg")
+#| fig-alt: "Close-up photo of a redback spider."
+#| fig-cap: "Redback spider. Photo by Toby Hudson on [wikimedia commons](https://commons.wikimedia.org/wiki/File:Latrodectus_hasselti_close.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)."
+include_graphics("../../figs/from_other_sites/redback_spider.jpg")
 ```
 
 

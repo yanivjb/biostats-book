@@ -39,7 +39,7 @@ I just wrote a bunch about the magic of experiments. By randomly assigning a man
 #| fig-alt: "Cueball stands on a podium presenting to an unseen audience, gesturing at a diagram on a screen behind him. The diagram shows a large circle (a red giant star) with an arrow leading from a small circle just outside it, through the star's edge, to a second small circle at its center -- illustrating a neutron star being drawn into a red giant to form a hypothesized 'Thorne-Zytkow object.' Cueball explains that no such object has ever been directly observed and asks for grant funding to help find one. A caption below the panel reveals what the funding is actually for: not observation, but an experiment to physically slingshot a real neutron star into the Sun."
 
 library(knitr)
-include_graphics("https://imgs.xkcd.com/comics/experimental_astrophysics_2x.png")
+include_graphics("../../figs/xkcd/experimental_astrophysics_2x.png")
 ```
 
 2. **Sometimes experiments are unethical, impractical, too expensive, or biologically impossible.** I study evolution, and do not own a [DeLorean](https://en.wikipedia.org/wiki/DeLorean_time_machine), so I cannot travel in time or replicate experiments on [alternative worlds](https://en.wikipedia.org/wiki/Multiverse). So, the best I can do is make sense of the world we see. Similarly, if we want to know if vaping is bad for you I can't make some people vape and others not vape -- that's unethical, etc. So we often are forced to make decisions from observational data. 
@@ -228,7 +228,7 @@ Technologies are often rolled out at different times at different places. Laws c
 #| fig-alt: "A speaker stands at a podium beneath a sign reading 'Statistics Conference 2022,' addressing an audience of five seated people, all with their hands raised. The speaker says, 'Raise your hand if you're familiar with selection bias. As you can see, it's a term most people know...' The joke is that she is committing the very selection bias she's describing: polling a room full of statistics-conference attendees, who are already far more likely than the general public to know the term, and then generalizing the result to 'most people' at large."
 
 library(knitr)
-include_graphics("https://imgs.xkcd.com/comics/selection_bias_2x.png")
+include_graphics("../../figs/xkcd/selection_bias_2x.png")
 ```
 
 Formal observational studies can be inspired by informal observations. But when conducting an observational study we must ensure that we are systematically investigating, not "noticing." Thus be sure to follow best practices in sampling presented in the [sampling better](#better_sampling) section of  [Chapter 8](#sampling):  

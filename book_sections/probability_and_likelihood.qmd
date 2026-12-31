@@ -395,6 +395,7 @@ likelihood_curve <- tibble(proposed_mean = proposed_means)|>
 Now you can scroll through and see the log likelihoods of each proposed mean
 
 ```{r, echo=FALSE}
+#| tbl-cap: "Log likelihood of each proposed mean."
 datatable(likelihood_curve%>% mutate(log_lik = round(log_lik,digits = 3)), options = list(pageLength = 5, scrollY = TRUE))
 ```
 
@@ -428,6 +429,7 @@ likelihood_curve%>%
 ```
 
 ```{r, echo=FALSE}
+#| tbl-cap: "Proposed means, sorted from highest to lowest log likelihood."
 datatable(likelihood_curve%>% mutate(proposed_mean = round(proposed_mean,digits = 3),log_lik = round(log_lik,digits = 7))%>% arrange(desc(log_lik)), options = list(pageLength = 5, scrollY = TRUE))
 ```
 
@@ -540,6 +542,7 @@ p_val  <- pchisq(q = D, df = 1, lower.tail = FALSE)
 ```
 
 ```{r, echo=FALSE}
+#| tbl-cap: "*D* and the p-value from the likelihood ratio test."
 c(D = D, p_val = p_val) |> round(digits = 3) |> data.frame() |> t() |> data.frame() |> gt()
 ```
 
@@ -576,6 +579,7 @@ Because we rarely know $\sigma$ for real data, p-values and confidence intervals
 
 ```{r, fig.cap="Change in the elevation of 31 species. Data from @Chen2011.", fig.height=2.5,fig.width=4, message=FALSE, warning=FALSE, echo = FALSE}
 #| label: fig-elevaL
+#| fig-alt: "Elevational range shifts of 31 species, with the mean and its confidence interval near 39 m. Most species moved uphill, and three are below the dashed line at zero."
 range_shift_file <- "https://whitlockschluter3e.zoology.ubc.ca/Data/chapter11/chap11q01RangeShiftsWithClimateChange.csv"
 range_shift <- read_csv(range_shift_file) %>%
   mutate(x = "", uphill = elevationalRangeShift > 0)
@@ -597,6 +601,7 @@ lm(elevationalRangeShift ~ 1, data = range_shift) |>
 
 ```{r}
 #| echo: false
+#| tbl-cap: "The one-sample *t*-test, from `lm()` and `tidy()`."
 lm(elevationalRangeShift ~ 1, data = range_shift) |>
   tidy() |>
   mutate(p.value = p.value* 10^8)%>%
@@ -683,6 +688,7 @@ This sorted list shows that our maximum likelihood estimate is about 39 meters. 
 #| echo: false
 #| warning: false
 #| column: margin
+#| tbl-cap: "The maximum likelihood estimate."
 MLE <- log_lik_uphill |>
   dplyr::filter(log_lik == max(log_lik))
 MLE%>%mutate_all(round,digits = 1) %>% gt()
@@ -733,6 +739,7 @@ Now we can plot our likelihood profile, noting our MLE (in red) and 95% confiden
 ```{r, fig.width=4, fig.height=2.5}
 #| code-fold: true
 #| code-summary: "Making a likelihood profile plot with CIs"
+#| fig-alt: "Log likelihood plotted against the proposed mean. It is a smooth hill that peaks at a red line near 39 m, and the confidence interval around the peak is shaded grey."
 ggplot(log_lik_uphill, aes(x = mu, y = log_lik)) +
   annotate("rect",
            xmin = min(CI$CI),
@@ -787,6 +794,7 @@ p_val       <- pchisq(q = D, df = 1, lower.tail = FALSE)
 
 ```{r}
 #| echo: false
+#| tbl-cap: "The likelihood ratio test for the range shift data."
 tibble(log_lik_MLE = log_lik_MLE, log_lik_H0 =log_lik_H0, D = D, p_val=p_val) %>%
   mutate(p_val = p_val * 10^8) %>% mutate_all(round, digits = 2)%>% mutate(p_val = paste(p_val, "x 10^-8"))%>% gt()
 ```
@@ -874,6 +882,7 @@ bayes_uphill <- log_lik_uphill |>
 ```
 
 ```{r, echo=FALSE, fig.height=2, fig.width=4}
+#| fig-alt: "Prior and posterior distributions of mu. The prior is wide and centered on zero, and the posterior is narrow and centered near 38."
 bayes_uphill |> 
   dplyr::select(mu, prior, posterior) |> 
   pivot_longer(cols = c('prior','posterior'), names_to = "prob",values_to = "probability") %>% 
@@ -918,6 +927,7 @@ A good thing to do is to compare our posterior distributions across different pr
 
 
 ```{r, echo=FALSE, fig.height=5, fig.width=4}
+#| fig-alt: "Prior and posterior distributions of mu for three priors. With the narrow prior centered on zero, the posterior is pulled to about 13. With the wide normal prior and the uniform prior, it stays near 39."
 bind_rows(
 bayes_uphill1 <- log_lik_uphill %>%
   mutate(lik   = exp(log_lik),
@@ -986,6 +996,7 @@ change.fit$fit
 
 
 ```{r, echo=FALSE}
+#| tbl-cap: "Summary of the posterior distribution from `brm()`."
 tribble(
 ~term,     ~mean, ~se_mean,   ~sd,    ~"2.5%",     ~"25%",     ~"50%",     ~"75%",   ~"97.5%", ~n_eff, ~Rhat,
 "b_Intercept"  , 37.82,    0.06, 5.69,   26.56,   34.11,   37.86,   41.59,   48.82,  7863,    1,

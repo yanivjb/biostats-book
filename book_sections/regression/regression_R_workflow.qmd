@@ -107,6 +107,7 @@ tidy(hybrid_lm, conf.int = TRUE)
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Model estimates with 95% confidence intervals, from `tidy()`."
 tidy(hybrid_lm, conf.int = TRUE)|> mutate_at(-1, round, digits = 4)|> kable()
 ```
 

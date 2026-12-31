@@ -587,6 +587,7 @@ coef(penguin_additive_model)
 ```{r}
 #| echo: false
 #| column: page-right
+#| tbl-cap: "Coefficients of the additive model."
 coef(penguin_additive_model) |> 
   round() |> 
   t() |> 
@@ -616,6 +617,7 @@ coef(penguin_additive_model) |>
 ```{r}
 #| echo: false
 #| column: page-right
+#| tbl-cap: "Coefficients of the interaction model."
 coef(penguin_interaction_model) |> 
   round() |> 
   t() |> 

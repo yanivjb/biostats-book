@@ -69,8 +69,7 @@ Sometimes, we don't care about the variability itself but need to account for it
 | [• Observations are (assumed to be) independent once we account for the fixed effects.]{style="color:#3d5a8a"} | [• Observations that share a level are not independent (we model this with a **covariance structure**).]{style="color:#96332e"} |
 | [• Inferences are made for the specific **levels** we studied.]{style="color:#3d5a8a"} | [• Inferences are made about the **distribution** the levels come from.]{style="color:#96332e"} |
 
-
-: {tbl-colwidths="[50,50]"}
+: Fixed and random effects compared. {tbl-colwidths="[50,50]"}
 
 ---
 
@@ -147,6 +146,7 @@ The data, presented below, can be accessed from [this link](https://whitlockschl
 ```{r}
 #| echo: false
 #| message: false
+#| tbl-cap: "Sprint speed, with two measurements for each lizard."
 lizard_runs <- read_csv("https://whitlockschluter3e.zoology.ubc.ca/Data/chapter15/chap15q22LizardSprintSpeed.csv")
 DT::datatable(lizard_runs, options = list(pageLength = 5, lengthMenu = c(5, 25, 50)))
 ```
@@ -159,6 +159,7 @@ DT::datatable(lizard_runs, options = list(pageLength = 5, lengthMenu = c(5, 25, 
 #| fig-height: 3.6
 #| fig-width: 10
 #| column: page-right
+#| fig-alt: "Two running speeds for each of 34 lizards, joined by a line and sorted from slowest to fastest. The two speeds are usually close, and differences among lizards are larger."
 ggplot(lizard_runs,
        aes(x = factor(lizard), y = speed, group = lizard)) +
   geom_point()+
@@ -419,6 +420,7 @@ rand_predicted_means <- lizard_runs_rand |>
 #| fig-height: 3.6
 #| fig-width: 10
 #| column: page-right
+#| fig-alt: "Predicted mean speed of each lizard from the fixed and random effects models, with a dashed line at the overall mean. The random effects predictions are closer to the dashed line, most of all for the slowest and fastest lizards."
 bind_rows(fixed_predicted_means, rand_predicted_means)       |>
   mutate(lizard = fct_reorder(lizard, .fitted, .fun = mean)) |>
   ggplot(aes(x = lizard, y = .fitted, color = effect)) +
@@ -506,6 +508,7 @@ anova(selenium_lm1)
 ```{r}
 #| message: false
 #| warning: false
+#| fig-alt: "Scatterplot of log fish selenium against log water selenium, colored by lake, with a trend line that slopes up. Fish from the same lake cluster together."
 ggplot(selenium,
        aes(x = Log_Water_Se, y = Log_fish_Se, label = Lake)) +
   geom_point(aes(color = Lake), alpha = .5) +
@@ -516,6 +519,7 @@ That would be a big mistake – as each fish is not independent. There could be 
 
 ```{r}
 #| message: false
+#| fig-alt: "Residuals for each lake with means and standard errors. Many lakes have residuals that are nearly all above or all below the red line at zero."
 bind_cols( selenium ,
            augment(selenium_lm1) |>  dplyr::select(.resid)) |>
   ggplot(aes(x = Lake, y = .resid, color = Lake)) +
@@ -541,6 +545,7 @@ lm(Log_fish_Se ~  Lake + Log_Water_Se, data = selenium)
 
 ```{r}
 #| echo: false
+#| tbl-cap: "Coefficients when lake is a fixed effect. The estimate for water selenium is missing."
 lm(Log_fish_Se ~  Lake + Log_Water_Se, data = selenium) |>
   coef()                                                |>
   enframe(name = "term", value = "estimate")            |>
@@ -572,6 +577,7 @@ anova(selenium_lm2)
 ```{r}
 #| message: false
 #| warning: false
+#| fig-alt: "Mean log fish selenium against log water selenium for each lake, with larger points for lakes with more fish and a trend line that slopes up."
 ggplot(selenium_avg,
        aes(x = Log_Water_Se, y = mean_log_fish_Se, label = Lake)) +
   geom_point(aes(size = n)) +
@@ -631,6 +637,7 @@ selenium_predictions
 #| message: false
 #| code-fold: true
 #| code-summary: "Show plotting code"
+#| fig-alt: "Predicted log fish selenium against log water selenium from the mixed model, with a wide confidence band and the data points colored by lake."
 plot(selenium_predictions)+
   geom_jitter(data = selenium,
               aes(x = Log_Water_Se , y= Log_fish_Se, color = Lake),
@@ -650,6 +657,7 @@ We can now see that by modeling Lake as a random effect, the residuals no longer
 #| message: false
 #| code-fold: true
 #| code-summary: "Show plotting code"
+#| fig-alt: "Residuals from the mixed model for each lake with means and standard errors. The lake means are all close to zero."
 bind_cols( selenium ,
            broom.mixed::augment(selenium_lme) |>
              dplyr::select(.resid)) |>
@@ -679,6 +687,7 @@ Let's look into the last few for these data. Because autoplot can't handle rando
 ```{r}
 #| fig-height: 9
 #| fig-width: 9
+#| fig-alt: "Six diagnostic plots for the mixed model: posterior predictive check, linearity, homogeneity of variance, influential observations, normality of residuals, and normality of random effects."
 performance::check_model(selenium_lme)
 ```
 
@@ -693,6 +702,7 @@ First I looked at the data (a), and thought that taking the square root of age w
 ```{r}
 #| echo: false
 #| fig-height: 2.4
+#| fig-alt: "Growth curves for 14 seed sources of loblolly pine. a) Height against age bends over with age. b) Height against the square root of age is close to a straight line. c) The same as b, without trees at age three."
 lob_a <- ggplot(Loblolly, aes(x = age, y = height, color = Seed)) + scale_color_viridis_d(end = .75) +
   geom_line() + theme(legend.position = "none")
 lob_b <- ggplot(Loblolly, aes(x = sqrt(age), y = height, color = Seed)) + scale_color_viridis_d(end = .75) +
@@ -715,6 +725,7 @@ summary(loblolly_rand_slope)
 ```{r}
 #| code-fold: true
 #| code-summary: "Show plotting code"
+#| fig-alt: "Predicted height against the square root of age for 14 seed sources, with random slopes. The lines start close together and spread apart."
 loblolly_rand_slope                                         |>
   broom.mixed::augment()                                    |>
   mutate(Seed = as.character(Seed))                         |>
@@ -736,6 +747,7 @@ summary(loblolly_rand_intercept)
 ```{r}
 #| code-fold: true
 #| code-summary: "Show plotting code"
+#| fig-alt: "Predicted height against the square root of age for 14 seed sources, with random intercepts. The lines are parallel."
 loblolly_rand_intercept             |>
   broom.mixed::augment()            |>
   mutate(Seed = as.character(Seed)) |>

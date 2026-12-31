@@ -89,6 +89,7 @@ frogs <- read_csv(frog_link) |>
 ```{r}
 #| echo: false
 #| column: page-right
+#| tbl-cap: "The frog data."
 datatable(frogs, options = list(pageLength = 4))
 ```
 
