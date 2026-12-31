@@ -1,0 +1,102 @@
+<!-- Questions in the figures that change as the text scrolls. In the chapter, a question is a box between two steps:
+
+     ::: {.your-turn .online}
+     Will the new estimates be closer to the parameter?
+
+     - Yes
+     - No
+
+     ::: {.answers}
+     - What we say to students who picked "Yes"
+     - What we say to students who picked "No"
+     :::
+     :::
+
+     The page ends at the question until a student picks an answer, or clicks "just show me". The next step then starts with what they picked, and what we say about it.
+     (.online: not in the print book.)
+     A question can also be in a step, and a line below its list gets room to type (9.1). A box with .look-back, further down, shows students what they picked and typed.
+     All of that stays in their own browser. 11.2 (sampling/permute.html) uses this look, but has its own code, as students also shade a plot there. -->
+<style>
+/* The boxes, in the green of the practice boxes. Solid green is for what to click next */
+.your-turn .answers { display: none; }
+.your-turn:has(input, textarea) { --box: #b9bfae; --green: #3a5f0b; margin-top: 1rem; padding: 14px 14px 15px; color: #262626; background: #f0f5e8; }
+.your-turn.alone:has(input, textarea) { margin-top: 0; } :is(.sampling-steps, .gif-steps, .four-models):not(.live) .your-turn:has(input, textarea) { margin-bottom: 1rem; }
+.your-turn fieldset { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 14px; padding: 0; border: 0; }
+.your-turn:has(input, textarea) :is(legend, label, p) { font: 400 16px/1.4 var(--book-ui) !important; }
+.your-turn:has(input, textarea) :is(legend, .words) { float: none; width: auto; margin: 0 0 5px; padding: 0; font-weight: 600 !important; }
+.your-turn > label { display: block; } .your-turn fieldset label { flex: 1 1 90px; display: flex; align-items: baseline; gap: 9px; padding: 5px 10px 6px; background: #fff; border: 1px solid var(--box); cursor: pointer; } .your-turn .long label { flex-basis: 100%; }
+.your-turn input { flex: none; position: relative; top: 1px; margin: 0; accent-color: var(--green); } .your-turn fieldset label:is(:hover, :has(:checked)) { background: #dfe8d0; } .your-turn label:has(:checked) { border-color: var(--green); } .your-turn fieldset label:has(:focus-visible) { outline: 3px solid #e0a100; outline-offset: 1px; }
+.your-turn textarea { display: block; box-sizing: border-box; width: 100%; min-height: 58px; max-height: 30svh; margin-top: 3px; padding: 6px 9px; font: 400 16px/1.4 var(--book-ui); color: inherit; background: #fff; border: 1px solid var(--box); border-radius: 0; resize: vertical; field-sizing: content; }
+.your-turn textarea::placeholder { color: #6b6b6b; opacity: 1; } .your-turn textarea:focus { outline: 2px solid var(--green); outline-offset: -2px; }
+.your-turn .link { padding: 0; font: inherit; color: inherit; background: none; border: 0; text-decoration: underline; text-underline-offset: 2px; } .your-turn .link:hover { color: var(--green); } .your-turn button:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
+#quarto-document-content .your-turn:has(input, textarea) p { margin: 0 0 13px; overflow-wrap: anywhere; }
+.your-turn .go { display: none; } .live .your-turn .go { display: block; } #quarto-document-content .steps .your-turn .go { margin: 9px 0 0; } .your-turn .go .done { color: var(--green, #3a5f0b); font-weight: 600; }
+#quarto-document-content .steps .you-picked { margin: 0 0 1rem !important; padding: 10px 14px 11px; font: 400 16px/1.4 var(--book-ui); color: #262626; background: #f0f5e8; }
+:is(.your-turn, .steps) [hidden] { display: none !important; }
+@media print { .your-turn .go, .steps .you-picked { display: none !important; } }
+
+/* Until they have answered, the page ends there, with the question still in view. (Not in print, and not without the picture) */
+@media screen {
+  .live.waiting :is(.later, .hold:has(> .later)), .live.waiting > figcaption, body:has(.live.waiting) .page-navigation { display: none; }
+  /* No room below, as that pushes the picture up. (With the picture above the words, a bit of room below the question) */
+  #quarto-document-content .live.waiting, body:has(.live.waiting) #quarto-document-content { margin-bottom: 0; } .live.waiting .steps { padding-bottom: max(0px, 5rem - 1000 * var(--beside, 0px)); }
+  body:has(.live.waiting) #quarto-content { grid-template-rows: [content-top] minmax(max-content, 1fr) [content-bottom] 0 [page-bottom] !important; }
+  .live.waiting .hold:has(+ .later, + .hold > .later)::after { height: 100lvh; } #quarto-document-content .live.waiting .hold:has(+ .later, + .hold > .later) > * { min-height: 0; }
+  body:has(.live.waiting) .after-figure:not(#quarto-back-to-top) { visibility: hidden; height: 0; min-height: 0; margin: 0 !important; padding: 0 !important; border: 0; overflow: hidden; }
+}
+</style>
+<script>
+// `root` is a figure with its words in .steps. The figures call this once their words are in place
+window.askAtSteps = root => {
+  const stops = [...root.querySelector(".steps").children], stopOf = box => stops.findIndex(stop => stop.contains(box));
+  const boxes = [...root.querySelectorAll(".steps .your-turn")].filter(box => box.querySelector(":scope > ul")); if (!boxes.length) return;
+  const KEY = "your-turn " + root.id, kept = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
+  const make = (tag, what) => Object.assign(document.createElement(tag), what);
+  const words = e => { const copy = (e.querySelector(":scope > p") || e).cloneNode(true); copy.querySelectorAll(".glossary-word").forEach(word => word.replaceWith(word.textContent)); return copy.innerHTML.trim(); };
+
+  // Each box: the list becomes a multiple choice question, and a line below it gets room to type
+  const questions = boxes.map((box, n) => {
+    const name = "question" + (n + 1), list = box.querySelector(":scope > ul"), more = box.querySelector(":scope > ul ~ p"), options = [...list.children].map(words), replies = [...box.querySelectorAll(":scope > .answers li")].map(words);
+    const row = make("fieldset", { innerHTML: `<legend>${words(list.previousElementSibling)}</legend>` + options.map((option, k) => `<label><input type="radio" name="${name}" value="${k}" autocomplete="off"${kept[name] === String(k) ? " checked" : ""}><span>${option}</span></label>`).join("") });
+    row.classList.toggle("long", [...list.children].some(option => option.textContent.trim().length > 15)); list.previousElementSibling.remove(); list.replaceWith(row); box.querySelector(":scope > .answers")?.remove();
+    if (more) { const label = make("label"); label.append(make("span", { className: "words", innerHTML: words(more) }), make("textarea", { rows: 2, placeholder: "Type your thoughts here", name: name + "words", value: kept[name + "words"] || "" })); more.replaceWith(label); }
+    let mouse = false; box.addEventListener("pointerdown", () => mouse = true); box.addEventListener("keydown", () => mouse = false);
+    box.addEventListener("input", e => { kept[e.target.name] = e.target.value; keep(); if (mouse && e.target.type === "radio") e.target.blur(); });       // (blur: the arrow keys scroll the page again, instead of picking another answer)
+    return { box, name, options, replies, types: !!more, picked: () => options[kept[name]], typed: () => (kept[name + "words"] || "").trim() };
+  });
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch {} changed(); };
+
+  // A question that we wait for: a way around it, and what we say in the next step
+  const waiting = questions.filter(({ box }) => !box.matches(".look-back"));
+  for (const question of waiting) {
+    const { box, name, replies, types } = question, next = stops[stopOf(box) + 1];
+    box.insertAdjacentHTML("beforeend", `<p class="go"><span class="ask">${types ? "Answer both" : "Pick one"} to scroll on, or <button type="button" class="link">just show me</button>.</span><span class="done" role="status"></span></p>`);
+    box.querySelector(".link").addEventListener("click", () => { kept[name + "shown"] = true; keep(); });
+    if (replies.length && next) (next.matches(".hold") ? next.firstElementChild : next).prepend(question.reply = make("p", { className: "you-picked" }));
+  }
+  // Looking back at the question before it
+  const backs = questions.filter(({ box }) => box.matches(".look-back")).map(({ box }) => {
+    const earlier = make("p"), said = make("p"); box.prepend(earlier); (box.querySelector(":scope > label") || box.lastElementChild).before(said);
+    return { stop: stops[stopOf(box)], earlier, said, question: waiting.findLast(question => stopOf(question.box) < stopOf(box)) };
+  });
+
+  // Everything after an open question waits, but links to it (as in "On this page") always work
+  for (let e = root; e.parentElement && e.id !== "quarto-document-content"; e = e.parentElement) for (let next = e.nextElementSibling; next; next = next.nextElementSibling) next.classList.add("after-figure");
+  const waits = hash => hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)))?.closest(".later, .after-figure"), open = () => { waiting.forEach(question => question.open = true); changed(); };
+  function changed() {
+    for (const question of waiting) {
+      const { box, name, replies, types, picked, typed, reply } = question, pick = picked(), done = pick && (!types || typed()), go = box.querySelector(".go"); question.open ||= done || kept[name + "shown"];
+      go.querySelector(".ask").hidden = !!question.open; go.querySelector(".done").textContent = done ? "Thanks! Now scroll on to find out." : kept[name + "shown"] ? "OK! Scroll on." : "";
+      if (reply) { reply.hidden = !pick; reply.innerHTML = `You picked: <strong>${pick}</strong>. ${replies[kept[name]]}`; }
+    }
+    for (const { stop, earlier, said, question } of backs) {
+      const pick = question?.picked(), why = question?.typed(); stop.hidden = !pick;                       // nothing to look back at
+      earlier.innerHTML = `You predicted: <strong>${pick}</strong>.`; said.hidden = !why; said.textContent = `You said: \u201c${why}\u201d`;
+    }
+    const until = waiting.find(question => !question.open), last = until ? stopOf(until.box) : Infinity;
+    stops.forEach((stop, i) => stop.classList.toggle("later", i > last)); root.classList.toggle("waiting", !!until);
+  }
+  changed(); if (waits(location.hash)) open();
+  document.addEventListener("click", e => { const link = e.target.closest?.("a[href]"); if (link && link.pathname === location.pathname && waits(link.hash)) open(); }, true);
+};
+</script>

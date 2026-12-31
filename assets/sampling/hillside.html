@@ -62,10 +62,11 @@ function hillsideFigure(label, design) {
   // Text on the left. On the right: the title of the step, the picture, and the caption
   const make = className => Object.assign(document.createElement("div"), { className });
   const sides = make("sides"), text = make("steps"), stage = make("stage"), tops = make("tops"), canvas = document.createElement("canvas"), c = canvas.getContext("2d");
+  text.append(...root.children);                                                 // the steps, and the questions between them (your-turn.html)
   for (const step of steps) {
     const top = make("top"), title = step.querySelector("p");
     top.append(title.cloneNode(true)); top.querySelectorAll(".glossary-word").forEach(word => word.replaceWith(word.textContent));
-    title.classList.add("sampling-still"); tops.append(top); text.append(step);
+    title.classList.add("sampling-still"); tops.append(top);
   }
   canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", float.querySelector("img").alt);
   stage.append(tops, canvas); sides.append(text, stage); root.append(sides, still); window.stopAtSteps?.(text);
@@ -190,6 +191,7 @@ function hillsideFigure(label, design) {
   }
 
   const figure = design({ data, steps, c, plants, clamp, mix, ease, part, fixed, luck, INK, SOFT, FRAME, BLUE, RED, FONT, PETALS, blank, halves, words, widthOf, fits, line, fill, box, inside, hillside, sampled, petal, carry, pencil }), { seconds } = figure;
+  window.askAtSteps?.(root);
   figure.redraw = draw;                                                          // for a picture that also changes when we touch it
   function draw() {
     c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = "#fff"; c.fillRect(0, 0, W, H); if (!ready) return;

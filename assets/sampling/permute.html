@@ -7,32 +7,13 @@
 
 .quarto-dark .sampling-steps .step span[style*="#0e6d89"] { color: #74bdd1 !important; } .quarto-dark .sampling-steps .step span[style*="#B02E30"] { color: #e99c99 !important; }     /* "preferred" and "nonpreferred", in the dark theme */
 
-/* The questions (::: {.your-turn} in the chapter), as in 9.1 (bootstrap.html). Solid green is for what to click next */
-.sampling-steps .your-turn:has(textarea) { --box: #b9bfae; --green: #3a5f0b; margin-top: 1rem; padding: 14px 14px 15px; color: #262626; background: #f0f5e8; }
-.sampling-steps .your-turn fieldset { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 14px; padding: 0; border: 0; }
-.sampling-steps .your-turn:has(textarea) :is(legend, label, p) { font: 400 16px/1.4 var(--book-ui) !important; }
-.sampling-steps .your-turn:has(textarea) :is(legend, .words) { float: none; width: auto; margin: 0 0 5px; padding: 0; font-weight: 600 !important; }
-.your-turn > label { display: block; } .your-turn fieldset label { flex: 1 1 90px; display: flex; align-items: baseline; gap: 9px; padding: 5px 10px 6px; background: #fff; border: 1px solid var(--box); cursor: pointer; } .your-turn .long label { flex-basis: 100%; }
-.your-turn input { flex: none; position: relative; top: 1px; margin: 0; accent-color: var(--green); } .your-turn fieldset label:is(:hover, :has(:checked)) { background: #dfe8d0; } .your-turn label:has(:checked) { border-color: var(--green); } .your-turn fieldset label:has(:focus-visible) { outline: 3px solid #e0a100; outline-offset: 1px; }
-.your-turn textarea { display: block; box-sizing: border-box; width: 100%; min-height: 58px; max-height: 30svh; margin-top: 3px; padding: 6px 9px; font: 400 16px/1.4 var(--book-ui); color: inherit; background: #fff; border: 1px solid var(--box); border-radius: 0; resize: vertical; field-sizing: content; }
-.your-turn textarea::placeholder { color: #6b6b6b; opacity: 1; } .your-turn textarea:focus { outline: 2px solid var(--green); outline-offset: -2px; }
-#quarto-document-content .sampling-steps .your-turn:has(textarea) p { margin: 0 0 13px; overflow-wrap: anywhere; }
-.your-turn :is([hidden], .answers) { display: none !important; }
+/* The questions look as in your-turn.html. These have a button to go on, and can be locked */
 .your-turn :disabled { opacity: 1; } .your-turn fieldset:disabled label { cursor: default; } .your-turn fieldset:disabled label:not(:has(:checked)) { background: none; } .your-turn textarea:read-only { background: none; resize: none; }
-
-#quarto-document-content .sampling-steps .your-turn .go { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 11px 0 0; font-size: 15px !important; }
+#quarto-document-content .sampling-steps.live .your-turn .go { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 11px 0 0; font-size: 15px !important; }
 .your-turn .main { padding: 7px 15px; font: 400 16px/1.4 var(--book-ui); white-space: nowrap; color: #5c6451; background: none; border: 1px solid #98a386; border-radius: 0; } .your-turn .main.ready { color: #fff; background: var(--green); border-color: var(--green); } .your-turn .main.ready:hover { background: #2b4708; }
-.your-turn .link { padding: 0; font: inherit; color: inherit; background: none; border: 0; text-decoration: underline; text-underline-offset: 2px; } .your-turn .link:hover { color: var(--green); } .your-turn button:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
 #quarto-document-content .sampling-steps .your-turn .told { margin: 11px 0 0; } #quarto-document-content .sampling-steps .your-turn .told:empty { margin: 0; } #quarto-document-content .sampling-steps .your-turn .told.done { color: var(--green); font-weight: 600 !important; }
 .your-turn .by-key:not(:focus-within) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }                    /* to shade without a mouse or finger: we see it as soon as someone gets there with the keyboard */
-.sampling-steps:not(.live) .your-turn:has(textarea) { margin-bottom: 1rem; } .sampling-steps:not(.live) .go { display: none !important; }
-@media print { #quarto-document-content .sampling-steps .your-turn :is(.go, .told) { display: none; } }
-
-/* Until they have answered, the page ends there. (Not in print, and not without the picture) */
-@media screen {
-  .live.waiting .later, .live.waiting .hold:has(> .later) { display: none; }
-  body:has(.live.waiting) .after-figure:not(#quarto-back-to-top) { visibility: hidden; height: 0; min-height: 0; margin: 0 !important; padding: 0 !important; border: 0; overflow: hidden; }
-}
+@media print { #quarto-document-content .sampling-steps .your-turn .told { display: none; } }
 </style>
 <script>
 if (!window.hillsideFigure) document.write("This is only a piece of section 11.2 (book_sections/shuffling/permute.html). Open that page to see the figure.");

@@ -46,8 +46,9 @@ for (const root of document.querySelectorAll(".gif-steps")) (async () => {
   // Words on the left. On the right (or, on a small screen, on top): the GIF and its caption
   const make = (tag, className = "") => Object.assign(document.createElement(tag), { className });
   const sides = make("div", "sides"), text = make("div", "steps"), stage = make("div", "stage"), caption = float.querySelector("figcaption").cloneNode(true), gif = stage.appendChild(given.cloneNode());
-  text.append(...steps); sides.append(text, stage); root.append(sides, whole); sizes(); window.stopAtSteps?.(text);
+  text.append(...root.children); sides.append(text, stage); root.append(sides, whole); sizes(); window.stopAtSteps?.(text);
   root.classList.add("live"); whole.classList.add("whole-gif"); root.id = float.id; float.removeAttribute("id"); caption.removeAttribute("id");      // links to the figure lead here
+  window.askAtSteps?.(root);                            // the questions between the steps (your-turn.html)
   function sizes() {
     const width = root.clientWidth, low = innerHeight < 500 && width >= 560, beside = low || width >= 840; if (!width) return;
     root.classList.toggle("beside", beside); root.classList.toggle("low", low);
@@ -118,7 +119,7 @@ for (const root of document.querySelectorAll(".gif-steps")) (async () => {
       await wait(3000); if (mine !== plays) return;
     }
   }
-  const target = () => steps.slice(1).filter(step => step.getBoundingClientRect().top < innerHeight * (root.classList.contains("beside") ? .7 : .9)).length;
+  const target = () => steps.slice(1).filter(step => step.offsetHeight && step.getBoundingClientRect().top < innerHeight * (root.classList.contains("beside") ? .7 : .9)).length;
   function follow() { const to = target(); if (to !== now && seen) play(now = to); }
   addEventListener("scroll", follow, { passive: true }); now = target(); play(now); gif.replaceWith(canvas);
   new IntersectionObserver(([{ isIntersecting }]) => { seen = isIntersecting; if (seen) play(now = target()); else plays++; }).observe(canvas);

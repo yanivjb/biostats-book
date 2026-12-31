@@ -53,6 +53,7 @@
   const make = className => Object.assign(document.createElement("div"), { className });
   const sides = make("sides"), text = make("steps"), stage = make("stage"), tops = make("tops");
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  text.append(...root.children);                      // the models, and the questions between them (your-turn.html)
   steps.forEach((step, i) => {
     const top = make("top"), math = step.querySelector(".math.display"), parts = [step.querySelector("p"), math.closest("p") || math];
     top.append(...parts.map(part => part.cloneNode(true)));
@@ -63,12 +64,13 @@
       let same = 0; while (now[same] === before[same]) same++;
       code.replaceChildren(now.slice(0, same), Object.assign(document.createElement("b"), { textContent: now.slice(same, -1) }), ")");
     }
-    tops.append(top); text.append(step);
+    tops.append(top);
   });
   svg.setAttribute("role", "img"); svg.setAttribute("aria-label", float.querySelector("img").alt);
   stage.append(tops, svg); sides.append(text, stage); root.append(sides, picture); window.stopAtSteps?.(text);
   root.classList.add("live"); picture.classList.add("four-models-still");
   float.removeAttribute("id"); caption.removeAttribute("id"); root.id = "fig-fourmodels";             // links to the figure lead here
+  window.askAtSteps?.(root);
   const wide = () => root.clientWidth >= 840;
 
   // Each model: intercept and slope for each petal color, and how far its lines go
@@ -141,7 +143,7 @@
   }
 
   // When the text of a model scrolls up into view, the plot moves to that model (and always ends on one of the four)
-  const target = () => steps.slice(1).filter(step => step.getBoundingClientRect().top < innerHeight * (wide() ? .7 : .88)).length;
+  const target = () => steps.slice(1).filter(step => step.offsetHeight && step.getBoundingClientRect().top < innerHeight * (wide() ? .7 : .88)).length;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   let last = 0, size = "";
   function move(now) {
@@ -151,7 +153,7 @@
     last = shown === to ? 0 : now;
     if (last) requestAnimationFrame(move);
   }
-  addEventListener("scroll", () => { if (!last && target() !== shown) requestAnimationFrame(move); }, { passive: true });
+  addEventListener("scroll", () => { if (follow && !last && target() !== shown) requestAnimationFrame(move); }, { passive: true });
   const start = () => { build(); draw(shown = target()); };
   new ResizeObserver(() => { if (size !== (size = tops.clientWidth + " " + tops.offsetHeight)) start(); }).observe(tops);      // also once the equations are set
   addEventListener("resize", () => wide() && start());

@@ -279,6 +279,20 @@ $$\begin{aligned}
 \end{aligned}$$
 :::
 
+::: {.your-turn .online}
+Next, we add petal color to this model. What will its predictions look like?
+
+- Still one line
+- Two parallel lines
+- Two lines with different slopes
+
+::: {.answers}
+- With petal color in the model, each color gets its own line.
+- Right! Each color gets its own line, but they share one slope.
+- For that we need an interaction. Without it, both colors share one slope.
+:::
+:::
+
 ::: {.model}
 **Slope + color** `lm(prop_hybrid ~ petal_area_mm + petal_color)`
 

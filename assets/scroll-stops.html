@@ -27,6 +27,9 @@ body:has(#quarto-header.headroom--pinned:not(.headroom--top)) .steps { --menu: v
   // `text` has the steps of a figure. Each gets a box that is taller than the step, so that the step can stay where it is for a while
   window.stopAtSteps = text => {
     const stage = text.parentElement.querySelector(".stage"), size = () => text.style.setProperty("--stage", stage.offsetHeight + "px");
+    for (const question of text.querySelectorAll(":scope > .your-turn")) {        // a question between two steps (your-turn.html) is a stop of its own
+      const step = Object.assign(document.createElement("div"), { className: question.previousElementSibling?.className || "step" }); question.replaceWith(step); step.append(question); question.classList.add("alone");
+    }
     for (const step of [...text.children]) {
       const hold = document.createElement("div"); hold.className = "hold"; step.replaceWith(hold); hold.append(step); holds.push(hold);
     }

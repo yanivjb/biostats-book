@@ -1,4 +1,4 @@
-<!-- Section 9.1: we start with the sampling distribution from 8.2, and students predict what the bootstrap distribution will look like. Only then can they scroll on.
+<!-- Section 9.1: we start with the sampling distribution from 8.2, and students predict what the bootstrap distribution will look like (see your-turn.html). Only then can they scroll on.
      We bootstrap the first sample from chapter 8. Its page comes apart into ten cards. We pick a card, trace its petal onto a new page, and put it back, until the page has
      ten petals: one bootstrap replicate. The page goes on the pile for its mean, and the pages pile up into the bootstrap distribution. In the end it moves up, the sampling distribution joins it,
      and students look back at their prediction.
@@ -6,29 +6,10 @@
      and the replicates for this picture, which takes the plot's place on the website. The petals, and how the picture follows the text, are in hillside.html -->
 <style>
 @container sampling-steps (min-width: 840px) { .sampling-steps.live .step:last-child { min-height: 78svh; } }     /* the picture stays until we have seen the last step */
-
-/* The questions (::: {.your-turn} in the chapter), in the green of the practice boxes */
-.sampling-steps .your-turn:has(input) { --box: #b9bfae; --green: #3a5f0b; margin-top: 1rem; padding: 14px 14px 15px; color: #262626; background: #f0f5e8; }
-.sampling-steps .your-turn fieldset { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 14px; padding: 0; border: 0; }
-.sampling-steps .your-turn:has(input) :is(legend, label, p) { font: 400 16px/1.4 var(--book-ui) !important; }
-.sampling-steps .your-turn:has(input) :is(legend, .words) { float: none; width: auto; margin: 0 0 5px; padding: 0; font-weight: 600 !important; }
-.your-turn > label { display: block; } .your-turn fieldset label { flex: 1 1 90px; display: flex; align-items: baseline; gap: 9px; padding: 5px 10px 6px; background: #fff; border: 1px solid var(--box); cursor: pointer; } .your-turn .long label { flex-basis: 100%; }
-.your-turn input { flex: none; position: relative; top: 1px; margin: 0; accent-color: var(--green); } .your-turn fieldset label:is(:hover, :has(:checked)) { background: #dfe8d0; } .your-turn label:has(:checked) { border-color: var(--green); } .your-turn fieldset label:has(:focus-visible) { outline: 3px solid #e0a100; outline-offset: 1px; }
-.your-turn textarea { display: block; box-sizing: border-box; width: 100%; min-height: 58px; max-height: 30svh; margin-top: 3px; padding: 6px 9px; font: 400 16px/1.4 var(--book-ui); color: inherit; background: #fff; border: 1px solid var(--box); border-radius: 0; resize: vertical; field-sizing: content; }
-.your-turn textarea::placeholder { color: #6b6b6b; opacity: 1; } .your-turn textarea:focus { outline: 2px solid var(--green); outline-offset: -2px; }
-#quarto-document-content .sampling-steps .your-turn:has(input) p { margin: 0 0 13px; overflow-wrap: anywhere; } #quarto-document-content .sampling-steps .your-turn .go { margin: 9px 0 0; } .your-turn .go.done { color: var(--green); font-weight: 600 !important; }
-.sampling-steps:not(.live) .your-turn:has(input) { margin-bottom: 1rem; } .sampling-steps:not(.live) .go { display: none; }
-@media print { .sampling-steps .go { display: none; } }
-
-/* Until the prediction is made, the page ends there. (Not in print, and not without the picture) */
-@media screen {
-  .live.waiting .later, .live.waiting .hold:has(> .later) { display: none; }
-  body:has(.live.waiting) .after-figure:not(#quarto-back-to-top) { visibility: hidden; height: 0; min-height: 0; margin: 0 !important; padding: 0 !important; border: 0; overflow: hidden; }
-}
 </style>
 <script>
 if (!window.hillsideFigure) document.write("This is only a piece of section 9.1 (book_sections/uncertainty/bootstrap.html). Open that page to see the figure.");
-window.hillsideFigure?.("fig-bootdist", ({ data, steps, c, plants, clamp, mix, ease, part, fixed, luck, INK, SOFT, FRAME, BLUE, RED, FONT, PETALS, blank, halves, words, widthOf, fits, line, fill, box, hillside, petal, pencil }) => {
+window.hillsideFigure?.("fig-bootdist", ({ data, c, plants, clamp, mix, ease, part, fixed, luck, INK, SOFT, FRAME, BLUE, RED, FONT, PETALS, blank, halves, words, widthOf, fits, line, fill, box, hillside, petal, pencil }) => {
   const LETTERS = "ABCDEFGHIJ", PAPER = "#fbfaf5", FROM = .15, TO = 1.65;        // our ten plants, and the ends of the axis
 
   // The ten plants in each sample or replicate, and the mean of their petal areas. `bars` says which bar of the histogram it is in (as in ggplot, 0.7 is in the bar from 0.6 to 0.7), and `under` how many earlier ones are below it
@@ -40,33 +21,6 @@ window.hillsideFigure?.("fig-bootdist", ({ data, steps, c, plants, clamp, mix, e
   const samples = setOf(data.samples.match(/.{40}/g).map(ids => ids.match(/.{4}/g).map(id => plants[id - 1]))), ours = samples.tens[0], estimate = samples.means[0];
   const boots = setOf(data.replicates.match(/.{10}/g).map(ten => [...ten].map(letter => ours[LETTERS.indexOf(letter)]))), ALL = boots.tens.length;
   const times = boots.tens.map(ten => ours.map(p => ten.filter(q => q === p).length));                    // how many times each of our plants is in a replicate
-
-  // ---- The prediction, and the look back at it. What students pick and type stays in their own browser ----
-  const KEY = "bootstrap-prediction", root = document.querySelector(".sampling-steps"), kept = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
-  const [ask, back] = steps.map(step => step.querySelector(".your-turn")).filter(box => box);
-  function questions(box, name) {                                                // the list becomes a multiple choice question, and the last line gets room to type
-    const list = box.querySelector("ul"), row = document.createElement("fieldset"), asked = document.createElement("legend"), answers = [...list.children].map(answer => answer.textContent.trim());
-    asked.textContent = list.previousElementSibling.textContent; list.previousElementSibling.remove(); row.append(asked); row.classList.toggle("long", answers.some(answer => answer.length > 15));
-    answers.forEach((answer, k) => row.insertAdjacentHTML("beforeend", `<label><input type="radio" name="${name}" value="${k}" autocomplete="off"${kept[name] === String(k) ? " checked" : ""}><span>${answer}</span></label>`)); list.replaceWith(row);
-    const label = document.createElement("label"), room = document.createElement("textarea"), title = document.createElement("span"); title.className = "words"; title.textContent = box.lastElementChild.textContent;
-    Object.assign(room, { rows: 2, placeholder: "Type your thoughts here", name: name + "words", value: kept[name + "words"] || "" }); label.append(title, room); box.lastElementChild.replaceWith(label);
-    box.addEventListener("input", e => { kept[e.target.name] = e.target.value; try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch {} changed(); });
-  }
-  questions(ask, "predict"); questions(back, "back");
-  const go = Object.assign(document.createElement("p"), { className: "go" }), earlier = document.createElement("p"), said = document.createElement("p"); go.setAttribute("aria-live", "polite");
-  ask.append(go); back.prepend(earlier); back.lastElementChild.before(said);
-  // Everything after the question waits, but links to it (as in "On this page") always work
-  steps.slice(steps.indexOf(ask.closest(".step")) + 1).forEach(step => step.classList.add("later"));
-  for (let e = root; e.parentElement && e.id !== "quarto-document-content"; e = e.parentElement) for (let next = e.nextElementSibling; next; next = next.nextElementSibling) next.classList.add("after-figure");
-  const waits = hash => hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)))?.closest(".later, .after-figure"), open = () => root.classList.remove("waiting");
-  root.classList.toggle("waiting", !waits(location.hash));
-  document.addEventListener("click", e => { const link = e.target.closest?.("a[href]"); if (link && link.pathname === location.pathname && waits(link.hash)) open(); }, true);
-  function changed() {
-    const pick = ask.querySelector(":checked")?.nextElementSibling.textContent, why = (kept.predictwords || "").trim(), done = pick && why;
-    if (done) open(); go.textContent = done ? "Thanks! Now scroll on to find out." : "Answer both to scroll on."; go.classList.toggle("done", !!done);
-    earlier.hidden = !pick; earlier.innerHTML = `You predicted: <strong>${pick}</strong>.`; said.hidden = !why; said.textContent = `You said: \u201c${why}\u201d`;
-  }
-  changed();
 
   // ---- When everything happens, in seconds ----
   const inTurn = (at, takes) => takes.map(t => { at += t; return [at - t, t]; });
