@@ -15,7 +15,7 @@ body:has(#quarto-header.headroom--pinned:not(.headroom--top)) .steps { --menu: v
 </style>
 <script>
 (() => {
-  const STAY = 800;               // milliseconds
+  const STAY = 250;               // milliseconds
   if (!document.querySelector(".sampling-steps, .plot-steps, .four-models, .gif-steps")) return;
 
   const holds = [], now = () => performance.now();
