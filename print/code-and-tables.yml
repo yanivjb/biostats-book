@@ -473,6 +473,15 @@
   columns: {'#': Bootstrap, lower_ci: Lower limit, upper_ci: Upper limit}
   digits: 3
 
+# ---- 10.2 P-values ----
+- in: p_values
+  html-table: 'Focus on INDIVIDUALS'
+  title: What is this a distribution of?
+  print: result
+  goal: Tell the null sampling distribution apart from the other distributions
+  why: Not code. It needed a caption.
+  caption: 'What is this a distribution of?'
+
 # ---- 10.3 Statistical significance ----
 - in: statistical_significance
   html-table: 'Fail to Reject H'

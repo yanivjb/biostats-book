@@ -246,3 +246,18 @@ textarea { max-width: 100%; box-sizing: border-box; }
 
 /* On a phone, the caption of a wide table stays in view */
 @media (max-width: 767px) { #quarto-document-content table > caption { box-sizing: border-box; width: min(100%, 100vw - 3.6rem); text-align: left; } }
+
+/* A table of words (class stack-on-phone): on a phone each row becomes a short block, with the column names (data-label) in front */
+@media (max-width: 576px) {
+  #quarto-document-content .stack-on-phone :is(caption, tbody, tr, td) { display: block; }
+  #quarto-document-content .stack-on-phone thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #quarto-document-content .stack-on-phone { border-top: 0; }
+  #quarto-document-content .stack-on-phone tbody tr { padding-block: .4em; }
+  #quarto-document-content .stack-on-phone tbody tr:has(td[colspan]) { padding-block: 0; }
+  #quarto-document-content .stack-on-phone tbody tr + tr { border-top: 1px solid var(--book-line); }
+  #quarto-document-content .stack-on-phone tbody tr + tr td { border-top: 0; }
+  #quarto-document-content .stack-on-phone td:not([colspan]) { padding-block: .1em; }
+  #quarto-document-content .stack-on-phone td[data-label]::before { content: attr(data-label) ": "; color: var(--book-soft); }
+}
+#quarto-document-content .stack-on-phone caption .glossary-word { font-weight: inherit; }
+#quarto-document-content .stack-on-phone { caption-side: top; }

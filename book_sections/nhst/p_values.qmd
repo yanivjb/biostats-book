@@ -258,4 +258,54 @@ ggplot(gc_rils_perm|> mutate(as_extreme = abs(stat) >= 0.5666 ),
   scale_fill_manual(values = c("darkgrey","red"))
 ```
 
-Let's contrast this observation with what we see at site GC where 35 of 50 pink-flowered plants and 6 of 45 white-petaled plants  set at least one hybrid seed. Our test statistic equals $\frac{35}{50} - \frac{6}{45} = 0.567$. @fig-null4 shows that the null model almost never generates a test statistic as extreme as we see in our data. This p-value would therefore be pretty close to zero (p < 0.001).  This means we would be quite shocked to see such a result come from the null model of no association between petal color and a plant setting at least one hybrid seed. 
+Let's contrast this observation with what we see at site GC where 35 of 50 pink-flowered plants and 6 of 45 white-petaled plants  set at least one hybrid seed. Our test statistic equals $\frac{35}{50} - \frac{6}{45} = 0.567$. @fig-null4 shows that the null model almost never generates a test statistic as extreme as we see in our data. This p-value would therefore be pretty close to zero (p < 0.001).  This means we would be quite shocked to see such a result come from the null model of no association between petal color and a plant setting at least one hybrid seed.
+
+<table class="table stack-on-phone">
+  <caption>What is this a distribution of?</caption>
+  <thead>
+    <tr>
+      <th>Distribution</th>
+      <th>Made of</th>
+      <th>Centered on</th>
+      <th>What it tells you</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td colspan="4" style="background-color: #d9d9d9;"><strong>Focus on INDIVIDUALS</strong> (each point is one individual)</td>
+    </tr>
+    <tr>
+      <td><strong>Population</strong></td>
+      <td data-label="Made of">Everyone we care about</td>
+      <td data-label="Centered on">The true value</td>
+      <td data-label="What it tells you">How different are individuals?</td>
+    </tr>
+    <tr>
+      <td><strong>Sample</strong></td>
+      <td data-label="Made of">The ones we measured</td>
+      <td data-label="Centered on">Our estimate</td>
+      <td data-label="What it tells you">What did we see?</td>
+    </tr>
+    <tr>
+      <td colspan="4" style="background-color: #d9d9d9;"><strong>Focus on SAMPLES</strong> (each point is an estimate from one whole sample)</td>
+    </tr>
+    <tr>
+      <td><strong>Sampling</strong></td>
+      <td data-label="Made of">Estimates from many samples of the population</td>
+      <td data-label="Centered on">The true value</td>
+      <td data-label="What it tells you">How much would our estimate change with a new sample?</td>
+    </tr>
+    <tr>
+      <td><strong>Bootstrap</strong></td>
+      <td data-label="Made of">Estimates from resampling our one sample, as if it were the population</td>
+      <td data-label="Centered on">Our estimate</td>
+      <td data-label="What it tells you">How sure are we of our estimate?</td>
+    </tr>
+    <tr>
+      <td><strong>Null</strong></td>
+      <td data-label="Made of">Estimates from samples where the null is true</td>
+      <td data-label="Centered on">The null value</td>
+      <td data-label="What it tells you">How surprising is our result?</td>
+    </tr>
+  </tbody>
+</table>
