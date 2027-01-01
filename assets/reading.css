@@ -261,3 +261,5 @@ textarea { max-width: 100%; box-sizing: border-box; }
 }
 #quarto-document-content .stack-on-phone caption .glossary-word { font-weight: inherit; }
 #quarto-document-content .stack-on-phone { caption-side: top; }
+#quarto-document-content .lm-table :is(img, p) { margin: 0; }
+@media (min-width: 577px) { #quarto-document-content .lm-table td:first-child { width: 130px; padding-left: 0; } #quarto-document-content .lm-table td:nth-child(2) { width: 34%; } #quarto-document-content .lm-table img { max-width: none; } }

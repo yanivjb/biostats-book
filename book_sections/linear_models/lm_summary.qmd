@@ -39,6 +39,8 @@ Links to: [Summary](#lm_summary_chapter-summary). [Chatbot tutor](#lm_summary_ch
 
 Linear models provide a unified framework for estimating the expected value (i.e., the conditional mean) of a numeric response variable as a function of one or more explanatory variables. These models are additive: the expected value is found by summing components of the model — the intercept plus the effect of each variable multiplied by its value. The sum of squared differences between observed values and predicted values describes how closely the data match the model’s predictions. Linear models can be descriptive tools that capture the structure, variation, and relationships in a dataset. In later chapters, we will build on this foundation to evaluate models more critically — assessing how well they fit, how reliable their predictions are, and how to diagnose their limitations.
 
+{{< include _lm_table.qmd >}}
+
 ### Chatbot tutor {#lm_summary_chatbot-tutor}
 
 :::tutor

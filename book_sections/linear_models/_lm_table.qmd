@@ -1,0 +1,64 @@
+<!-- The table of linear models, shown in two places: "What's ahead" in the Section III introduction, and 13.6.
+     Change it here and both change. The plots come from scripts/lm_table_plots.R. -->
+<table class="table stack-on-phone lm-table">
+  <thead>
+    <tr>
+      <th>Plot</th>
+      <th>Question and R code</th>
+      <th>Null</th>
+      <th>Traditional name</th>
+      <th>Chapter</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>![](/figs/linear_models/lm_table/one_mean.png){width=130 fig-alt="Proportion of hybrid seeds for each plant, with a line at the mean."}</td>
+      <td>What proportion of seeds are hybrids, on average?<br>`lm(prop_hybrid ~ 1)`</td>
+      <td data-label="Null"><em>μ</em>&nbsp;=&nbsp;<em>μ</em><sub>0</sub></td>
+      <td data-label="Traditional name">One-sample t-test</td>
+      <td data-label="Chapter">[13.1](#mean), [15](#t)</td>
+    </tr>
+    <tr>
+      <td>![](/figs/linear_models/lm_table/pairs.png){width=130 fig-alt="A line for each RIL joins its proportion of hybrid seeds at LB and at SR. A thick line joins the two means and falls slightly."}</td>
+      <td>Does the same RIL make more hybrids at SR or LB? By how much?<br>`lm(diffs ~ 1)`</td>
+      <td data-label="Null"><em>μ</em><sub>diff</sub>&nbsp;=&nbsp;0</td>
+      <td data-label="Traditional name">Paired t-test</td>
+      <td data-label="Chapter">[15.7](#paired_t_test)</td>
+    </tr>
+    <tr>
+      <td>![](/figs/linear_models/lm_table/two_means.png){width=130 fig-alt="Proportion of hybrid seeds for pink and white flowers. The mean is higher for pink."}</td>
+      <td>Do pink flowers make more hybrids than white? How many more?<br>`lm(prop_hybrid ~ petal_color)`</td>
+      <td data-label="Null"><em>μ</em><sub>pink</sub>&nbsp;=&nbsp;<em>μ</em><sub>white</sub></td>
+      <td data-label="Traditional name">Two-sample t-test</td>
+      <td data-label="Chapter">[13.3](#lm_cat_pred), [16](#two_ts)</td>
+    </tr>
+    <tr>
+      <td>![](/figs/linear_models/lm_table/many_means.png){width=130 fig-alt="Admixture of the plants at four sites, with a line at each site's mean."}</td>
+      <td>How different is admixture across sites?<br>`lm(admix_proportion ~ site)`</td>
+      <td data-label="Null"><em>μ</em><sub>SR</sub>&nbsp;=&nbsp;<em>μ</em><sub>SM</sub>&nbsp;= <em>μ</em><sub>S22</sub>&nbsp;=&nbsp;<em>μ</em><sub>S6</sub></td>
+      <td data-label="Traditional name">ANOVA</td>
+      <td data-label="Chapter">[18](#anova)</td>
+    </tr>
+    <tr>
+      <td>![](/figs/linear_models/lm_table/slope.png){width=130 fig-alt="Proportion of hybrid seeds against petal area, with one rising line."}</td>
+      <td>Do bigger petals mean more hybrids? How many more?<br>`lm(prop_hybrid ~ petal_area_mm)`</td>
+      <td data-label="Null"><em>β</em>&nbsp;=&nbsp;0</td>
+      <td data-label="Traditional name">Regression</td>
+      <td data-label="Chapter">[13.4](#linear_regress), [19](#Regression)</td>
+    </tr>
+    <tr>
+      <td>![](/figs/linear_models/lm_table/slope_and_color.png){width=130 fig-alt="Proportion of hybrid seeds against petal area, with two parallel lines: pink above white."}</td>
+      <td>What if we compare flowers of the same color?<br>`lm(prop_hybrid ~ petal_area_mm + petal_color)`</td>
+      <td data-label="Null"><em>β</em>&nbsp;=&nbsp;0, for flowers of the same color<br><em>μ</em><sub>pink</sub>&nbsp;=&nbsp;<em>μ</em><sub>white</sub>, at the same petal area</td>
+      <td data-label="Traditional name">ANCOVA (multiple regression if both are numbers)</td>
+      <td data-label="Chapter">[13.5](#two_predictors), [20](#multiple_regression)</td>
+    </tr>
+    <tr>
+      <td>![](/figs/linear_models/lm_table/interaction.png){width=130 fig-alt="Proportion of hybrid seeds against petal area. The pink line is steep and the white line is nearly flat."}</td>
+      <td>Does petal area matter more for pink flowers?<br>`lm(prop_hybrid ~ petal_area_mm * petal_color)`</td>
+      <td data-label="Null"><em>β</em><sub>pink</sub>&nbsp;=&nbsp;<em>β</em><sub>white</sub><br>and the two nulls above</td>
+      <td data-label="Traditional name">ANCOVA with an interaction (two-way ANOVA if both are categories)</td>
+      <td data-label="Chapter">[21](#interactions)</td>
+    </tr>
+  </tbody>
+</table>

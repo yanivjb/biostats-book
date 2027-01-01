@@ -636,6 +636,10 @@ function main.Pandoc(doc)
   end
   blocks:insert(pandoc.RawBlock("typst", "#metadata(none) <chapter-end>\n#title-qr.update(none)"))   -- before the references
   blocks = pandoc.Blocks(blocks):walk({Table = function(t)                                       -- a short table stays on one page
+    if t.classes:includes("lm-table") then                                                         -- the table of linear models: its first column holds small plots
+      for i, w in ipairs({0.20, 0.36, 0.17, 0.17, 0.10}) do t.colspecs[i] = {t.colspecs[i][1], w} end
+      return {T("#keep["), t:walk({Image = function(i) i.attributes = {width = "100%"}; return i end}), T("]")}
+    end
     if not t.classes:includes("captioned") and t.colspecs[1][2] then                              -- column widths that fit the longest word and the amount of text
       local word, all, rows = {}, {}, {}; for _, r in ipairs(t.head.rows) do rows[#rows + 1] = r end; for _, x in ipairs(t.bodies) do for _, r in ipairs(x.body) do rows[#rows + 1] = r end end
       for _, r in ipairs(rows) do for i, c in ipairs(r.cells) do
