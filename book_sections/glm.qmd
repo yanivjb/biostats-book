@@ -136,10 +136,10 @@ So if the linear predictor gives log odds, $\widehat{\eta_i}$, of negative one, 
 
 How does the length of exposure to cold water impact fish survival?
 
-Pitkow (1960) exposed guppies to 2, 8, 12, or 18 minutes in 5°C water. The data -- with a value of 1 for Alive meaning alive and a value of 0 meaning dead -- are presented below.
+Pitkow (1960) exposed guppies to 3, 8, 12, or 18 minutes in 5°C water. The data -- with a value of 1 for Alive meaning alive and a value of 0 meaning dead -- are presented below.
 
 ```{r}
-cold.fish <- tibble(Time  = rep(c(2,8,12,18), times = 2),
+cold.fish <- tibble(Time  = rep(c(3,8,12,18), times = 2),
                     Alive = rep(c(0,1), each = 4),
                     n     = c(11, 24, 29, 38, 29, 16, 11, 2)) %>%
   uncount(weights = n)
@@ -153,13 +153,13 @@ We could build a linear model in which we predict survival as a function of time
 
 ```{r}
 #| label: fig-coldfish-lm
-#| fig-cap: "Guppy survival (1 = alive, 0 = dead) after 2 to 18 minutes in 5°C water, with a linear model fit. Points are jittered so overlapping fish are visible."
-#| fig-alt: "Scatterplot of survival (0 or 1) against minutes in cold water. Points cluster in horizontal bands at 0 and 1 above each of four exposure times. A straight regression line slopes downward from about 0.7 at 2 minutes to near 0 at 18 minutes."
+#| fig-cap: "Guppy survival (1 = alive, 0 = dead) after 3 to 18 minutes in 5°C water, with a linear model fit. Points are jittered so overlapping fish are visible."
+#| fig-alt: "Scatterplot of survival (0 or 1) against minutes in cold water. Points cluster in horizontal bands at 0 and 1 above each of four exposure times. A straight regression line slopes downward from about 0.7 at 3 minutes to near 0 at 18 minutes."
 #| message: false
 ggplot(cold.fish, aes(x = Time, y = Alive)) +
   geom_jitter(alpha = .35, height = .05, width = .5)+
   geom_smooth(method = "lm")+
-  scale_x_continuous(breaks = seq(2,18,6),limits = c(0,20))
+  scale_x_continuous(breaks = c(3,8,12,18),limits = c(0,20))
 ```
 
 ```{r}
@@ -223,7 +223,7 @@ We see, unsurprisingly, that fish survival strongly and significantly decreases 
 autoplot(lm_cold_fish2, ncol = 4)
 ```
 
-With only four points, we can't really evaluate whether these data meet assumptions. A bigger issue is that we gave up a ton of power -- we went from 160 to four data points. And both linear models share a more basic problem: they can predict impossible probabilities. For example, both predict a survival probability of about -0.05 after 20 minutes in cold water.
+With only four points, we can't really evaluate whether these data meet assumptions. A bigger issue is that we gave up a ton of power -- we went from 160 to four data points. And both linear models share a more basic problem: they can predict impossible probabilities. For example, both predict a survival probability of about -0.06 after 20 minutes in cold water.
 
 ##### (Better) Option 3: Logistic regression
 
@@ -272,11 +272,11 @@ Because most readers don't think naturally in log-odds scale, we usually present
 **Odds ratios.** Exponentiating a slope turns it into an *odds ratio*. An odds ratio shows how much the odds of "yes" are multiplied for each one-unit increase in the predictor. The `tidy(exponentiate = TRUE)` function in the broom package does this for us. But we'll skip this for now, because most readers don't think in the odds ratio scale either. See [this article](https://pmc.ncbi.nlm.nih.gov/articles/PMC2938757/) for more information.
 
 
-**Predicted probabilities across the range of the predictor.** I prefer this direct description of our model predictions on a scale readers understand. I get predictions by converting `.fitted` values from broom's [`augment()`](https://cran.r-project.org/web/packages/broom/refman/broom.html#augment.glm) function to the probability scale with [`plogis()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Logistic.html) for a few values of interest (e.g. times 2, 6, 10, and 18 below). We can similarly find confidence intervals by adding and subtracting 1.96 × the standard error at this fitted value from $\widehat{\eta_i}$ and then converting to the probability scale (again with [`plogis()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Logistic.html)):
+**Predicted probabilities across the range of the predictor.** I prefer this direct description of our model predictions on a scale readers understand. I get predictions by converting `.fitted` values from broom's [`augment()`](https://cran.r-project.org/web/packages/broom/refman/broom.html#augment.glm) function to the probability scale with [`plogis()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Logistic.html) for a few values of interest (e.g. times 3, 6, 10, and 18 below). We can similarly find confidence intervals by adding and subtracting 1.96 × the standard error at this fitted value from $\widehat{\eta_i}$ and then converting to the probability scale (again with [`plogis()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Logistic.html)):
 
 ```{r}
 broom::augment(cold.fish.glm2,
-               newdata      = tibble(Time = c(2, 6, 10, 18)),
+               newdata      = tibble(Time = c(3, 6, 10, 18)),
                type.predict = "link",
                se_fit       = TRUE) |>
   mutate(pred_survival = plogis(.fitted),
@@ -285,7 +285,7 @@ broom::augment(cold.fish.glm2,
   select(Time, pred_survival, lower_95, upper_95)
 ```
 
-So we can say that we estimate that a fish exposed for two minutes has about a 73% chance of surviving, compared with about 32% after ten minutes and about 7% after eighteen. Note that the effect of one extra minute on the *probability* of survival is not constant. That's why we share these values and/or plot the fitted curve with 95% CIs (as in @fig-coldfish-glm-raw, below).
+So we can say that we estimate that a fish exposed for three minutes has about a 72% chance of surviving, compared with about 32% after ten minutes and about 7% after eighteen. Note that the effect of one extra minute on the *probability* of survival is not constant. That's why we share these values and/or plot the fitted curve with 95% CIs (as in @fig-coldfish-glm-raw, below).
 
 ###### Making predictions from the (inverse) link function
 
@@ -293,18 +293,18 @@ How can we take this output and predict the proportion of fish that will survive
 
 - We first use the linear predictor to predict the log odds:
 
-$$\widehat{\eta_i} = 1.44470 -0.22191  \times Time$$
+$$\widehat{\eta_i} = 1.66081 -0.23971  \times Time$$
 
-So we predict the log odds of a fish surviving following six minutes of exposure to 5°C water to equal $1.44470 - 6 \times 0.22191 = 0.11324$.
+So we predict the log odds of a fish surviving following six minutes of exposure to 5°C water to equal $1.66081 - 6 \times 0.23971 = 0.22255$.
 
-This does not mean that a fish has a 0.11324 probability of surviving six minutes of exposure to 5°C water -- this is just the log-odds of surviving.
+This does not mean that a fish has a 0.22255 probability of surviving six minutes of exposure to 5°C water -- this is just the log-odds of surviving.
 We convert this to a survival probability with the inverse of the logit link function.
 
-$$p_\text{survive six min} = \frac{e^{0.11324}}{1+e^{0.11324}} = 0.528$$
+$$p_\text{survive six min} = \frac{e^{0.22255}}{1+e^{0.22255}} = 0.555$$
 
-Or with `plogis()`, `plogis(.11324)` = `r plogis(.11324)`.
+Or with `plogis()`, `plogis(.22255)` = `r plogis(.22255)`.
 
-This prediction -- that a fish at 5°C for six minutes has a 52.8% chance of surviving -- is in line with our plots, while incorrectly interpreting the output of the linear predictor as the predicted proportion is not.
+This prediction -- that a fish at 5°C for six minutes has a 55.5% chance of surviving -- is in line with our plots, while incorrectly interpreting the output of the linear predictor as the predicted proportion is not.
 
 ###### Testing the model
 
@@ -325,13 +325,13 @@ For either the raw data
 ```{r}
 #| label: fig-coldfish-glm-raw
 #| fig-cap: "Logistic regression fit to guppy survival. Unlike the linear model, the predicted probability curves and stays between 0 and 1."
-#| fig-alt: "Jittered survival data (0 or 1) against minutes in cold water, with an S-shaped logistic curve declining from about 0.8 at 0 minutes to about 0.05 at 20 minutes, and a shaded confidence band."
+#| fig-alt: "Jittered survival data (0 or 1) against minutes in cold water, with an S-shaped logistic curve declining from about 0.8 at 0 minutes to about 0.04 at 20 minutes, and a shaded confidence band."
 #| message: false
 ggplot(cold.fish, aes(x = Time, y = Alive)) +
   geom_jitter(alpha = .35, height = .05, width = .5)+
   geom_smooth(method = "glm",
               method.args = list(family = binomial))+
-  scale_x_continuous(breaks = seq(2,18,6),limits = c(0,20))
+  scale_x_continuous(breaks = c(3,8,12,18),limits = c(0,20))
 ```
 
 Or the summary
@@ -339,14 +339,14 @@ Or the summary
 ```{r}
 #| label: fig-coldfish-glm-prop
 #| fig-cap: "The same logistic regression fit to the proportion of fish surviving at each exposure time."
-#| fig-alt: "Four points showing the proportion surviving (0.73, 0.40, 0.28, 0.05) at 2, 8, 12 and 18 minutes, with a declining S-shaped logistic curve and shaded confidence band passing close to all four points."
+#| fig-alt: "Four points showing the proportion surviving (0.73, 0.40, 0.28, 0.05) at 3, 8, 12 and 18 minutes, with a declining S-shaped logistic curve and shaded confidence band passing close to all four points."
 #| message: false
 ggplot(cold.fish.summary,
        aes(x = Time, y = prop_survive, weight = n_tot)) +
   geom_point(aes(size = n_tot))+
   geom_smooth(method = "glm",
               method.args = list(family = binomial))+
-  scale_x_continuous(breaks = seq(2,18,6),limits = c(0,20))
+  scale_x_continuous(breaks = c(3,8,12,18),limits = c(0,20))
 ```
 
 ### GLM Example 2: "Poisson regression" and count data

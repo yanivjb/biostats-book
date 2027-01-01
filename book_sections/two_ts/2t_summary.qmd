@@ -240,7 +240,7 @@ frogs |>
 
 
 **Q6.**  From this Cohen's d value, we conclude that:
-`r longmcq(c("We should reject the null hypothesis","We should fail to reject the null hypothesis","The null is false","The null is true",answer = "Even if statistically significant, this effect size would be practically negligible."))`
+`r longmcq(c("We should reject the null hypothesis","We should fail to reject the null hypothesis","The null is false","The null is true",answer = "Even if statistically significant, this effect size would be small (Cohen's d is between 0.20 and 0.50)."))`
 
 ---
 
@@ -304,7 +304,7 @@ If we have more than five degrees of freedom, we will reject the null when the a
 
 
 
-**Q12.** If you had to make a bet, the safer bet in this case is that the null hypothesis is  `r mcq(c(answer = "TRUE","FALSE"))`
+**Q12.** If you had to make a bet, the safer bet in this case is that the null hypothesis is  `r mcq(c("TRUE",answer = "FALSE"))`
 
 
 

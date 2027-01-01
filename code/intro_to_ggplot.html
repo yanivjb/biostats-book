@@ -7,7 +7,7 @@
 <nav class="jump" aria-label="On this page"><a href="#data">Data and code</a> <a href="#watch">Animations and videos</a> <a href="#try">Try it</a> <a href="#resources">Resources</a> <a href="#questions">Practice questions</a></nav></header>
 <main>
 <figure class="lead">
-<img src="../figs/intro_to_r/intro_to_ggplot/ggplo2_logo.png" alt="" width="240" height="277">
+<img src="../figs/intro_to_r/intro_to_ggplot/ggplo2_logo.png" alt="The ggplot2 logo." width="240" height="277">
 <figcaption><strong>The logo of ggplot2, the package we use to make plots.</strong></figcaption>
 </figure>
 <section id="data">
@@ -54,25 +54,6 @@ ril_data &lt;- readr::read_csv(ril_link)|&gt;
 <h3>Density plot</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data, aes(x = mean_visits))+
   geom_density(color = "white", fill = "pink")</code></pre></div>
-<h3>Unscroll for code to access the ril_data dataset for this section</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Be sure the readr, dplyr, and ggplot2 packages are installed
-library(readr)
-library(dplyr)
-library(ggplot2)
-ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
-ril_data &lt;- readr::read_csv(ril_link)|&gt;
-  dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
-                petal_color, petal_area_mm,  asd_mm)|&gt;
-  dplyr::mutate(visited = mean_visits &gt; 0)</code></pre></div>
-<h3>Saving Your ggplot.</h3>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data, aes(x = mean_visits))+
-  geom_histogram(binwidth = .2, color = "white", fill = "pink")
-
-ggsave("ril_visit_hist.pdf", width = 6, height = 4)</code></pre></div>
-<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>my_plot &lt;- ggplot(ril_data, aes(x = mean_visits))+
-  geom_histogram(binwidth = .2, color = "white", fill = "pink")
-
-ggsave("ril_visit_hist.pdf", plot = my_plot,  width = 6, height = 4)</code></pre></div>
 <h3>Unscroll for code to access the ril_data and gc_sr_rils datasets for this section</h3>
 <div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Be sure the readr, dplyr, and ggplot2 packages are installed
 library(readr)
@@ -206,6 +187,25 @@ ril_data &lt;- readr::read_csv(ril_link)|&gt;
   geom_point(size = 3, alpha = .4)+
   facet_grid(petal_color ~ location, labeller = "label_both")+
   geom_smooth(method = "lm", se = FALSE)</code></pre></div>
+<h3>Unscroll for code to access the ril_data dataset for this section</h3>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code># Be sure the readr, dplyr, and ggplot2 packages are installed
+library(readr)
+library(dplyr)
+library(ggplot2)
+ril_link &lt;- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data &lt;- readr::read_csv(ril_link)|&gt;
+  dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
+                petal_color, petal_area_mm,  asd_mm)|&gt;
+  dplyr::mutate(visited = mean_visits &gt; 0)</code></pre></div>
+<h3>Saving Your ggplot.</h3>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>ggplot(ril_data, aes(x = mean_visits))+
+  geom_histogram(binwidth = .2, color = "white", fill = "pink")
+
+ggsave("ril_visit_hist.pdf", width = 6, height = 4)</code></pre></div>
+<div class="code"><button type="button" aria-label="Copy the code"></button><pre><code>my_plot &lt;- ggplot(ril_data, aes(x = mean_visits))+
+  geom_histogram(binwidth = .2, color = "white", fill = "pink")
+
+ggsave("ril_visit_hist.pdf", plot = my_plot,  width = 6, height = 4)</code></pre></div>
 </details>
 </section>
 <section id="watch">

@@ -56,30 +56,6 @@ ggplot(ril_data, aes(x = mean_visits))+
 ggplot(ril_data, aes(x = mean_visits))+
   geom_density(color = "white", fill = "pink")
 
-# Unscroll for code to access the ril_data dataset for this section -----
-
-# Be sure the readr, dplyr, and ggplot2 packages are installed
-library(readr)
-library(dplyr)
-library(ggplot2)
-ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
-ril_data <- readr::read_csv(ril_link)|>
-  dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
-                petal_color, petal_area_mm,  asd_mm)|>
-  dplyr::mutate(visited = mean_visits > 0)
-
-# Saving Your ggplot. ---------------------------------------------------
-
-ggplot(ril_data, aes(x = mean_visits))+
-  geom_histogram(binwidth = .2, color = "white", fill = "pink")
-
-ggsave("ril_visit_hist.pdf", width = 6, height = 4)
-
-my_plot <- ggplot(ril_data, aes(x = mean_visits))+
-  geom_histogram(binwidth = .2, color = "white", fill = "pink")
-
-ggsave("ril_visit_hist.pdf", plot = my_plot,  width = 6, height = 4)
-
 # Unscroll for code to access the ril_data and gc_sr_rils datasets for this section ----
 
 # Be sure the readr, dplyr, and ggplot2 packages are installed
@@ -251,3 +227,27 @@ ril_data |>
   geom_point(size = 3, alpha = .4)+
   facet_grid(petal_color ~ location, labeller = "label_both")+
   geom_smooth(method = "lm", se = FALSE)
+
+# Unscroll for code to access the ril_data dataset for this section -----
+
+# Be sure the readr, dplyr, and ggplot2 packages are installed
+library(readr)
+library(dplyr)
+library(ggplot2)
+ril_link <- "https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv"
+ril_data <- readr::read_csv(ril_link)|>
+  dplyr::select(location,  ril, prop_hybrid,  mean_visits,  
+                petal_color, petal_area_mm,  asd_mm)|>
+  dplyr::mutate(visited = mean_visits > 0)
+
+# Saving Your ggplot. ---------------------------------------------------
+
+ggplot(ril_data, aes(x = mean_visits))+
+  geom_histogram(binwidth = .2, color = "white", fill = "pink")
+
+ggsave("ril_visit_hist.pdf", width = 6, height = 4)
+
+my_plot <- ggplot(ril_data, aes(x = mean_visits))+
+  geom_histogram(binwidth = .2, color = "white", fill = "pink")
+
+ggsave("ril_visit_hist.pdf", plot = my_plot,  width = 6, height = 4)

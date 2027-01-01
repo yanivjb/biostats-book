@@ -79,7 +79,7 @@ SR_visits <- readr::read_csv(ril_link) |>
   dplyr::select(petal_color, visits)
 ```
 
-These data are independent (we use only one value per RIL -- the mean across plants of a given RIL genotype), collected without bias (nice job Brooke!), and the mean seems like a good summary. So let's look into the assumptions of normality and equal variance: 
+These data are independent (we use only one plant per RIL at site SR, and leave out the plants from the same RILs at other sites), collected without bias (nice job Brooke!), and the mean seems like a good summary. So let's look into the assumptions of normality and equal variance: 
 
 ### 4. Data are not normal, but transformation helps.
 
