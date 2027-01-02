@@ -1,0 +1,116 @@
+{
+ "wide": [
+  {
+   "code": "library(conflicted)\nlibrary(readr)\nlibrary(dplyr)\nlibrary(janitor)\nlibrary(ggplot2)\n",
+   "out": "",
+   "err": ""
+  },
+  {
+   "code": "path     <- \"https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv\"\n",
+   "out": "",
+   "err": ""
+  },
+  {
+   "code": "ril_data <- read_csv(path)\n",
+   "out": "Rows: 593 Columns: 17\n\u2500\u2500 Column specification \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nDelimiter: \",\"\nchr  (5): ril, location, growth_rate, petal_color, crossDir\ndbl (12): prop_hybrid, mean_visits, petal_area_mm, date_firs...\n\n\u2139 Use `spec()` to retrieve the full column specification for this data.\n\u2139 Specify the column types or set `show_col_types = FALSE` to quiet this message.\n",
+   "err": ""
+  },
+  {
+   "code": "glimpse(ril_data)",
+   "out": "Rows: 593\nColumns: 17\n$ ril                 <chr> \"A1\", \"A100\", \"A102\", \"A104\", \"A10\u2026\n$ location            <chr> \"GC\", \"GC\", \"GC\", \"GC\", \"GC\", \"GC\"\u2026\n$ prop_hybrid         <dbl> 0.000, 0.125, 0.250, 0.000, 0.000,\u2026\n$ mean_visits         <dbl> 0.0000, 0.1875, 0.2500, 0.0000, 0.\u2026\n$ growth_rate         <chr> \"1.272\", \"1.448\", \"1.8O\", \"0.816\",\u2026\n$ petal_color         <chr> \"white\", \"pink\", \"pink\", \"white\", \u2026\n$ petal_area_mm       <dbl> 43.95220, 55.78633, 51.70312, 57.2\u2026\n$ date_first_flw      <dbl> 95.38681, 96.75742, 97.95671, 95.2\u2026\n$ node_first_flw      <dbl> 20.51416, 25.26508, 24.91316, 15.5\u2026\n$ petal_perim_mm      <dbl> 43.07237, 43.84228, 47.29937, 47.0\u2026\n$ asd_mm              <dbl> 0.4466794, 1.0730412, 0.6744473, 0\u2026\n$ protandry           <dbl> 1.2812553, 1.1107347, 0.9402142, 1\u2026\n$ stem_dia_mm         <dbl> 1.924, 2.328, 2.422, 1.826, 1.890,\u2026\n$ lwc                 <dbl> 0.8311, 0.8376, 0.8421, 0.8236, 0.\u2026\n$ crossDir            <chr> \"A\", \"A\", \"A\", \"A\", \"A\", \"A\", NA, \u2026\n$ num_hybrid          <dbl> 0, 1, 2, 0, 0, 1, NA, 0, 0, 2, 0, \u2026\n$ offspring_genotyped <dbl> 8, 8, 8, 8, 8, 8, NA, 8, 8, 8, 8, \u2026\n",
+   "err": ""
+  },
+  {
+   "code": "ril_data <- clean_names(ril_data) |>        # Convert to standard naming \n  rename(petal_area       = petal_area_mm,  # Remove units & clarify names\n         petal_perimeter  = petal_perim_mm, \n         stem_diameter    = stem_dia_mm,\n         anther_stigma_distance = asd_mm)\n",
+   "out": "",
+   "err": ""
+  },
+  {
+   "code": "ril_data |> \n  ggplot(aes(x = petal_perimeter, \n             y = mean_visits,\n             color = petal_color ))+\n    geom_point()",
+   "out": "",
+   "err": "Warning message:\nRemoved 369 rows containing missing values or values outside\nthe scale range (`geom_point()`). \n"
+  },
+  {
+   "code": "ril_data |> \n  ggplot(aes(x = petal_perimeter, \n             y = mean_visits,\n             color = petal_color ))+\n    geom_point()+\n    facet_wrap(~petal_color)",
+   "out": "",
+   "err": "Warning message:\nRemoved 369 rows containing missing values or values outside\nthe scale range (`geom_point()`). \n"
+  },
+  {
+   "code": "ril_data |> \n  ggplot(aes(x = petal_perimeter, \n             y = mean_visits,\n             color = petal_color ))+\n    geom_point()+\n    facet_wrap(~petal_color)+\n    geom_smooth(method = \"lm\")",
+   "out": "`geom_smooth()` using formula = 'y ~ x'\n",
+   "err": "Warning messages:\n1: Removed 369 rows containing non-finite outside the scale range\n(`stat_smooth()`). \n2: Removed 369 rows containing missing values or values outside\nthe scale range (`geom_point()`). \n"
+  },
+  {
+   "code": "ril_data |> \n  ggplot(aes(x = petal_perimeter, \n             y = mean_visits,\n             color = petal_color ))+\n    geom_point()+\n    facet_wrap(~petal_color)+\n    geom_smooth(method = \"lm\")+\n    theme(legend.position = \"bottom\")",
+   "out": "`geom_smooth()` using formula = 'y ~ x'\n",
+   "err": "Warning messages:\n1: Removed 369 rows containing non-finite outside the scale range\n(`stat_smooth()`). \n2: Removed 369 rows containing missing values or values outside\nthe scale range (`geom_point()`). \n"
+  },
+  {
+   "code": "visit_plots <- ril_data |> \n  ggplot(aes(x = petal_perimeter, \n             y = mean_visits,\n             color = petal_color ))+\n    geom_point()+\n    facet_wrap(~petal_color)+\n    geom_smooth(method = \"lm\")+\n    theme(legend.position = \"bottom\")",
+   "out": "",
+   "err": ""
+  },
+  {
+   "code": "ggsave(\"visits_by_petal_perimeter_and_color.png\", visit_plots)",
+   "out": "Saving 4.3 x 3.7 in image\n`geom_smooth()` using formula = 'y ~ x'\n",
+   "err": "Warning messages:\n1: Removed 369 rows containing non-finite outside the scale range\n(`stat_smooth()`). \n2: Removed 369 rows containing missing values or values outside\nthe scale range (`geom_point()`). \n"
+  }
+ ],
+ "narrow": [
+  {
+   "code": "library(conflicted)\nlibrary(readr)\nlibrary(dplyr)\nlibrary(janitor)\nlibrary(ggplot2)\n",
+   "out": "",
+   "err": ""
+  },
+  {
+   "code": "path     <- \"https://raw.githubusercontent.com/ybrandvain/datasets/refs/heads/master/clarkia_rils.csv\"\n",
+   "out": "",
+   "err": ""
+  },
+  {
+   "code": "ril_data <- read_csv(path)\n",
+   "out": "Rows: 593 Columns: 17\n\u2500\u2500 Column specification \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nDelimiter: \",\"\nchr  (5): ril, location, growth_rate, pe...\ndbl (12): prop_hybrid, mean_visits, peta...\n\n\u2139 Use `spec()` to retrieve the full column specification for this data.\n\u2139 Specify the column types or set `show_col_types = FALSE` to quiet this message.\n",
+   "err": ""
+  },
+  {
+   "code": "glimpse(ril_data)",
+   "out": "Rows: 593\nColumns: 17\n$ ril                 <chr> \"A1\", \"A100\", \u2026\n$ location            <chr> \"GC\", \"GC\", \"G\u2026\n$ prop_hybrid         <dbl> 0.000, 0.125, \u2026\n$ mean_visits         <dbl> 0.0000, 0.1875\u2026\n$ growth_rate         <chr> \"1.272\", \"1.44\u2026\n$ petal_color         <chr> \"white\", \"pink\u2026\n$ petal_area_mm       <dbl> 43.95220, 55.7\u2026\n$ date_first_flw      <dbl> 95.38681, 96.7\u2026\n$ node_first_flw      <dbl> 20.51416, 25.2\u2026\n$ petal_perim_mm      <dbl> 43.07237, 43.8\u2026\n$ asd_mm              <dbl> 0.4466794, 1.0\u2026\n$ protandry           <dbl> 1.2812553, 1.1\u2026\n$ stem_dia_mm         <dbl> 1.924, 2.328, \u2026\n$ lwc                 <dbl> 0.8311, 0.8376\u2026\n$ crossDir            <chr> \"A\", \"A\", \"A\",\u2026\n$ num_hybrid          <dbl> 0, 1, 2, 0, 0,\u2026\n$ offspring_genotyped <dbl> 8, 8, 8, 8, 8,\u2026\n",
+   "err": ""
+  },
+  {
+   "code": "ril_data <- clean_names(ril_data) |>        # Convert to standard naming \n  rename(petal_area       = petal_area_mm,  # Remove units & clarify names\n         petal_perimeter  = petal_perim_mm, \n         stem_diameter    = stem_dia_mm,\n         anther_stigma_distance = asd_mm)\n",
+   "out": "",
+   "err": ""
+  },
+  {
+   "code": "ril_data |> \n  ggplot(aes(x = petal_perimeter, \n             y = mean_visits,\n             color = petal_color ))+\n    geom_point()",
+   "out": "",
+   "err": "Warning message:\nRemoved 369 rows containing missing values\nor values outside the scale range\n(`geom_point()`). \n"
+  },
+  {
+   "code": "ril_data |> \n  ggplot(aes(x = petal_perimeter, \n             y = mean_visits,\n             color = petal_color ))+\n    geom_point()+\n    facet_wrap(~petal_color)",
+   "out": "",
+   "err": "Warning message:\nRemoved 369 rows containing missing values\nor values outside the scale range\n(`geom_point()`). \n"
+  },
+  {
+   "code": "ril_data |> \n  ggplot(aes(x = petal_perimeter, \n             y = mean_visits,\n             color = petal_color ))+\n    geom_point()+\n    facet_wrap(~petal_color)+\n    geom_smooth(method = \"lm\")",
+   "out": "`geom_smooth()` using formula = 'y ~ x'\n",
+   "err": "Warning messages:\n1: Removed 369 rows containing non-finite\noutside the scale range (`stat_smooth()`). \n2: Removed 369 rows containing missing values\nor values outside the scale range\n(`geom_point()`). \n"
+  },
+  {
+   "code": "ril_data |> \n  ggplot(aes(x = petal_perimeter, \n             y = mean_visits,\n             color = petal_color ))+\n    geom_point()+\n    facet_wrap(~petal_color)+\n    geom_smooth(method = \"lm\")+\n    theme(legend.position = \"bottom\")",
+   "out": "`geom_smooth()` using formula = 'y ~ x'\n",
+   "err": "Warning messages:\n1: Removed 369 rows containing non-finite\noutside the scale range (`stat_smooth()`). \n2: Removed 369 rows containing missing values\nor values outside the scale range\n(`geom_point()`). \n"
+  },
+  {
+   "code": "visit_plots <- ril_data |> \n  ggplot(aes(x = petal_perimeter, \n             y = mean_visits,\n             color = petal_color ))+\n    geom_point()+\n    facet_wrap(~petal_color)+\n    geom_smooth(method = \"lm\")+\n    theme(legend.position = \"bottom\")",
+   "out": "",
+   "err": ""
+  },
+  {
+   "code": "ggsave(\"visits_by_petal_perimeter_and_color.png\", visit_plots)",
+   "out": "Saving 4.3 x 3.7 in image\n`geom_smooth()` using formula = 'y ~ x'\n",
+   "err": "Warning messages:\n1: Removed 369 rows containing non-finite\noutside the scale range (`stat_smooth()`). \n2: Removed 369 rows containing missing values\nor values outside the scale range\n(`geom_point()`). \n"
+  }
+ ]
+}

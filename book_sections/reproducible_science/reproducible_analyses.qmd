@@ -152,6 +152,11 @@ visit_plots <- ril_data |>
 ggsave("visits_by_petal_perimeter_and_color.png", visit_plots)
 ```
 
+```{=html}
+<!-- The typing demo, with Yaniv's voice. scripts/live_script makes it -->
+<iframe class="live-script column-page-right" src="live_script.html" title="Watch this script being written in RStudio, one step at a time" allow="autoplay; clipboard-write" loading="lazy" style="display:block; width:100%; height:clamp(620px, 92vh, 800px); margin-block:1.5rem; border:0;"></iframe>
+```
+
 **Note that I wrote this interactively.**   
 For example, after entering `ril_data <- read_csv(path)`, I went into the console and entered `glimpse(ril_data)`. Similarly I made my plot a few lines at a time. First typing and entering 
 
